@@ -118,6 +118,12 @@ function update(dt, game) {
   state.hazardCooldown = Math.max(0, state.hazardCooldown - dt);
   state.hitCooldown = Math.max(0, state.hitCooldown - dt);
   state.suspicion = Math.max(0, state.suspicion - dt * 1.4);
+  // INTEGRATION (Stream 2, WO-004): the loop drive v1-entities
+  // was built for — re-derives the clock from vancouverNow()
+  // on its 1 s cadence, re-syncs the weather view, and steps
+  // traffic, services and people. v1 owns the exact state
+  // object it consumes (suspicion, merchCooldown, downed).
+  Entities.update(dt, state);
   if (Input.isPressed('interact')) interact(game);
   if (Input.isPressed('action')) action(game);
   updateDog(dt);

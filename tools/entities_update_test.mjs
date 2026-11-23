@@ -165,9 +165,9 @@ checkIntended(
   `clock=${shippedClock.text} vancouverNow=${shipExpected.text}`,
 );
 check(
-  'diagnostic: shipped clock is still the frozen init value',
-  shippedClock.text === initClock.text,
-  `clock=${shippedClock.text} init=${initClock.text}`,
+  'diagnostic: shipped clock has left the bracketed init minute (the wiring, in one number)',
+  shippedClock.text === shipExpected.text && shippedClock.text !== before.text,
+  `clock=${shippedClock.text} init-bracket=${before.text}`,
 );
 
 // Same for weather: change the client underneath the shipped
@@ -187,8 +187,8 @@ checkIntended(
   `view temp=${shippedWeather.temperature} mode=${shippedWeather.mode}`,
 );
 check(
-  'diagnostic: shipped weather view is still the frozen init view',
-  shippedWeather.temperature === null && shippedWeather.mode === 'OFFLINE MODEL',
+  'diagnostic: shipped weather view now follows the client (no longer the frozen init view)',
+  shippedWeather.temperature === 12.5 && shippedWeather.mode === 'LIVE',
   `view temp=${shippedWeather.temperature} mode=${shippedWeather.mode}`,
 );
 Date.now = realDateNow;

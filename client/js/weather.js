@@ -8,7 +8,12 @@
 // Weather is Open-Meteo current conditions for the twin's coordinates.
 // Honest fallback: any fetch failure drops to the offline model (the
 // same rain 0.35 prior the jam baseline used) and mode says so —
-// 'OFFLINE MODEL' is a label, never a silent lie. Rain/cold states are
+// 'OFFLINE MODEL' is a label, never a silent lie. Between the two
+// sits 'STALE' (U-020): the service worker (U-018) answers an outage
+// with the last real reading, labelled with its true age in headers
+// and a skidzCache body field; refreshWeather surfaces that as mode
+// 'STALE' with staleAgeS — real numbers, never dressed as live.
+// Rain/cold states are
 // exposed as numbers for the survival model (WO-008) via
 // survivalEffects(). No timers in this module: the game loop calls
 // updateWeather(), which refetches only past the refreshMs dial — the
@@ -42,7 +47,10 @@ export function createWeatherClient(options = {}) {
   const cfg = { ...WEATHER_CONFIG, ...options };
   return {
     cfg,
-    mode: 'OFFLINE MODEL',      // 'LIVE' | 'OFFLINE MODEL'
+    mode: 'OFFLINE MODEL',      // 'LIVE' | 'STALE' | 'OFFLINE MODEL'
+    stale: false,               // true when mode is 'STALE' (U-020)
+    staleAgeS: null,            // true age (s) of a stale reading, from the SW label
+    cachedAt: null,             // epoch ms the stale reading was cached by the SW
     temperature: null,          // °C
     precipitation: 0,           // mm (interval)
     rain: cfg.offlineRain,      // 0..1 exposure prior offline; mm live
@@ -80,8 +88,11 @@ export function isCold(state, cfg = WEATHER_CONFIG) {
 export function survivalEffects(state) {
   const { cfg } = state;
   const raining = isRaining(state);
-  const rainMm = state.mode === 'LIVE' ? state.precipitation : 0;
-  const wetRate = state.mode === 'LIVE'
+  // LIVE and STALE are both measured readings (STALE is a real
+  // reading with its age labelled); only OFFLINE MODEL is a prior.
+  const hasReading = state.mode === 'LIVE' || state.mode === 'STALE';
+  const rainMm = hasReading ? state.precipitation : 0;
+  const wetRate = hasReading
     ? Math.min(1, rainMm * cfg.wetRatePerMm) + (raining ? cfg.wetRateRainingBump : 0)
     : cfg.offlineRain * cfg.offlineWetRateFactor;
   const cold = isCold(state, cfg);
@@ -95,7 +106,26 @@ export function survivalEffects(state) {
     windKmh: state.wind,
     temperatureC: state.temperature,
     mode: state.mode,
+    stale: state.mode === 'STALE',
+    staleAgeS: state.mode === 'STALE' ? (state.staleAgeS ?? null) : null,
   };
+}
+
+// True-age formatting for labels: sub-minute ages are exact seconds;
+// minute/hour ages round UP, so a label never understates how old a
+// stale reading is (CHANCE-DOCTRINE rule 4: numbers shown are true).
+export function formatAge(ageS) {
+  if (!Number.isFinite(ageS) || ageS < 0) return 'UNKNOWN AGE';
+  if (ageS < 60) return `${Math.ceil(ageS)}S`;
+  if (ageS < 3600) return `${Math.ceil(ageS / 60)}M`;
+  return `${(Math.ceil(ageS / 360) / 10).toFixed(1)}H`;
+}
+
+// The full mode label for display: LIVE and OFFLINE MODEL pass
+// through verbatim; STALE carries its true age ('STALE 47M OLD').
+export function modeText(state) {
+  if (state.mode === 'STALE') return `STALE ${formatAge(state.staleAgeS)} OLD`;
+  return state.mode;
 }
 
 export async function refreshWeather(state, fetchFn = fetch) {
@@ -112,10 +142,32 @@ export async function refreshWeather(state, fetchFn = fetch) {
     state.weatherCode = cur.weather_code ?? null;
     state.wind = cur.wind_speed_10m ?? null;
     state.observedAt = cur.time ?? null;
-    state.mode = 'LIVE';
+    // U-020: consume the service worker's stale contract (U-018) —
+    // the skidzCache body field and/or the X-Skidz-Weather-* headers
+    // mark this payload as the last real reading, not a live one.
+    // The age is the SW's true composed age, passed through as-is.
+    const mark = body.skidzCache && body.skidzCache.stale === true ? body.skidzCache : null;
+    const headerStale = typeof res.headers?.get === 'function'
+      && res.headers.get('X-Skidz-Weather-Stale') === '1';
+    if (mark || headerStale) {
+      const headerAge = headerStale ? Number(res.headers.get('X-Skidz-Weather-Age-S')) : NaN;
+      state.mode = 'STALE';
+      state.stale = true;
+      state.staleAgeS = mark && Number.isFinite(mark.ageS) ? mark.ageS
+        : (Number.isFinite(headerAge) ? headerAge : null);
+      state.cachedAt = mark && Number.isFinite(mark.cachedAt) ? mark.cachedAt : null;
+    } else {
+      state.mode = 'LIVE';
+      state.stale = false;
+      state.staleAgeS = null;
+      state.cachedAt = null;
+    }
     state.lastError = null;
   } catch (e) {
     state.mode = 'OFFLINE MODEL';
+    state.stale = false;
+    state.staleAgeS = null;
+    state.cachedAt = null;
     state.temperature = null;
     state.precipitation = 0;
     state.rain = state.cfg.offlineRain;

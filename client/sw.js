@@ -11,7 +11,8 @@
 // `state` snapshot uses weather.js's own client-state shape, and
 // during a network outage serves that stale weather back with its age
 // labelled (X-Skidz-Weather-Stale / X-Skidz-Weather-Age-S headers and
-// a `skidzCache` field in the body). If nothing is cached the request
+// a `skidzCache` field in the body). An HTTP error response falls
+// back the same way (U-020). If nothing is cached the request
 // fails honestly and the page's own OFFLINE MODEL takes over.
 //
 // No polling loops (G2): caches update on fetch events and on the
@@ -168,33 +169,51 @@ function weatherStateFrom(body) {
   };
 }
 
+// Serve the cached envelope as a stale response with its true age
+// labelled, or null when nothing is cached.
+async function staleFromCache(cache) {
+  const hit = await cache.match(WEATHER_KEY);
+  if (!hit) return null;
+  const envelope = await hit.json();
+  const ageS = Math.max(0, Math.round((Date.now() - envelope.cachedAt) / 1000));
+  const body = {
+    ...envelope.body,
+    skidzCache: {
+      stale: true,
+      cachedAt: envelope.cachedAt,
+      ageS,
+      observedAt: envelope.state ? envelope.state.observedAt : null,
+    },
+  };
+  return new Response(JSON.stringify(body), {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Skidz-Weather-Stale': '1',
+      'X-Skidz-Weather-Age-S': String(ageS),
+    },
+  });
+}
+
 async function weatherResponse(request) {
   const cache = await caches.open(WEATHER_CACHE_NAME);
   let response;
   try {
     response = await fetch(request);
   } catch (networkError) {
-    const hit = await cache.match(WEATHER_KEY);
-    if (!hit) throw networkError; // nothing cached: fail honestly
-    const envelope = await hit.json();
-    const ageS = Math.max(0, Math.round((Date.now() - envelope.cachedAt) / 1000));
-    const body = {
-      ...envelope.body,
-      skidzCache: {
-        stale: true,
-        cachedAt: envelope.cachedAt,
-        ageS,
-        observedAt: envelope.state ? envelope.state.observedAt : null,
-      },
-    };
-    return new Response(JSON.stringify(body), {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Skidz-Weather-Stale': '1',
-        'X-Skidz-Weather-Age-S': String(ageS),
-      },
-    });
+    const stale = await staleFromCache(cache);
+    if (stale) return stale;
+    throw networkError; // nothing cached: fail honestly
+  }
+  if (!response.ok) {
+    // U-020: an HTTP failure (API outage, captive portal) with a
+    // cached reading falls back to the labelled stale envelope,
+    // exactly like a network throw. With nothing cached, the error
+    // response passes through untouched and the page's own OFFLINE
+    // MODEL takes over — the SW still invents no weather.
+    const stale = await staleFromCache(cache);
+    if (stale) return stale;
+    return response;
   }
   if (response.ok) {
     try {

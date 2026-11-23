@@ -149,7 +149,7 @@ export function createStainStore(storage = defaultStorage(), key = STAIN_KEY) {
       if (!replayRef) throw new Error('a stain needs a replay_ref (spec §4.1)');
       const stain = {
         id: 's_' + idFrom(zone, x, y, at, replayRef),
-        zone, x, y, at, cause, tier, charName, replayRef, views: 0,
+        zone, x, y, at, cause: normalizeCause(cause), tier, charName, replayRef, views: 0,
       };
       const list = all();
       list.push(stain);
@@ -285,14 +285,36 @@ export function mergeStains(playerStains, curated = CURATED_HAUNTINGS) {
 // playing on loop offsets. A ghost cannot touch you — it is pure
 // playback state plus a skin.
 
+// Death causes (CLOSURE Lane C): the stain layer always
+// rendered per-cause skins, but the loop wrote every death
+// 'dead', so the skins were unreachable for player deaths.
+// The cause vocabulary is now closed and normalized here —
+// the killing system names the cause, applyDeath stores it,
+// ghostSkin renders it. Aliases fold onto the canonical set.
+export const DEATH_CAUSES = Object.freeze([
+  'bus', 'cold', 'starved', 'exhaustion', 'collapse', 'dug', 'rival', 'od', 'traffic', 'puddle', 'dead',
+]);
+
+const CAUSE_ALIASES = Object.freeze({
+  rain: 'cold', wet: 'cold', exposure: 'cold', starvation: 'starved',
+  unknown: 'dead',
+});
+
+export function normalizeCause(cause) {
+  if (typeof cause !== 'string' || !cause) return 'dead';
+  const folded = CAUSE_ALIASES[cause] || cause;
+  return DEATH_CAUSES.includes(folded) ? folded : 'dead';
+}
+
 export function ghostSkin(cause, tier, dials = STAIN_DIALS) {
   if (tier === 'T4') return { style: 'golden', alpha: dials.ghostAlphaGolden, scaleY: 1, drip: false, clutch: false };
-  switch (cause) {
+  switch (normalizeCause(cause)) {
     case 'bus': return { style: 'flat', alpha: dials.ghostAlphaFlat, scaleY: dials.ghostScaleYFlat, drip: false, clutch: false };
-    case 'rain':
-    case 'cold':
-    case 'wet': return { style: 'drip', alpha: dials.ghostAlphaDrip, scaleY: 1, drip: true, clutch: false };
+    case 'cold': return { style: 'drip', alpha: dials.ghostAlphaDrip, scaleY: 1, drip: true, clutch: false };
     case 'dug': return { style: 'clutch', alpha: dials.ghostAlphaClutch, scaleY: 1, drip: false, clutch: true };
+    case 'od': return { style: 'ashen', alpha: dials.ghostAlphaPale, scaleY: 1, drip: false, clutch: false };
+    case 'starved':
+    case 'exhaustion': return { style: 'thin', alpha: dials.ghostAlphaPale, scaleY: 0.85, drip: false, clutch: false };
     default: return { style: 'pale', alpha: dials.ghostAlphaPale, scaleY: 1, drip: false, clutch: false };
   }
 }

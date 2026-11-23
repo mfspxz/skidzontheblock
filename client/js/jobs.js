@@ -24,6 +24,15 @@
 // polling — update(dt) is driven by the host loop / test harness.
 // G3 every number below is a dial. G4 manual section is drafted in
 // receipts/WO-007-laneC.md.
+//
+// CHANCE-DOCTRINE (docs/CHANCE-DOCTRINE.md, binding): the fare tip
+// is NOT rolled. Wave 3 shipped a flat `rng() < fareTipChance`
+// output roll — deleted in the Wave 4 tip fix. The tip now EMERGES
+// from the ride the player actually drove: computeTipCents() is a
+// pure deterministic function of the ride metrics the trike loop
+// produces (elapsed vs expected time, collision/hit events,
+// travelled vs routed distance). Same ride in, same tip out; the
+// fare receipt itemizes the tip so the player sees why.
 
 // ---------------------------------------------------------------- dials
 
@@ -35,8 +44,13 @@ export const JOBS_DIALS = {
   // trike fares
   fareBaseCents: 300,         // dial: flag fall
   farePerMeterCents: 1.2,     // dial: distance rate
-  fareTipChance: 0.25,        // dial: passenger tips
-  fareTipFrac: 0.20,          // dial: tip as a fraction of the fare
+  // tips emerge from the ride (CHANCE-DOCTRINE — no tip roll)
+  tipMaxFrac: 0.30,           // dial: a perfect ride tips this share of the fare
+  tipWeightFast: 1,           // dial: on-time score weight
+  tipWeightClean: 2,          // dial: collision-free score weight
+  tipWeightDirect: 1,         // dial: on-route score weight
+  tipCollisionPenalty: 0.34,  // dial: clean score lost per collision
+  tipHitPenalty: 0.50,        // dial: clean score lost per hit taken
   faresPerShift: 3,           // dial: fares that make a shift
   boardDwellSec: 3,           // dial: passenger climbing aboard
   // errands
@@ -121,6 +135,48 @@ export function depotPayoutPlaceholder(grossCents, dials = JOBS_DIALS) {
   const customer = share(dials.splitCustomer);
   const driver = share(dials.splitDriver);
   return { customer, driver, house: gross - customer - driver, is_simulated: true };
+}
+
+// ------------------------------------------------- the tip (emergent)
+
+// The tip is a pure function of the ride that actually happened.
+// metrics: { expectedSec, elapsedSec, collisions, hits, routedPx,
+// travelledPx } — expected/routed come from the routed leg; elapsed
+// and travelled are what the ride really took (the loop measures
+// the on-rails ride; the host wiring reports the player's real
+// detours, stalls, and impacts via reportRideMetrics). Three
+// scores, each 0..1, weighted by dials; the tip pool is the fare
+// times tipMaxFrac. The components are itemized so they always sum
+// to the tip paid — the rounding drift lands on the largest
+// component. No randomness anywhere in this function.
+export function computeTipCents(metrics, fareCents, dials = JOBS_DIALS) {
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  const fast = metrics.elapsedSec > 0 ? clamp01(metrics.expectedSec / metrics.elapsedSec) : 1;
+  const clean = clamp01(1
+    - (metrics.collisions || 0) * dials.tipCollisionPenalty
+    - (metrics.hits || 0) * dials.tipHitPenalty);
+  const direct = metrics.travelledPx > 0 ? clamp01(metrics.routedPx / metrics.travelledPx) : 1;
+  const wF = dials.tipWeightFast; const wC = dials.tipWeightClean; const wD = dials.tipWeightDirect;
+  const W = wF + wC + wD;
+  const pool = fareCents * dials.tipMaxFrac;
+  const raw = {
+    fast: pool * (wF * fast) / W,
+    clean: pool * (wC * clean) / W,
+    direct: pool * (wD * direct) / W,
+  };
+  const total = Math.round(raw.fast + raw.clean + raw.direct);
+  const components = { fast: Math.round(raw.fast), clean: Math.round(raw.clean), direct: Math.round(raw.direct) };
+  const drift = total - (components.fast + components.clean + components.direct);
+  if (drift !== 0) {
+    const biggest = ['fast', 'clean', 'direct'].reduce((a, b) => (raw[b] > raw[a] ? b : a));
+    components[biggest] += drift;
+  }
+  return {
+    total, components,
+    quality: r3(W > 0 ? (wF * fast + wC * clean + wD * direct) / W : 0),
+    scores: { fast: r3(fast), clean: r3(clean), direct: r3(direct) },
+  };
 }
 
 // ------------------------------------------------------------ job legs
@@ -210,6 +266,15 @@ export function createJobSystem(options = {}) {
     if (ph.route) {
       job.leg = createLeg(ph.route, ph.speed || dials.walkPxPerSec);
       job.pos = { x: job.leg.x, y: job.leg.y };
+      if (ph.ride) {
+        // Start measuring the ride the tip will be computed from.
+        job.data.currentRide = {
+          fareNumber: ph.fareRef.number,
+          expectedSec: ph.route.distancePx / (ph.speed || dials.trikePxPerSec),
+          elapsedSec: 0, collisions: 0, hits: 0, extraSec: 0, extraPx: 0,
+          routedPx: ph.route.distancePx, travelledPx: 0,
+        };
+      }
       if (job.leg.done) finishPhase(job);
     } else {
       job.leg = null; job.dwellLeft = ph.dwell || 0;
@@ -218,6 +283,18 @@ export function createJobSystem(options = {}) {
   }
   function finishPhase(job) {
     const ph = job.phases[job.phaseIdx];
+    if (ph && ph.ride && job.data.currentRide) {
+      // Freeze the ride metrics onto the fare before its onDone
+      // computes the tip from them.
+      const t = job.data.currentRide;
+      ph.fareRef.metrics = {
+        expectedSec: t.expectedSec,
+        elapsedSec: t.elapsedSec + t.extraSec,
+        collisions: t.collisions, hits: t.hits,
+        routedPx: t.routedPx, travelledPx: t.travelledPx + t.extraPx,
+      };
+      job.data.currentRide = null;
+    }
     if (ph && ph.onDone) ph.onDone(job);
     job.phaseIdx += 1;
     if (job.phaseIdx >= job.phases.length) { job.state = 'done'; return; }
@@ -299,14 +376,30 @@ export function createJobSystem(options = {}) {
       phases.push(
         { route: fare.toPickup, speed: dials.trikePxPerSec },
         { dwell: dials.boardDwellSec },
-        { route: fare.ride, speed: dials.trikePxPerSec, onDone(j) {
-          const tipCents = rng() < dials.fareTipChance ? Math.round(f.fareCents * dials.fareTipFrac) : 0;
-          const paid = f.fareCents + tipCents;
+        { route: fare.ride, speed: dials.trikePxPerSec, ride: true, fareRef: f, onDone(j) {
+          // The tip EMERGES from the measured ride (see
+          // computeTipCents) — no roll. The receipt itemizes it:
+          // fast / clean / direct cents + the metrics behind them.
+          const m = f.metrics || {
+            expectedSec: 0, elapsedSec: 0, collisions: 0, hits: 0,
+            routedPx: fare.ride.distancePx, travelledPx: fare.ride.distancePx,
+          };
+          const tip = computeTipCents(m, f.fareCents, dials);
+          const paid = f.fareCents + tip.total;
           j.character.cash += paid;
           j.data.faresDone += 1; j.data.shiftCents += paid;
           record(j, {
             source: 'trike-fare', cashHandled: paid, paidCents: paid,
-            fareCents: f.fareCents, tipCents, passenger: f.passenger,
+            fareCents: f.fareCents, tipCents: tip.total,
+            tipBreakdown: tip.components, tipScores: tip.scores, tipQuality: tip.quality,
+            rideMetrics: {
+              expectedSec: Math.round(m.expectedSec * 100) / 100,
+              elapsedSec: Math.round(m.elapsedSec * 100) / 100,
+              collisions: m.collisions, hits: m.hits,
+              routedM: Math.round((m.routedPx / dials.pixelsPerMeter) * 10) / 10,
+              travelledM: Math.round((m.travelledPx / dials.pixelsPerMeter) * 10) / 10,
+            },
+            passenger: f.passenger,
             fromName: f.pickupName, toName: f.dropName,
             distanceM: Math.round(f.rideM * 10) / 10, fareNumber: f.number,
           });
@@ -377,6 +470,23 @@ export function createJobSystem(options = {}) {
     return { ok: true, job };
   }
 
+  // Host wiring surface for ride quality: while a fare's ride leg
+  // is live, the world reports what the ride actually cost —
+  // collisions, hits taken, seconds lost (stalls, fumbles), extra
+  // px travelled off the routed line. The loop's own on-rails ride
+  // reports nothing and measures perfect; a player-driven ride
+  // reports the truth and the tip follows it. Returns the live
+  // tracker, or null when no ride is being measured.
+  function reportRideMetrics(jobId, patch = {}) {
+    const job = active.find((j) => j.id === jobId);
+    if (!job || !job.data.currentRide) return null;
+    const t = job.data.currentRide;
+    for (const key of ['collisions', 'hits', 'extraSec', 'extraPx']) {
+      if (patch[key]) t[key] += Math.max(0, patch[key]);
+    }
+    return { ...t };
+  }
+
   // ------------------------------------------------------------- pump
 
   function update(dt) {
@@ -389,6 +499,10 @@ export function createJobSystem(options = {}) {
         job.leg.advance(dt);
         job.distancePx += job.leg.coveredPx - before;
         job.pos = { x: job.leg.x, y: job.leg.y };
+        if (job.data.currentRide) {
+          job.data.currentRide.elapsedSec += dt;
+          job.data.currentRide.travelledPx = job.leg.coveredPx;
+        }
         if (job.leg.done) { events.push({ jobId: job.id, kind: job.kind, event: 'leg-done', phase: job.phaseIdx }); finishPhase(job); }
       } else if (job.dwellLeft > 0) {
         job.dwellLeft -= dt;
@@ -403,7 +517,7 @@ export function createJobSystem(options = {}) {
 
   return {
     dials, receipts, board,
-    refreshBoard, startErrand, startTrikeShift, startDepotRun, update,
+    refreshBoard, startErrand, startTrikeShift, startDepotRun, update, reportRideMetrics,
     activeJobs: () => active.filter((j) => j.state !== 'done'),
     cashHandledTotal: () => receipts.reduce((sum, r) => sum + (r.cashHandled || 0), 0),
   };

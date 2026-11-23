@@ -1261,3 +1261,31 @@ U-002 lands and the tree is worth mirroring.
     tail + close the Root re-cut list) → playtest
     session kit (docs derived strictly from the
     WO-X02 protocol).
+  - U-035 WEATHER + ROUTINE OVERRIDES DONE
+    2026-11-23 (Lane C) — rain moves the outdoor
+    population BY RULE: dealers huddle on
+    benches_south, vendors + crowd seek cover at
+    carnegie_sw, alley stops vacated with the reason
+    named, pharmacy stay-open anchors stand (applied
+    by the zone record's RULE). Population conserved:
+    bodies move, books don't (vendor stock fold
+    byte-identical). No weather input → U-028/U-031
+    behaviour byte-for-byte. tools/weather_overrides
+    61/61. Commit 1fd2fdb (incl. the v1-corners
+    header fix: playable intersection 6983,2663).
+  - U-033 UNI KIDS + BAR CROWDS DONE 2026-11-23
+    (Lane C) — the Lamplighter record: Fridays
+    23:00→01:00, two students, bar-hop, one shared
+    dialogue pool (a data property, both kids draw
+    the same group), entrance measured off map.js's
+    own projection. tools/bar_crowds_test 55/55.
+    Commit 716e2a4. v1-entities NOT edited — the
+    loop hookup is spec'd in the receipt
+    (integration).
+  - Lane C Wave 12 DISPATCHED: the ECONOMY arc —
+    U-036 economy core + merch registry (one sealed
+    transaction history across Economy + Merch;
+    street-tax rates as data, application is
+    U-039's) → U-038 blanket dynamic pricing closure
+    (incl. dealer ask_price by zone, the piece
+    U-029b didn't build).

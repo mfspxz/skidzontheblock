@@ -1448,6 +1448,27 @@ U-002 lands and the tree is worth mirroring.
     publishing: the purchase step is a named swap
     point that refuses honestly until the principal
     wires a provider.
+  - INTEGRATION ACCEPTANCES DONE 2026-11-23
+    (Lane A) — two failing-first harnesses now spec
+    the coordinator's pass to the line:
+    entities_update_test 10/12 (2 expected-red: the
+    shipped loop's clock + weather views frozen;
+    driven-state green incl. the exact 1 s cadence).
+    The call: Entities.update(dt, state) inside
+    V1.update (client/js/v1.js:114) — v1 owns the
+    state object. stale_traffic_test 7/10 (3
+    expected-red): STALE rain must scale traffic
+    like LIVE; the site is v1-entities.js
+    weatherView() lines 54–56, predicate widens to
+    LIVE || STALE. Both suites exit red BY DESIGN
+    and flip green when the wiring lands.
+    Commits c972c63 + b61720e.
+  - Lane A Wave 15 DISPATCHED: map render
+    optimization — measure map.draw's per-frame
+    composition, then cut it (culling / cached
+    static layer as the measurement justifies) under
+    a PIXEL-IDENTICAL bar (draw-output comparison
+    harness), then perf baseline v4.
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

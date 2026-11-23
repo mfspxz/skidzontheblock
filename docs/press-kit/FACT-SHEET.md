@@ -22,17 +22,24 @@ night escalates to a pre-dawn peak).
 ## The build, in numbers
 
 - Vanilla JavaScript, no framework, no build step:
-  19,128 lines of client code.
+  24,026 lines of client code.
 - The twin: OpenStreetMap compiled offline — a
   21,537 × 7,563 px world at 8 px per metre, 2,157
   building footprints, 895 real places, the six corners
   of Main & Hastings modelled as zones.
-- The offline bundle: 1,515 files, ~113 MB (mostly
-  audio and art), inventory-verified byte-for-byte
-  against the source tree.
+- The offline bundle: 1,524 files, 113,397,024 bytes
+  (~113 MB, mostly audio and art), inventory-verified
+  byte-for-byte against the source tree. Build id:
+  skidz-bundle-v3-8ae4ec15a878.
+- Frame cost, measured headless (JavaScript-side, no
+  raster): a composed play frame — population, transit,
+  weather, survival, the zone plate, all live — runs
+  1.241 ms best (1.770 ms in rain) against a 16.7 ms
+  frame budget. The map layer at Main & Hastings draws
+  in 396 canvas operations, down from 5,622.
 - Every system ships with a headless test suite; a
-  regression harness runs the set as one gate. Every
-  deliverable is Ed25519-signed into the estate's
+  regression harness runs all 63 suites as one gate.
+  Every deliverable is Ed25519-signed into the estate's
   proof-ledger manifest.
 
 ## The offline guarantee
@@ -67,8 +74,9 @@ its own organelles. In the game today: the Cute City RAG
 repeater feeding transit — labelled SIMULATED until the
 principal sets the live key, proven to flip to LIVE
 against the repeater's real contract. The governor
-service that will keep the game's books online is live;
-its client sync is in flight. Further tie-ins (the VanCan
+service that keeps the game's books online is live;
+its client sync is deployed and settling real
+transitions against it. Further tie-ins (the VanCan
 depot economics, Noter envelopes) exist as built, tested
 modules awaiting the integration pass — they are not
 claimed as in-game until they are wired.

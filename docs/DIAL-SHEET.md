@@ -790,6 +790,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "DAWN_DIALS": {"settleHour":7},
   "DAY_DIALS": {"dayStartHour":7},
   "DEPOT_DIALS": {"containerRateCents":10,"rejectReviewFrac":0.2,"splitCustomerBp":6900,"splitDriverBp":2100},
+  "DIALOGUE_UI_DIALS": {"attributionPx":9,"bottomPx":24,"dripLenMaxPx":14,"dripMax":7,"maxTextLines":3,"maxWidthPx":640,"namePx":13,"optionPx":12,"padPx":12,"rowGapPx":6,"tagPx":9,"textPx":13},
   "Dials": {"character":{"lockerSlots":4},"factions":{"actions":{"dealing":{"minus":{"amount":10,"faction":"LAW"},"plus":{"amount":10,"faction":"DEALERS"}},"inform":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"LAW"}},"outreach-work":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"OUTREACH"}},"security-shift":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"SECURITY"}}},"burn":{"factionDelta":-30,"repDelta":-10},"gates":{"audience:dealers":{"faction":"DEALERS","kind":"faction","min":50},"job:crew-work":{"faction":"DEALERS","kind":"faction","min":30},"job:dealing":{"kind":"tier","tier":"T2"},"spot:couch":{"faction":"OUTREACH","kind":"faction","min":30},"spot:squat":{"faction":"DEALERS","kind":"faction","min":10}},"lawBands":[{"aggroRadiusPx":0,"level":0,"min":20,"patrolSpeedScale":0.65,"suspicionFloor":0},{"aggroRadiusPx":150,"level":1,"min":-19,"patrolSpeedScale":0.8,"suspicionFloor":10},{"aggroRadiusPx":220,"level":2,"min":-49,"patrolSpeedScale":1,"suspicionFloor":35},{"aggroRadiusPx":300,"level":3,"min":-100,"patrolSpeedScale":1.15,"suspicionFloor":60}],"meterMax":100,"meterMin":-100,"priceBands":[{"min":50,"multiplier":0.9},{"min":20,"multiplier":1},{"min":-19,"multiplier":1.1},{"min":-100,"multiplier":1.25}]},"status":{"tiers":{"T1":{"cashHandled":250,"factionMin":null,"rep":25},"T2":{"cashHandled":1000,"factionMin":25,"rep":75},"T3":{"cashHandled":3000,"factionMin":50,"rep":200},"T4":{"cashHandled":10000,"factionMin":75,"rep":500}},"unlocks":{"T0":["errands","depot"],"T1":["trike-shifts","paper-routes"],"T2":["dealing","commissions","better-sleep-spots"],"T3":["faction-audiences","crew-jobs","box-priority"],"T4":["golden-ghost","paper-leads-box"]}}},
   "ENCOUNTER_DIALS": {"dealItem":"phone","defaultWares":["soup","coffee"],"waresByKind":{"merch-blanket":["soup","coffee","collectible","spray_can"],"native-block":["soup","coffee"],"nw-corner":["coffee","soup","collectible"]}},
   "EPISODE_DIALS": {"packageFormat":"skidz-episode/1","soldVia":"itch / the game's site"},
@@ -1020,6 +1021,50 @@ and the door wires it, the expectation returns to
 
 ---
 
+## Addendum v7 — Wave 21: DIALOGUE_UI_DIALS sheeted (2026-11-23, Lane A)
+
+U-045 (Lane C Wave 19, receipts/U-045-laneC.md)
+built the dialogue box and created DIALOGUE_UI_DIALS
+on client/js/ui.js — and, by the ZONE_UI_DIALS
+precedent, doored it in the same unit as
+`dialogueUi` (credits_test 65/65). The sheet lagged
+one registry; this addendum closes the lag. The
+registry is live-captured from the committed module
+(2b9f7a8): the snapshot above gains exactly one
+entry, DIALOGUE_UI_DIALS, and **zero** existing
+values moved — FEDERATION_DIALS included: its
+committed values (federation.js, 0d1daad) equal the
+v6 mid-flight capture exactly, so the bell stayed
+silent through its landing. The tree now carries
+**40 named registries** (41 sheeted names with
+systems `Dials`); the door carries **39 static
+entries + the live `systems` getter**. The one
+remaining door gap is unchanged and named:
+FEDERATION_DIALS, committed but not yet doored —
+its wiring under the proposed key `federation` is
+Lane C Wave 20 work, in flight. When it lands, the
+expectation returns to `[]` and the checker asserts
+full closure outright.
+
+### DIALOGUE_UI_DIALS — client/js/ui.js (U-045, Lane C)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| namePx | 13 | speaker name font size (pre-scale) |
+| textPx | 13 | line font size (pre-scale) |
+| optionPx | 12 | option row font size (pre-scale) |
+| attributionPx | 9 | OSM credit font size (pre-scale) |
+| tagPx | 9 | offline tag font size (pre-scale) |
+| padPx | 12 | box padding |
+| rowGapPx | 6 | gap between box rows |
+| bottomPx | 24 | box offset from the canvas bottom (the prompt's) |
+| maxWidthPx | 640 | widest box, px (before canvas margins) |
+| maxTextLines | 3 | the line wraps to at most this many rows |
+| dripMax | 7 | max paint drips under the top rule |
+| dripLenMaxPx | 14 | longest drip, px |
+
+---
+
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in
 receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
@@ -1038,7 +1083,10 @@ landed, ZONE_DIALS' values held, PARTY_DIALS) is
 receipted in receipts/DIALS4-laneA.md; Addendum v6
 (the PARTY closure landed, FEDERATION_DIALS sheeted
 mid-flight) is receipted in
-receipts/DIALS5-laneA.md. G4
+receipts/DIALS5-laneA.md; Addendum v7
+(DIALOGUE_UI_DIALS sheeted, door 39, the federation
+gap alone remaining) is receipted in
+receipts/DIALS6-laneA.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at
 integration.*

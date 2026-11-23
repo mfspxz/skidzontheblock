@@ -31,7 +31,16 @@
 //           FEDERATION_DIALS uncommitted, so
 //           EXPECTED_MISSING names it alone until it
 //           lands and the door wires it — the designed
-//           bell, working as designed. If the
+//           bell, working as designed. federation.js
+//           has since committed (0d1daad) with values
+//           equal to the sheeted capture, and U-045's
+//           DIALOGUE_UI_DIALS (client/js/ui.js) arrived
+//           doored by its own creating unit as
+//           `dialogueUi` (Lane C Wave 19); Lane A
+//           Wave 21 sheets it and flips the counts to
+//           tree 40 / door 39 (receipts/DIALS6-laneA.md).
+//           The gap is FEDERATION_DIALS alone, its door
+//           wiring in flight (Lane C Wave 20). If the
 //           door's owner closes or grows the gap, this
 //           test goes red until the sheet + this
 //           expectation are updated — by design.
@@ -116,7 +125,7 @@ for (const full of walk(jsRoot)) {
   if (names.length) treeByFile.set(path.relative(repoRoot, full), names);
 }
 const treeNames = [...treeByFile.values()].flat().sort();
-check('tree enumeration finds the 39 named registries', treeNames.length === 39, `${treeNames.length} found`);
+check('tree enumeration finds the 40 named registries', treeNames.length === 40, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -163,7 +172,7 @@ check("door carries the live 'systems' getter", 'systems' in DIAL_REGISTRIES);
 const doorValues = new Set(
   Object.entries(DIAL_REGISTRIES).filter(([k]) => k !== 'systems').map(([, v]) => v),
 );
-check('door has 38 static entries + systems', doorValues.size === 38, `${doorValues.size} static`);
+check('door has 39 static entries + systems', doorValues.size === 39, `${doorValues.size} static`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
 // The DOOR3+PARTY gap is CLOSED (Lane A Wave 19,
 // receipts/DIALS5-laneA.md): the 13 Addendum v2/v3
@@ -176,14 +185,21 @@ const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(li
 // d4d6ab0) was wired as 'party' in Lane C Wave 17
 // (receipts/DOOR4-laneC.md, bc8e47f) — for that whole
 // set this check is the pure closure assertion, and it
-// passes. The one remaining gap is new and named
+// passes. DIALOGUE_UI_DIALS (ui.js, U-045) arrived
+// doored by its creating unit as 'dialogueUi' (Lane C
+// Wave 19) and is sheeted in Lane A Wave 21
+// (receipts/DIALS6-laneA.md) — no gap ever opened for
+// it at the door. The one remaining gap is named
 // here: FEDERATION_DIALS, whose module
-// (systems/federation.js, WO-402) is still uncommitted
-// Lane B work — proposed door key 'federation'. When
-// it lands, this list returns to [].
+// (systems/federation.js, WO-402) has committed
+// (0d1daad) with values equal to the sheeted capture;
+// its door wiring under the proposed key 'federation'
+// is Lane C Wave 20 work, in flight. When it lands,
+// this list returns to [] and the assertion below is
+// the full-closure assertion outright.
 const EXPECTED_MISSING = ['FEDERATION_DIALS'];
 check(
-  'door gap is exactly the one named in-flight registry (FEDERATION_DIALS, WO-402; the Addendum v2/v3 13 + MERCH_DIALS + EPISODE_DIALS + ZONE_DIALS + PARTY_DIALS are wired)',
+  'door gap is exactly the one named registry awaiting its door wiring (FEDERATION_DIALS, WO-402, module committed 0d1daad; the Addendum v2/v3 13 + MERCH_DIALS + EPISODE_DIALS + ZONE_DIALS + PARTY_DIALS + DIALOGUE_UI_DIALS are wired)',
   JSON.stringify(missing) === JSON.stringify(EXPECTED_MISSING),
   `missing=${missing.join(', ')}`,
 );

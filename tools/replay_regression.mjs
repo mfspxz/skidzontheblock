@@ -291,6 +291,12 @@ console.log('\nsuite manifest');
 // F2 reset): appearance + lighting + night_loop_space
 // + respawn_body listed, 103 suites. Receipt:
 // receipts/REGRESSION-REFRESH6.md.
+// REGRESSION-REFRESH7 (Finish Lane, 2026-11-23):
+// integration_closure_test (S6a's closure proof) has
+// committed since Refresh 6 — the suite Refresh 6's
+// guard named as it landed mid-run — and is listed
+// now: 104 suites. Receipt:
+// receipts/REGRESSION-REFRESH7.md.
 const SUITES = [
   'boot_test.mjs',
   'appearance_test.mjs',
@@ -327,6 +333,7 @@ const SUITES = [
   'gap_fixes_test.mjs',
   'hauntings_curated_test.mjs',
   'identity_recovery_test.mjs',
+  'integration_closure_test.mjs',
   'jobs2_test.mjs',
   'jobs_test.mjs',
   'lighting_test.mjs',

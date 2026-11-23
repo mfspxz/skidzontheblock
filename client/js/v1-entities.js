@@ -2,6 +2,11 @@ import { Map } from './map.js';
 import { Player } from './player.js';
 import { AudioSFX } from './audio.js';
 import { createWeatherClient, updateWeather, survivalEffects, vancouverNow } from './weather.js';
+import { createZoneSpawner, dealBarCrowds, dialogueGroupFor } from './npc.js';
+import { zoneAtAll } from './v1-corners.js';
+import { createEncounterRunner } from './minigames.js';
+import { createNpcExchange } from './npc-exchange.js';
+import { Factions } from './systems/factions.js';
 
 const RIDE_SPECS = [
   ['wheelchair', 'Wheelchair', 32], ['electric-wheelchair', 'Electric wheelchair', 64],
@@ -43,6 +48,139 @@ let weatherClient = createWeatherClient();
 let weather = weatherView();
 let clock = { hour: 12, minute: 0, weekday: 1, text: '12:00', rush: false };
 let clockTimer = 0;
+// INTEGRATION (Stream 2, U-028/U-033/U-035): the dealt
+// population in the loop. The spawner (cast + identities,
+// derived zones included) syncs against the zone under the
+// player's feet; bar crowds deal from the same clock. The
+// governor is read lazily off the game object — Stream 1
+// boots it in main.js — and the surfaces rebuild when it
+// appears or changes. No governor → neutral meters, exactly
+// the shipped behaviour.
+let spawner = null;
+let spawnerGovernor = undefined;
+let encounterRunner = null;
+let population = [];
+let barCrowdBodies = [];
+// WO-006 patrol pressure, blended into updatePolice. The
+// no-governor record is the identity blend (floor 0, scale
+// 1, the shipped 150 px observe distance).
+let patrolPressureNow = { level: 1, suspicionFloor: 0, patrolSpeedScale: 1, aggroRadiusPx: 150, law: null, source: 'no-governor' };
+
+function liveGovernor() {
+  return context?.game?.governor || null;
+}
+
+function ensurePopulationSurfaces() {
+  const gov = liveGovernor();
+  if (spawner && gov === spawnerGovernor) return;
+  spawnerGovernor = gov;
+  spawner = createZoneSpawner({ governor: gov, routines: true });
+  encounterRunner = createEncounterRunner({
+    governor: gov,
+    // npc-exchange refuses to exist without a governor —
+    // without one, talk encounters report 'no-exchange'
+    // through the runner, named, per the U-029 receipt.
+    exchange: gov ? createNpcExchange({ governor: gov }) : null,
+  });
+}
+
+function updatePopulation() {
+  ensurePopulationSurfaces();
+  const gov = spawnerGovernor;
+  patrolPressureNow = gov
+    ? { ...Factions.patrolPressure(gov), source: 'governor' }
+    : { level: 1, suspicionFloor: 0, patrolSpeedScale: 1, aggroRadiusPx: 150, law: null, source: 'no-governor' };
+  const zone = zoneAtAll(Player.x, Player.y);
+  const minuteOfDay = clock.hour * 60 + clock.minute;
+  // Weather overrides ride the sync input (U-035): the
+  // survivalEffects surface is one of weatherStateOf's
+  // three honest shapes.
+  const { active } = spawner.sync({
+    zone, hour: clock.hour, minuteOfDay, weather: weather.effects,
+  });
+  population = active;
+  barCrowdBodies = dealBarCrowds({ weekday: clock.weekday, minuteOfDay });
+}
+
+function populationBodies() {
+  const crowds = barCrowdBodies.map((body, index) => ({
+    ...body,
+    id: body.id || `bar-crowd-${index}`,
+    type: body.type || body.role,
+    zoneId: null,
+    populationSource: 'bar-crowd',
+  }));
+  return [...population, ...crowds];
+}
+
+function populationPrompt(body) {
+  if (!body) return '';
+  if (body.populationSource === 'bar-crowd') return `E talk to ${body.name || 'the uni kids'}`;
+  ensurePopulationSurfaces();
+  const kind = encounterRunner.encounterKindFor(body);
+  if (kind === 'buy') return `E buy from ${body.name}`;
+  if (kind === 'negotiate') return `E negotiate with ${body.name}`;
+  return `E talk to ${body.name}`;
+}
+
+// The interact path for spawner bodies (U-029): the
+// encounter runner decides the scene from the cast row;
+// outcomes surface through the jam context. take:true
+// closes a negotiated deal — the confirm surface that
+// passes it is the host's (Stream 1 / UI); the default
+// interact quotes only, per the runner's own law.
+function encounterInteract(body, opts = {}) {
+  if (body.populationSource === 'bar-crowd') {
+    const group = dialogueGroupFor(body.dialogueTag);
+    const lines = group ? group.resolvedLines : [];
+    if (lines.length) {
+      const line = lines[Math.floor(context.getState().time / 5) % lines.length];
+      context.showDialogue(body.name || 'UNI KIDS', line.text, null, 1);
+    } else {
+      context.notify('The uni kids are mid-sentence with each other.');
+    }
+    return { kind: 'talk', outcome: 'bar-crowd', npcName: body.name || null, line: null };
+  }
+  ensurePopulationSurfaces();
+  const result = encounterRunner.interact(body, { hour: clock.hour, take: opts.take === true });
+  if (result.line && result.line.text) {
+    context.showDialogue(body.name, result.line.text, null, 1);
+  } else if (result.outcome === 'bought' || result.outcome === 'deal-closed') {
+    context.notify(`${body.name}: ${result.itemId} — $${result.price}. Done.`);
+    AudioSFX.play('cash');
+  } else if (result.kind === 'buy' || result.kind === 'negotiate') {
+    const tail = result.because && result.because.length ? result.because[result.because.length - 1] : 'no sale';
+    context.notify(`${body.name}: ${tail}`);
+  } else if (result.because && result.because.length) {
+    context.notify(result.because[result.because.length - 1]);
+  }
+  return result;
+}
+
+const POPULATION_COLORS = {
+  vendor: '#ff941f', dealer: '#e927a9', outreach: '#28d6dc',
+  security: '#f5e84a', law: '#aeb6b3', regular: '#77717b', student: '#d9a066',
+};
+
+// New per-frame draw, wired by the integration pass and
+// measured (PERF5 caution): simple glyphs for the dealt
+// population only — Entities.draw/drawOverlay remain
+// uncalled, as shipped.
+function drawPopulation(ctx) {
+  for (const body of population) drawPopulationBody(ctx, body);
+  for (const body of barCrowdBodies) drawPopulationBody(ctx, body);
+}
+
+function drawPopulationBody(ctx, body) {
+  const color = POPULATION_COLORS[body.type] || POPULATION_COLORS[body.role] || '#77717b';
+  ctx.fillStyle = 'rgba(0,0,0,0.3)';
+  ctx.fillRect(body.x - 9, body.y + 8, 18, 4);
+  ctx.fillStyle = color;
+  ctx.fillRect(body.x - 7, body.y - 6, 14, 16);
+  ctx.fillStyle = '#d9a066';
+  ctx.fillRect(body.x - 6, body.y - 14, 12, 9);
+  if (body.name) label(ctx, String(body.name).toUpperCase(), body.x, body.y - 20, color);
+}
 
 function weatherView() {
   const fx = survivalEffects(weatherClient);
@@ -209,6 +347,7 @@ function update(dt, state) {
   }
   // weather.js throttles itself by its refreshMs dial (10-min floor).
   syncWeather();
+  updatePopulation();
   updateTraffic(dt, state);
   updateServices(dt, state);
   updatePeople(dt, state);
@@ -297,9 +436,13 @@ function updateServices(dt, state) {
 }
 
 function updatePolice(vehicle, dt, state) {
-  if (state.suspicion > 60) {
+  // WO-006 blend: the LAW band's floor, speed scale and
+  // aggro radius compose with moment-to-moment suspicion.
+  // No governor → the identity blend, shipped behaviour.
+  const effSuspicion = Math.max(state.suspicion, patrolPressureNow.suspicionFloor);
+  if (effSuspicion > 60) {
     vehicle.state = 'pack';
-    moveToward(vehicle, Player, vehicle.speed, dt);
+    moveToward(vehicle, Player, vehicle.speed * patrolPressureNow.patrolSpeedScale, dt);
     if (distance(vehicle, Player) < 28) {
       context.changeCash(-Math.min(15, context.getState().cash));
       state.suspicion = 0;
@@ -310,13 +453,13 @@ function updatePolice(vehicle, dt, state) {
     }
     return;
   }
-  if (state.suspicion > 10) {
-    if (distance(vehicle, Player) > 150) moveToward(vehicle, Player, vehicle.speed * 0.65, dt);
+  if (effSuspicion > 10) {
+    if (distance(vehicle, Player) > patrolPressureNow.aggroRadiusPx) moveToward(vehicle, Player, vehicle.speed * 0.65 * patrolPressureNow.patrolSpeedScale, dt);
     else vehicle.state = 'observe';
     return;
   }
   vehicle.state = 'patrol';
-  patrol(vehicle, dt, 0.65);
+  patrol(vehicle, dt, 0.65 * patrolPressureNow.patrolSpeedScale);
 }
 
 function updateMedical(vehicle, dt, state) {
@@ -660,7 +803,12 @@ function drawOverlay(ctx) {
 }
 
 function getDebug() {
-  return { rides, serviceVehicles, traffic, people, weather, clock, weatherClient };
+  return {
+    rides, serviceVehicles, traffic, people, weather, clock, weatherClient,
+    population, barCrowds: barCrowdBodies, patrol: patrolPressureNow,
+    zoneNow: zoneAtAll(Player.x, Player.y)?.id ?? null,
+    encounterLedger: encounterRunner ? encounterRunner.ledger : [],
+  };
 }
 
-export const Entities = { init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug };
+export const Entities = { init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug, populationBodies, populationPrompt, encounterInteract, drawPopulation };

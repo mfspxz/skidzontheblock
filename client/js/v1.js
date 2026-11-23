@@ -146,6 +146,7 @@ function currentPrompt() {
     const extra = target.ref.id === 'mira' ? ' · Space buy soup/sell phone' : '';
     return `E talk to ${target.ref.name}${extra}`;
   }
+  if (target.type === 'population') return Entities.populationPrompt(target.ref);
   if (target.type === 'ball') return 'E pick up orange ball · Space throw';
   if (target.type === 'dog') return `E greet Brisket · trust ${state.dogTrust}`;
   if (target.type === 'bike') return state.mounted ? 'E dismount bicycle' : 'E mount bicycle · faster travel';
@@ -160,6 +161,11 @@ function nearestTarget() {
   if (state.mounted) return { type: 'bike', ref: bike, distance: 0 };
   const targets = [];
   for (const npc of npcs) targets.push({ type: 'npc', ref: npc, distance: distance(Player, npc) });
+  // INTEGRATION (Stream 2, U-028/U-033): the dealt population
+  // — spawner bodies for the player's zone plus bar crowds —
+  // stands in the same target space; interact routes them
+  // through the encounter runner.
+  for (const body of Entities.populationBodies()) targets.push({ type: 'population', ref: body, distance: distance(Player, body) });
   if (ball.mode === 'ground') targets.push({ type: 'ball', ref: ball, distance: distance(Player, ball) });
   targets.push({ type: 'dog', ref: dog, distance: distance(Player, dog) });
   targets.push({ type: 'bike', ref: bike, distance: distance(Player, bike) });
@@ -176,6 +182,7 @@ function interact(game) {
     return;
   }
   if (target.type === 'npc') return talk(target.ref);
+  if (target.type === 'population') return Entities.encounterInteract(target.ref);
   if (target.type === 'ball') {
     state.hasBall = true;
     ball.mode = 'held';
@@ -474,6 +481,7 @@ function draw(ctx, camera) {
     ctx.fillText(dig.dug ? '·' : 'X', dig.x - 4, dig.y + 5);
   }
   for (const npc of npcs) drawPerson(ctx, npc);
+  Entities.drawPopulation(ctx);
   drawRival(ctx);
   drawBike(ctx);
   drawDog(ctx);

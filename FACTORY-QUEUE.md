@@ -22,13 +22,17 @@ QUEUED / RUNNING / BLOCKED(missing input named) / DONE(receipt)
   Provenance: data/PROVENANCE.md.
 
 - U-002 IMPORT KIMI SOURCE
-  Merge east-van-web + Godot scaffold from the Windows
-  machine into client/ as the working baseline; keep its
-  test suite runnable.
-  BLOCKED: source is on Zack's E14 (C:\Users\user\east-van-web,
-  Desktop\east-van-itch.zip). Missing input = the upload
-  (Drive or chat). Blocks only the client-baseline units;
-  data units (U-003/U-004/U-005) proceed without it.
+  U-002a DONE 2026-11-23 — the jam-era East Van build landed
+  (upload east-van-itch-7b30d83b.zip, sha256 7b30d83b…, 36
+  files) and is imported as client/ with provenance +
+  stub inventory in client/IMPORT.md. All 19 JS files pass
+  node --check. This is the playable baseline.
+  U-002b OPEN — the V1 folder state (v1.js, v1-entities.js,
+  v1-spray.js, voice clips, expanded map) is still on the
+  E14; the skidz-v1-itch.zip upload was an empty 22-byte
+  archive. Missing input = a fresh zip of the east-van-web
+  FOLDER. Blocks only the V1-merge; production planning
+  and data units proceed without it.
 
 - U-003 WORLD COMPILER (spec WO-001 second half)
   Project the U-001 extract to the 8 px/m grid; emit tiles,

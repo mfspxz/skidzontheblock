@@ -1,0 +1,267 @@
+// Unifies keyboard and touch input behind the Input contract.
+
+const MOVEMENT_KEYS = {
+  KeyW: { x: 0, y: -1 },
+  ArrowUp: { x: 0, y: -1 },
+  w: { x: 0, y: -1 },
+  W: { x: 0, y: -1 },
+  KeyS: { x: 0, y: 1 },
+  ArrowDown: { x: 0, y: 1 },
+  s: { x: 0, y: 1 },
+  S: { x: 0, y: 1 },
+  KeyA: { x: -1, y: 0 },
+  ArrowLeft: { x: -1, y: 0 },
+  a: { x: -1, y: 0 },
+  A: { x: -1, y: 0 },
+  KeyD: { x: 1, y: 0 },
+  ArrowRight: { x: 1, y: 0 },
+  d: { x: 1, y: 0 },
+  D: { x: 1, y: 0 }
+};
+
+const ACTION_KEYS = {
+  KeyE: 'interact',
+  e: 'interact',
+  E: 'interact',
+  Space: 'action',
+  ' ': 'action',
+  Spacebar: 'action',
+  KeyJ: 'journal',
+  j: 'journal',
+  J: 'journal',
+  KeyM: 'mute',
+  m: 'mute',
+  M: 'mute'
+};
+
+const ACTION_NAMES = ['interact', 'action', 'journal', 'mute'];
+const JOYSTICK_DEADZONE = 0.15;
+const movementKeys = new Set();
+const actionSources = new Map(ACTION_NAMES.map(name => [name, new Set()]));
+const pendingPresses = new Map(ACTION_NAMES.map(name => [name, 0]));
+const actionPointers = new Map();
+const touchMove = { x: 0, y: 0 };
+const joystickZone = document.getElementById('joystick-zone');
+const joystick = document.getElementById('joystick');
+const joystickKnob = document.getElementById('joystick-knob');
+let joystickPointer = null;
+let actionHeldSince = null;
+
+function now() {
+  return typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now();
+}
+
+function keyFor(event) {
+  return event.code && event.code !== 'Unidentified' ? event.code : event.key;
+}
+
+function isTypingTarget(target) {
+  return Boolean(target && (
+    target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
+  ));
+}
+
+function pressAction(name, source) {
+  const sources = actionSources.get(name);
+  if (!sources || sources.has(source)) return;
+
+  const wasInactive = sources.size === 0;
+  sources.add(source);
+  if (!wasInactive) return;
+
+  pendingPresses.set(name, pendingPresses.get(name) + 1);
+  if (name === 'action') actionHeldSince = now();
+}
+
+function releaseAction(name, source) {
+  const sources = actionSources.get(name);
+  if (!sources) return;
+
+  sources.delete(source);
+  if (name === 'action' && sources.size === 0) actionHeldSince = null;
+}
+
+function onKeyDown(event) {
+  const key = keyFor(event);
+  const movement = MOVEMENT_KEYS[key];
+  const action = ACTION_KEYS[key];
+  if (!movement && !action) return;
+  if (isTypingTarget(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
+
+  event.preventDefault();
+  if (movement) movementKeys.add(key);
+  else pressAction(action, `keyboard:${key}`);
+}
+
+function onKeyUp(event) {
+  const key = keyFor(event);
+  const movement = MOVEMENT_KEYS[key];
+  const action = ACTION_KEYS[key];
+  if (!movement && !action) return;
+  if (!isTypingTarget(event.target)) event.preventDefault();
+
+  if (movement) movementKeys.delete(key);
+  else releaseAction(action, `keyboard:${key}`);
+}
+
+function capturePointer(element, pointerId) {
+  try {
+    element.setPointerCapture(pointerId);
+  } catch {}
+}
+
+function releasePointerCapture(element, pointerId) {
+  try {
+    if (element.hasPointerCapture(pointerId)) element.releasePointerCapture(pointerId);
+  } catch {}
+}
+
+function updateJoystick(event) {
+  const bounds = joystick.getBoundingClientRect();
+  const radius = Math.min(bounds.width, bounds.height) / 2;
+  if (radius <= 0) return;
+
+  const dx = event.clientX - (bounds.left + bounds.width / 2);
+  const dy = event.clientY - (bounds.top + bounds.height / 2);
+  const distance = Math.hypot(dx, dy);
+  const clampScale = distance > radius ? radius / distance : 1;
+  const clampedX = dx * clampScale;
+  const clampedY = dy * clampScale;
+  const rawX = clampedX / radius;
+  const rawY = clampedY / radius;
+  const magnitude = Math.hypot(rawX, rawY);
+  const travel = Math.max(0, (joystick.clientWidth - joystickKnob.offsetWidth) / 2);
+
+  joystickKnob.style.transform = `translate(${rawX * travel}px, ${rawY * travel}px)`;
+
+  if (magnitude < JOYSTICK_DEADZONE) {
+    touchMove.x = 0;
+    touchMove.y = 0;
+    return;
+  }
+
+  const scaledMagnitude = (magnitude - JOYSTICK_DEADZONE) / (1 - JOYSTICK_DEADZONE);
+  touchMove.x = rawX / magnitude * scaledMagnitude;
+  touchMove.y = rawY / magnitude * scaledMagnitude;
+}
+
+function resetJoystick(pointerId = joystickPointer, shouldReleaseCapture = true) {
+  if (pointerId === null || pointerId !== joystickPointer) return;
+
+  joystickPointer = null;
+  touchMove.x = 0;
+  touchMove.y = 0;
+  joystickKnob.style.transform = '';
+  if (shouldReleaseCapture) releasePointerCapture(joystickZone, pointerId);
+}
+
+function releaseActionPointer(pointerId, shouldReleaseCapture = true) {
+  const pointer = actionPointers.get(pointerId);
+  if (!pointer) return;
+
+  actionPointers.delete(pointerId);
+  releaseAction(pointer.action, pointer.source);
+  if (shouldReleaseCapture) releasePointerCapture(pointer.element, pointerId);
+}
+
+function onPointerEnd(event) {
+  resetJoystick(event.pointerId);
+  releaseActionPointer(event.pointerId);
+}
+
+function resetAll() {
+  movementKeys.clear();
+  resetJoystick();
+  for (const pointerId of [...actionPointers.keys()]) releaseActionPointer(pointerId);
+  for (const sources of actionSources.values()) sources.clear();
+  for (const name of ACTION_NAMES) pendingPresses.set(name, 0);
+  actionHeldSince = null;
+}
+
+function getMoveVector() {
+  let x = touchMove.x;
+  let y = touchMove.y;
+
+  for (const key of movementKeys) {
+    x += MOVEMENT_KEYS[key].x;
+    y += MOVEMENT_KEYS[key].y;
+  }
+
+  const magnitude = Math.hypot(x, y);
+  if (magnitude > 1) {
+    x /= magnitude;
+    y /= magnitude;
+  }
+
+  return { x, y };
+}
+
+function isPressed(name) {
+  const count = pendingPresses.get(name) || 0;
+  if (count === 0) return false;
+
+  pendingPresses.set(name, count - 1);
+  return true;
+}
+
+function getHoldTime() {
+  return actionHeldSince === null ? 0 : Math.max(0, (now() - actionHeldSince) / 1000);
+}
+
+window.addEventListener('keydown', onKeyDown);
+window.addEventListener('keyup', onKeyUp);
+window.addEventListener('pointerup', onPointerEnd);
+window.addEventListener('pointercancel', onPointerEnd);
+window.addEventListener('blur', resetAll);
+window.addEventListener('pagehide', resetAll);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) resetAll();
+});
+
+if (joystickZone && joystick && joystickKnob) {
+  joystickZone.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    event.preventDefault();
+    if (joystickPointer !== null) return;
+
+    joystickPointer = event.pointerId;
+    capturePointer(joystickZone, joystickPointer);
+    updateJoystick(event);
+  });
+
+  joystickZone.addEventListener('pointermove', event => {
+    if (event.pointerId !== joystickPointer) return;
+    event.preventDefault();
+    updateJoystick(event);
+  });
+
+  joystickZone.addEventListener('lostpointercapture', event => {
+    resetJoystick(event.pointerId, false);
+  });
+}
+
+for (const button of document.querySelectorAll('[data-action]')) {
+  const action = button.dataset.action;
+  if (!actionSources.has(action)) continue;
+
+  button.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    event.preventDefault();
+    if (actionPointers.has(event.pointerId)) return;
+
+    const source = `pointer:${event.pointerId}`;
+    actionPointers.set(event.pointerId, { action, element: button, source });
+    capturePointer(button, event.pointerId);
+    pressAction(action, source);
+  });
+
+  button.addEventListener('lostpointercapture', event => {
+    releaseActionPointer(event.pointerId, false);
+  });
+}
+
+const Input = { getMoveVector, isPressed, getHoldTime };
+
+export { Input };

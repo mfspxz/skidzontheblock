@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#171426"/><stop offset="1" stop-color="#35145D"/></linearGradient>
+    <linearGradient id="wet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#252139"/><stop offset="1" stop-color="#10101d"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#574058"/><stop offset="1" stop-color="#292234"/></linearGradient>
+    <linearGradient id="reflect" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E927A9" stop-opacity=".65"/><stop offset="1" stop-color="#E927A9" stop-opacity="0"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <g stroke="#171426" stroke-width="4" stroke-linejoin="round">
+    <path d="M0 43L99 18 201 40V224H0Z" fill="#242334"/>
+    <path d="M202 61L305 36 396 57V218H202Z" fill="#30283e"/>
+    <path d="M413 34L541 10 640 37V224H413Z" fill="#252b3b"/>
+    <path d="M24 84L198 66V229H24Z" fill="url(#wall)"/>
+    <path d="M198 66L226 82V217L198 229Z" fill="#28202e"/>
+    <path d="M24 84L52 67 198 66 174 83Z" fill="#77717B"/>
+    <path d="M249 101L393 83V224H249Z" fill="#45354a"/>
+    <path d="M393 83L418 97V218L393 224Z" fill="#271f31"/>
+    <path d="M443 69L617 53V226H443Z" fill="#3b3547"/>
+    <path d="M617 53L640 67V221L617 226Z" fill="#202333"/>
+  </g>
+  <g fill="#182b38" stroke="#171426" stroke-width="3">
+    <path d="M43 105H80V132H43ZM102 99H139V126H102ZM153 94H181V120H153ZM266 111H299V137H266ZM318 104H353V132H318ZM462 86H499V116H462ZM521 79H557V110H521ZM578 74H607V103H578Z"/>
+  </g>
+  <g fill="#28D6DC" opacity=".45"><path d="M49 109H60V126H49ZM108 103H119V120H108ZM272 115H283V131H272ZM468 90H480V110H468ZM527 83H539V104H527Z"/></g>
+  <g filter="url(#glow)" font-family="monospace" font-weight="bold" text-anchor="middle">
+    <rect x="55" y="142" width="117" height="30" rx="3" fill="#E927A9"/><text x="113" y="164" fill="#ffe9f5" font-size="20">HOTEL</text>
+    <rect x="271" y="144" width="98" height="28" rx="3" fill="#28D6DC"/><text x="320" y="164" fill="#171426" font-size="16">PHARMACY</text>
+    <rect x="487" y="126" width="96" height="31" rx="3" fill="#FF941F"/><text x="535" y="148" fill="#35145D" font-size="19">BODEGA</text>
+  </g>
+  <g stroke="#171426" stroke-width="4"><path d="M48 185H177V226H48Z" fill="#233b47"/><path d="M275 181H369V224H275Z" fill="#243747"/><path d="M474 169H594V226H474Z" fill="#283c49"/></g>
+  <g fill="#F5E84A" opacity=".65"><path d="M59 191H83V217H59ZM102 191H126V217H102ZM289 188H313V216H289ZM489 178H518V215H489Z"/></g>
+  <path d="M0 229L640 218V360H0Z" fill="url(#wet)"/>
+  <path d="M0 229L640 218V246L0 266Z" fill="#77717B"/>
+  <path d="M0 246L640 229" fill="none" stroke="#d2bcc8" stroke-width="3"/>
+  <g filter="url(#blur)"><path d="M73 244L151 239 181 360H38Z" fill="url(#reflect)"/><path d="M274 238L350 235 390 360H257Z" fill="#28D6DC" opacity=".16"/><path d="M484 234L576 229 622 360H473Z" fill="#FF941F" opacity=".18"/></g>
+  <g fill="#d9cfad" opacity=".55"><path d="M215 286L271 282 281 289 222 293ZM236 308L301 303 313 311 245 316ZM263 334L336 327 351 337 275 344Z"/></g>
+  <g stroke="#171426" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 183V254M16 185H70V244" fill="none" stroke="#52634B" stroke-width="6"/>
+    <path d="M9 194L22 182 33 195 20 208Z" fill="#F5E84A" filter="url(#glow)"/>
+    <path d="M399 177V245M399 181H435V196H399" fill="none" stroke="#77717B" stroke-width="5"/>
+    <path d="M405 185H429" stroke="#28D6DC" stroke-width="4"/>
+    <path d="M194 216L218 211 229 239 199 243Z" fill="#52634B"/>
+    <path d="M199 215L201 192 213 189 219 212" fill="#35145D"/>
+    <path d="M203 189Q208 173 216 190" fill="#c58a72"/>
+    <path d="M420 219L434 215 443 239 422 242Z" fill="#E927A9"/>
+    <path d="M423 216L425 197 435 196 439 217" fill="#35145D"/>
+    <circle cx="431" cy="190" r="8" fill="#c58a72"/>
+    <path d="M86 225L139 222V231L86 234Z" fill="#9b6949"/>
+    <path d="M92 233V245M133 231V242" fill="none"/>
+    <path d="M590 206L622 202V238L594 241Z" fill="#27647a"/>
+    <path d="M596 213L615 210M597 220L616 217" stroke="#28D6DC"/>
+  </g>
+  <g stroke="#a8dbe0" stroke-width="1" opacity=".25"><path d="M36 5L21 45M95 0L79 45M167 12L151 59M232 0L216 48M309 9L293 56M382 0L366 46M451 10L435 57M528 0L512 48M601 7L585 54M63 266L48 307M184 254L169 299M404 266L389 310M608 247L593 292"/></g>
+  <g font-family="monospace" font-size="9" fill="#c8b8c8"><text x="31" y="257">MAIN ST</text><text x="546" y="249">E HASTINGS ST</text><text x="401" y="207">R5 · 16 · 20</text></g>
+</svg>

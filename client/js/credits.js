@@ -94,9 +94,9 @@ export const CREDITS_WALL = [
   { kind: 'contributor', name: 'Kimi', role: 'the jam build and the east-van production baseline' },
   { kind: 'contributor', name: 'The factory lanes (A · B · C · D)', role: 'builders of record, one receipt per unit' },
   // organelles — the estate, running the game (RFC-002)
-  { kind: 'organelle', artifact: 'client/js/stain.js', name: 'stain', role: 'death, the locker, first hauntings (WO-010, U-014)', sha256: 'a7544ef551d90d650fcefe8cfd5230337f34258c8ca0479cc9911382614598c2' },
+  { kind: 'organelle', artifact: 'client/js/stain.js', name: 'stain', role: 'death, the locker, first hauntings (WO-010, U-014)', sha256: '8a7a8b6c91b30709a5bcabf619a4cf827fb34e2b2ce9059000e127795f2a0690' },
   { kind: 'organelle', artifact: 'client/js/replay.js', name: 'replay', role: 'hash-sealed input logs; your last 30 seconds (WO-010)', sha256: '1c35d06e6ddc9cc49aaa7cd63ddbb37c6a940e51c9c17c1ae02723d5a4a98ab7' },
-  { kind: 'organelle', artifact: 'client/js/sleep.js', name: 'sleep', role: 'sleep spots, scripted diggers, the night sim (WO-009)', sha256: 'd5de5bcd53de6dc6770a355689a861a2c9be2b149d98cdd2866df4dc65d55a55' },
+  { kind: 'organelle', artifact: 'client/js/sleep.js', name: 'sleep', role: 'sleep spots, scripted diggers, the night sim (WO-009)', sha256: '605444d250166c76ed3755d9e633f6d26b11feaf378dfc9f8248b925de5aef57' },
   { kind: 'organelle', artifact: 'client/js/buff.js', name: 'buff', role: 'the dawn buff crew and the life of pieces (U-013)', sha256: 'a840631951b4f2ba93116703b91a13d46b4031f6ccee777bbf0ad5d4eaa5be9e' },
   { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010)', sha256: 'f36a8666ac000c3f51f209f87adf8253214ea5de1609787950f38e681bc04d88' },
   { kind: 'organelle', artifact: 'client/js/weather.js', name: 'weather', role: 'real Vancouver weather and the world clock (WO-004)', sha256: '7da87729e48543b4f2c885b4f727dab11dbcbb5d5e18e323d312d9cf90ea4fbb' },

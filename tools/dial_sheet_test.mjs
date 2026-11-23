@@ -51,6 +51,18 @@
 //           If a future module grows a new registry,
 //           this test goes red until the sheet + door
 //           + this expectation are updated — by design.
+//           The closure wave grew it again: WITNESS_DIALS
+//           + STEALTH_DIALS arrived doored by their
+//           creating unit (Closure G), and four closure
+//           registries landed undoored (DEALING_DIALS,
+//           HEAT_DIALS, LIGHTING_DIALS, QUEST_DIALS —
+//           named by MANIFEST REFRESH 5). S6b's DIALS8
+//           pass doors the four, re-captures the snapshot
+//           over all 47 names (the moved JOBS_DIALS /
+//           SURVIVAL_DIALS values included), and flips
+//           the counts to tree 46 / door 46 with the gap
+//           expectation still [] (receipts/S6B-FIXES.md,
+//           Addendum v10).
 // PERF_DIALS lives in tools/perf_probe.mjs (a harness registry)
 // and is sheeted but out of this test's tree scope.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -132,7 +144,7 @@ for (const full of walk(jsRoot)) {
   if (names.length) treeByFile.set(path.relative(repoRoot, full), names);
 }
 const treeNames = [...treeByFile.values()].flat().sort();
-check('tree enumeration finds the 40 named registries', treeNames.length === 40, `${treeNames.length} found`);
+check('tree enumeration finds the 46 named registries', treeNames.length === 46, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -179,7 +191,7 @@ check("door carries the live 'systems' getter", 'systems' in DIAL_REGISTRIES);
 const doorValues = new Set(
   Object.entries(DIAL_REGISTRIES).filter(([k]) => k !== 'systems').map(([, v]) => v),
 );
-check('door has 40 static entries + systems', doorValues.size === 40, `${doorValues.size} static`);
+check('door has 46 static entries + systems', doorValues.size === 46, `${doorValues.size} static`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
 // The DOOR3+PARTY gap is CLOSED (Lane A Wave 19,
 // receipts/DIALS5-laneA.md): the 13 Addendum v2/v3

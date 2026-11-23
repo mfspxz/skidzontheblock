@@ -2112,6 +2112,21 @@ U-002 lands and the tree is worth mirroring.
     checker asserts closure outright (Addendum
     v8). A future registry reopens the gap by
     name — the bell, by design.
+  - S5 DONE 2026-11-23 (coordinator-verified
+    dialogue_box_loop 24/24): the U-045 dialogue
+    box is host-driven in the shipped loop —
+    conversations render in the box (faction-
+    resolved line, options, OSM attribution,
+    OFFLINE — LOCAL WORDS label from the weather
+    client's real mode), choices route to
+    Entities.dialogueChoose, pack re-run 10/10.
+    Named seam: on a terminal node the box
+    clears on ENDED without painting the last
+    line (the line still shows via the jam
+    prompt; pinned in the suite). The vouch
+    effect still has no consumer — named.
+  - Wave 25 Lane A DISPATCHED: bundle v6 (S5's
+    tree) + play-host swap + itch zip v6.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

@@ -1652,6 +1652,28 @@ U-002 lands and the tree is worth mirroring.
     commits) + U-039 street tax (the registry's
     inert 10% on merch_block_south resales becomes
     applied, named in every taxed record).
+  - GATE STANDING 2026-11-23 (Lane D): the manifest
+    now runs 68 suites. Full gate: 65/68 green,
+    3,445/3,456 checks. The three reds are NAMED,
+    not hidden: entities_update + stale_traffic are
+    red BY DESIGN (they flip green only when the
+    integration pass lands its wiring); dial_sheet
+    108/114 is a live finding — the checker names
+    EPISODE_DIALS + ZONE_DIALS beyond the sheeted
+    gap (Lane A's sheet flip + Lane C's door
+    follow-through, both in flight, resolve it).
+    Population pair green in the gate (42/42,
+    34/34); transit_live flake did not fire.
+  - MANUAL v2.4 DONE 2026-11-23 (Lane D): census
+    109 receipts, all accounted; §THE REST OF THE
+    BLOCK + §THE CENSUS folded (facts 35/35 +
+    26/26 kept); snapshot 87 sections;
+    manuals_test 348/348 (coordinator-verified).
+    The population tail is closed.
+  - Lane D Wave 16 DISPATCHED: manual v2.5 +
+    exit-sheet FULL re-verification (all 11
+    elements re-proven against the current tree,
+    or tagged not-re-checked).
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

@@ -13,12 +13,13 @@
 // #47 BLOCK ZERO PRINTS ITS DIALS: the flagship's operator dials
 // are posted, signed, on the RAG office door, re-signed on every
 // change. The door here aggregates EVERY dial registry the client
-// exports (docs/DIAL-SHEET.md is the index: the 13 sheet
-// registries + the WO-X04 addendum's A11Y_DIALS / INPUT_DIALS +
-// the post-audit BOOKS / DEPOT / DAWN / NPC_EXCHANGE dials),
-// snapshots them, seals the posting, and re-posts on the first
-// tick after any dial changes (acceptance: a new signed posting
-// within one in-game hour).
+// exports (docs/DIAL-SHEET.md is the index; the WO-X01/DIALS2
+// audits' door gap — 11 registries in Addendum v2, plus
+// MAP_RENDER_DIALS and STORE_DIALS in Addendum v3 — was closed
+// in Wave 14, receipts/CREDITS-DOOR-laneC.md), snapshots them,
+// seals the posting, and re-posts on the first tick after any
+// dial changes (acceptance: a new signed posting within one
+// in-game hour).
 //
 // The posting seal is the estate's FNV-1a chain (the replay.js
 // pattern). PRODUCTION SWAP POINT: when the RAG office door is
@@ -50,6 +51,16 @@ import { A11Y_DIALS, ZONE_UI_DIALS } from './ui.js';
 import { MERCH_ZONE_DIALS } from './v1-merch.js';
 import { INPUT_DIALS } from './input.js';
 import { Dials } from './systems/dials.js';
+import { DAY_DIALS } from './systems/day.js';
+import { SYNC_DIALS } from './systems/sync.js';
+import { NOTE_DIALS } from './systems/notes-grammar.js';
+import { PRESS_DIALS } from './systems/papers.js';
+import { WALL_DIALS } from './systems/walls.js';
+import { COGNITION_DIALS } from './systems/cognition.js';
+import { NPC_SPAWN_DIALS, NPC_ROUTINE_DIALS, NPC_WEATHER_DIALS, BAR_CROWD_DIALS } from './npc.js';
+import { ZONE_STATUS_DIALS } from './v1-corners.js';
+import { MAP_RENDER_DIALS } from './map.js';
+import { STORE_DIALS } from './systems/store-catalog.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -162,6 +173,22 @@ export const DIAL_REGISTRIES = {
   encounters: ENCOUNTER_DIALS,
   zoneUi: ZONE_UI_DIALS,
   merchZones: MERCH_ZONE_DIALS,
+  // The Addendum v2 + v3 door gap, closed (Lane C, Wave 14):
+  // every registry the WO-X01/DIALS2 audits found unreachable
+  // through the door, wired under the keys the sheet proposed.
+  day: DAY_DIALS,
+  sync: SYNC_DIALS,
+  notes: NOTE_DIALS,
+  press: PRESS_DIALS,
+  walls: WALL_DIALS,
+  cognition: COGNITION_DIALS,
+  npcSpawn: NPC_SPAWN_DIALS,
+  npcRoutines: NPC_ROUTINE_DIALS,
+  npcWeather: NPC_WEATHER_DIALS,
+  barCrowd: BAR_CROWD_DIALS,
+  zoneStatus: ZONE_STATUS_DIALS,
+  mapRender: MAP_RENDER_DIALS,
+  store: STORE_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   skytrain: SKYTRAIN_TUNING,

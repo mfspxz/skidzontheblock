@@ -14,6 +14,11 @@
 //   → the pool bridge carries jam-inventory product into
 //     the book at the serve boundary, receipted
 //   → a witnessed deal raises LAW via a landed report
+//     (§4b is staged the Wave-3 way: the wall clock the
+//     loop reads is set to a DEALT hour — 20:00 Vancouver,
+//     when the stall crowd stands — so the witness cast is
+//     the dealt cast, not whatever the real hour deals;
+//     deterministic across real-world run hours)
 //   → answer the fairy phone (battery drains on use)
 //   → eat a meal (hunger — the fullness value — rises)
 //   → die by a named cause → the stain carries it
@@ -121,6 +126,25 @@ const { Entities } = await import(`${root}v1-entities.js`);
 const { Economy: Book } = await import(`${root}v1-economy.js`);
 const { Economy: JamEconomy } = await import(`${root}systems/economy.js`);
 const corners = await import(`${root}v1-corners.js`);
+// §4b staging (Wave-3 pattern, wave3_cast_stock_test.mjs):
+// the loop's census clock is the real America/Vancouver
+// clock (weather.js vancouverNow, read off Date.now()).
+// Set the wall clock the game reads to a dealt hour —
+// 20:00, when the stall crowd stands at the stall — BEFORE
+// the loop boots, so every cast this suite meets is the
+// dealt cast at that hour, whatever the real hour is.
+const { vancouverNow } = await import(`${root}weather.js`);
+function msForVancouver(hour, minute) {
+  const start = Date.UTC(2026, 10, 23, 0, 0, 0);
+  for (let t = start; t < start + 3 * 86400000; t += 300000) {
+    const n = vancouverNow(t);
+    if (n.hour === hour && n.minute === minute) return t;
+  }
+  throw new Error(`no Vancouver ${hour}:${minute} in window`);
+}
+const nowMs = msForVancouver(20, 0);
+const realDateNow = Date.now;
+Date.now = () => nowMs;
 await import(`${root}main.js`);
 const game = globalThis.__eastVanGame;
 
@@ -276,10 +300,10 @@ check('POOL BRIDGE: jam-inventory product crossed into the book at the dealing b
 // act at the dealer's position; the loop's per-step
 // observe() runs it against the bodies present —
 // somebody's awareness must move off 'unaware'.
-// (The serve's own act registers at the stall, which stands
-// on open street where the census never deals a body —
-// the geometry gap is named in the S6a receipt; the report
-// pipeline below is proven end-to-end in the same loop.)
+// (The serve's own act registers at the stall; since
+// Wave-3 the stall has a dealt street cast at dealing
+// hours, and the report pipeline below is proven
+// end-to-end against that cast in the same loop.)
 const dealSpot = await scanZones(async (bodies) => {
   const d = bodies.find((b) => b.askItem);
   return d ? { dealerBody: d } : null;
@@ -300,55 +324,97 @@ if (dealSpot) {
 check('the dealing act is OBSERVED in the loop (a bystander’s awareness moves)',
   commit2.ok && awareness.some((a) => a !== 'unaware'),
   `commit2.ok=${commit2.ok} awareness=${JSON.stringify(awareness)}`);
-// (b) THE REPORT PIPELINE: a civilian reports violence
-// (the reaction table's own row). The swing is the loop's
-// real verb — v1.js emits it on the bus, main.js registers
-// the act, the witness system carries the report home.
-let civilian = (game.npcBodies || []).find((b) => game.witnesses.reactionFor(b, { kind: 'violence' }) === 'report');
-if (!civilian) {
-  const spot = await scanZones(async (bodies) => {
-    const c = bodies.find((b) => game.witnesses.reactionFor(b, { kind: 'violence' }) === 'report');
-    return c ? { civilianBody: c } : null;
-  });
-  civilian = spot?.civilianBody || null;
-}
-check('a reporting civilian stands in the census', Boolean(civilian),
-  `reactions=${JSON.stringify((game.npcBodies || []).map((b) => game.witnesses.reactionFor(b, { kind: 'violence' })))}`);
-if (civilian) {
-  // Stand inside the witness's own cone: the offset runs
-  // along facingOf's radian (the witness system's own
-  // reader — cast facings are not all cardinals). The
-  // census is zone-scoped, so verify the witness is still
-  // in the LIVE census after stepping in — standing too
-  // far out can cross into a neighbouring zone and swap
-  // the whole cast; step closer until they stand in it.
-  const { facingOf } = await import(`${root}systems/witness.js`);
-  const theta = facingOf(civilian);
-  for (let d = 55; d >= 20; d -= 12) {
-    goto(civilian.x + Math.cos(theta) * d, civilian.y + Math.sin(theta) * d);
+// (b) THE REPORT PIPELINE, staged against the DEALT cast
+// (Wave-3 staging): at the dealt hour (20:00, set at boot)
+// the stall crowd stands at the stall — and its SECURITY
+// passer-by's row in the reaction table is dealing →
+// report. The act is the loop's own serve at the stall,
+// the same act §3 settled; the witness system carries
+// the report home. (The old staging — a violence swing
+// staged against whatever cast the REAL hour dealt —
+// found an empty block at some hours: Session Two F2.)
+goto(JamEconomy.stall.x, JamEconomy.stall.y);
+await pump(6);
+const stallCast = (game.npcBodies || []).filter((b) => b.populationSource === 'stall-crowd');
+const reporter = stallCast.find((b) => b.faction === 'SECURITY'
+  && game.witnesses.reactionFor(b, { kind: 'dealing' }) === 'report');
+check('a reporting witness stands in the dealt stall cast (SECURITY at the dealing hour; dealing → report)',
+  Boolean(reporter) && Entities.getDebug().clock.hour === 20,
+  `clock=${Entities.getDebug().clock.hour} stallCast=${stallCast.length} cast=${JSON.stringify(stallCast.map((b) => [b.name, b.faction]))}`);
+// A fresh serve at the stall. The serve addresses the
+// queue's FIRST waiting order, and loopServe bags catalog
+// product at the boundary only when the hands are EMPTY —
+// so §3's staging cannot stage this serve (the hands hold
+// other bags by now, and a wrong-product serve registers
+// no act at all). The staging here is Wave-3's: the jam
+// queue is dealt per seed, so the search over seeds is a
+// search over dealt queues — find a queue whose head order
+// the player can actually supply, supply it into HOLDINGS
+// (green_label converts to side deterministically;
+// black_market converts to down/rock by its dealt seed;
+// 'weed' has no supply path into holdings at all and is
+// passed over, named), and serve at once. §3's serve may
+// already have a report travelling/landed from this same
+// cast; §4b's claim is about THIS act's report, tracked by
+// its act id from travelling to landed.
+const firstWaiting = () => game.dealing.queue().find((o) => o.state === 'waiting' || !o.state);
+const heldProducts = () => new Set(game.dealing.getHoldings().bags.map((b) => b.product));
+let reportActId = null;
+let serveAttempts = 0;
+for (let s = 0; s < 60 && !reportActId; s += 1) {
+  game.dealing.initJam(`closure-4b:${s}`, game.day);
+  await pump(120);
+  let first = firstWaiting();
+  if (!first) continue;
+  if (!heldProducts().has(first.product)) {
+    if (first.product === 'side') {
+      if (!((Book.inventory.green_label || 0) > 0)) Book.buy('green_label', 1, { reason: 'closure-test', source: 'till' });
+      game.dealing.bagFromCatalog('green_label', `closure-4b:side:${s}`);
+    } else if (first.product === 'down' || first.product === 'rock') {
+      for (let k = 0; k < 8 && !heldProducts().has(first.product); k += 1) {
+        if (!((Book.inventory.black_market || 0) > 0)) {
+          const b = Book.buy('black_market', 1, { reason: 'closure-test', source: 'till' });
+          if (!b.ok) break;
+        }
+        game.dealing.bagFromCatalog('black_market', `closure-4b:bm:${s}:${k}`);
+      }
+    } else {
+      continue; // weed: no supply path into holdings exists — the next dealt queue
+    }
+    first = firstWaiting();
+    if (!first || !heldProducts().has(first.product)) continue;
+  }
+  goto(JamEconomy.stall.x, JamEconomy.stall.y);
+  await pump(4);
+  const head = firstWaiting();
+  if (!head || head.id !== first.id || !heldProducts().has(head.product)) continue;
+  const travellingBefore = new Set(game.witnesses.travellingReports().map((r) => r.actId));
+  serveAttempts += 1;
+  if (!game.loopServe()) continue;
+  for (let i = 0; i < 120 && !reportActId; i += 1) {
     await pump(4);
-    if ((game.npcBodies || []).some((b) => b.id === civilian.id)) break;
+    const t = game.witnesses.travellingReports()
+      .find((r) => r.actKind === 'dealing' && !travellingBefore.has(r.actId));
+    if (t) reportActId = t.actId;
   }
 }
-await press('Space', ' ');
-let travelling = 0;
-for (let i = 0; i < 150 && travelling === 0; i += 1) {
-  await pump(4);
-  travelling = game.witnesses.travellingReports().length;
-}
-check('the witness clocks the act and a report starts travelling', travelling >= 1,
-  `travelling=${travelling} awareness=${civilian ? game.witnesses.awarenessOf(civilian) : 'none'}`);
-await pump(60 * 16);
+check('the witness clocks the act and a report starts travelling', Boolean(reportActId),
+  `attempts=${serveAttempts} actId=${reportActId} awareness=${reporter ? game.witnesses.awarenessOf(reporter) : 'none'}`);
 // Attribution in a living loop is the receipt, not the
 // meter diff (the zone feed and the job pump also propose
-// faction adjustments while the report travels). The
-// landed report carries its governor receipt: a LAW −10
-// faction-adjust whose source names the witness report.
-const landed = game.witnesses.landedReports();
-const reportReceipt = landed.find((r) => JSON.stringify(r.receipt || {}).includes('witness-report'));
+// faction adjustments while the report travels). THIS
+// act's landed report carries its governor receipt: a
+// LAW −10 faction-adjust whose source names the witness
+// report.
+let reportReceipt = null;
+for (let i = 0; i < 400 && !reportReceipt; i += 1) {
+  await pump(4);
+  reportReceipt = game.witnesses.landedReports()
+    .find((r) => r.actId === reportActId && JSON.stringify(r.receipt || {}).includes('witness-report')) || null;
+}
 check('the report LANDS on the governor: LAW −10, receipted, sourced from the witness report',
   Boolean(reportReceipt) && JSON.stringify(reportReceipt.receipt).includes('"delta":-10'),
-  `landed=${landed.length} receipts=${JSON.stringify(landed.map((r) => r.receipt)).slice(0, 240)}`);
+  `actId=${reportActId} landed=${game.witnesses.landedReports().length} receipts=${JSON.stringify(game.witnesses.landedReports().map((r) => r.receipt)).slice(0, 240)}`);
 
 // ---- 5. the fairy phone answers; battery drains on use ---------
 const spawn0 = GameMap.spawnPoints[0];
@@ -382,6 +448,7 @@ check('death by bus: the stain carries the cause, not “dead”',
   game.lastStain?.cause === 'bus',
   `lastStain=${JSON.stringify(game.lastStain && { cause: game.lastStain.cause })}`);
 
+Date.now = realDateNow;
 console.log(`\nintegration_closure_test: ${total} checks, ${failures} failures`);
 // The booted loop holds timers (weather, sync) that would
 // keep the process alive past the verdict; the suite's

@@ -47,7 +47,7 @@ const MAX_FRAME_DELTA = 0.05;
 // enough to read and set out by, short enough to stop
 // being news. A named dial, single-sited here with the
 // loop's other timing constants; reaching the stain
-// clears it sooner (see update()).
+// clears it sooner (see draw()).
 const HAUNT_POINTER_SECONDS = 20;
 const fallbackCamera = { x: 0, y: 0 };
 

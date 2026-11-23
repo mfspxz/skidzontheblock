@@ -429,7 +429,22 @@ never ships a workaround that hides it.
    dates) — all caught and discarded by the dossier agents.
    Fix lane: determine whether the 550B is down at NIM or
    mis-bound in the router pool; make substitution LOUD.
-   Status: OPEN.
+   Status: RESOLVED 2026-11-23. Root cause proven in the
+   router source: body.model was never used for routing (the
+   nim/ prefix convention was never implemented), efficiency
+   lane ordering let Mistral answer before the NVIDIA lane
+   was attempted, and the NVIDIA lane picked models by
+   prompt size. NIM itself was never down — the 550B answers
+   direct probes in 1.7–3.8 s. Fix deployed to the live
+   router: "<lane>/<model>" requests are now hard pins (one
+   lane, one model, loud 502 on failure) and every response
+   carries x-model-requested / x-model-served /
+   x-model-substituted headers. Live proof post-deploy:
+   pinned 550B request served by nvidia/nemotron-3-ultra-
+   550b-a55b itself in ~4 s, no substitution header; QA
+   harness 47/47. Remaining knowns: gemma-4-31b-it hangs at
+   NVIDIA's end (upstream), and the router's Gemini lane key
+   appears dead (0/28) — both recorded, neither hidden.
 2. **Production package path erratum — FIXED 2026-11-23.**
    WO-20 units cited client/audio.js; the real path is
    client/js/audio.js. Caught by dossier agent H, fixed in

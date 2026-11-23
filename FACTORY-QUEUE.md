@@ -149,3 +149,13 @@ U-002 lands and the tree is worth mirroring.
   tools/python-legacy/ (provenance only). One owner fix on
   the way: serde_json::ser::PrettyFormatter path in
   build-corners.
+- RUST PORTS ROUND 2 VERIFIED 2026-11-23: fetch-osm +
+  fetch-sro live smokes PASS (6,055 elements / 2,157
+  buildings; all 10 SRO targets match the U-005 review);
+  nim-request BYTE-IDENTICAL (59,971 B). The 3 .py retired.
+  SkidZ dev tooling is now 100% Rust (boot_test.mjs =
+  declared browser-platform carve-out).
+- ROUTER PIN FIX DEPLOYED 2026-11-23 (prove-or-break #1
+  RESOLVED): NIM was never down; the router ignored
+  body.model. Pins + loud substitution headers live;
+  pinned 550B probe served by the 550B in ~4 s.

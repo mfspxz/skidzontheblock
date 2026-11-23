@@ -18,6 +18,16 @@ path = "src/bin/build-corners.rs"
 name = "nim-package"
 path = "src/bin/nim-package.rs"
 
+# nim-request (port of tools/nim_package_request.py) is std-only:
+# it assembles docs/production-package/request.json and makes no
+# network call. Its JSON writer is hand-rolled to reproduce
+# Python json.dumps bytes (", " / ": " separators, insertion
+# order, ensure_ascii escapes); serde_json's compact writer and
+# key-sorted default Map cannot — see PORT-NOTES-nim-request.md.
+[[bin]]
+name = "nim-request"
+path = "src/bin/nim-request.rs"
+
 [[bin]]
 name = "compile-world"
 path = "src/bin/compile-world.rs"
@@ -36,6 +46,22 @@ path = "src/bin/estate-demo.rs"
 [[bin]]
 name = "build-dtes-places"
 path = "src/bin/build-dtes-places.rs"
+
+# fetch-sro uses serde_json for PARSING only (the Overpass
+# response); its stdout tuple formatting is hand-rolled to
+# match Python's repr byte-for-byte, and HTTP is a curl
+# subprocess — see PORT-NOTES-fetch-sro.md.
+[[bin]]
+name = "fetch-sro"
+path = "src/bin/fetch-sro.rs"
+
+# fetch-osm uses serde_json for PARSING the Overpass response
+# summary only (already declared below); HTTP is a curl
+# subprocess (the Python used urllib — see
+# PORT-NOTES-fetch-osm.md).
+[[bin]]
+name = "fetch-osm"
+path = "src/bin/fetch-osm.rs"
 
 # nim-package only: parses the ai-router's JSON responses. serde_json
 # is present in the local cargo cache (1.0.154), so this resolves

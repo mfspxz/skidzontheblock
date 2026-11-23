@@ -1,6 +1,6 @@
 # RETIRED — Python tooling (Zack's order, 2026-11-22)
 
-All dev tooling is Rust. These Python originals were ported to
+All dev tooling is Rust. Three more joined them the same night after the surfaces audit caught them still live (fetch_osm, fetch_sro, nim_package_request — fetch smokes PASS against live Overpass: 6,055 elements / 2,157 buildings and all 10 SRO targets matching the U-005 review; nim-request byte-identical at 59,971 bytes). These Python originals were ported to
 tools/rust/ (crate skidz-tools) and the ports were verified by
 the owner on 2026-11-23:
 

@@ -67,6 +67,10 @@ import { PARTY_DIALS } from './systems/party.js';
 import { FEDERATION_DIALS } from './systems/federation.js';
 import { WITNESS_DIALS } from './systems/witness.js';
 import { STEALTH_DIALS } from './systems/stealth.js';
+import { DEALING_DIALS } from './systems/dealing.js';
+import { HEAT_DIALS } from './systems/trust.js';
+import { QUEST_DIALS } from './systems/quests.js';
+import { LIGHTING_DIALS } from './ui.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -232,6 +236,18 @@ export const DIAL_REGISTRIES = {
   // list stays EMPTY.
   witness: WITNESS_DIALS,
   stealth: STEALTH_DIALS,
+  // S6b DIALS8 door closure: the closure wave's four
+  // undoored registries (named by MANIFEST REFRESH 5) —
+  // DEALING_DIALS (Closure B), HEAT_DIALS (Closure G's
+  // trust/heat), LIGHTING_DIALS (Closure F's U-088 night
+  // lighting, WO-F1's sheeting item), QUEST_DIALS
+  // (Closure A) — wired by identity under the keys
+  // dealing / heat / lighting / quests. The missing
+  // list is EMPTY again.
+  dealing: DEALING_DIALS,
+  heat: HEAT_DIALS,
+  lighting: LIGHTING_DIALS,
+  quests: QUEST_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   skytrain: SKYTRAIN_TUNING,

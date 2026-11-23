@@ -1,7 +1,7 @@
 // Owns screen feedback and visual effects: trauma screen shake, hit
 // flashes, particle bursts, spray splatter, floating text, hitstop.
 //
-// Nothing imports this yet. Wiring (3 lines in main.js, when wanted):
+// Wired into main.js since U-009:
 //   import { Juice } from './juice.js';
 //   update:  Juice.update(dt);                       // after V1.update
 //   draw:    Juice.applyShake(ctx);                  // before Map.draw
@@ -19,7 +19,33 @@ const MAX_SPLATS = 90;
 const MAX_FLOATERS = 24;
 const MAX_FLASH_RECTS = 32;
 const SHAKE_MAX_PX = 14;
-const SPLAT_COLORS = ['#e927a9', '#28d6dc', '#ff941f', '#f5e84a', '#f1f0d8'];
+
+// --- visual identity (WO-X06 art pass) ------------------------------
+// One palette discipline for the whole client. The source of truth
+// is style.css :root (U-008): CRT phosphor + newsprint + graffiti
+// halftone — Cute City pink/green on near-black, per spec §9.4
+// (16-bit; Chinatown neon against rain-dark streets). ui.js imports
+// this same PALETTE; no module keeps a private colour set anymore.
+// Faction coding is NOT here: it stays Okabe–Ito + glyph + shape in
+// ui.js FACTION_CODING, never colour-only.
+export const PALETTE = {
+  ink: '#07060b',       // CSS --ink: near-black ground
+  background: '#0b0a10', // CSS --background
+  panel: '#12101c',     // CSS --panel
+  paper: '#f3ecd9',     // CSS --paper: newsprint text
+  paperDim: '#cfc5a5',  // CSS --paper-dim: muted newsprint
+  pink: '#ff2e9a',      // CSS --pink: Cute City pink
+  pinkHot: '#ff5fb4',   // CSS --pink-hot
+  green: '#46ff7d',     // CSS --green: phosphor green
+  greenDim: '#1fae52',  // CSS --green-dim
+  danger: '#ef1e50',    // CSS --danger (hurt vignette below)
+  neon: '#28d6dc',      // Chinatown neon cyan (spray palette, U-008)
+  orange: '#ff941f',    // spray orange (U-008)
+  yellow: '#f5e84a',    // spray yellow (U-008)
+};
+
+// The spray-can rack: identity neon only.
+const SPLAT_COLORS = [PALETTE.pink, PALETTE.green, PALETTE.neon, PALETTE.orange, PALETTE.yellow];
 
 const reducedMotion = typeof window !== 'undefined'
   && typeof window.matchMedia === 'function'
@@ -142,7 +168,7 @@ function splatter(x, y, color = pick(SPLAT_COLORS), radius = 16) {
 }
 
 // Rising world-space text: "+$20", "BURNED", "6 UP", ...
-function floater(x, y, text, color = '#f5e84a') {
+function floater(x, y, text, color = PALETTE.yellow) {
   if (floaters.length >= MAX_FLOATERS) floaters.shift();
   floaters.push({ x, y, text: String(text), color, life: 0.9, maxLife: 0.9 });
 }
@@ -253,7 +279,7 @@ function drawWorld(ctx, camera = { x: 0, y: 0 }) {
     for (const f of floaters) {
       const a = Math.max(0, f.life / f.maxLife);
       ctx.globalAlpha = a;
-      ctx.fillStyle = '#171426';
+      ctx.fillStyle = PALETTE.panel;
       ctx.fillText(f.text, f.x - camera.x + 1.5, f.y - camera.y + 1.5);
       ctx.fillStyle = f.color;
       ctx.fillText(f.text, f.x - camera.x, f.y - camera.y);
@@ -278,6 +304,7 @@ function drawScreen(ctx, width = 960, height = 540) {
     if (vignetteKey !== key) {
       vignetteKey = key;
       vignette = ctx.createRadialGradient(width / 2, height / 2, height * 0.36, width / 2, height / 2, height * 0.78);
+      // PALETTE.danger (#ef1e50) as an edge pulse.
       vignette.addColorStop(0, 'rgba(239, 30, 80, 0)');
       vignette.addColorStop(1, 'rgba(239, 30, 80, 0.55)');
     }
@@ -301,6 +328,7 @@ function status() {
 }
 
 export const Juice = {
+  PALETTE,
   shake,
   hitstop,
   timeScale,

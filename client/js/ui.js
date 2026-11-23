@@ -3,6 +3,7 @@
 import { CONFIG } from './config.js';
 import { Input, INPUT_DIALS, registerHitTarget, unregisterHitTarget } from './input.js';
 import { Map } from './map.js';
+import { PALETTE } from './juice.js';
 
 const DEFAULT_WIDTH = 960;
 const DEFAULT_HEIGHT = 540;
@@ -17,6 +18,10 @@ const PROMPT_BOTTOM = 24;
 const STAT_BAR_WIDTH = 72;
 const STAT_BAR_HEIGHT = 6;
 const REP_FACTIONS = ['rock', 'down', 'side'];
+// NOTE (WO-X06): the canvas font stays the bare generic — the
+// WO-X04 a11y suite pins the exact font strings this module sets
+// ('bold 13px monospace', …). The Courier New identity stack
+// lives in style.css and the juice floater layer instead.
 const FONT_FAMILY = 'monospace';
 
 // DIALOGUE: hud.cash
@@ -64,21 +69,29 @@ const JOURNAL_EMPTY = 'No handoffs recorded yet.';
 // DIALOGUE: menu.close
 const CLOSE_PROMPT = 'J or E to close.';
 
+// One palette discipline (WO-X06 art pass): every colour below is
+// the shared identity PALETTE from juice.js (source of truth:
+// style.css :root, U-008) or a rain-dark neutral derived from it.
+// The pre-pass blue-grey/lavender set is gone. Faction colours are
+// NOT here — FACTION_CODING keeps its Okabe–Ito + glyph + shape
+// discipline, never colour-only.
 const COLORS = {
-  shade: 'rgba(7, 10, 14, 0.88)',
-  panel: '#141b22',
-  panelEdge: '#5d6a70',
-  text: '#f0ead8',
-  muted: '#aeb6b3',
-  cash: '#f2c14e',
-  product: '#d9b8e6',
-  good: '#72c98b',
-  warn: '#e5a84b',
-  bad: '#df6b5f',
-  road: '#4c5659',
-  block: '#252e34',
-  player: '#f4df69',
-  stall: '#dc8354',
+  shade: 'rgba(7, 6, 11, 0.88)', // PALETTE.ink at HUD opacity
+  panel: PALETTE.panel,
+  panelEdge: PALETTE.pink, // identity rule colour: HUD/prompt/panel edges
+  accent: PALETTE.green,   // phosphor hairline paired with the pink rule
+  text: PALETTE.paper,
+  muted: PALETTE.paperDim,
+  cash: PALETTE.yellow,
+  product: PALETTE.pinkHot,
+  good: PALETTE.green,
+  warn: PALETTE.orange,
+  bad: PALETTE.danger,
+  track: '#2a2735', // stat-bar track: panel lifted one step
+  road: '#3f3a4d',  // rain-dark street neutral
+  block: '#1b1826', // minimap ground: panel-adjacent dark
+  player: PALETTE.pink,
+  stall: PALETTE.orange,
 };
 
 // --- accessibility foundations (WO-X04) ---------------------------
@@ -295,7 +308,7 @@ function drawText(ctx, text, x, y, color = COLORS.text, align = 'left') {
 function drawStat(ctx, label, value, x, y, barWidth = STAT_BAR_WIDTH) {
   const normalized = clamp(finite(value, 0), 0, 100);
   drawText(ctx, label, x, y, COLORS.muted);
-  ctx.fillStyle = '#303a40';
+  ctx.fillStyle = COLORS.track;
   ctx.fillRect(x, y + 5, barWidth, STAT_BAR_HEIGHT);
   ctx.fillStyle = normalized <= 25 ? COLORS.bad : normalized <= 50 ? COLORS.warn : COLORS.good;
   ctx.fillRect(x, y + 5, barWidth * normalized / 100, STAT_BAR_HEIGHT);
@@ -382,6 +395,10 @@ function drawHUD(ctx, state, width) {
 
   ctx.fillStyle = COLORS.shade;
   ctx.fillRect(0, 0, width, hudHeight);
+  // Identity edge treatment: a phosphor hairline over the pink
+  // rule (the CSS frame pairs the same two colours).
+  ctx.fillStyle = COLORS.accent;
+  ctx.fillRect(0, hudHeight - 3, width, 1);
   ctx.fillStyle = COLORS.panelEdge;
   ctx.fillRect(0, hudHeight - 2, width, 2);
   recordBox('hud', 0, 0, width, hudHeight);
@@ -550,8 +567,14 @@ function drawPanel(ctx, width, height, title) {
   );
   const x = (width - panelW) / 2;
   const y = (height - panelH) / 2;
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.68)';
+  ctx.fillStyle = 'rgba(7, 6, 11, 0.68)'; // PALETTE.ink dim
   ctx.fillRect(0, 0, width, height);
+  // Hard offset shadows, no blur — the graffiti-print treatment
+  // the CSS frame uses (pink dropped low-right, green high-left).
+  ctx.fillStyle = 'rgba(255, 46, 154, 0.30)'; // PALETTE.pink
+  ctx.fillRect(x + 8, y + 9, panelW, panelH);
+  ctx.fillStyle = 'rgba(70, 255, 125, 0.18)'; // PALETTE.green
+  ctx.fillRect(x - 6, y - 5, panelW, panelH);
   ctx.fillStyle = COLORS.panel;
   ctx.fillRect(x, y, panelW, panelH);
   ctx.strokeStyle = COLORS.panelEdge;

@@ -58,6 +58,13 @@ const SANITY_LABEL = 'SANITY';
 const SLEEP_LABEL = 'SLEEP';
 // DIALOGUE: hud.battery
 const BATTERY_LABEL = 'BATTERY';
+// DIALOGUE: hud.hunger / hud.wet / hud.cold — the body
+// bars (S6a, Lane C's ui.js spec verbatim): hunger is a
+// FULLNESS bar (100 = fed, like sleep = restedness);
+// wet/cold are LOAD bars (0 = dry/warm).
+const HUNGER_LABEL = 'HUNGER';
+const WET_LABEL = 'WET';
+const COLD_LABEL = 'COLD';
 // DIALOGUE: hud.day
 const DAY_LABEL = 'DAY';
 // DIALOGUE: hud.globalRep
@@ -692,6 +699,13 @@ function buildHUD(state) {
     sanity: finite(stats.sanity, CONFIG.PLAYER.sanity),
     sleep: finite(stats.sleep, CONFIG.PLAYER.sleep),
     battery: finite(stats.battery, CONFIG.PLAYER.battery),
+    // S6a / Lane C Unit 1 HUD spec: the survival meters ride
+    // the state the host already holds (game.survival),
+    // read verbatim — NaN when no survival state rides, and
+    // the bars simply do not draw.
+    hunger: finite(state.survival?.hunger, NaN),
+    wet: finite(state.survival?.wet, NaN),
+    cold: finite(state.survival?.cold, NaN),
     day: dayFrom(state),
     clock: formatHour(hourFrom(state)),
     globalRep: globalRepFrom(state),
@@ -728,6 +742,24 @@ function drawHUD(ctx, state, width) {
       drawStat(ctx, label, value, x, top + px10, barWidth);
     },
   });
+  // A LOAD bar (wet/cold): the fill is the burden, so the
+  // colour ramp runs the other way — low is dry/warm
+  // (good), high is soaked/frozen (bad). Same geometry as
+  // drawStat, opposite meaning, named so nobody reads a
+  // full WET bar as a good night.
+  const loadItem = (id, label, value) => ({
+    id, w: barWidth, h: statH,
+    draw(x, top) {
+      ctx.font = font(10);
+      const v = clamp(finite(value, 0), 0, 100);
+      drawText(ctx, label, x, top + px10, COLORS.muted);
+      ctx.fillStyle = COLORS.track;
+      ctx.fillRect(x, top + px10 + 5, barWidth, STAT_BAR_HEIGHT);
+      ctx.fillStyle = v >= 70 ? COLORS.bad : v >= 40 ? COLORS.warn : COLORS.good;
+      ctx.fillRect(x, top + px10 + 5, barWidth * v / 100, STAT_BAR_HEIGHT);
+      drawText(ctx, Math.ceil(v), x + barWidth - 2, top + px10, COLORS.text, 'right');
+    },
+  });
   // The second purse (Closure Lane F, Unit 5): the governor's
   // book rides the state as character.cash (cents). When the
   // host state carries it, the HUD shows it next to the jam
@@ -745,6 +777,9 @@ function drawHUD(ctx, state, width) {
     statItem('sanity', SANITY_LABEL, hud.sanity),
     statItem('sleep', SLEEP_LABEL, hud.sleep),
     statItem('battery', BATTERY_LABEL, hud.battery),
+    ...(Number.isFinite(hud.hunger) ? [statItem('hunger', HUNGER_LABEL, hud.hunger)] : []),
+    ...(Number.isFinite(hud.wet) ? [loadItem('wet', WET_LABEL, hud.wet)] : []),
+    ...(Number.isFinite(hud.cold) ? [loadItem('cold', COLD_LABEL, hud.cold)] : []),
     // Faction rep is glyph + colour + label, never colour-only (WO-X04).
     textItem('rep-rock', `${factionTag('rock')} ${Math.floor(hud.rock)}`, 10, false, FACTION_CODING.rock.color),
     textItem('rep-down', `${factionTag('down')} ${Math.floor(hud.down)}`, 10, false, FACTION_CODING.down.color),
@@ -1465,6 +1500,42 @@ function drawMenu(ctx, state, width, height) {
         drawMenuLine(ctx, `journal-entry-${i}`, `${entry.burn ? '✗ ' : '✓ '}${text}`,
           width / 2, panel.y + 96 + i * (scaledFontPx(11) + 5), panel.w, 11, false,
           entry.burn ? COLORS.warn : COLORS.text);
+      });
+    }
+    // S6a / Lane A Unit 4: the quest log surface. The data
+    // layer is live on the game object (game.quests offers /
+    // active / records; game.missions active / current /
+    // completions) — this is its rendering, in the journal
+    // where Lane F settled it (J is jobs; the journal lives
+    // in pause). Read-only: the lists are refresh-safe.
+    const questLines = [];
+    if (state.quests) {
+      for (const entry of state.quests.active()) {
+        const p = entry.progress || {};
+        questLines.push(`▸ ${entry.offer?.title || entry.id} · phase ${p.phase ?? 0}${Number.isFinite(p.distancePx) ? ` · ${p.distancePx}px` : ''}`);
+      }
+      for (const offer of state.quests.offers().slice(0, 3)) {
+        questLines.push(`· ${offer.title || offer.id}${Number.isFinite(offer.payCents) ? ` — ${offer.payCents}¢` : ''}`);
+      }
+      for (const rec of state.quests.records().slice(-3)) {
+        questLines.push(`✓ ${rec.title || rec.id} +${rec.paidCents ?? 0}¢`);
+      }
+    }
+    if (state.missions) {
+      for (const inst of state.missions.active()) {
+        const cur = state.missions.current(inst.id);
+        questLines.push(`▸ ${inst.title} · ${cur?.objective?.prompt || ''}`);
+      }
+      for (const rec of state.missions.completions().slice(-2)) {
+        questLines.push(`✓ ${rec.title} — ${rec.text}`);
+      }
+    }
+    if (questLines.length) {
+      const step = scaledFontPx(11) + 5;
+      const y = panel.y + 96 + (total === 0 ? 24 : Math.min(total, 8) * step) + 12;
+      drawMenuLine(ctx, 'journal-quests-title', '— THE BOARD —', width / 2, y, panel.w, 11, true, COLORS.accent);
+      questLines.slice(0, 6).forEach((line, i) => {
+        drawMenuLine(ctx, `journal-quest-${i}`, line, width / 2, y + (i + 1) * step, panel.w, 11, false, COLORS.text);
       });
     }
     drawMenuLine(ctx, 'journal-close', CLOSE_PROMPT, width / 2, panel.y + panel.h - 32, panel.w, 13, false, COLORS.muted);

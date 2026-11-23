@@ -431,3 +431,48 @@ U-002 lands and the tree is worth mirroring.
     digChanceByTier dial as its repost fixture. Fix with
     the credits wall repost in the integration pass
     (point it at a live dial).
+  - TIP FIX DONE 2026-11-23 (Lane C) — fareTipChance
+    roll DELETED from jobs.js; tips are a pure function
+    of the ride driven (fast/clean/direct scores vs par,
+    hits, path efficiency), itemized on the fare receipt
+    as tipBreakdown. Perfect ride 270¢ vs sloppy 77¢ on
+    a 900¢ fare; sabotaged wired fare 44¢ vs 216¢ clean,
+    receipt naming the collisions. Remaining rng in
+    jobs.js is input dealing only (doctrine-clean).
+    tools/tip_test.mjs 24/24. Commit 459ad5c.
+  - U-015 DIEGETIC EXCHANGE DONE 2026-11-23 (Lane C) —
+    client/js/npc-exchange.js: NPC offers/barks selected
+    deterministically from governor totals + faction
+    gates/bands + hour windows; token budgets exact to
+    the token, scripted fallback at zero, every serve
+    returns its reasons. Cast: Vic, Ana, Doyle, Sgt
+    Park. tools/npc_exchange_test.mjs 35/35.
+    Commit f0ec8ae.
+  - WO-X01 DIAL SHEET + G3 AUDIT DONE 2026-11-23
+    (Lane A) — docs/DIAL-SHEET.md: 13 exported
+    registries, values live-captured by import. G3 fixes
+    in transit.js/weather.js (buried constants → dials);
+    survival.js clean. Findings in other files:
+    systems/economy.js tuning constants (baseline,
+    unowned), jobs.js retry cap 8, stain.js ghost-skin
+    values, buff.js drip jitter, credits.js
+    DIAL_REGISTRIES aggregates only 5 of 13+ (the dials
+    door is incomplete). Commit ad86bae.
+  - WO-X04 ACCESSIBILITY + MOBILE DONE 2026-11-23
+    (Lane A) — input.js INPUT_DIALS + 44px touch targets
+    enforced at bind; ui.js A11Y_DIALS + text scaling
+    (all 11 font sites route through the scaler) +
+    FACTION_CODING for 7 factions (glyph + shape +
+    Okabe–Ito, never colour-only).
+    tools/wo_x04_a11y_test.mjs 39/39. Commit 5079c26.
+    Stated limits: no reflow at 1.6× yet, canvas prompts
+    lack hit targets, world-space markers = wiring.
+  - Coordinator owner-verified 2026-11-23: tip 24/24,
+    npc-exchange 35/35, X04 suite OK, boot OK.
+  - Lane A Wave 4 DISPATCHED: WO-X04 follow-through
+    (reflow at 1.6× + canvas prompt hit targets) →
+    WO-X05 performance slice (frame-budget probe,
+    measurement only).
+  - Lane C Wave 5 DISPATCHED: credits wall repost +
+    fixture fix + DIAL_REGISTRIES completion + stain/
+    buff G3 leftovers → U-026 corner zones runtime.

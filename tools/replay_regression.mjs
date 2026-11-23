@@ -245,7 +245,12 @@ console.log('\nsuite manifest');
 // The manifest: every *_test.mjs under tools/, enumerated
 // explicitly (boot first, the rest alphabetical). Refreshed
 // in consolidation REGRESSION-REFRESH (Lane D, Wave 10) from
-// the WO-X03 original's 21 suites to the full tree. The
+// the WO-X03 original's 21 suites to the full tree, and again
+// in REGRESSION-REFRESH2 (Lane D, Wave 15): entities_update
+// + stale_traffic (Lane A, Wave 14 — the integration pass's
+// failing-first acceptances, red by design until the wiring
+// lands) and zone_derivation + population (Lane C, Wave 13)
+// listed, 68 suites. The
 // guard below derives the on-disk set and fails loudly on
 // any drift, in either direction.
 const SUITES = [
@@ -268,6 +273,7 @@ const SUITES = [
   'dial_sheet_test.mjs',
   'divergence_test.mjs',
   'economy_core_test.mjs',
+  'entities_update_test.mjs',
   'full_life_live_test.mjs',
   'full_life_test.mjs',
   'gap_fixes_test.mjs',
@@ -280,10 +286,12 @@ const SUITES = [
   'npc_routines_test.mjs',
   'npc_spawn_test.mjs',
   'offline_chain_test.mjs',
+  'population_test.mjs',
   'save_schema_test.mjs',
   'sleep_test.mjs',
   'spend_test.mjs',
   'stain_test.mjs',
+  'stale_traffic_test.mjs',
   'survival_test.mjs',
   'sw_cache_test.mjs',
   'telemetry_test.mjs',
@@ -310,6 +318,7 @@ const SUITES = [
   'wo202_cosmetics_test.mjs',
   'wo203_episodes_test.mjs',
   'wo_x04_a11y_test.mjs',
+  'zone_derivation_test.mjs',
   'zone_encounters_test.mjs',
   'zone_status_test.mjs',
   'zone_ui_test.mjs',

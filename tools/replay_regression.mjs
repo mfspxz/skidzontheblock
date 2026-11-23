@@ -250,7 +250,14 @@ console.log('\nsuite manifest');
 // + stale_traffic (Lane A, Wave 14 — the integration pass's
 // failing-first acceptances, red by design until the wiring
 // lands) and zone_derivation + population (Lane C, Wave 13)
-// listed, 68 suites. The
+// listed, 68 suites; and in REGRESSION-REFRESH3 (Lane D,
+// Wave 17): street_tax (Lane C, Wave 15) + vendor_train
+// (Lane C, Wave 16) listed, 71 suites. The manifest tracks
+// COMMITTED suites: Lane B's wo302_party_test.mjs stands
+// on disk uncommitted (WO-302 in flight) and is
+// deliberately NOT listed until it commits — the guard
+// naming it in a working tree that carries it is the
+// guard working as designed. The
 // guard below derives the on-disk set and fails loudly on
 // any drift, in either direction.
 const SUITES = [
@@ -292,6 +299,7 @@ const SUITES = [
   'spend_test.mjs',
   'stain_test.mjs',
   'stale_traffic_test.mjs',
+  'street_tax_test.mjs',
   'survival_test.mjs',
   'sw_cache_test.mjs',
   'telemetry_test.mjs',
@@ -301,6 +309,7 @@ const SUITES = [
   'transit_test.mjs',
   'u020_fallback_test.mjs',
   'vendor_cycles_test.mjs',
+  'vendor_train_test.mjs',
   'weather_overrides_test.mjs',
   'weather_test.mjs',
   'wo004_wiring_test.mjs',

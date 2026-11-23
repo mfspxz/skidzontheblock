@@ -2262,6 +2262,22 @@ U-002 lands and the tree is worth mirroring.
     4,804/4,804 checks, 26/26 scenarios, exit 0
     — first fully clean gate in the series.
     E4 (the stranger playtest) stays OPEN.
+  - WAVE-3 LANDED + v8 LIVE 2026-11-23:
+    witnessed serves possible (stall crowds),
+    stall product from data, grandmothers on
+    the benches + summons convenes, move-ons
+    were a DEFECT (sweep reach + unreachable
+    threshold) — fixed, proven (street 20/600,
+    doorway 11/600). §4b hardened (21/21 x3).
+    Bundle v8 LIVE (Build-Id
+    skidz-bundle-v8-14c3c9b54b8b, coordinator-
+    verified); regression refresh 8: 105/105
+    suites, 4,852/4,852 checks, exit 0.
+  - WEED SUPPLY LANE DISPATCHED: 'weed' has no
+    supply path into holdings (dealers/catalog
+    deal side/down/rock only) — the fourth
+    product is unreachable. Lane builds the
+    fiction-supported source + ships bundle v9.
   - WAVE-3 NAMED (not blocking the ship): a
     witnessed SERVE is geometrically impossible
     today (stall on open street, census zone-

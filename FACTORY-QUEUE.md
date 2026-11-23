@@ -358,3 +358,42 @@ U-002 lands and the tree is worth mirroring.
   - Lane B Wave 3 DISPATCHED: WO-X02 playtest protocol +
     local-only telemetry shape → WO-011 full-life
     acceptance harness (the Phase 0 exit gate in code).
+  - U-016 DEPOT SIM DONE 2026-11-23 (Lane D) —
+    client/js/depot.js: the real accounting core (basis-
+    point integer math), hash-chained depot ledger that
+    verifies under the governor's own auditChain, review
+    holds settle exactly once (release pays, forfeit to
+    house), governorTransitionFor proven against a real
+    governor (+210¢). tools/depot_test.mjs 33/33.
+    Commit ceaf59f. FLAGGED, not changed: sim split is
+    the locked 69/21/10; live VanCan split on record is
+    69/26/5 — principal's call.
+  - U-012 THE BOOKS DONE 2026-11-23 (Lane D) — rag.js
+    foldBooks(): governor chains folded to totals equal
+    to governor.totals(), every receipt a sealed one-line
+    entry in the paper; a broken chain prints "THE CHAINS
+    DO NOT VERIFY". tools/books_test.mjs 16/16.
+    Commit 0c6f403.
+  - U-011 DAWN SETTLEMENT DONE 2026-11-23 (Lane D) —
+    client/js/dawn.js: stains + dig reports + depot runs
+    + buff result fold into ONE sealed settlement receipt
+    at 07:00; fails closed (double-settle rejected,
+    tampered depot book → zero receipts, zero rep). Zero
+    dice, zero timers. tools/dawn_test.mjs 15/15.
+    Commit dc6335e.
+  - Coordinator owner-verified 2026-11-23: depot 33/33,
+    books 16/16, dawn 15/15, boot OK.
+  - credits_test currently RED — by design, not a
+    regression: the U-017 wall compares signed hashes to
+    files on disk, and in-flight lanes' files are ahead
+    of their signatures. Goes green when the in-flight
+    waves sign; the integration pass re-runs it as a
+    gate and re-cuts wall panels if needed.
+  - DOCTRINE CONFLICT flagged in the production package:
+    U-081 specifies "cash loss RNG" for sleep-in-place —
+    superseded by the CHANCE DOCTRINE (loss comes from
+    digSleeper via simulated detection). Reconcile before
+    U-081 is ever scheduled.
+  - Lane D Wave 2 DISPATCHED: DEPOT SWAP PROOF (jobs.js
+    call pattern vs depot.js core, read-only) → WO-X03
+    replay + regression harness.

@@ -309,6 +309,11 @@ console.log('\nsuite manifest');
 // dealt stall cast at a dealt hour (§4b hardening):
 // still 105 suites. Receipt:
 // receipts/BUNDLE-REFRESH8.md.
+// WEED-SUPPLY (2026-11-23): weed_supply_test (the fourth
+// product's supply path: Jo's stall stocks it, the bridge
+// carries it, a weed head is servable, the 400-seed
+// hot-shot sweep stays clean) listed as it lands: 106
+// suites. Receipt: receipts/WEED-SUPPLY.md.
 const SUITES = [
   'boot_test.mjs',
   'appearance_test.mjs',
@@ -389,6 +394,7 @@ const SUITES = [
   'weather_test.mjs',
   'witness_test.mjs',
   'wave3_cast_stock_test.mjs',
+  'weed_supply_test.mjs',
   'wo004_wiring_test.mjs',
   'wo005_status_test.mjs',
   'wo006_factions_test.mjs',

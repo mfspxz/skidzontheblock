@@ -1092,6 +1092,134 @@ export function dealBarCrowds(input = {}, dialOverrides = {}, data = ROUTINE_DAT
   return bodies;
 }
 
+// ------------------------------------------- stall crowds (Wave-3)
+//
+// The dealing stall stands on open street: zoneAtAll
+// returns no zone at Pigeon Park, so the zone-scoped cast
+// above deals NOBODY within witness range of a serve — a
+// witnessed serve was geometrically impossible (S6a
+// receipt, named gap 1; Session Two F2). The fix is cast,
+// not witness math: a stall crowd record (npc-routines.json
+// `stallCrowds`) deals the people a trading stall implies,
+// by the census's own rules — hour-scoped, deterministic,
+// no rolls, every body carrying its because:
+//
+//   - the QUEUE: buyers waiting where the jam queue is
+//     drawn (the record carries the queue's own offsets).
+//     They face the stall; a serve happens in front of
+//     them, and the reaction table reads them as the
+//     civilians they are (dealing → watch).
+//   - a LOOKOUT across the street, facing the stall —
+//     DEALERS faction: he watches the street, and the
+//     table has him ignore the sale itself.
+//   - PASSERS-BY on the stall's own street, rotating by
+//     dealt 30-minute phases (the routine cycle's own
+//     period): who passes is dealt from the record's
+//     roster, never rolled. The corner-store guard walks
+//     his break here and watches the corner (his record
+//     says watching: he faces the stall — SECURITY reads
+//     dealing as report); the rest face along the street.
+//
+// Windows wrap midnight like the bar crowds': endMinute
+// 1740 = 05:00, and the tail after midnight belongs to
+// the start day's crowd. Outside the window the stall's
+// street deals empty — the control case stays honest.
+
+export const STALL_CROWDS = ROUTINE_DATA.stallCrowds || [];
+
+function stallCrowdActive(rec, minute) {
+  if (rec.endMinute > 1440) return minute >= rec.startMinute || minute < rec.endMinute - 1440;
+  return minute >= rec.startMinute && minute < rec.endMinute;
+}
+
+function faceToward(from, to) {
+  return Math.atan2(to.y - from.y, to.x - from.x);
+}
+
+// Deal every stall crowd standing at a minute of the day.
+// Pure: same minute in → same cast out.
+export function dealStallCrowds(input = {}, data = ROUTINE_DATA) {
+  const minute = input.minuteOfDay !== undefined
+    ? Math.floor(input.minuteOfDay)
+    : (input.now ? input.now.hour * 60 + input.now.minute : null);
+  if (minute === null || !Number.isFinite(minute)) return [];
+  const bodies = [];
+  for (const rec of data.stallCrowds || []) {
+    if (!stallCrowdActive(rec, minute)) continue;
+    const stall = rec.stall;
+    const windowLine = `stall crowd ${rec.id}: ${rec.place} deals its cast from minute ${rec.startMinute} to ${rec.endMinute}; minute ${minute} is inside the window`;
+    for (let k = 0; k < rec.queue.count; k += 1) {
+      const x = stall.x + rec.queue.dx;
+      const y = stall.y + rec.queue.dy + k * rec.queue.spacing;
+      bodies.push({
+        id: `${rec.id}:buyer:${k + 1}`,
+        crowdId: rec.id,
+        place: rec.place,
+        role: 'buyer',
+        type: 'regular',
+        name: `buyer-${k + 1}`,
+        named: false,
+        faction: null,
+        standing: true,
+        x, y,
+        facing: faceToward({ x, y }, stall),
+        because: [
+          windowLine,
+          `a queue is people: buyer ${k + 1} waits at the jam queue's own offset (${rec.queue.dx}, ${rec.queue.dy + k * rec.queue.spacing}) from the stall, facing it`,
+        ],
+      });
+    }
+    {
+      const x = stall.x + rec.lookout.dx;
+      const y = stall.y + rec.lookout.dy;
+      bodies.push({
+        id: `${rec.id}:lookout`,
+        crowdId: rec.id,
+        place: rec.place,
+        role: 'lookout',
+        type: 'lookout',
+        name: 'lookout',
+        named: false,
+        faction: 'DEALERS',
+        standing: true,
+        x, y,
+        facing: faceToward({ x, y }, stall),
+        because: [
+          windowLine,
+          'the lookout stands across the street facing the stall — the dealer\'s own eyes, watching the street',
+        ],
+      });
+    }
+    const pb = rec.passersBy;
+    if (pb && stallCrowdActive({ startMinute: rec.startMinute, endMinute: pb.endMinute }, minute)) {
+      const phase = Math.floor(minute / pb.phaseMinutes);
+      for (let s = 0; s < pb.spots.length; s += 1) {
+        const member = pb.roster[(phase + s) % pb.roster.length];
+        const x = stall.x + pb.spots[s].dx;
+        const y = stall.y + pb.spots[s].dy;
+        bodies.push({
+          id: `${rec.id}:passer:${member.name}`,
+          crowdId: rec.id,
+          place: rec.place,
+          role: member.type,
+          type: member.type,
+          name: member.name,
+          named: false,
+          faction: member.faction,
+          standing: true,
+          x, y,
+          facing: member.watching ? faceToward({ x, y }, stall) : 0,
+          because: [
+            windowLine,
+            `passer-by phase ${phase} (dealt ${pb.phaseMinutes}-minute rotation) puts ${member.name} (${member.type}) on the stall's street at spot ${s + 1}${member.watching ? ' — on his break, watching the corner: he faces the stall' : ' — facing along the street'}`,
+          ],
+        });
+      }
+    }
+  }
+  return bodies;
+}
+
 // Resolve a dialogue tag (anchor#slug) against the street
 // dialogue sheet: a group tag like dialogue-street.json#
 // uni-group returns the group with its lines resolved —

@@ -297,6 +297,10 @@ console.log('\nsuite manifest');
 // guard named as it landed mid-run — and is listed
 // now: 104 suites. Receipt:
 // receipts/REGRESSION-REFRESH7.md.
+// WAVE-3 (2026-11-23): wave3_cast_stock_test (the cast,
+// stock & move-on remainders' proof) listed as it
+// lands: 105 suites. Receipt:
+// receipts/WAVE3-CAST-STOCK.md.
 const SUITES = [
   'boot_test.mjs',
   'appearance_test.mjs',
@@ -376,6 +380,7 @@ const SUITES = [
   'weather_overrides_test.mjs',
   'weather_test.mjs',
   'witness_test.mjs',
+  'wave3_cast_stock_test.mjs',
   'wo004_wiring_test.mjs',
   'wo005_status_test.mjs',
   'wo006_factions_test.mjs',

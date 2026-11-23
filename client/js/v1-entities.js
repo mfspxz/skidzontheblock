@@ -3,7 +3,7 @@ import { Player } from './player.js';
 import { AudioSFX } from './audio.js';
 import { createWeatherClient, updateWeather, survivalEffects, vancouverNow } from './weather.js';
 import {
-  createZoneSpawner, dealBarCrowds, dialogueGroupFor,
+  createZoneSpawner, dealBarCrowds, dealStallCrowds, dialogueGroupFor,
   vendorStateAt, vendorRecordFor, NPC_IDENTITIES,
 } from './npc.js';
 import { Economy as V1Economy } from './v1-economy.js';
@@ -77,6 +77,7 @@ let dialogue = null;
 let dialogueBody = null;
 let population = [];
 let barCrowdBodies = [];
+let stallCrowdBodies = [];
 // WO-006 patrol pressure, blended into updatePolice. The
 // no-governor record is the identity blend (floor 0, scale
 // 1, the shipped 150 px observe distance).
@@ -116,6 +117,11 @@ function updatePopulation() {
   });
   population = active;
   barCrowdBodies = dealBarCrowds({ weekday: clock.weekday, minuteOfDay });
+  // Wave-3: the dealing stall's own street cast — the
+  // stall stands in no zone, so this dealt layer (not the
+  // spawner) is what puts bystanders within witness range
+  // of a serve during dealing hours.
+  stallCrowdBodies = dealStallCrowds({ minuteOfDay });
   // S6a: walking out of earshot walks from a pending dealer
   // offer — the walk half of check-first/trust-or-walk.
   if (pendingDealerOffer && distance(Player, pendingDealerOffer.body) > 140) {
@@ -175,6 +181,7 @@ function populationBodies() {
     ...population.map((body) => stableBody(body, 'spawner')),
     ...barCrowdBodies.map((body, index) => stableBody(
       body?.id ? body : { ...body, id: `bar-crowd-${index}` }, 'bar-crowd')),
+    ...stallCrowdBodies.map((body) => stableBody(body, 'stall-crowd')),
   ];
   const seen = new Set(all.map((body) => body.id));
   for (const id of [...stableBodies.keys()]) {
@@ -1153,7 +1160,7 @@ function drawOverlay(ctx) {
 function getDebug() {
   return {
     rides, serviceVehicles, traffic, people, weather, clock, weatherClient,
-    population, barCrowds: barCrowdBodies, patrol: patrolPressureNow,
+    population, barCrowds: barCrowdBodies, stallCrowds: stallCrowdBodies, patrol: patrolPressureNow,
     zoneNow: zoneAtAll(Player.x, Player.y)?.id ?? null,
     encounterLedger: encounterRunner ? encounterRunner.ledger : [],
     dialogue: {

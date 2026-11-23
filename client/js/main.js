@@ -872,7 +872,13 @@ function isNightHour(hour) { return hour >= 21 || hour < 5; }
 function sleeperNear() {
   if (!isNightHour(game.hour)) return null;
   const bodies = Array.isArray(game.npcBodies) ? game.npcBodies : [];
-  return bodies.find((b) => Math.hypot(b.x - Player.x, b.y - Player.y) <= 60) || null;
+  // Wave-3: dealt standing presences (the stall crowd, the
+  // grandmothers) stand awake on purpose — a body the deal
+  // marks `standing` is never a sleeper, however close it
+  // stands. (The spawner's cast carries no such mark; its
+  // bodies remain the dig surface S6a named.)
+  return bodies.find((b) => b.standing !== true
+    && Math.hypot(b.x - Player.x, b.y - Player.y) <= 60) || null;
 }
 function loopDigStep() {
   const body = sleeperNear();

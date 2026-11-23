@@ -973,11 +973,37 @@ regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v3.2 (S6b, 2026-11-23): the closure wave
+folded in. The seven CLOSURE receipts (lanes A–G) land
+their G4 drafts here: §JOBS gains two addenda — THE FULL
+BOARD (the six kinds of work) and THE LADDER MOVES
+(promotion, the GAP-AUDIT's frozen ladder thawed) —
+re-cut into Law of Root shape in this pass; Lane B's
+§DEALING and §THE BAG CHECK are transcribed and re-cut
+(the drafts carry no Root markers); Lane C's §FOOD,
+§POWERUPS and §HOW YOU DIE are transcribed verbatim in
+the shape as drafted; Lane G's §WITNESSES is
+transcribed verbatim in the shape as drafted; Lane D's
+§RIDES PHYSICS and §THE FARE drafts are re-cut as
+§RIDES and §FARE; §THE FRONT DOOR (Closure F's account,
+creation and settings surfaces) and §THE WAVES and
+§THE STORY (Closure E's encounter sets and story
+bible, docs/STORY-BIBLE.md) are written in the shape
+in this pass from their receipts' facts; and
+§INTEGRATION VERIFICATION gains the S6b addendum —
+Session One's two findings (F1 the undiggable loop,
+F2 the respawn death-loop) and their fixes, proven
+against the shipped loop. The WO-108 snapshot is
+regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipt:
+receipts/S6B-FIXES.md.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
 2. §RESPECT (WO-006) [PREVIEW]
-3. §JOBS (WO-007, with the TIP-FIX addendum)
+3. §JOBS (WO-007, with the TIP-FIX, FULL BOARD and LADDER MOVES addenda)
 4. §THE DEPOT (U-016, with the DEPOT-LIVE addendum)
 5. §SLEEP (WO-009)
 6. §SLEEP-CHANCE (CHANCE-FIX, consolidation draft)
@@ -1046,7 +1072,7 @@ Contents of Part V:
 69. §BLOCK PARTY NIGHTS (WO-302)
 70. §GIVING THINGS AWAY (WO-303)
 71. §INTEGRATION (INTEGRATION-S1, with the INTEGRATION-S2, INTEGRATION-S3 and INTEGRATION-S4 addenda)
-72. §INTEGRATION VERIFICATION (INT-ACCEPTANCE-PACK, consolidation draft)
+72. §INTEGRATION VERIFICATION (INT-ACCEPTANCE-PACK, consolidation draft, with the S6b addendum)
 73. §TALKING ON THE BLOCK (U-041)
 74. §REGISTERS (U-042)
 75. §THE WORD ON YOU (U-043, with the U-043-HOOKUP addendum)
@@ -1057,7 +1083,18 @@ Contents of Part V:
 80. §SYNDICATION (WO-403)
 81. §THE ROSTER (U-046)
 82. §THE DEPLOY PATH (DEPLOY-PATH)
-83. GAPS
+83. §DEALING (Closure B)
+84. §THE BAG CHECK (Closure B)
+85. §FOOD (Closure C)
+86. §POWERUPS (Closure C)
+87. §HOW YOU DIE (Closure C)
+88. §WITNESSES (Closure G)
+89. §RIDES (U-047, Closure D)
+90. §FARE (U-065, Closure D)
+91. §THE FRONT DOOR (Closure F)
+92. §THE WAVES (Closure E)
+93. §THE STORY (Closure E)
+94. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -1161,6 +1198,55 @@ shrank.
 **ELI25.** Your tip is a grade on the ride you just drove:
 quick, clean, and straight pays in full, and the receipt
 shows which part of the driving cost you when it doesn't.
+
+### §JOBS addendum — the full board (Closure A)
+
+*Source: receipts/CLOSURE-JOBS-laneA.md (Closure A, Lane A),
+re-cut into Law of Root shape at v3.2 fold-in.*
+
+**How.** Six kinds of work stand on the board now: errands
+and depot runs from the first morning; trike shifts and the
+paper route at T1; commissions at T2 — faction work dealt by
+named givers, whose completion moves the giver's meters; and
+crew jobs at T3, which additionally ask the dealers' respect
+(≥ 30 on the meter) before the crew will ride with you.
+Every offer is dealt face-up, every wage is the route's own
+arithmetic, and every completion lands in the quest log with
+its pay.
+
+**Why.** Work is how a new character touches every
+other system — money, meters, tiers — so the board had to be
+complete before any of those could be honest. A gate that
+cannot be checked does not stand open: no governor, no crew
+job.
+
+**ELI25.** The board is the block's want ads, except
+every ad is real, the pay is printed on it, and the fancy
+jobs check your reputation at the door.
+
+### §JOBS addendum — the ladder moves (Closure A)
+
+*Source: receipts/CLOSURE-JOBS-laneA.md (Closure A, Lane A),
+re-cut into Law of Root shape at v3.2 fold-in.*
+
+**How.** Every step, after the job receipts land, the loop
+asks one question: does the governor's fold already meet the
+next tier's dials — rep, cash handled, best faction meter?
+If yes, the promotion is proposed through the same sync door
+as every other earning, and the player is told in the prompt
+and the journal exactly what opened. If no, nothing is
+proposed and nothing is written.
+
+**Why.** A ladder nobody can
+climb is a poster, not a system. The check reads receipts,
+not claims, so the climb is exactly as real as the work that
+earned it — and because the proposal only fires on a met
+fold, the governor's refusal path stays what it is: a proof
+the numbers were never there.
+
+**ELI25.** The books decide
+when you've earned the next rung; the game just notices
+before you do and says so out loud.
 
 ## §THE DEPOT
 
@@ -5017,6 +5103,55 @@ this section, underneath, because a house whose
 report hides its repairs is a house you should not
 buy.
 
+### §INTEGRATION VERIFICATION addendum — S6b: Session One's two findings, closed
+
+*Source: receipts/SESSION-ONE-W22-laneD.md (Session One,
+Lane D) and receipts/S6B-FIXES.md (the fixes, this
+consolidation). Written in Law of Root shape at fold-in.*
+
+**How.** Session One ran the playtest kit against the
+shipped loop (bundle v6) and filed two findings no module
+suite had caught. F1 — diggers could never dig: sleep.js's
+routes live in a 1000×920 route frame while the loop's
+placements live in map.js's world pixels (21,494 × 13,804),
+over a thousand pixels from any route point; the session's
+probe dealt 2,400 nights and recorded zero digs, zero
+moved-ons, zero exposure. The fix is a seam, not a
+retune: beginNightSleep now projects the placement into
+route space (uniform scale, letterboxed — a search radius
+stays a radius and the dig math is untouched) for the
+simulation only, while the sleeper's rendered record keeps
+world coordinates. Proven by
+tools/night_loop_space_test.mjs against the loop's own
+spots: 665 digs across 3,600 dealt nights, exposure
+records on 1,036 nights, the unprojected control arm
+still at zero, and the same dealt night replaying to the
+same report. F2 — survival was a boot singleton never
+reset at respawn, so a body that died starving, soaked,
+frozen and spent woke the next character with the same
+loads and death-looped at the spawn. handleDeath now ends
+any sleep the death interrupted and calls resetSurvival:
+the new life starts with a fresh body (loads cleared,
+hunger at its spawn value, sanity whole, no overdose
+carried) while the account — stains, rep, the governor's
+chain — persists untouched. Proven by
+tools/respawn_body_test.mjs, which drives the shipped
+loop through two wrecked-body deaths and samples the
+second life's first minutes at the Carnegie stand: no
+survival-damage gate is ever approached.
+
+**Why.** Both defects lived in the joins, not the parts:
+a coordinate seam between two honest modules, and a
+lifecycle seam between a singleton and a respawn. Every
+module suite passed because every module was telling the
+truth in its own frame. Session One — a stranger's-eye
+run over the assembled game — exists to catch exactly
+this class, and did.
+
+**ELI25.** The parts all worked; the game didn't, in two
+places where two systems shake hands. Now the diggers can
+reach your bed, and a new life wakes up in a new body.
+
 ## §TALKING ON THE BLOCK
 
 *Source: receipts/U-041-U-042-laneC.md (U-041,
@@ -5560,6 +5695,356 @@ itself, the truck checks the list before it
 leaves, and the one thing that must never be
 packed — the key — is verified to already be in
 the house before the truck rolls.
+
+## §DEALING
+
+*Source: receipts/CLOSURE-DEALING-laneB.md (Closure B,
+Lane B), re-cut into Law of Root shape at v3.2 fold-in —
+the draft carries no Root markers.*
+
+**How.** Dealing is the block's core verb, and it runs on dealt
+content end to end. A bag is dealt — product, purity card,
+true weight — before anyone touches it: the purity bags
+are finite and their composition is public (DEALING_DIALS),
+and the fentanyl card exists only in the down and rock
+bags, never in side. You hold bags in dealing holdings, a
+sealed ledger of everything you have held, sold, burned
+and lost. Buyers queue at the stall from the jam engine;
+serving one is gated on standing — the governor's fold
+must read T2 (the job:dealing gate) or the queue refuses
+you by name. A served sale pays the faction-band price
+into the economy book, moves the governor's cash-handled
+by the same dollars in cents, and fires the dealing
+action: DEALERS +10, LAW −10. Sell on taxed ground and
+the street tax accrues inside the sale's own sealed
+entry. Sell a fake the buyer detects and the burn fires:
+DEALERS −30, rep −10, and a burn-note on your account
+that never comes off. Supply is the street itself:
+dealers' asks, two stalls stocking Green Label and Black
+Market, Eli's train-stocked goods, Tina's circuit stock —
+each finite, each dealt, each refusable when it is gone.
+
+**Why.** Nothing about a sale is rolled at the moment it
+happens: the bag was dealt before anyone touched it, its
+composition is public knowledge, the buyer's detection is
+a physical read (§THE BAG CHECK), and every consequence —
+the faction moves, the tax, the burn — lands in books
+that keep it forever. Dealing is where the game's
+doctrine is tested hardest, because dealing is where a
+less honest game would reach for the dice.
+
+**ELI25.** The bag was packed before you saw it, the
+price is the band you're standing in, and if you sell a
+fake, the block remembers longer than you will.
+
+## §THE BAG CHECK
+
+*Source: receipts/CLOSURE-DEALING-laneB.md (Closure B,
+Lane B), re-cut into Law of Root shape at v3.2 fold-in —
+the draft carries no Root markers.*
+
+**How.** Before money moves — buying
+from a dealer, or weighing what you are about to serve —
+you put the bag on the scale and read it: the TRUE grams
+against the nominal, and the tells the contents carry. A
+parmesan fake smells of cheese rind and crumbles wrong,
+and it weighs light; a fentanyl cut shows a chemical blue
+sheen on the crystals and weighs true, which is exactly
+what makes it dangerous. At
+handoff the buyer runs the same check you did: parmesan
+is read on the smell, every time, and that detection —
+not a die — is what burns you.
+
+**Why.** The bag check is the game's signature act of attention,
+and it never lies to you. The check shows you everything
+the bag physically is; what it never does is decide for
+you. Trust the bag or walk — the outcome of that choice
+is the same dealt bag, every time, for every player.
+
+**ELI25.** The scale never lies and never chooses.
+Parmesan smells like cheese and weighs light; the cut
+weighs true and shines blue. Read it, then decide who
+you are.
+
+## §FOOD
+
+*Source: receipts/CLOSURE-BODY-laneC.md (Closure C,
+Lane C), transcribed verbatim at v3.2 fold-in.*
+
+**How.** Eating is a verb now: hold food — from a vendor, a
+till, Mira, or the line — and use it, and the item's effect,
+written as data in the effects table, folds into the body:
+hunger up, loads down, health by the amount on the receipt.
+The block also feeds people itself: every food place and
+food bank deals a finite number of meals a day, dealt from
+the day itself, free at the services and the missions.
+
+**Why.** Hunger was a clock with no hands: it drained,
+starved, and killed, and the one function that could feed
+it had never been called by the game. A pressure with no
+remedy is not a system, it is a timer on dying.
+
+**ELI25.** Soup works now. So does the food bank — go early,
+the line is dealt and it runs out.
+
+## §POWERUPS
+
+*Source: receipts/CLOSURE-BODY-laneC.md (Closure C,
+Lane C), transcribed verbatim at v3.2 fold-in.*
+
+**How.** Every consumable carries its effect as data:
+coffee's restedness and wired window, weed's calm (faces
+and prices soften, measurably), acid's window where the
+night's hazard cannot raise your exposure at all. The
+hazard curve — the Night Presses In — is finally read: it
+multiplies exposure, the thing diggers and detection run
+on, and the buffs bend that number, never a dice roll.
+
+**Why.** Powerups that are numbers in a table anyone can
+audit cannot quietly become slot machines; and a hazard
+nobody consumes is decoration. Exposure is the honest
+currency: shown, derived, traceable.
+
+**ELI25.** Coffee wakes you, weed calms the block, acid
+makes the night blind — for exactly as long as the tin
+says, and the tin is data.
+
+## §HOW YOU DIE
+
+*Source: receipts/CLOSURE-BODY-laneC.md (Closure C,
+Lane C), transcribed verbatim at v3.2 fold-in.*
+
+**How.** Deaths carry their causes now: the killing system
+names it — bus, cold, starved, dug, rival, od — the stain
+stores it, and the ghost wears it (flat for the bus, drip
+for the cold, ashen for the overdose, thin for the
+starved). Lethal damage that an ambulance can still answer
+leaves the body downed instead of dead; cut product
+overdoses, and naloxone — free at the pharmacy and the
+OPS, as it should be — stands the body back up.
+
+**Why.** A haunting system whose every ghost is identical
+teaches the player nothing about the block that killed
+them. The cause is the lesson, and the downed window is
+the difference between a death and a story about almost.
+
+**ELI25.** Die by the bus, haunt flat. Die cold, haunt
+dripping. Get cut product, go down — and hope somebody
+nearby is carrying the kit.
+
+## §WITNESSES
+
+*Source: receipts/CLOSURE-WITNESS-laneG.md (Closure G,
+Lane G), transcribed verbatim at v3.2 fold-in.*
+
+**How.** Every body on the block has eyes and a facing.
+When a flagged act happens — a sale, a dig, a piece
+going up, a burn, a swing — the witness system asks, for
+every body present: was it inside your noise radius
+(heard), and was it inside your vision cone long enough
+(exposure × time × their perception, scaled by how
+visible you were standing there). Whoever saw decides
+what to do from a printed table — by who they are and
+what you did: grandmothers confront, security reports a
+sale, dealers mind their business until you burn
+someone. A report is not instant: the witness walks it
+to a phone, or radios it if the law is standing there,
+and it only counts when it arrives — unless you reach
+them first. When it lands, the law's meter moves, and
+the patrols lean harder, through the same books as
+everything else.
+
+**Why.** A crime nobody sees is a menu choice; a crime
+somebody sees is a story. The genre learned this from
+Party Hard's phone run and Monaco's warning civilians:
+the witness is what turns stealth from a stat into a
+social game — who is standing where, facing which way,
+in what light, becomes the player's real opponent. And
+because perception is geometry, never dice, a report
+against you always has a name, a route, and a number of
+seconds attached. You were not unlucky. Marla was
+standing right there.
+
+**ELI25.** Stealth game perception, minus the casino:
+cones and noise radii are dealt numbers you can read
+before you commit (the noise radius is a dial the act
+itself carries), visibility is arithmetic on light,
+speed, and what's in your hand — stand still in the
+dark and the math says exactly how much harder you are
+to see. The reaction table is data, so new casts (Lane
+E's waves) change who reacts without touching the
+machine. Reports ride the governor's existing LAW path
+— one suspicion economy, two feeders (dealing heat,
+witnesses), no forked pools to reconcile later.
+
+## §RIDES — physics
+
+*Source: receipts/CLOSURE-WORLD-laneD.md (Closure D,
+Lane D — its §RIDES PHYSICS draft), re-cut into Law of
+Root shape at v3.2 fold-in.*
+
+**How.** Walk up to any ride parked west of spawn and press E. The
+ride's name and top speed are on the prompt. E again steps off; the
+ride stays where you left it.
+
+**Why.** A wheelchair and a BMX are not
+the same vehicle with different paint — each ride carries its real
+top speed and acceleration, and your body obeys them: the BMX takes
+over four seconds to reach full speed, and braking costs the same.
+Rain slows anything with wheels; crutches don't care.
+
+**ELI25.** You
+don't teleport onto a bike at full speed — you push off, gather
+speed, and slow down before the corner, because the numbers are
+the ride's, not a costume.
+
+## §FARE
+
+*Source: receipts/CLOSURE-WORLD-laneD.md (Closure D,
+Lane D — its §THE FARE draft), re-cut into Law of Root
+shape at v3.2 fold-in.*
+
+**How.** At any Hastings stop, E waits. The prompt shows the fare
+(310¢). Space before the bus comes chooses: pay it like a citizen,
+or ride free and take +25 heat when you board.
+
+**Why.** The fare is a
+price you can read before you commit, not a dice roll at the door.
+Paying settles through your books like any other spend; evading is
+a decision with a named, fixed cost — the driver writes something
+down, and the street notices. No fare, no ride: a refused bus
+leaves without you, and the next one asks again.
+
+**ELI25.** The bus
+costs what the sign says. Sneaking on always works and always
+costs the same heat. Nothing about it is luck.
+
+## §THE FRONT DOOR
+
+*Source: receipts/CLOSURE-SHELL-laneF.md (Closure F,
+Lane F), written in Law of Root shape at v3.2 fold-in
+from the receipt's facts.*
+
+**How.** The front door is three surfaces, and all three
+are real now. The account: your identity is an Ed25519
+key minted in this browser — the pause menu's ACCOUNT +
+RECOVERY CODE row shows the account id and a recovery
+code (614 characters, copy button beside it), and the
+title screen's restore line ("4 · HAVE A CODE? RESTORE
+YOUR ACCOUNT") takes a pasted code and reloads the game
+under the restored identity, its totals read off the
+governor's fold identical. A refused import writes
+nothing. You are told once, on the title and creation
+surfaces, that the account lives in this browser and
+where its key page is; the pause surface carries the
+standing line after. Creation: the CHOOSE YOUR RUNNER
+screen is a working picker — twelve street names and six
+looks, cycled live, the figure repainted as you choose,
+worn cosmetics showing on it; the name you pick is the
+name your stains carry. Settings: the pause menu is the
+settings surface — SOUND on/off, VOLUME, TEXT SIZE,
+persisted across sessions, with rows onward to the field
+manuals, the credits wall and the street journal.
+
+**Why.** The gap audit's shell findings were all one
+finding: the game's front door was theatre. An account
+the player never knew existed, in storage a browser can
+wipe, is an account designed to be lost; a creation
+screen offering no choices teaches the player their
+choices are fake; settings that don't persist are a
+promise the game breaks every morning. The recovery
+code makes the identity portable with no server account
+and no password — the code is the key, and the game
+says so where the player can act on it.
+
+**ELI25.** Your account is a code, not a password: save
+it somewhere, paste it anywhere, you're you again. The
+name you pick is the name on your grave, and the volume
+you set is the volume you get tomorrow.
+
+## §THE WAVES
+
+*Source: receipts/CLOSURE-STORY-laneE.md (Closure E,
+Lane E), written in Law of Root shape at v3.2 fold-in
+from the receipt's facts.*
+
+**How.** Three dealt threats ride the block's encounter
+sets (client/data/encounters-waves.json), and none of
+them rolls dice. The grandmothers: a summons and the
+standing — they sit at the top of the witness table
+(§WITNESSES), confronting what they see, and their
+court is the goof economy's endgame: the escalation
+order runs blankets close → court convenes → physical,
+or Sergeant Park's arrest-as-rescue. The CPS
+searchlight: a chase that is an exposure cone, not a
+stat roll — be taken and it costs one day and your
+carried illegals, never your name; three takings
+escalate the block's protection. The grey car: a
+predator whose whole rule is distance to witnesses —
+safety is standing where people can see you, computed,
+not chanced.
+
+**Why.** The pitch promised waves — grandmothers, CPS,
+the grey car — and the shipped game had none of them:
+sprite names and dead dialogue lines. The waves are the
+block's immune system, the part of the street that
+answers back, and they had to run on the same doctrine
+as everything else: geometry, standing and printed
+escalation orders, so a taking always has a cause the
+player can read and a counter they can choose.
+
+**ELI25.** Grandmothers see everything and forgive
+selectively. The searchlight takes your day, not your
+name. The grey car only hunts empty sidewalks — stay
+witnessed.
+
+## §THE STORY
+
+*Source: docs/STORY-BIBLE.md (Closure E, Lane E) — the
+book of the story, kept there in full; this section is
+its brief. Written in Law of Root shape at v3.2
+fold-in.*
+
+**How.** The story is the ladder, told in five acts —
+each act carries a want, a price, a betrayal and a set
+piece, and the full text lives in the story bible.
+Act I, T0, THE NEW FACE: errands and depot runs; the
+want is to be greeted by name; the set piece is the
+first dawn settlement. Act II, T1, THE KNOWN FACE:
+trike shifts and paper routes; you become somebody the
+block can file. Act III, T2, THE WEIGHT: dealing
+unlocks, and the commissions run — the light bag, the
+hot batch, the grey car; the betrayal is yours,
+probably. Act IV, T3, THE COURT: crew jobs, and the
+grandmothers' court sits (§THE WAVES). Act V, T4, THE
+NAME: the golden ghost, the paper leading its box with
+your round — and the Night Depot endgame behind the
+lost-property office by Clark & Georgia: help people,
+be seen helping, ask the clerk about the phrase, talk
+to Jo, knock twice at the crooked cyan door. Both
+endings stand in the bible: Keeper, and the light left
+on. In the game, nine story missions (paper routes ×3,
+commissions ×3, crew jobs ×3) and four act beats keyed
+to promotions carry the arc through the job book
+(§JOBS).
+
+**Why.** The gap audit found no story arc because the
+spine was a ladder nobody could climb — plot and
+progression were the same missing staircase. The bible
+writes the climb as the story itself: each tier is an
+act with something wanted and something it costs, so
+when promotion was wired (§JOBS — the ladder moves),
+the plot started moving with it. The ending was never
+hidden behind a boss; it is behind being the kind of
+neighbour the block remembers, and every rung of it is
+something you actually did.
+
+**ELI25.** Five acts, and the stairs are the story: new
+face, known face, the weight, the court, the name. Do
+the small things for the same people, more than once,
+and one night a door you've walked past a hundred times
+is open — because you knocked twice, and because it was
+you knocking.
 
 ## GAPS
 

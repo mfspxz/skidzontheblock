@@ -3,7 +3,7 @@
 //
 // Proves the in-world manual snapshot is a faithful,
 // deterministic projection of the single source
-// (docs/manual/SKIDZ-MANUAL.md, v3.1 incl. Part V):
+// (docs/manual/SKIDZ-MANUAL.md, v3.2 incl. Part V):
 //
 //  - regenerating the snapshot from the unchanged manual
 //    yields a byte-identical file — twice via the CLI and
@@ -92,6 +92,15 @@
 //    takes its FINAL shape — S4's pack table
 //    verbatim at 10/10, f3/f4 closed with their
 //    mechanisms, three runs cited) carry the shape;
+//  - the v3.2 sections (the closure fold-in: §DEALING,
+//    §THE BAG CHECK, §FOOD, §POWERUPS, §HOW YOU DIE,
+//    §WITNESSES, §RIDES, §FARE, §THE FRONT DOOR,
+//    §THE WAVES, §THE STORY, the FULL BOARD and LADDER
+//    MOVES addenda under §JOBS, and the S6b addendum
+//    under §INTEGRATION VERIFICATION) carry the root
+//    shape — Lane C/G sections verbatim as drafted,
+//    the rest re-cut or written in the shape at
+//    fold-in (receipts/S6B-FIXES.md);
 //  - the reader surface (client/js/systems/manuals.js)
 //    serves parts/sections/section/search over the
 //    snapshot and refuses unknown ids with null.
@@ -152,7 +161,7 @@ ok(!!partV, 'snapshot carries Part V');
   ok(tocStart !== -1, 'manual carries its Contents of Part V');
   const tocRegion = manualText.slice(tocStart, manualText.indexOf('\n## ', tocStart));
   const entries = [...tocRegion.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => m[1].trim());
-  ok(entries.length >= 83, `TOC lists ${entries.length} entries (83 at v3.1)`);
+  ok(entries.length >= 94, `TOC lists ${entries.length} entries (94 at v3.2)`);
   const titles = partV.sections.map(s => squash(s.title).toUpperCase());
   for (const entry of entries) {
     const name = squash(entry.replace(/\s*\(.*$/, '')).toUpperCase();
@@ -218,6 +227,10 @@ ok(!!partV, 'snapshot carries Part V');
   // v3.1 anchors: the sections the Wave 22 census folded in.
   for (const anchor of ['§THE ROSTER', '§THE DEPLOY PATH']) {
     ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v3.1 section present: ${anchor}`);
+  }
+  // v3.2 anchors: the closure sections the S6b census folded in.
+  for (const anchor of ['§DEALING', '§THE BAG CHECK', '§FOOD', '§POWERUPS', '§HOW YOU DIE', '§WITNESSES', '§RIDES', '§FARE', '§THE FRONT DOOR', '§THE WAVES', '§THE STORY']) {
+    ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v3.2 section present: ${anchor}`);
   }
 }
 
@@ -417,6 +430,25 @@ console.log('root layers — bold and inline forms, pointer, draft');
     && squash(verif.body).includes('HAUNT_POINTER_SECONDS = 20') && squash(verif.body).includes('2025bee')
     && squash(verif.body).includes('v1-entities.js:471') && squash(verif.body).includes('13,780'),
     '§INTEGRATION VERIFICATION FINAL shape: S4 pack table verbatim at 10/10, f3/f4 closes + three runs cited');
+  // v3.2: the closure sections all carry the root shape — the
+  // Lane C/G sections verbatim as drafted, the Lane B/D
+  // sections and the §JOBS addenda re-cut at fold-in, the
+  // shell/story sections and the S6b addendum written in the
+  // shape at fold-in.
+  for (const name of ['§DEALING', '§THE BAG CHECK', '§FOOD', '§POWERUPS', '§HOW YOU DIE', '§WITNESSES', '§RIDES', '§FARE', '§THE FRONT DOOR', '§THE WAVES', '§THE STORY']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
+      `${name} in Law of Root shape at v3.2`);
+  }
+  for (const name of ['§JOBS addendum — the full board', '§JOBS addendum — the ladder moves']) {
+    const sec = partV.sections.find(s => s.title.startsWith(name));
+    ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
+      `${name} in Law of Root shape at v3.2`);
+  }
+  const s6b = partV.sections.find(s => s.title.startsWith('§INTEGRATION VERIFICATION addendum — S6b'));
+  ok(!!s6b && s6b.shape === 'root' && s6b.how && s6b.why && s6b.eli25
+    && squash(s6b.body).includes('665 digs') && squash(s6b.body).includes('resetSurvival'),
+    'S6b addendum in Law of Root shape at v3.2, F1/F2 fixes and their proofs named');
 }
 
 // ----------------------------------------------------------------

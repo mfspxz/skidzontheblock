@@ -109,20 +109,37 @@ export async function talkTo(pilot, match, { timeoutMs = 180000, choicePolicy = 
   return { ok: res.changed || choices > 0, body, interactChanged: res.changed, choices, journalDelta: ((end?.journalLegit || []).length - legit0) };
 }
 
-// Eat: try the world's own surfaces in order — a food place, a
-// vendor body, held food (E with nothing near). Hunger is the
-// oracle: success = hunger rose or an eat receipt/journal landed.
+// Eat: the shipped game's real food loop (probe-proven on this
+// build). Mira stands at spawn+(100,-28) and sells soup for $3 —
+// Space at her buys; held food is eaten with Space away from a
+// target. Food places serve a 'meal' on Space (the day's line,
+// finite servings — some places deal zero), eaten with a second
+// Space. Hunger is the oracle: success = hunger rose.
 export async function eatSomewhere(pilot, { places = [], timeoutMs = 240000 } = {}) {
   const s0 = await pilot.snap();
   const hunger0 = s0?.hunger;
+  const rose = async (from) => { const s = await pilot.snap(); return (s && from != null && s.hunger > from + 2) ? s : null; };
+  if ((s0?.cash ?? 0) >= 3) {
+    const sp = { x: 1206.777 + 100, y: 2718.774 - 28 };
+    await pilot.goto(sp.x, sp.y, { timeoutMs: 120000, arriveRadius: 22, sprint: true, label: 'eat:mira' });
+    await pilot.action('buy-soup-at-mira');
+    await pilot.goto(sp.x - 130, sp.y + 70, { timeoutMs: 60000, arriveRadius: 24, sprint: true, label: 'eat:step-away' });
+    await pilot.action('eat-held');
+    await pilot.page.waitForTimeout(900);
+    const s = await rose(hunger0);
+    if (s) return { ok: true, via: 'Mira (soup, $3)', hungerDelta: Math.round((s.hunger - hunger0) * 10) / 10 };
+  }
   for (const place of places) {
-    const go = await pilot.goto(place.x, place.y, { timeoutMs: 120000, arriveRadius: 70, sprint: true, label: 'eat:' + place.name });
+    const hB = (await pilot.snap())?.hunger ?? hunger0;
+    const go = await pilot.goto(place.x, place.y, { timeoutMs: 120000, arriveRadius: 30, sprint: true, label: 'eat:' + place.name });
     if (!go.arrived) continue;
-    const r = await pilot.interact('eat:' + place.name);
-    await pilot.page.waitForTimeout(800);
-    const s = await pilot.snap();
-    if (s && hunger0 != null && s.hunger > hunger0 + 2) return { ok: true, via: place.name, hungerDelta: Math.round((s.hunger - hunger0) * 10) / 10 };
-    if (r.changed) return { ok: true, via: place.name + ' (state changed; hunger flat)', hungerDelta: s ? Math.round((s.hunger - hunger0) * 10) / 10 : null };
+    await pilot.interact('eat:' + place.name);
+    await pilot.action('eat-serve:' + place.name);
+    await pilot.page.waitForTimeout(700);
+    await pilot.action('eat-served:' + place.name);
+    await pilot.page.waitForTimeout(900);
+    const s = await rose(hB);
+    if (s) return { ok: true, via: place.name, hungerDelta: Math.round((s.hunger - hB) * 10) / 10 };
   }
   return { ok: false, reason: 'no-food-surface-worked', hunger0 };
 }
@@ -138,7 +155,15 @@ export async function sleepAtSpot(pilot, { tier = null, timeoutMs = 300000 } = {
   spots.sort((a, b) => Math.hypot(a.x - me.x, a.y - me.y) - Math.hypot(b.x - me.x, b.y - me.y));
   const spot = spots[0];
   const go = await pilot.goto(spot.x, spot.y, { timeoutMs: 150000, arriveRadius: 40, sprint: true, label: 'sleep:' + spot.id });
-  if (!go.arrived) return { ok: false, reason: 'spot-unreachable:' + go.reason, spot };
+  if (!go.arrived) {
+    // The spot may sit inside a footprint the walker cannot
+    // enter; try the verbs from wherever the walker stopped —
+    // the prompt radius may still cover it — and say so.
+    await pilot.interact('sleep-spot-edge');
+    let wEdge = await pilot.waitFor(s => s.sleeping, { timeoutMs: 8000, label: 'sleep-edge' });
+    if (!wEdge.ok) { await pilot.action('sleep-spot-edge-action'); wEdge = await pilot.waitFor(s => s.sleeping, { timeoutMs: 8000, label: 'sleep-edge-2' }); }
+    if (!wEdge.ok) return { ok: false, reason: 'spot-unreachable:' + go.reason + ' (verbs dead at edge too)', spot, navDist: Math.round(go.dist || 0) };
+  }
   const settlements0 = s0.settlements || 0;
   const day0 = s0.day, hour0 = s0.hour;
   await pilot.interact('sleep-spot');

@@ -129,24 +129,32 @@ export class Pilot {
     await this.page.waitForTimeout(ms);
     this.friction.idleGaps.push({ why, ms: Date.now() - t0, at: new Date().toISOString() });
   }
-  // Ride the bus: wait at a stop (E), stay on while the player is
-  // being carried, get off near the target stop (E). All observed
-  // through state; if the bus contract differs, we find out here.
-  async rideBusTo(stopIndex, { timeoutMs = 240000 } = {}) {
+  // Ride the bus: the caller stands at a stop. On the
+  // real-schedule build a bus must actually be AT the stop to
+  // board — wait there, pressing E every few seconds, until
+  // the tap shows a ride or carried motion; then stay on until
+  // near the target stop and get off (E). All observed through
+  // state; if the bus contract differs, we find out here.
+  async rideBusTo(stopIndex, { timeoutMs = 240000, boardWaitMs = 300000 } = {}) {
     const target = WORLD.busStops[stopIndex];
     const before = await this.snap();
-    await this.interact('wait-for-bus');
-    const t0 = Date.now();
     let wasMoving = false;
-    while (Date.now() - t0 < timeoutMs) {
-      const s = await this.snap();
-      if (!s) break;
-      const d = Math.hypot(target.x - s.x, target.y - s.y);
-      const speed = Math.hypot(s.vx || 0, s.vy || 0);
-      if (speed > 40) wasMoving = true;
-      if (wasMoving && d < 120) { await this.interact('leave-bus'); break; }
-      if (!wasMoving && Date.now() - t0 > 60000) break;
-      await this.page.waitForTimeout(500);
+    const tB = Date.now();
+    while (Date.now() - tB < boardWaitMs) {
+      await this.interact('wait-for-bus');
+      const chk = await this.waitFor(s => !!s.ride || Math.hypot(s.vx || 0, s.vy || 0) > 40, { timeoutMs: 5000, pollMs: 400, label: 'bus-board-check' });
+      if (chk.ok) { wasMoving = true; break; }
+      await this.idle(4000, 'wait-for-bus');
+    }
+    if (wasMoving) {
+      const t0 = Date.now();
+      while (Date.now() - t0 < timeoutMs) {
+        const s = await this.snap();
+        if (!s) break;
+        const d = Math.hypot(target.x - s.x, target.y - s.y);
+        if (d < 120) { await this.interact('leave-bus'); break; }
+        await this.page.waitForTimeout(500);
+      }
     }
     const after = await this.snap();
     return { wasMoving, arrivedNear: after ? Math.hypot(target.x - after.x, target.y - after.y) < 200 : false, before, after };

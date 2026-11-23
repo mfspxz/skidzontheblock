@@ -5,6 +5,7 @@ import { Input } from './input.js';
 import { Map } from './map.js';
 import { saveSlot, loadSlot } from './systems/save.js';
 import { contentHash } from './systems/sync.js';
+import { gameBus, BUS_EVENTS } from './systems/bus.js';
 import { simulateNight } from './sleep.js';
 
 const HALF_WIDTH = 6;
@@ -69,10 +70,19 @@ export const Player = {
       }
     }
 
+    // U-021 COLLISION emission: this is the receipt's exact
+    // site — the axis is known here and nowhere else, at the
+    // moment canOccupy() refuses the step and the axis
+    // velocity is zeroed. Emitted only when movement on that
+    // axis was actually attempted (velocity non-zero), with
+    // the position the body stayed at.
     const nextX = this.x + this.vx * dt;
     if (canOccupy(nextX, this.y)) {
       this.x = nextX;
     } else {
+      if (this.vx !== 0) {
+        gameBus.emit(BUS_EVENTS.COLLISION, { axis: 'x', x: this.x, y: this.y });
+      }
       this.vx = 0;
     }
 
@@ -80,6 +90,9 @@ export const Player = {
     if (canOccupy(this.x, nextY)) {
       this.y = nextY;
     } else {
+      if (this.vy !== 0) {
+        gameBus.emit(BUS_EVENTS.COLLISION, { axis: 'y', x: this.x, y: this.y });
+      }
       this.vy = 0;
     }
   },

@@ -867,6 +867,35 @@ regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v2.9 (Lane D, Wave 20, 2026-11-23): fresh
+census at commit 2b9f7a8 — 143 committed receipts, every
+one accounted for: the 138 of the v2.8 census and five
+more (DIALS5's receipt was amended in place in the same
+window — its §5 bundle-skip note — and its v2.8 addendum
+stands). Lane D's MANUAL-CENSUS15 is embodied in these
+intro notes per the standing precedent. Folded in here:
+INTEGRATION-S3's G4 lines ride as a third addendum under
+§INTEGRATION, re-cut into Law of Root shape in this pass;
+§INTEGRATION VERIFICATION is brought to its final shape
+— the pack's design and its 8/10 standing result, with
+the two FAILs (f3 the jam purse, f4 the haunt pointer)
+named as open items owned by the S4 micro-stream, not
+smoothed over, and INTEGRATION-S3's decomposition of
+both recorded beside them; Lane C's U-043 and U-044
+drafts are transcribed verbatim as §THE WORD ON YOU and
+§WHERE YOU'RE STANDING and U-045's as §THE BOX, all
+carrying their Law of Root layers inline, as drafted;
+Lane B's WO-402 draft is transcribed as §TRAVELLING and
+re-cut into Law of Root shape in this pass — the draft
+carries no Root markers. No S4 receipt, no U-043
+v1-entities hookup receipt and no bundle v5 receipt
+exists at this census; they are named in GAPS as the
+new tail, not chased. The WO-108 snapshot is
+regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -939,12 +968,16 @@ Contents of Part V:
 68. §DUG WHILE YOU WERE GONE (U-040)
 69. §BLOCK PARTY NIGHTS (WO-302)
 70. §GIVING THINGS AWAY (WO-303)
-71. §INTEGRATION (INTEGRATION-S1, with the INTEGRATION-S2 addendum)
+71. §INTEGRATION (INTEGRATION-S1, with the INTEGRATION-S2 and INTEGRATION-S3 addenda)
 72. §INTEGRATION VERIFICATION (INT-ACCEPTANCE-PACK, consolidation draft)
 73. §TALKING ON THE BLOCK (U-041)
 74. §REGISTERS (U-042)
-75. §THE OPERATOR (WO-401)
-76. GAPS
+75. §THE WORD ON YOU (U-043)
+76. §WHERE YOU'RE STANDING (U-044)
+77. §THE BOX (U-045)
+78. §THE OPERATOR (WO-401)
+79. §TRAVELLING (WO-402)
+80. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -4428,12 +4461,72 @@ old, the corner is populated by the people the rules
 deal, and the cops patrol at the pressure your record
 earns.
 
+### §INTEGRATION addendum — Stream 3: death has no silent hands (INTEGRATION-S3)
+
+*Addendum source: receipts/INTEGRATION-S3.md
+(Integration Stream 3, the micro-stream that took the
+last named seams). The receipt's G4 addendum lines
+are re-cut into Law of Root shape in consolidation
+v2.9; their facts are preserved.*
+
+**How.** Death is free of silent hands: the jam
+build's respawn once kept a $10 'sidewalk service
+charge' for itself — Math.min(10, state.cash) at
+v1.js's respawn() — and that skim is deleted; respawn
+now takes no cash at all, and the only money death
+moves is what applyDeath and the governor's receipts
+say it moves. The bus hears collisions where they
+happen: when the body is refused by a wall,
+Player.update emits the collision on the game bus
+with the axis and the spot — the third of U-021's
+three emissions, at the site its receipt named (the
+stream's probe: 47 records pressing into a wall, 0
+with no input, the body never entering the wall). And
+a sleeping body does not walk: Player.update refuses
+movement while the host's sleep flag stands on the
+player — the gate is built and proven at the
+player.js seam (asleep Δx = 0 with velocity zeroed;
+awake and resumed Δx = 90.00) — and the host raises
+the flag when the dealt night begins and lowers it at
+recovery: two publisher lines in main.js, spec'd to
+the line in the stream's receipt, because the flag
+they publish is a main.js module-local today. Until
+they land the gate fails open, never shut.
+
+**Why.** Each of the three is a place where the
+shipped loop acted without a witness: a charge no
+receipt named, a collision no system heard, a sleeper
+free to wander a night that was supposed to hold
+them. The micro-stream applies the integration pass's
+rule at smaller scale — every act in the loop is
+receipted, announced, or gated — and where the wiring
+crosses a file the stream does not own, the gate is
+built whole on its own side and the remaining lines
+are spec'd exactly rather than guessed at: a precise
+spec is a deliverable, a forced wire is not.
+
+**ELI25.** The last quiet hands are off the till:
+dying costs only what the books say it costs, bumping
+into a wall is announced where it happens, and once
+the night takes you, your feet stay where the night
+put them. (The ambulance still charges its $5 when it
+finishes treating you — that is a price, posted by a
+notify, charged to the living and the dying alike.
+The acceptance pack's f3 still counts it unexplained,
+because it is neither applyDeath nor a governor
+transition; §INTEGRATION VERIFICATION names that
+disagreement in full rather than settling it here.)
+
 ## §INTEGRATION VERIFICATION — one run, the whole landing
 
 *Source: receipts/INT-ACCEPTANCE-PACK-laneD.md
-(Lane D, Wave 19). Consolidation draft written by
-Lane D in v2.8 from that receipt; the receipt
-drafted no section of its own.*
+(Lane D, Wave 19), with the follow-up run recorded in
+receipts/INTEGRATION-S3.md. Consolidation section
+written by Lane D in v2.8 and brought to its final
+shape in v2.9. The standing result is 8/10. The two
+FAILs below are open items, owned by the S4
+micro-stream; they are stated here in full, not
+smoothed over.*
 
 **How.** One runner — tools/integration_acceptance.mjs —
 executes the integration landing's whole verification
@@ -4445,37 +4538,90 @@ Session Zero findings as scripted probes against the
 shipped loop itself. The probes drive the real loop
 headlessly: a day-rollover walked across the real
 Vancouver 07:00 break until dawn settles the ended
-night exactly once; a scripted errand (the J key
-through the loop's own input handlers) whose drawn
-status line must equal the governor's fold to the
-cent; a scripted death whose every cent of cash delta
-must be explained by applyDeath or by a governor
-receipt across all chains, archived lives included;
-and a search of every frame drawn after the death for
-the pointer to the player's stain. The composed
+night exactly once (f1, PASS); a scripted errand (the
+J key through the loop's own input handlers) whose
+drawn status line must equal the governor's fold to
+the cent — shown "T0 · REP 0 · HANDLED 360¢ · PURSE
+360¢" against a fold of rep 0 / handled 360¢ / purse
+360¢ (f2, PASS); a scripted death whose every cent of
+cash delta must be explained by applyDeath or by a
+governor receipt across all chains, archived lives
+included (f3, FAIL — below); and a search of every
+frame drawn after the death for the pointer to the
+player's stain (f4, FAIL — below). The composed
 play-state frame closes the run, measured against the
 PERF5 baseline (1.241 ms dry) with the delta printed —
 the gate is the 16.70 ms frame budget, not the delta,
-because composed cost moves with machine load.
+because composed cost moves with machine load (both
+runs sit far under it). The pack has since been run
+whole against the post-micro-stream tree
+(INTEGRATION-S3): the table stands at 8/10 again —
+the same eight PASS, the same two FAIL — with both
+mechanisms decomposed to the cent and to the surface,
+as follows. **f3, the jam purse — FAIL, open, S4
+owns it.** The original mechanism is dead: the jam
+respawn's Math.min(10, state.cash) skim at v1.js's
+respawn() — Session Zero's F4 — is deleted by
+INTEGRATION-S3, and respawn's path now moves $0. The
+death's accounting, to the cent: the character purse
+−360¢ (360 → 0) is applyDeath's own purse-zeroing —
+the mortal purse dies with the character, explained
+by the pack's own evidence line; the governor's cash
+record across all chains moves Δ 0 (at rep 0 the death
+tithe is 0, so handleDeath proposes nothing); and the
+remaining −500¢ is the ambulance's medical-completion
+fee at v1-entities.js:471 —
+changeCash(-Math.min(5, context.getState().cash)) —
+which fired inside the probe's window because health
+< 45 is the medical dispatch condition and the probe
+kills by setting health to 0. INTEGRATION-S3 proved
+by isolation that the fee is a service price, not a
+death cost: health set to 40, alive, no death, no
+stain — the same fee lands ($40 → $35, health restored
+to 70, the 'AMBULANCE: medical complete' notify on the
+state). It is a designed, player-notified jam price,
+charged to the living and the dying alike — and it is
+still neither applyDeath nor a governor transition,
+so the pack's rule still fails it. The open decision
+is a design one, not a wiring one: receipt the fee as
+a transition, or teach the probe to name service fees
+the way it already names applyDeath's zeroing. **f4,
+the haunt pointer — FAIL, open, S4 owns it.** The
+machinery is wired: the stain is written and listed
+(game.stainList contains it). The pointer is not
+verifiably shown: the pack sampled 13,780 drawn texts
+after the death and the pointer text is in none of
+them. Two candidate mechanisms stand on the record,
+not adjudicated here: the pack's — handleDeath sets
+the pointer via UI.showPrompt (main.js) inside
+V1.update's death check, and v1.js's per-step
+UI.showPrompt(currentPrompt()) overwrites it later in
+the same step, before the first draw that could show
+it; and INTEGRATION-S3's — the pointer rides a DOM
+prompt surface the pack's fillText-only probe cannot
+see. Both candidates live in main.js, the UI surface
+and the probe; neither lives in the micro-stream's
+files. What is not in dispute: by the pack's evidence,
+a returning player is still not pointed at their
+stain — Session Zero's F5, standing.
 
 **Why.** The integration pass touched every surface
 at once, and a gate per suite would let each stream
 grade its own homework. One run and one table means
 the landing is a single fact, not five claims — and
-the pack was built to run red: its first full run
-against the integrated tree stands at 8/10, and the
-two reds are the pass's own remaining defects, named
-with their mechanisms. A death still loses an
-unexplained −500¢ to the jam respawn's min(10, cash)
-skim at v1.js's respawn() — Session Zero's F4,
-unreceipted by the governor and untouched by
-applyDeath — and the F5 pointer a returning player
-should see is set in handleDeath and overwritten in
-the same step by v1.js's per-step prompt, so it never
-reaches the glass across 13,780 drawn texts sampled.
-A verification that only passes later is useless; this
-one is the single run that turns 10/10 when the two
-fixes land.
+the pack was built to run red. Its 8/10 is the honest
+shape of the landing: the wiring the pass existed to
+prove (night, dawn, the HUD's standing, the full life
+composed and live) passes in the shipped loop itself,
+and the two failures that remain are narrower than
+the ones the pack was written against — a deleted
+skim replaced, in the accounting, by an unreceipted
+service fee, and a pointer whose absence is proven
+while its mechanism is disputed between two named
+candidates. A verification that only passes later is
+useless; this one stays red, in ink, with an owner —
+S4 — until the single run that turns 10/10 is on the
+table.
 
 **ELI25.** One inspector with one checklist walks the
 whole house the morning after the builders leave. He
@@ -4483,8 +4629,14 @@ does not grade room by room on five different days —
 he walks it once, writes one table, and where a room
 fails he names the exact wall and the exact reason,
 in writing, where the builders can find it. Eight
-rooms pass. The two that fail are failed in ink, not
-in pencil.
+rooms pass. Two still fail: one over a five-dollar
+ambulance bill the books don't receipt, and one over
+a signpost to your own grave that the inspector
+cannot find on the wall — whether it was painted over
+in the same breath or hangs somewhere his lamp
+doesn't reach is written down as an open question,
+not settled by a shrug. Both failures stay in ink,
+with a named owner, until the walk comes back 10/10.
 
 ## §TALKING ON THE BLOCK
 
@@ -4543,6 +4695,98 @@ other people's tongues; the chain guarantees nobody
 speaks above your standing and every line you hear
 was actually written by somebody.
 
+## §THE WORD ON YOU
+
+*Source: receipts/U-043-U-044-laneC.md (U-043,
+Lane C). Transcribed verbatim from the receipt's
+G4 draft in consolidation v2.9; the draft carries
+its Law of Root layers inline, as drafted.*
+
+How: what the block says
+about you is a read of your standing, not a roll.
+Your faction meters — the governor's fold of
+everything you've done — band into solid, known,
+neutral, rookie, and a dealer whose line carries
+faction variants speaks the one authored for your
+band, or the nearest one on the road to neutral,
+or the plain line. Why bands and a pivot: because
+reputation on this block is directional — praise
+from the dealers is earned upward and warnings are
+earned downward, and a system that let a burned
+player hear the boss's greeting (or a solid player
+hear the rookie warning) would be lying about the
+only currency that matters here. The pivot rule is
+the honesty: nobody speaks above your standing,
+and nobody warns you like a stranger once you're
+known. ELI25: the block keeps a word on you, and
+the word has four temperatures; what a dealer says
+when you walk up is the temperature read out loud,
+and you can check the thermometer — it's your own
+receipt chain, folded.
+
+## §WHERE YOU'RE STANDING
+
+*Source: receipts/U-043-U-044-laneC.md (U-044,
+Lane C). Transcribed verbatim from the receipt's
+G4 draft in consolidation v2.9; the draft carries
+its Law of Root layers inline, as drafted.*
+
+How: the same NPC
+says different lines on different ground because
+lines carry zone variants — an exact text for a
+named zone, or one for the kind of ground (the
+merch blanket, the Native Block) — and resolution
+takes the exact zone first, then the kind, then
+falls through to register and base. Why: because
+the corner's rules are not Vancouver's rules; the
+Native Block is not the blanket with different
+paint, and a dialogue system that can't hear the
+difference teaches the player the map is wallpaper.
+Ground is a fact the body already knows — where it
+is standing — so the context costs nothing and
+rolls nothing; it is read, like the meter, like
+the tier. ELI25: talk is local. Stand on the
+blanket, hear blanket rules; stand on the Block,
+hear how the Block expects to be spoken to — the
+sentence changes because the soil does, and the
+game never has to roll a die to know which soil
+you're on.
+
+## §THE BOX
+
+*Source: receipts/U-045-laneC.md (U-045, Lane C).
+Transcribed verbatim from the receipt's G4 draft
+in consolidation v2.9; the draft carries its Law
+of Root layers inline, as drafted.*
+
+How: when somebody talks, the block
+answers in a box at the bottom of the screen — the
+speaker's name stencilled in yellow, the line itself,
+your numbered answers, and a small credit at the
+bottom naming OpenStreetMap. The box is painted, not
+printed: hard shadows dropped pink and green like the
+menus, and drips under the top edge that come from
+the words themselves — the same sentence deals the
+same drips every time, because the paint is a hash of
+what was said. Why a box at all: because a conversation
+is a place you stand in, not a subtitle — it has to
+hold still while you decide, survive the network
+dying (the words were never on the network; the bank
+is in the bundle and the engine is local, so offline
+changes nothing but the label that says so), and it
+has to carry its attribution, because the street names
+in those lines are real streets taken from
+OpenStreetMap's survey of the actual corner, and the
+licence rides with the words, not just the map. Your
+answers are real buttons: number keys or a thumb, and
+the rows are honestly thumb-sized — a target that
+outgrows its row would let a tap choose the
+neighbour's answer, so the rows themselves are built
+to the touch size. ELI25: talk happens in a painted
+box that stays put, works with the internet dead,
+credits the mapmakers in the corner, and never lets
+your finger pick the wrong reply by accident.
+
 ## §THE OPERATOR
 
 *Source: receipts/WO-401-laneB.md (WO-401,
@@ -4571,6 +4815,88 @@ in public, forever.
 not a franchise. Head office ships the cash register.
 What you stock, whom you credit, and when you lock up
 are your calls — and your name is on the sign.
+
+## §TRAVELLING
+
+*Source: receipts/WO-402-laneB.md (WO-402,
+Lane B). Transcribed from the receipt's G4 draft
+and re-cut into Law of Root shape in consolidation
+v2.9 — the draft carries no Root markers.*
+
+**How.** Your rep is yours, but it is only worth
+what the block you are standing on says it is worth.
+To travel, your home block writes you a letter — an
+attestation: a Noter envelope signed by the home
+block's operator key, not by you — and it says only
+what the block's own books say: your rep, your tier,
+the cash your hands have moved, the lives you have
+already lost, and what is in your locker, item by
+item. You cannot edit the letter. You carry it
+yourself; no block phones another block on your
+behalf. The block you arrive at reads the letter its
+own way: it checks the signature against the key it
+already trusts for your home, checks the letter is
+addressed to it or to anywhere, and checks it has
+not expired — a letter is good for a day (the
+attestation TTL dial, 86400 seconds). Then it weighs
+your rep by how much IT trusts your home: a block
+that half-trusts yours counts your 30 as 15 — the
+flagship and gastown stand at exactly that weight,
+0.5, in production, and an unstated weight is 0,
+never 1. The letter still says 30. Both numbers are
+on the arrival record, and anyone can re-derive
+them: the third-party proof re-folds the home block's
+public chains and catches an operator-signed lie on
+the folds, not the signature. Your locker travels as
+custody, not copies: each item lands in the new
+block's books under a name that carries the whole
+road it took — home block, letter, the name it had
+at home (source federation-carry) — so the chain of
+hands is never in doubt. What the new block does not
+stock, it does not carry, and it tells you which
+items those were (skipped-unknown-sku). Your home
+locker is untouched; travelling moves nothing out of
+it. And a block can cut another block: defederation
+is the operator's signed act, effective on the next
+arrival and shown in the peer view as a stated fact,
+not a silent absence; with revokeCarried, every
+still-held carried grant from that peer is revoked by
+an appended entry (source federation-defederated) —
+history kept, fold changed. The switch is proven in
+the harness (24/24) and against production (10/10);
+it has NOT been flipped in production — cutting the
+only live peer link as a side effect of a smoke is
+the operator's act to choose, not the factory's.
+
+**Why.** Because standing is local even when the
+facts travel. Rep is a judgement a block makes about
+you, and a foreign block that imported the judgement
+whole would be trusting a stranger's referee with its
+own corner; a block that ignored the letter entirely
+would make the road pointless. The weighting splits
+the difference honestly: the facts arrive unscaled —
+tier and cash travel as facts — and the standing they
+buy is the receiving block's own call, set by its
+operator's dial, in public. Custody-not-copies is the
+same honesty for things: an item that stands in two
+lockers at once is a forgery with good paperwork, so
+the carried grant names its whole road, and the home
+locker keeps its own books untouched.
+
+**ELI25.** Your home block writes you a reference
+letter it signs and you can't forge, good for a day,
+and you carry it yourself — no block phones another
+block for you. The new block reads it, decides how
+much it trusts your home, and honours your standing
+at that rate — your 30 counts as 15 at a
+half-trusting block — while the letter itself still
+says 30 for anyone to check. Your stuff crosses as a
+signed chain of custody, not a photocopy, and what
+the new block doesn't stock it names and leaves
+behind. A cut between blocks is signed, public and
+written in new lines, never erasures. What you
+earned at home stays earned at home. The road is
+what closes.
 
 ## GAPS
 
@@ -5004,27 +5330,67 @@ above.)
   since flipped green with the integration pass
   (§INTEGRATION VERIFICATION records the flip:
   entities_update 12/12, stale_traffic 10/10).
-- **Committed after the v2.8 census** — the v2.8
+- **Committed after the v2.8 census** — CLOSED in
+  consolidation v2.9 (Lane D, Wave 20). The v2.8
   census was taken at commit d36dc8d: 138 committed
+  receipts, all accounted for. MANUAL-CENSUS15
+  joined the embodied consolidation receipts.
+  Everything this entry named has landed: Lane B's
+  WO-402 committed with its receipt and is folded in
+  as §TRAVELLING, transcribed from its G4 draft and
+  re-cut in this pass — the draft carries no Root
+  markers; the two defects the acceptance pack named
+  were taken by the INTEGRATION-S3 micro-stream,
+  whose receipt is folded in as the third addendum
+  under §INTEGRATION and whose decomposition stands
+  in §INTEGRATION VERIFICATION at its final shape:
+  the respawn skim (Session Zero's F4) is DELETED,
+  and the pack's f3 still FAILs on the ambulance's
+  unreceipted medical-completion fee the skim's
+  removal exposed in the accounting; the death
+  pointer (Session Zero's F5) still FAILs as f4,
+  its mechanism disputed between two named
+  candidates. Both FAILs are open items owned by
+  the S4 micro-stream — they are carried into the
+  new tail below, named again, not smoothed over.
+  Landed beside them and folded in the same pass:
+  Lane C's Wave 18 pair (U-043 as §THE WORD ON YOU
+  and U-044 as §WHERE YOU'RE STANDING, transcribed
+  verbatim — their drafts carry the Law of Root
+  layers inline) and Wave 19 Unit 1 (U-045 as §THE
+  BOX, transcribed verbatim, its layers inline as
+  drafted). DIALS5's receipt was amended in place in
+  this window (its §5 records Bundle v5 skipped on
+  its condition); the addendum the v2.8 pass folded
+  stands, and the amendment is accounted here — a
+  unit disposition, no section owed.
+- **Committed after the v2.9 census** — the v2.9
+  census was taken at commit 2b9f7a8: 143 committed
   receipts, all accounted for. Named here so the
-  tail stays honest: Lane B's Wave 12 continues —
-  WO-402 (federation) stands in the tree
-  UNCOMMITTED at this census (client/js/systems/
-  federation.js, systems/travel.js, backend/src/
-  federation.js, tools/wo402_federation_test.mjs),
-  no receipt yet; its FEDERATION_DIALS are sheeted
-  as the one named gap with proposed door key
-  `federation` (§DIALS, DIALS5 addendum) — the
-  wiring follows the module's commit, by the DOOR
-  precedent; the two defects the acceptance pack
-  named (the respawn skim at v1.js's respawn(),
-  Session Zero's F4; the death pointer overwritten
-  by v1.js's per-step prompt, Session Zero's F5) —
-  fixes are the integration pass's to land, no
-  receipts at this census, and §INTEGRATION
-  VERIFICATION is the run that proves them when
-  they do; and this census's own receipt
-  (MANUAL-CENSUS15), embodied by construction.
+  tail stays honest: the S4 micro-stream (the two
+  acceptance-pack FAILs, f3 and f4 — §INTEGRATION
+  VERIFICATION names them and their owner) is in
+  flight, no receipt at this census; Lane C's
+  U-043 v1-entities hookup — its condition is now
+  MET (INTEGRATION-S3 has committed, the file is
+  free) but the hookup itself has no receipt yet,
+  its wiring order standing at §3 of
+  receipts/U-043-U-044-laneC.md; the federation door
+  wiring — its condition is likewise met
+  (federation.js has committed with WO-402) but
+  FEDERATION_DIALS still waits at the credits door
+  under the proposed key `federation`, and
+  DIALOGUE_UI_DIALS (U-045) waits sheeting at
+  Lane A's next dial flip — both bells rung, neither
+  landed as a receipt; Lane B's WO-403 stands in
+  the tree UNCOMMITTED (backend press surfaces and
+  tools/wo403_* test files), no receipt yet; Bundle
+  v5 has not landed — receipts/BUNDLE-REFRESH5-
+  laneA.md does not exist at this census, so this
+  wave's conditional Session One was not run (its
+  skip is recorded in receipts/MANUAL-CENSUS16-
+  laneD.md); and this census's own receipt
+  (MANUAL-CENSUS16), embodied by construction.
   Whatever else lands after this census is named
   here so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
@@ -5193,15 +5559,28 @@ above.)
   already in the shape; the DIALS5 addendum under
   §DIALS is a marked consolidation addendum written
   in the shape. The standing exception list is
-  §DIALS by design, alone.)
-- **Uncommitted receipts** — none at v2.8 either: no
+  §DIALS by design, alone.) (v2.9 rider: of the
+  sections folded in v2.9, §THE WORD ON YOU,
+  §WHERE YOU'RE STANDING and §THE BOX carry their
+  layers inline, as drafted; §TRAVELLING — whose
+  source draft carried no Root markers — is re-cut
+  at fold-in on the v2.0–v2.2 precedent, as is the
+  INTEGRATION-S3 addendum under §INTEGRATION, whose
+  source is three G4 lines; §INTEGRATION
+  VERIFICATION, a consolidation section, is brought
+  to its final shape in this pass, fact preservation
+  checked programmatically (receipts/MANUAL-
+  CENSUS16-laneD.md). The standing exception list
+  is §DIALS by design, alone.)
+- **Uncommitted receipts** — none at v2.9 either: no
   receipt files sit uncommitted in the working tree.
   The in-flight work named in the tail entry (Lane
-  B's WO-402 federation) has not written its receipt
-  yet — its uncommitted files are code and a test,
-  not receipts; the other uncommitted files in the
-  tree (the coordinator's queue and Rust tooling
-  edits) are not receipts.
+  B's WO-403, the S4 micro-stream) has not written
+  its receipts yet — WO-403's uncommitted files are
+  code and tests, not receipts; the other
+  uncommitted files in the tree (backend press
+  surfaces, Rust tooling edits, an operator-kit
+  cache directory) are not receipts.
   (At v1 this entry named
   receipts/GAP-FIXES-laneB.md; it has since been committed
   and its section is §ADAPTER above.)

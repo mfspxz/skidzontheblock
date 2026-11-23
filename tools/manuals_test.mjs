@@ -3,7 +3,7 @@
 //
 // Proves the in-world manual snapshot is a faithful,
 // deterministic projection of the single source
-// (docs/manual/SKIDZ-MANUAL.md, v2.8 incl. Part V):
+// (docs/manual/SKIDZ-MANUAL.md, v2.9 incl. Part V):
 //
 //  - regenerating the snapshot from the unchanged manual
 //    yields a byte-identical file — twice via the CLI and
@@ -61,6 +61,14 @@
 //    markers, and §INTEGRATION VERIFICATION, a
 //    consolidation section written in the shape at
 //    fold-in, carry the root shape) carry the shape;
+//  - the v2.9 sections (§THE WORD ON YOU, §WHERE
+//    YOU'RE STANDING and §THE BOX, transcribed
+//    verbatim, carry their layers inline as drafted;
+//    §TRAVELLING and the INTEGRATION-S3 addendum,
+//    re-cut at fold-in, carry the root shape;
+//    §INTEGRATION VERIFICATION stands at its final
+//    shape — 8/10, the f3/f4 FAILs named as open
+//    items owned by S4) carry the shape;
 //  - the reader surface (client/js/systems/manuals.js)
 //    serves parts/sections/section/search over the
 //    snapshot and refuses unknown ids with null.
@@ -121,7 +129,7 @@ ok(!!partV, 'snapshot carries Part V');
   ok(tocStart !== -1, 'manual carries its Contents of Part V');
   const tocRegion = manualText.slice(tocStart, manualText.indexOf('\n## ', tocStart));
   const entries = [...tocRegion.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => m[1].trim());
-  ok(entries.length >= 76, `TOC lists ${entries.length} entries (76 at v2.8)`);
+  ok(entries.length >= 80, `TOC lists ${entries.length} entries (80 at v2.9)`);
   const titles = partV.sections.map(s => squash(s.title).toUpperCase());
   for (const entry of entries) {
     const name = squash(entry.replace(/\s*\(.*$/, '')).toUpperCase();
@@ -176,6 +184,10 @@ ok(!!partV, 'snapshot carries Part V');
   for (const anchor of ['§INTEGRATION', '§INTEGRATION VERIFICATION', '§TALKING ON THE BLOCK', '§REGISTERS', '§THE OPERATOR']) {
     ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v2.8 section present: ${anchor}`);
   }
+  // v2.9 anchors: the sections the Wave 20 census folded in.
+  for (const anchor of ['§THE WORD ON YOU', '§WHERE YOU\'RE STANDING', '§THE BOX', '§TRAVELLING']) {
+    ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v2.9 section present: ${anchor}`);
+  }
 }
 
 // ----------------------------------------------------------------
@@ -213,8 +225,8 @@ console.log('root layers — bold and inline forms, pointer, draft');
         `${sec.id}: no layers in source -> honest nulls in snapshot`);
     }
   }
-  ok(rootCount >= 65 && inlineCount === 22,
-    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (65 + 22 at v2.8)`);
+  ok(rootCount >= 67 && inlineCount === 25,
+    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (67 + 25 at v2.9)`);
 
   const dials = byTitle.get('§DIALS');
   ok(dials.pointer === true && dials.pointerTo === 'docs/DIAL-SHEET.md' && dials.how === null,
@@ -307,6 +319,27 @@ console.log('root layers — bold and inline forms, pointer, draft');
     ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
       `${name} in Law of Root shape at v2.8`);
   }
+  // v2.9: the verbatim dialogue sections carry their layers
+  // inline, as drafted; the fold-in re-cuts carry the root
+  // shape; §INTEGRATION VERIFICATION's final shape names the
+  // two FAILs as open items owned by S4.
+  for (const name of ['§THE WORD ON YOU', '§WHERE YOU\'RE STANDING', '§THE BOX']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'inline' && sec.how && sec.why && sec.eli25,
+      `${name} carries its layers inline at v2.9, as drafted`);
+  }
+  for (const name of ['§TRAVELLING']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
+      `${name} in Law of Root shape at v2.9`);
+  }
+  const s3 = partV.sections.find(s => s.title.startsWith('§INTEGRATION addendum — Stream 3'));
+  ok(!!s3 && s3.shape === 'root' && s3.how && s3.why && s3.eli25,
+    'INTEGRATION-S3 addendum in Law of Root shape at v2.9');
+  const verif = partV.sections.find(s => s.title === '§INTEGRATION VERIFICATION' || s.title.startsWith('§INTEGRATION VERIFICATION — '));
+  ok(!!verif && squash(verif.body).includes('8/10') && squash(verif.body).includes('FAIL, open, S4')
+    && squash(verif.body).includes('13,780') && squash(verif.body).includes('v1-entities.js:471'),
+    '§INTEGRATION VERIFICATION final shape: 8/10 with f3/f4 FAILs named open, S4-owned');
 }
 
 // ----------------------------------------------------------------

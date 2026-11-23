@@ -1867,6 +1867,29 @@ U-002 lands and the tree is worth mirroring.
   - Wave 18 Lane C DISPATCHED: U-043 (conditional
     on S3 freeing v1-entities.js) + the next
     package unit.
+  - DIALS5 DONE 2026-11-23 (Lane A): dial_sheet
+    125/125 (coordinator-verified) — the DOOR3+
+    PARTY set is closed outright (door 38, missing
+    list empty for that set). The tree grew mid-
+    flip again: FEDERATION_DIALS (Lane B's WO-402,
+    uncommitted) is the one named gap, proposed
+    door key `federation`. Bundle v5 skipped on
+    its condition (S3's receipt not yet committed;
+    its code commit d60c8e3 exists).
+  - U-043 + U-044 DONE 2026-11-23 (Lane C):
+    dialogue resolves faction → zone → register →
+    base, first authored variant wins, winner
+    named (DEALERS +80 hears "Boss says you been
+    solid lately"; −60 hears the rookie warning;
+    the same dealer line opens differently on
+    native_block than on the blanket). dialogue_
+    test 73/73, coordinator-verified. U-043's
+    v1-entities hookup spec'd (§3 of the receipt),
+    rides Lane C Wave 19 behind S3.
+  - Wave 19 Lane C DISPATCHED: next package unit
+    + conditional U-043 hookup (behind S3) +
+    conditional federation door wiring (behind
+    Lane B's WO-402 commit).
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

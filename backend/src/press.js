@@ -36,6 +36,13 @@
 // opens and paper takes are player events. Nothing polls.
 
 import { SQL, sealFor, canonical, loadAccount, hydrateGovernor } from './core.js';
+import {
+  checkNoterShape, contentHash, verifyNoterSignature,
+} from './noter.js';
+import {
+  peerById, importOperatorPrivateKey, signAsBlock, operatorDocId,
+} from './operator.js';
+import { ENDORSEMENT_KIND } from '../../client/js/systems/federation.js';
 
 export const PRESS_DEFAULTS = {
   pageCap: 8,               // spec 5.1 launch dial
@@ -201,6 +208,176 @@ export async function getPaper(db, paperId) {
   return row ? rowToPaper(row) : null;
 }
 
+// --- WO-403: syndication (spec 5.6) -------------------------
+// A paper born on a foreign block is REPUBLISHED here
+// under its author's key: the original envelope is stored
+// whole, the author's key is pinned from the SOURCE
+// block's own identity read, and this block's operator
+// signs an endorsement (kind 'paper-endorsement') naming
+// the paper, its content hash, and the carrier. The
+// carrying block adds its word; it never touches the
+// author's.
+
+function rowToCarry(row) {
+  return {
+    carryId: row.carry_id,
+    sourceBlock: row.source_block,
+    paperId: row.paper_id,
+    author: row.author,
+    zone: row.zone,
+    carriedBy: row.carried_by,
+    record: JSON.parse(row.record),
+    endorsement: JSON.parse(row.endorsement),
+    createdAt: row.created_at,
+  };
+}
+
+// The box entry for a carried paper: the foreign record's
+// own fields, id = the carry id, the original id kept as
+// sourcePaperId, the source pin as authorKey, and the
+// carried label with the endorsement attached. Readers
+// verify the original envelope against authorKey and the
+// endorsement against THIS block's operator key.
+export function carryBoxEntry(carry) {
+  return {
+    ...carry.record,
+    id: carry.carryId,
+    sourcePaperId: carry.paperId,
+    authorKey: carry.record.authorKey || null,
+    carried: {
+      fromBlock: carry.sourceBlock,
+      carriedBy: carry.carriedBy,
+      carriedAt: carry.endorsement && carry.endorsement.content
+        ? carry.endorsement.content.carriedAt : null,
+      endorsement: carry.endorsement,
+    },
+  };
+}
+
+export async function getCarried(db, carryId) {
+  const row = await db.prepare(SQL.carryGet).bind(carryId).first();
+  return row ? carryBoxEntry(rowToCarry(row)) : null;
+}
+
+async function fetchJson(fetchImpl, url) {
+  const res = await fetchImpl(url, { method: 'GET' });
+  if (!res || typeof res.status !== 'number') return null;
+  if (res.status !== 200) return null;
+  try { return await res.json(); } catch { return null; }
+}
+
+export async function carryPaper(db, env, cfg, carrierId, content, fetchImpl, nowMs) {
+  if (!content || typeof content !== 'object'
+    || typeof content.sourceBlock !== 'string'
+    || typeof content.paperId !== 'string'
+    || typeof content.zone !== 'string') {
+    return { ok: false, status: 400, code: 'invalid-carry' };
+  }
+  const { sourceBlock, paperId, zone } = content;
+  if (sourceBlock === cfg.blockId) {
+    return { ok: false, status: 422, code: 'carry-of-own-block' };
+  }
+  const peer = peerById(cfg, sourceBlock);
+  if (!peer) return { ok: false, status: 403, code: 'peer-unknown' };
+  if (peer.carry !== true) {
+    return { ok: false, status: 403, code: 'carry-not-enabled' };
+  }
+  const existing = await db.prepare(SQL.carryByPaper).bind(sourceBlock, paperId).first();
+  if (existing) {
+    return { ok: true, already: true, carry: rowToCarry(existing) };
+  }
+  // Resolve the foreign record + the author's pinned key
+  // from the SOURCE block's own reads. A submitted
+  // envelope can substitute for the paper read, never
+  // for the key pin.
+  let record = null;
+  const paperRead = await fetchJson(
+    fetchImpl, `${peer.baseUrl}/v1/papers?paper=${encodeURIComponent(paperId)}`,
+  );
+  if (paperRead && paperRead.ok && paperRead.paper) record = paperRead.paper;
+  if (!record && content.envelope) {
+    record = {
+      id: paperId, author: content.envelope.author,
+      envelope: content.envelope, manifest: content.envelope.content
+        ? content.envelope.content.manifest : null,
+      ratingCount: 0, ratingSum: 0, ratingMean: null,
+    };
+  }
+  if (!record || !record.envelope) {
+    return { ok: false, status: 502, code: 'source-unreachable' };
+  }
+  const author = record.envelope.author;
+  const identityRead = await fetchJson(
+    fetchImpl, `${peer.baseUrl}/v1/identity?account=${encodeURIComponent(author)}`,
+  );
+  if (!identityRead || !identityRead.ok
+    || typeof identityRead.publicKey !== 'string') {
+    return { ok: false, status: 502, code: 'source-unreachable' };
+  }
+  const authorKey = { keyId: identityRead.keyId, publicKey: identityRead.publicKey };
+  // Verify the republication before endorsing it: shape,
+  // hash, the author's signature against the SOURCE pin,
+  // the manifest naming that key, and the id being the
+  // id its contents compute.
+  const envelope = record.envelope;
+  const shape = checkNoterShape(envelope);
+  if (!shape.ok || envelope.kind !== 'paper-publish') {
+    return { ok: false, status: 422, code: 'source-paper-invalid' };
+  }
+  if (envelope.content_hash !== contentHash(envelope.content)) {
+    return { ok: false, status: 422, code: 'content-hash-mismatch' };
+  }
+  const manifest = envelope.content ? envelope.content.manifest : null;
+  if (!manifest || manifest.publisher_key !== authorKey.keyId
+    || envelope.author_key_id !== authorKey.keyId) {
+    return { ok: false, status: 422, code: 'paper-publisher-mismatch' };
+  }
+  const manifestCheck = checkPaperManifest(manifest, pressDials(env));
+  if (!manifestCheck.ok) {
+    return { ok: false, status: 422, code: manifestCheck.code };
+  }
+  if (paperIdFor(author, manifest.masthead, manifest.issue_no) !== paperId) {
+    return { ok: false, status: 422, code: 'paper-id-mismatch' };
+  }
+  const signatureOk = await verifyNoterSignature(envelope, authorKey.publicKey);
+  if (!signatureOk) {
+    return { ok: false, status: 422, code: 'identity-signature-mismatch' };
+  }
+  // Endorse: this block's operator signs the carry. A
+  // block with no operator key cannot endorse, and says
+  // so instead of carrying silently.
+  let privateKey;
+  try {
+    privateKey = await importOperatorPrivateKey(env);
+  } catch {
+    return { ok: false, status: 503, code: 'operator-key-unavailable' };
+  }
+  if (!privateKey) {
+    return { ok: false, status: 503, code: 'operator-key-unavailable' };
+  }
+  const countRow = await db.prepare(SQL.carryCount).first();
+  const endorsement = await signAsBlock(cfg, privateKey, {
+    kind: ENDORSEMENT_KIND,
+    position: (countRow ? countRow.n : 0) + 1,
+    content: {
+      sourceBlock, paperId,
+      contentHash: envelope.content_hash,
+      author, masthead: manifest.masthead,
+      issueNo: manifest.issue_no,
+      carriedBy: carrierId, zone, carriedAt: nowMs,
+    },
+    nowMs,
+  });
+  const carryId = operatorDocId('car', [sourceBlock, paperId]);
+  const storedRecord = { ...record, authorKey };
+  await db.prepare(SQL.carryInsert).bind(
+    carryId, sourceBlock, paperId, author, zone, carrierId,
+    JSON.stringify(storedRecord), JSON.stringify(endorsement),
+  ).run();
+  const row = await db.prepare(SQL.carryGet).bind(carryId).first();
+  return { ok: true, already: false, carry: rowToCarry(row) };
+}
+
 export async function listPapers(db) {
   const { results } = await db.prepare(SQL.papersAll).all();
   return (results || []).map(rowToPaper);
@@ -226,5 +403,16 @@ export async function boxFor(db, zone, dials) {
     if (fx !== fy) return fx - fy;
     return String(y.publishedAt).localeCompare(String(x.publishedAt));
   });
-  return { zone, flagship, papers: row };
+  // WO-403: carried papers stock after the natives — in
+  // their carry zone, and in flagship boxes (which stock
+  // everything) regardless of zone — newest carry first,
+  // each labelled carried with its endorsement.
+  const { results: carryRows } = flagship
+    ? await db.prepare(SQL.carriesAll).all()
+    : await db.prepare(SQL.carriesByZone).bind(zone).all();
+  const carried = (carryRows || [])
+    .map(r => carryBoxEntry(rowToCarry(r)))
+    .sort((a, b) => String(b.carried.carriedAt || '')
+      .localeCompare(String(a.carried.carriedAt || '')));
+  return { zone, flagship, papers: [...row, ...carried] };
 }

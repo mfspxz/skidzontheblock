@@ -51,6 +51,7 @@
 import { saveSlot, loadSlot } from './save.js';
 import { defaultStorage } from '../replay.js';
 import { createNoterSigner, contentHash } from './sync.js';
+import { verifyOperatorDocument, ENDORSEMENT_KIND } from './federation.js';
 
 const PAPERS_STATE_KEY = 'skidz.papers-state.v1';
 
@@ -230,6 +231,47 @@ export async function verifyPaperRecord(paper) {
     return { ok: false, code: 'paper-signature-mismatch' };
   }
   return valid ? { ok: true } : { ok: false, code: 'paper-signature-mismatch' };
+}
+
+// WO-403: verify a CARRIED paper (spec 5.6) before
+// display. Two signatures, two different trusts: the
+// ORIGINAL envelope must verify against the author's key
+// as pinned by the SOURCE block (served on the record as
+// authorKey — the republication is under the author's
+// key, untouched), and the carrying block's ENDORSEMENT
+// must verify against THIS block's operator identity
+// (blockInfo, from GET /v1/block) and name this paper,
+// this source, and this envelope's hash. Either failure
+// withholds the paper, exactly like a forgery.
+export async function verifyCarriedRecord(paper, blockInfo) {
+  if (!paper || !paper.carried || !paper.authorKey) {
+    return { ok: false, code: 'paper-unverifiable' };
+  }
+  if (!blockInfo || !blockInfo.operator) {
+    return { ok: false, code: 'paper-unverifiable' };
+  }
+  if (paper.authorKey.keyId !== paper.envelope.author_key_id) {
+    return { ok: false, code: 'paper-publisher-mismatch' };
+  }
+  const base = await verifyPaperRecord({
+    ...paper, publisherKey: paper.authorKey.publicKey,
+  });
+  if (!base.ok) return base;
+  const endorsement = paper.carried.endorsement;
+  const doc = await verifyOperatorDocument(endorsement, {
+    blockId: blockInfo.blockId,
+    operatorKeyId: blockInfo.operator.keyId,
+    operatorPublicKey: blockInfo.operator.publicKey,
+    kind: ENDORSEMENT_KIND,
+  });
+  if (!doc.ok) return { ok: false, code: doc.code };
+  const ec = endorsement.content;
+  if (ec.paperId !== paper.sourcePaperId
+    || ec.sourceBlock !== paper.carried.fromBlock
+    || ec.contentHash !== paper.envelope.content_hash) {
+    return { ok: false, code: 'endorsement-binding-mismatch' };
+  }
+  return { ok: true };
 }
 
 export function createPapersClient({
@@ -425,6 +467,68 @@ export function createPapersClient({
     return { ok: true, results, rejected, pending: 0 };
   }
 
+  // This block's own introduction (GET /v1/block),
+  // fetched once per client: the operator identity a
+  // carried paper's endorsement must verify against.
+  let blockInfoCache = null;
+  async function blockInfo() {
+    if (blockInfoCache) return blockInfoCache;
+    let res;
+    try {
+      res = await transport('/v1/block', { method: 'GET' });
+    } catch {
+      return null;
+    }
+    if (res.status !== 200 || !res.body || !res.body.ok) return null;
+    blockInfoCache = res.body;
+    return blockInfoCache;
+  }
+
+  async function verifyForDisplay(paper) {
+    if (paper && paper.carried) {
+      return verifyCarriedRecord(paper, await blockInfo());
+    }
+    return verifyPaperRecord(paper);
+  }
+
+  // WO-403: carry a foreign paper into this block's
+  // boxes. A signed act on the papers stream; the server
+  // fetches and verifies the source record, the operator
+  // endorses, and the paper stocks labelled carried. No
+  // queue: a carry names a paper that exists NOW, and a
+  // stale queue entry would endorse yesterday's issue.
+  async function carry({ sourceBlock, paperId, zone }) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const envelope = await signer.sign({
+        kind: 'paper-carry', streamKey,
+        position: state.paperCount + 1,
+        content: { sourceBlock, paperId, zone }, now: now(),
+      });
+      let res;
+      try {
+        res = await transport('/v1/papers/carry', { method: 'POST', body: envelope });
+      } catch {
+        return { ok: false, code: 'offline' };
+      }
+      if (res.body && Number.isSafeInteger(res.body.paperCount)) {
+        state.paperCount = res.body.paperCount;
+        persist();
+      }
+      if (res.status === 200 && res.body && res.body.ok) {
+        return { ok: true, already: !!res.body.already, carry: res.body.carry };
+      }
+      if (res.status === 409 && res.body && res.body.code === 'version-vector-gap' && attempt === 0) {
+        const resynced = await resyncCount();
+        if (resynced.ok) continue;
+      }
+      return {
+        ok: false, code: (res.body && res.body.code) || 'request-failed',
+        status: res.status, body: res.body,
+      };
+    }
+    return { ok: false, code: 'version-vector-gap' };
+  }
+
   // Open a box: fetch the row, verify every paper, return
   // only what verifies. Offline, the box is your notebook:
   // taken papers for the zone, labelled local-only.
@@ -444,7 +548,7 @@ export function createPapersClient({
     const row = [];
     let withheld = 0;
     for (const paper of res.body.papers || []) {
-      const verdict = await verifyPaperRecord(paper);
+      const verdict = await verifyForDisplay(paper);
       if (verdict.ok) row.push(paper);
       else withheld += 1;
     }
@@ -469,7 +573,7 @@ export function createPapersClient({
     if (res.status !== 200 || !res.body || !res.body.ok) {
       return { ok: false, code: (res.body && res.body.code) || 'fetch-failed', status: res.status };
     }
-    const verdict = await verifyPaperRecord(res.body.paper);
+    const verdict = await verifyForDisplay(res.body.paper);
     if (!verdict.ok) return { ok: false, code: verdict.code };
     state.taken[paperId] = res.body.paper;
     persist();
@@ -492,7 +596,7 @@ export function createPapersClient({
     };
   }
 
-  return { publish, flush, resyncCount, openBox, takePaper, notebook, status };
+  return { publish, flush, resyncCount, carry, blockInfo, openBox, takePaper, notebook, status };
 }
 
 export default createPapersClient;

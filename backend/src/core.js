@@ -126,11 +126,11 @@ const SQL = {
   defederationsAll: 'SELECT peer_block, revoke_carried, envelope FROM federation_defederations',
   // WO-403: syndication — carried papers (the foreign
   // record republished + this block's endorsement).
-  carryInsert: 'INSERT INTO press_carries (carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-  carryGet: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement FROM press_carries WHERE carry_id = ?',
-  carryByPaper: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement FROM press_carries WHERE source_block = ? AND paper_id = ?',
-  carriesByZone: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement FROM press_carries WHERE zone = ? ORDER BY created_at DESC',
-  carriesAll: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement FROM press_carries',
+  carryInsert: 'INSERT INTO press_carries (carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+  carryGet: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement, created_at FROM press_carries WHERE carry_id = ?',
+  carryByPaper: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement, created_at FROM press_carries WHERE source_block = ? AND paper_id = ?',
+  carriesByZone: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement, created_at FROM press_carries WHERE zone = ? ORDER BY created_at DESC',
+  carriesAll: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement, created_at FROM press_carries',
   carryCount: 'SELECT COUNT(*) AS n FROM press_carries',
   // WO-302: block parties (spec 4.4) — the schedule and
   // the entry anchors. A party row fixes the night's

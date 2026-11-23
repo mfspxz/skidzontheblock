@@ -32,6 +32,10 @@
 //          carried lockers, the defederation switch.
 //          Routes: /v1/federation/attest | arrive |
 //          defederate | peers | standing | stream.
+// WO-403 — syndication: foreign papers republished under
+//          the author's key with this block's operator
+//          endorsement. Route: POST /v1/papers/carry;
+//          carried papers stock in boxes labelled carried.
 //
 // Routes (reads/writes happen only while answering a request
 // — G2, no polling anywhere):
@@ -159,6 +163,7 @@ import {
 } from './notes.js';
 import {
   pressDials, publishPaper, getPaper, listPapers, boxFor,
+  carryPaper, getCarried,
 } from './press.js';
 import {
   wallDials, submitPiece, buffPiece, listPiecesByZone,
@@ -597,6 +602,10 @@ async function noteGrantClaim(request, env) {
 async function withPublisherKeys(env, papers) {
   const keys = new Map();
   for (const paper of papers) {
+    // WO-403: a carried paper's key pin is the SOURCE
+    // block's (stored on the record as authorKey at carry
+    // time); the local registry must not overwrite it.
+    if (paper.carried) continue;
     if (!keys.has(paper.accountId)) {
       const key = await getIdentityKey(env.DB, paper.accountId);
       keys.set(paper.accountId, key ? key.publicKey : null);
@@ -637,6 +646,48 @@ async function paperPublish(request, env) {
   });
 }
 
+// WO-403: carrying a foreign paper is a signed act on the
+// carrier's '<accountId>:papers' stream (kind
+// 'paper-carry', the WO-105 gate shape). The fetch to the
+// source block happens server-side, once, at carry time —
+// readers never fetch (G2). The carrier's own operator
+// endorses; the author's envelope is never touched.
+async function pressCarry(request, env) {
+  let envelope;
+  try {
+    envelope = await request.json();
+  } catch {
+    return json(400, { ok: false, code: 'invalid-json' });
+  }
+  const shape = checkNoterShape(envelope);
+  if (!shape.ok) return json(400, { ok: false, code: shape.code });
+  const accountId = envelope.author;
+  const identity = await getIdentity(env.DB, accountId);
+  const idCheck = await verifyNoterIdentity(envelope, identity);
+  if (!idCheck.ok) return json(idCheck.status, { ok: false, code: idCheck.code });
+  if (envelope.kind !== 'paper-carry') return json(400, { ok: false, code: 'invalid-noter-envelope' });
+  const streamKey = `${accountId}:papers`;
+  const vv = checkVersionVector(envelope, streamKey, identity.paperCount + 1);
+  if (!vv.ok) return json(vv.status, { ok: false, code: vv.code });
+  const nowS = Math.floor(Date.now() / 1000);
+  const rate = await checkRateLimit(env.DB, accountId, rateConfig(env), nowS);
+  if (rate.limited) return json(429, { ok: false, code: 'rate-limited' });
+  const result = await carryPaper(
+    env.DB, env, operatorConfig(env), accountId,
+    envelope.content, fetch, Date.now(),
+  );
+  await bumpPaperCount(env.DB, accountId);
+  if (!result.ok) {
+    return json(result.status, {
+      ok: false, code: result.code, paperCount: identity.paperCount + 1,
+    });
+  }
+  return json(200, {
+    ok: true, already: result.already, carry: result.carry,
+    paperCount: identity.paperCount + 1,
+  });
+}
+
 async function boxForZone(url, env) {
   const zone = url.searchParams.get('zone');
   if (!zone) return json(400, { ok: false, code: 'invalid-request' });
@@ -648,6 +699,14 @@ async function boxForZone(url, env) {
 async function papersRead(url, env) {
   const paperId = url.searchParams.get('paper');
   if (paperId) {
+    // WO-403: a carry id reads the carried record — the
+    // foreign paper under its author's key, endorsed by
+    // this block's operator.
+    if (paperId.startsWith('car_')) {
+      const carried = await getCarried(env.DB, paperId);
+      if (!carried) return json(404, { ok: false, code: 'unknown-paper' });
+      return json(200, { ok: true, paper: carried });
+    }
     const paper = await getPaper(env.DB, paperId);
     if (!paper) return json(404, { ok: false, code: 'unknown-paper' });
     const [withKey] = await withPublisherKeys(env, [paper]);
@@ -1279,6 +1338,9 @@ export default {
       }
       if (request.method === 'POST' && url.pathname === '/v1/papers') {
         return await paperPublish(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/papers/carry') {
+        return await pressCarry(request, env);
       }
       if (request.method === 'GET' && url.pathname === '/v1/boxes') {
         return await boxForZone(url, env);

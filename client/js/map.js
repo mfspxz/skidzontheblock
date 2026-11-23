@@ -27,6 +27,15 @@ import {
 
 const TILE = CONFIG.TILE;
 const CELL = 8;
+
+// Wave 15 (Lane A): render culling tuning. cullMarginPx expands the
+// view for culling decisions only — ops are dropped when they are
+// strictly disjoint from the margin-expanded view, so at the shipped
+// 0 every dropped op is provably off-screen (zero shared pixels).
+// Equivalence is enforced by tools/map_render_test.mjs.
+export const MAP_RENDER_DIALS = {
+  cullMarginPx: 0, // dial: px beyond the view edge culled ops may approach
+};
 const PIXELS_PER_METER = DTES_DATA.meta.pixelsPerMeter;
 const ORIGIN_LAT = DTES_DATA.meta.originLat;
 const ORIGIN_LON = DTES_DATA.meta.originLon;
@@ -356,17 +365,60 @@ function tracePolygon(ctx, points) {
   ctx.closePath();
 }
 
-function drawRoad(ctx, road) {
-  ctx.fillStyle = '#5a6062';
-  if (road.orientation === 'horizontal') ctx.fillRect(0, road.y - 12, WORLD_WIDTH, road.height + 24);
-  else ctx.fillRect(road.x - 12, 0, road.width + 24, WORLD_HEIGHT);
-  ctx.fillStyle = '#20272c';
-  ctx.fillRect(road.x, road.y, road.width, road.height);
-  ctx.fillStyle = 'rgba(224,205,139,0.48)';
+// Strictly-disjoint test, shared verbatim with the equivalence rule
+// in tools/map_render_test.mjs: a rect failing this test shares zero
+// pixels with the (margin-expanded) view, so skipping its draw op
+// cannot change the raster.
+function rectDisjointFromView(x, y, width, height, viewL, viewT, viewR, viewB) {
+  return x + width < viewL || x > viewR || y + height < viewT || y > viewB;
+}
+
+function drawRoad(ctx, road, view) {
+  const margin = MAP_RENDER_DIALS.cullMarginPx;
+  const viewL = view.x - margin;
+  const viewT = view.y - margin;
+  const viewR = view.x + view.width + margin;
+  const viewB = view.y + view.height + margin;
+  // Each op is emitted iff its own rect survives the disjoint test —
+  // never a style set without a surviving rect under it.
   if (road.orientation === 'horizontal') {
-    for (let x = Math.max(0, road.x); x < road.x + road.width; x += 64) ctx.fillRect(x, road.centerY - 1, 32, 2);
+    if (!rectDisjointFromView(0, road.y - 12, WORLD_WIDTH, road.height + 24, viewL, viewT, viewR, viewB)) {
+      ctx.fillStyle = '#5a6062';
+      ctx.fillRect(0, road.y - 12, WORLD_WIDTH, road.height + 24);
+    }
+    if (!rectDisjointFromView(road.x, road.y, road.width, road.height, viewL, viewT, viewR, viewB)) {
+      ctx.fillStyle = '#20272c';
+      ctx.fillRect(road.x, road.y, road.width, road.height);
+    }
+    // Centre dashes sit on the 64px world grid from x = max(0, road.x);
+    // clipping starts at the first grid position whose dash can touch
+    // the view, so the dash phase is unchanged.
+    const dashY = road.centerY - 1;
+    if (!rectDisjointFromView(0, dashY, WORLD_WIDTH, 2, viewL, viewT, viewR, viewB)) {
+      const start0 = Math.max(0, road.x);
+      const firstX = start0 + 64 * Math.max(0, Math.ceil((viewL - 32 - start0) / 64));
+      if (firstX < road.x + road.width && firstX <= viewR) {
+        ctx.fillStyle = 'rgba(224,205,139,0.48)';
+        for (let x = firstX; x < road.x + road.width && x <= viewR; x += 64) ctx.fillRect(x, dashY, 32, 2);
+      }
+    }
   } else {
-    for (let y = 0; y < WORLD_HEIGHT; y += 64) ctx.fillRect(road.centerX - 1, y, 2, 32);
+    if (!rectDisjointFromView(road.x - 12, 0, road.width + 24, WORLD_HEIGHT, viewL, viewT, viewR, viewB)) {
+      ctx.fillStyle = '#5a6062';
+      ctx.fillRect(road.x - 12, 0, road.width + 24, WORLD_HEIGHT);
+    }
+    if (!rectDisjointFromView(road.x, road.y, road.width, road.height, viewL, viewT, viewR, viewB)) {
+      ctx.fillStyle = '#20272c';
+      ctx.fillRect(road.x, road.y, road.width, road.height);
+    }
+    const dashX = road.centerX - 1;
+    if (!rectDisjointFromView(dashX, 0, 2, WORLD_HEIGHT, viewL, viewT, viewR, viewB)) {
+      const firstY = 64 * Math.max(0, Math.ceil((viewT - 32) / 64));
+      if (firstY < WORLD_HEIGHT && firstY <= viewB) {
+        ctx.fillStyle = 'rgba(224,205,139,0.48)';
+        for (let y = firstY; y < WORLD_HEIGHT && y <= viewB; y += 64) ctx.fillRect(dashX, y, 2, 32);
+      }
+    }
   }
 }
 
@@ -457,6 +509,17 @@ function drawRoadLabels(ctx, view) {
   }
 }
 
+// Alley bounds are static world data — computed once at load. (Wave
+// 15: draw() used to rebuild them via array spreads for all 1,794
+// alleys on every frame.)
+const alleyBoundsList = DTES_ALLEYS.map((alley) => {
+  const xs = alley.points.map(point => point[0]);
+  const ys = alley.points.map(point => point[1]);
+  const minX = Math.min(...xs);
+  const minY = Math.min(...ys);
+  return { x: minX, y: minY, width: Math.max(...xs) - minX, height: Math.max(...ys) - minY };
+});
+
 function draw(ctx, view = camera) {
   const activeView = view || camera;
   ctx.save();
@@ -465,14 +528,11 @@ function draw(ctx, view = camera) {
   ctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
   ctx.fillStyle = '#3b4243';
   ctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
-  for (const alley of DTES_ALLEYS) {
-    const xs = alley.points.map(point => point[0]);
-    const ys = alley.points.map(point => point[1]);
-    const bounds = { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
-    if (isVisible(bounds, activeView)) drawAlley(ctx, alley);
+  for (let i = 0; i < DTES_ALLEYS.length; i += 1) {
+    if (isVisible(alleyBoundsList[i], activeView)) drawAlley(ctx, DTES_ALLEYS[i]);
   }
-  for (const road of streets) drawRoad(ctx, road);
-  for (const road of crossStreets) drawRoad(ctx, road);
+  for (const road of streets) drawRoad(ctx, road, activeView);
+  for (const road of crossStreets) drawRoad(ctx, road, activeView);
   for (const building of buildings) if (isVisible(building.bounds, activeView)) drawBuilding(ctx, building);
   drawRoadLabels(ctx, activeView);
   drawPlaces(ctx, activeView);

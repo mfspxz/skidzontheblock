@@ -8,7 +8,8 @@
 //           equal the live values exactly;
 //   DOOR  — credits.js DIAL_REGISTRIES, checked by object identity:
 //           the registries NOT reachable through the door must be
-//           exactly the gap Addendum v2 names (11). If the door's
+//           exactly the gap the sheet names (13 since Addendum
+//           v3, Wave 15). If the door's
 //           owner closes the gap, this test goes red until the
 //           sheet + this expectation are updated — by design.
 // PERF_DIALS lives in tools/perf_probe.mjs (a harness registry)
@@ -92,7 +93,7 @@ for (const full of walk(jsRoot)) {
   if (names.length) treeByFile.set(path.relative(repoRoot, full), names);
 }
 const treeNames = [...treeByFile.values()].flat().sort();
-check('tree enumeration finds the 32 named registries', treeNames.length === 32, `${treeNames.length} found`);
+check('tree enumeration finds the 34 named registries', treeNames.length === 34, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -141,9 +142,9 @@ const doorValues = new Set(
 );
 check('door has 21 static entries + systems', doorValues.size === 21, `${doorValues.size} static`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
-const EXPECTED_MISSING = ['BAR_CROWD_DIALS', 'COGNITION_DIALS', 'DAY_DIALS', 'NOTE_DIALS', 'NPC_ROUTINE_DIALS', 'NPC_SPAWN_DIALS', 'NPC_WEATHER_DIALS', 'PRESS_DIALS', 'SYNC_DIALS', 'WALL_DIALS', 'ZONE_STATUS_DIALS'];
+const EXPECTED_MISSING = ['BAR_CROWD_DIALS', 'COGNITION_DIALS', 'DAY_DIALS', 'MAP_RENDER_DIALS', 'NOTE_DIALS', 'NPC_ROUTINE_DIALS', 'NPC_SPAWN_DIALS', 'NPC_WEATHER_DIALS', 'PRESS_DIALS', 'STORE_DIALS', 'SYNC_DIALS', 'WALL_DIALS', 'ZONE_STATUS_DIALS'];
 check(
-  'door gap is exactly the 11 registries Addendum v2 names',
+  'door gap is exactly the 13 registries the sheet names (11 from Addendum v2 + MAP_RENDER_DIALS and STORE_DIALS from Addendum v3)',
   JSON.stringify(missing) === JSON.stringify(EXPECTED_MISSING),
   `missing=${missing.join(', ')}`,
 );

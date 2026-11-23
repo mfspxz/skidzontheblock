@@ -50,6 +50,8 @@ and the art pass takes WO-X06.*
 | CONFIG | client/js/config.js | jam baseline shared tuning |
 | BUS_TUNING | client/js/minigames-extra.js | jam baseline bus hazard layer |
 | SKYTRAIN_TUNING | client/js/minigames-extra.js | jam baseline SkyTrain toy layer |
+| MAP_RENDER_DIALS | client/js/map.js | map render culling (Wave 15, Addendum v3) |
+| STORE_DIALS | client/js/systems/store-catalog.js | store slot caps + payment swap point (WO-201, sheeted in Addendum v3) |
 
 Snapshot note: SLEEP_DIALS and BUFF_DIALS were captured from
 the working tree while Lane C's chance-doctrine fix wave was
@@ -774,6 +776,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "ENCOUNTER_DIALS": {"dealItem":"phone","defaultWares":["soup","coffee"],"waresByKind":{"merch-blanket":["soup","coffee","collectible","spray_can"],"native-block":["soup","coffee"],"nw-corner":["coffee","soup","collectible"]}},
   "INPUT_DIALS": {"joystickDeadzone":0.15,"touchTargetMinPx":44},
   "JOBS_DIALS": {"arriveRadiusPx":4,"baseRejectFrac":0.06,"boardDwellSec":3,"collectDwellSec":5,"containerRateCents":10,"containersMaxPerStop":46,"containersMinPerStop":18,"countDwellSec":6,"depotCapacity":240,"errandBoardSize":4,"errandPayBaseCents":150,"errandPayPerMeterCents":0.5,"fareBaseCents":300,"farePerMeterCents":1.2,"faresPerShift":3,"pixelsPerMeter":8,"rejectReviewFrac":0.2,"splitCustomer":0.69,"splitDriver":0.21,"tipCollisionPenalty":0.34,"tipHitPenalty":0.5,"tipMaxFrac":0.3,"tipWeightClean":2,"tipWeightDirect":1,"tipWeightFast":1,"trikePxPerSec":200,"unlockTier":{"depot":"T0","errand":"T0","trike":"T1"},"walkPxPerSec":111},
+  "MAP_RENDER_DIALS": {"cullMarginPx":0},
   "MERCH_ZONE_DIALS": {"buyDiscountLawHeavy":0.1,"buyDiscountLawPresent":0.05,"buyDiscountOutreachHeavy":0.05,"heatBuybackRefusalLevel":"heavy","sellBonusDealersHeavy":0.15,"sellBonusDealersPresent":0.05},
   "NOTE_DIALS": {"maxParts":5,"maxRepPerNote":10,"ratingRep":1},
   "NPC_EXCHANGE_DIALS": {"defaultTokenBudget":1200},
@@ -785,6 +788,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "SKYTRAIN_TUNING": {"cooldownSeconds":0.75,"interactionRadius":56,"labelSize":10,"platformHeight":18,"platformWidth":58,"promptSize":11},
   "SLEEP_DIALS": {"detectionPerHour":3.4,"detectionThreshold":1,"maxDigsPerNight":2,"nightHours":8,"rosterBlankCards":2,"rosterDraws":3,"roughTiers":["street","doorway"],"spotPhysics":{"couch":{"barrierMin":35,"concealment":0.8,"light":0.3,"noise":0.35},"doorway":{"barrierMin":3,"concealment":0.3,"light":0.7,"noise":0.6},"lockup":{"barrierMin":45,"concealment":0.85,"light":0.25,"noise":0.3},"shelter":{"barrierMin":20,"concealment":0.7,"light":0.5,"noise":0.4},"squat":{"barrierMin":8,"concealment":0.55,"light":0.4,"noise":0.5},"street":{"barrierMin":0,"concealment":0.05,"light":0.9,"noise":0.7}},"sweepBag":[{"count":1,"id":"sweep"},{"count":3,"id":"none"}],"sweepDetectionPerHour":3.2,"sweepRadiusPx":110,"sweepSpeedPxPerHour":420,"ticksPerHour":6,"weatherBag":[{"count":3,"id":"clear"},{"count":2,"id":"rain"},{"count":1,"id":"wind"},{"count":1,"id":"storm"}]},
   "STAIN_DIALS": {"cinemaProgrammeLimit":5,"cinemaZone":"pigeon-park","deathTithe":0.1,"digMax":0.9,"digMin":0.1,"ghostAlphaClutch":0.6,"ghostAlphaDrip":0.6,"ghostAlphaFlat":0.6,"ghostAlphaGolden":0.85,"ghostAlphaPale":0.5,"ghostDripAlphaFactor":0.7,"ghostSampleMax":6,"ghostScaleYFlat":0.25,"lockerSlots":4,"zoneStainCap":50},
+  "STORE_DIALS": {"characterBonusCap":3,"currency":"USD","inventoryBaseSlots":8,"inventoryBonusCap":10,"inventorySlotsPerPurchase":2,"lockerBaseSlots":4,"lockerBonusCap":12,"lockerSlotsPerPurchase":4,"paymentProvider":"none"},
   "SURVIVAL_DIALS": {"coldDamagePerGameHour":8,"coldGainPerMinAtFullRate":30,"coldStart":0,"coldWarmPerGameHour":12,"dayLengthSec":300,"eatRestore":35,"exhaustionDamagePerGameHour":4,"exhaustionDrainPerGameHour":5,"exhaustionSleepRestorePerGameHour":14,"exhaustionStart":0,"exposureDamageThreshold":70,"hazardBreakHour":7,"hazardDayFloor":0.08,"hazardPeak":1,"hazardPeakEndHour":4,"hazardPeakStartHour":3,"hazardRiseStartHour":22,"hungerDrainPerGameHour":5,"hungerSleepDrainFactor":0.5,"hungerStart":100,"serviceCloseHour":22,"serviceOpenHour":7,"starveDamagePerGameHour":6,"wetDryPerGameHour":10,"wetGainPerMinAtFullRate":30,"wetSleepRestoreFactor":0.4,"wetSleepThreshold":50,"wetStart":0},
   "SYNC_DIALS": {"batchMax":50,"endpoint":"https://skidz-governor.cutecity.workers.dev","maxChainRetries":3},
   "TRANSIT_CONFIG": {"baseUrl":"https://translink-repeater.cutecity.workers.dev","boardRadiusPx":56,"dwellS":4,"dwellSpeedMaxMps":0.5,"maxExtrapolateS":120,"originLat":49.2845,"originLon":-123.112,"pixelsPerMeter":8,"refreshMs":20000,"simDefaultHeadwayS":300,"simDefaultSpeedPxS":140,"staleAfterS":90},
@@ -797,6 +801,47 @@ sheet is updated — the audit is re-runnable, not prose.
 
 ---
 
+## Addendum v3 — Wave 15 map render (2026-11-23, Lane A)
+
+Two new registries sheeted. MAP_RENDER_DIALS landed with
+the map render optimization (receipts/MAP-RENDER-laneA.md);
+STORE_DIALS (Lane B's WO-201 store work) landed in the
+tree *during* this wave and the checker caught it — folded
+in here by live capture, per the audit method. The tree
+now carries **35 registries** (34 named exports + systems
+`Dials`).
+
+### MAP_RENDER_DIALS — client/js/map.js (Wave 15, Lane A)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| cullMarginPx | 0 | px beyond the view edge a draw op may approach before culling drops it; ops are dropped only when strictly disjoint from the margin-expanded view, so at 0 every dropped op is provably off-screen |
+
+### STORE_DIALS — client/js/systems/store-catalog.js (WO-201, Lane B)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| currency | "USD" | store currency |
+| lockerBaseSlots | 4 | locker base slots (mirrors STAIN_DIALS.lockerSlots; the WO-202 suite asserts they agree) |
+| lockerSlotsPerPurchase | 4 | locker slots granted per purchase |
+| lockerBonusCap | 12 | cap on purchased locker bonus slots |
+| inventoryBaseSlots | 8 | carried-inventory base slots |
+| inventorySlotsPerPurchase | 2 | inventory slots granted per purchase |
+| inventoryBonusCap | 10 | cap on purchased inventory bonus slots |
+| characterBonusCap | 3 | cap on extra concurrent characters |
+| paymentProvider | "none" | the WO-201 payment swap point; 'none' = no provider wired, every purchase refused 'payment-not-configured' (server env overrides there; the client never pays) |
+
+- **Door**: neither MAP_RENDER_DIALS nor STORE_DIALS is
+  reachable through credits.js `DIAL_REGISTRIES` — the
+  door gap grows from the 11 Addendum v2 names to **13**.
+  **FINDING for the door's owner (Lane C)** — this sheet
+  does not edit credits.js. Proposed door keys:
+  `mapRender`, `store`. `tools/dial_sheet_test.mjs`
+  names all 13 in its expectation, updated in the same
+  commit.
+
+---
+
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in
 receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
@@ -804,7 +849,10 @@ in receipts/WO-X04-laneA.md; the Wave 5 addendum (A11Y
 layout dials + PERF_DIALS) is receipted in
 receipts/DIAL-SHEET-ADDENDUM-laneA.md; Addendum v2 (the
 18 registries above, drift corrections, the 11-registry
-door gap) is receipted in receipts/DIALS2-laneA.md. G4
+door gap) is receipted in receipts/DIALS2-laneA.md;
+Addendum v3 (MAP_RENDER_DIALS + STORE_DIALS, the
+13-registry door gap) is receipted in
+receipts/MAP-RENDER-laneA.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at
 integration.*

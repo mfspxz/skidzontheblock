@@ -1,4 +1,10 @@
 // jobs.js — WO-007 JOBS v1: trike shifts, depot runs, errand board.
+// Closure Lane A: THE FULL JOB SYSTEM — every kind the spec's
+// unlock lists name is a real loop here: errands + depot (T0),
+// trike shifts + paper routes (T1), commissions (T2, dealt to
+// a board, faction effects on the receipt), crew jobs (T3,
+// behind the dials' DEALERS faction gate via Factions.checkGate
+// against the host-supplied governor).
 //
 // The three Phase 0 work loops (spec §3.2: errands + depot at T0,
 // trike shifts at T1). Each loop is a small state machine riding the
@@ -26,6 +32,7 @@
 // receipts/WO-007-laneC.md.
 //
 import { depotPayout } from './depot.js';
+import { Factions } from './systems/factions.js';
 
 // CHANCE-DOCTRINE (docs/CHANCE-DOCTRINE.md, binding): the fare tip
 // is NOT rolled. Wave 3 shipped a flat `rng() < fareTipChance`
@@ -71,8 +78,30 @@ export const JOBS_DIALS = {
   splitCustomer: 0.69,        // LOCKED split (dev-plan WO-007 vectors)
   splitDriver: 0.21,          // house share is the remainder — the
                               // three shares always sum to the gross
-  // status gates (spec §3.2)
-  unlockTier: { errand: 'T0', depot: 'T0', trike: 'T1' },
+  // paper routes (T1 unlock, spec §3.2)
+  paperStopsPerRoute: 4,      // dial: drops that make a route
+  paperPayPerStopCents: 60,   // dial: per delivered paper
+  paperRouteBonusCents: 100,  // dial: finishing the whole route
+  paperDwellSec: 2,           // dial: the box takes the paper
+  // commissions (T2 unlock): faction work, dealt to a board
+  commissionPayBaseCents: 400,   // dial
+  commissionPayPerMeterCents: 1.0, // dial: on the carry leg
+  commissionBoardSize: 3,        // dial: offers standing at once
+  // crew jobs (T3 unlock + the DEALERS gate below)
+  crewPickupStops: 2,         // dial: crew members to collect
+  crewPayBaseCents: 800,      // dial
+  crewPayPerMeterCents: 0.8,  // dial: on the whole route
+  crewBoardDwellSec: 3,       // dial: a crew member climbs on
+  crewWorkDwellSec: 8,        // dial: the work itself, on site
+  // status gates (spec §3.2): tier per kind, plus faction
+  // gates by dials gate id (factions.js checkGate reads the
+  // gate definitions from the dial sheet — DEALERS ≥ 30 for
+  // crew work is the shipped 'job:crew-work' gate).
+  unlockTier: {
+    errand: 'T0', depot: 'T0', trike: 'T1',
+    'paper-route': 'T1', commission: 'T2', 'crew-job': 'T3',
+  },
+  gateId: { 'crew-job': 'job:crew-work' },
 };
 
 const TIER_ORDER = ['T0', 'T1', 'T2', 'T3', 'T4'];
@@ -217,6 +246,12 @@ export function createJobSystem(options = {}) {
   if (!graph) throw new Error('createJobSystem needs a street graph');
   const rng = options.rng || Math.random;
   const places = options.places || [...graph.byId.values()].map((n) => ({ node: n.id, name: n.id }));
+  // The governor, when the host supplies one, is the faction
+  // gate's evidence: gated kinds read their gate through
+  // Factions.checkGate(governor, gateId). Without one, a
+  // gated kind refuses 'gate-unverifiable' — a gate that
+  // cannot be checked does not stand open.
+  const governor = options.governor || null;
 
   const receipts = [];
   const active = [];
@@ -225,6 +260,30 @@ export function createJobSystem(options = {}) {
 
   const tierOk = (character, kind) =>
     TIER_ORDER.indexOf(character.tier) >= TIER_ORDER.indexOf(dials.unlockTier[kind]);
+  const gateCheck = (kind) => {
+    const gateId = dials.gateId ? dials.gateId[kind] : null;
+    if (!gateId) return { open: true };
+    if (!governor) return { open: false, code: 'gate-unverifiable', gate: gateId };
+    const verdict = Factions.checkGate(governor, gateId);
+    return verdict.open ? { open: true } : { open: false, code: 'gate-closed', gate: gateId, verdict };
+  };
+  // Deal n distinct places from the seeded rng — the offer
+  // is dealt face-up (CHANCE DOCTRINE: generation is dealt,
+  // pay is derived; nothing here rolls an outcome).
+  const dealPlaces = (count, excludeNodes = []) => {
+    const pool = places.filter((p) => !excludeNodes.includes(p.node));
+    const dealt = [];
+    const seen = new Set();
+    let guard = 0;
+    while (dealt.length < Math.min(count, pool.length) && guard < 64) {
+      guard += 1;
+      const candidate = pick(pool);
+      if (seen.has(candidate.node)) continue;
+      seen.add(candidate.node);
+      dealt.push(candidate);
+    }
+    return dealt;
+  };
   const pick = (arr) => arr[Math.floor(rng() * arr.length) % arr.length];
   const otherPlace = (notNode) => {
     const pool = places.filter((p) => p.node !== notNode);
@@ -472,6 +531,157 @@ export function createJobSystem(options = {}) {
     return { ok: true, job };
   }
 
+  // ------------------------------------------------------ paper route
+
+  // T1 (spec §3.2 'paper-routes'): the RAG's rounds. Stops are
+  // dealt face-up at start; each box pays its per-stop rate as
+  // the paper lands, and finishing the dealt route pays the
+  // completion bonus. One receipt at route end carries the
+  // whole handling (per-stop detail inside it).
+  function startPaperRoute(character, fromNode) {
+    if (!tierOk(character, 'paper-route')) return { ok: false, code: 'tier-locked', need: dials.unlockTier['paper-route'] };
+    const stops = dealPlaces(dials.paperStopsPerRoute);
+    if (!stops.length) return { ok: false, code: 'unroutable' };
+    const routes = [];
+    let cursor = fromNode;
+    for (const stop of stops) {
+      const route = findRoute(graph, cursor, stop.node);
+      if (!route) return { ok: false, code: 'unroutable', atNode: stop.node };
+      routes.push(route);
+      cursor = stop.node;
+    }
+    const job = baseJob('paper-route', character);
+    job.data = { stops: stops.map((s) => s.name), stopsDone: 0 };
+    const phases = [];
+    stops.forEach((stop, i) => {
+      phases.push({ route: routes[i], speed: dials.trikePxPerSec });
+      phases.push({ dwell: dials.paperDwellSec, onDone(j) {
+        j.data.stopsDone += 1;
+        if (j.data.stopsDone === stops.length) {
+          const paid = stops.length * dials.paperPayPerStopCents + dials.paperRouteBonusCents;
+          j.character.cash += paid;
+          record(j, {
+            source: 'paper-route-pay', cashHandled: paid, paidCents: paid,
+            perStopCents: dials.paperPayPerStopCents, bonusCents: dials.paperRouteBonusCents,
+            stops: [...j.data.stops],
+            distanceM: Math.round((j.distancePx / dials.pixelsPerMeter) * 10) / 10,
+          });
+        }
+      } });
+    });
+    setPhases(job, phases);
+    active.push(job);
+    return { ok: true, job };
+  }
+
+  // ------------------------------------------------------ commissions
+
+  // T2 (spec §3.2 'commissions'): faction work dealt to a
+  // board, like errands — a named giver, a package, a drop.
+  // Pay is derived from the carry distance at deal time. The
+  // completion receipt carries the giver's factionAction;
+  // the host proposes it to the governor (the dealing /
+  // outreach-work / security-shift actions are the dials'
+  // own), so a commission moves the meters it names.
+  const COMMISSION_GIVERS = [
+    { giver: 'Dusty', factionAction: 'dealing' },
+    { giver: 'Ana', factionAction: 'outreach-work' },
+    { giver: 'Doyle', factionAction: 'security-shift' },
+  ];
+  const commissions = [];
+  function refreshCommissions() {
+    while (commissions.length < dials.commissionBoardSize) {
+      const from = pick(places); const to = otherPlace(from.node);
+      const route = findRoute(graph, from.node, to.node);
+      if (!route) continue;
+      const carryM = route.distancePx / dials.pixelsPerMeter;
+      const giverDef = pick(COMMISSION_GIVERS);
+      commissions.push({
+        id: `commission-post-${commissions.length + 1}-${Math.floor(rng() * 1e6)}`,
+        giver: giverDef.giver, factionAction: giverDef.factionAction,
+        fromNode: from.node, fromName: from.name, toNode: to.node, toName: to.name,
+        payCents: dials.commissionPayBaseCents + Math.round(dials.commissionPayPerMeterCents * carryM),
+      });
+    }
+    return commissions;
+  }
+
+  function startCommission(character, commissionId, fromNode) {
+    if (!tierOk(character, 'commission')) return { ok: false, code: 'tier-locked', need: dials.unlockTier.commission };
+    const idx = commissions.findIndex((c) => c.id === commissionId);
+    if (idx < 0) return { ok: false, code: 'no-such-commission' };
+    const def = commissions[idx];
+    const toPickup = findRoute(graph, fromNode, def.fromNode);
+    const carry = findRoute(graph, def.fromNode, def.toNode);
+    if (!toPickup || !carry) return { ok: false, code: 'unroutable' };
+    commissions.splice(idx, 1);
+    const job = baseJob('commission', character);
+    job.data = { def };
+    setPhases(job, [
+      { route: toPickup, speed: dials.walkPxPerSec },
+      { route: carry, speed: dials.walkPxPerSec, onDone(j) {
+        j.character.cash += def.payCents;
+        record(j, {
+          source: 'commission-pay', cashHandled: def.payCents, paidCents: def.payCents,
+          factionAction: def.factionAction, giver: def.giver,
+          fromName: def.fromName, toName: def.toName,
+          distanceM: Math.round((j.distancePx / dials.pixelsPerMeter) * 10) / 10,
+        });
+      } },
+    ]);
+    active.push(job);
+    refreshCommissions();
+    return { ok: true, job };
+  }
+
+  // --------------------------------------------------------- crew jobs
+
+  // T3 (spec §3.2 'crew-jobs') behind the dials' faction gate
+  // ('job:crew-work', DEALERS ≥ 30): collect the crew, ride to
+  // the site, work the dwell, get paid on the whole route.
+  function startCrewJob(character, fromNode) {
+    if (!tierOk(character, 'crew-job')) return { ok: false, code: 'tier-locked', need: dials.unlockTier['crew-job'] };
+    const gate = gateCheck('crew-job');
+    if (!gate.open) return { ok: false, code: gate.code, gate: gate.gate, verdict: gate.verdict || null };
+    const pickups = dealPlaces(dials.crewPickupStops);
+    const site = otherPlace(pickups.length ? pickups[pickups.length - 1].node : fromNode);
+    if (!pickups.length || !site) return { ok: false, code: 'unroutable' };
+    const routes = [];
+    let cursor = fromNode;
+    let totalPx = 0;
+    for (const stop of [...pickups, site]) {
+      const route = findRoute(graph, cursor, stop.node);
+      if (!route) return { ok: false, code: 'unroutable', atNode: stop.node };
+      routes.push(route);
+      totalPx += route.distancePx;
+      cursor = stop.node;
+    }
+    const paid = dials.crewPayBaseCents
+      + Math.round(dials.crewPayPerMeterCents * (totalPx / dials.pixelsPerMeter));
+    const job = baseJob('crew-job', character);
+    job.data = {
+      crew: pickups.map((_, i) => PASSENGERS[i % PASSENGERS.length]),
+      siteName: site.name, aboard: 0,
+    };
+    const phases = [];
+    pickups.forEach((stop, i) => {
+      phases.push({ route: routes[i], speed: dials.trikePxPerSec });
+      phases.push({ dwell: dials.crewBoardDwellSec, onDone(j) { j.data.aboard += 1; } });
+    });
+    phases.push({ route: routes[routes.length - 1], speed: dials.trikePxPerSec });
+    phases.push({ dwell: dials.crewWorkDwellSec, onDone(j) {
+      j.character.cash += paid;
+      record(j, {
+        source: 'crew-pay', cashHandled: paid, paidCents: paid,
+        crew: [...j.data.crew], siteName: site.name,
+        distanceM: Math.round((j.distancePx / dials.pixelsPerMeter) * 10) / 10,
+      });
+    } });
+    setPhases(job, phases);
+    active.push(job);
+    return { ok: true, job };
+  }
+
   // Host wiring surface for ride quality: while a fare's ride leg
   // is live, the world reports what the ride actually cost —
   // collisions, hits taken, seconds lost (stalls, fumbles), extra
@@ -516,10 +726,12 @@ export function createJobSystem(options = {}) {
   }
 
   refreshBoard();
+  refreshCommissions();
 
   return {
-    dials, receipts, board,
+    dials, receipts, board, commissions,
     refreshBoard, startErrand, startTrikeShift, startDepotRun, update, reportRideMetrics,
+    refreshCommissions, startPaperRoute, startCommission, startCrewJob,
     activeJobs: () => active.filter((j) => j.state !== 'done'),
     cashHandledTotal: () => receipts.reduce((sum, r) => sum + (r.cashHandled || 0), 0),
   };

@@ -13,17 +13,21 @@
 //! owner can smoke-test against a scratch file WITHOUT
 //! overwriting the frozen extract; the Python took no arguments.
 //!
-//! HTTP: shells out to `curl` (a binary), POSTing the same
-//! form-encoded `data=<query>` body urllib sent. Mirrors are
-//! tried in the Python's order — overpass.kumi.systems, then
-//! overpass-api.de — and any failure falls through to the next.
+//! HTTP: the estate's https-transport organelle
+//! (`ref-https-transport`, org-026) in-process — it replaced the
+//! `curl` subprocess this bin originally used (adoption proof for
+//! GAP-01, 2026-11-22). POSTs the same form-encoded `data=<query>`
+//! body urllib sent. Mirrors are tried in the Python's order —
+//! overpass.kumi.systems, then overpass-api.de — and any failure
+//! falls through to the next.
 //! See tools/rust/PORT-NOTES-fetch-sro.md for parity notes.
 
 use std::env;
 use std::fs;
 use std::path::PathBuf;
-use std::process::{exit, Command};
+use std::process::exit;
 
+use ref_https_transport::{HttpsRequest, Method};
 use serde_json::Value;
 
 /// Verbatim from fetch_sro.py.
@@ -38,9 +42,10 @@ const URLS: [&str; 2] = [
     "https://overpass-api.de/api/interpreter",
 ];
 
-/// urllib's timeout was 110s (per socket operation; curl's
-/// --max-time is a whole-transfer cap — see the port notes).
-const CURL_MAX_TIME: &str = "110";
+/// urllib's timeout was 110s (per socket operation; the
+/// transport's timeout is a whole-transfer cap, as curl's
+/// --max-time was — see the port notes).
+const TIMEOUT_MS: u64 = 110_000;
 
 /// fetch_sro.py's `targets` list, in its order.
 const TARGETS: [&str; 10] = [
@@ -102,37 +107,30 @@ fn quote_plus(s: &str) -> String {
     out
 }
 
-/// POST the form body to one mirror via curl; Ok(raw response
-/// bytes) or Err(a plain error string). `--fail` mirrors urllib
-/// raising on HTTP error statuses; `-L` mirrors urllib's
-/// default redirect following.
+/// POST the form body to one mirror via the https-transport
+/// organelle; Ok(raw response bytes) or Err(a plain error string).
+/// HTTP error statuses are an Err here — the `--fail` semantics the
+/// curl version had, mirroring urllib raising on HTTP errors (the
+/// transport itself returns statuses as data; this caller checks).
+/// Redirects follow the transport default, mirroring `-L`.
 fn fetch(url: &str, body: &str) -> Result<Vec<u8>, String> {
-    let out = Command::new("curl")
-        .arg("-sS")
-        .arg("--fail")
-        .arg("-L")
-        .arg("--max-time")
-        .arg(CURL_MAX_TIME)
-        .arg("-X")
-        .arg("POST")
-        .arg(url)
-        .arg("-H")
-        .arg(format!("User-Agent: {USER_AGENT}"))
-        .arg("-H")
-        .arg("Content-Type: application/x-www-form-urlencoded")
-        .arg("--data-binary")
-        .arg(body)
-        .output()
-        .map_err(|e| format!("curl spawn failed: {e}"))?;
-    if !out.status.success() {
-        let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
-        return Err(if err.is_empty() {
-            format!("curl exited {}", out.status)
-        } else {
-            err
-        });
+    let req = HttpsRequest::new(Method::Post, url)
+        .header("User-Agent", USER_AGENT)
+        .header("Content-Type", "application/x-www-form-urlencoded")
+        .body(body.as_bytes().to_vec())
+        .timeout_ms(TIMEOUT_MS)
+        // Overpass replies for this bbox are well under 1 MiB in
+        // practice; the cap exists so a pathological response is an
+        // error, never a silently truncated parse.
+        .max_bytes(64 * 1024 * 1024);
+    let resp = ref_https_transport::send_blocking(&req).map_err(|e| e.to_string())?;
+    if resp.truncated {
+        return Err("response exceeded the 64 MiB cap".to_string());
     }
-    Ok(out.stdout)
+    if resp.status >= 400 {
+        return Err(format!("HTTP {}", resp.status));
+    }
+    Ok(resp.body)
 }
 
 /// Python truthiness for JSON values: None / False / 0 / "" /

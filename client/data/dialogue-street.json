@@ -1373,6 +1373,15 @@
        "id": "leave",
        "label": "Wrong door. Sorry.",
        "next": "refused"
+      },
+      {
+       "id": "goof",
+       "label": "Say the word: \"Goof.\"",
+       "next": "refused",
+       "effect": {
+        "kind": "story",
+        "verb": "goof"
+       }
       }
      ]
     },
@@ -1555,6 +1564,15 @@
        "id": "walk",
        "label": "Am I free to go, Sergeant?",
        "next": "released"
+      },
+      {
+       "id": "goof",
+       "label": "Say the word: \"Goof.\"",
+       "next": "goofed",
+       "effect": {
+        "kind": "story",
+        "verb": "goof"
+       }
       }
      ]
     },
@@ -1579,6 +1597,10 @@
     },
     "released": {
      "line": "dlg-064",
+     "end": true
+    },
+    "goofed": {
+     "line": "dlg-065",
      "end": true
     }
    }

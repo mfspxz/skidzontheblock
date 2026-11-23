@@ -304,6 +304,14 @@ function encounterInteract(body, opts = {}) {
   // effect (routeDialogueEffect, below). opts.take no
   // longer applies to dealers: the conversation IS the
   // confirm surface now.
+  // The law's authored conversation is the stop itself:
+  // a law body (Sergeant Park, when the patrol deal stands
+  // him on the ground) opens 'law-stop' — his tree, the
+  // pockets, the weather, and the word — not the runner's
+  // bare talk bark.
+  if (body.type === 'law') {
+    return dialogueInteract(body, 'law-stop');
+  }
   if (encounterRunner.encounterKindFor(body) === 'negotiate') {
     return dialogueInteract(body);
   }

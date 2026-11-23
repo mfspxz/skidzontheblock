@@ -854,6 +854,16 @@ game.loopServe = loopServe;
 function dealerSeedFor(body) { return `${tonightSeed}:${body.id || body.name}`; }
 game.loopDealerInspect = (body) => dealing.inspectDealerOffer(body, dealerSeedFor(body));
 game.loopDealerCommit = (body, trust) => {
+  // The goof economy's first rung, as a gate: a dealer who
+  // heard the word has closed the blanket — no dealer trade
+  // settles until the court prices the word (the CHOSE
+  // handler below stands the mark; the court's end clears
+  // it). The check can still be READ (inspect is ungated);
+  // the blanket is about settlement, not sight.
+  if (waves.goof?.blanketClosed) {
+    UI.showPrompt('The blanket is closed to you. The word you spoke is unpriced — the grandmothers\' court clears it, nothing else does.');
+    return { ok: false, code: 'blanket-closed' };
+  }
   // The step-2 press IS the trust decision: the player saw
   // the check at step 1 and pressed E again instead of
   // walking (walking away is the walk — distance clears
@@ -872,6 +882,11 @@ game.loopDealerCommit = (body, trust) => {
   return result;
 };
 game.loopVendorBuy = (body, itemId) => {
+  // Eli + Tina sell off the blanket too (DEALERS both) —
+  // the closed blanket closes their ledgers with it.
+  if (waves.goof?.blanketClosed) {
+    return { ok: false, code: 'blanket-closed', message: 'the blanket is closed to you until the court clears the word you spoke' };
+  }
   const vs = Entities.vendorStateFor ? Entities.vendorStateFor(body) : null;
   if (!vs) return { ok: false, code: 'no-vendor-state' };
   return dealing.buyFromVendor(vs, itemId);
@@ -993,6 +1008,7 @@ game.loopWitnessReach = (body) => {
 // rolls at trigger time.
 const waves = {
   summons: { pending: false, burn: false, deathNight: false, benchSight: false },
+  goof: null, // the spoken word's account: { day, speeches, heardBy, blanketClosed, adjudicated }
   treaty: false,
   courtClosed: false, closureOutreach: false,
   cps: null, greyCar: null, takings: 0, blockProtected: false, lastGreyCarDay: -10,
@@ -1173,6 +1189,15 @@ game.loopGreyCar = loopGreyCar;
 gameBus.on(DIALOGUE_EVENTS.ENDED, (record) => {
   const ended = record?.payload || record;
   if (!ended || ended.treeId !== 'grandmother-court') return;
+  // The court is the only body that can invoice the word:
+  // a standing goof is adjudicated by the hearing itself,
+  // whatever the verdict — treaty or closure, the word has
+  // been priced, and the blanket reopens.
+  if (waves.goof && !waves.goof.adjudicated) {
+    waves.goof.adjudicated = true;
+    waves.goof.blanketClosed = false;
+    game.journal.legit.push('The court heard the word and priced it. The blanket opens again; the block does not forget, it files.');
+  }
   if (ended.choices?.includes('treaty')) {
     waves.treaty = true;
     game.journal.legit.push('The grandmothers granted the treaty: bench-watched sleep and blanket price protection stand.');
@@ -1182,6 +1207,74 @@ gameBus.on(DIALOGUE_EVENTS.ENDED, (record) => {
     waves.closureOutreach = false;
     game.journal.burns.push('The court closed. No treaty until a dawn passes and an outreach shift is worked.');
   }
+});
+
+// --- the spoken goof (waves data: goof-economy) ----------
+// The word is a dialogue CHOICE — dealer-court and law-stop
+// carry the 'goof' option — and the CHOSE record is the
+// speech act: a debt issued against the speaker's own life,
+// resolved by who HEARS it, in the data's escalation order:
+//   (1) a dealer who hears it closes their blanket until a
+//       court clears it (the gates at loopDealerCommit /
+//       loopVendorBuy above; the court's end, above,
+//       reopens it);
+//   (2) the nearest grandmother convenes the court — the
+//       summons stands here, loopCourt convenes it where a
+//       grandmother stands (the anchor is the fallback);
+//   (3) a tribe member who hears it with no grandmother in
+//       earshot answers it physically — the shipped cast
+//       deals NO tribe bodies (the tribes ride the DEALERS
+//       faction; no census body carries a tribe type), so
+//       this rung has no hearers to resolve against yet:
+//       named, not faked;
+//   (4) the law who hears it takes the player in first —
+//       arrest as rescue (dlg-065), confiscation as usual.
+// The word is never rolled and never expires on its own:
+// it cannot be unspoken, only adjudicated.
+const GOOF_EARSHOT_PX = 180; // Lane G's loud noise radius — a shouted word carries like a shout
+function speakGoof(treeId) {
+  const bodies = Array.isArray(game.npcBodies) ? game.npcBodies : [];
+  const heardBy = { dealer: treeId === 'dealer-court', grandmother: false, law: treeId === 'law-stop' };
+  for (const b of bodies) {
+    if (Math.hypot(b.x - Player.x, b.y - Player.y) > GOOF_EARSHOT_PX) continue;
+    if (b.type === 'grandmother') heardBy.grandmother = true;
+    else if (b.type === 'dealer') heardBy.dealer = true;
+    else if (b.type === 'law') heardBy.law = true;
+  }
+  if (!waves.goof) {
+    waves.goof = {
+      day: game.day, speeches: 0,
+      heardBy: { dealer: false, grandmother: false, law: false },
+      blanketClosed: false, adjudicated: false,
+    };
+  }
+  const goof = waves.goof;
+  goof.speeches += 1;
+  goof.heardBy.dealer = goof.heardBy.dealer || heardBy.dealer;
+  goof.heardBy.grandmother = goof.heardBy.grandmother || heardBy.grandmother;
+  goof.heardBy.law = goof.heardBy.law || heardBy.law;
+  // (1) the blanket closes.
+  if (heardBy.dealer && !goof.adjudicated) goof.blanketClosed = true;
+  // (2) the court is called in.
+  if (!waves.courtClosed) {
+    waves.summons.pending = true;
+    waves.summons.goof = true;
+  }
+  // (4) the law takes you in before the corner can.
+  if (heardBy.law) {
+    for (const bag of dealing.getHoldings().bags) dealing.loseBag(bag.id, 'arrest-confiscation');
+    for (const [itemId, qty] of Object.entries(dealing.getHoldings().goods)) {
+      dealing.loseGoods(itemId, qty, 'arrest-confiscation');
+    }
+    game.journal.burns.push('Sergeant Park took you in before the corner took you apart — the word, confiscated as usual. Arrest as rescue.');
+  }
+  game.journal.burns.push(`You said it. Out loud${heardBy.grandmother ? ', in front of a grandmother' : ''}. The block heard; the court will price it.`);
+  UI.showPrompt('The word is out. It cannot be unspoken — only adjudicated.');
+}
+gameBus.on(DIALOGUE_EVENTS.CHOSE, (record) => {
+  const chose = record?.payload || record;
+  if (!chose || chose.optionId !== 'goof') return;
+  speakGoof(chose.treeId);
 });
 
 // The standing prompt for the closure surfaces, in S4's

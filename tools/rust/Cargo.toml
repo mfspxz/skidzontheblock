@@ -49,8 +49,9 @@ path = "src/bin/build-dtes-places.rs"
 
 # fetch-sro uses serde_json for PARSING only (the Overpass
 # response); its stdout tuple formatting is hand-rolled to
-# match Python's repr byte-for-byte, and HTTP is a curl
-# subprocess — see PORT-NOTES-fetch-sro.md.
+# match Python's repr byte-for-byte, and HTTP is the
+# ref-https-transport organelle (org-026) in-process — see
+# PORT-NOTES-fetch-sro.md.
 [[bin]]
 name = "fetch-sro"
 path = "src/bin/fetch-sro.rs"
@@ -87,6 +88,10 @@ path = "src/bin/translink-poller.rs"
 serde = "1.0"
 serde_json = "1.0"
 sha2 = "0.10"
+# fetch-sro only: the estate https-transport organelle (org-026),
+# adopted 2026-11-22 to replace its curl subprocess (GAP-01 proof).
+# Client API only — no organelle host/manifest deps in this graph.
+ref-https-transport = { path = "../../../organelles/crates/ref-https-transport", default-features = false, features = ["native"] }
 
 [profile.release]
 opt-level = 2

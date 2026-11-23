@@ -2,7 +2,11 @@ import { Map } from './map.js';
 import { Player } from './player.js';
 import { AudioSFX } from './audio.js';
 import { createWeatherClient, updateWeather, survivalEffects, vancouverNow } from './weather.js';
-import { createZoneSpawner, dealBarCrowds, dialogueGroupFor } from './npc.js';
+import {
+  createZoneSpawner, dealBarCrowds, dialogueGroupFor,
+  vendorStateAt, vendorRecordFor, NPC_IDENTITIES,
+} from './npc.js';
+import { Economy as V1Economy } from './v1-economy.js';
 import { zoneAtAll } from './v1-corners.js';
 import { createEncounterRunner } from './minigames.js';
 import { createNpcExchange } from './npc-exchange.js';
@@ -112,22 +116,75 @@ function updatePopulation() {
   });
   population = active;
   barCrowdBodies = dealBarCrowds({ weekday: clock.weekday, minuteOfDay });
+  // S6a: walking out of earshot walks from a pending dealer
+  // offer — the walk half of check-first/trust-or-walk.
+  if (pendingDealerOffer && distance(Player, pendingDealerOffer.body) > 140) {
+    pendingDealerOffer = null;
+  }
 }
 
+// S6a / Lane G hookup 1: population bodies carry `facing`,
+// and the SAME body objects come back every call — the
+// witness system keys its perception state on the object
+// (a WeakMap), so a per-call copy would reset every cone
+// on the block each tick. Bar-crowd wrappers are cached on
+// their source body for the same reason. A body with no
+// facing of its own faces the street ('down', +y) — the
+// dealt default witness.js's facingOf would otherwise
+// assume east for.
+const crowdWrappers = new WeakMap();
 function populationBodies() {
-  const crowds = barCrowdBodies.map((body, index) => ({
-    ...body,
-    id: body.id || `bar-crowd-${index}`,
-    type: body.type || body.role,
-    zoneId: null,
-    populationSource: 'bar-crowd',
-  }));
-  return [...population, ...crowds];
+  const crowds = barCrowdBodies.map((body, index) => {
+    let wrapped = crowdWrappers.get(body);
+    if (!wrapped) {
+      wrapped = {
+        ...body,
+        id: body.id || `bar-crowd-${index}`,
+        type: body.type || body.role,
+        zoneId: null,
+        populationSource: 'bar-crowd',
+      };
+      crowdWrappers.set(body, wrapped);
+    }
+    return wrapped;
+  });
+  const all = [...population, ...crowds];
+  for (const body of all) {
+    if (body.facing == null && !Number.isFinite(body.vx)) body.facing = 'down';
+  }
+  return all;
 }
+
+// S6a / Lane B Unit 5.4: the vendor state a body already
+// deals — built from the identity the body carries, at the
+// loop's own clock, with the transit layer's arrivals when
+// the frame carries them (U-037's wiring; absent arrivals
+// deal the base cycle, named by npc.js itself).
+function vendorStateFor(body) {
+  if (!body?.identityId) return null;
+  if (!vendorRecordFor(body.identityId)) return null;
+  const identity = NPC_IDENTITIES.find((i) => i.id === body.identityId);
+  if (!identity) return null;
+  const minuteOfDay = clock.hour * 60 + clock.minute;
+  return vendorStateAt(identity, minuteOfDay, {}, -1, undefined, {});
+}
+
+// S6a / Lane B Unit 5.3: a dealer offer inspected and not
+// yet committed. The check was shown; the next E on the
+// same body commits trust, and walking out of earshot
+// walks — the two steps the spec names, on the one key
+// the loop has.
+let pendingDealerOffer = null;
 
 function populationPrompt(body) {
   if (!body) return '';
   if (body.populationSource === 'bar-crowd') return `E talk to ${body.name || 'the uni kids'}`;
+  if (pendingDealerOffer && pendingDealerOffer.body === body) {
+    return `E trust ${body.name}'s bag ($${pendingDealerOffer.offer.price}) · walk away to walk`;
+  }
+  if (body.identityId && vendorRecordFor(body.identityId) && context?.game?.dealing) {
+    return `E buy from ${body.name} (dealt stock)`;
+  }
   ensurePopulationSurfaces();
   const kind = encounterRunner.encounterKindFor(body);
   if (kind === 'buy') return `E buy from ${body.name}`;
@@ -157,6 +214,42 @@ function encounterInteract(body, opts = {}) {
     return { kind: 'talk', outcome: 'bar-crowd', npcName: body.name || null, line: null };
   }
   ensurePopulationSurfaces();
+  // S6a / Lane B Unit 5.3, step 2: an inspected offer is
+  // standing on this body — this press commits trust, and
+  // the SAME dealt bag (same seed) enters holdings.
+  if (pendingDealerOffer && pendingDealerOffer.body === body && context?.game?.loopDealerCommit) {
+    const pending = pendingDealerOffer;
+    pendingDealerOffer = null;
+    const result = context.game.loopDealerCommit(body, true);
+    if (result.ok) {
+      context.notify(`${body.name}: trusted. ${result.bag.product} in holdings — the check you read is the bag you hold.`);
+      AudioSFX.play('cash');
+    } else {
+      context.notify(`${body.name}: the buy failed (${result.code}). Nothing moved.`);
+    }
+    return { kind: 'dealing', outcome: result.outcome || result.code, npcName: body.name || null, result };
+  }
+  // S6a / Lane B Unit 5.4: Eli + Tina sell from their dealt
+  // ledgers. One press buys the first stocked good; the
+  // result names what is left (remaining / sold-out).
+  if (body.identityId && vendorRecordFor(body.identityId) && context?.game?.loopVendorBuy) {
+    const vs = vendorStateFor(body);
+    const goods = vs?.vendor?.goods || [];
+    const stocked = goods.find((g) => g.held > 0)
+      || (vs?.vendor?.merch ? { itemId: vs.vendor.merch } : null);
+    if (!stocked) {
+      context.notify(`${body.name}: nothing on the blanket to sell you right now.`);
+      return { kind: 'vendor', outcome: 'no-stock', npcName: body.name || null };
+    }
+    const result = context.game.loopVendorBuy(body, stocked.itemId);
+    if (result.ok) {
+      context.notify(`${body.name}: ${stocked.itemId} — $${result.price}. ${result.remaining} left on the dealt stock.`);
+      AudioSFX.play('cash');
+    } else {
+      context.notify(`${body.name}: ${result.message || result.code}`);
+    }
+    return { kind: 'vendor', outcome: result.outcome || result.code, npcName: body.name || null, result };
+  }
   // U-043 HOOKUP: a dealer's cast row routes to the
   // conversation, not a bare quote — the negotiation the
   // runner prices is reached through the tree's buy
@@ -204,7 +297,7 @@ function ensureDialogue() {
 // governor). No governor → T0 and empty meters, which the
 // engine reads as neutral standing: warmth is never
 // granted by omission, and the shipped behaviour holds.
-function dialogueInteract(body) {
+function dialogueInteract(body, treeId = 'dealer-approach') {
   const engine = ensureDialogue();
   if (engine.activeSession) {
     if (dialogueBody === body) {
@@ -220,7 +313,7 @@ function dialogueInteract(body) {
   }
   const gov = liveGovernor();
   const zone = zoneAtAll(body.x, body.y);
-  const started = engine.start('dealer-approach', {
+  const started = engine.start(treeId, {
     npcId: body.id || body.name,
     zoneId: zone ? zone.id : null,
     tier: gov ? gov.totals().tier : 'T0',
@@ -267,6 +360,24 @@ function dialogueChoose(optionId) {
 function routeDialogueEffect(body, effect) {
   if (!effect) return null;
   if (effect.kind === 'encounter' && effect.verb === 'buy') {
+    // S6a / Lane B Unit 5.3, step 1: when the dealing
+    // system is live and the body carries an ask, the
+    // conversation's buy does NOT settle blind — it deals
+    // the bag behind the ask and shows its check first.
+    // Trust is the next press (encounterInteract); walk is
+    // walking away. The runner's one-step blind buy remains
+    // for bodies with no ask and for loops with no dealing.
+    if (body.askItem && context?.game?.loopDealerInspect) {
+      const offer = context.game.loopDealerInspect(body);
+      if (offer.ok) {
+        pendingDealerOffer = { body, offer };
+        const c = offer.check;
+        context.showDialogue(body.name,
+          `The bag, on the scale: ${c.trueGrams}g against ${c.nominalGrams}g nominal. ${c.tells.length ? c.tells.map((t) => t.text).join(' ') : 'No tells.'} Read: ${c.purityRead}${c.hotShotRisk ? ' — HOT SHOT RISK' : ''}. $${offer.price}. E trusts it; walk away to walk.`,
+          null, 1);
+        return { kind: 'dealing', outcome: 'offer-inspected', offer };
+      }
+    }
     ensurePopulationSurfaces();
     const result = encounterRunner.interact(body, { hour: clock.hour, take: true });
     return surfaceEncounterResult(body, result);
@@ -493,7 +604,9 @@ function updateTraffic(dt, state) {
     }
     if (distance(vehicle, Player) < 22 && vehicle.cooldown <= 0) {
       vehicle.cooldown = 2;
-      context.damage(5, `${vehicleName(vehicle.type)} clipped your personal space. Health -5.`);
+      // S6a / Lane C Unit 3: the damage funnel carries its
+      // cause — traffic names this one for the stain.
+      context.damage(5, `${vehicleName(vehicle.type)} clipped your personal space. Health -5.`, 'traffic');
     }
   }
 }
@@ -512,7 +625,7 @@ function updateCybertruck(vehicle, dt, state, speedScale) {
     moveToward(vehicle, target, 170 * speedScale, dt);
     if (distance(vehicle, target) < 20 && vehicle.cooldown <= 0) {
       vehicle.cooldown = 4;
-      context.damage(12, 'Reckless Cybertruck swerve. Health -12. Its driver calls it innovation.');
+      context.damage(12, 'Reckless Cybertruck swerve. Health -12. Its driver calls it innovation.', 'traffic');
     }
     if (vehicle.timer <= 0) vehicle.state = 'cruise';
     return;
@@ -565,6 +678,17 @@ function updatePolice(vehicle, dt, state) {
       state.suspicion = 0;
       Player.x = vehicle.base.x;
       Player.y = vehicle.base.y;
+      // S6a / Lane B Unit 5.7: arrest confiscates product —
+      // every held bag and good leaves through the dealing
+      // ledger's takers' hooks, so the loss is receipted,
+      // not silent.
+      const dealing = context?.game?.dealing;
+      if (dealing) {
+        for (const bag of dealing.getHoldings().bags) dealing.loseBag(bag.id, 'arrest-confiscation');
+        for (const [itemId, qty] of Object.entries(dealing.getHoldings().goods)) {
+          dealing.loseGoods(itemId, qty, 'arrest-confiscation');
+        }
+      }
       context.gameJournal('Piggy Patrol took you to the fantasy holding cell. $15 processing fee.');
       context.notify('PIGGY PATROL TOOK YOU TO JAIL. Fishnets were immaculate.');
     }
@@ -738,6 +862,60 @@ function interactPlace(place) {
     context.showDialogue(place.name.toUpperCase(), `Closed. ${status.text}. The rain remains open.`, null, 1);
     return;
   }
+  // S6a / Lane C Unit 4 (phone battery writer, host rule):
+  // a dying phone charges at a pharmacy or a till — +25
+  // for $1 (Lane C's suggested dial values), and the press
+  // means the charge while the battery is low.
+  if ((place.kind === 'pharmacy' || place.kind === 'convenience')
+    && Player.stats.battery <= 75 && context.getState().cash >= 1) {
+    context.changeCash(-1);
+    Player.stats.battery = Math.min(100, Player.stats.battery + 25);
+    context.notify('Phone charged +25 for $1. The fairy phone approves of outlets.');
+    AudioSFX.play('cash');
+    return;
+  }
+  // S6a / Lane C Unit 1: the Overdose Prevention Society
+  // hands out naloxone free, as it should — into the
+  // economy book, where the use verb reads it.
+  if (/overdose prevention/i.test(place.name || '')) {
+    V1Economy.addItem('naloxone', 1, 'ops', place.id);
+    context.notify('The OPS hands you a naloxone kit. Free, no form. It rides in your book.');
+  }
+  // S6a / Lane C Unit 1: food places WORK now. The day's
+  // line (main.js's createFoodLine over the DTES places)
+  // deals finite servings; services and named food banks
+  // serve free into the book, kitchens sell at the catalog
+  // price through the book. An empty line says so.
+  const foodLine = context?.game?.foodLine;
+  if (foodLine && ['food', 'services', 'pub'].includes(place.kind)) {
+    const key = place.id || place.name;
+    const menu = foodLine.menuAt(key);
+    if (menu) {
+      if (menu.servingsLeft <= 0) {
+        context.showDialogue(place.name.toUpperCase(), 'The line is done for today. The block feeds people early — come at dawn.', null, 1);
+        return;
+      }
+      if (!menu.free) {
+        const bought = V1Economy.buy('meal', 1, { reason: 'food-line', source: key });
+        if (!bought.ok) {
+          context.notify(`The kitchen's meal is on the board, but the book says no (${bought.code}).`);
+          return;
+        }
+        foodLine.serve(key);
+        context.showDialogue(place.name.toUpperCase(), `A hot meal — ${menu.servingsLeft - 1} left on today's line. Space eats it when the street gives you a breath.`, null, 1);
+      } else {
+        const served = foodLine.serve(key);
+        if (!served.ok) {
+          context.showDialogue(place.name.toUpperCase(), 'The line is done for today. The block feeds people early — come at dawn.', null, 1);
+          return;
+        }
+        V1Economy.addItem('meal', 1, 'food-line', key);
+        context.showDialogue(place.name.toUpperCase(), `A meal, free — ${served.servingsLeft} left on today's line. Space eats it when the street gives you a breath.`, null, 1);
+      }
+      AudioSFX.play('cash');
+      return;
+    }
+  }
   if (place.kind === 'pharmacy') {
     if (context.getState().cash < 5) {
       context.notify('Fictional recovery costs $5. No medical advice is being sold.');
@@ -746,8 +924,11 @@ function interactPlace(place) {
     context.changeCash(-5);
     Player.stats.health = Math.min(100, Player.stats.health + 25);
     context.getState().slow = 0;
+    // S6a / Lane C Unit 1: the pharmacy adds a free naloxone
+    // kit to the book with every visit — as it is, free.
+    V1Economy.addItem('naloxone', 1, 'pharmacy', place.id);
     AudioSFX.play('success');
-    context.showDialogue('PHARMACY', 'Fictional recovery +25 HP. For actual emergencies, use actual emergency services.', null, 1);
+    context.showDialogue('PHARMACY', 'Fictional recovery +25 HP, and a naloxone kit for the book — free. For actual emergencies, use actual emergency services.', null, 1);
     return;
   }
   if (place.kind === 'convenience') {
@@ -763,6 +944,22 @@ function interactPlace(place) {
       context.showDialogue(place.name.toUpperCase(), 'Soup for $3. Real business hours, fictional accounting.', null, 1);
       AudioSFX.play('cash');
     } else {
+      // S6a / Lane C Unit 1: the till's stock list gains the
+      // catalog's snack + energy drink, at catalog prices,
+      // settled in the economy book (the purse the catalog
+      // keeps) when the hand is short for soup.
+      const snack = V1Economy.buy('snack', 1, { reason: 'convenience', source: place.id });
+      if (snack.ok) {
+        context.showDialogue(place.name.toUpperCase(), 'A snack from the book — $2. It eats like it matters, because it does.', null, 1);
+        AudioSFX.play('cash');
+        return;
+      }
+      const drink = V1Economy.buy('energy_drink', 1, { reason: 'convenience', source: place.id });
+      if (drink.ok) {
+        context.showDialogue(place.name.toUpperCase(), 'An energy drink from the book — $5. Sleep is a rumour anyway.', null, 1);
+        AudioSFX.play('cash');
+        return;
+      }
       context.showDialogue(place.name.toUpperCase(), 'You need $3. The register is not a charity.', null, 1);
     }
     return;
@@ -932,4 +1129,12 @@ function getDebug() {
   };
 }
 
-export const Entities = { init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug, populationBodies, populationPrompt, encounterInteract, dialogueChoose, drawPopulation };
+export const Entities = {
+  init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug,
+  populationBodies, populationPrompt, encounterInteract, dialogueChoose, drawPopulation,
+  // S6a seams: the host starts authored trees on bodies the
+  // loop names (the grandmothers' court) and reads the
+  // vendor state a body deals (Lane B Unit 5.4's shape).
+  startDialogue: (body, treeId) => dialogueInteract(body, treeId),
+  vendorStateFor,
+};

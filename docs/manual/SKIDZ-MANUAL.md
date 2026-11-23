@@ -604,6 +604,33 @@ regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v1.9 (Lane D, Wave 10, 2026-11-23): fresh
+census at commit 4a05176 — 75 committed receipts, every
+one accounted for: the 67 of the v1.8 census and eight
+more. Lane D's MANUAL-CENSUS5 is embodied in these intro
+notes per the standing precedent. The rest are folded in
+here: WO-105's G4 draft is transcribed verbatim as
+§PAPERS; U-023's and U-025's drafts are transcribed
+verbatim as §PERSISTENT CLOCK and §OFFLINE CHAIN
+(U-025's run also closes U-024 on evidence — the cache
+layer's acceptance, recorded in that section);
+FULL-LIFE-LIVE's draft rides as an addendum under
+§FULL-LIFE; BUNDLE-REFRESH2's draft rides as an addendum
+under §BUNDLE; PERF2 drafted no section and rides as a
+marked consolidation addendum under §PERFORMANCE;
+ZONE-FRAME's draft is transcribed under §THE TWO MAPS
+as its resolution — Lane C's zone-frame reconciliation
+has landed, the zones are recompiled in the playable
+frame, and the v1.8 caution on the geography sections
+is lifted: they now describe playable-frame truth,
+re-proven on real geography by that receipt. §PAPERS
+stands in draft shape (its receipt's draft carries no
+Root markers) and joins the re-cut list named in GAPS.
+The WO-108 snapshot is regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -618,38 +645,41 @@ Contents of Part V:
 10. §SURVIVAL (WO-008)
 11. §WEATHER + CLOCK (WO-004, with the WO-004-wiring addendum)
 12. §DAY (U-019)
-13. §OFFLINE WEATHER (U-018)
-14. §STALE WEATHER (U-020)
-15. §TRANSIT (U-010 + U-010 integration, with the TRANSIT-LIVE and TRANSIT-DWELL-FIX addenda)
-16. §CORNERS (U-026)
-17. §ZONE STATUS (U-027)
-18. §WHO STANDS WHERE (U-028)
-19. §ENCOUNTERS (U-029)
-20. §THE PEOPLE (U-031)
-21. §MERCH ZONES (U-029b)
-22. §THE TWO MAPS (STALL-RECONCILE)
-23. §THE EXCHANGE (U-015)
-24. §THE BUFF (U-013)
-25. §DAWN SETTLEMENT (U-011, with the DAWN-LIVE addendum)
-26. §THE BOOKS (U-012)
-27. §NOTES (WO-104)
-28. §MANUALS IN-WORLD (WO-108)
-29. §CREDITS (U-017, with the CREDITS-REPOST addendum)
-30. §TELEMETRY (WO-X02)
-31. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
-32. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM addendum)
-33. §FULL-LIFE (WO-011-harness, consolidation draft)
-34. §PERFORMANCE (WO-X05, consolidation draft)
-35. §ADAPTER (GAP-FIXES, consolidation draft)
-36. §BUS (U-021, consolidation draft)
-37. §GOVERNOR ONLINE (WO-101, consolidation draft)
-38. §BUNDLE (WO-011-bundle, with the BUNDLE-REFRESH addendum)
-39. §ART PASS (WO-X06, consolidation draft)
-40. §SYNC (WO-102)
-41. §HAUNTING SERVICE (WO-103)
-42. §ZONE UI (U-030)
-43. §PRESS KIT (WO-X07)
-44. GAPS
+13. §PERSISTENT CLOCK (U-023)
+14. §OFFLINE WEATHER (U-018)
+15. §STALE WEATHER (U-020)
+16. §OFFLINE CHAIN (U-025, closing U-024 on evidence)
+17. §TRANSIT (U-010 + U-010 integration, with the TRANSIT-LIVE and TRANSIT-DWELL-FIX addenda)
+18. §CORNERS (U-026)
+19. §ZONE STATUS (U-027)
+20. §WHO STANDS WHERE (U-028)
+21. §ENCOUNTERS (U-029)
+22. §THE PEOPLE (U-031)
+23. §MERCH ZONES (U-029b)
+24. §THE TWO MAPS (STALL-RECONCILE, with the ZONE-FRAME resolution)
+25. §THE EXCHANGE (U-015)
+26. §THE BUFF (U-013)
+27. §DAWN SETTLEMENT (U-011, with the DAWN-LIVE addendum)
+28. §THE BOOKS (U-012)
+29. §NOTES (WO-104)
+30. §MANUALS IN-WORLD (WO-108)
+31. §CREDITS (U-017, with the CREDITS-REPOST addendum)
+32. §TELEMETRY (WO-X02)
+33. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
+34. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM addendum)
+35. §FULL-LIFE (WO-011-harness, consolidation draft, with the FULL-LIFE-LIVE addendum)
+36. §PERFORMANCE (WO-X05, consolidation draft, with the PERF2 addendum)
+37. §ADAPTER (GAP-FIXES, consolidation draft)
+38. §BUS (U-021, consolidation draft)
+39. §GOVERNOR ONLINE (WO-101, consolidation draft)
+40. §BUNDLE (WO-011-bundle, with the BUNDLE-REFRESH and BUNDLE-REFRESH2 addenda)
+41. §ART PASS (WO-X06, consolidation draft)
+42. §SYNC (WO-102)
+43. §HAUNTING SERVICE (WO-103)
+44. §ZONE UI (U-030)
+45. §PRESS KIT (WO-X07)
+46. §PAPERS (WO-105)
+47. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -1182,6 +1212,25 @@ object means one break, seen by everyone. ELI25: the game wears
 one watch, set to Vancouver; when it strikes 7 AM the day flips
 and the game says so, once, out loud.
 
+## §PERSISTENT CLOCK
+
+*Source: receipts/U-023-laneA.md (U-023, Lane A).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.9.*
+
+§PERSISTENT CLOCK. The game wears one watch, and the
+watch is real Vancouver time — closing the game does
+not pause it. How: the day cycle is seeded at boot with
+the save's timestamp, so its first update reports
+every 07:00 break that passed while you were gone, one
+per day, in order; the dawn settlement consumes them
+like any other dawn. Why: a day skipped silently is a
+night the block never settled — debts, digs, and dawns
+would vanish into the gap. ELI25: you left at 11:40 at
+night and came back at 8:15 the next morning; the game
+doesn't pretend no morning happened — it shows you the
+morning, dated.
+
 ## §OFFLINE WEATHER
 
 *Source: receipts/U-018-laneD.md (U-018, Lane D).*
@@ -1220,6 +1269,29 @@ beats a fresh lie and beats a silent model — the player can
 price the staleness themselves. ELI25: it's yesterday's weather
 report read aloud with the date still on it — useful, and
 nobody pretends it's today's.
+
+## §OFFLINE CHAIN
+
+*Source: receipts/U-025-laneA.md (U-025, Lane A).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.9. That receipt's run is also the
+acceptance that closes U-024 (the weather cache layer:
+U-018's service-worker envelope plus U-020's stale
+consumption, re-pinned end to end in its Section A).*
+
+§OFFLINE CHAIN. Pull the plug and the game keeps its
+feet. How: the service worker serves the shell and the
+last real weather, labelled with its age; saves live
+on the device; transit falls back to the printed
+schedule and calls itself SIMULATED; anything owed to
+the server waits in a queue that says 'offline' out
+loud; the clock is the city's real time and needs no
+network at all. Why: the block does not stop existing
+when the wifi dies, and a fallback that hides itself
+is a lie the player pays for later. ELI25: every
+crutch in this game has its name written on it in
+marker — you always know which parts are real, which
+are remembered, and which are waiting to be true.
 
 ## §TRANSIT
 
@@ -1489,6 +1561,38 @@ do not claim playable-frame truth, and will not until
 the reconciliation lands. Lane C's Wave 10 zone-frame
 reconciliation is in flight at this writing (dispatched
 per FACTORY-QUEUE.md, commit 3c7da16).*
+
+*Resolution (Lane D, v1.9): the reconciliation has
+landed (receipts/ZONE-FRAME-laneC.md, commit 4a05176).
+The caution above is lifted: the six zones are
+recompiled in the playable frame — the projection the
+shipped client plays in — at the source (build-corners
+now compiles from data/playable-anchors.json, measured
+from the shipped modules), the blanket row stands
+inside merch_block_south and trades under zone rules,
+and the U-027 benches/Carnegie presences are re-proven
+at points that stand on the real geography. The
+geography sections now describe playable-frame truth.
+That receipt's G4 draft is transcribed verbatim here:*
+
+§THE TWO MAPS, PINNED — The block keeps two maps of
+itself. One was drawn from the survey data, corner by
+corner; the other is the map you walk, and its
+Hastings runs a hundred and fifty pixels north of the
+survey's. Wave 9 found the blanket zone drawn on the
+survey map falling inside the Dawson Building on the
+walked one, and the blanket row trading at catalog
+outside every zone. The fix was not to move the row —
+the row stood where the game's own sidewalk rule puts
+it — but to recompile the zones from the walked map:
+measured from the shipped streets, the mid-block lane,
+and the row's own extent, with the compiler asserting
+at build time that Carnegie stands in its quadrant,
+the crossing belongs to no corner, and every stall
+stands in its zone. The survey map is kept in the
+record as what it is — a survey. The zones you stand
+in are the walked map's, and the row trades under zone
+rules again.
 
 ## §THE EXCHANGE — why people say what they say
 
@@ -1924,6 +2028,37 @@ above have since been fixed — the transition-shape gap
 receipts/GAP-FIXES-laneB.md; see §ADAPTER. The remaining
 gaps and the health-pool seam stand as written.*
 
+*Addendum (full-life live harness,
+receipts/FULL-LIFE-LIVE-laneD.md, Lane D). Transcribed
+verbatim from that receipt's G4 draft in consolidation
+v1.9.*
+
+§FULL-LIFE (addendum). One whole life, settled against
+the block's books at every stage. The errands pay over
+the wire and the referee's fold matches the player's
+cent for cent; the promotion the receipts earned is
+the promotion the server carries; the night and the
+body move no money and the queue stays empty while
+they pass. At death the tithe stops being one ledger's
+private edit: the stain takes its tenth by the old
+arithmetic, and the same tenth lands on the governor's
+chain as a signed transition, so the two books read
+one number. The life archives over the wire, dawn
+settles the death night exactly once, and a second
+device with the same key and an empty book of its own
+pulls the same totals and the same count of finished
+lives. Why: a life that only balances locally proves
+the modules agree with themselves; a life that
+balances against the server at every stage proves they
+agree with the referee — and the stages in between are
+where a quiet divergence would otherwise move in.
+ELI25: play a whole life with the referee watching
+every receipt as it is written, not just the final
+page — the score matches at every checkpoint, the
+death tax is on both books in the same ink, and your
+other phone, which saw none of it, can ask the referee
+and get the same score.
+
 ## §PERFORMANCE — the frame has a budget
 
 *Source: receipts/WO-X05-laneA.md (WO-X05, Lane A).
@@ -1963,6 +2098,47 @@ advance. The whole frame costs about a quarter of what it
 is allowed. One part — drawing the map — does almost all of
 that work, so if the game ever feels slow in a real browser,
 that is the first place anyone looks.
+
+*Addendum (perf baseline v2, receipts/PERF2-laneA.md,
+Lane A; consolidation draft written by Lane D in v1.9 —
+the receipt drafted no section of its own).*
+
+**How.** The probe re-ran against the current tree, same
+method, three runs tabled on a shared box (load ~9–10,
+stated in the receipt; the best run is the headline, none
+cherry-picked away). Whole frame best 2.843 ms against the
+16.7 ms budget — 17% of budget, and every one of the three
+runs (3.247 / 3.091 / 2.843) beats Wave 4's best (3.878).
+Nothing over budget in any run. map.draw is cheaper in
+absolute terms than at Wave 4 (1.971–2.535 vs 3.123–3.358)
+despite gaining the zone layer and the dwell fix, and its
+share is unchanged: ~94–97% of the measured system sum,
+still the only system within sight of its budget. ui.draw
+is the one system that grew in absolute terms across all
+three runs (0.033–0.116 vs Wave 4's 0.022–0.026),
+consistent with the U-030 zone plate's added draw work
+(ui.js 26,066 → 30,669 bytes since Wave 4); the worst
+observation is still 17× under its 2.00 ms budget, and the
+run-3 spike did not reproduce — recorded as a watch item,
+not a regression.
+
+**Why.** This is the before-integration picture: the
+baseline the coordinator's integration pass is measured
+against. The receipt names its own limit — the probe runs
+in boot/menu state by construction, so the Phase 1 systems
+(governor, sync, encounters, day cycle) are not in the
+frame loop yet; their per-frame cost is unmeasured, not
+zero. The pass that wires them owes a perf run in play
+state before anyone claims the frame still fits, and a
+re-measure of ui.draw once the plate reads the live zone
+feed instead of the standing derivation.
+
+**ELI25.** The game re-timed itself before its new organs
+are sewn in: the whole frame costs about a sixth of what
+it's allowed, the map still does nearly all the work, and
+the one part that got heavier — drawing the zone plate —
+is written down as a thing to watch, with the re-measure
+owed, not waved through.
 
 ## §ADAPTER — one shape for every transition
 
@@ -2195,6 +2371,23 @@ unplugged the internet again, counted the calls out
 (still three, still blocked, still announced), and opened
 the ghost layer from inside the box to prove it travelled.
 
+*Addendum (bundle refresh v2,
+receipts/BUNDLE-REFRESH2-laneA.md, Lane A). Transcribed
+verbatim from that receipt's G4 draft in consolidation
+v1.9.*
+
+§BUNDLE (addendum). The offline bundle is current
+again. How: dist/ is a byte copy of the whole client
+tree, hash-verified against it, and the bundle test
+now proves the new systems from inside the bundle —
+manuals resolve, the bus emits, notes compose, papers
+quote, and the offline chain (weather, clock, save,
+sync queue) runs labelled with the network dead. Why:
+a bundle that lags the tree ships yesterday's game to
+exactly the players with no network to fix it. ELI25:
+the lifeboat gets the same cargo as the ship, checked
+crate by crate, or it isn't a lifeboat.
+
 ## §ART PASS — one palette, everywhere
 
 *Source: receipts/WO-X06-laneA.md (WO-X06, Lane A).
@@ -2354,6 +2547,30 @@ claims the spec instead of the build is a lie with good
 graphic design. ELI25: we advertise the game we have,
 and we keep a list of what we refused to advertise.
 
+## §PAPERS
+
+*Source: receipts/WO-105-laneB.md (WO-105, Lane B).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.9.*
+
+§PAPERS — Law of Root: a paper is a signed manifest
+(masthead, publisher key, issue number, pages)
+appended to the press ledger; an issue number, once
+published, can never be rewritten. Boxes are a view,
+not a store: the latest issue of every paper stocked
+in the zone, flagship boxes stocking all zones, the
+RAG first among equals by presentation rule only — it
+publishes through the same flow as everyone. Reach is
+earned: below T3 a paper lives in its home zone; T3+
+unlocks declared distribution, decided by the server's
+fold of your chain, not by anything the paper claims.
+Printing costs (base + per page, dials); the registry
+records the charge, your economy pays it. Readers
+verify every issue against the publisher's pinned key
+before a box shows it; anything that fails verification
+is withheld, not displayed. Offline, your notebook is
+your box.
+
 ## GAPS
 
 Committed receipts whose units drafted no G4 manual section.
@@ -2423,25 +2640,37 @@ above.)
   remainder that rode with this tail — §ZONE UI in
   draft shape — is re-cut in v1.8; see the Structure
   entry's v1.8 rider.
-- **Committed after the v1.8 census** — the v1.8 census
+- **Committed after the v1.8 census** — CLOSED in
+  consolidation v1.9 (Lane D, Wave 10). The v1.8 census
   was taken at commit 19b3cf7: 67 committed receipts,
-  all accounted for. This wave's own MANUAL-CENSUS5
-  joins the embodied consolidation receipts; this wave's
-  FULL-LIFE-LIVE receipt (Lane D, Wave 9, Unit 2 — the
-  full-life harness settled through the live sync
-  service) lands after the census and is the next pass's
-  fold-in, owed under §FULL-LIFE or §SYNC as its receipt
-  directs. Still in flight at this writing, receipts not
-  yet committed: Lane B's Wave 6 remainder — WO-105
-  papers + newspaper boxes (backend/src/press.js and
-  backend/src/worker.js stand modified, client/js/
-  systems/papers.js and tools/wo105_papers_test.mjs
-  untracked in the working tree); §PAPERS is owed when
-  its receipt lands. Lane C's Wave 10 (zone frame
-  reconciliation — the fix §THE TWO MAPS waits on — then
-  U-034) and Lane A's Wave 10 (U-023, U-025) are likewise
-  in flight. Whatever else lands after this census is
-  named here so the tail stays honest.
+  all accounted for. MANUAL-CENSUS5 joined the embodied
+  consolidation receipts. Everything this entry named
+  has landed and is folded in: FULL-LIFE-LIVE as the
+  §FULL-LIFE addendum its receipt directed; WO-105 as
+  §PAPERS, transcribed verbatim from its G4 draft; Lane
+  C's Wave 10 Unit 1 (ZONE-FRAME) as the resolution
+  under §THE TWO MAPS — the playable-frame caution the
+  v1.8 pass recorded is lifted on its evidence. Landed
+  beside them and folded in the same pass: Lane A's
+  Wave 10 (U-023 as §PERSISTENT CLOCK; U-025 as
+  §OFFLINE CHAIN, its run also closing U-024 on
+  evidence) and Wave 11 (BUNDLE-REFRESH2 as the
+  §BUNDLE addendum its draft directed; PERF2, which
+  drafted no section, as a marked consolidation
+  addendum under §PERFORMANCE).
+- **Committed after the v1.9 census** — the v1.9 census
+  was taken at commit 4a05176: 75 committed receipts,
+  all accounted for. This wave's own MANUAL-CENSUS6
+  joins the embodied consolidation receipts; this
+  wave's REGRESSION-REFRESH receipt (Lane D, Wave 10,
+  Unit 2 — the replay-regression manifest refresh)
+  lands after the census and is the next pass's
+  fold-in, accounted under its own receipt. Still in
+  flight at this writing, receipts not yet committed:
+  Lane B's Wave 7 (WO-106 walls, WO-107 NPC cognition)
+  and Lane C's Wave 10 Unit 2 (U-034 vendor routines +
+  merch cycles). Whatever else lands after this census
+  is named here so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -2500,12 +2729,22 @@ above.)
   three stand in draft shape because their receipts'
   drafts carry no Root markers: §THE PEOPLE, §MERCH
   ZONES and §THE TWO MAPS. Those three are the next
-  re-cut list, on the same precedent.)
-- **Uncommitted receipts** — none at v1.8 either: no
+  re-cut list, on the same precedent.) (v1.9 rider:
+  the §THE TWO MAPS playable-frame caution the v1.8
+  rider carried is lifted — ZONE-FRAME landed and its
+  resolution stands in that section. Of the sections
+  transcribed in v1.9, §PERSISTENT CLOCK and §OFFLINE
+  CHAIN carry the shape inline as drafted, as do the
+  §FULL-LIFE and §BUNDLE addenda; the §PERFORMANCE
+  addendum is a consolidation draft written in the
+  shape. §PAPERS' source draft carries no Root
+  markers, so §PAPERS stands in draft shape and joins
+  the re-cut list: §THE PEOPLE, §MERCH ZONES, §THE TWO
+  MAPS, §PAPERS.)
+- **Uncommitted receipts** — none at v1.9 either: no
   receipt files sit uncommitted in the working tree (the
-  in-flight waves named above have not written theirs
-  yet; their code and tests stand modified or untracked,
-  which the tail entry records). (At v1 this entry named
+  in-flight waves named in the tail entry have not
+  written theirs yet). (At v1 this entry named
   receipts/GAP-FIXES-laneB.md; it has since been committed
   and its section is §ADAPTER above.)
 

@@ -3,7 +3,7 @@
 //
 // Proves the in-world manual snapshot is a faithful,
 // deterministic projection of the single source
-// (docs/manual/SKIDZ-MANUAL.md, v1.7 incl. Part V):
+// (docs/manual/SKIDZ-MANUAL.md, v1.9 incl. Part V):
 //
 //  - regenerating the snapshot from the unchanged manual
 //    yields a byte-identical file — twice via the CLI and
@@ -79,7 +79,7 @@ ok(!!partV, 'snapshot carries Part V');
   ok(tocStart !== -1, 'manual carries its Contents of Part V');
   const tocRegion = manualText.slice(tocStart, manualText.indexOf('\n## ', tocStart));
   const entries = [...tocRegion.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => m[1].trim());
-  ok(entries.length >= 44, `TOC lists ${entries.length} entries (44 at v1.8)`);
+  ok(entries.length >= 47, `TOC lists ${entries.length} entries (47 at v1.9)`);
   const titles = partV.sections.map(s => squash(s.title).toUpperCase());
   for (const entry of entries) {
     const name = squash(entry.replace(/\s*\(.*$/, '')).toUpperCase();
@@ -93,6 +93,10 @@ ok(!!partV, 'snapshot carries Part V');
   // v1.8 anchors: the sections the Wave 9 census folded in.
   for (const anchor of ['§DAY', '§STALE WEATHER', '§THE PEOPLE', '§MERCH ZONES', '§THE TWO MAPS', '§NOTES', '§MANUALS IN-WORLD', '§BUS']) {
     ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v1.8 section present: ${anchor}`);
+  }
+  // v1.9 anchors: the sections the Wave 10 census folded in.
+  for (const anchor of ['§PAPERS', '§PERSISTENT CLOCK', '§OFFLINE CHAIN']) {
+    ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v1.9 section present: ${anchor}`);
   }
 }
 
@@ -131,8 +135,8 @@ console.log('root layers — bold and inline forms, pointer, draft');
         `${sec.id}: no layers in source -> honest nulls in snapshot`);
     }
   }
-  ok(rootCount >= 38 && inlineCount === 10,
-    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (38 + 10 at v1.8)`);
+  ok(rootCount >= 38 && inlineCount === 12,
+    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (38 + 12 at v1.9)`);
 
   const dials = byTitle.get('§DIALS');
   ok(dials.pointer === true && dials.pointerTo === 'docs/DIAL-SHEET.md' && dials.how === null,

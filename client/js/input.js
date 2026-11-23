@@ -41,7 +41,36 @@ const ACTION_KEYS = {
 };
 
 const ACTION_NAMES = ['interact', 'action', 'journal', 'mute', 'sprint', 'pause', 'spray', 'color', 'finish'];
-const JOYSTICK_DEADZONE = 0.15;
+
+// Accessibility dials (WO-X04; G3 — config, not buried constants).
+// touchTargetMinPx is the single touch-target dial for the whole
+// client: ui.js reads it from here for its A11Y_DIALS.
+export const INPUT_DIALS = {
+  joystickDeadzone: 0.15, // dial: stick travel below this reads as no input
+  touchTargetMinPx: 44,   // dial: minimum touch target size, px (WCAG 2.5.8 AA floor)
+};
+
+// Pure check (headless-testable): does a rect meet the target dial?
+export function meetsTouchTarget(width, height, dials = INPUT_DIALS) {
+  return width >= dials.touchTargetMinPx && height >= dials.touchTargetMinPx;
+}
+
+// Enforce the dial on live elements: any element whose rect is
+// under the minimum gets min-width/min-height styles so the
+// browser lays it out at a tappable size. Returns how many
+// elements were grown.
+export function applyTouchTargets(elements, dials = INPUT_DIALS) {
+  let grown = 0;
+  for (const el of elements || []) {
+    if (!el || typeof el.getBoundingClientRect !== 'function' || !el.style) continue;
+    const rect = el.getBoundingClientRect();
+    if (meetsTouchTarget(rect.width, rect.height, dials)) continue;
+    if (rect.width < dials.touchTargetMinPx) el.style.minWidth = `${dials.touchTargetMinPx}px`;
+    if (rect.height < dials.touchTargetMinPx) el.style.minHeight = `${dials.touchTargetMinPx}px`;
+    grown += 1;
+  }
+  return grown;
+}
 const movementKeys = new Set();
 const actionSources = new Map(ACTION_NAMES.map(name => [name, new Set()]));
 const pendingPresses = new Map(ACTION_NAMES.map(name => [name, 0]));
@@ -142,13 +171,13 @@ function updateJoystick(event) {
 
   joystickKnob.style.transform = `translate(${rawX * travel}px, ${rawY * travel}px)`;
 
-  if (magnitude < JOYSTICK_DEADZONE) {
+  if (magnitude < INPUT_DIALS.joystickDeadzone) {
     touchMove.x = 0;
     touchMove.y = 0;
     return;
   }
 
-  const scaledMagnitude = (magnitude - JOYSTICK_DEADZONE) / (1 - JOYSTICK_DEADZONE);
+  const scaledMagnitude = (magnitude - INPUT_DIALS.joystickDeadzone) / (1 - INPUT_DIALS.joystickDeadzone);
   touchMove.x = rawX / magnitude * scaledMagnitude;
   touchMove.y = rawY / magnitude * scaledMagnitude;
 }
@@ -252,7 +281,11 @@ if (joystickZone && joystick && joystickKnob) {
   });
 }
 
-for (const button of document.querySelectorAll('[data-action]')) {
+const actionButtons = [...document.querySelectorAll('[data-action]')];
+applyTouchTargets(actionButtons);
+if (joystickZone) applyTouchTargets([joystickZone]);
+
+for (const button of actionButtons) {
   const action = button.dataset.action;
   if (!actionSources.has(action)) continue;
 

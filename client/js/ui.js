@@ -1,7 +1,7 @@
 // Owns HUD updates, prompts, and menus.
 
 import { CONFIG } from './config.js';
-import { Input } from './input.js';
+import { Input, INPUT_DIALS } from './input.js';
 import { Map } from './map.js';
 
 const DEFAULT_WIDTH = 960;
@@ -80,6 +80,115 @@ const COLORS = {
   player: '#f4df69',
   stall: '#dc8354',
 };
+
+// --- accessibility foundations (WO-X04) ---------------------------
+// Text scaling is a dial (G3): every font this module sets goes
+// through font(), which scales the shipped px size by the dial.
+export const A11Y_DIALS = {
+  textScale: 1,       // dial: HUD text scale (1 = shipped sizes)
+  textScaleMin: 0.8,  // dial: clamp floor for the scale
+  textScaleMax: 1.6,  // dial: clamp ceiling for the scale
+  // One touch-target dial for the client, owned by input.js.
+  touchTargetMinPx: INPUT_DIALS.touchTargetMinPx,
+};
+
+const a11y = { ...A11Y_DIALS };
+
+export function setTextScale(value) {
+  const v = Number.isFinite(value) ? value : A11Y_DIALS.textScale;
+  a11y.textScale = Math.max(a11y.textScaleMin, Math.min(a11y.textScaleMax, v));
+  return a11y.textScale;
+}
+
+export function getTextScale() {
+  return a11y.textScale;
+}
+
+export function scaledFontPx(px, scale = a11y.textScale) {
+  return Math.max(1, Math.round(px * scale));
+}
+
+function font(px, bold = false) {
+  return `${bold ? 'bold ' : ''}${scaledFontPx(px)}px ${FONT_FAMILY}`;
+}
+
+// Colour-blind-safe faction coding (WO-X04): a faction is NEVER
+// carried by colour alone. Every faction pairs its colour (the
+// Okabe–Ito colourblind-safe palette) with a distinct glyph for
+// text and a distinct shape for canvas markers, so the coding
+// survives every common colour-vision deficiency — and greyscale.
+export const FACTION_CODING = {
+  // jam product tribes (the HUD rep row)
+  rock: { label: ROCK_REP_LABEL, glyph: '▲', shape: 'triangle-up', color: '#e69f00' },
+  down: { label: DOWN_REP_LABEL, glyph: '▼', shape: 'triangle-down', color: '#0072b2' },
+  side: { label: SIDE_REP_LABEL, glyph: '●', shape: 'circle', color: '#009e73' },
+  // spec §3.3 factions (systems/factions.js FACTION_IDS)
+  DEALERS: { label: 'DEALERS', glyph: '◆', shape: 'diamond', color: '#f0e442' },
+  OUTREACH: { label: 'OUTREACH', glyph: '✚', shape: 'cross', color: '#56b4e9' },
+  SECURITY: { label: 'SECURITY', glyph: '■', shape: 'square', color: '#d55e00' },
+  LAW: { label: 'LAW', glyph: '★', shape: 'star', color: '#cc79a7' },
+};
+
+export function factionCoding(id) {
+  return FACTION_CODING[id] || null;
+}
+
+// Text form of a faction: glyph + label, always both.
+export function factionTag(id) {
+  const coding = FACTION_CODING[id];
+  return coding ? `${coding.glyph} ${coding.label}` : String(id);
+}
+
+// Canvas form of a faction: its shape, filled in its colour.
+// Returns false (and draws nothing) for an unknown faction.
+export function drawFactionMarker(ctx, id, x, y, size = 10) {
+  const coding = FACTION_CODING[id];
+  if (!coding || !ctx) return false;
+  const h = size / 2;
+  ctx.save();
+  ctx.fillStyle = coding.color;
+  ctx.beginPath();
+  switch (coding.shape) {
+    case 'triangle-up':
+      ctx.moveTo(x, y - h); ctx.lineTo(x + h, y + h); ctx.lineTo(x - h, y + h);
+      break;
+    case 'triangle-down':
+      ctx.moveTo(x, y + h); ctx.lineTo(x + h, y - h); ctx.lineTo(x - h, y - h);
+      break;
+    case 'circle':
+      ctx.arc(x, y, h, 0, Math.PI * 2);
+      break;
+    case 'diamond':
+      ctx.moveTo(x, y - h); ctx.lineTo(x + h, y); ctx.lineTo(x, y + h); ctx.lineTo(x - h, y);
+      break;
+    case 'square':
+      ctx.rect(x - h, y - h, size, size);
+      break;
+    case 'cross': {
+      const t = size / 6;
+      ctx.rect(x - t, y - h, t * 2, size);
+      ctx.rect(x - h, y - t, size, t * 2);
+      break;
+    }
+    case 'star': {
+      for (let i = 0; i < 10; i += 1) {
+        const r = i % 2 === 0 ? h : h * 0.45;
+        const a = -Math.PI / 2 + i * Math.PI / 5;
+        const px = x + r * Math.cos(a);
+        const py = y + r * Math.sin(a);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      break;
+    }
+    default:
+      ctx.restore();
+      return false;
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+  return true;
+}
 
 let canvas = null;
 let context = null;
@@ -190,23 +299,24 @@ function drawHUD(ctx, state, width) {
   ctx.fillStyle = COLORS.panelEdge;
   ctx.fillRect(0, HUD_HEIGHT - 2, width, 2);
 
-  ctx.font = `bold 13px ${FONT_FAMILY}`;
+  ctx.font = font(13, true);
   drawText(ctx, `${CASH_LABEL} $${Math.floor(hud.cash)}`, HUD_PADDING, 18, COLORS.cash);
   drawText(ctx, `${PRODUCT_LABEL} ${Math.floor(hud.product)}/${CONFIG.ECONOMY.productCap}`, 133, 18, COLORS.product);
   drawText(ctx, `${DAY_LABEL} ${hud.day}  ${hud.clock}`, 300, 18);
   drawText(ctx, `${GLOBAL_REP_LABEL} ${Math.floor(hud.globalRep)}`, width - HUD_PADDING, 18, COLORS.good, 'right');
 
-  ctx.font = `10px ${FONT_FAMILY}`;
+  ctx.font = font(10);
   const statGap = Math.max(79, (width - 360) / 4);
   drawStat(ctx, HEALTH_LABEL, hud.health, HUD_PADDING, 39);
   drawStat(ctx, SANITY_LABEL, hud.sanity, HUD_PADDING + statGap, 39);
   drawStat(ctx, SLEEP_LABEL, hud.sleep, HUD_PADDING + statGap * 2, 39);
   drawStat(ctx, BATTERY_LABEL, hud.battery, HUD_PADDING + statGap * 3, 39);
 
+  // Faction rep is glyph + colour + label, never colour-only (WO-X04).
   const repX = width - 222;
-  drawText(ctx, `${ROCK_REP_LABEL} ${Math.floor(hud.rock)}`, repX, 42, COLORS.muted);
-  drawText(ctx, `${DOWN_REP_LABEL} ${Math.floor(hud.down)}`, repX + 73, 42, COLORS.muted);
-  drawText(ctx, `${SIDE_REP_LABEL} ${Math.floor(hud.side)}`, repX + 146, 42, COLORS.muted);
+  drawText(ctx, `${factionTag('rock')} ${Math.floor(hud.rock)}`, repX, 42, FACTION_CODING.rock.color);
+  drawText(ctx, `${factionTag('down')} ${Math.floor(hud.down)}`, repX + 73, 42, FACTION_CODING.down.color);
+  drawText(ctx, `${factionTag('side')} ${Math.floor(hud.side)}`, repX + 146, 42, FACTION_CODING.side.color);
 }
 
 function drawMinimap(ctx, state, width) {
@@ -265,14 +375,14 @@ function drawMinimap(ctx, state, width) {
   if (typeof cityMap.getZone === 'function' && Number.isFinite(player.x) && Number.isFinite(player.y)) {
     zone = cityMap.getZone(player.x, player.y);
   }
-  ctx.font = `10px ${FONT_FAMILY}`;
+  ctx.font = font(10);
   drawText(ctx, zone, x + MINIMAP_WIDTH / 2, y + MINIMAP_HEIGHT - 9, COLORS.text, 'center');
 }
 
 function drawPrompt(ctx, width, height) {
   const text = promptText || DEFAULT_PROMPT;
   if (!text) return;
-  ctx.font = `bold 12px ${FONT_FAMILY}`;
+  ctx.font = font(12, true);
   const measured = typeof ctx.measureText === 'function' ? ctx.measureText(text).width : text.length * 8;
   const boxWidth = Math.min(width - 24, measured + 30);
   const x = (width - boxWidth) / 2;
@@ -294,7 +404,7 @@ function drawPanel(ctx, width, height, title) {
   ctx.strokeStyle = COLORS.panelEdge;
   ctx.lineWidth = 2;
   ctx.strokeRect(x + 1, y + 1, PANEL_WIDTH - 2, PANEL_HEIGHT - 2);
-  ctx.font = `bold 24px ${FONT_FAMILY}`;
+  ctx.font = font(24, true);
   drawText(ctx, title, width / 2, y + 52, COLORS.text, 'center');
   return { x, y };
 }
@@ -303,23 +413,23 @@ function drawMenu(ctx, state, width, height) {
   if (!activeMenu) return;
   if (activeMenu === 'menu') {
     const panel = drawPanel(ctx, width, height, GAME_TITLE);
-    ctx.font = `13px ${FONT_FAMILY}`;
+    ctx.font = font(13);
     drawText(ctx, GAME_SUBTITLE, width / 2, panel.y + 115, COLORS.muted, 'center');
-    ctx.font = `bold 15px ${FONT_FAMILY}`;
+    ctx.font = font(15, true);
     drawText(ctx, START_PROMPT, width / 2, panel.y + 230, COLORS.cash, 'center');
     return;
   }
   if (activeMenu === 'select') {
     const panel = drawPanel(ctx, width, height, SELECT_TITLE);
-    ctx.font = `13px ${FONT_FAMILY}`;
+    ctx.font = font(13);
     drawText(ctx, SELECT_BODY, width / 2, panel.y + 115, COLORS.muted, 'center');
-    ctx.font = `bold 15px ${FONT_FAMILY}`;
+    ctx.font = font(15, true);
     drawText(ctx, SELECT_ACTION, width / 2, panel.y + 230, COLORS.cash, 'center');
     return;
   }
   if (activeMenu === 'pause') {
     const panel = drawPanel(ctx, width, height, 'PAUSED — EVEN THE PIGEONS ARE WAITING');
-    ctx.font = `bold 15px ${FONT_FAMILY}`;
+    ctx.font = font(15, true);
     drawText(ctx, 'Esc resume · M sound · J journal', width / 2, panel.y + 145, COLORS.cash, 'center');
     drawText(ctx, 'Your poor decisions will be preserved exactly as you left them.', width / 2, panel.y + 185, COLORS.muted, 'center');
     return;
@@ -328,7 +438,7 @@ function drawMenu(ctx, state, width, height) {
     const panel = drawPanel(ctx, width, height, JOURNAL_TITLE);
     const journal = state.journal || {};
     const total = (journal.legit?.length || 0) + (journal.burns?.length || 0);
-    ctx.font = `13px ${FONT_FAMILY}`;
+    ctx.font = font(13);
     if (total === 0) drawText(ctx, JOURNAL_EMPTY, width / 2, panel.y + 120, COLORS.muted, 'center');
     drawText(ctx, CLOSE_PROMPT, width / 2, panel.y + PANEL_HEIGHT - 32, COLORS.muted, 'center');
   }
@@ -397,4 +507,12 @@ export const UI = {
   showMenu,
   getMenu: () => activeMenu,
   getHUD: () => lastHUD,
+  // WO-X04 accessibility surface.
+  setTextScale,
+  getTextScale,
+  scaledFontPx,
+  factionTag,
+  factionCoding,
+  drawFactionMarker,
+  getA11yDials: () => ({ ...a11y }),
 };

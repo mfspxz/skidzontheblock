@@ -379,8 +379,29 @@ the Frogger hazard the integration preserved.
 
 ---
 
+## Addendum — WO-X04 registries (added 2026-11-23, Lane A)
+
+### A11Y_DIALS — client/js/ui.js
+
+| Dial | Value | Meaning |
+|---|---|---|
+| textScale | 1 | HUD text scale (1 = shipped sizes); set via UI.setTextScale |
+| textScaleMin | 0.8 | clamp floor for the scale |
+| textScaleMax | 1.6 | clamp ceiling for the scale |
+| touchTargetMinPx | 44 | mirrors INPUT_DIALS (single source: input.js) |
+
+### INPUT_DIALS — client/js/input.js
+
+| Dial | Value | Meaning |
+|---|---|---|
+| joystickDeadzone | 0.15 | stick travel below this reads as no input |
+| touchTargetMinPx | 44 | minimum touch target size, px (WCAG 2.5.8 AA floor) |
+
+---
+
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in
-receipts/WO-X01-laneA.md. G4 manual section: this sheet is
-the dial chapter of the manual; fold into
+receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
+in receipts/WO-X04-laneA.md. G4 manual section: this sheet
+is the dial chapter of the manual; fold into
 docs/manual/SKIDZ-MANUAL.md at integration.*

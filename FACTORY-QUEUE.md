@@ -772,3 +772,25 @@ U-002 lands and the tree is worth mirroring.
   - Lane C Wave 8 DISPATCHED: U-030 zone UI (ui.js
     free since the art pass landed) → U-029b merch
     zones (the package's original U-029 line).
+  - MANUAL POST-CENSUS COMPLETION DONE 2026-11-23
+    (Lane D) — Manual v1.3: fresh census 42/42
+    receipts accounted (30 sections, 6 addenda, 2
+    pointers, 1 by design, 3 embodied); §CORNERS /
+    §ZONE STATUS / §WHO STANDS WHERE / §ENCOUNTERS
+    transcribed verbatim; §ADAPTER / §GOVERNOR ONLINE
+    / §BUNDLE / §ART PASS drafted in Root shape.
+    Commit 2379e88.
+  - LAW-OF-ROOT RE-CUT (remaining set) DONE
+    2026-11-23 (Lane D) — Manual v1.4: 15 sections
+    re-cut How/Why/ELI25; fact preservation checked
+    programmatically (99 fact tokens, ALL KEPT — the
+    checker's own line-wrap false flags were fixed in
+    the checker, not the manual); §DIALS excepted with
+    reason recorded. Named remainder: 4 verbatim
+    transcriptions + 3 addenda still in draft shape.
+    Honest tail: HAUNTINGS-CURATED / TRANSIT-LIVE /
+    TRANSIT-DWELL-FIX landed after census. Commit
+    0cd65d8. Coordinator spot-verified v1.4 in tree.
+  - Lane D Wave 6 DISPATCHED: tail fold-in (fresh
+    census incl. WO-102/103 when landed) → final
+    re-cut — the manual reaches steady state.

@@ -12,7 +12,18 @@ import { startServer, Session, buildId, TARGETS, SCRATCH, REPO } from './harness
 import { SESSIONS } from './sessions.mjs';
 import { buildScorecards, scorecardsMarkdown } from './scorecards.mjs';
 
-const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
+const args = {};
+{
+  const argv = process.argv.slice(2);
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith('--')) continue;
+    const eq = a.indexOf('=');
+    if (eq > 0) args[a.slice(2, eq)] = a.slice(eq + 1);
+    else if (i + 1 < argv.length && !argv[i + 1].startsWith('--')) args[a.slice(2)] = argv[++i];
+    else args[a.slice(2)] = true;
+  }
+}
 const build = buildId();
 const outDir = join(REPO, 'tools', 'playtest', 'runs', build);
 await mkdir(outDir, { recursive: true });
@@ -41,7 +52,17 @@ if (!args['only-scorecards']) {
     const seeds = Number(args.seeds || def.seeds || 1);
     for (let seed = 1; seed <= seeds; seed++) {
       console.log(`[playtest] ${def.id} persona=${def.persona} clock=${def.clock} seed=${seed} build=${build}`);
-      const session = await Session.start({ server: serverObj, build, sessionId: def.id, persona: def.persona, seed, clock: def.clock, offline: !!def.offline, blockExternal: def.blockExternal });
+      let session;
+      try {
+        session = await Session.start({ server: serverObj, build, sessionId: def.id, persona: def.persona, seed, clock: def.clock, offline: !!def.offline, offlineAfterBoot: !!def.offlineAfterBoot, blockExternal: def.blockExternal });
+      } catch (e) {
+        console.log(`[playtest]   -> CRASH at boot: ${e.message.split('\n')[0]}`);
+        const { writeFile: wf, mkdir: mk } = await import('node:fs/promises');
+        const dir = join(SCRATCH, 'runs', build, def.id, def.persona, 'seed-' + seed);
+        await mk(dir, { recursive: true });
+        await wf(join(dir, 'summary.json'), JSON.stringify({ build, session: def.id, persona: def.persona, seed, clock: def.clock, verdict: 'FAIL', steps: [{ name: 'boot', ok: false, detail: 'harness boot crash: ' + e.message.split('\n')[0] }], metrics: {}, oracleHits: [{ oracle: 'crash', detail: e.message.split('\n')[0] }], deaths: [], shots: [], errors: [], dir }, null, 1));
+        continue;
+      }
       let result;
       try {
         result = await def.run(session, { soakMinutes: Number(args['soak-minutes'] || 15), exploreMinutes: Number(args['explore-minutes'] || 12) });

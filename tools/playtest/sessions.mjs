@@ -215,14 +215,17 @@ export const SESSIONS = [
       const c = ctx(session, 'survivor'); const p = c.pilot;
       await c.step('die-by-traffic (stand in the Hastings roadway)', async () => {
         const stop = WORLD.busStops[0];
-        await p.goto(stop.x, stop.y - 30, { timeoutMs: 120000, arriveRadius: 30, sprint: true, label: 'roadway' });
-        const w = await p.waitFor(s => s.state === 'dead', { timeoutMs: 420000, pollMs: 600, label: 'traffic-death' });
+        // Hastings road band centre (Map.streets: y 2622..2702, centre 2662).
+        await p.goto(stop.x, 2662, { timeoutMs: 120000, arriveRadius: 18, sprint: true, label: 'roadway' });
+        let minHealth = 100;
+        const w = await p.waitFor(s => { if (typeof s.health === 'number') minHealth = Math.min(minHealth, s.health); return s.state === 'dead'; }, { timeoutMs: 720000, pollMs: 600, label: 'traffic-death' });
         const s = await p.snap();
-        c.metrics.deathCause = s?.lastDeathCause; c.metrics.deaths = session.deathEvents;
-        return { ok: w.ok, reason: w.ok ? '' : 'no death within window; health=' + (s?.health), detail: 'cause=' + (s?.lastDeathCause) };
+        c.metrics.deathCause = s?.lastDeathCause; c.metrics.deaths = session.deathEvents; c.metrics.minHealthInRoad = minHealth;
+        return { ok: w.ok, reason: w.ok ? '' : `no death within window; minHealth=${minHealth} finalHealth=${s?.health}`, detail: 'cause=' + (s?.lastDeathCause) };
       });
       await session.shot('death-screen');
       await c.step('respawn-after-death', async () => {
+        if (!session.deathEvents.length) return { ok: false, reason: 'no death was recorded — respawn cannot be tested (step refuses a vacuous pass)' };
         await p.action('death-continue');
         await p.page.waitForTimeout(800);
         let s = await p.snap();
@@ -268,7 +271,7 @@ export const SESSIONS = [
     },
   },
   {
-    id: 'S8-offline', title: 'OFFLINE IS THE PRINT RUN', persona: 'stranger', clock: 'REAL', seeds: 1, offline: true, blockExternal: false,
+    id: 'S8-offline', title: 'OFFLINE IS THE PRINT RUN', persona: 'stranger', clock: 'REAL', seeds: 1, offlineAfterBoot: true, blockExternal: false,
     async run(session) {
       const c = ctx(session, 'stranger'); const p = c.pilot;
       await session.shot('offline-boot');

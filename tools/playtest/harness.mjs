@@ -132,7 +132,7 @@ function hashSnap(s) {
 export class Session {
   constructor(opts) { Object.assign(this, opts); }
 
-  static async start({ server, build, sessionId, persona, seed = 1, clock = 'SIM', viewport = { width: 1280, height: 800 }, offline = false, blockExternal = null }) {
+  static async start({ server, build, sessionId, persona, seed = 1, clock = 'SIM', viewport = { width: 1280, height: 800 }, offline = false, offlineAfterBoot = false, blockExternal = null }) {
     const s = new Session({ build, sessionId, persona, seed, clock, startedAt: new Date().toISOString(), t0real: Date.now() });
     s.dir = join(SCRATCH, 'runs', build, sessionId, persona, 'seed-' + seed);
     await mkdir(join(s.dir, 'shots'), { recursive: true });
@@ -174,6 +174,7 @@ export class Session {
     await page.goto(server.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForFunction(() => !!window.__eastVanGame, null, { timeout: 45000 });
     s.bootWallMs = Date.now() - t0;
+    if (offlineAfterBoot) await s.context.setOffline(true);
     // Frame-time recorder (read-only): rAF deltas for the REAL perf lane.
     await page.evaluate(() => {
       window.__ptFrames = [];

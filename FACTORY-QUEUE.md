@@ -1740,6 +1740,45 @@ U-002 lands and the tree is worth mirroring.
     path, proven against MBTA's keyless feed —
     leaves the key as the only transit unknown) +
     the conditional final dial flip.
+  - MANUAL v2.5 DONE 2026-11-23 (Lane D): census
+    115 receipts, all accounted; snapshot 89
+    sections; manuals_test 360/360 (coordinator-
+    verified). Commit 0fd0624.
+  - EXIT SHEET RE-VERIFIED 2026-11-23 (Lane D):
+    all 11 elements re-proven against the current
+    tree. E1 PROVEN (full-life 46/46 + live
+    119/119 re-run; gate 65/69 · 3,527/3,535);
+    E2 BUILT-UNWIRED re-verified by grep (the
+    shipped loop still wires none of it); E3
+    PROVEN (bundle v4); E4 OPEN (the stranger
+    playtest itself — no session receipt exists);
+    E9 re-checked live (key_configured: false).
+    The ship sequence stands; step 2's remaining
+    obligation is only the integrated-tree bundle.
+    Commit 627fbbf.
+  - CREDITS DOOR FULLY CLOSED 2026-11-23 (Lane C):
+    DOOR3 (e1af06b) wired zoneNet — the door's
+    missing list is EMPTY, credits 61/61. Lane A's
+    final checker flip (EXPECTED_MISSING → [])
+    rides its Wave 18.
+  - Lane D Wave 17 DISPATCHED: manifest refresh 3
+    (street_tax listed; full gate re-run) +
+    manual v2.6 (WO-301, the door closure, §THE
+    TAX fold in).
+  - MANUAL v2.6 + MANIFEST REFRESH 3 DONE
+    2026-11-23 (Lane D): census 124 receipts, all
+    accounted; snapshot 94 sections; manuals_test
+    387/387 (coordinator-verified). Gate standing
+    result: 69/71 suites, 3,666/3,671 — reds are
+    ONLY the two red-by-design acceptances; the
+    dial_sheet red carried since Refresh 2 is
+    CLOSED (Lane A's DIALS4 flip, 122/122 in the
+    gate). street_tax + vendor_train listed;
+    wo302_party deliberately unlisted (uncommitted
+    — the manifest tracks committed suites).
+  - Lane D Wave 18 DISPATCHED: manual v2.7 (U-040
+    first) + conditional manifest refresh 4 (if
+    Lane B's WO-302 commits).
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

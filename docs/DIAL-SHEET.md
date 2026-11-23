@@ -453,12 +453,14 @@ run; map.draw the dominant cost).
 
 Full re-capture by the WO-X01 method: every client module
 imported, every exported registry read live. The tree now
-carries **31 registries** (30 named `*_DIALS` / `*_CONFIG` /
+carries **33 registries** (32 named `*_DIALS` / `*_CONFIG` /
 `*_TUNING` exports + the systems `Dials` sheet). Capture state:
-Lane B Wave 7 and Lane C Wave 10 were in flight in the working
-tree — Lane B's walls + cognition clients (WALL_DIALS,
-COGNITION_DIALS) landed *during* this audit, were caught by
-the checker below on its first run, and are sheeted in this
+other lanes were in flight in the working tree throughout —
+Lane B's walls + cognition clients (WALL_DIALS,
+COGNITION_DIALS) landed *during* this audit, and Lane C's
+U-033/U-035 registries (BAR_CROWD_DIALS, NPC_WEATHER_DIALS)
+landed before its end; the checker below caught both
+landings on its first runs, and all four are sheeted in this
 same addendum. Any future registry landing in the tree turns
 `tools/dial_sheet_test.mjs` red until it is sheeted here.
 That is by design: the checker enumerates the tree, it does
@@ -470,16 +472,18 @@ not trust this prose.
   covered 16 registries (13 + A11Y_DIALS, INPUT_DIALS,
   PERF_DIALS — PERF_DIALS lives in tools/perf_probe.mjs, a
   harness registry outside the client tree). This addendum
-  sheets the remaining **16** client registries below.
+  sheets the remaining **18** client registries below.
 - **Door** (credits.js `DIAL_REGISTRIES`): 22 entries including
-  the live `systems` getter. By object identity, **9 tree
+  the live `systems` getter. By object identity, **11 tree
   registries are NOT reachable through the door**: DAY_DIALS,
   SYNC_DIALS, NOTE_DIALS, PRESS_DIALS, NPC_SPAWN_DIALS,
   NPC_ROUTINE_DIALS, ZONE_STATUS_DIALS, WALL_DIALS,
-  COGNITION_DIALS. **FINDING for the door's owner (Lane C)**
-  — this sheet does not edit credits.js. Proposed door keys:
-  `day`, `sync`, `notes`, `press`, `npcSpawn`, `npcRoutines`,
-  `zoneStatus`, `walls`, `cognition`.
+  COGNITION_DIALS, BAR_CROWD_DIALS, NPC_WEATHER_DIALS.
+  **FINDING for the door's owner (Lane C)** — this sheet
+  does not edit credits.js. Proposed door keys: `day`,
+  `sync`, `notes`, `press`, `npcSpawn`, `npcRoutines`,
+  `zoneStatus`, `walls`, `cognition`, `barCrowd`,
+  `npcWeather`.
 
 ### BOOKS_DIALS — client/js/rag.js (U-012, Lane D)
 
@@ -611,6 +615,29 @@ midnight when start > end):
 | cycleMinutes | 30 | each circuit stop lasts this long (an identity may carry its own — vendors run 15) |
 | maxIdentitiesPerZone | 4 | hard cap on identity bodies per zone |
 
+### NPC_WEATHER_DIALS — client/js/npc.js (U-035, Lane C)
+
+Weather + routine overrides: what outdoor NPCs do when it
+rains, read off the weather state — no rolls.
+
+| Dial | Value | Meaning |
+|---|---|---|
+| coverZoneId | carnegie_sw | seek-cover destination (Carnegie CC) |
+| coverActivity | under-cover | activity a cover-seeker's stop becomes |
+| coverRoles | vendor, regular | roles that seek cover (identities by role; the cast's 'regular' is the crowd) |
+| huddleZoneId | benches_south | dealers huddle near the benches |
+| huddleActivity | huddling | activity a huddler's stop becomes |
+| huddleRoles | dealer | roles that adjust in place instead of seeking cover |
+| alleyActivities | restocking | stops that stand in the lane (alleys stay populated only by these) |
+| openAnchorPattern | pharmacy | zone rules naming this anchor keep the stop open in the rain |
+
+### BAR_CROWD_DIALS — client/js/npc.js (U-033, Lane C)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| lingerSpreadPx | 16 | each uni kid stands this far either side of the bar door |
+| lingerDropPx | 14 | and this far street-side of it |
+
 ### ZONE_STATUS_DIALS — client/js/v1-corners.js (U-027, Lane C)
 
 | Dial | Value | Meaning |
@@ -733,6 +760,7 @@ sheet is updated — the audit is re-runnable, not prose.
 ```json
 {
   "A11Y_DIALS": {"charWidthRatio":0.62,"layoutGapPx":14,"layoutRowGapPx":6,"panelMarginPx":16,"promptMaxLines":2,"textScale":1,"textScaleMax":1.6,"textScaleMin":0.8,"touchTargetMinPx":44},
+  "BAR_CROWD_DIALS": {"lingerDropPx":14,"lingerSpreadPx":16},
   "BOOKS_DIALS": {"maxLines":40},
   "BUFF_DIALS": {"buffsPerDawn":3,"dripEveryNthPoint":3,"dripJitterBase":0.7,"dripJitterSpan":0.6,"dripMaxPx":42,"dripMinPx":2,"dripPxPerMm":1.2,"grievanceThreshold":3,"longevityRepCap":10,"longevityRepPerHour":0.25,"rosterBlankCards":1,"rosterDraws":3},
   "BUS_TUNING": {"articulatedInset":5,"busHeight":24,"hitCooldown":1.25,"hitDamage":24,"labelSize":13,"laneGap":4,"nightEndHour":5,"nightStartHour":1,"offscreenMargin":160,"playerHalfHeight":8,"playerHalfWidth":6,"retrySeconds":1,"spawnGap":2,"spawnSeconds":{"hastings":{"max":10,"min":6},"main":{"max":20,"min":15},"pender":{"max":18,"min":12}},"verticalLabelSize":12,"wheelSize":5,"windowGap":5,"windowHeight":6,"windowInset":9,"windowWidth":12},
@@ -751,6 +779,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "NPC_EXCHANGE_DIALS": {"defaultTokenBudget":1200},
   "NPC_ROUTINE_DIALS": {"cycleMinutes":30,"maxIdentitiesPerZone":4},
   "NPC_SPAWN_DIALS": {"cast":{"benches":[{"base":3,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"carnegie":[{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[9,21],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[7,23],"type":"security"}],"merch-blanket":[{"base":3,"faction":"DEALERS","hours":[6,24],"type":"vendor"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"native-block":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":2,"faction":"OUTREACH","hours":[8,22],"type":"outreach"}],"nw-corner":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}]},"dealerMeterBonusAt":30,"dealerMeterPenaltyAt":-30,"heatDealerCutAt":2,"lawPatrolAt":2,"maxPerZone":12,"outreachMeterBonusAt":30},
+  "NPC_WEATHER_DIALS": {"alleyActivities":["restocking"],"coverActivity":"under-cover","coverRoles":["vendor","regular"],"coverZoneId":"carnegie_sw","huddleActivity":"huddling","huddleRoles":["dealer"],"huddleZoneId":"benches_south","openAnchorPattern":"pharmacy"},
   "PRESS_DIALS": {"bodyMaxChars":4000,"flagshipMasthead":"THE CUTE CITY RAG","headingMax":120,"mastheadMax":80,"pageCap":8,"printBase":5,"printPerPage":2},
   "REPLAY_DIALS": {"maxStoreSec":600,"tickHz":60,"windowSec":30},
   "SKYTRAIN_TUNING": {"cooldownSeconds":0.75,"interactionRadius":56,"labelSize":10,"platformHeight":18,"platformWidth":58,"promptSize":11},
@@ -774,7 +803,7 @@ receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
 in receipts/WO-X04-laneA.md; the Wave 5 addendum (A11Y
 layout dials + PERF_DIALS) is receipted in
 receipts/DIAL-SHEET-ADDENDUM-laneA.md; Addendum v2 (the
-16 registries above, drift corrections, the 9-registry
+18 registries above, drift corrections, the 11-registry
 door gap) is receipted in receipts/DIALS2-laneA.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at

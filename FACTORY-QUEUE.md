@@ -537,3 +537,30 @@ U-002 lands and the tree is worth mirroring.
     weather cache → MANUAL CONSOLIDATION v1
     (docs/manual/SKIDZ-MANUAL.md from the receipts' G4
     sections).
+  - WO-X04 FOLLOW-THROUGH DONE 2026-11-23 (Lane A) —
+    HUD is a dial-driven flow layout (reflows at 1.6×,
+    every box inside canvas, recorded layout boxes are
+    the probe surface); canvas prompts carry 44px hit
+    targets, a tap = exactly one press.
+    tools/wo_x04_a11y_test.mjs 56/56. Commit aab7264.
+  - WO-X05 PERFORMANCE SLICE DONE 2026-11-23 (Lane A) —
+    tools/perf_probe.mjs: whole frame within the
+    16.7 ms budget in every run (3.9–5.7 ms); NO system
+    over its budget on the lane's runs; map.draw is the
+    dominant cost (~85–98% of measured system cost,
+    3.1–3.4 ms lane runs, 5.94 ms vs its 6.0 line on a
+    coordinator run at load average 17) — the named
+    first target if a real-browser profile ever pushes
+    the frame over. Headless JS-side cost only.
+    Commit 0c08ae6.
+  - NUMBERING: the dev plan's WO-X05 was the PRESS KIT;
+    the brief built the performance slice under that
+    number. RULING: performance slice keeps WO-X05;
+    the PRESS KIT is renumbered WO-X07.
+  - Coordinator owner-verified 2026-11-23: a11y suite
+    OK, perf probe DONE (map.draw at its line under
+    load, frame within budget), boot OK.
+  - Lane A Wave 5 DISPATCHED: dial-sheet addendum →
+    WO-011 offline bundle assembly (dist/ + bundle
+    test; itch publish is the principal's gate, not
+    part of the unit).

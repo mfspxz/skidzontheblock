@@ -1289,3 +1289,26 @@ U-002 lands and the tree is worth mirroring.
     U-039's) → U-038 blanket dynamic pricing closure
     (incl. dealer ask_price by zone, the piece
     U-029b didn't build).
+  - POPULATION PASS QUEUED (Lane C Wave 13,
+    principal's order 2026-11-23): the six corner
+    zones are SET PIECES the principal authored from
+    memory — one corner of ~40 blocks. The rest of
+    the DTES gets populated by GENERALIZING their
+    rules over the real data, not by hand-authoring
+    more corners: 895 places in DTES_DATA (food 201,
+    pub 55, civic 36, services 33, convenience 27,
+    pharmacy 18, place 525) across lon −123.112 →
+    −123.075 / lat 49.269 → 49.2845. Shape: (1) the
+    corner compiler derives a zone for every block
+    face / place cluster map-wide (food strips,
+    pub blocks, service clusters, pharmacy anchors,
+    SRO doorways, parks) — the six set pieces stay
+    authoritative and override the derived layer
+    where they overlap; (2) cast tables per derived
+    kind in the NPC_SPAWN_DIALS shape, density from
+    place counts, hour windows from kind (pubs peak
+    late, services peak morning); (3) spawner +
+    status feed + routines consume derived zones
+    map-wide; acceptance = coverage assertions
+    (every place zoned or named open street) +
+    map-wide wrong-kind sweeps in the U-028 style.

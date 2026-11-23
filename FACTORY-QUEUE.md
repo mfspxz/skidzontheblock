@@ -1890,6 +1890,33 @@ U-002 lands and the tree is worth mirroring.
     + conditional U-043 hookup (behind S3) +
     conditional federation door wiring (behind
     Lane B's WO-402 commit).
+  - U-045 DONE 2026-11-23 (Lane C W19): the
+    dialogue UI — conversation box in ui.js
+    (speaker, resolved line, numbered options,
+    attribution footer), spray-paint drips dealt
+    deterministically per line, offline renders
+    identically and LABELLED ("OFFLINE — LOCAL
+    WORDS"), Digit1–4 choices + real 44px touch
+    rows (a found overlap defect fixed at the
+    design level: a tap on row 1 had chosen row
+    2's option). DIALOGUE_UI_DIALS wired as
+    `dialogueUi` (credits 65/65, coordinator-
+    verified); the sheet's named gaps are now
+    DIALOGUE_UI_DIALS + FEDERATION_DIALS, one
+    flip for Lane A once federation commits.
+    C19's conditionals were checked before S3's
+    receipt committed — W20 (running) carries
+    the U-043 hookup; no re-check owed.
+  - S3 FULLY ACCOUNTED 2026-11-23: skim dead;
+    COLLISION emission wired; sleep gate built
+    player-side with the publisher spec'd as two
+    lines in main.js (folded into S4 as Unit 0).
+    S3 root-caused the pack's F3 to the ambulance
+    fee (v1-entities.js:471, a notified mechanic
+    billing the death window) and F4 to the
+    DOM-prompt surface + overwrite — S4 steered
+    with both; F3's guard may route back through
+    Lane C (v1-entities is C20's file this wave).
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

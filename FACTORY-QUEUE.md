@@ -966,3 +966,42 @@ U-002 lands and the tree is worth mirroring.
   - Lane D Wave 8 DISPATCHED: WO-108 manuals
     in-world (systems/manuals.js + generated snapshot
     of the manual) → dawn live-settlement parity.
+  - STALL RECONCILIATION STOPPED ON EVIDENCE
+    2026-11-23 (Lane C, commit 57a4c13) — the
+    coordinator's ruling was WRONG and the lane's
+    measurements overturned it: the compiled
+    merch_block_south polygon, read in playable
+    coordinates, covers BUILDING ground (inside the
+    Dawson Building footprint; Garlane Pharmacy sits
+    inside it). The compiled zones live in
+    world.json's frame (origin Δ≈+197/+148 vs the
+    playable projection, and NOT a pure translation —
+    compiled road gap 208 px vs playable 80 px). The
+    stalls at y≈2719 stand on the playable sidewalk,
+    correctly. The Wave 8 benches/Carnegie zone "hits"
+    were frame accidents. RULING SUPERSEDED: zones
+    get reconciled to the playable frame (Lane C
+    Wave 10), stalls never move.
+  - U-031 NPC IDENTITIES + ROUTINES DONE 2026-11-23
+    (Lane C) — client/data/npc-routines.json identity
+    table (the package's dusty_2023 + june_2019);
+    routineStateAt is pure dealt state (30-min cycle,
+    per-person phase offset); at 00:00 Dusty sells
+    tagged merch-block.json#dusty, at 00:30 he loiters
+    tagged native-block.json#dusty — same person, no
+    re-roll, no Math.random in the module. Spawner
+    integration opt-in (default = U-028 byte-
+    identical). tools/npc_routines_test.mjs 162/162.
+    Commit 9039503.
+  - CREDITS WEATHER PANEL RE-CUT DONE 2026-11-23
+    (Lane C) — wall hash → weather.js 7da87729e48543b4;
+    credits_test 41/41 ALL PASS; the repo's full
+    suite is green again. Commit 5f01f5f.
+  - Lane C Wave 10 DISPATCHED: zone frame
+    reconciliation (all six zones audited against the
+    playable projection; corners.json corrected at
+    the source; per-zone evidence table) → U-034
+    vendor routines + merch cycles. NOTE: U-032 (SRO
+    rotating casts) depends on the SRO data layer —
+    U-005 sits in the U-006 merge gate (principal's
+    approval); U-032 waits behind that gate.

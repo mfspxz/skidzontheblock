@@ -44,7 +44,7 @@ const SIDE_REP_LABEL = 'SIDE';
 // DIALOGUE: hud.zoneUnknown
 const UNKNOWN_ZONE = 'THE BLOCK';
 // DIALOGUE: prompt.default
-const DEFAULT_PROMPT = 'E interact · hold ACTION to fill a bag · J journal';
+const DEFAULT_PROMPT = 'WASD move · E interact · Space action · Shift sprint · J journal · Esc pause';
 // DIALOGUE: menu.title
 const GAME_TITLE = 'EAST VAN: CASH MONEY & CHAOS';
 // DIALOGUE: menu.subtitle
@@ -315,6 +315,13 @@ function drawMenu(ctx, state, width, height) {
     drawText(ctx, SELECT_BODY, width / 2, panel.y + 115, COLORS.muted, 'center');
     ctx.font = `bold 15px ${FONT_FAMILY}`;
     drawText(ctx, SELECT_ACTION, width / 2, panel.y + 230, COLORS.cash, 'center');
+    return;
+  }
+  if (activeMenu === 'pause') {
+    const panel = drawPanel(ctx, width, height, 'PAUSED — EVEN THE PIGEONS ARE WAITING');
+    ctx.font = `bold 15px ${FONT_FAMILY}`;
+    drawText(ctx, 'Esc resume · M sound · J journal', width / 2, panel.y + 145, COLORS.cash, 'center');
+    drawText(ctx, 'Your poor decisions will be preserved exactly as you left them.', width / 2, panel.y + 185, COLORS.muted, 'center');
     return;
   }
   if (activeMenu === 'journal') {

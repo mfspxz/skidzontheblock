@@ -27,12 +27,12 @@ QUEUED / RUNNING / BLOCKED(missing input named) / DONE(receipt)
   files) and is imported as client/ with provenance +
   stub inventory in client/IMPORT.md. All 19 JS files pass
   node --check. This is the playable baseline.
-  U-002b OPEN — the V1 folder state (v1.js, v1-entities.js,
-  v1-spray.js, voice clips, expanded map) is still on the
-  E14; the skidz-v1-itch.zip upload was an empty 22-byte
-  archive. Missing input = a fresh zip of the east-van-web
-  FOLDER. Blocks only the V1-merge; production planning
-  and data units proceed without it.
+  U-002b DONE 2026-11-23 — Zack uploaded the folder to
+  Drive (east-van-web.zip, 32.7 MB); downloaded, verified,
+  merged over the baseline. See client/IMPORT.md.
+  DEFECT: js/dtes-places.js truncated in source (empty
+  DTES_DATA export, syntax error; map.js imports it) —
+  repair is U-007.
 
 - U-003 WORLD COMPILER (spec WO-001 second half)
   Project the U-001 extract to the 8 px/m grid; emit tiles,
@@ -78,3 +78,10 @@ QUEUED / RUNNING / BLOCKED(missing input named) / DONE(receipt)
 Every unit lands as a git commit in this repo. Repo mirrors
 to R2 cold storage on the estate's existing discipline once
 U-002 lands and the tree is worth mirroring.
+
+- U-007 DTES-PLACES REPAIR
+  Regenerate js/dtes-places.js from the dtes-*.json data
+  (or rewire map.js to data/world.json) so the V1 module
+  graph parses end to end. Acceptance: node --check clean
+  on every client JS file + the game boots headless.
+  Deps: U-002b. Status: QUEUED.

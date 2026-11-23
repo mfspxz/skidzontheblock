@@ -1,0 +1,620 @@
+import { CONFIG } from './config.js';
+import { Input } from './input.js';
+import { Map } from './map.js';
+import { Player } from './player.js';
+import { UI } from './ui.js';
+import { AudioSFX } from './audio.js';
+
+const INTERACT_RANGE = 78;
+const images = {};
+let state = null;
+let npcs = [];
+let dog = null;
+let ball = null;
+let bike = null;
+let rival = null;
+let digs = [];
+let puddles = [];
+let spawn = null;
+
+function pointOffset(point, x, y) {
+  return { x: point.x + x, y: point.y + y };
+}
+
+function distance(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+function init(game) {
+  spawn = Map.spawnPoints[0];
+  const hastings = Map.spawnPoints[1] || spawn;
+  const park = Map.spawnPoints[4] || hastings;
+  state = {
+    time: 0,
+    cash: 40,
+    mission: 'start',
+    ipoStatus: 'none',
+    ipoPayout: 0,
+    inventory: { soup: 0, phone: 0, ditch_share: 0 },
+    mounted: false,
+    hasBall: false,
+    dogTrust: 0,
+    suspicion: 0,
+    slow: 0,
+    hazardCooldown: 0,
+    hitCooldown: 0,
+    notice: null,
+    dialogue: null,
+    music: 'explore',
+  };
+  game.cash = state.cash;
+  game.paused = false;
+  npcs = [
+    { id: 'mira', name: 'MIRA', ...pointOffset(spawn, 100, -28), color: '#e927a9', image: 'passenger', voice: 'voice/the_twenty_dollar_emergency_011.wav', pitch: 0.95, lines: ['Your tab is a personality disorder with a balance.', 'No credit until you stop financing ditches.'] },
+    { id: 'marty', name: 'MARTY', ...pointOffset(spawn, 180, -28), color: '#ff941f', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_001.wav', pitch: 1.18, lines: ['Five bucks makes you a cofounder. The ditch is basically a franchise.'] },
+    { id: 'roland', name: 'ROLAND', ...pointOffset(spawn, 260, -28), color: '#52634b', image: 'courier', voice: 'voice/the_twenty_dollar_emergency_004.wav', pitch: 0.78, lines: ['The pigeons have jurisdiction. The orange ball is outside their charter.'] },
+    { id: 'eileen', name: 'EILEEN', ...pointOffset(hastings, -60, -28), color: '#f5e84a', image: 'commercial', voice: 'voice/the_twenty_dollar_emergency_016.wav', pitch: 1.08, lines: ['Bring soup, not excuses, dear.'] },
+    { id: 'rita', name: 'RITA', ...pointOffset(hastings, 40, -28), color: '#e927a9', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_010.wav', pitch: 0.86, lines: ['You look like a poorly supervised decision, kid.'] },
+    { id: 'devon', name: 'DEVON', ...pointOffset(hastings, 140, -28), color: '#28d6dc', image: 'commercial', voice: 'voice/the_twenty_dollar_emergency_005.wav', pitch: 1.22, lines: ['The cameras know your sandwich. Your sandwich is compromised.'] },
+    { id: 'jo', name: 'JO', ...pointOffset(park, -35, 0), color: '#d9a066', image: 'rush', voice: 'voice/the_last_train_to_thursday_021.wav', pitch: 0.96, lines: ['Brisket wants the orange ball. He has municipal priorities.'] },
+  ];
+  dog = { x: park.x + 35, y: park.y + 10, homeX: park.x + 35, homeY: park.y + 10, mode: 'friendly' };
+  ball = { x: park.x + 65, y: park.y + 12, targetX: 0, targetY: 0, mode: 'ground' };
+  bike = { x: spawn.x - 80, y: spawn.y - 15 };
+  rival = { x: hastings.x + 120, y: hastings.y + 25, homeX: hastings.x + 120, homeY: hastings.y + 25 };
+  digs = [
+    { x: spawn.x + 160, y: spawn.y + 20, dug: false, reward: 'phone' },
+    { x: hastings.x + 100, y: hastings.y + 20, dug: false, reward: 'cash' },
+  ];
+  puddles = [pointOffset(spawn, 60, 20), pointOffset(hastings, -120, 10)];
+  loadArt();
+  UI.showPrompt('WASD move · E interact · Space action · Shift sprint · M sound');
+}
+
+function loadArt() {
+  const sources = {
+    hustler: 'assets/art/characters/hustler/hustler_down_0.svg',
+    passenger: 'assets/art/characters/delivery_transit/transit_passenger_rain.svg',
+    commercial: 'assets/art/characters/delivery_transit/transit_passenger_commercial.svg',
+    courier: 'assets/art/characters/delivery_transit/delivery_worker_cedar.svg',
+    rush: 'assets/art/characters/delivery_transit/delivery_worker_rush.svg',
+  };
+  for (const [id, src] of Object.entries(sources)) {
+    const image = new Image();
+    image.src = src;
+    images[id] = image;
+  }
+}
+
+function beforeUpdate(_dt, game) {
+  if (!state) return;
+  CONFIG.PLAYER.speed = state.mounted ? 310 : (Input.isDown('sprint') ? 255 : (state.slow > 0 ? 85 : 180));
+  if (game.paused) CONFIG.PLAYER.speed = 0;
+}
+
+function update(dt, game) {
+  if (!state || game.paused) return;
+  state.time += dt;
+  state.slow = Math.max(0, state.slow - dt);
+  state.hazardCooldown = Math.max(0, state.hazardCooldown - dt);
+  state.hitCooldown = Math.max(0, state.hitCooldown - dt);
+  state.suspicion = Math.max(0, state.suspicion - dt * 1.4);
+  if (Input.isPressed('interact')) interact(game);
+  if (Input.isPressed('action')) action(game);
+  updateDog(dt);
+  updateRival(dt);
+  updatePuddles();
+  updateIpo();
+  updateMusic();
+  if (state.notice && state.time >= state.notice.until) state.notice = null;
+  if (state.dialogue && state.time >= state.dialogue.until) state.dialogue = null;
+  if (Player.stats.health <= 0) respawn();
+  game.cash = state.cash;
+  game.hour = (7 + Math.floor(state.time / 45)) % 24;
+  UI.showPrompt(currentPrompt());
+}
+
+function currentPrompt() {
+  const target = nearestTarget();
+  if (!target) return 'WASD move · E interact · Space action · Shift sprint · J journal · Esc pause';
+  if (target.type === 'npc') {
+    const extra = target.ref.id === 'mira' ? ' · Space buy soup/sell phone' : '';
+    return `E talk to ${target.ref.name}${extra}`;
+  }
+  if (target.type === 'ball') return 'E pick up orange ball · Space throw';
+  if (target.type === 'dog') return `E greet Brisket · trust ${state.dogTrust}`;
+  if (target.type === 'bike') return state.mounted ? 'E dismount bicycle' : 'E mount bicycle · faster travel';
+  if (target.type === 'dig') return target.ref.dug ? 'Nothing left but suspicious dirt' : 'Space dig for something questionable';
+  if (target.type === 'station') return `E SkyTrain to ${target.ref.shortName}`;
+  if (target.type === 'rival') return 'E talk · Space start an extremely avoidable argument';
+  return '';
+}
+
+function nearestTarget() {
+  if (!state) return null;
+  if (state.mounted) return { type: 'bike', ref: bike, distance: 0 };
+  const targets = [];
+  for (const npc of npcs) targets.push({ type: 'npc', ref: npc, distance: distance(Player, npc) });
+  if (ball.mode === 'ground') targets.push({ type: 'ball', ref: ball, distance: distance(Player, ball) });
+  targets.push({ type: 'dog', ref: dog, distance: distance(Player, dog) });
+  targets.push({ type: 'bike', ref: bike, distance: distance(Player, bike) });
+  targets.push({ type: 'rival', ref: rival, distance: distance(Player, rival) });
+  for (const dig of digs) targets.push({ type: 'dig', ref: dig, distance: distance(Player, dig) });
+  for (const station of Map.skyTrainStations || []) targets.push({ type: 'station', ref: station, distance: distance(Player, station) });
+  return targets.filter(target => target.distance <= INTERACT_RANGE).sort((a, b) => a.distance - b.distance)[0] || null;
+}
+
+function interact(game) {
+  const target = nearestTarget();
+  if (!target) {
+    notify('Nothing here but wet pavement and poor impulse control.');
+    return;
+  }
+  if (target.type === 'npc') return talk(target.ref);
+  if (target.type === 'ball') {
+    state.hasBall = true;
+    ball.mode = 'held';
+    notify('Orange ball acquired. Brisket has noticed.');
+    AudioSFX.play('click');
+    return;
+  }
+  if (target.type === 'dog') {
+    if (state.hasBall) return throwBall();
+    showDialogue('BRISKET', 'Woof. Orange ball. Now. The city council can wait.', null, 1);
+    return;
+  }
+  if (target.type === 'bike') {
+    state.mounted = !state.mounted;
+    if (!state.mounted) {
+      bike.x = Player.x;
+      bike.y = Player.y + 18;
+    }
+    notify(state.mounted ? 'Bicycle mounted. E dismounts.' : 'Bicycle parked with questionable confidence.');
+    AudioSFX.play('click');
+    return;
+  }
+  if (target.type === 'station') {
+    const event = Map.trySkyTrain(Player);
+    if (event) {
+      showDialogue('SKYTRAIN', `Now approaching ${event.to.replaceAll('-', ' ')}. Delay temporarily relocated.`, 'voice/the_last_train_to_thursday_000.wav', 1.04);
+    } else {
+      notify('SkyTrain cooldown. The delay is being artisanal.');
+    }
+    return;
+  }
+  if (target.type === 'rival') {
+    showDialogue('RIVAL', 'You are standing in my extremely hypothetical territory.', 'voice/the_twenty_dollar_emergency_013.wav', 0.85);
+    return;
+  }
+  if (target.type === 'dig') notify('Space digs. E only judges the dirt.');
+}
+
+function action(_game) {
+  if (state.hasBall) return throwBall();
+  const target = nearestTarget();
+  if (target?.type === 'npc' && target.ref.id === 'mira') {
+    if (state.inventory.phone > 0) {
+      state.inventory.phone -= 1;
+      changeCash(10);
+      notify('Mira bought the phone for $10. Absolutely no follow-up questions.');
+      AudioSFX.play('cash');
+    } else if (state.cash >= 3) {
+      changeCash(-3);
+      state.inventory.soup += 1;
+      notify('Bought soup for $3. Eileen has a delivery for you.');
+      AudioSFX.play('cash');
+    } else {
+      notify('You need $3. The notebook is unmoved.');
+      AudioSFX.play('warning');
+    }
+    return;
+  }
+  if (target?.type === 'dig') {
+    const dig = target.ref;
+    if (dig.dug) return notify('Already dug. The dirt has filed a complaint.');
+    dig.dug = true;
+    if (dig.reward === 'phone') {
+      state.inventory.phone += 1;
+      notify('Found a fictional phone. Mira resells phones with Space.');
+    } else {
+      changeCash(8);
+      notify('Found $8 and one deeply regrettable bottle cap.');
+    }
+    AudioSFX.play('success');
+    return;
+  }
+  if (target?.type === 'rival') {
+    state.suspicion = Math.min(100, state.suspicion + 35);
+    rival.x += Player.x < rival.x ? 45 : -45;
+    notify('The argument becomes a limited civic engagement. Suspicion rising.');
+    AudioSFX.playMusic('chase');
+    AudioSFX.play('warning');
+    return;
+  }
+  if (target?.type === 'dog') {
+    showDialogue('BRISKET', 'BORK. Translation: ball, or I become a neighborhood event.', null, 1);
+    return;
+  }
+  notify('You swing at the atmosphere. The atmosphere wins on points.');
+}
+
+function talk(npc) {
+  if (npc.id === 'mira') {
+    if (state.mission === 'start') {
+      state.mission = 'deliver_soup';
+      state.inventory.soup += 1;
+      gameJournal('Mira asked you to deliver soup to Eileen near Hastings and Main.');
+      showDialogue('MIRA', 'Take this soup to Eileen near Hastings and Main. She pays twenty. Do not eat the merchandise.', npc.voice, npc.pitch);
+    } else {
+      showDialogue('MIRA', state.mission === 'deliver_soup' ? 'Eileen. Hastings and Main. Soup is not a long-term investment.' : npc.lines[0], npc.voice, npc.pitch);
+    }
+    return;
+  }
+  if (npc.id === 'eileen') {
+    if (state.inventory.soup > 0) {
+      state.inventory.soup -= 1;
+      state.mission = 'soup_done';
+      changeCash(20);
+      gameJournal('Delivered Mira’s soup to Eileen. Earned $20 and disturbing church-basement credibility.');
+      showDialogue('EILEEN', 'Hot soup and no excuses. You are learning, dear. Twenty dollars.', npc.voice, npc.pitch);
+      AudioSFX.play('success');
+    } else {
+      showDialogue('EILEEN', 'Mira has the soup, dear. I have the twenty dollars and the gossip.', npc.voice, npc.pitch);
+    }
+    return;
+  }
+  if (npc.id === 'marty') {
+    if (state.ipoStatus === 'none' && state.cash >= 5) {
+      changeCash(-5);
+      state.inventory.ditch_share = 1;
+      state.ipoStatus = 'pending';
+      state.ipoPayout = state.time + 20;
+      gameJournal('Invested $5 in Marty’s ditch-based convenience sector.');
+      showDialogue('MARTY', 'Five bucks. Twenty seconds. Twelve back. Do not ask which twenty seconds.', npc.voice, npc.pitch);
+    } else if (state.ipoStatus === 'pending') {
+      showDialogue('MARTY', 'The valuation is maturing. Financial cheese takes time, buddy.', npc.voice, npc.pitch);
+    } else {
+      showDialogue('MARTY', state.cash < 5 ? 'Come back with five bucks and fewer ethics.' : 'Your portfolio is now liquid. Mostly because it was in a ditch.', npc.voice, npc.pitch);
+    }
+    return;
+  }
+  const index = Math.floor(state.time / 5) % npc.lines.length;
+  showDialogue(npc.name, npc.lines[index], npc.voice, npc.pitch);
+}
+
+function throwBall() {
+  state.hasBall = false;
+  ball.mode = 'flying';
+  ball.x = Player.x;
+  ball.y = Player.y;
+  const direction = Player.facing === 'left' ? -1 : 1;
+  ball.targetX = Player.x + direction * 130;
+  ball.targetY = Player.y + (Player.facing === 'up' ? -100 : (Player.facing === 'down' ? 100 : 0));
+  dog.mode = 'chase';
+  notify('Ball launched. Brisket is on the case.');
+  AudioSFX.play('click');
+}
+
+function updateDog(dt) {
+  if (ball.mode === 'flying') {
+    moveToward(ball, { x: ball.targetX, y: ball.targetY }, 280, dt);
+    if (distance(ball, { x: ball.targetX, y: ball.targetY }) < 4) ball.mode = 'ground';
+  }
+  if (dog.mode === 'chase') {
+    moveToward(dog, ball, 180, dt);
+    if (distance(dog, ball) < 18) {
+      dog.mode = 'return';
+      ball.mode = 'carried';
+    }
+  } else if (dog.mode === 'return') {
+    moveToward(dog, Player, 170, dt);
+    ball.x = dog.x + 10;
+    ball.y = dog.y - 8;
+    if (distance(dog, Player) < 28) {
+      dog.mode = 'friendly';
+      ball.mode = 'ground';
+      ball.x = dog.x + 20;
+      ball.y = dog.y + 8;
+      state.dogTrust += 1;
+      changeCash(1);
+      notify(`Brisket returned the ball. Trust ${state.dogTrust}. Paid $1 in civic respect.`);
+      AudioSFX.play('success');
+    }
+  } else {
+    const target = distance(dog, Player) < 180 ? Player : { x: dog.homeX, y: dog.homeY };
+    if (distance(dog, target) > 65) moveToward(dog, target, 50, dt);
+  }
+}
+
+function updateRival(dt) {
+  if (state.suspicion > 20 && distance(rival, Player) < 220) {
+    moveToward(rival, Player, 100, dt);
+    if (distance(rival, Player) < 22 && state.hitCooldown <= 0) {
+      state.hitCooldown = 1.2;
+      damage(10, 'Rival argument connected. Health -10.');
+    }
+  } else if (distance(rival, { x: rival.homeX, y: rival.homeY }) > 4) {
+    moveToward(rival, { x: rival.homeX, y: rival.homeY }, 45, dt);
+  }
+}
+
+function updatePuddles() {
+  if (state.hazardCooldown > 0) return;
+  for (const puddle of puddles) {
+    if (distance(Player, puddle) < 20) {
+      state.hazardCooldown = 8;
+      state.slow = 3;
+      damage(4, 'Suspicious puddle. Health -4 and three seconds of regret.');
+      return;
+    }
+  }
+}
+
+function updateIpo() {
+  if (state.ipoStatus === 'pending' && state.time >= state.ipoPayout) {
+    state.ipoStatus = 'paid';
+    state.inventory.ditch_share = 0;
+    changeCash(12);
+    gameJournal('Marty’s ditch share paid $12. Nobody calls it a bubble except the actual ditch water.');
+    notify('DITCH IPO PAID $12. Financial history has been made damp.');
+    AudioSFX.play('cash');
+  }
+}
+
+function updateMusic() {
+  const next = state.suspicion > 45 ? 'chase' : (Math.floor(state.time / 60) % 2 === 1 ? 'night' : 'explore');
+  if (next !== state.music) {
+    state.music = next;
+    AudioSFX.playMusic(next);
+  }
+}
+
+function damage(amount, text) {
+  Player.stats.health = Math.max(0, Player.stats.health - amount);
+  notify(text);
+  AudioSFX.play('warning');
+}
+
+function respawn() {
+  const penalty = Math.min(10, state.cash);
+  state.cash -= penalty;
+  Player.stats.health = 100;
+  Player.x = spawn.x;
+  Player.y = spawn.y;
+  Player.vx = 0;
+  Player.vy = 0;
+  state.mounted = false;
+  state.suspicion = 0;
+  state.slow = 0;
+  state.hasBall = false;
+  ball.mode = 'ground';
+  ball.x = dog.x + 25;
+  ball.y = dog.y + 10;
+  gameJournal(`Respawned at Cordova and Cambie. Sidewalk service charge: $${penalty}.`);
+  notify(`Respawned. The sidewalk charged you $${penalty}.`);
+}
+
+function changeCash(amount) {
+  state.cash = Math.max(0, state.cash + amount);
+}
+
+function gameJournal(text) {
+  if (!window.__eastVanGame) return;
+  window.__eastVanGame.journal.legit.push(text);
+}
+
+function notify(text, seconds = 3.5) {
+  state.notice = { text, until: state.time + seconds };
+}
+
+function showDialogue(speaker, text, voicePath, pitch) {
+  state.dialogue = { speaker, text, until: state.time + Math.max(4, text.length / 24) };
+  if (voicePath) AudioSFX.playVoice(voicePath, pitch);
+  else AudioSFX.play('click');
+}
+
+function moveToward(entity, target, speed, dt) {
+  const dx = target.x - entity.x;
+  const dy = target.y - entity.y;
+  const length = Math.hypot(dx, dy);
+  if (length < 0.001) return;
+  const step = Math.min(length, speed * dt);
+  entity.x += dx / length * step;
+  entity.y += dy / length * step;
+}
+
+function togglePause(game) {
+  game.paused = !game.paused;
+  UI.showMenu(game.paused ? 'pause' : 'play');
+  notify(game.paused ? 'Paused.' : 'Back to poor decisions.');
+}
+
+function draw(ctx, camera) {
+  if (!state) return;
+  ctx.save();
+  ctx.translate(-camera.x, -camera.y);
+  ctx.imageSmoothingEnabled = false;
+  for (const puddle of puddles) {
+    ctx.fillStyle = 'rgba(40, 214, 220, 0.28)';
+    ctx.beginPath();
+    ctx.ellipse(puddle.x, puddle.y, 22, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#f5e84a';
+    ctx.fillText('?', puddle.x - 3, puddle.y + 4);
+  }
+  for (const dig of digs) {
+    ctx.fillStyle = dig.dug ? '#171426' : '#ff941f';
+    ctx.fillRect(dig.x - 10, dig.y - 5, 20, 10);
+    ctx.fillStyle = '#f1f0d8';
+    ctx.fillText(dig.dug ? '·' : 'X', dig.x - 4, dig.y + 5);
+  }
+  for (const npc of npcs) drawPerson(ctx, npc);
+  drawRival(ctx);
+  drawBike(ctx);
+  drawDog(ctx);
+  if (ball.mode !== 'held') drawBall(ctx, ball.x, ball.y);
+  if (state.hasBall) drawBall(ctx, Player.x + 10, Player.y - 16);
+  ctx.restore();
+}
+
+function drawPerson(ctx, npc) {
+  const image = images[npc.image];
+  if (image?.complete && image.naturalWidth > 0) {
+    ctx.drawImage(image, Math.round(npc.x - 16), Math.round(npc.y - 40), 32, 48);
+  } else {
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.fillRect(npc.x - 9, npc.y + 8, 18, 4);
+    ctx.fillStyle = npc.color;
+    ctx.fillRect(npc.x - 7, npc.y - 6, 14, 16);
+    ctx.fillStyle = '#d9a066';
+    ctx.fillRect(npc.x - 6, npc.y - 14, 12, 9);
+    ctx.fillStyle = '#171426';
+    ctx.fillRect(npc.x - 6, npc.y - 16, 12, 4);
+  }
+  label(ctx, npc.name, npc.x, npc.y - 50, '#f5e84a');
+}
+
+function drawRival(ctx) {
+  ctx.fillStyle = state.suspicion > 20 ? '#df6b5f' : '#77717b';
+  ctx.fillRect(rival.x - 8, rival.y - 8, 16, 18);
+  ctx.fillStyle = '#171426';
+  ctx.fillRect(rival.x - 7, rival.y - 16, 14, 8);
+  label(ctx, 'RIVAL', rival.x, rival.y - 26, '#df6b5f');
+}
+
+function drawBike(ctx) {
+  const at = state.mounted ? Player : bike;
+  ctx.strokeStyle = '#28d6dc';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(at.x - 10, at.y + 8, 7, 0, Math.PI * 2);
+  ctx.arc(at.x + 10, at.y + 8, 7, 0, Math.PI * 2);
+  ctx.moveTo(at.x - 10, at.y + 8);
+  ctx.lineTo(at.x, at.y - 3);
+  ctx.lineTo(at.x + 10, at.y + 8);
+  ctx.lineTo(at.x - 10, at.y + 8);
+  ctx.stroke();
+  if (!state.mounted) label(ctx, 'BICYCLE', at.x, at.y - 12, '#28d6dc');
+}
+
+function drawDog(ctx) {
+  ctx.fillStyle = '#b86b3d';
+  ctx.fillRect(dog.x - 12, dog.y - 5, 24, 12);
+  ctx.fillRect(dog.x + 7, dog.y - 13, 12, 12);
+  ctx.fillStyle = '#e6ad67';
+  ctx.fillRect(dog.x + 12, dog.y - 7, 8, 5);
+  ctx.fillStyle = '#171426';
+  ctx.fillRect(dog.x + 15, dog.y - 10, 2, 2);
+  ctx.fillRect(dog.x - 9, dog.y + 7, 4, 6);
+  ctx.fillRect(dog.x + 6, dog.y + 7, 4, 6);
+  ctx.fillRect(dog.x - 16, dog.y - 9, 4, 7);
+  label(ctx, dog.mode === 'friendly' ? 'BRISKET' : dog.mode.toUpperCase(), dog.x, dog.y - 23, '#ff941f');
+}
+
+function drawBall(ctx, x, y) {
+  ctx.fillStyle = '#ff941f';
+  ctx.beginPath();
+  ctx.arc(x, y, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#f5e84a';
+  ctx.fillRect(x - 1, y - 3, 2, 6);
+}
+
+function label(ctx, text, x, y, color) {
+  ctx.font = 'bold 10px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
+function drawOverlay(ctx) {
+  if (!state) return;
+  const width = ctx.canvas.width;
+  const height = ctx.canvas.height;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(110,180,220,0.16)';
+  ctx.lineWidth = 1;
+  for (let index = 0; index < 70; index += 1) {
+    const x = (index * 137 + state.time * 170) % (width + 80) - 40;
+    const y = (index * 79 + state.time * 260) % (height + 60) - 30;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x - 5, y + 13);
+    ctx.stroke();
+  }
+  panel(ctx, 12, 76, 300, 62);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#e0f780';
+  ctx.font = 'bold 12px monospace';
+  ctx.fillText(`V1 · ${missionText()}`, 24, 96);
+  ctx.fillStyle = '#f1f0d8';
+  ctx.fillText(`Soup ${state.inventory.soup} · Phones ${state.inventory.phone} · Brisket ${state.dogTrust}`, 24, 116);
+  if (state.suspicion > 1) {
+    ctx.fillStyle = '#df6b5f';
+    ctx.fillText(`SUSPICION ${Math.round(state.suspicion)}%`, 24, 134);
+  } else {
+    ctx.fillStyle = '#aeb6b3';
+    ctx.fillText('M mute · Esc pause', 24, 134);
+  }
+  if (state.notice) {
+    panel(ctx, width / 2 - 280, 148, 560, 44);
+    centered(ctx, state.notice.text, width / 2, 176, '#f5e84a', 'bold 14px monospace');
+  }
+  if (state.dialogue) {
+    panel(ctx, 110, height - 152, width - 220, 116);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#28d6dc';
+    ctx.font = 'bold 15px monospace';
+    ctx.fillText(state.dialogue.speaker, 132, height - 122);
+    ctx.fillStyle = '#f1f0d8';
+    ctx.font = '14px monospace';
+    const lines = wrapText(state.dialogue.text, 74);
+    lines.slice(0, 3).forEach((line, index) => ctx.fillText(line, 132, height - 94 + index * 20));
+  }
+  ctx.restore();
+}
+
+function missionText() {
+  if (state.mission === 'deliver_soup') return 'Deliver soup to Eileen at Hastings/Main';
+  if (state.mission === 'soup_done') return 'Soup delivered · neighborhood legend adjacent';
+  return 'Talk to Mira · find something to do';
+}
+
+function panel(ctx, x, y, width, height) {
+  ctx.fillStyle = 'rgba(15,15,29,0.9)';
+  ctx.fillRect(x, y, width, height);
+  ctx.strokeStyle = '#52634b';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x + 1, y + 1, width - 2, height - 2);
+}
+
+function centered(ctx, text, x, y, color, font) {
+  ctx.font = font;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
+function wrapText(text, maxChars) {
+  const words = text.split(' ');
+  const lines = [''];
+  for (const word of words) {
+    const index = lines.length - 1;
+    if ((lines[index] + ' ' + word).trim().length > maxChars) lines.push(word);
+    else lines[index] = (lines[index] + ' ' + word).trim();
+  }
+  return lines;
+}
+
+function demo(game, npcId = 'mira') {
+  const npc = npcs.find(candidate => candidate.id === npcId) || npcs[0];
+  Player.x = npc.x - 30;
+  Player.y = npc.y;
+  talk(npc);
+}
+
+function getDebugState() {
+  return { state, npcs, dog, ball, bike, rival, digs, puddles };
+}
+
+export const V1 = { init, beforeUpdate, update, interact, action, draw, drawOverlay, togglePause, demo, getDebugState };

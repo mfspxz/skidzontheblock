@@ -1,0 +1,664 @@
+import { Map } from './map.js';
+import { Player } from './player.js';
+import { AudioSFX } from './audio.js';
+
+const RIDE_SPECS = [
+  ['wheelchair', 'Wheelchair', 32], ['electric-wheelchair', 'Electric wheelchair', 64],
+  ['mobility-scooter', 'Mobility scooter', 56], ['scooter', 'Scooter', 72],
+  ['trick-scooter', 'Trick scooter', 82], ['electric-scooter', 'Electric scooter', 96],
+  ['bmx', 'BMX', 88], ['bicycle', 'Bicycle', 80], ['ebike', 'E-bike', 112],
+  ['skateboard', 'Skateboard', 64], ['eskate', 'E-skate', 96], ['crutches', 'Crutches', 28],
+  ['dog-skate', 'Skate towed by dog', 100], ['rollerblades', 'Rollerblades', 76],
+];
+const VEHICLE_TYPES = [
+  ['car', 28], ['taxi', 10], ['cybertruck', 6], ['ups', 7], ['fedex', 7],
+  ['pedicab', 8], ['amazon', 7], ['canada-post', 7], ['transport', 7],
+  ['creepy-van', 6], ['spray-box', 7],
+];
+const PEOPLE_ROLES = ['neighbor', 'neighbor', 'neighbor', 'vendor', 'courier', 'punk', 'student', 'musician', 'sex-worker', 'pig-cop', 'shopkeeper', 'pharmacist'];
+const COLORS = ['#e927a9', '#28d6dc', '#ff941f', '#f5e84a', '#77717b', '#52634b', '#d9a066'];
+const AMBIENT = [
+  'GOOP BADGER! Breeki goop badger!',
+  '6up! The goof has entered the jurisdiction.',
+  '7 UP! Check yo Sprite! SODA! SODA!',
+  'City Hall is a parking meter with a pension.',
+  'Alcohol is a subscription to worse decisions.',
+  'God is not on the lease, but the soup is still due at noon.',
+  'Piggy Patrol has better legs than City Council.',
+  'Mira owns my bicycle, my ditch, and my remaining shame.',
+];
+
+let context = null;
+let rides = [];
+let serviceVehicles = [];
+let traffic = [];
+let people = [];
+let weather = { mode: 'OFFLINE MODEL', rain: 0.35, temperature: null, wind: null, code: null };
+let clock = { hour: 12, minute: 0, weekday: 1, text: '12:00', rush: false };
+let clockTimer = 0;
+let weatherTimer = 0;
+let vendorSequence = 0;
+let personSequence = 0;
+
+function random(seed) {
+  let value = seed | 0;
+  value = Math.imul(value ^ value >>> 16, 0x45d9f3b);
+  value = Math.imul(value ^ value >>> 16, 0x45d9f3b);
+  value ^= value >>> 16;
+  return (value >>> 0) / 4294967296;
+}
+
+function distance(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+function moveToward(entity, target, speed, dt) {
+  const dx = target.x - entity.x;
+  const dy = target.y - entity.y;
+  const length = Math.hypot(dx, dy);
+  if (length < 0.01) return true;
+  const step = Math.min(length, speed * dt);
+  entity.x += dx / length * step;
+  entity.y += dy / length * step;
+  return length <= speed * dt + 0.01;
+}
+
+function weightedVehicle(index) {
+  const total = VEHICLE_TYPES.reduce((sum, entry) => sum + entry[1], 0);
+  let roll = random(index * 977 + 41) * total;
+  for (const [type, weight] of VEHICLE_TYPES) {
+    roll -= weight;
+    if (roll <= 0) return type;
+  }
+  return 'car';
+}
+
+function walkable(x, y) {
+  return !Map.isSolid(Math.floor(x / Map.tileSize), Math.floor(y / Map.tileSize));
+}
+
+function nearestWalkable(x, y) {
+  if (walkable(x, y)) return { x, y };
+  for (let radius = 16; radius <= 96; radius += 16) {
+    for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 4) {
+      const candidate = { x: x + Math.cos(angle) * radius, y: y + Math.sin(angle) * radius };
+      if (walkable(candidate.x, candidate.y)) return candidate;
+    }
+  }
+  return Map.spawnPoints[0];
+}
+
+function init(entityContext) {
+  context = entityContext;
+  const spawn = Map.spawnPoints[0];
+  const hastings = Map.streets[2];
+  rides = RIDE_SPECS.map(([id, name, speed], index) => ({
+    id, name, speed, color: COLORS[index % COLORS.length], x: spawn.x - 80 - index * 40, y: spawn.y - 15,
+  }));
+  const policeBase = { x: spawn.x - 450, y: spawn.y - 40 };
+  const medicalBase = { x: spawn.x - 600, y: spawn.y + 120 };
+  const fireBase = { x: spawn.x - 750, y: spawn.y + 160 };
+  serviceVehicles = [
+    { type: 'police', name: 'PIGGY 6UP', x: policeBase.x, y: policeBase.y, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: 125, direction: 1 },
+    { type: 'police', name: 'PIGGY 7UP', x: policeBase.x - 60, y: policeBase.y + 25, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: 125, direction: 1 },
+    { type: 'police', name: 'PIGGY SASHAY', x: policeBase.x - 120, y: policeBase.y + 50, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: 125, direction: 1 },
+    { type: 'ambulance', name: 'AMBULANCE', x: medicalBase.x, y: medicalBase.y, base: medicalBase, state: 'return', timer: 0, cooldown: 0, speed: 150, direction: 1 },
+    { type: 'fire', name: 'FIRE TRUCK', x: fireBase.x, y: fireBase.y, base: fireBase, state: 'return', timer: 5, cooldown: 0, speed: 135, direction: 1 },
+    { type: 'garbage', name: 'CITY GARBAGE', x: spawn.x + 700, y: spawn.y - 40, base: { x: spawn.x + 700, y: spawn.y - 40 }, state: 'patrol', timer: 0, cooldown: 0, speed: 75, direction: 1 },
+    { type: 'engineering', name: 'WHITE CITY ENGINEERING', x: spawn.x + 900, y: spawn.y - 40, base: { x: spawn.x + 900, y: spawn.y - 40 }, state: 'patrol', timer: 0, cooldown: 0, speed: 85, direction: 1 },
+    { type: 'sweeper', name: 'STREET SWEEPER', x: spawn.x + 1100, y: spawn.y - 40, base: { x: spawn.x + 1100, y: spawn.y - 40 }, state: 'patrol', timer: 0, cooldown: 0, speed: 60, direction: 1 },
+  ];
+  traffic = Array.from({ length: 84 }, (_, index) => {
+    const horizontal = index % 4 !== 0;
+    const road = horizontal ? Map.streets[index % Map.streets.length] : Map.crossStreets[index % Map.crossStreets.length];
+    const type = weightedVehicle(index + 1);
+    return {
+      id: `traffic-${index}`,
+      type,
+      road,
+      horizontal,
+      x: horizontal ? random(index * 31 + 7) * Map.width : road.centerX + (index % 2 ? -15 : 15),
+      y: horizontal ? road.centerY + (index % 2 ? -18 : 18) : random(index * 37 + 9) * Map.height,
+      direction: index % 2 ? 1 : -1,
+      baseSpeed: 60 + random(index * 43 + 11) * 75,
+      active: true,
+      state: 'cruise',
+      timer: 0,
+      cooldown: 0,
+      angle: 0,
+    };
+  });
+  people = [];
+  const hastingsY = hastings.centerY;
+  for (let index = 0; index < 96; index += 1) {
+    const role = index % 9 === 0 ? 'vendor' : 'neighbor';
+    const x = 200 + random(index * 53 + 17) * (Map.width - 400);
+    const y = hastingsY + (index % 2 ? -48 : 48) + (random(index * 67 + 19) - 0.5) * 28;
+    addPerson(role, x, y, index);
+  }
+  for (const [placeIndex, place] of Map.places.entries()) {
+    if (place.kind !== 'convenience') continue;
+    for (let index = 0; index < 2; index += 1) addPerson(index === 0 ? 'neighbor' : 'vendor', place.x + index * 22 - 10, place.y + 18, personSequence + placeIndex * 7 + index);
+  }
+  for (let index = 0; index < 52; index += 1) {
+    const role = PEOPLE_ROLES[index % PEOPLE_ROLES.length];
+    const x = 150 + random(index * 73 + 23) * (Map.width - 300);
+    const y = 150 + random(index * 79 + 29) * (Map.height - 300);
+    addPerson(role, x, y, personSequence);
+  }
+  updateClock();
+  refreshWeather();
+}
+
+function addPerson(role, x, y, seed) {
+  const point = nearestWalkable(x, y);
+  const id = `person-${personSequence++}`;
+  people.push({
+    id, role, x: point.x, y: point.y, homeX: point.x, homeY: point.y,
+    color: COLORS[seed % COLORS.length], speed: 12 + random(seed * 83 + 5) * 22,
+    direction: random(seed * 89 + 7) * Math.PI * 2, phase: random(seed * 97 + 13) * 10,
+    offer: null, offerCooldown: random(seed * 101 + 17) * 10,
+    name: role === 'pig-cop' ? 'PIGGY PATROL' : role.replaceAll('-', ' ').toUpperCase(),
+  });
+}
+
+function updateClock() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Vancouver', hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false,
+  }).formatToParts(new Date());
+  const get = type => parts.find(part => part.type === type)?.value;
+  clock.hour = Number(get('hour')) % 24;
+  clock.minute = Number(get('minute'));
+  clock.weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  clock.text = `${String(clock.hour).padStart(2, '0')}:${String(clock.minute).padStart(2, '0')} PT`;
+  const decimal = clock.hour + clock.minute / 60;
+  clock.rush = (decimal >= 7 && decimal < 9.5) || (decimal >= 15 && decimal < 18.5);
+  if (context?.game) context.game.hour = decimal;
+}
+
+async function refreshWeather() {
+  weatherTimer = 600;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=49.2815&longitude=-123.1000&current=temperature_2m,precipitation,rain,weather_code,wind_speed_10m&timezone=America%2FVancouver', { signal: controller.signal });
+    if (!response.ok) throw new Error(`Weather HTTP ${response.status}`);
+    const data = await response.json();
+    const current = data.current;
+    weather = {
+      mode: 'LIVE OPEN-METEO',
+      rain: Math.max(0.08, Math.min(1, (current.rain || current.precipitation || 0) / 5)),
+      temperature: current.temperature_2m,
+      wind: current.wind_speed_10m,
+      code: current.weather_code,
+    };
+  } catch (_error) {
+    weather.mode = 'OFFLINE MODEL';
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function update(dt, state) {
+  clockTimer -= dt;
+  weatherTimer -= dt;
+  if (clockTimer <= 0) {
+    clockTimer = 1;
+    updateClock();
+  }
+  if (weatherTimer <= 0) refreshWeather();
+  updateTraffic(dt, state);
+  updateServices(dt, state);
+  updatePeople(dt, state);
+}
+
+function updateTraffic(dt, state) {
+  const activeCount = Math.min(traffic.length, Math.round((clock.rush ? 72 : (clock.hour < 6 || clock.hour > 22 ? 30 : 52)) * (1 + weather.rain * 0.25)));
+  const speedScale = (clock.rush ? 0.42 : 0.85) * (1 - weather.rain * 0.3);
+  for (const [index, vehicle] of traffic.entries()) {
+    vehicle.active = index < activeCount;
+    if (!vehicle.active) continue;
+    vehicle.cooldown = Math.max(0, vehicle.cooldown - dt);
+    if (vehicle.type === 'cybertruck') {
+      updateCybertruck(vehicle, dt, state, speedScale);
+      continue;
+    }
+    const speed = vehicle.baseSpeed * speedScale;
+    if (vehicle.horizontal) {
+      vehicle.x += vehicle.direction * speed * dt;
+      if (vehicle.x < -150) vehicle.x = Map.width + 150;
+      if (vehicle.x > Map.width + 150) vehicle.x = -150;
+    } else {
+      vehicle.y += vehicle.direction * speed * dt;
+      if (vehicle.y < -150) vehicle.y = Map.height + 150;
+      if (vehicle.y > Map.height + 150) vehicle.y = -150;
+    }
+    if (distance(vehicle, Player) < 22 && vehicle.cooldown <= 0) {
+      vehicle.cooldown = 2;
+      context.damage(5, `${vehicleName(vehicle.type)} clipped your personal space. Health -5.`);
+    }
+  }
+}
+
+function updateCybertruck(vehicle, dt, state, speedScale) {
+  vehicle.timer -= dt;
+  if (vehicle.state === 'telegraph') {
+    if (vehicle.timer <= 0) {
+      vehicle.state = 'swerve';
+      vehicle.timer = 1.5;
+    }
+    return;
+  }
+  if (vehicle.state === 'swerve') {
+    const target = nearestPerson(vehicle) || Player;
+    moveToward(vehicle, target, 170 * speedScale, dt);
+    if (distance(vehicle, target) < 20 && vehicle.cooldown <= 0) {
+      vehicle.cooldown = 4;
+      context.damage(12, 'Reckless Cybertruck swerve. Health -12. Its driver calls it innovation.');
+    }
+    if (vehicle.timer <= 0) vehicle.state = 'cruise';
+    return;
+  }
+  const target = nearestPerson(vehicle);
+  if (target && distance(vehicle, target) < 240) {
+    vehicle.state = 'telegraph';
+    vehicle.timer = 0.65;
+    context.notify('CYBERTRUCK SWERVING — MOVE, YOU BEAUTIFUL IDIOT.');
+    return;
+  }
+  if (vehicle.horizontal) vehicle.x += vehicle.direction * vehicle.baseSpeed * speedScale * dt;
+  else vehicle.y += vehicle.direction * vehicle.baseSpeed * speedScale * dt;
+}
+
+function nearestPerson(vehicle) {
+  let target = distance(vehicle, Player) < 260 ? Player : null;
+  let nearest = target ? distance(vehicle, Player) : 260;
+  for (const person of people) {
+    const current = distance(vehicle, person);
+    if (current < nearest) {
+      nearest = current;
+      target = person;
+    }
+  }
+  return target;
+}
+
+function updateServices(dt, state) {
+  state.merchCooldown = Math.max(0, state.merchCooldown - dt);
+  for (const vehicle of serviceVehicles) {
+    vehicle.cooldown = Math.max(0, vehicle.cooldown - dt);
+    vehicle.timer -= dt;
+    if (vehicle.type === 'police') updatePolice(vehicle, dt, state);
+    else if (vehicle.type === 'ambulance' || vehicle.type === 'fire') updateMedical(vehicle, dt, state);
+    else updateCityTruck(vehicle, dt, state);
+  }
+}
+
+function updatePolice(vehicle, dt, state) {
+  if (state.suspicion > 60) {
+    vehicle.state = 'pack';
+    moveToward(vehicle, Player, vehicle.speed, dt);
+    if (distance(vehicle, Player) < 28) {
+      context.changeCash(-Math.min(15, context.getState().cash));
+      state.suspicion = 0;
+      Player.x = vehicle.base.x;
+      Player.y = vehicle.base.y;
+      context.gameJournal('Piggy Patrol took you to the fantasy holding cell. $15 processing fee.');
+      context.notify('PIGGY PATROL TOOK YOU TO JAIL. Fishnets were immaculate.');
+    }
+    return;
+  }
+  if (state.suspicion > 10) {
+    if (distance(vehicle, Player) > 150) moveToward(vehicle, Player, vehicle.speed * 0.65, dt);
+    else vehicle.state = 'observe';
+    return;
+  }
+  vehicle.state = 'patrol';
+  patrol(vehicle, dt, 0.65);
+}
+
+function updateMedical(vehicle, dt, state) {
+  const needsHelp = Player.stats.health < 45 || state.downed;
+  if (vehicle.state === 'medical') {
+    if (vehicle.timer <= 0) {
+      Player.stats.health = Math.max(Player.stats.health, 70);
+      state.downed = false;
+      context.changeCash(-Math.min(5, context.getState().cash));
+      vehicle.state = 'return';
+      context.notify(`${vehicle.name}: medical complete. Back into traffic.`);
+    }
+    return;
+  }
+  if (needsHelp) {
+    vehicle.state = 'responding';
+    if (moveToward(vehicle, Player, vehicle.speed, dt) || distance(vehicle, Player) < 34) {
+      vehicle.state = 'medical';
+      vehicle.timer = vehicle.type === 'fire' ? 1.8 : 3;
+      context.notify(`${vehicle.name} is providing fictional roadside assistance.`);
+    }
+    return;
+  }
+  if (vehicle.type === 'fire' && vehicle.timer <= 0) {
+    vehicle.state = 'jackknife';
+    vehicle.timer = 2.2;
+    context.notify('FIRE TRUCK JACKKNIFED ACROSS TRAFFIC. It returns to base theatrically.');
+  }
+  if (vehicle.state === 'jackknife') {
+    vehicle.angle = Math.PI / 2;
+    return;
+  }
+  vehicle.angle = 0;
+  if (moveToward(vehicle, vehicle.base, vehicle.speed * 0.85, dt)) {
+    vehicle.base = { x: vehicle.base.x + (vehicle.base.x < Map.width / 2 ? Map.width * 0.65 : -Map.width * 0.65), y: vehicle.base.y };
+    if (vehicle.type === 'fire') vehicle.timer = 8;
+  }
+}
+
+function updateCityTruck(vehicle, dt, state) {
+  patrol(vehicle, dt, 0.55);
+  const inventory = context.getState().inventory;
+  if (distance(vehicle, Player) < 28 && state.merchCooldown <= 0) {
+    const item = ['phone', 'soup', 'ditch_share'].find(id => inventory[id] > 0);
+    if (item) {
+      inventory[item] -= 1;
+      state.merchCooldown = 15;
+      context.notify(`${vehicle.name} confiscated one ${item.replaceAll('_', ' ')}. Municipal convenience.`);
+      AudioSFX.play('warning');
+    }
+  }
+}
+
+function patrol(vehicle, dt, scale) {
+  vehicle.x += vehicle.direction * vehicle.speed * scale * dt;
+  if (vehicle.x > Map.width - 100) vehicle.direction = -1;
+  if (vehicle.x < 100) vehicle.direction = 1;
+  if (Math.abs(vehicle.x - Map.crossStreets[4].centerX) < 8) vehicle.y += 35;
+  vehicle.y = Math.max(40, Math.min(Map.height - 40, vehicle.y));
+}
+
+function updatePeople(dt, state) {
+  for (const person of people) {
+    person.phase += dt;
+    person.offerCooldown = Math.max(0, person.offerCooldown - dt);
+    if (person.role === 'vendor' && !person.offer && person.offerCooldown <= 0 && distance(person, Player) < 180) {
+      const offerType = vendorSequence++ % 4;
+      person.offer = [
+        { id: 'bicycle', price: 20, label: 'slightly theoretical bicycle' },
+        { id: 'phone', price: 6, label: 'phone with one owner and twelve cousins' },
+        { id: 'soup', price: 4, label: 'artisanal emergency soup' },
+        { id: 'collectible', price: 9, label: 'rare municipal bottle cap' },
+      ][offerType];
+    }
+    if (person.role === 'vendor' && person.offer && distance(person, Player) > 35 && distance(person, Player) < 220) {
+      moveToward(person, Player, person.speed * 1.5, dt);
+    } else if (person.role !== 'pig-cop' && Math.sin(person.phase * 0.35 + person.direction) > 0.4) {
+      const next = { x: person.x + Math.cos(person.direction) * person.speed * dt, y: person.y + Math.sin(person.direction) * person.speed * dt };
+      if (walkable(next.x, next.y) && distance(next, { x: person.homeX, y: person.homeY }) < 90) {
+        person.x = next.x;
+        person.y = next.y;
+      } else {
+        person.direction += Math.PI * 0.65;
+      }
+    }
+  }
+}
+
+function nearestTarget() {
+  const targets = [];
+  for (const person of people) targets.push({ type: 'person', ref: person, distance: distance(Player, person) });
+  for (const place of Map.places) targets.push({ type: 'place', ref: place, distance: distance(Player, place) });
+  return targets.filter(target => target.distance <= 70).sort((a, b) => a.distance - b.distance)[0] || null;
+}
+
+function prompt(target) {
+  if (target.type === 'person') {
+    return target.ref.offer ? `E buy ${target.ref.offer.label} ($${target.ref.offer.price})` : `E talk to ${target.ref.name}`;
+  }
+  const status = businessStatus(target.ref);
+  return `${status.open ? 'E enter' : 'CLOSED'} ${target.ref.name} · ${status.text}`;
+}
+
+function interact(target) {
+  if (target.type === 'person') return interactPerson(target.ref);
+  return interactPlace(target.ref);
+}
+
+function interactPerson(person) {
+  if (person.offer) {
+    const offer = person.offer;
+    if (context.getState().cash < offer.price) {
+      context.showDialogue(person.name, `You need $${offer.price}. Come back when your portfolio is less embarrassing.`, null, 1);
+      return;
+    }
+    context.changeCash(-offer.price);
+    if (offer.id === 'bicycle') {
+      const ride = { id: `vendor-bike-${vendorSequence}`, name: 'Vendor bicycle', speed: 76, color: '#ff941f', x: person.x + 20, y: person.y + 10 };
+      rides.push(ride);
+      context.getState().inventory.vendor_bike = (context.getState().inventory.vendor_bike || 0) + 1;
+    } else if (offer.id === 'collectible') {
+      context.getState().inventory.collectible = (context.getState().inventory.collectible || 0) + 1;
+    } else {
+      context.getState().inventory[offer.id] = (context.getState().inventory[offer.id] || 0) + 1;
+    }
+    person.offer = null;
+    person.offerCooldown = 28;
+    AudioSFX.play('cash');
+    context.showDialogue(person.name, 'Pleasure doing allegedly legitimate business with you.', null, 1);
+    return;
+  }
+  const line = person.role === 'pig-cop'
+    ? '7 UP! Check yo Sprite! Fishnets are regulation. Goop Badger is off-duty.'
+    : person.role === 'sex-worker'
+      ? 'Adults only, safe commerce, no free advice. Mira still owes me forty dollars.'
+      : AMBIENT[Math.floor(context.getState().time / 4 + person.phase) % AMBIENT.length];
+  context.showDialogue(person.name, line, null, 1);
+}
+
+function businessStatus(place) {
+  const decimal = clock.hour + clock.minute / 60;
+  const hours = place.hours;
+  if (hours === '24/7') return { open: true, text: '24/7 listed hours' };
+  const defaultRange = place.kind === 'pharmacy' ? [9, 18] : (place.kind === 'convenience' ? [8, 23] : [10, 23]);
+  const match = String(hours || '').match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+  let start = defaultRange[0];
+  let end = defaultRange[1];
+  if (match) {
+    start = Number(match[1]) + Number(match[2]) / 60;
+    end = Number(match[3]) + Number(match[4]) / 60;
+  }
+  const open = end >= start ? decimal >= start && decimal < end : decimal >= start || decimal < end;
+  return { open, text: hours ? `listed ${hours}` : `typical ${start}:00–${end}:00` };
+}
+
+function interactPlace(place) {
+  const status = businessStatus(place);
+  if (!status.open) {
+    context.showDialogue(place.name.toUpperCase(), `Closed. ${status.text}. The rain remains open.`, null, 1);
+    return;
+  }
+  if (place.kind === 'pharmacy') {
+    if (context.getState().cash < 5) {
+      context.notify('Fictional recovery costs $5. No medical advice is being sold.');
+      return;
+    }
+    context.changeCash(-5);
+    Player.stats.health = Math.min(100, Player.stats.health + 25);
+    context.getState().slow = 0;
+    AudioSFX.play('success');
+    context.showDialogue('PHARMACY', 'Fictional recovery +25 HP. For actual emergencies, use actual emergency services.', null, 1);
+    return;
+  }
+  if (place.kind === 'convenience') {
+    const state = context.getState();
+    if (state.inventory.phone > 0) {
+      state.inventory.phone -= 1;
+      context.changeCash(10);
+      context.showDialogue(place.name.toUpperCase(), 'Phone for $10. No receipt, no questions, no warranty.', null, 1);
+      AudioSFX.play('cash');
+    } else if (state.cash >= 3) {
+      context.changeCash(-3);
+      state.inventory.soup += 1;
+      context.showDialogue(place.name.toUpperCase(), 'Soup for $3. Real business hours, fictional accounting.', null, 1);
+      AudioSFX.play('cash');
+    } else {
+      context.showDialogue(place.name.toUpperCase(), 'You need $3. The register is not a charity.', null, 1);
+    }
+    return;
+  }
+  context.showDialogue(place.name.toUpperCase(), `${place.address}. ${place.legacy ? 'Fictional legacy placement; current address unverified.' : 'OpenStreetMap-listed location.'}`, null, 1);
+}
+
+function vehicleName(type) {
+  return ({ cybertruck: 'Tesla Cybertruck', ups: 'UPS', fedex: 'FedEx', pedicab: 'MOTUS pedicab', amazon: 'Amazon truck', 'canada-post': 'Canada Post', transport: 'Transport truck', 'creepy-van': 'Creepy white van', 'spray-box': 'Spray-paint box truck', taxi: 'Yellow-orange-black cab' })[type] || 'Car';
+}
+
+function draw(ctx, state) {
+  for (const ride of rides) {
+    if (state.mounted && state.ride === ride) continue;
+    drawRide(ctx, ride);
+  }
+  for (const vehicle of traffic) if (vehicle.active) drawTraffic(ctx, vehicle);
+  for (const vehicle of serviceVehicles) drawService(ctx, vehicle);
+  for (const person of people) drawPerson(ctx, person);
+}
+
+function drawRide(ctx, ride) {
+  ctx.strokeStyle = ride.color;
+  ctx.lineWidth = 3;
+  if (ride.id.includes('wheelchair') || ride.id.includes('scooter')) {
+    ctx.strokeRect(ride.x - 12, ride.y - 2, 24, 12);
+    ctx.beginPath();
+    ctx.arc(ride.x - 8, ride.y + 11, 5, 0, Math.PI * 2);
+    ctx.arc(ride.x + 8, ride.y + 11, 5, 0, Math.PI * 2);
+    ctx.stroke();
+  } else if (ride.id.includes('skate') || ride.id === 'rollerblades' || ride.id === 'crutches') {
+    ctx.beginPath();
+    ctx.moveTo(ride.x - 14, ride.y + 8);
+    ctx.lineTo(ride.x + 14, ride.y + 3);
+    ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.arc(ride.x - 10, ride.y + 8, 7, 0, Math.PI * 2);
+    ctx.arc(ride.x + 10, ride.y + 8, 7, 0, Math.PI * 2);
+    ctx.moveTo(ride.x - 10, ride.y + 8);
+    ctx.lineTo(ride.x, ride.y - 3);
+    ctx.lineTo(ride.x + 10, ride.y + 8);
+    ctx.lineTo(ride.x - 10, ride.y + 8);
+    ctx.stroke();
+  }
+  label(ctx, ride.name.toUpperCase(), ride.x, ride.y - 12, ride.color);
+}
+
+function drawTraffic(ctx, vehicle) {
+  const x = vehicle.x;
+  const y = vehicle.y;
+  const type = vehicle.type;
+  const long = ['transport', 'amazon', 'canada-post', 'ups', 'fedex', 'spray-box'].includes(type);
+  const width = long ? 52 : (type === 'cybertruck' ? 38 : 30);
+  const height = long ? 22 : 18;
+  const colors = { car: '#596773', taxi: '#ff941f', cybertruck: '#aeb6b3', ups: '#5c3a24', fedex: '#35145d', pedicab: '#f5e84a', amazon: '#23364a', 'canada-post': '#df3b35', transport: '#77717b', 'creepy-van': '#f1f0d8', 'spray-box': '#e927a9' };
+  ctx.fillStyle = colors[type] || '#596773';
+  if (type === 'cybertruck') {
+    ctx.beginPath();
+    ctx.moveTo(x - 20, y + 8);
+    ctx.lineTo(x - 14, y - 9);
+    ctx.lineTo(x + 8, y - 13);
+    ctx.lineTo(x + 20, y - 2);
+    ctx.lineTo(x + 17, y + 9);
+    ctx.closePath();
+    ctx.fill();
+  } else {
+    ctx.fillRect(x - width / 2, y - height / 2, width, height);
+  }
+  ctx.fillStyle = '#171426';
+  ctx.fillRect(x - width / 2 + 4, y - 3, width - 8, 5);
+  if (type === 'taxi' || type === 'pedicab') {
+    ctx.fillStyle = type === 'taxi' ? '#171426' : '#f1f0d8';
+    for (let index = -2; index <= 2; index += 1) ctx.fillRect(x + index * 7 - 2, y + 5, 4, 4);
+  }
+  if (type === 'pedicab') {
+    ctx.strokeStyle = '#f5e84a';
+    ctx.beginPath();
+    ctx.arc(x - 15, y + 12, 5, 0, Math.PI * 2);
+    ctx.arc(x + 15, y + 12, 5, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  if (long || type !== 'car') label(ctx, type === 'pedicab' ? 'MOTUS' : vehicleName(type).toUpperCase(), x, y - 17, vehicle.state === 'telegraph' ? '#f5e84a' : '#f1f0d8');
+}
+
+function drawService(ctx, vehicle) {
+  const x = vehicle.x;
+  const y = vehicle.y;
+  const color = { police: '#35145d', ambulance: '#f1f0d8', fire: '#df6b5f', garbage: '#52634b', engineering: '#f1f0d8', sweeper: '#f5e84a' }[vehicle.type];
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(vehicle.angle || 0);
+  ctx.fillStyle = color;
+  ctx.fillRect(-27, -10, 54, 20);
+  ctx.fillStyle = vehicle.type === 'ambulance' ? '#df3b35' : '#171426';
+  ctx.fillRect(-19, -6, 20, 8);
+  if (vehicle.type === 'police') {
+    ctx.fillStyle = '#e6ad67';
+    ctx.fillRect(9, -14, 13, 10);
+    ctx.fillStyle = '#e927a9';
+    ctx.fillRect(11, -9, 3, 14);
+    ctx.fillRect(17, -9, 3, 14);
+    ctx.fillStyle = '#f1f0d8';
+    ctx.fillRect(11, -2, 3, 2);
+    ctx.fillRect(17, 1, 3, 2);
+  }
+  if (vehicle.type === 'fire') {
+    ctx.strokeStyle = '#f1f0d8';
+    ctx.beginPath();
+    ctx.moveTo(-20, -13);
+    ctx.lineTo(20, -13);
+    ctx.stroke();
+  }
+  ctx.restore();
+  label(ctx, vehicle.name, x, y - 22, vehicle.state === 'observe' ? '#f5e84a' : '#f1f0d8');
+}
+
+function drawPerson(ctx, person) {
+  const sitting = person.role === 'neighbor';
+  ctx.fillStyle = person.color;
+  ctx.fillRect(person.x - 5, person.y - (sitting ? 2 : 7), 10, sitting ? 9 : 15);
+  ctx.fillStyle = '#d9a066';
+  ctx.fillRect(person.x - 4, person.y - (sitting ? 9 : 16), 8, 7);
+  if (person.role === 'pig-cop') {
+    ctx.fillStyle = '#e6ad67';
+    ctx.fillRect(person.x - 5, person.y - 18, 10, 8);
+    ctx.fillStyle = '#e927a9';
+    ctx.fillRect(person.x - 4, person.y - 6, 3, 13);
+    ctx.fillRect(person.x + 2, person.y - 6, 3, 13);
+  }
+  if (person.role === 'vendor' && person.offer) label(ctx, `$${person.offer.price}`, person.x, person.y - 26, '#f5e84a');
+}
+
+function label(ctx, text, x, y, color) {
+  ctx.font = 'bold 9px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
+function drawOverlay(ctx) {
+  const x = ctx.canvas.width - 310;
+  ctx.fillStyle = 'rgba(15,15,29,0.86)';
+  ctx.fillRect(x, 204, 298, 62);
+  ctx.strokeStyle = '#52634b';
+  ctx.strokeRect(x + 1, 205, 296, 60);
+  ctx.textAlign = 'left';
+  ctx.font = 'bold 11px monospace';
+  ctx.fillStyle = '#e0f780';
+  ctx.fillText(`${clock.text} · ${weather.mode}`, x + 10, 224);
+  ctx.fillStyle = '#aeb6b3';
+  const temperature = weather.temperature === null ? 'offline rain model' : `${weather.temperature}°C · wind ${weather.wind} km/h`;
+  ctx.fillText(temperature, x + 10, 242);
+  ctx.fillText(`${clock.rush ? 'RUSH HOUR' : 'NORMAL FLOW'} · modeled traffic`, x + 10, 258);
+}
+
+function getDebug() {
+  return { rides, serviceVehicles, traffic, people, weather, clock };
+}
+
+export const Entities = { init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug };

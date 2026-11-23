@@ -41,3 +41,24 @@ SAPI voice clips, expanded map) has not arrived — the
 `skidz-v1-itch.zip` uploaded earlier was an empty 22-byte archive.
 When it lands, it merges over this baseline; this baseline stays in git
 history either way.
+
+## V1 import (U-002b, 2026-11-23)
+
+Source: Drive file `east-van-web.zip` (32,736,479 B, uploaded
+2026-11-23T02:31:33Z) — the full east-van-web folder from the E14.
+2,853 zip entries; 749 Edge QA-profile files (.edge-v1-demo/,
+data/secret/.qa-edge/) excluded as browser junk; 2,104 files kept,
+merged over the jam baseline above (baseline preserved in git at
+d94f986). V1 modules present with real code: v1.js (24,438 B),
+v1-entities.js (27,628 B), v1-secret.js (17,197 B), v1-economy.js,
+v1-merch.js, v1-sros.js, v1-native-block.js, v1-spray.js,
+v1-data-registry.js, v1-test.js; DTES data as JSON (dtes-buildings,
+dtes-pois, dtes-landmarks, dtes-alleys); 88 audio files under
+assets/audio/; sw.js + manifest.webmanifest (PWA); serve.ps1.
+
+DEFECT FOUND ON IMPORT: `js/dtes-places.js` is truncated in the
+source — its entire content is `export const DTES_DATA = ;`, a
+syntax error, and `js/map.js` imports DTES_DATA from it. The same
+data exists as the dtes-*.json files, so the module can be
+regenerated. Logged as factory unit U-007; the import is faithful
+(the defect is Kimi's, not introduced here).

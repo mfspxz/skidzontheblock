@@ -1,10 +1,12 @@
-// Boots the game loop and owns the game state machine.
+// Boots the V1 game loop and owns the game state machine.
 
 import { CONFIG } from './config.js';
 import { Input } from './input.js';
 import { Map } from './map.js';
 import { Player } from './player.js';
 import { UI } from './ui.js';
+import { AudioSFX } from './audio.js';
+import { V1 } from './v1.js';
 
 const FIXED_DT = 1 / 60;
 const MAX_FRAME_DELTA = 0.05;
@@ -15,11 +17,13 @@ const game = {
   day: 1,
   hour: CONFIG.DAY.startHour,
   player: Player,
+  paused: false,
   journal: {
     legit: [],
     burns: [],
   },
 };
+window.__eastVanGame = game;
 
 let canvas;
 let ctx;
@@ -33,7 +37,7 @@ function setState(state) {
 }
 
 function update(dt) {
-  const actionPressed = Input.isPressed('action');
+  const actionPressed = game.state === 'play' ? false : Input.isPressed('action');
   const actionStarted = actionPressed && !actionHeld;
   actionHeld = actionPressed;
 
@@ -47,16 +51,22 @@ function update(dt) {
     }
   }
 
-  if (game.state !== 'play') {
-    return;
-  }
+  if (game.state !== 'play') return;
 
+  if (Input.isPressed('pause')) V1.togglePause(game);
+  if (Input.isPressed('mute')) {
+    const muted = AudioSFX.toggleMute();
+    UI.showPrompt(muted ? 'Sound muted' : 'Sound enabled');
+  }
+  UI.update(dt, game);
+  if (game.paused) return;
+
+  V1.beforeUpdate(dt, game);
   Player.update(dt);
-  Map.update?.(dt, Player);
+  Map.update?.(dt, Player, game.hour);
+  V1.update(dt, game);
 
-  if (Player.stats.health <= 0) {
-    setState('dead');
-  }
+  if (Player.stats.health <= 0) setState('dead');
 }
 
 function draw() {
@@ -64,14 +74,14 @@ function draw() {
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   Map.draw(ctx, camera);
+  V1.draw(ctx, camera);
   Player.draw(ctx, camera);
   UI.setHUD(game);
+  V1.drawOverlay(ctx);
 }
 
 function frame(time) {
-  if (previousTime === null) {
-    previousTime = time;
-  }
+  if (previousTime === null) previousTime = time;
 
   const frameDelta = Math.min((time - previousTime) / 1000, MAX_FRAME_DELTA);
   previousTime = time;
@@ -92,9 +102,16 @@ function boot() {
   canvas.height = 540;
   ctx = canvas.getContext('2d');
 
+  V1.init(game);
   UI.showMenu(game.state);
   UI.setHUD(game);
+  document.body.dataset.gameReady = 'true';
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('demo')) V1.demo(game, params.get('demo') || 'mira');
   requestAnimationFrame(frame);
+  if (params.has('v1test')) {
+    import('./v1-test.js').then(({ runV1Tests }) => runV1Tests(game));
+  }
 }
 
 boot();

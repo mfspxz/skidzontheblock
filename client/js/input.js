@@ -31,10 +31,16 @@ const ACTION_KEYS = {
   J: 'journal',
   KeyM: 'mute',
   m: 'mute',
-  M: 'mute'
+  M: 'mute',
+  ShiftLeft: 'sprint',
+  ShiftRight: 'sprint',
+  Escape: 'pause',
+  KeyG: 'spray',
+  KeyC: 'color',
+  Enter: 'finish'
 };
 
-const ACTION_NAMES = ['interact', 'action', 'journal', 'mute'];
+const ACTION_NAMES = ['interact', 'action', 'journal', 'mute', 'sprint', 'pause', 'spray', 'color', 'finish'];
 const JOYSTICK_DEADZONE = 0.15;
 const movementKeys = new Set();
 const actionSources = new Map(ACTION_NAMES.map(name => [name, new Set()]));
@@ -206,6 +212,10 @@ function isPressed(name) {
   return true;
 }
 
+function isDown(name) {
+  return (actionSources.get(name)?.size || 0) > 0;
+}
+
 function getHoldTime() {
   return actionHeldSince === null ? 0 : Math.max(0, (now() - actionHeldSince) / 1000);
 }
@@ -262,6 +272,6 @@ for (const button of document.querySelectorAll('[data-action]')) {
   });
 }
 
-const Input = { getMoveVector, isPressed, getHoldTime };
+const Input = { getMoveVector, isPressed, isDown, getHoldTime };
 
 export { Input };

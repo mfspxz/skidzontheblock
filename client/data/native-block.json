@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "native-block",
+  "source": {
+    "status": "original-fiction-on-modeled-map",
+    "label": "Fictional characters and storefront overlays; street anchors use the existing modeled map.",
+    "representation": "Jules and Dani are original Indigenous small-business characters. They are not claims about, or depictions of, real people or businesses. No nation, ceremony, regalia, dialect, or cultural imagery is invented for them.",
+    "commerce": "All products and prices are fictional. Tobacco has no real brand, use animation, or consumption mechanic. Pharmacy recovery is a game mechanic, not medical advice.",
+    "population": "Four fixed named characters only; this module never generates ambient crowds."
+  },
+  "interactionRange": 72,
+  "places": [
+    {
+      "id": "nw-pharmacy",
+      "name": "NW Corner Pharmacy",
+      "kind": "pharmacy",
+      "anchor": { "street": "Hastings Street", "crossStreet": "Cambie Street" },
+      "offset": { "x": -120, "y": -62 },
+      "hours": "09:00-18:00",
+      "color": "#28d6dc",
+      "service": { "price": 5, "healing": 25 }
+    },
+    {
+      "id": "north-smoke",
+      "name": "North Smoke Counter",
+      "kind": "smoke-shop",
+      "anchor": { "street": "Cordova Street", "crossStreet": "Carrall Street" },
+      "offset": { "x": 82, "y": -58 },
+      "hours": "10:00-20:00",
+      "color": "#ff941f"
+    },
+    {
+      "id": "east-smoke",
+      "name": "East Smoke Counter",
+      "kind": "smoke-shop",
+      "anchor": { "street": "Hastings Street", "crossStreet": "Gore Avenue" },
+      "offset": { "x": 96, "y": -64 },
+      "hours": "10:00-20:00",
+      "color": "#e927a9"
+    },
+    {
+      "id": "nw-vendor-stall",
+      "name": "NW Soup and Sundries",
+      "kind": "market-stall",
+      "anchor": { "street": "Cordova Street", "crossStreet": "Cambie Street" },
+      "offset": { "x": -92, "y": -58 },
+      "hours": "08:00-22:00",
+      "color": "#f5e84a"
+    }
+  ],
+  "people": [
+    {
+      "id": "jules-north-smoke",
+      "name": "Jules",
+      "role": "smoke-vendor",
+      "placeId": "north-smoke",
+      "district": "north",
+      "identity": "Indigenous",
+      "fictional": true,
+      "offset": { "x": 0, "y": 22 },
+      "color": "#ff941f",
+      "offer": { "item": "tobacco", "label": "fictional unbranded tobacco (19+)", "price": 12 },
+      "lines": [
+        "Wet one out there. Take your time; the awning is doing its best.",
+        "The north counter is open. Receipts are real; the inventory is fictional.",
+        "No rush. I am restocking and listening to the rain."
+      ]
+    },
+    {
+      "id": "dani-east-smoke",
+      "name": "Dani",
+      "role": "smoke-vendor",
+      "placeId": "east-smoke",
+      "district": "east",
+      "identity": "Indigenous",
+      "fictional": true,
+      "offset": { "x": 0, "y": 22 },
+      "color": "#e927a9",
+      "offer": { "item": "tobacco", "label": "fictional unbranded tobacco (19+)", "price": 12 },
+      "lines": [
+        "Afternoon. The east counter is open if you need something.",
+        "I keep the shelves stocked and the bookkeeping gloriously ordinary.",
+        "Watch the curb by Gore. It has personally offended my delivery cart."
+      ]
+    },
+    {
+      "id": "avery-nw-vendor",
+      "name": "Avery",
+      "role": "vendor",
+      "placeId": "nw-vendor-stall",
+      "district": "northwest",
+      "fictional": true,
+      "offset": { "x": 0, "y": 20 },
+      "color": "#f5e84a",
+      "offer": { "item": "soup", "label": "hot fictional soup", "price": 3 },
+      "lines": [
+        "Soup is three dollars. The lid is included at no extra charge.",
+        "The pharmacy is just northeast if you need their game recovery service."
+      ]
+    },
+    {
+      "id": "morgan-nw-pharmacist",
+      "name": "Morgan",
+      "role": "pharmacist",
+      "placeId": "nw-pharmacy",
+      "district": "northwest",
+      "fictional": true,
+      "offset": { "x": 24, "y": 22 },
+      "color": "#28d6dc",
+      "lines": [
+        "This counter restores game health. Real health concerns need a real clinician.",
+        "The listed hours are nine to six. The rain keeps its own schedule."
+      ]
+    }
+  ]
+}

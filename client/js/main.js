@@ -12,8 +12,33 @@ import { Rag } from './rag.js';
 import { createRecorder, createReplayStore, defaultStorage } from './replay.js';
 import {
   createAccount, loadAccount, saveAccount, createStainStore,
-  applyDeath, stainPlayback, ghostSkin, drawGhost,
+  applyDeath, stainPlayback, ghostSkin, drawGhost, mergeStains,
 } from './stain.js';
+import { createGovernor } from './systems/governor.js';
+import { statusOf } from './systems/character.js';
+import { createSyncClient, loadOrCreateIdentity, fetchTransport } from './systems/sync.js';
+import { saveSlot, loadSlot } from './systems/save.js';
+import { createDayCycle } from './systems/day.js';
+import {
+  createSurvival, updateSurvival, restedness, drainEvents,
+} from './survival.js';
+import {
+  dealNight, simulateNight, createSpotRegistry, createSpot,
+  placementFor, createSleeperStore, beginSleep, drawSleeper, createSeededRng,
+} from './sleep.js';
+import { createDawnLedger, settlementHeadline } from './dawn.js';
+import { createPieceStore, createBuffCrewStore, runDawnBuff } from './buff.js';
+import { createDepotLedger } from './depot.js';
+import { createJobSystem, createStreetGraph } from './jobs.js';
+import { transitionFromReceipt } from './systems/adapter.js';
+import { gameBus, BUS_EVENTS } from './systems/bus.js';
+import { createZoneStatusFeed } from './v1-corners.js';
+import { createHauntingClient } from './systems/haunting.js';
+import {
+  PLAYER_STATE_KEY, loadPlayerState, savePlayerState,
+  snapshotPlayerState, applyPlayerState,
+} from './player.js';
+import * as Manuals from './systems/manuals.js';
 
 const FIXED_DT = 1 / 60;
 const MAX_FRAME_DELTA = 0.05;
@@ -38,6 +63,8 @@ let previousTime = null;
 let accumulator = 0;
 let actionHeld = false;
 let prevHealth = null;
+let prevPlayerX = null;
+let prevPlayerY = null;
 
 // --- WO-010 haunting integration (Lane C modules, coordinator wiring) ---
 // The baseline has one map; stains live in a single zone until zones land.
@@ -56,6 +83,83 @@ let stainVisuals = [];
 game.account = account;
 game.stainStore = stainStore;
 game.onDeath = handleDeath;
+
+// --- INTEGRATION (coordinator's pass, Stream 1) -------------------
+// The modules below were proven in composition by the WO-011
+// full-life harness (46/46) and its live twin (119/119). This
+// block wires the shipped loop to them. Receipt:
+// receipts/INTEGRATION-S1.md.
+
+// The governor (WO-005): every value-bearing change in the loop
+// is a proposed transition folded from receipt chains. Chains
+// persist in the save.js envelope and restore through the
+// governor's own audited wholesale door (restoreChains).
+const GOVERNOR_KEY = 'skidz.governor.v1';
+const governor = createGovernor();
+{
+  const savedChains = loadSlot(storage, GOVERNOR_KEY);
+  if (savedChains && savedChains.data) {
+    const restored = governor.restoreChains(savedChains.data);
+    if (!restored.ok) {
+      console.warn('Governor chain restore refused:', restored.code, restored.scope || '');
+    }
+  }
+}
+function persistGovernor() {
+  saveSlot(storage, GOVERNOR_KEY, {
+    account: governor.receipts('account'),
+    life: governor.receipts('life'),
+    archived: governor.archivedLives(),
+  });
+}
+game.governor = governor;
+
+// The canonical character facade (harness GAP-1): one object
+// every system reads. The locker lives on the ACCOUNT (spec
+// §3.7 ruling); tier is a getter over the governor's fold
+// (GAP-3 ruling — callers never hold a stale tier); cash is
+// the mortal purse in cents, filled by jobs, emptied by digs
+// and death. Rep truth is the governor's account chain
+// (GAP-4 ruling) — handleDeath mirrors it onto the stain
+// account only so stain.js's own tithe arithmetic runs on
+// the canonical number, then lands the tithe as a transition.
+const character = {
+  name: 'green',
+  alive: true,
+  cash: 0,
+  inventory: [],
+  respect: { DEALERS: 0, OUTREACH: 0, SECURITY: 0, LAW: 0 },
+  sleepSpotId: null,
+  zone: ZONE,
+  x: 0,
+  y: 0,
+  get tier() { return governor.totals().tier; },
+  get locker() { return account.locker; },
+};
+game.character = character;
+
+// The zone status feed (U-027): created here beside the
+// governor, per Lane C's wiring note. Per-step updates ride
+// in update(); the census is Stream 2's spawner bodies when
+// they land on game.npcBodies, else the feed derives from
+// governor meters + standing affinity alone (its named mode).
+const zoneFeed = createZoneStatusFeed({ governor });
+UI.setZoneFeed(zoneFeed);
+game.zoneFeed = zoneFeed;
+
+// The manuals shelf (WO-108): the in-world reader surface,
+// exposed beside the RAG's THE BOOKS (Rag.setBooks is fed the
+// governor at every dawn settlement, chunk 2).
+game.manuals = Manuals;
+game.manualShelf = Manuals.sections('part-v').length
+  ? Manuals.sections('part-v')
+  : Manuals.sections();
+
+game.integration = {
+  sync: 'booting',
+  divergence: null,
+  haunting: 'booting',
+};
 
 function refreshStainVisuals() {
   stainVisuals = stainStore.list(ZONE)
@@ -135,6 +239,15 @@ function update(dt) {
     mx: mv.x, my: mv.y, act: Input.isDown('action') ? 1 : 0,
     x: Player.x, y: Player.y, f: Player.facing,
   });
+  // U-021 MOVEMENT emission, beside the recorder (its receipt's
+  // named site): position changed this step -> the bus hears it.
+  if (Player.x !== prevPlayerX || Player.y !== prevPlayerY) {
+    gameBus.emit(BUS_EVENTS.MOVEMENT, {
+      x: Player.x, y: Player.y, facing: Player.facing, vx: mv.x, vy: mv.y,
+    });
+  }
+  prevPlayerX = Player.x;
+  prevPlayerY = Player.y;
   V1.update(dt, game);
   for (const visual of stainVisuals) {
     if (visual.player.ended) visual.player.restart();
@@ -202,6 +315,9 @@ function frame(time) {
 
   while (accumulator >= FIXED_DT) {
     update(FIXED_DT);
+    // U-021 TIME_TICK emission: one per fixed step, emitted in
+    // frame() so subscribers see a uniform tick across states.
+    gameBus.emit(BUS_EVENTS.TIME_TICK, { dt: FIXED_DT, hour: game.hour });
     accumulator -= FIXED_DT;
   }
 
@@ -217,6 +333,15 @@ function boot() {
 
   V1.init(game);
   Rag.init(game);
+  // U-022: a saved player state resumes where it was left.
+  const savedPlayer = loadPlayerState(storage);
+  if (savedPlayer) applyPlayerState(savedPlayer.state, Player);
+  // U-018: register the service worker — the offline shell is
+  // inert without this call. Guarded: no SW surface, no call.
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js', { type: 'module' })
+      .catch((err) => console.warn('Service worker registration failed:', err));
+  }
   refreshStainVisuals();
   UI.showMenu(game.state);
   UI.setHUD(game);

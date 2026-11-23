@@ -308,6 +308,7 @@ const SUITES = [
   'wo107_cognition_test.mjs',
   'wo201_store_test.mjs',
   'wo202_cosmetics_test.mjs',
+  'wo203_episodes_test.mjs',
   'wo_x04_a11y_test.mjs',
   'zone_encounters_test.mjs',
   'zone_status_test.mjs',

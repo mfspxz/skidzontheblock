@@ -303,3 +303,33 @@ U-002 lands and the tree is worth mirroring.
   - Lane B Wave 2 DISPATCHED: WO-004 wiring into
     v1-entities.js → WO-011 readiness (offline audit +
     versioned save wrapper).
+  - WO-007 JOBS v1 DONE 2026-11-23 (Lane C) —
+    client/js/jobs.js: errand board (T0), trike shifts
+    (T1), depot runs on a street graph (Dijkstra, no
+    teleports); completions emit governor transitions in
+    the WO-005 shape; depot payout = marked placeholder
+    binding for U-016, computed in BASIS POINTS (float
+    math fails the locked vectors: 600 × 0.69 = 413.999…;
+    integer passes all four: 1000¢→690/210/100,
+    333¢→229/69/35, 600¢→414/126/60, 10000¢→6900/2100/
+    1000). tools/jobs_test.mjs 46/46. Commit 224ab36.
+    Receipt: receipts/WO-007-laneC.md.
+  - U-017 CREDITS ALLEY + DIALS DOOR DONE 2026-11-23
+    (Lane C) — client/js/credits.js: the wall carries all
+    seven organelle modules with their proof-ledger
+    manifest sha256 (test cross-checks wall hash ==
+    manifest == file on disk, parsed live); the dials
+    door aggregates the five dial registries, FNV-sealed
+    postings, repost 30 in-game minutes after any dial
+    change. tools/credits_test.mjs 40/40. Commit 119ef0b.
+  - Coordinator owner-verified 2026-11-23: jobs 46/46,
+    credits 40/40, boot OK.
+  - DOCTRINE VIOLATION caught in WO-007 (shipped hours
+    before the doctrine landed): trike tips are a flat
+    roll — fareTipChance 0.25, jobs.js:303. TIP FIX
+    dispatched as Lane C Wave 4 Unit 1: tips become a
+    deterministic function of ride quality (time vs par,
+    hits, path efficiency), itemized on the fare receipt.
+  - Lane C Wave 4 DISPATCHED: TIP FIX (jobs.js) → U-015
+    diegetic exchange (NPC token budgets + scripted
+    fallback, new client/js/npc-exchange.js).

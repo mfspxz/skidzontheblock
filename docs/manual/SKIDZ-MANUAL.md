@@ -682,6 +682,28 @@ snapshot is regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v2.2 (Lane D, Wave 13, 2026-11-23): fresh
+census at commit 82f5db1 — 93 committed receipts, every
+one accounted for: the 88 of the v2.1 census and five
+more. Lane D's MANUAL-CENSUS8 is embodied in these intro
+notes per the standing precedent, and its PHASE0-EXIT
+sheet is accounted in GAPS (a docs deliverable; the
+sheet is its own documentation, maintained on the
+sheet). The rest are folded in here: U-038's draft is
+transcribed as §THE ASK and re-cut into the shape in
+this same pass, with fact preservation checked
+programmatically (receipts/MANUAL-CENSUS9-laneD.md);
+BUNDLE-REFRESH3 rides as the §BUNDLE addendum its draft
+directed, transcribed verbatim; PERF3, which drafted no
+section, rides as a marked consolidation addendum under
+§PERFORMANCE. Lane B's diverged-chain resolution (Wave
+8, Unit 2) has still not landed as a receipt — it is
+named in GAPS as the tail again, not chased. The WO-108
+snapshot is regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -737,7 +759,8 @@ Contents of Part V:
 51. §FRIDAY NIGHT KIDS (U-033)
 52. §SPEND (SPEND)
 53. §THE BOOKS OF THE BLOCK (U-036)
-54. GAPS
+54. §THE ASK (U-038)
+55. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -2295,6 +2318,50 @@ the one part that got heavier — drawing the zone plate —
 is written down as a thing to watch, with the re-measure
 owed, not waved through.
 
+*Addendum (perf baseline v3, receipts/PERF3-laneA.md,
+Lane A; consolidation draft written by Lane D in v2.2 —
+the receipt drafted no section of its own).*
+
+**How.** The probe re-ran against the v3 bundle tree,
+same method, three runs tabled on a shared box under
+load ~23 — more than double v2's ~9–10, stated in the
+receipt. Whole frame best 1.820 ms — 11% of the 16.7 ms
+budget, better than v2's best (2.843) — and nothing
+over budget in any run, including the load-polluted
+first run (10.905 ms whole frame, 65% of budget; its
+7.463 ms residual is the scheduler's wait, not the
+systems' cost — the direct timings totalled 3.443 ms).
+The receipt claims no trend from the whole-frame number
+at this load; the per-system timings are the
+comparison, and they say the tree did not get slower —
+map.draw's best (1.609) beats every v2 run, its worst
+(4.014) is a load observation still 1.5× under its
+6.00 ms budget, and its share is unchanged at 87–99%
+of the measured sum. ui.draw is back inside v2's
+observed band in two runs (0.026 / 0.031) with the same
+one-off spike pattern in the third (0.375), its worst
+still 5× under its 2.00 ms budget; the watch stands
+until the zone plate reads the live feed.
+
+**Why.** The baseline is only worth keeping if it
+keeps being re-taken against the tree that ships, and
+reported with its weather attached — the load-polluted
+run is printed, not buried. What did not change is
+stated as plainly: this is still boot/menu state by
+construction, the Phase 1 systems are still not in the
+frame loop, and the play-state run is still the
+integration pass's debt — restated in the receipt, not
+reached for.
+
+**ELI25.** The game timed itself again on a busier
+computer and spent about a ninth of its allowance on
+its best run, with nothing over budget even when the
+machine made it wait. The map still does nearly all
+the drawing work. The honest footnote stands: this is
+the game idling at its menu, not playing — the playing
+measurement is still owed by the pass that wires the
+new systems in.
+
 ## §ADAPTER — one shape for every transition
 
 *Source: receipts/GAP-FIXES-laneB.md (GAP-FIXES, Lane B).
@@ -2542,6 +2609,27 @@ a bundle that lags the tree ships yesterday's game to
 exactly the players with no network to fix it. ELI25:
 the lifeboat gets the same cargo as the ship, checked
 crate by crate, or it isn't a lifeboat.
+
+*Addendum (bundle refresh v3,
+receipts/BUNDLE-REFRESH3-laneA.md, Lane A). Transcribed
+verbatim from that receipt's G4 draft in consolidation
+v2.2.*
+
+§BUNDLE (addendum). The offline bundle is current
+again, and it now carries a name. How: dist/ is a byte
+copy of the whole client tree, hash-verified against
+it, stamped with a build id derived from its own
+inventory hash; the bundle test proves the post-Wave-10
+game from inside the bundle — Friday's Lamplighter pair
+deals, rain at 14:00 moves the population by rule, and
+the offline chain runs labelled with the network dead.
+Why: the playtest kit judges a stranger's session
+against the current game, and a bundle without an
+identity can't be judged at all — the run sheet records
+the build id before the player sits down. ELI25: the
+lifeboat gets a hull number stamped from its own cargo
+manifest, checked crate by crate, so nobody ever tests
+last week's boat by mistake.
 
 ## §ART PASS — one palette, everywhere
 
@@ -3006,6 +3094,42 @@ and the street tax rate, written down at ten percent.
 In this chapter the tax is only written down. Nobody
 collects it yet.
 
+## §THE ASK
+
+*Source: receipts/U-038-laneC.md (U-038, Lane C).
+Transcribed from the receipt's G4 draft and re-cut
+into Law of Root shape in consolidation v2.2, with
+fact preservation checked against the draft (see
+receipts/MANUAL-CENSUS9-laneD.md).*
+
+**How.** A dealer quotes the ground he stands on. The
+block has a benchmark good — the bundle everyone calls
+Black Market — and its price is written in the
+registry: twelve dollars, the catalog ask, anywhere on
+open street. Stand on the blanket, though, and the
+blanket's own terms take a quarter off: nine dollars.
+The dealer standing next to you carries that number on
+him — ask him on the benches and it's twelve, walk him
+onto the blanket and it's nine, and his reasons say
+which ground priced it.
+
+**Why.** Blanket ground moves product, and everybody
+on it knows the price of the ground is in the price of
+the goods. There is no haggling roll and no hidden
+modifier: the registry is the price, the zone is the
+reason, and the number he shows you is the number that
+settles.
+
+**ELI25.** The dealer's price comes from where he's
+standing, not from a dice roll. The registry says the
+Black Market bundle costs twelve dollars on open
+street; on the blanket it's nine, because the
+blanket's terms take a quarter off. Ask the same
+dealer on the benches and he says twelve — on the
+blanket, nine — and he tells you which ground set the
+price. The number he shows you is the number that
+settles.
+
 ## GAPS
 
 Committed receipts whose units drafted no G4 manual section.
@@ -3158,19 +3282,49 @@ above.)
   WO-X02 protocol) and its receipt; the kit's state
   rides the Phase 0 exit sheet
   (docs/PHASE0-EXIT-STATUS.md), not a system section.
-- **Committed after the v2.1 census** — the v2.1
-  census was taken at commit 924ea59: 88 committed
+- **Committed after the v2.1 census** — CLOSED in
+  consolidation v2.2 (Lane D, Wave 13). The v2.1 census
+  was taken at commit 924ea59: 88 committed receipts,
+  all accounted for. MANUAL-CENSUS8 joined the embodied
+  consolidation receipts. Everything this entry named
+  that has landed is folded in: Lane C's Wave 12 Unit 2
+  (U-038 as §THE ASK, transcribed and re-cut in the
+  same pass) and Lane A's Wave 13 (BUNDLE-REFRESH3 as
+  the §BUNDLE addendum its draft directed, transcribed
+  verbatim; PERF3, which drafted no section, as a
+  marked consolidation addendum under §PERFORMANCE).
+  One receipt of the five is accounted without a
+  section: PHASE0-EXIT (Lane D, Wave 12, Unit 2)
+  drafted no G4 section — a docs deliverable whose
+  documentation is the sheet itself
+  (docs/PHASE0-EXIT-STATUS.md) and its receipt; the
+  sheet's state is maintained on the sheet, not in a
+  system section. One item this entry named has NOT
+  landed: Lane B's Wave 8 Unit 2 (diverged-chain
+  resolution) still has no committed receipt at this
+  census — its working-tree changes (the governor/sync
+  surfaces, the backend, an uncommitted
+  tools/divergence_test.mjs) stood in the tree at
+  census. It is carried into the new tail below, named
+  again, not chased.
+- **Committed after the v2.2 census** — the v2.2
+  census was taken at commit 82f5db1: 93 committed
   receipts, all accounted for. In flight at this
-  writing, receipts not yet committed: Lane B's Wave
-  8 Unit 2 (diverged-chain resolution — working-tree
-  changes in the governor/sync surfaces and the
-  backend), Lane C's Wave 12 Unit 2 (U-038 blanket
-  dynamic pricing closure) and its Wave 13 population
-  pass (queued on the principal's order — the six
-  corner zones generalized over the whole DTES), and
-  the coordinator's integration pass. Whatever else
-  lands after this census is named here so the tail
-  stays honest.
+  writing, receipts not yet committed: Lane B's Wave 8
+  Unit 2 (diverged-chain resolution — carried from the
+  v2.1 tail; working-tree changes in the governor/sync
+  surfaces and the backend, no receipt yet), Lane C's
+  Wave 13 population pass (the six corner zones
+  generalized over the whole DTES, on the principal's
+  order; uncommitted derivation work —
+  data/derived-anchors.json,
+  tools/measure-derived-frame.mjs — stood in the tree
+  at census), Lane A's Wave 14, the coordinator's
+  integration pass, and Lane D's own Wave 13 Unit 2
+  (the playtest kit's Session Zero shakedown — a
+  facilitator dry run, not the exit playtest).
+  Whatever else lands after this census is named here
+  so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -3262,10 +3416,20 @@ above.)
   The §DIALS addendum under the pointer is brought to
   its receipt's final state (33 registries, door gap
   11) — the pointer itself is untouched, as designed.)
-- **Uncommitted receipts** — none at v2.1 either: no
-  receipt files sit uncommitted in the working tree (the
-  in-flight waves named in the tail entry have not
-  written theirs yet). (At v1 this entry named
+  (v2.2 rider: §THE ASK, whose source draft carried no
+  Root markers, is re-cut at fold-in on the v2.0/v2.1
+  precedent, fact preservation checked programmatically
+  (receipts/MANUAL-CENSUS9-laneD.md). The §BUNDLE and
+  §PERFORMANCE addenda added in v2.2 ride inside
+  sections already in the shape. The standing exception
+  list is §DIALS by design, alone.)
+- **Uncommitted receipts** — none at v2.2 either: no
+  receipt files sit uncommitted in the working tree.
+  The in-flight waves named in the tail entry have
+  uncommitted code, tests and data in the tree (Lane
+  B's divergence surfaces, Lane C's population
+  derivation) but have not written their receipts yet.
+  (At v1 this entry named
   receipts/GAP-FIXES-laneB.md; it has since been committed
   and its section is §ADAPTER above.)
 

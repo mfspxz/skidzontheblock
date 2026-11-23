@@ -3,7 +3,7 @@
 //
 // Proves the in-world manual snapshot is a faithful,
 // deterministic projection of the single source
-// (docs/manual/SKIDZ-MANUAL.md, v2.1 incl. Part V):
+// (docs/manual/SKIDZ-MANUAL.md, v2.2 incl. Part V):
 //
 //  - regenerating the snapshot from the unchanged manual
 //    yields a byte-identical file — twice via the CLI and
@@ -28,6 +28,8 @@
 //    OF THE BLOCK re-cut at fold-in; §SPEND inline as
 //    drafted) carry the shape, and the §DIALS addendum
 //    stands at its receipt's final state;
+//  - the v2.2 section (§THE ASK, re-cut at fold-in)
+//    carries the shape;
 //  - the reader surface (client/js/systems/manuals.js)
 //    serves parts/sections/section/search over the
 //    snapshot and refuses unknown ids with null.
@@ -88,7 +90,7 @@ ok(!!partV, 'snapshot carries Part V');
   ok(tocStart !== -1, 'manual carries its Contents of Part V');
   const tocRegion = manualText.slice(tocStart, manualText.indexOf('\n## ', tocStart));
   const entries = [...tocRegion.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => m[1].trim());
-  ok(entries.length >= 54, `TOC lists ${entries.length} entries (54 at v2.1)`);
+  ok(entries.length >= 55, `TOC lists ${entries.length} entries (55 at v2.2)`);
   const titles = partV.sections.map(s => squash(s.title).toUpperCase());
   for (const entry of entries) {
     const name = squash(entry.replace(/\s*\(.*$/, '')).toUpperCase();
@@ -114,6 +116,10 @@ ok(!!partV, 'snapshot carries Part V');
   // v2.1 anchors: the sections the Wave 12 census folded in.
   for (const anchor of ['§FRIDAY NIGHT KIDS', '§SPEND', '§THE BOOKS OF THE BLOCK']) {
     ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v2.1 section present: ${anchor}`);
+  }
+  // v2.2 anchors: the sections the Wave 13 census folded in.
+  for (const anchor of ['§THE ASK']) {
+    ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v2.2 section present: ${anchor}`);
   }
 }
 
@@ -152,8 +158,8 @@ console.log('root layers — bold and inline forms, pointer, draft');
         `${sec.id}: no layers in source -> honest nulls in snapshot`);
     }
   }
-  ok(rootCount >= 49 && inlineCount === 13,
-    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (49 + 13 at v2.1)`);
+  ok(rootCount >= 50 && inlineCount === 13,
+    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (50 + 13 at v2.2)`);
 
   const dials = byTitle.get('§DIALS');
   ok(dials.pointer === true && dials.pointerTo === 'docs/DIAL-SHEET.md' && dials.how === null,
@@ -177,6 +183,12 @@ console.log('root layers — bold and inline forms, pointer, draft');
   const spend = partV.sections.find(s => s.title === '§SPEND' || s.title.startsWith('§SPEND — '));
   ok(!!spend && spend.shape === 'inline' && spend.how && spend.why && spend.eli25,
     '§SPEND carries its layers inline at v2.1, as drafted');
+  // v2.2: the fold-in re-cut carries the shape.
+  for (const name of ['§THE ASK']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
+      `${name} in Law of Root shape at v2.2`);
+  }
 }
 
 // ----------------------------------------------------------------

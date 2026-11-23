@@ -6,6 +6,12 @@ Where a statement is judgement rather than evidence, it is
 flagged JUDGEMENT. Nothing here reaches past what the
 receipts carry.
 
+*Updated in Lane D, Wave 13, Unit 1 (2026-11-23): element
+3 re-checked and closed at bundle v3 (bundle_test re-run
+at the update); element 11's baseline citation refreshed
+to PERF3; the ship-call list updated to match. Elements
+not re-checked keep their original at-writing labels.*
+
 ## The gate (verbatim)
 
 From docs/DEV-PLAN-WORK-ORDERS-2026-11-22.md, Phase 0:
@@ -27,7 +33,7 @@ And WO-011, the unit that carries the gate:
 |---|---|---|---|
 | 1 | Full life proven at module level | **PROVEN** | — |
 | 2 | Full life wired in the shipped client loop | **BUILT-UNWIRED** | coordinator (integration pass) |
-| 3 | Offline bundle for the current tree | **OPEN** | Lane A (refresh v3) |
+| 3 | Offline bundle for the current tree | **PROVEN** (v3; re-opens on the integrated tree) | Lane A (refresh on integration) |
 | 4 | Stranger playtest (the gate itself) | **OPEN** | principal + factory |
 | 5 | Playtest kit | **PROVEN** (ready) | — |
 | 6 | Press kit | **BUILT** (drafts) | principal publishes |
@@ -126,29 +132,46 @@ in flight at this writing. Until it lands and re-passes
 the gates in §1, the honest statement is: **the life is
 proven in composition and unwired in the shipped loop.**
 
-### 3. Offline bundle for the current tree — OPEN
+### 3. Offline bundle for the current tree — PROVEN (v3)
 
-The last verified bundle is refresh v2: dist/ reassembled
-sha256-identical to the client tree of its moment —
-1,522 files, 113,252,456 bytes — with bundle_test at
-40/40 including the offline chain composed from the
-bundle's own modules (receipts/BUNDLE-REFRESH2-laneA.md,
-commit 4e4d80e).
+Refresh v3 landed (receipts/BUNDLE-REFRESH3-laneA.md,
+commit b2f5501; this element updated in Lane D, Wave 13,
+Unit 1, 2026-11-23): dist/ reassembled from the current
+tree, inventory-verified sha256-identical to client/
+minus .sig sidecars — **1,524 content files,
+113,397,024 bytes** — and stamped with a build id
+derived from its own inventory hash:
+**skidz-bundle-v3-8ae4ec15a878**, the identifier the
+playtest run sheet requires the facilitator to record.
+The delta over v2 (1,522 files / 113,252,456 bytes) is
++2 files — the WO-106 walls and WO-107 cognition
+clients — 11 changed, 0 removed; the post-Wave-10 tree
+(zone-frame fix, the U-033/U-034/U-035 population arc,
+the U-036/U-038 economy arc, the SPEND transition, the
+manual v2.0 snapshot) is in the bundle.
 
-That moment has passed. Client-tree commits since 4e4d80e
-include the zone-frame reconciliation (4a05176), U-034,
-U-035, U-033, WO-106, WO-107, the manual v2.0/v2.1
-snapshots, SPEND, U-036 and U-038 — none of them are in
-the verified bundle. At this writing the on-disk dist/
-holds 1,526 files / 113,399,382 bytes, which matches no
-verified manifest, and tools/bundle_test.mjs sits
-modified in the working tree: refresh v3 is Lane A's
-in-flight work, not a landed state.
+tools/bundle_test.mjs stands at **51/51**: all 40 v2
+checks (offline boot from the bundle, labelled
+fallbacks, the U-025 offline chain composed from the
+bundle's own modules) plus 11 new — file presence, the
+bundled population table, and a population smoke run
+from the bundle's own npc.js and data: Friday's
+Lamplighter pair deals with its shared dialogue group,
+rain at 14:00 moves Dusty to a huddle and Tina to
+cover, and the rainy population is the dealt population
+(3 → 3, conserved). Re-run at this update (2026-11-23):
+**BUNDLE OK, 51/51**.
 
-Owner: Lane A. The playtest kit names this dependency
-explicitly (receipts/PLAYTEST-KIT-laneD.md): the run
-sheet requires recording the bundle build id actually
-used.
+Two standing caveats, both from the receipt itself.
+The bundle snapshots the tree as it stood at assembly,
+including Lane B's then-uncommitted divergence work in
+governor.js/sync.js — named in the receipt, so the
+provenance is exact. And when element 2's integration
+pass lands, the tree moves again: the gate's session
+must run on a bundle of the integrated tree, so a
+refresh on that tree is owed then. Element 3 is closed
+for the tree that exists; it re-opens by construction
+the day integration lands.
 
 ### 4. The stranger playtest — OPEN
 
@@ -163,11 +186,13 @@ governor receipts) — stands in docs/PLAYTEST-PROTOCOL.md
 SESSION-VERDICT.md.
 
 Dependencies, in order: element 2 (the wired loop),
-element 3 (the bundle of that tree), then a stranger.
-A session run against the current tree would test the
-jam-era loop, not the Phase 0 life — JUDGEMENT, stated
-as the reason this element waits on 2 and 3 rather than
-being scheduled today.
+then a stranger. Element 3 (the bundle) is closed at
+v3 for the current tree and re-opens only as a refresh
+on the integrated tree. A session run against the
+current bundle would test the current, still-unwired
+loop, not the Phase 0 life — JUDGEMENT, stated as the
+reason this element waits on 2 rather than being
+scheduled today.
 
 ### 5. Playtest kit — PROVEN (ready)
 
@@ -240,12 +265,14 @@ under the principal's own key is his act.
 
 ### 11. Play-state performance run — OPEN
 
-The standing baseline is boot/menu state only: whole
-frame best 2.843 ms = 17% of the 16.7 ms budget, map.draw
-at 94–97% of measured cost (receipts/PERF2-laneA.md, whose
-scope note names the debt). The play-state run — the
-frame cost with the Phase 1 systems in the loop — is owed
-by the integration pass, after element 2.
+The standing baseline is boot/menu state only, refreshed
+at v3 against the bundle tree: whole frame best 1.820 ms
+= 11% of the 16.7 ms budget, nothing over budget in
+three runs at load ~23, map.draw at 87–99% of measured
+cost (receipts/PERF3-laneA.md, whose scope note restates
+the debt). The play-state run — the frame cost with the
+Phase 1 systems in the loop — is owed by the integration
+pass, after element 2.
 
 ## The ship call, in one place
 
@@ -254,9 +281,12 @@ Between here and the gate, in dependency order:
 1. **Integration pass lands** (coordinator) — element 2
    closes; the §1 harnesses re-pass against the wired
    loop; the play-state perf run (11) is taken.
-2. **Bundle refresh v3** (Lane A) — element 3 closes on
-   the integrated tree, bundle_test green on the new
-   manifest.
+2. **Bundle refresh on the integrated tree** (Lane A) —
+   v3 closed element 3 on the current tree (build
+   skidz-bundle-v3-8ae4ec15a878, bundle_test 51/51);
+   integration landing moves the tree, so a refresh of
+   that tree, bundle_test green on the new manifest, is
+   owed before the gate session.
 3. **Press-kit claims re-audit** (Lane A, by its own
    method) — element 6's drafts match the wired loop.
 4. **The principal plays the build** (WO-011's own

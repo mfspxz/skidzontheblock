@@ -46,11 +46,23 @@
 // dusty while loitering). The identity layer is opt-in
 // (createZoneSpawner({ routines: true }) and a minuteOfDay
 // on sync); with it off the spawner is exactly U-028.
+//
+// U-034 VENDOR ROUTINES + MERCH CYCLES: an identity may
+// carry its own cycle length and phase offset in the table
+// (cycleMinutes / offset) — Tina (tina_2010, vendor) runs
+// a 15-minute cycle through the same machinery: selling
+// (hold the merch out) on the blanket, restocking (walk
+// to the lane), idle (sit on the benches). Her stock is a
+// dealt ledger folded from the day's start (vendorStockAt)
+// from her vendorCycles record in merch-block.json — see
+// the vendor section below and the Economy gap spec in
+// receipts/U-034-laneC.md.
 
 import { SHIPPED_NPCS } from './npc-exchange.js';
 import { Factions } from './systems/factions.js';
 import { zoneById, pointInPolygon } from './v1-corners.js';
 import ROUTINE_DATA from '../data/npc-routines.json' with { type: 'json' };
+import MERCH_DATA from '../data/merch-block.json' with { type: 'json' };
 
 // ---------------------------------------------------------------- dials
 
@@ -227,7 +239,8 @@ function standingPoint(zone, index, total) {
 // stop is `anchor#slug`, the package's own format.
 
 export const NPC_ROUTINE_DIALS = {
-  cycleMinutes: 30,        // each circuit stop lasts this long
+  cycleMinutes: 30,        // each circuit stop lasts this long (an identity
+                           // may carry its own cycleMinutes — vendors run 15)
   maxIdentitiesPerZone: 4, // hard cap on identity bodies per zone
 };
 
@@ -237,13 +250,26 @@ function routineDials(overrides = {}) {
   return { ...NPC_ROUTINE_DIALS, ...overrides };
 }
 
+// An identity's clock: its own cycleMinutes / offset from
+// the table when it carries them (U-034 vendors), else the
+// dial cycle and its place in the table.
+function routineClock(identity, dialOverrides = {}, tableIndex = -1) {
+  const dials = routineDials(dialOverrides);
+  const offset = Number.isInteger(identity.offset)
+    ? identity.offset
+    : (tableIndex >= 0 ? tableIndex : Math.max(0, NPC_IDENTITIES.indexOf(identity)));
+  const cycle = Number.isFinite(identity.cycleMinutes) && identity.cycleMinutes > 0
+    ? identity.cycleMinutes
+    : dials.cycleMinutes;
+  return { cycle, offset };
+}
+
 // Where one identity stands at a minute of the day. Pure:
 // same identity + minute in → same stop out, every run.
 export function routineStateAt(identity, minuteOfDay, dialOverrides = {}, tableIndex = -1) {
-  const dials = routineDials(dialOverrides);
+  const { cycle, offset } = routineClock(identity, dialOverrides, tableIndex);
   const minute = ((Math.floor(minuteOfDay) % 1440) + 1440) % 1440;
-  const offset = tableIndex >= 0 ? tableIndex : Math.max(0, NPC_IDENTITIES.indexOf(identity));
-  const phase = (Math.floor(minute / dials.cycleMinutes) + offset) % identity.circuit.length;
+  const phase = (Math.floor(minute / cycle) + offset) % identity.circuit.length;
   const stop = identity.circuit[phase];
   return {
     identityId: identity.id,
@@ -256,11 +282,11 @@ export function routineStateAt(identity, minuteOfDay, dialOverrides = {}, tableI
     anchor: stop.anchor,
     dialogueTag: `${stop.anchor}#${identity.slug}`,
     phase,
-    cycleMinutes: dials.cycleMinutes,
+    cycleMinutes: cycle,
     minuteOfDay: minute,
     because: [
       `identity ${identity.id} (${identity.role}): circuit stop ${phase + 1}/${identity.circuit.length} — ${stop.activity} on ${stop.zone}`,
-      `phase dealt from minute ${minute} (cycle ${dials.cycleMinutes}m, table offset ${offset}) — schedule, not a roll`,
+      `phase dealt from minute ${minute} (cycle ${cycle}m, offset ${offset}) — schedule, not a roll`,
     ],
   };
 }
@@ -277,6 +303,154 @@ export function identitiesInZone(zoneId, minuteOfDay, dialOverrides = {}, data =
   return dealIdentities(minuteOfDay, dialOverrides, data)
     .filter((state) => state.zoneId === zoneId)
     .slice(0, dials.maxIdentitiesPerZone);
+}
+
+// ------------------------------------------- vendor cycles (U-034)
+//
+// A vendor identity's working layer, on top of its routine
+// state: where the body stands for the stop (the spot), and
+// the stock ledger. The stock is DEALT, folded from the
+// day's start — movements land when a stop begins:
+//
+//   selling     hold-out: the crate goes out on the blanket
+//               (held = crate stock, crate = 0)
+//   restocking  the stop just ended sells its dealt count
+//               (soldPerStop, from the vendor's data — a
+//               routine number, not a roll); the unsold
+//               returns to the crate; the crate refills to
+//               parStock from the alley supply
+//   idle        nothing moves; the stock sits in the crate
+//
+// Buckets are conserved: crate + held + alley + soldTotal
+// is the day's opening total at every minute. Each movement
+// is a ledger record in the shape v1-economy.js keeps its
+// history in (reason + source + item quantity) — but NOT in
+// the Economy itself: its item catalog is a closed
+// player-inventory list that rejects the vendor's line as
+// an unknown item, and its single pool is the player's.
+// Gap spec: receipts/U-034-laneC.md. Until the catalog or
+// the Economy grows a vendor account, this ledger is the
+// tracking record, shaped to fold into that history.
+
+export const VENDOR_CYCLES = MERCH_DATA.vendorCycles || [];
+
+// The game's street-side standing convention: street-side
+// points sit at road edge + 16 (map.js snapToStreet,
+// v1-merch.js SIDEWALK_OFFSET). A south-side zone's north
+// edge IS the road edge, so +16 from it is the sidewalk.
+const STREET_SIDE_PX = 16;
+
+export function vendorRecordFor(identityId, merchData = MERCH_DATA) {
+  return (merchData.vendorCycles || []).find((v) => v.identityId === identityId) || null;
+}
+
+function nearestInsidePoint(zone, tx, ty) {
+  const pts = insidePoints(zone);
+  let best = pts[0];
+  let bestD = Infinity;
+  for (const p of pts) {
+    const d = (p.x - tx) * (p.x - tx) + (p.y - ty) * (p.y - ty);
+    if (d < bestD) { bestD = d; best = p; }
+  }
+  return best;
+}
+
+// Where the vendor stands for a routine stop: selling on
+// the blanket row at her home along-position, restocking
+// on the lane that crosses the block (laneY is measured
+// data in her record), idle at the heart of the benches.
+function vendorSpot(state, record) {
+  const zone = zoneById(state.zoneId);
+  if (!zone) return null;
+  const along = record && Number.isFinite(record.homeAlongInZone) ? record.homeAlongInZone : 0.5;
+  const homeX = zone.bbox.minX + along * (zone.bbox.maxX - zone.bbox.minX);
+  if (state.activity === 'restocking') {
+    return nearestInsidePoint(zone, homeX, record && Number.isFinite(record.laneY) ? record.laneY : zone.centroid.y);
+  }
+  if (state.activity === 'selling') {
+    return nearestInsidePoint(zone, homeX, zone.bbox.minY + STREET_SIDE_PX);
+  }
+  return nearestInsidePoint(zone, zone.centroid.x, zone.centroid.y);
+}
+
+// The stock fold. Pure: same identity + record + minute
+// in → same buckets and ledger out, every run.
+export function vendorStockAt(identity, record, minuteOfDay, dialOverrides = {}, tableIndex = -1) {
+  const { cycle, offset } = routineClock(identity, dialOverrides, tableIndex);
+  const minute = ((Math.floor(minuteOfDay) % 1440) + 1440) % 1440;
+  let crate = record.parStock;
+  let held = 0;
+  let alley = record.alleySupply;
+  let soldTotal = 0;
+  const ledger = [];
+  const push = (k, movement, qty) => {
+    if (qty <= 0) return;
+    ledger.push({
+      id: `vendor-stock-${ledger.length + 1}`,
+      minute: k * cycle,
+      movement,
+      itemId: record.merch,
+      qty,
+      reason: 'vendor-cycle',
+      source: `vendor:${identity.id}`,
+      after: { crate, held, alley, soldTotal },
+    });
+  };
+  const stopsBegun = Math.floor(minute / cycle);
+  for (let k = 0; k <= stopsBegun; k += 1) {
+    const stop = identity.circuit[(k + offset) % identity.circuit.length];
+    if (stop.activity === 'selling') {
+      const qty = crate;
+      held += crate;
+      crate = 0;
+      push(k, 'hold-out', qty);
+    } else if (stop.activity === 'restocking') {
+      const sold = Math.min(record.soldPerStop, held);
+      held -= sold;
+      soldTotal += sold;
+      push(k, 'sold', sold);
+      const back = held;
+      crate += held;
+      held = 0;
+      push(k, 'return', back);
+      const take = Math.min(record.parStock - crate, alley);
+      crate += take;
+      alley -= take;
+      push(k, 'refill', take);
+    }
+    // idle: nothing moves — the stock sits in the crate.
+  }
+  return { crate, held, alley, soldTotal, ledger };
+}
+
+// One vendor's full state at a minute: the routine state,
+// its spot, and its stock. An identity with no vendor
+// record returns the plain routine state with vendor null.
+export function vendorStateAt(identity, minuteOfDay, dialOverrides = {}, tableIndex = -1, merchData = MERCH_DATA) {
+  const state = routineStateAt(identity, minuteOfDay, dialOverrides, tableIndex);
+  const record = vendorRecordFor(identity.id, merchData);
+  if (!record) return { ...state, vendor: null };
+  const stock = vendorStockAt(identity, record, minuteOfDay, dialOverrides, tableIndex);
+  return {
+    ...state,
+    vendor: {
+      merch: record.merch,
+      spot: vendorSpot(state, record),
+      stock: { crate: stock.crate, held: stock.held, alley: stock.alley, soldTotal: stock.soldTotal },
+      ledger: stock.ledger,
+    },
+  };
+}
+
+// Every dealt vendor's state at a minute of the day.
+export function dealVendorStates(minuteOfDay, dialOverrides = {}, routineData = ROUTINE_DATA, merchData = MERCH_DATA) {
+  return (merchData.vendorCycles || [])
+    .map((record) => routineData.identities.find((i) => i.id === record.identityId))
+    .filter(Boolean)
+    .map((identity) => vendorStateAt(
+      identity, minuteOfDay, dialOverrides,
+      routineData.identities.indexOf(identity), merchData,
+    ));
 }
 
 // -------------------------------------------------------------- spawner

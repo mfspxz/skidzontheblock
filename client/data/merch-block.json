@@ -154,5 +154,17 @@
         { "itemId": "blanket", "label": "small woven blanket", "stock": 3, "buyPrice": 8, "sellPrice": 4 }
       ]
     }
+  ],
+  "vendorCycles": [
+    {
+      "identityId": "tina_2010",
+      "merch": "syringes",
+      "parStock": 5,
+      "soldPerStop": 1,
+      "alleySupply": 20,
+      "laneY": 2770,
+      "homeAlongInZone": 0.62,
+      "source": "U-034 vendor cycle data for the tina_2010 identity (client/data/npc-routines.json). laneY is the centre of the east-west lane crossing the merch block, measured from DTES_ALLEYS bounds (y 2737.85-2801.7) in the playable frame. Stock numbers are dealt data, not rolls: she holds out her crate at the selling stop, sells soldPerStop over the stop, walks the rest back to the lane at the restocking stop, and refills to parStock from the alley supply. Fictional simulation bookkeeping only."
+    }
   ]
 }

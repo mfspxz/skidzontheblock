@@ -88,7 +88,12 @@ console.log('rotation: selling ↔ loitering on the 30-minute cycle');
   }
   const anchorPairs = new Set(NPC_IDENTITIES.flatMap((i) => i.circuit.map((s) => `${i.id}|${s.anchor}`)));
   eq(tags.size, anchorPairs.size, 'every identity+anchor pair has a unique tag');
-  eq(tags.size, 3, 'dusty carries two tags (two anchor files), june one (one anchor file)');
+  // Per-identity tag counts (U-034: the table grew a third
+  // identity; the invariant is per person, not a table total).
+  const tagsOf = (id) => [...tags].filter((t) => t.startsWith(`${id}|`)).length;
+  eq(tagsOf('dusty_2023'), 2, 'dusty carries two tags (two anchor files)');
+  eq(tagsOf('june_2019'), 1, 'june carries one tag (one anchor file)');
+  eq(tagsOf('tina_2010'), 1, 'tina carries one tag (all her stops anchor in merch-block.json)');
 }
 
 // ---------- the spawner: the same person, standing in the zone ----------

@@ -17,6 +17,7 @@ export const PERF_DIALS = {
   budgetsMs: {           // dial: per-system per-frame budget, ms
     'map.update': 2.0,
     'map.draw': 6.0,
+    'map.draw@main-hastings': 6.0,
     'player.update': 0.5,
     'player.draw': 1.0,
     'v1.draw': 3.0,
@@ -121,9 +122,24 @@ const uiState = {
   journal: { legit: [], burns: [] },
 };
 
+// Play-adjacent scenario (Wave 15): the map layer at the game's
+// centre of gravity — camera on Main & Hastings, full place set,
+// the view the boot-state camera never sits on. Map layer only:
+// the zone plate is ui.draw fed by integration wiring and is not
+// expressible in this probe; the true play-state run remains the
+// integration pass's debt (see receipts/PERF4-laneA.md).
+const mainCross = Map.crossStreets.find((r) => r.name === 'Main Street');
+const hastingsAve = Map.streets.find((r) => r.name === 'Hastings Street');
+const mainHastingsView = {
+  x: Math.round(mainCross.centerX - 480),
+  y: Math.round(hastingsAve.centerY - 270),
+  width: 960, height: 540,
+};
+
 const systems = {
   'map.update': () => Map.update(FIXED_DT, Player, 12),
   'map.draw': () => Map.draw(ctxStub, Map.camera),
+  'map.draw@main-hastings': () => Map.draw(ctxStub, mainHastingsView),
   'player.update': () => Player.update(FIXED_DT),
   'player.draw': () => Player.draw(ctxStub, Map.camera),
   'v1.draw': () => V1.draw(ctxStub, Map.camera),

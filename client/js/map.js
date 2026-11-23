@@ -637,6 +637,10 @@ const transitClient = createTransitClient({
   originLat: ORIGIN_LAT,
   originLon: ORIGIN_LON,
   pixelsPerMeter: PIXELS_PER_METER,
+  // schedule: true — these routes depart on the real published
+  // TransLink headways (bus-schedule.js), not a constant cadence
+  // (Zack's ruling, 2026-11-23; the old deck dealt an R5 every
+  // 45s at every hour of the day and night).
   simRoutes: [
     {
       id: 'R5',
@@ -646,7 +650,7 @@ const transitClient = createTransitClient({
         { x: WORLD_WIDTH + 80, y: HASTINGS_LANE_Y },
       ],
       speedPxS: 210,
-      headwayS: 45,
+      schedule: true,
     },
     {
       id: '19',
@@ -655,7 +659,7 @@ const transitClient = createTransitClient({
         { x: WORLD_WIDTH + 80, y: pender.centerY },
       ],
       speedPxS: 190,
-      headwayS: 120,
+      schedule: true,
     },
     {
       id: '3',
@@ -664,7 +668,7 @@ const transitClient = createTransitClient({
         { x: mainStreet.centerX, y: WORLD_HEIGHT + 80 },
       ],
       speedPxS: 180,
-      headwayS: 120,
+      schedule: true,
     },
   ],
 });
@@ -719,9 +723,9 @@ function rectsOverlap(a, b) {
 // One transit step, shared by Map.update and Map.updateBuses: advance
 // the feed/sim, run the boarding model, pin the rider, refresh the rect
 // view, and apply the Frogger hazard the retired bus sim used to own.
-function stepTransit(dt, target) {
+function stepTransit(dt, target, hour = BUS_DEFAULT_HOUR) {
   hitCooldown = Math.max(0, hitCooldown - dt);
-  const { vehicles } = updateTransit(transitClient, dt);
+  const { vehicles } = updateTransit(transitClient, dt, Date.now(), hour);
   transitVehicles = vehicles;
   const events = updateBoarding(transitClient.boarding, vehicles, busStops, transitClient.cfg);
   if (transitClient.boarding.phase === 'riding' && target) {
@@ -801,12 +805,12 @@ const Map = {
     // the 'hit' event among them. (The host used to infer
     // a bus kill from health + proximity because this call
     // discarded them; the event is the fact, so it travels.)
-    const events = stepTransit(dt, target);
+    const events = stepTransit(dt, target, hour);
     updateSkyTrain(skyTrainSystem, dt, target);
     return events;
   },
   updateBuses(dt, hour = BUS_DEFAULT_HOUR, target = null, onHit = null) {
-    const events = stepTransit(dt, target);
+    const events = stepTransit(dt, target, hour);
     if (typeof onHit === 'function') {
       for (const event of events) if (event.type === 'hit') onHit(event, target);
     }

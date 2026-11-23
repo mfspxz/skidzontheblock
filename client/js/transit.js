@@ -15,6 +15,11 @@
 // player events and throttled by the refreshMs dial (G3: dials are
 // config, never buried constants).
 
+// The simulation's scheduled routes depart on the real
+// published TransLink headways (bus-schedule.js — the repeater
+// serves GTFS-RT snapshots only, no schedule endpoint exists).
+import { departureSeriesMin } from './bus-schedule.js';
+
 export const TRANSIT_CONFIG = {
   baseUrl: 'https://translink-repeater.cutecity.workers.dev',
   refreshMs: 20000,        // dial: min age of a snapshot before update() refetches
@@ -197,10 +202,19 @@ export function createSimulation(cfg, routes) {
       path: r.path,                       // [{x, y, stop?: name}]
       speedPxS: r.speedPxS || cfg.simDefaultSpeedPxS,
       headwayS: r.headwayS || cfg.simDefaultHeadwayS,
+      // schedule: true = this route runs on the real TransLink
+      // schedule (bus-schedule.js) whenever the caller supplies
+      // the game hour; the constant-headway deck below is only
+      // for unscheduled routes.
+      schedule: r.schedule === true,
       color: r.color || null,
     })),
     vehicles: [],
     elapsed: 0,
+    // Schedule-model state: the game hour anchored to elapsed 0
+    // (absolute hours; day = floor(abs/24)), re-anchored if the
+    // caller's clock drifts (a sleep, a stubbed hour in a rig).
+    sched: { anchorAbs: null, series: new Map() },
   };
 }
 
@@ -229,62 +243,138 @@ function pointAlong(path, dist) {
   return { x: last.x, y: last.y, segIndex: path.length - 2, bearing: 0 };
 }
 
-export function updateSimulation(sim, dt, cfg = TRANSIT_CONFIG) {
+// One run's position at tSec into the run: walk segment by
+// segment, honouring dwell time at each stop along the way.
+// Returns the along-path distance from the path's start, the
+// segment the vehicle stands on, and whether it is dwelling.
+function runPositionAt(route, tSec, cfg) {
+  const path = route.path;
+  const stopsAt = [0];
+  let acc = 0;
+  for (let i = 1; i < path.length; i += 1) {
+    acc += Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y);
+    stopsAt[i] = acc;
+  }
+  let seg = 0;
+  let segDist = 0;
+  let timeLeft = tSec;
+  let dwelling = false;
+  while (seg < path.length - 1) {
+    const segLen = Math.hypot(path[seg + 1].x - path[seg].x, path[seg + 1].y - path[seg].y);
+    const segTime = segLen / route.speedPxS;
+    if (timeLeft <= segTime) { segDist = timeLeft * route.speedPxS; break; }
+    timeLeft -= segTime;
+    seg += 1;
+    segDist = 0;
+    if (path[seg].stop) {
+      if (timeLeft < cfg.dwellS) { dwelling = true; break; }
+      timeLeft -= cfg.dwellS;
+    }
+  }
+  // Ran out of segments with time to spare: dwelling at the terminus.
+  if (seg >= path.length - 1 && timeLeft > 0) dwelling = true;
+  return { dist: stopsAt[seg] + segDist, seg, dwelling };
+}
+
+function simVehicle(route, id, pos, bearing, dwelling, atStopIndex, cfg) {
+  return {
+    id,
+    routeId: route.id,
+    tripId: null,
+    kind: route.kind,
+    label: route.id,
+    x: pos.x, y: pos.y,
+    bearing,
+    speed: dwelling ? 0 : route.speedPxS / cfg.pixelsPerMeter,
+    dwelling,
+    atStopIndex,
+    simulated: true,
+    ts: null, lat: null, lon: null, prev: null,
+  };
+}
+
+// The departure series for a route/direction, cached (the table
+// deals the same service day every day).
+function seriesFor(sim, routeId, direction) {
+  const key = `${routeId}:${direction}`;
+  if (!sim.sched.series.has(key)) {
+    sim.sched.series.set(key, departureSeriesMin(routeId, direction));
+  }
+  return sim.sched.series.get(key);
+}
+
+// Scheduled service (Zack's ruling, 2026-11-23): buses depart
+// their termini at the real published times and run the path
+// once — no ping-pong, no constant cadence. Between departures
+// the street is empty of that route's buses, as it is on the
+// real street. Direction 'a' runs the path forward, 'b' back.
+function scheduledVehicles(sim, route, len, cycle, cfg) {
+  const out = [];
+  const simHourAbs = sim.sched.anchorAbs + sim.elapsed / 3600;
+  const today = Math.floor(simHourAbs / 24);
+  for (const direction of ['a', 'b']) {
+    const series = seriesFor(sim, route.id, direction);
+    for (const day of [today - 1, today]) {
+      for (let k = 0; k < series.length; k += 1) {
+        const ageS = (simHourAbs - (day * 24 + series[k] / 60)) * 3600;
+        if (ageS < 0 || ageS > cycle) continue;
+        const run = runPositionAt(route, ageS, cfg);
+        const dist = direction === 'a' ? run.dist : len - run.dist;
+        const pos = pointAlong(route.path, Math.max(0, Math.min(len, dist)));
+        const bearing = direction === 'a' ? pos.bearing : (pos.bearing + 180) % 360;
+        const atStopIndex = run.dwelling
+          ? (direction === 'a' ? run.seg : route.path.length - 1 - run.seg)
+          : null;
+        out.push(simVehicle(route, `sim:${route.id}:${direction}:${day}:${k}`, pos, bearing, run.dwelling, atStopIndex, cfg));
+      }
+    }
+  }
+  return out;
+}
+
+export function updateSimulation(sim, dt, cfg = TRANSIT_CONFIG, hourFloat = null) {
   sim.elapsed += dt;
+  // Anchor (or re-anchor) the schedule clock to the caller's
+  // game hour. Without an hour the schedule model cannot run:
+  // scheduled routes then stand empty rather than inventing a
+  // cadence — callers that want buses pass the hour.
+  if (Number.isFinite(hourFloat)) {
+    if (sim.sched.anchorAbs === null) {
+      sim.sched.anchorAbs = hourFloat - sim.elapsed / 3600;
+    } else {
+      const expected = (((sim.sched.anchorAbs + sim.elapsed / 3600) % 24) + 24) % 24;
+      const drift = ((hourFloat - expected + 36) % 24) - 12;
+      if (Math.abs(drift) > 0.5) sim.sched.anchorAbs += drift;
+    }
+  }
   const out = [];
   for (const route of sim.routes) {
     if (route.path.length < 2) continue;
     const len = pathLength(route.path);
     const cycle = len / route.speedPxS + route.path.filter((p) => p.stop).length * cfg.dwellS;
+    if (route.schedule) {
+      if (sim.sched.anchorAbs !== null) out.push(...scheduledVehicles(sim, route, len, cycle, cfg));
+      continue;
+    }
     const count = Math.max(1, Math.floor(cycle / route.headwayS));
     for (let k = 0; k < count; k += 1) {
       // Each vehicle loops: run out, dwell at stops, run back (ping-pong).
       const phase = (sim.elapsed + k * route.headwayS) % (cycle * 2);
       const outbound = phase < cycle;
       const tInCycle = outbound ? phase : phase - cycle;
-      // Convert cycle time to distance: walk segment by segment,
-      // honouring dwell time at each stop along the way.
-      const stops = route.path.map(() => ({ at: 0 }));
-      let acc = 0;
-      for (let i = 1; i < route.path.length; i += 1) {
-        acc += Math.hypot(route.path[i].x - route.path[i - 1].x, route.path[i].y - route.path[i - 1].y);
-        stops[i].at = acc;
-      }
-      let seg = 0;
-      let segDist = 0;
-      let timeLeft = tInCycle;
-      let dwelling = false;
-      while (seg < route.path.length - 1) {
-        const segLen = Math.hypot(route.path[seg + 1].x - route.path[seg].x, route.path[seg + 1].y - route.path[seg].y);
-        const segTime = segLen / route.speedPxS;
-        if (timeLeft <= segTime) { segDist = timeLeft * route.speedPxS; break; }
-        timeLeft -= segTime;
-        seg += 1;
-        segDist = 0;
-        if (route.path[seg].stop) {
-          if (timeLeft < cfg.dwellS) { dwelling = true; break; }
-          timeLeft -= cfg.dwellS;
-        }
-      }
-      // Ran out of segments with time to spare: dwelling at the terminus.
-      if (seg >= route.path.length - 1 && timeLeft > 0) dwelling = true;
-      let dist = stops[seg].at + segDist;
+      const run = runPositionAt(route, tInCycle, cfg);
+      let dist = run.dist;
       if (!outbound) dist = len - dist;
       const pos = pointAlong(route.path, Math.max(0, Math.min(len, dist)));
-      out.push({
-        id: `sim:${route.id}:${k}`,
-        routeId: route.id,
-        tripId: null,
-        kind: route.kind,
-        label: route.id,
-        x: pos.x, y: pos.y,
-        bearing: outbound ? pos.bearing : (pos.bearing + 180) % 360,
-        speed: dwelling ? 0 : route.speedPxS / cfg.pixelsPerMeter,
-        dwelling,
-        atStopIndex: dwelling ? (outbound ? seg : route.path.length - 1 - seg) : null,
-        simulated: true,
-        ts: null, lat: null, lon: null, prev: null,
-      });
+      out.push(simVehicle(
+        route,
+        `sim:${route.id}:${k}`,
+        pos,
+        outbound ? pos.bearing : (pos.bearing + 180) % 360,
+        run.dwelling,
+        run.dwelling ? (outbound ? run.seg : route.path.length - 1 - run.seg) : null,
+        cfg,
+      ));
     }
   }
   sim.vehicles = out;
@@ -451,7 +541,7 @@ export function ridePosition(boarding, vehicles) {
 // Per-frame entry point for the game loop. Returns the unified vehicle
 // list (interpolated live vehicles, or sim vehicles while the feed is
 // down) plus any boarding events.
-export function updateTransit(state, dt, nowMs = Date.now()) {
+export function updateTransit(state, dt, nowMs = Date.now(), hourFloat = null) {
   const { cfg } = state;
   state.stale = state.mode === 'live' && state.fetchedAt !== null
     && (nowMs - state.fetchedAt) / 1000 > cfg.staleAfterS;
@@ -466,7 +556,7 @@ export function updateTransit(state, dt, nowMs = Date.now()) {
       return { ...v, x: p.x, y: p.y, moving: p.moving };
     });
   } else {
-    vehicles = updateSimulation(state.sim, dt, cfg);
+    vehicles = updateSimulation(state.sim, dt, cfg, hourFloat);
   }
   return { vehicles, mode: state.mode, label: statusLine(state), alerts: state.alerts };
 }

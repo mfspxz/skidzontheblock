@@ -2,6 +2,7 @@ import DATA from '../data/native-block.json' with { type: 'json' };
 import { Map } from './map.js';
 import { Player } from './player.js';
 import { AudioSFX } from './audio.js';
+import { zoneAt, zoneById, drawZone } from './v1-corners.js';
 
 let context = null;
 let map = Map;
@@ -52,6 +53,11 @@ function init(entityContext, options = {}) {
     fictional: true,
     source: DATA.source.status,
   }));
+  // U-026: every place knows the corner zone it stands in.
+  for (const place of places) {
+    const zone = zoneAt(place.x, place.y);
+    place.zoneId = zone ? zone.id : null;
+  }
   people = DATA.people.map(source => {
     const place = places.find(candidate => candidate.id === source.placeId);
     if (!place) throw new Error(`Native block place not found: ${source.placeId}`);
@@ -197,6 +203,9 @@ function draw(ctx) {
   if (!ctx) return;
   ctx.save();
   ctx.imageSmoothingEnabled = false;
+  // U-026: the Native Block's own corner-zone boundary under its places.
+  const nativeZone = zoneById('native_block');
+  if (nativeZone) drawZone(ctx, nativeZone);
   for (const place of places) drawPlace(ctx, place);
   for (const person of people) drawPerson(ctx, person);
   ctx.restore();
@@ -250,7 +259,12 @@ function label(ctx, text, x, y, color) {
 }
 
 function getDebug() {
-  return { data: DATA, places, people, vendors: people.filter(person => person.offer), elapsed };
+  return {
+    data: DATA, places, people,
+    vendors: people.filter(person => person.offer),
+    elapsed,
+    zone: zoneById('native_block'),
+  };
 }
 
 export const NativeBlock = {

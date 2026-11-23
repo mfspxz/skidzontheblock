@@ -1,0 +1,230 @@
+// v1-corners.js — U-026 CORNER ZONES RUNTIME (production package).
+//
+// The corner zones of Main & Hastings as a runtime: zone lookup
+// at any world point, a current-zone tracker, and boundary
+// rendering with a distinct visual style per zone kind — the
+// merch blanket, the Native Block, and the benches each read as
+// themselves on the twin.
+//
+// Data: client/data/corners.json — geometry and rules are the
+// U-004 compiled record (data/corners.json via build-corners:
+// 6 zones anchored on the U-003 compiled world, Main × Hastings
+// at px 7180,2811); the presentation layer (label, kind, style)
+// was merged in for this unit. Geometry is data, never code.
+//
+// OVERLAP RULE: the compiled zones overlap (the benches sit
+// inside the Carnegie quadrant's reach; the Main-east merch
+// strip crosses the south merch block). Lookup resolves
+// deterministically: the SMALLEST containing zone wins — the
+// most specific ground under your feet is the zone you are in.
+// zonesAt() returns every containing zone in that order, so
+// callers that want the full stack can have it. No dice anywhere
+// in this module (chance doctrine: lookup is pure geometry).
+//
+// Gates: G1 offline data model, no invariant touched. G2 zero
+// polling — the tracker moves when the host feeds it a position.
+// G3 every render number lives in the zone's style data in
+// corners.json. G4 manual section drafted in
+// receipts/U-026-laneC.md.
+
+import DATA from '../data/corners.json' with { type: 'json' };
+
+export const CORNERS_META = DATA.meta;
+
+// ------------------------------------------------------------ geometry
+
+function polyAreaPx(poly) {
+  let sum = 0;
+  for (let i = 0; i < poly.length; i += 1) {
+    const [x1, y1] = poly[i];
+    const [x2, y2] = poly[(i + 1) % poly.length];
+    sum += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(sum) / 2;
+}
+
+function polyBBox(poly) {
+  const xs = poly.map((p) => p[0]);
+  const ys = poly.map((p) => p[1]);
+  return {
+    minX: Math.min(...xs), minY: Math.min(...ys),
+    maxX: Math.max(...xs), maxY: Math.max(...ys),
+  };
+}
+
+function polyCentroid(poly) {
+  const n = poly.length;
+  return {
+    x: poly.reduce((s, p) => s + p[0], 0) / n,
+    y: poly.reduce((s, p) => s + p[1], 0) / n,
+  };
+}
+
+// Ray-cast point-in-polygon over world px coordinates.
+export function pointInPolygon(x, y, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i, i += 1) {
+    const [xi, yi] = poly[i];
+    const [xj, yj] = poly[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+// --------------------------------------------------------------- zones
+
+function normalizeZone(raw) {
+  return {
+    id: raw.zone,
+    label: raw.label,
+    kind: raw.kind,
+    poly: raw.poly,
+    rules: raw.rules || [],
+    style: raw.style,
+    bbox: polyBBox(raw.poly),
+    areaPx: polyAreaPx(raw.poly),
+    centroid: polyCentroid(raw.poly),
+  };
+}
+
+export const CORNER_ZONES = DATA.zones.map(normalizeZone);
+
+// Most specific first: smallest area wins an overlap.
+const BY_PRECEDENCE = [...CORNER_ZONES].sort((a, b) => a.areaPx - b.areaPx);
+
+export function zoneById(id) {
+  return CORNER_ZONES.find((z) => z.id === id) || null;
+}
+
+export function zonesByKind(kind) {
+  return CORNER_ZONES.filter((z) => z.kind === kind);
+}
+
+// Every zone containing the point, most specific first.
+export function zonesAt(x, y) {
+  return BY_PRECEDENCE.filter((z) => pointInPolygon(x, y, z.poly));
+}
+
+// The zone you are standing in: smallest containing zone, or
+// null on open street (the intersection itself belongs to no
+// corner — it is the crossing, not a corner).
+export function zoneAt(x, y) {
+  return zonesAt(x, y)[0] || null;
+}
+
+// ------------------------------------------------------------- tracker
+
+// Current-zone tracker for the host loop: feed it a position,
+// it reports the zone and any boundary crossing since the last
+// feed. U-027 (status tracking) and U-030 (transition events)
+// build on this; the runtime itself only reports.
+export function createCornerTracker() {
+  let currentZone = null;
+  return {
+    current: () => currentZone,
+    update(x, y) {
+      const next = zoneAt(x, y);
+      const nextId = next ? next.id : null;
+      const curId = currentZone ? currentZone.id : null;
+      if (nextId === curId) return { zone: next, entered: null, exited: null };
+      const event = { zone: next, entered: next, exited: currentZone };
+      currentZone = next;
+      return event;
+    },
+  };
+}
+
+// ------------------------------------------------------------ rendering
+
+function tracePoly(ctx, poly) {
+  ctx.beginPath();
+  ctx.moveTo(poly[0][0], poly[0][1]);
+  for (let i = 1; i < poly.length; i += 1) ctx.lineTo(poly[i][0], poly[i][1]);
+  ctx.closePath();
+}
+
+function drawPattern(ctx, zone) {
+  const { pattern, patternColor, patternStepPx, edgeWidthPx } = zone.style;
+  if (!patternColor || !patternStepPx) return;
+  const { minX, minY, maxX, maxY } = zone.bbox;
+  ctx.fillStyle = patternColor;
+  ctx.strokeStyle = patternColor;
+  ctx.lineWidth = edgeWidthPx;
+  if (pattern === 'checker') {
+    // blanket weave: alternating squares over the ground
+    let row = 0;
+    for (let y = minY; y < maxY; y += patternStepPx, row += 1) {
+      let col = row % 2;
+      for (let x = minX; x < maxX; x += patternStepPx, col += 1) {
+        if (col % 2 === 0) ctx.fillRect(x, y, patternStepPx, patternStepPx);
+      }
+    }
+  } else if (pattern === 'stripes') {
+    // Native Block banding: horizontal bands across the zone
+    for (let y = minY + patternStepPx; y < maxY; y += patternStepPx) {
+      ctx.beginPath(); ctx.moveTo(minX, y); ctx.lineTo(maxX, y); ctx.stroke();
+    }
+  } else if (pattern === 'planks') {
+    // bench slats: vertical lines, the benches seen from above
+    for (let x = minX + patternStepPx; x < maxX; x += patternStepPx) {
+      ctx.beginPath(); ctx.moveTo(x, minY); ctx.lineTo(x, maxY); ctx.stroke();
+    }
+  } else if (pattern === 'cross') {
+    // pharmacy crosses on a loose grid
+    const arm = patternStepPx / 2;
+    for (let y = minY + patternStepPx; y < maxY; y += patternStepPx * 2) {
+      for (let x = minX + patternStepPx; x < maxX; x += patternStepPx * 2) {
+        ctx.fillRect(x - arm, y - edgeWidthPx / 2, arm * 2, edgeWidthPx);
+        ctx.fillRect(x - edgeWidthPx / 2, y - arm, edgeWidthPx, arm * 2);
+      }
+    }
+  }
+}
+
+// Draw one zone's boundary in world coordinates (the host owns
+// the camera transform, same idiom as v1-native-block's draw).
+// view, when given, is a world-space rect {x, y, w, h} used only
+// to cull off-screen zones. Returns true when drawn.
+export function drawZone(ctx, zone, view = null) {
+  if (!ctx || !zone) return false;
+  if (view) {
+    const b = zone.bbox;
+    if (b.maxX < view.x || b.minX > view.x + view.w || b.maxY < view.y || b.minY > view.y + view.h) {
+      return false;
+    }
+  }
+  ctx.save();
+  tracePoly(ctx, zone.poly);
+  ctx.fillStyle = zone.style.fill;
+  ctx.fill();
+  ctx.save();
+  tracePoly(ctx, zone.poly);
+  ctx.clip();
+  drawPattern(ctx, zone);
+  ctx.restore();
+  tracePoly(ctx, zone.poly);
+  ctx.strokeStyle = zone.style.edge;
+  ctx.lineWidth = zone.style.edgeWidthPx;
+  ctx.stroke();
+  ctx.font = 'bold 9px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#171426';
+  ctx.fillText(zone.label.toUpperCase(), Math.round(zone.centroid.x) + 1, Math.round(zone.centroid.y) + 1);
+  ctx.fillStyle = zone.style.labelColor;
+  ctx.fillText(zone.label.toUpperCase(), Math.round(zone.centroid.x), Math.round(zone.centroid.y));
+  ctx.restore();
+  return true;
+}
+
+// Draw every zone, largest first so the most specific ground
+// paints on top of the quadrant it sits inside.
+export function drawCorners(ctx, view = null) {
+  if (!ctx) return 0;
+  let drawn = 0;
+  for (const zone of [...BY_PRECEDENCE].reverse()) {
+    if (drawZone(ctx, zone, view)) drawn += 1;
+  }
+  return drawn;
+}

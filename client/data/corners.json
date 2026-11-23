@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "alley_east_edge_px": 7626,
+    "intersection_px": [
+      7180,
+      2811
+    ],
+    "scale_px_per_m": 8,
+    "source": "U-004 compiled corner layouts (data/corners.json via build-corners) with the U-026 presentation layer merged in; geometry and rules are the compiled record, style is runtime presentation",
+    "runtime": "client/js/v1-corners.js"
+  },
+  "zones": [
+    {
+      "zone": "merch_block_south",
+      "label": "Merch Blanket — Hastings, south side",
+      "kind": "merch-blanket",
+      "poly": [
+        [
+          7180,
+          2915
+        ],
+        [
+          7626,
+          2915
+        ],
+        [
+          7626,
+          3043
+        ],
+        [
+          7180,
+          3043
+        ]
+      ],
+      "rules": [
+        "vendors lay out cardboard/bag/blanket merch setups, purchasable",
+        "dense hanging-out population at all hours"
+      ],
+      "style": {
+        "fill": "rgba(198,64,44,0.20)",
+        "edge": "#e2725b",
+        "pattern": "checker",
+        "patternColor": "rgba(255,190,120,0.35)",
+        "patternStepPx": 16,
+        "edgeWidthPx": 2,
+        "labelColor": "#ffb59a"
+      }
+    },
+    {
+      "zone": "merch_block_main_east",
+      "label": "Merch Blanket — Main, east side",
+      "kind": "merch-blanket",
+      "poly": [
+        [
+          7268,
+          2811
+        ],
+        [
+          7396,
+          2811
+        ],
+        [
+          7396,
+          3653
+        ],
+        [
+          7268,
+          3653
+        ]
+      ],
+      "rules": [
+        "merch setups continue down the east side of Main to Pender"
+      ],
+      "style": {
+        "fill": "rgba(198,64,44,0.14)",
+        "edge": "#d1603d",
+        "pattern": "checker",
+        "patternColor": "rgba(255,190,120,0.28)",
+        "patternStepPx": 16,
+        "edgeWidthPx": 2,
+        "labelColor": "#ffb59a"
+      }
+    },
+    {
+      "zone": "native_block",
+      "label": "Native Block",
+      "kind": "native-block",
+      "poly": [
+        [
+          7180,
+          2579
+        ],
+        [
+          7626,
+          2579
+        ],
+        [
+          7626,
+          2707
+        ],
+        [
+          7180,
+          2707
+        ]
+      ],
+      "rules": [
+        "Indigenous smoke vendors",
+        "no generic hangout crowd"
+      ],
+      "style": {
+        "fill": "rgba(38,120,113,0.22)",
+        "edge": "#39a08f",
+        "pattern": "stripes",
+        "patternColor": "rgba(240,220,160,0.40)",
+        "patternStepPx": 12,
+        "edgeWidthPx": 2,
+        "labelColor": "#bfe8dc"
+      }
+    },
+    {
+      "zone": "benches_south",
+      "label": "The Benches",
+      "kind": "benches",
+      "poly": [
+        [
+          6700,
+          2915
+        ],
+        [
+          7180,
+          2915
+        ],
+        [
+          7180,
+          2979
+        ],
+        [
+          6700,
+          2979
+        ]
+      ],
+      "rules": [
+        "benches, very busy always",
+        "dealer concentration"
+      ],
+      "style": {
+        "fill": "rgba(96,84,60,0.25)",
+        "edge": "#a98f5f",
+        "pattern": "planks",
+        "patternColor": "rgba(220,200,150,0.35)",
+        "patternStepPx": 14,
+        "edgeWidthPx": 2,
+        "labelColor": "#e6d3a3"
+      }
+    },
+    {
+      "zone": "carnegie_sw",
+      "label": "Carnegie SW",
+      "kind": "carnegie",
+      "poly": [
+        [
+          6372,
+          2915
+        ],
+        [
+          7092,
+          2915
+        ],
+        [
+          7092,
+          3653
+        ],
+        [
+          6372,
+          3653
+        ]
+      ],
+      "rules": [
+        "Carnegie Community Centre quadrant",
+        "steady community population"
+      ],
+      "style": {
+        "fill": "rgba(70,80,110,0.20)",
+        "edge": "#7d8db0",
+        "pattern": "solid",
+        "patternColor": null,
+        "patternStepPx": 0,
+        "edgeWidthPx": 2,
+        "labelColor": "#c3cfe8"
+      }
+    },
+    {
+      "zone": "nw_corner",
+      "label": "NW Corner — the big pharmacy",
+      "kind": "nw-corner",
+      "poly": [
+        [
+          6372,
+          2579
+        ],
+        [
+          7092,
+          2579
+        ],
+        [
+          7092,
+          2707
+        ],
+        [
+          6372,
+          2707
+        ]
+      ],
+      "rules": [
+        "no hanging-out crowd",
+        "smoke vendors + the big pharmacy"
+      ],
+      "style": {
+        "fill": "rgba(180,180,160,0.16)",
+        "edge": "#cfd0b8",
+        "pattern": "cross",
+        "patternColor": "rgba(240,240,220,0.40)",
+        "patternStepPx": 28,
+        "edgeWidthPx": 2,
+        "labelColor": "#eeeed8"
+      }
+    }
+  ]
+}

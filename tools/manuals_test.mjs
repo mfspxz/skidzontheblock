@@ -3,7 +3,7 @@
 //
 // Proves the in-world manual snapshot is a faithful,
 // deterministic projection of the single source
-// (docs/manual/SKIDZ-MANUAL.md, v1.9 incl. Part V):
+// (docs/manual/SKIDZ-MANUAL.md, v2.0 incl. Part V):
 //
 //  - regenerating the snapshot from the unchanged manual
 //    yields a byte-identical file — twice via the CLI and
@@ -17,8 +17,13 @@
 //    snapshot, with text drawn from the source block;
 //  - §DIALS is recorded as the pointer it is by design
 //    (pointerTo docs/DIAL-SHEET.md, no duplicated layers);
-//  - §ZONE UI, whose v1.7 draft carries no layers, reads
-//    as honest nulls (shape 'draft') — nothing invented;
+//  - §ZONE UI, whose v1.7 draft carried no layers, was
+//    re-cut in v1.8 and carries all three (shape 'root');
+//  - the v1.9 re-cut list (§THE PEOPLE, §MERCH ZONES,
+//    §THE TWO MAPS, §PAPERS) closed in v2.0, and the
+//    v2.0 sections (§TINA'S ROUND, §WALLS, §COGNITION,
+//    §RAIN ON THE BLOCK) carry the shape — the only
+//    draft left standing is §DIALS, the pointer;
 //  - the reader surface (client/js/systems/manuals.js)
 //    serves parts/sections/section/search over the
 //    snapshot and refuses unknown ids with null.
@@ -79,7 +84,7 @@ ok(!!partV, 'snapshot carries Part V');
   ok(tocStart !== -1, 'manual carries its Contents of Part V');
   const tocRegion = manualText.slice(tocStart, manualText.indexOf('\n## ', tocStart));
   const entries = [...tocRegion.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => m[1].trim());
-  ok(entries.length >= 47, `TOC lists ${entries.length} entries (47 at v1.9)`);
+  ok(entries.length >= 51, `TOC lists ${entries.length} entries (51 at v2.0)`);
   const titles = partV.sections.map(s => squash(s.title).toUpperCase());
   for (const entry of entries) {
     const name = squash(entry.replace(/\s*\(.*$/, '')).toUpperCase();
@@ -97,6 +102,10 @@ ok(!!partV, 'snapshot carries Part V');
   // v1.9 anchors: the sections the Wave 10 census folded in.
   for (const anchor of ['§PAPERS', '§PERSISTENT CLOCK', '§OFFLINE CHAIN']) {
     ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v1.9 section present: ${anchor}`);
+  }
+  // v2.0 anchors: the sections the Wave 11 census folded in.
+  for (const anchor of ['§TINA\'S ROUND', '§WALLS', '§COGNITION', '§RAIN ON THE BLOCK']) {
+    ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v2.0 section present: ${anchor}`);
   }
 }
 
@@ -135,8 +144,8 @@ console.log('root layers — bold and inline forms, pointer, draft');
         `${sec.id}: no layers in source -> honest nulls in snapshot`);
     }
   }
-  ok(rootCount >= 38 && inlineCount === 12,
-    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (38 + 12 at v1.9)`);
+  ok(rootCount >= 47 && inlineCount === 12,
+    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (47 + 12 at v2.0)`);
 
   const dials = byTitle.get('§DIALS');
   ok(dials.pointer === true && dials.pointerTo === 'docs/DIAL-SHEET.md' && dials.how === null,
@@ -144,6 +153,13 @@ console.log('root layers — bold and inline forms, pointer, draft');
   const zoneUi = partV.sections.find(s => s.title.startsWith('§ZONE UI'));
   ok(zoneUi.shape === 'root' && zoneUi.how && zoneUi.why && zoneUi.eli25,
     '§ZONE UI re-cut into Law of Root shape in v1.8 (the v1.7 remainder, closed)');
+  // v2.0: the re-cut list is closed and the new sections carry the shape.
+  for (const name of ['§THE PEOPLE', '§MERCH ZONES', '§THE TWO MAPS', '§PAPERS',
+    '§TINA\'S ROUND', '§WALLS', '§COGNITION', '§RAIN ON THE BLOCK']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
+      `${name} in Law of Root shape at v2.0`);
+  }
 }
 
 // ----------------------------------------------------------------

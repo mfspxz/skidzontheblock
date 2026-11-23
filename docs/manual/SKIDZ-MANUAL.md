@@ -631,6 +631,33 @@ The WO-108 snapshot is regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v2.0 (Lane D, Wave 11, 2026-11-23): fresh
+census at commit da4d96c — 82 committed receipts, every
+one accounted for: the 75 of the v1.9 census and seven
+more. Lane D's MANUAL-CENSUS6 is embodied in these intro
+notes per the standing precedent. The rest are folded in
+here: WO-106's and WO-107's G4 drafts are transcribed
+verbatim as §WALLS and §COGNITION (both carry the Law of
+Root shape as drafted); U-034's and U-035's drafts are
+transcribed as §TINA'S ROUND and §RAIN ON THE BLOCK and
+re-cut into the shape in this same pass; DIALS2 rides as
+an addendum under §DIALS, as its receipt directs;
+REGRESSION-REFRESH is accounted in GAPS — a harness
+receipt of the WO-X03 class, its standing result
+recorded there. The re-cut list named at v1.9 is closed:
+§THE PEOPLE, §MERCH ZONES, §THE TWO MAPS and §PAPERS
+are re-cut into how-to + why + ELI25, with fact
+preservation checked programmatically against their
+drafts (token sets and results in
+receipts/MANUAL-CENSUS7-laneD.md). Part V's system
+sections now stand entirely in Law of Root shape, with
+the one standing exception: §DIALS, excepted by design
+with its reason recorded in the section and in GAPS.
+The WO-108 snapshot is regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -679,7 +706,11 @@ Contents of Part V:
 44. §ZONE UI (U-030)
 45. §PRESS KIT (WO-X07)
 46. §PAPERS (WO-105)
-47. GAPS
+47. §TINA'S ROUND (U-034)
+48. §WALLS (WO-106)
+49. §COGNITION (WO-107)
+50. §RAIN ON THE BLOCK (U-035)
+51. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -1498,101 +1529,129 @@ that bent it.
 
 *Source: receipts/U-031-laneC.md (U-031, Lane C).
 Transcribed verbatim from the receipt's G4 draft in
-consolidation v1.8.*
+consolidation v1.8; re-cut into Law of Root shape in
+consolidation v2.0, with fact preservation checked
+against the v1.8 transcription (see
+receipts/MANUAL-CENSUS7-laneD.md).*
 
-§THE PEOPLE — The block has people, not just population.
-Dusty has been dealing since 2023 and he keeps a routine:
-half an hour selling on the blanket row, half an hour
-loitering on the Native Block, back and forth all night,
-because that is what Dusty does. June works outreach and
-checks in at Carnegie on her own offset — nobody on the
-block moves in lockstep. You can learn their rounds the
-way you learn anyone's: by watching what time it is and
-where they are in it. Their names for things live in the
-block's own books — when Dusty is selling his words are
-in the merch book, and when he drifts to the Native
-Block he talks out of that one. Nobody rolls to decide
-who someone is. They are who they are, on schedule.
+**How.** Dusty has been dealing since 2023 and he keeps
+a routine: half an hour selling on the blanket row,
+half an hour loitering on the Native Block, back and
+forth all night, because that is what Dusty does. June
+works outreach and checks in at Carnegie on her own
+offset — nobody on the block moves in lockstep. You can
+learn their rounds the way you learn anyone's: by
+watching what time it is and where they are in it.
+Their names for things live in the block's own books —
+when Dusty is selling his words are in the merch book,
+and when he drifts to the Native Block he talks out of
+that one.
+
+**Why.** Nobody rolls to decide who someone is. They
+are who they are, on schedule — so a person you met
+yesterday is the same person, on the same round, today,
+and the block can be learned the way a real block is
+learned: by watching its people keep their habits.
+
+**ELI25.** The block has regulars, not random spawns.
+Dusty sells on the blanket row for half an hour, then
+loiters on the Native Block for half an hour, all
+night; June does her outreach on her own different
+timing and checks in at Carnegie. Nobody's identity is
+rolled when you meet them — watch the clock and where
+someone is in their round, and you can find them again.
 
 ## §MERCH ZONES — a blanket prices by the ground it lies on
 
 *Source: receipts/U-029b-laneC.md (U-029b, Lane C).
 Transcribed verbatim from the receipt's G4 draft in
-consolidation v1.8.*
+consolidation v1.8; re-cut into Law of Root shape in
+consolidation v2.0, with fact preservation checked
+against the v1.8 transcription (see
+receipts/MANUAL-CENSUS7-laneD.md).*
 
-§MERCH ZONES — A blanket prices by the ground it lies on.
-Sell where the dealers hold the benches and they bid your
-goods up; buy under the law's eye and vendors soften —
-heat makes stock cheap and makes buybacks impossible,
-because nobody takes goods while the law is standing
-there watching. Every zone price comes with its reasons
-attached: the stall names the zone and the rule that
-moved the number. Off the corners, on open street, the
-old prices hold exactly — the block only taxes ground
-that belongs to somebody.
+**How.** A blanket prices by the ground it lies on.
+Sell where the dealers hold the benches and they bid
+your goods up; buy under the law's eye and vendors
+soften — heat makes stock cheap and makes buybacks
+impossible, because nobody takes goods while the law
+is standing there watching. Every zone price comes
+with its reasons attached: the stall names the zone
+and the rule that moved the number. Off the corners,
+on open street, the old prices hold exactly.
+
+**Why.** The block only taxes ground that belongs to
+somebody. A price here is a fact about place and
+presence, stated with its reasons — the zone and the
+rule that moved the number — so a price you are charged
+is a price you can check, and ground nobody holds moves
+no price at all.
+
+**ELI25.** Where you stand changes what things cost.
+Dealers holding the benches bid your goods up; buy
+while the law watches and stock gets cheap, but nobody
+will buy back from you under that eye. The stall tells
+you which zone and which rule moved its price. Stand on
+open street and it is the old prices, exactly — the
+block only taxes ground that belongs to somebody.
 
 ## §THE TWO MAPS — the block keeps two maps of itself
 
 *Source: receipts/STALL-RECONCILE-laneC.md
-(STALL-RECONCILE, Lane C). Transcribed verbatim from the
-receipt's G4 draft in consolidation v1.8.*
+(STALL-RECONCILE, Lane C) and receipts/ZONE-FRAME-
+laneC.md (ZONE-FRAME, Lane C). The defect draft was
+transcribed verbatim in consolidation v1.8, the
+resolution draft in v1.9; the whole section is re-cut
+into Law of Root shape in consolidation v2.0, with
+fact preservation checked against both drafts (see
+receipts/MANUAL-CENSUS7-laneD.md).*
 
-§THE TWO MAPS — The block keeps two maps of itself. One
-was drawn from the survey data, corner by corner, with
-the blanket market laid along the south frontage of
+**How.** The block keeps two maps of itself. One was
+drawn from the survey data, corner by corner, with the
+blanket market laid along the south frontage of
 Hastings. The other is the map you walk: its Hastings
 runs a hundred and fifty pixels north of the survey's,
-and its buildings stand in a third alignment again. The
-blanket row stands on the walked map's sidewalk, where
-the game's own rule puts street furniture — sixteen
-pixels off the road's edge. The survey's blanket zone,
-read on the walked map, falls inside the Dawson
-Building. Neither map is lying; they were never pinned
-to each other. Until someone pins them, the row trades
-at catalog and the zone rules bite only where the two
-maps happen to agree.
-
-*Consolidation note (Lane D, v1.8): this section is the
-manual's record of the zone-frame defect. The geography
-sections (§CORNERS, §ZONE STATUS, §WHO STANDS WHERE,
-§ENCOUNTERS, §MERCH ZONES, §ZONE UI) describe the zone
-systems as built and proven in the compiled frame; they
-do not claim playable-frame truth, and will not until
-the reconciliation lands. Lane C's Wave 10 zone-frame
-reconciliation is in flight at this writing (dispatched
-per FACTORY-QUEUE.md, commit 3c7da16).*
-
-*Resolution (Lane D, v1.9): the reconciliation has
-landed (receipts/ZONE-FRAME-laneC.md, commit 4a05176).
-The caution above is lifted: the six zones are
-recompiled in the playable frame — the projection the
-shipped client plays in — at the source (build-corners
-now compiles from data/playable-anchors.json, measured
-from the shipped modules), the blanket row stands
-inside merch_block_south and trades under zone rules,
-and the U-027 benches/Carnegie presences are re-proven
-at points that stand on the real geography. The
-geography sections now describe playable-frame truth.
-That receipt's G4 draft is transcribed verbatim here:*
-
-§THE TWO MAPS, PINNED — The block keeps two maps of
-itself. One was drawn from the survey data, corner by
-corner; the other is the map you walk, and its
-Hastings runs a hundred and fifty pixels north of the
-survey's. Wave 9 found the blanket zone drawn on the
-survey map falling inside the Dawson Building on the
-walked one, and the blanket row trading at catalog
-outside every zone. The fix was not to move the row —
-the row stood where the game's own sidewalk rule puts
-it — but to recompile the zones from the walked map:
+and its buildings stand in a third alignment again.
+The blanket row stands on the walked map's sidewalk,
+where the game's own rule puts street furniture —
+sixteen pixels off the road's edge. The survey's
+blanket zone, read on the walked map, fell inside the
+Dawson Building, and the row traded at catalog outside
+every zone. Neither map was lying; they were never
+pinned to each other. They are pinned now: the zones
+are recompiled in the playable frame at the source —
+build-corners compiles from data/playable-anchors.json,
 measured from the shipped streets, the mid-block lane,
-and the row's own extent, with the compiler asserting
+and the row's own extent — with the compiler asserting
 at build time that Carnegie stands in its quadrant,
 the crossing belongs to no corner, and every stall
-stands in its zone. The survey map is kept in the
-record as what it is — a survey. The zones you stand
-in are the walked map's, and the row trades under zone
-rules again.
+stands in its zone. The blanket row stands inside
+merch_block_south and trades under zone rules again,
+and the U-027 benches/Carnegie presences are re-proven
+at points that stand on the real geography. The
+geography sections (§CORNERS, §ZONE STATUS, §WHO
+STANDS WHERE, §ENCOUNTERS, §MERCH ZONES, §ZONE UI)
+now describe playable-frame truth.
+
+**Why.** The fix was not to move the row — the row
+stood where the game's own sidewalk rule puts it —
+but to recompile the zones from the walked map: a zone
+drawn on a map the player never walks is a rule that
+fires inside the wrong building. The survey map is
+kept in the record as what it is — a survey; the zones
+you stand in are the walked map's.
+
+**ELI25.** The game had two maps that did not line up:
+the survey the corner zones were drawn from, and the
+street you actually walk, a hundred and fifty pixels
+apart. On the walked street the blanket market's zone
+landed inside the Dawson Building, so the row traded
+at catalog like it belonged to no corner. We redrew
+the zones from the walked street, measured off the
+shipped game itself, and made the compiler check its
+own work — Carnegie in its quadrant, the crossing in
+no zone, every stall in its zone — so the corner rules
+now bite where you are really standing.
 
 ## §THE EXCHANGE — why people say what they say
 
@@ -1964,6 +2023,67 @@ live modules rather than transcribed from memory.
 gained the five new accessibility knobs and the stopwatch's
 settings. The stopwatch's knobs are labelled as belonging
 to the stopwatch, not the game.
+
+### §DIALS addendum — the sheet re-audited (DIALS2)
+
+*Addendum source: receipts/DIALS2-laneA.md (DIALS2,
+Lane A, Wave 12). Consolidation draft written by Lane D
+(Wave 11) from that receipt; the receipt's G4 note is a
+pointer in the §DIALS manner — the sheet remains the
+chapter, this addendum is its current state.*
+
+**How.** The re-audit worked WO-X01's method — import
+the modules, read the live objects, never hand-
+transcribe — and made itself re-runnable as
+tools/dial_sheet_test.mjs (98/98). The tree now carries
+31 registries, and the 16 the sheet had never covered
+are sheeted with meaning and live value: BOOKS_DIALS,
+DEPOT_DIALS, DAWN_DIALS, DAY_DIALS, SYNC_DIALS,
+NOTE_DIALS, PRESS_DIALS, WALL_DIALS, COGNITION_DIALS,
+NPC_EXCHANGE_DIALS, ENCOUNTER_DIALS, NPC_SPAWN_DIALS,
+NPC_ROUTINE_DIALS, ZONE_STATUS_DIALS, ZONE_UI_DIALS,
+MERCH_ZONE_DIALS. Drift was corrected where the tree
+had moved: JOBS_DIALS lost fareTipChance and
+fareTipFrac to the TIP FIX (tips are computeTipCents
+now, and its dials are sheeted — tipMaxFrac 0.30,
+tipWeightFast 1, tipWeightClean 2, tipWeightDirect 1,
+tipCollisionPenalty 0.34, tipHitPenalty 0.50);
+BUFF_DIALS gained dripJitterBase 0.7, dripJitterSpan
+0.6, dripMinPx 2, and STAIN_DIALS its seven ghost
+render dials (Lane C's Wave 5 dialling of the WO-X01
+findings). The audit caught WALL_DIALS and
+COGNITION_DIALS landing mid-run — Lane B's Wave 7
+clients arrived while it ran — and sheeted both in the
+same pass.
+
+**Why.** The sheet is the single source, so the audit
+reconciles three lists — tree, sheet, and the credits
+door — and reports what does not reconcile instead of
+papering over it. Nine tree registries are not
+reachable through the door (COGNITION_DIALS, DAY_DIALS,
+NOTE_DIALS, NPC_ROUTINE_DIALS, NPC_SPAWN_DIALS,
+PRESS_DIALS, SYNC_DIALS, WALL_DIALS, ZONE_STATUS_DIALS;
+the door carries 22 entries) — a finding for the door's
+owner, Lane C, with proposed door keys named in the
+addendum at docs/DIAL-SHEET.md; credits.js was not
+edited. The buried-constant findings stay open in one
+list: v1-merch.js's named head constants
+(INTERACT_RANGE 72, SIDEWALK_OFFSET 16,
+MAX_SALES_RECORDS 120, a render phase factor 0.73),
+npc.js's placement constants (PLACEMENT_STEP_PX 16,
+STREET_SIDE_PX 16), and the standing systems/
+economy.js finding from WO-X01. When the door closes
+its gap, the checker goes red until the sheet and its
+expectation update — by design.
+
+**ELI25.** Somebody plugged into the game and read
+every knob it actually has: 31 sets, all written on the
+one sheet with what they mean and what they are set to.
+Nine sets cannot be reached from the credits wall's
+dial door yet — that is written down as the wall
+owner's fix, with the key names proposed, not hidden.
+A few numbers still live as named constants in two
+files; those are on the open list too.
 
 ## §FULL-LIFE — one whole life, proven end to end
 
@@ -2551,25 +2671,195 @@ and we keep a list of what we refused to advertise.
 
 *Source: receipts/WO-105-laneB.md (WO-105, Lane B).
 Transcribed verbatim from the receipt's G4 draft in
-consolidation v1.9.*
+consolidation v1.9; re-cut into Law of Root shape in
+consolidation v2.0, with fact preservation checked
+against the v1.9 transcription (see
+receipts/MANUAL-CENSUS7-laneD.md).*
 
-§PAPERS — Law of Root: a paper is a signed manifest
-(masthead, publisher key, issue number, pages)
-appended to the press ledger; an issue number, once
-published, can never be rewritten. Boxes are a view,
-not a store: the latest issue of every paper stocked
-in the zone, flagship boxes stocking all zones, the
-RAG first among equals by presentation rule only — it
-publishes through the same flow as everyone. Reach is
-earned: below T3 a paper lives in its home zone; T3+
-unlocks declared distribution, decided by the server's
-fold of your chain, not by anything the paper claims.
-Printing costs (base + per page, dials); the registry
-records the charge, your economy pays it. Readers
-verify every issue against the publisher's pinned key
-before a box shows it; anything that fails verification
-is withheld, not displayed. Offline, your notebook is
-your box.
+**How.** A paper is a signed manifest (masthead,
+publisher key, issue number, pages) appended to the
+press ledger; an issue number, once published, can
+never be rewritten. Boxes are a view, not a store: the
+latest issue of every paper stocked in the zone,
+flagship boxes stocking all zones. Reach is earned:
+below T3 a paper lives in its home zone; T3+ unlocks
+declared distribution. Printing costs (base + per
+page, dials); the registry records the charge, your
+economy pays it. Readers verify every issue against
+the publisher's pinned key before a box shows it.
+Offline, your notebook is your box.
+
+**Why.** Distribution is decided by the server's fold
+of your chain, not by anything the paper claims — so
+reach cannot be talked into existence by the paper
+itself. Anything that fails verification is withheld,
+not displayed, so a box never shows a paper its
+publisher cannot prove. And the RAG is first among
+equals by presentation rule only — it publishes
+through the same flow as everyone, because a house
+paper exempt from the press rules would make the rules
+theatre.
+
+**ELI25.** Anyone can start a paper: you sign the
+issue, the press ledger keeps it, and that issue
+number can never be quietly rewritten. The boxes just
+show the newest issue each paper has stocked in the
+zone. Low standing, your paper stays in its home zone;
+earn T3 and it travels — the server checks your chain,
+not your say-so. Every issue is verified against the
+publisher's key before it is shown, and one that fails
+never appears. No signal? Your notebook is your box.
+
+## §TINA'S ROUND
+
+*Source: receipts/U-034-laneC.md (U-034, Lane C).
+Transcribed from the receipt's G4 draft and re-cut
+into Law of Root shape in consolidation v2.0, with
+fact preservation checked against the draft (see
+receipts/MANUAL-CENSUS7-laneD.md).*
+
+**How.** Tina works the blanket on a quarter-hour
+round, the fastest clock on the block. At the top of
+her cycle she takes the whole crate out onto the
+blanket and sells; fifteen minutes later she is in the
+lane behind the stalls, settling what sold, carrying
+the unsold back, and refilling the crate from the
+alley supply; fifteen after that she is on the
+benches, sitting, the crate full beside her. Her
+ledger — every hold-out, sale, return, and refill, in
+the same shape the economy keeps its history — shows
+its work.
+
+**Why.** Nothing about her round is rolled: the same
+minute of the day finds her on the same stop with the
+same stock, so her round can be learned and her stock
+accounted to the unit. Her line is not in the
+economy's catalog, so for now the ledger lives with
+her routine; the day the catalog admits it, the ledger
+folds into the economy's own books without changing a
+number.
+
+**ELI25.** Tina runs the tightest schedule on the
+block: sell on the blanket, fifteen minutes restocking
+in the lane behind the stalls, fifteen minutes sitting
+on the benches with the full crate beside her, repeat.
+Same minute, same stop, same stock — and her record of
+what sold, what came back, and what refilled balances
+to the unit.
+
+## §WALLS
+
+*Source: receipts/WO-106-laneB.md (WO-106, Lane B).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v2.0.*
+
+**How.** Every paintable surface in the compiled world
+has an id (`surf-b…` buildings, `surf-r…` streets) in
+the surface registry. A piece is a signed stroke set:
+strokes, the drips the rain made while painting
+(computed from precipitation at signing), the surface,
+the zone, the author. File it through the walls
+client; it lands locally at once and settles to the
+registry when the link allows. Read a wall by surface
+or a whole zone; every piece you are served is verified
+against its author's key before it is shown. Painting
+over someone requires covering strokes — your piece's
+bounding box must contain theirs. When your piece is
+covered, a letter arrives in your letters and the rep
+your piece earned for staying up is minted as a grant;
+collect it and it settles onto your governor chain.
+The buff crew removes pieces on the dawn route, at the
+operator's per-dawn rate.
+
+**Why.** A wall anyone can paint is a publication
+surface, and publication is free (RFC-001) — so the
+registry's job is not permission, it is proof: whose
+strokes, on which real surface, in what weather,
+covered by whom, removed by whom. Strokes are the
+moderation boundary (there are no image uploads to
+moderate), the signed drips make the weather part of
+the evidence, and the cover rule makes painting over a
+person a deliberate, recorded act that notifies them —
+the street's etiquette, enforced by geometry.
+
+**ELI25.** The wall keeps receipts. You sign your piece
+the way you'd sign a tag, the rain's streaks are baked
+into the signature so nobody can fake a rainy-night
+piece on a dry day, and if someone buffs or covers you,
+the wall tells you and pays you for the time you were
+up.
+
+## §COGNITION
+
+*Source: receipts/WO-107-laneB.md (WO-107, Lane B).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v2.0.*
+
+**How.** When the game needs an NPC line, the cognition
+client signs a call naming the NPC and the moment, and
+the service answers from the server's own fold of your
+governor chain — never from anything the client claims.
+The answer carries a receipt: the exact model,
+provider, and tokenizer that produced it, and the token
+cost, charged against that NPC's budget dial. If the
+service cannot think — offline, the exchange is down,
+the call times out, or the budget is spent — the NPC
+falls back to its authored scripted lines, and the
+result is labelled degraded with the reason. Nothing
+about the fallback is hidden: the world can see the NPC
+got dumber, and why.
+
+**Why.** NPC brains are an exchange capability
+(RFC-002), which means they are rented cognition with
+receipts, not a black box. Folding server-side means a
+client cannot talk an NPC into believing a richer
+player than the chain proves; binding the exact model
+in the receipt means a silent model swap is detectable;
+labelling degradation means an outage reads as an
+outage, not as the game getting worse. The scripted
+banks are the floor the design guarantees — cognition
+is the ceiling it can rent.
+
+**ELI25.** The NPCs phone a brain and pay per thought
+out of a budget, and the phone bill names the exact
+brain that answered. If the line is dead they read from
+their script cards instead — and they tell you they're
+reading from cards.
+
+## §RAIN ON THE BLOCK
+
+*Source: receipts/U-035-laneC.md (U-035, Lane C).
+Transcribed from the receipt's G4 draft and re-cut
+into Law of Root shape in consolidation v2.0, with
+fact preservation checked against the draft (see
+receipts/MANUAL-CENSUS7-laneD.md).*
+
+**How.** When the sky opens, the block moves indoors
+by rule, the way it does on the real corner. The
+dealers don't vanish — they huddle on the benches,
+close together, still working. The vendors and the
+crowd go under Carnegie's roof. Nobody stands in the
+lane in the rain. And the pharmacy corner stands
+exactly as it stood, because the pharmacy remains open
+and its corner stands with it. When the rain stops,
+everyone is back on their dealt corner.
+
+**Why.** None of it is rolled: the weather is on the
+board before anyone commits, so the same rain at the
+same minute moves the same people to the same doors,
+and every person who moved can say where they went and
+why. The rain was a layer on the day, never a new deal
+— it overrides the round; it does not re-deal it.
+
+**ELI25.** Rain does not scatter the block at random —
+it moves it by rule, the way the real corner moves.
+Dealers squeeze together on the benches and keep
+working, vendors and the crowd duck under Carnegie's
+roof, the lane empties, and the pharmacy corner does
+not move because the pharmacy is open. You could have
+read the sky and known all of it before it happened;
+when the rain stops, everyone is back where their
+round put them.
 
 ## GAPS
 
@@ -2658,19 +2948,44 @@ above.)
   §BUNDLE addendum its draft directed; PERF2, which
   drafted no section, as a marked consolidation
   addendum under §PERFORMANCE).
-- **Committed after the v1.9 census** — the v1.9 census
+- **Committed after the v1.9 census** — CLOSED in
+  consolidation v2.0 (Lane D, Wave 11). The v1.9 census
   was taken at commit 4a05176: 75 committed receipts,
-  all accounted for. This wave's own MANUAL-CENSUS6
-  joins the embodied consolidation receipts; this
-  wave's REGRESSION-REFRESH receipt (Lane D, Wave 10,
-  Unit 2 — the replay-regression manifest refresh)
-  lands after the census and is the next pass's
-  fold-in, accounted under its own receipt. Still in
-  flight at this writing, receipts not yet committed:
-  Lane B's Wave 7 (WO-106 walls, WO-107 NPC cognition)
-  and Lane C's Wave 10 Unit 2 (U-034 vendor routines +
-  merch cycles). Whatever else lands after this census
-  is named here so the tail stays honest.
+  all accounted for. MANUAL-CENSUS6 joined the embodied
+  consolidation receipts. Everything this entry named
+  has landed and is folded in: Lane B's Wave 7 (WO-106
+  as §WALLS, WO-107 as §COGNITION, both transcribed
+  verbatim — their drafts carry the Law of Root shape)
+  and Lane C's Wave 10 Unit 2 (U-034 as §TINA'S ROUND,
+  transcribed and re-cut in the same pass). Landed
+  beside them and folded in the same pass: Lane C's
+  Wave 11 Unit 1 (U-035 as §RAIN ON THE BLOCK,
+  transcribed and re-cut) and Lane A's Wave 12 Unit 1
+  (DIALS2 as the addendum under §DIALS its receipt
+  directed). One receipt of the seven is accounted
+  without a section: REGRESSION-REFRESH (Lane D, Wave
+  10, Unit 2 — the replay-regression manifest refresh)
+  is a test-harness receipt of the WO-X03 class — no
+  player-facing surface; its documentation is the
+  receipt and the harness header in
+  tools/replay_regression.mjs. Its standing result is
+  recorded here so the gate's state is on the book:
+  the manifest now enumerates all 54 suites under
+  tools/ and fails loudly, naming any test file present
+  but unlisted (proven with a planted probe); the full
+  gate stands at 54/54 suites green, 2,795/2,795
+  checks, ALL PASS.
+- **Committed after the v2.0 census** — the v2.0
+  census was taken at commit da4d96c: 82 committed
+  receipts, all accounted for. Still in flight at this
+  writing, receipts not yet committed: Lane C's Wave
+  11 Unit 2 (U-033 bar crowds — working-tree changes
+  in client/js/npc.js and the client data files, test
+  untracked) and Lane A Wave 12 Unit 2 (the WO-004
+  wiring-test determinism pass — tools/
+  wo004_wiring_test.mjs modified in the tree). Whatever
+  else lands after this census is named here so the
+  tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -2740,8 +3055,20 @@ above.)
   shape. §PAPERS' source draft carries no Root
   markers, so §PAPERS stands in draft shape and joins
   the re-cut list: §THE PEOPLE, §MERCH ZONES, §THE TWO
-  MAPS, §PAPERS.)
-- **Uncommitted receipts** — none at v1.9 either: no
+  MAPS, §PAPERS.) (v2.0 rider: the re-cut list is
+  CLOSED — §THE PEOPLE, §MERCH ZONES, §THE TWO MAPS
+  and §PAPERS are re-cut into how-to + why + ELI25,
+  and the two v2.0 transcriptions whose drafts carried
+  no markers (§TINA'S ROUND, §RAIN ON THE BLOCK) are
+  re-cut at fold-in, in the same pass; §WALLS and
+  §COGNITION carry the shape as drafted. Fact
+  preservation was checked programmatically (fact
+  tokens per section, whitespace-normalized): all kept,
+  token sets and counts in receipts/MANUAL-CENSUS7-
+  laneD.md. Every Part V system section now stands in
+  Law of Root shape; the standing exception list is
+  §DIALS by design, alone.)
+- **Uncommitted receipts** — none at v2.0 either: no
   receipt files sit uncommitted in the working tree (the
   in-flight waves named in the tail entry have not
   written theirs yet). (At v1 this entry named

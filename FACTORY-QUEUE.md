@@ -1779,6 +1779,42 @@ U-002 lands and the tree is worth mirroring.
   - Lane D Wave 18 DISPATCHED: manual v2.7 (U-040
     first) + conditional manifest refresh 4 (if
     Lane B's WO-302 commits).
+  - POLLER DONE 2026-11-23 (Lane A): the TransLink
+    fallback poller (Rust, tools/rust) emits the
+    repeater's snapshots BYTE-IDENTICAL to the
+    Worker's own decoder on a full live MBTA
+    capture (555 vehicles / 1,160 trips / 113
+    alerts; the parity hunt found a real float
+    tie — JS rounds ties to even, Rust up; fixed
+    from the exact decimal expansion, pinned in
+    tests). cargo 7/7, coordinator re-ran. KV mode
+    config-complete, not live-fired (no token on
+    this VM). The key is now the ONLY transit
+    unknown. Commit 3885d51.
+  - DIALS4 DONE 2026-11-23 (Lane A): the checker
+    flip landed — dial_sheet 122/122 in the full
+    gate; the door's gap for the DOOR3 set is
+    closed. One named remainder: PARTY_DIALS (Lane
+    B's in-flight WO-302) is EXPECTED_MISSING with
+    proposed door key `party` — Lane C wires it
+    when party.js commits. Commit 5f7f07f.
+  - INTEGRATION PASS RESTRUCTURED 2026-11-23
+    (Zack's direct order — it runs PARALLEL, not
+    serialized behind lane traffic): Stream 1 owns
+    main.js + index.html + the jobs.js depot
+    rebind line — F1 night/dawn/survival, F2
+    governor boot + HUD + sync, F3 earn loops +
+    rebind, F4 the silent-$10 removal, F5 haunt
+    surfacing, SW registration, resumeFromMs, bus
+    emissions, manuals shelf, zone feed creation.
+    Stream 2 owns v1.js + v1-entities.js —
+    Entities.update at v1.js:114 (flips
+    entities_update), the weatherView LIVE||STALE
+    widen (flips stale_traffic), spawner/derived-
+    zone/encounter/bar-crowd hookups, patrol feed.
+    Both streams commit per chunk, boot-gated;
+    the coordinator verifies each flip as it
+    lands. DISPATCHED.
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

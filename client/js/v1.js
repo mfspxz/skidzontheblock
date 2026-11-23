@@ -16,6 +16,7 @@ import { createEpisodeGate, EPISODE_PACKAGES } from './systems/episodes.js';
 import { createTravelClient } from './systems/travel.js';
 import { fetchTransport, SYNC_DIALS } from './systems/sync.js';
 import { defaultStorage } from './replay.js';
+import { Secret } from './v1-secret.js';
 
 const INTERACT_RANGE = 78;
 const images = {};
@@ -58,6 +59,7 @@ function init(game) {
     ipoStatus: 'none',
     ipoPayout: 0,
     inventory: { soup: 0, phone: 0, ditch_share: 0 },
+    ritaMessages: false,
     mounted: false,
     ride: null,
     rideEntity: null,
@@ -99,6 +101,16 @@ function init(game) {
   // OSM footprints, and reports through the context's
   // notify if the data cannot be read.
   SROS.init(entityContext, {});
+  // THE NIGHT DEPOT (Unit 4): the secret's context is
+  // deliberately WITHOUT the game object — enterScene
+  // would set game.paused, and main.js starves V1.update
+  // while paused, which would freeze the scene's own
+  // input routing mid-scene. The freeze rides Player's
+  // gate instead (secretSceneHeld, published per frame),
+  // and the module paints its own scene through
+  // draw/drawOverlay. Its notify/showDialogue are the
+  // loop's own.
+  Secret.init({ notify, showDialogue, player: Player });
   const entities = Entities.getDebug();
   rides = entities.rides;
   serviceVehicles = entities.serviceVehicles;
@@ -182,6 +194,27 @@ function update(dt, game) {
   // on that body, as it did when this check stood at the
   // bottom of the step. (Integration S4, acceptance F3.)
   if (Player.stats.health <= 0) { game.onDeath?.(); respawn(); }
+  // THE NIGHT DEPOT (Unit 4): the module steps every
+  // frame (office discovery by proximity, the credits
+  // clock), the dog's trust syncs from the loop's own
+  // counter, and while its scene is up the scene owns
+  // input: E advances the script, 1/2 answer the choice.
+  // The module paints the scene itself (drawOverlay), so
+  // the route only routes keys and runs the tail duties.
+  Secret.update(dt);
+  Secret.syncDogTrust(state.dogTrust);
+  secretSceneHeld = Secret.getState().inScene;
+  if (secretSceneHeld) {
+    if (Input.isPressed('interact')) Secret.advance();
+    if (Secret.getState().phase === 'choice') {
+      if (Input.isPressed('choice1')) Secret.choose('keeper');
+      if (Input.isPressed('choice2')) Secret.choose('light');
+    }
+    if (state.notice && state.time >= state.notice.until) state.notice = null;
+    if (state.dialogue && state.time >= state.dialogue.until) state.dialogue = null;
+    game.cash = state.cash;
+    return;
+  }
   // SRO INTERIOR (Unit 3a): inside, the scene owns the
   // frame — the world holds still behind the walls, E
   // steps back out, and the corridor view (drawOverlay)
@@ -519,6 +552,7 @@ function currentPrompt() {
   if (target.type === 'sro-exit') return 'E step back out to the street';
   if (target.type === 'sro') return `E step inside ${target.ref.name}`;
   if (target.type === 'sro-resident') return SROS.prompt(target);
+  if (target.type === 'secret-office') return Secret.prompt();
   if (target.type === 'ball') return 'E pick up orange ball · Space throw';
   if (target.type === 'dog') return `E greet Brisket · trust ${state.dogTrust}`;
   if (target.type === 'mount') {
@@ -590,6 +624,13 @@ function nearestTarget() {
   // space, on the module's own range and distances.
   const sroTarget = SROS.nearestTarget();
   if (sroTarget) targets.push(sroTarget);
+  // Unit 4: the lost-property office is a target when the
+  // module itself says there is something to do there
+  // (its prompt is null beyond its own range).
+  if (Secret.prompt()) {
+    const office = Secret.getState().office;
+    targets.push({ type: 'secret-office', ref: office, distance: distance(Player, office) });
+  }
   return targets.filter(target => target.distance <= INTERACT_RANGE).sort((a, b) => a.distance - b.distance)[0] || null;
 }
 
@@ -705,6 +746,15 @@ function interact(game) {
     runTravelDesk();
     return;
   }
+  if (target.type === 'secret-office') {
+    // The module decides what the door does today:
+    // inspect it, ask the clerk about the phrase, or —
+    // with the invitation in hand — knock twice and go in.
+    const result = Secret.interact();
+    if (result.text) showDialogue('LOST PROPERTY', result.text, null, 1);
+    if (result.entered) notify('The crooked cyan door opens.');
+    return;
+  }
   if (target.type === 'rival') {
     showDialogue('RIVAL', 'You are standing in my extremely hypothetical territory.', 'voice/the_twenty_dollar_emergency_013.wav', 0.85);
     return;
@@ -774,8 +824,29 @@ function action(_game) {
   notify('You swing at the atmosphere. The atmosphere wins on points.');
 }
 
+// Unit 4: per-NPC talk counters — every conversation is
+// a distinct relationship event in the secret's ledger
+// (recordRelationship dedupes by event id, so the counter
+// IS the honesty: the same talk never counts twice, and
+// no talk is ever invented).
+const talkCounts = { mira: 0, devon: 0, eileen: 0, rita: 0 };
+
 function talk(npc) {
   if (npc.id === 'mira') {
+    Secret.recordRelationship('mira', `talk:mira:${++talkCounts.mira}`);
+    if (state.ritaMessages) {
+      state.ritaMessages = false;
+      Secret.recordFavor('rita-messages');
+      gameJournal('Carried Rita’s messages to Mira. Comprehensible-ish, as promised.');
+      showDialogue('MIRA', 'Rita’s messages. All of them. Even the ridiculous ones. Especially those.', npc.voice, npc.pitch);
+      return;
+    }
+    if (state.mission === 'soup_done' && !Secret.getState().favors['mira-stock']) {
+      Secret.recordFavor('mira-stock');
+      gameJournal('Mira counted her stock with you and kept the receipt.');
+      showDialogue('MIRA', 'Count it with me. Every can, every claim slip. People think the notebook is the business. The notebook is the receipt.', npc.voice, npc.pitch);
+      return;
+    }
     if (state.mission === 'start') {
       state.mission = 'deliver_soup';
       state.inventory.soup += 1;
@@ -787,9 +858,11 @@ function talk(npc) {
     return;
   }
   if (npc.id === 'eileen') {
+    Secret.recordRelationship('eileen', `talk:eileen:${++talkCounts.eileen}`);
     if (state.inventory.soup > 0) {
       state.inventory.soup -= 1;
       state.mission = 'soup_done';
+      Secret.recordFavor('eileen-basement');
       changeCash(20);
       gameJournal('Delivered Mira’s soup to Eileen. Earned $20 and disturbing church-basement credibility.');
       showDialogue('EILEEN', 'Hot soup and no excuses. You are learning, dear. Twenty dollars.', npc.voice, npc.pitch);
@@ -811,6 +884,42 @@ function talk(npc) {
       showDialogue('MARTY', 'The valuation is maturing. Financial cheese takes time, buddy.', npc.voice, npc.pitch);
     } else {
       showDialogue('MARTY', state.cash < 5 ? 'Come back with five bucks and fewer ethics.' : 'Your portfolio is now liquid. Mostly because it was in a ditch.', npc.voice, npc.pitch);
+    }
+    return;
+  }
+  if (npc.id === 'devon') {
+    Secret.recordRelationship('devon', `talk:devon:${++talkCounts.devon}`);
+    if (state.inventory.phone > 0) {
+      // The fictional phone goes home instead of to
+      // Mira's resale — the player's choice between $10
+      // and a favor is the game's, not the wiring's.
+      state.inventory.phone -= 1;
+      Secret.recordFavor('devon-phone');
+      gameJournal('Returned Devon’s fictional phone instead of selling it.');
+      showDialogue('DEVON', 'My phone! The sandwich cameras saw nothing. You are a saint of lost property.', npc.voice, npc.pitch);
+    } else {
+      showDialogue('DEVON', npc.lines[Math.floor(state.time / 5) % npc.lines.length], npc.voice, npc.pitch);
+    }
+    return;
+  }
+  if (npc.id === 'rita') {
+    Secret.recordRelationship('rita', `talk:rita:${++talkCounts.rita}`);
+    if (!state.ritaMessages && !Secret.getState().favors['rita-messages']) {
+      state.ritaMessages = true;
+      showDialogue('RITA', 'Take these messages to Mira, sweetheart. All of them. Especially the ridiculous ones.', npc.voice, npc.pitch);
+    } else {
+      showDialogue('RITA', npc.lines[Math.floor(state.time / 5) % npc.lines.length], npc.voice, npc.pitch);
+    }
+    return;
+  }
+  if (npc.id === 'jo') {
+    // The module decides what Jo has for you: an ordinary
+    // line, the ticket remark, or — when the ladder is
+    // climbed — the invitation itself (which the module
+    // delivers through the loop's own dialogue surface).
+    const result = Secret.talkTo('jo');
+    if (result?.type !== 'invitation') {
+      showDialogue('JO', result?.text || npc.lines[0], npc.voice, npc.pitch);
     }
     return;
   }
@@ -851,6 +960,10 @@ function updateDog(dt) {
       ball.mode = 'ground';
       ball.x = dog.x + 20;
       ball.y = dog.y + 8;
+      // Unit 4: the return is a secret-ledger event too —
+      // the id carries the running count, so each real
+      // return counts exactly once (the module dedupes).
+      Secret.recordDogReturn(`ball-return:${state.dogTrust}`);
       state.dogTrust += 1;
       changeCash(1);
       notify(`Brisket returned the ball. Trust ${state.dogTrust}. Paid $1 in civic respect.`);
@@ -1036,6 +1149,10 @@ function draw(ctx, camera) {
   if (ball.mode !== 'held') drawBall(ctx, ball.x, ball.y);
   if (state.hasBall) drawBall(ctx, Player.x + 10, Player.y - 16);
   ctx.restore();
+  // Unit 4: the office stands in the world (the module
+  // translates by the camera itself, and only draws in
+  // free-roam — inside the scene its overlay is the view).
+  Secret.draw(ctx, camera);
 }
 
 function drawPerson(ctx, npc) {
@@ -1203,6 +1320,10 @@ function drawOverlay(ctx) {
   // over the street view it replaced.
   if (sroInteriorHeld) SROS.drawInterior(ctx, { width, height });
   ctx.restore();
+  // Unit 4: the Night Depot's scene/credits overlay is
+  // the topmost surface in the game while it runs (the
+  // module no-ops in free-roam).
+  Secret.drawOverlay(ctx);
 }
 
 function missionText() {

@@ -181,6 +181,15 @@ gameBus.on(DIALOGUE_EVENTS.NODE, (record) => {
 gameBus.on(DIALOGUE_EVENTS.ENDED, () => {
   UI.setDialogueView(null);
 });
+// Choices route back the other way: ui.js's update turns a
+// number-key press or an option-row tap (one contract, two
+// surfaces) into a call on this handler with the option's
+// id, and the handler calls the entities choice seam — the
+// same Entities.dialogueChoose the loop suite drives. The
+// engine's answer comes back on the bus as the next NODE (or
+// ENDED), which the subscriptions above render; the handler
+// itself paints nothing.
+UI.setDialogueChoiceHandler((optionId) => Entities.dialogueChoose(optionId));
 
 // The manuals shelf (WO-108): the in-world reader surface,
 // exposed beside the RAG's THE BOOKS (Rag.setBooks is fed the

@@ -7,6 +7,13 @@ config, never constants buried in code. If a number tunes play
 and it is not on this sheet, that is an audit finding (see
 `receipts/WO-X01-laneA.md`).*
 
+*Work-order numbering notes (coordinator renumber rulings,
+2026-11-23): the art pass is **WO-X06** and the press kit is
+**WO-X07**. The dev plan's WO-X05 slot named the press kit;
+WO-X05 was spent on the performance slice instead (see
+`receipts/WO-X05-laneA.md`), so the press kit moves to WO-X07
+and the art pass takes WO-X06.*
+
 ## How retuning works
 
 - **Module registries** (`TRANSIT_CONFIG`, `WEATHER_CONFIG`,
@@ -389,6 +396,11 @@ the Frogger hazard the integration preserved.
 | textScaleMin | 0.8 | clamp floor for the scale |
 | textScaleMax | 1.6 | clamp ceiling for the scale |
 | touchTargetMinPx | 44 | mirrors INPUT_DIALS (single source: input.js) |
+| charWidthRatio | 0.62 | est. monospace char width / font px, layout only (WO-X04 follow-through) |
+| layoutGapPx | 14 | horizontal gap between flowed HUD items (WO-X04 follow-through) |
+| layoutRowGapPx | 6 | vertical gap between flowed HUD rows (WO-X04 follow-through) |
+| panelMarginPx | 16 | min gap between a panel and the canvas edge; panels clamp inside it (WO-X04 follow-through) |
+| promptMaxLines | 2 | prompt text wraps to at most this many lines (WO-X04 follow-through) |
 
 ### INPUT_DIALS — client/js/input.js
 
@@ -399,9 +411,47 @@ the Frogger hazard the integration preserved.
 
 ---
 
+## Addendum — Wave 5 (2026-11-23, Lane A)
+
+### PERF_DIALS — tools/perf_probe.mjs
+
+The frame-budget probe's registry. It lives in the harness,
+not the client: these numbers tune the *measurement* and the
+budgets the client's systems are held to, not play. Captured
+by import like the rest of the sheet.
+
+| Dial | Value | Meaning |
+|---|---|---|
+| frameBudgetMs | 16.7 | 60 fps frame budget the whole frame is held to |
+| warmupFrames | 60 | frames pumped before timing starts |
+| frameSamples | 240 | frames in the whole-frame timing run |
+| systemIterations | 200 | calls per system timing run |
+
+budgetsMs — per-system per-frame budget (ms):
+
+| System | Budget |
+|---|---|
+| map.update | 2 |
+| map.draw | 6 |
+| player.update | 0.5 |
+| player.draw | 1 |
+| v1.draw | 3 |
+| juice.update | 0.25 |
+| juice.drawWorld | 0.5 |
+| juice.drawScreen | 0.25 |
+| ui.draw | 2 |
+
+Measured results against these budgets live in
+receipts/WO-X05-laneA.md (whole frame within budget in every
+run; map.draw the dominant cost).
+
+---
+
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in
 receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
-in receipts/WO-X04-laneA.md. G4 manual section: this sheet
-is the dial chapter of the manual; fold into
+in receipts/WO-X04-laneA.md; the Wave 5 addendum (A11Y
+layout dials + PERF_DIALS) is receipted in
+receipts/DIAL-SHEET-ADDENDUM-laneA.md. G4 manual section:
+this sheet is the dial chapter of the manual; fold into
 docs/manual/SKIDZ-MANUAL.md at integration.*

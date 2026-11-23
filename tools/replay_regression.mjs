@@ -14,14 +14,28 @@
 //      night report names the cause — digger, route, hour,
 //      exposure — never an anonymous roll.
 //
-//   B. SUITE MANIFEST. Every existing unit suite runs as a
+//   B. SUITE MANIFEST. Every unit suite runs as a
 //      subprocess and the harness reports per-suite pass/fail
 //      counts in one table. A red suite anywhere turns the
-//      gate red.
+//      gate red. The manifest below enumerates every suite
+//      under tools/ — a suite is any file matching
+//      *_test.mjs — and a guard diffs the manifest against
+//      the directory on every run: a test file present but
+//      not listed (or listed but gone) FAILS THE GATE LOUDLY,
+//      naming each file, so the manifest can never silently
+//      lag the tree again. Non-suite .mjs files are not
+//      suites and never enter the manifest: manual_snapshot
+//      .mjs (the WO-108 generator), perf_probe.mjs (the
+//      WO-X05 probe), measure-playable-frame.mjs (Lane C's
+//      frame tool), surface_registry_gen.mjs (a generator),
+//      wo104_wo105_live_smoke.mjs (a live-production smoke,
+//      run deliberately, never in a gate), and this harness
+//      itself.
 //
 // Run: node tools/replay_regression.mjs
 // Exit code 0 = gate green. This file edits nothing.
 import { spawnSync } from 'node:child_process';
+import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import {
@@ -228,30 +242,88 @@ console.log('replay scenario: dug night — dream stain replay, named cause');
 // B. Suite manifest — every unit suite, one table
 // ============================================================
 console.log('\nsuite manifest');
+// The manifest: every *_test.mjs under tools/, enumerated
+// explicitly (boot first, the rest alphabetical). Refreshed
+// in consolidation REGRESSION-REFRESH (Lane D, Wave 10) from
+// the WO-X03 original's 21 suites to the full tree. The
+// guard below derives the on-disk set and fails loudly on
+// any drift, in either direction.
 const SUITES = [
   'boot_test.mjs',
-  'stain_test.mjs',
-  'sleep_test.mjs',
-  'buff_test.mjs',
-  'transit_test.mjs',
-  'transit_integration_test.mjs',
-  'weather_test.mjs',
-  'survival_test.mjs',
-  'jobs_test.mjs',
-  'depot_test.mjs',
-  'depot_swap_test.mjs',
   'books_test.mjs',
-  'dawn_test.mjs',
+  'buff_test.mjs',
+  'bundle_test.mjs',
+  'bus_test.mjs',
+  'clock_continuity_test.mjs',
+  'corners_test.mjs',
   'credits_test.mjs',
-  'tip_test.mjs',
+  'dawn_live_test.mjs',
+  'dawn_test.mjs',
+  'day_cycle_test.mjs',
+  'depot_live_test.mjs',
+  'depot_swap_test.mjs',
+  'depot_test.mjs',
+  'dial_sheet_test.mjs',
+  'full_life_live_test.mjs',
+  'full_life_test.mjs',
+  'gap_fixes_test.mjs',
+  'hauntings_curated_test.mjs',
+  'jobs_test.mjs',
+  'manuals_test.mjs',
+  'merch_zones_test.mjs',
   'npc_exchange_test.mjs',
+  'npc_routines_test.mjs',
+  'npc_spawn_test.mjs',
+  'offline_chain_test.mjs',
+  'save_schema_test.mjs',
+  'sleep_test.mjs',
+  'stain_test.mjs',
+  'survival_test.mjs',
+  'sw_cache_test.mjs',
+  'telemetry_test.mjs',
+  'tip_test.mjs',
+  'transit_integration_test.mjs',
+  'transit_live_test.mjs',
+  'transit_test.mjs',
+  'u020_fallback_test.mjs',
+  'vendor_cycles_test.mjs',
+  'weather_test.mjs',
+  'wo004_wiring_test.mjs',
   'wo005_status_test.mjs',
   'wo006_factions_test.mjs',
-  'wo004_wiring_test.mjs',
   'wo011_save_test.mjs',
+  'wo101_governor_test.mjs',
+  'wo102_sync_test.mjs',
+  'wo103_haunting_test.mjs',
+  'wo104_notes_test.mjs',
+  'wo105_papers_test.mjs',
+  'wo106_walls_test.mjs',
+  'wo107_cognition_test.mjs',
   'wo_x04_a11y_test.mjs',
+  'zone_encounters_test.mjs',
+  'zone_status_test.mjs',
+  'zone_ui_test.mjs',
 ];
 const toolsDir = path.dirname(fileURLToPath(import.meta.url));
+
+// Manifest guard: the manifest must equal the directory's
+// test set, exactly. Drift either way is a gate failure
+// with every offending file named — never a silent skip.
+{
+  const onDisk = readdirSync(toolsDir).filter((f) => f.endsWith('_test.mjs')).sort();
+  const unlisted = onDisk.filter((f) => !SUITES.includes(f));
+  const missing = SUITES.filter((f) => !onDisk.includes(f));
+  for (const f of unlisted) {
+    console.error(`MANIFEST GUARD: test file present but NOT in the manifest: tools/${f}`);
+  }
+  for (const f of missing) {
+    console.error(`MANIFEST GUARD: manifest entry missing on disk: tools/${f}`);
+  }
+  ok(unlisted.length === 0 && missing.length === 0,
+    `manifest guard: manifest == the tools/ test set (${onDisk.length} suites on disk)`
+    + (unlisted.length ? ` — UNLISTED: ${unlisted.join(', ')}` : '')
+    + (missing.length ? ` — MISSING: ${missing.join(', ')}` : ''));
+}
 
 function parseCounts(out, exitOk) {
   let m = out.match(/(\d+)\s+checks,\s+ALL PASS/);
@@ -268,6 +340,7 @@ function parseCounts(out, exitOk) {
 }
 
 const rows = [];
+const failureOutput = [];
 let suitesFailed = 0;
 let manifestPassed = 0;
 let manifestTotal = 0;
@@ -282,7 +355,11 @@ for (const suite of SUITES) {
   const exitOk = res.status === 0 && !res.error;
   const counts = parseCounts(out, exitOk);
   const passed = exitOk && counts.passed === counts.total;
-  if (!passed) suitesFailed += 1;
+  if (!passed) {
+    suitesFailed += 1;
+    const tail = out.trim().split('\n').slice(-25).join('\n');
+    failureOutput.push(`--- ${suite} (exit ${res.status === null ? 'timeout/signal' : res.status}) — output tail ---\n${tail}`);
+  }
   manifestPassed += counts.passed;
   manifestTotal += counts.total;
   rows.push({ suite, result: passed ? 'PASS' : 'FAIL', counts: `${counts.passed}/${counts.total}` });
@@ -292,6 +369,7 @@ console.log(`  ${'suite'.padEnd(nameWidth)}  result  checks`);
 for (const r of rows) {
   console.log(`  ${r.suite.padEnd(nameWidth)}  ${r.result.padEnd(6)}  ${r.counts}`);
 }
+for (const block of failureOutput) console.error(`\n${block}`);
 ok(suitesFailed === 0, `suite manifest: ${SUITES.length - suitesFailed}/${SUITES.length} suites green`);
 
 console.log(`\nREPLAY REGRESSION DONE: ${checks - failures}/${checks} scenario checks, `

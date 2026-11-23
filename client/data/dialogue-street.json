@@ -291,13 +291,159 @@
    "role": "paper_hawker",
    "time": "day",
    "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-039",
+   "line": "Hey, you need a fix?",
+   "registers": {
+    "T0": "Hey, you need a fix?",
+    "T1": "Back again. You need a fix?",
+    "T2": "{name}. You holding, or buying?",
+    "T3": "Boss. Holding, if you need — your price, not the corner's.",
+    "T4": "The block's holding for you. Say the word."
+   },
+   "role": "dealer",
+   "time": "any",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-040",
+   "line": "Green label, black market. Prices are on the blanket, and the blanket doesn't haggle with strangers.",
+   "registers": {
+    "T2": "For you? Green label, black market — blanket price, not the tourist price.",
+    "T3": "Your pick of the blanket, boss. The good stuff never touches it — I hold that back for names I know."
+   },
+   "role": "dealer",
+   "time": "any",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-041",
+   "line": "Suit yourself. Corner'll be here.",
+   "registers": {
+    "T3": "Any time, boss. You know where the corner is."
+   },
+   "role": "dealer",
+   "time": "any",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-042",
+   "line": "A word costs me nothing and buys you a door. Consider it spent.",
+   "registers": {
+    "T0": "For you? I don't know you. Earn the word first.",
+    "T4": "My word's been yours since before you asked."
+   },
+   "role": "dealer",
+   "time": "any",
+   "zone": "merch_block_south"
   }
  ],
+ "registers": {
+  "T0": {
+   "address": [
+    "new face",
+    "kid",
+    "hey-you"
+   ],
+   "pattern": "Nobody knows you: no name, no credit, every price spoken twice. The block is polite the way a locked door is polite."
+  },
+  "T1": {
+   "address": [
+    "neighbour",
+    "friend",
+    "you-again"
+   ],
+   "pattern": "Seen twice, greeted once. Small talk opens; tabs don't."
+  },
+  "T2": {
+   "address": [
+    "{name}",
+    "the regular",
+    "one of ours"
+   ],
+   "pattern": "Known: your name does the walking. People say it first, and mean it as a door opening."
+  },
+  "T3": {
+   "address": [
+    "boss",
+    "{name}",
+    "the connection"
+   ],
+   "pattern": "Connected: dealers wave you over, lookouts name you to each other, and trouble checks your face before it starts."
+  },
+  "T4": {
+   "address": [
+    "the name",
+    "boss of the block",
+    "{name}"
+   ],
+   "pattern": "The name on the block: conversations stop to make room, and what gets said to you gets said carefully."
+  }
+ },
  "schemaVersion": 1,
  "source": {
   "label": "Street dialogue for the modeled Main & Hastings map. All speakers are fictional archetypes of the corner; the suburban bigot exists to be laughed at by the entire block, per the design rule that bigots are the butt of the joke. No real person is depicted or quoted.",
   "offline": true,
   "status": "original-fiction-on-modeled-map"
  },
- "title": "Street Dialogue — Main & Hastings"
+ "title": "Street Dialogue — Main & Hastings",
+ "trees": {
+  "dealer-approach": {
+   "nodes": {
+    "approach": {
+     "line": "dlg-039",
+     "options": [
+      {
+       "id": "holding",
+       "label": "Yeah — what are you holding?",
+       "next": "wares"
+      },
+      {
+       "id": "good",
+       "label": "I'm good. Just passing.",
+       "next": "brush-off"
+      },
+      {
+       "effect": {
+        "kind": "reputation",
+        "verb": "vouch"
+       },
+       "id": "word",
+       "label": "Put in a word for me?",
+       "next": "word"
+      }
+     ]
+    },
+    "brush-off": {
+     "end": true,
+     "line": "dlg-041"
+    },
+    "wares": {
+     "line": "dlg-040",
+     "options": [
+      {
+       "effect": {
+        "kind": "encounter",
+        "verb": "buy"
+       },
+       "end": true,
+       "id": "buy",
+       "label": "I'll take it."
+      },
+      {
+       "id": "pass",
+       "label": "Too rich. Another night.",
+       "next": "brush-off"
+      }
+     ]
+    },
+    "word": {
+     "end": true,
+     "line": "dlg-042"
+    }
+   },
+   "start": "approach"
+  }
+ }
 }

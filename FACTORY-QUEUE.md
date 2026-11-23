@@ -874,3 +874,43 @@ U-002 lands and the tree is worth mirroring.
   - Lane D Wave 7 DISPATCHED: manual v1.7 fold-in →
     depot live-settlement parity (depot receipts
     settled through WO-102 sync, cent-for-cent).
+  - U-030 ZONE UI DONE 2026-11-23 (Lane C) — zone
+    plate under the HUD reads the U-027 feed (plate
+    only reads; standing derivation flagged when no
+    feed); presence composition extracted to ONE home
+    (composePresence / deriveStandingStatus in
+    v1-corners.js); Native Block renders faction
+    markers. tools/zone_ui_test.mjs 27/27 (governor
+    dealing moves the plate present→heavy). Commit
+    3f57408. NUMBERING: the package's U-030 line is
+    Zone Transition Events — the events already fire;
+    the remaining A/V feedback hookup is INTEGRATION
+    work (added to the pass).
+  - U-029b MERCH ZONES DONE 2026-11-23 (Lane C) — the
+    package's original U-029 line: in-zone prices
+    compose from the zone's presence record (DEALERS
+    heavy → sell +15%; LAW heavy → buybacks refused,
+    'heat-buyback-refused'); every in-zone result
+    carries a zone trace; out-of-zone byte-identical
+    legacy. tools/merch_zones_test.mjs 36/36. Commit
+    3ea4b10.
+  - FINDING + RULING (2026-11-23): the five
+    hastings-south stalls (the actual Merch Blanket
+    row) stand at y 2719 — OPEN STREET under the
+    compiled geometry (merch_block_south ≈ y 2979).
+    RULING: the compiled geometry is authoritative
+    (built from OSM world data; the package's U-038
+    also places the blanket on the south side) — the
+    STALLS move into the polygon (Lane C Wave 9),
+    the polygons don't. Until then the blanket row
+    trades at catalog under the legacy path.
+  - Lane C Wave 9 DISPATCHED: stall reconciliation
+    (evidence escape hatch if the polygon covers
+    roadway) → U-031 NPC identities + core routines.
+  - PACKAGE NOTE (coordinator, from the U-03x/04x
+    text): several unbuilt package lines carry
+    pre-doctrine flat-chance language (U-037 30%/80%
+    states, U-040 randomized 70% loss). The CHANCE
+    DOCTRINE supersedes wherever they are worked —
+    same treatment as U-081; briefs must re-express
+    them as dealt/composed state.

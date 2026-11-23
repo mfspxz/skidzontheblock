@@ -286,3 +286,39 @@ CREATE TABLE IF NOT EXISTS entitlements (
 );
 
 CREATE INDEX IF NOT EXISTS entitlements_by_account ON entitlements (account_id, seq);
+
+-- WO-302 migration:
+--   ALTER TABLE identities ADD COLUMN party_count INTEGER NOT NULL DEFAULT 0;
+
+-- WO-302: block parties (spec 4.4) — scheduled event
+-- nights in one zone. A party row fixes the night's
+-- window (Vancouver wall-clock, computed by the shared
+-- party module) at creation and is never rewritten
+-- except by the close, which stamps closed_at and the
+-- folded result exactly once. An entrant row fixes the
+-- entrant's governor life-chain head (seq + seal) at
+-- entry — the baseline anchor the score folds from.
+-- The result is a claim over the receipt chains, not a
+-- score table: anyone holding the chains re-proves it.
+CREATE TABLE IF NOT EXISTS parties (
+  party_id   TEXT PRIMARY KEY,
+  host       TEXT NOT NULL,
+  zone       TEXT NOT NULL,
+  night_key  TEXT NOT NULL,
+  starts_at  INTEGER NOT NULL,
+  ends_at    INTEGER NOT NULL,
+  created_at INTEGER NOT NULL,
+  closed_at  INTEGER,
+  result     TEXT
+);
+
+CREATE INDEX IF NOT EXISTS parties_by_zone ON parties (zone, starts_at);
+
+CREATE TABLE IF NOT EXISTS party_entrants (
+  party_id   TEXT NOT NULL,
+  account_id TEXT NOT NULL,
+  entry_seq  INTEGER NOT NULL,
+  entry_seal TEXT NOT NULL,
+  entered_at INTEGER NOT NULL,
+  PRIMARY KEY (party_id, account_id)
+);

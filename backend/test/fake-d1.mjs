@@ -32,6 +32,8 @@ export class FakeD1 {
     this.wallBuffs = [];       // {dawn_key, piece_id, by_member, account_id, created_at}
     this.cognitionCalls = [];  // {call_id, account_id, npc_id, kind, mode, model, provider, tokenizer, line_id, cost, seal, at, created_at}
     this.entitlements = [];    // {entry_id, account_id, seq, sku_id, action, source, ref, prev, seal, created_at}
+    this.parties = new Map();  // party_id -> {host, zone, night_key, starts_at, ends_at, created_at, closed_at, result}
+    this.partyEntrants = [];   // {party_id, account_id, entry_seq, entry_seal, entered_at}
   }
 
   prepare(sql) {
@@ -125,7 +127,8 @@ export class FakeD1 {
       if (this.identities.has(args[0])) throw new Error('UNIQUE constraint failed: identities');
       this.identities.set(args[0], {
         key_id: args[1], public_key: args[2], envelope_count: 0, stain_count: 0,
-        note_count: 0, paper_count: 0, wall_count: 0, cognition_count: 0, store_count: 0, created_at: args[3],
+        note_count: 0, paper_count: 0, wall_count: 0, cognition_count: 0, store_count: 0,
+        party_count: 0, created_at: args[3],
       });
       return null;
     }
@@ -162,6 +165,60 @@ export class FakeD1 {
     if (text === S.identityBumpStore) {
       const row = this.identities.get(args[0]);
       if (row) row.store_count = (row.store_count || 0) + 1;
+      return null;
+    }
+    if (text === S.identityBumpParty) {
+      const row = this.identities.get(args[0]);
+      if (row) row.party_count = (row.party_count || 0) + 1;
+      return null;
+    }
+    // WO-302 block parties.
+    const partyRow = (id, p) => ({
+      party_id: id, host: p.host, zone: p.zone, night_key: p.night_key,
+      starts_at: p.starts_at, ends_at: p.ends_at, created_at: p.created_at,
+      closed_at: p.closed_at, result: p.result,
+    });
+    if (text === S.partyInsert) {
+      const [party_id, host, zone, night_key, starts_at, ends_at, created_at] = args;
+      if (this.parties.has(party_id)) throw new Error('UNIQUE constraint failed: parties');
+      this.parties.set(party_id, {
+        host, zone, night_key, starts_at, ends_at, created_at, closed_at: null, result: null,
+      });
+      return null;
+    }
+    if (text === S.partyGet) {
+      const p = this.parties.get(args[0]);
+      return mode === 'first' ? (p ? partyRow(args[0], p) : null) : (p ? [partyRow(args[0], p)] : []);
+    }
+    if (text === S.partiesByZone) {
+      const rows = [...this.parties.entries()]
+        .filter(([, p]) => p.zone === args[0])
+        .sort((a, b) => b[1].starts_at - a[1].starts_at)
+        .slice(0, args[1])
+        .map(([id, p]) => partyRow(id, p));
+      return mode === 'first' ? (rows[0] || null) : rows;
+    }
+    if (text === S.entrantInsert) {
+      const [party_id, account_id, entry_seq, entry_seal, entered_at] = args;
+      if (this.partyEntrants.some(e => e.party_id === party_id && e.account_id === account_id)) {
+        throw new Error('UNIQUE constraint failed: party_entrants');
+      }
+      this.partyEntrants.push({ party_id, account_id, entry_seq, entry_seal, entered_at });
+      return null;
+    }
+    if (text === S.entrantGet) {
+      const e = this.partyEntrants.find(x => x.party_id === args[0] && x.account_id === args[1]);
+      return mode === 'first' ? (e || null) : (e ? [e] : []);
+    }
+    if (text === S.entrantsForParty) {
+      const rows = this.partyEntrants
+        .filter(e => e.party_id === args[0])
+        .sort((a, b) => a.entered_at - b.entered_at);
+      return mode === 'first' ? (rows[0] || null) : rows;
+    }
+    if (text === S.partyClose) {
+      const p = this.parties.get(args[2]);
+      if (p && p.closed_at === null) { p.closed_at = args[0]; p.result = args[1]; }
       return null;
     }
     // WO-201 entitlement ledger.

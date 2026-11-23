@@ -137,7 +137,7 @@ import {
   persistCommit, persistStartLife, rateConfig, checkRateLimit,
   getIdentity, registerIdentity, bumpEnvelopeCount, bumpStainCount,
   bumpNoteCount, bumpPaperCount, bumpWallCount, bumpCognitionCount,
-  bumpStoreCount,
+  bumpStoreCount, bumpPartyCount,
   getIdentityKey,
 } from './core.js';
 import {
@@ -159,8 +159,11 @@ import {
 import { cognitionConfig, serveCognition } from './cognition.js';
 import {
   storeDials, paymentProvider, grantEntitlement, revokeEntitlement,
-  entitlementsFor, CATALOG_AUDIT,
+  giftEntitlement, entitlementsFor, CATALOG_AUDIT,
 } from './store.js';
+import {
+  createParty, enterParty, getParty, listPartiesForZone,
+} from './party.js';
 import { catalogView, skuById } from '../../client/js/systems/store-catalog.js';
 import { verifyLog } from '../../client/js/replay.js';
 import { ZoneRoom } from './zone.js';
@@ -259,6 +262,7 @@ async function totals(url, env) {
     wallCount: identity ? identity.wallCount : 0,
     cognitionCount: identity ? identity.cognitionCount : 0,
     storeCount: identity ? identity.storeCount : 0,
+    partyCount: identity ? identity.partyCount : 0,
   });
 }
 
@@ -917,6 +921,147 @@ async function storePurchase(request, env) {
   });
 }
 
+// --- WO-302: block parties -----------------------------------
+// Create and enter are Noter envelopes on the author's
+// '<accountId>:party' stream; reads are plain reads on
+// player events (G2). A successful create also tells the
+// zone's Durable Object its schedule — the worker's own
+// stub fetch to the internal __party path, best-effort:
+// the party stands on the D1 record either way, and the
+// read reports whether the badge landed (zoneNotified).
+
+async function partyStreamGate(request, env, expectedKind) {
+  let envelope;
+  try {
+    envelope = await request.json();
+  } catch {
+    return { error: json(400, { ok: false, code: 'invalid-json' }) };
+  }
+  const shape = checkNoterShape(envelope);
+  if (!shape.ok) return { error: json(400, { ok: false, code: shape.code }) };
+  const accountId = envelope.author;
+  const identity = await getIdentity(env.DB, accountId);
+  const idCheck = await verifyNoterIdentity(envelope, identity);
+  if (!idCheck.ok) return { error: json(idCheck.status, { ok: false, code: idCheck.code }) };
+  if (envelope.kind !== expectedKind) {
+    return { error: json(400, { ok: false, code: 'invalid-noter-envelope' }) };
+  }
+  const streamKey = `${accountId}:party`;
+  const vv = checkVersionVector(envelope, streamKey, identity.partyCount + 1);
+  if (!vv.ok) return { error: json(vv.status, { ok: false, code: vv.code }) };
+  return { envelope, accountId, identity };
+}
+
+async function partyCreate(request, env) {
+  const gate = await partyStreamGate(request, env, 'party-create');
+  if (gate.error) return gate.error;
+  const nowS = Math.floor(Date.now() / 1000);
+  const rate = await checkRateLimit(env.DB, gate.accountId, rateConfig(env), nowS);
+  if (rate.limited) return json(429, { ok: false, code: 'rate-limited' });
+  const result = await createParty(env.DB, gate.accountId, gate.envelope.content, Date.now());
+  await bumpPartyCount(env.DB, gate.accountId);
+  if (!result.ok) {
+    return json(result.status, {
+      ok: false, code: result.code, conflict: result.conflict || null,
+      partyCount: gate.identity.partyCount + 1,
+    });
+  }
+  let zoneNotified = false;
+  if (env.ZONE) {
+    try {
+      const stub = env.ZONE.get(env.ZONE.idFromName(result.party.zone));
+      const res = await stub.fetch(new Request('https://zone.internal/__party', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          t: 'party-schedule',
+          party: {
+            id: result.party.partyId,
+            startsAt: result.party.startsAt,
+            endsAt: result.party.endsAt,
+          },
+        }),
+      }));
+      zoneNotified = res.ok;
+    } catch {
+      zoneNotified = false;
+    }
+  }
+  return json(200, {
+    ok: true, already: result.already, party: result.party, zoneNotified,
+    partyCount: gate.identity.partyCount + 1,
+  });
+}
+
+async function partyEnter(request, env) {
+  const gate = await partyStreamGate(request, env, 'party-enter');
+  if (gate.error) return gate.error;
+  const nowS = Math.floor(Date.now() / 1000);
+  const rate = await checkRateLimit(env.DB, gate.accountId, rateConfig(env), nowS);
+  if (rate.limited) return json(429, { ok: false, code: 'rate-limited' });
+  const result = await enterParty(env.DB, gate.accountId, gate.envelope.content, Date.now());
+  await bumpPartyCount(env.DB, gate.accountId);
+  if (!result.ok) {
+    return json(result.status, {
+      ok: false, code: result.code,
+      partyCount: gate.identity.partyCount + 1,
+    });
+  }
+  return json(200, {
+    ok: true, already: result.already, entrant: result.entrant, party: result.party,
+    partyCount: gate.identity.partyCount + 1,
+  });
+}
+
+async function partyRead(url, env) {
+  const id = url.searchParams.get('id');
+  const zone = url.searchParams.get('zone');
+  if (id) {
+    const view = await getParty(env.DB, id, Date.now());
+    if (!view.ok) return json(view.status, { ok: false, code: view.code });
+    return json(200, view);
+  }
+  if (zone) {
+    const parties = await listPartiesForZone(env.DB, zone);
+    return json(200, { ok: true, zone, parties });
+  }
+  return json(400, { ok: false, code: 'invalid-request' });
+}
+
+async function partyStream(url, env) {
+  const accountId = url.searchParams.get('account');
+  if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
+  const identity = await getIdentity(env.DB, accountId);
+  return json(200, {
+    ok: true, accountId,
+    partyCount: identity ? identity.partyCount : 0,
+  });
+}
+
+// WO-303: a gift is a signed act on the GIVER's store
+// stream (the receiver's ledger grows without their
+// stream moving — entitlement entries are not
+// vv-ordered, and the receiver's own next store act
+// resyncs from the entitlements read as usual).
+async function storeGift(request, env) {
+  const gate = await storeStreamGate(request, env, 'store-gift');
+  if (gate.error) return gate.error;
+  const nowS = Math.floor(Date.now() / 1000);
+  const rate = await checkRateLimit(env.DB, gate.accountId, rateConfig(env), nowS);
+  if (rate.limited) return json(429, { ok: false, code: 'rate-limited' });
+  const result = await giftEntitlement(
+    env.DB, gate.accountId, gate.envelope.content, storeDials(env), nowS,
+  );
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpStoreCount(env.DB, gate.accountId);
+  return json(200, {
+    ok: true, already: result.already, giftRef: result.giftRef,
+    entry: result.entry, receiverEntry: result.receiverEntry,
+    owned: result.owned, bonuses: result.bonuses, giverOwned: result.giverOwned,
+    storeCount: gate.identity.storeCount + 1,
+  });
+}
+
 async function identityKey(url, env) {
   const accountId = url.searchParams.get('account');
   if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
@@ -1048,6 +1193,21 @@ export default {
       }
       if (request.method === 'POST' && url.pathname === '/v1/store/purchase') {
         return await storePurchase(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/store/gift') {
+        return await storeGift(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/party/create') {
+        return await partyCreate(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/party/enter') {
+        return await partyEnter(request, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/party') {
+        return await partyRead(url, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/party/stream') {
+        return await partyStream(url, env);
       }
       return json(404, { ok: false, code: 'no-route' });
     } catch (err) {

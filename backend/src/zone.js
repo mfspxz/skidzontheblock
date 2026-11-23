@@ -92,7 +92,12 @@ export class ZoneRoom {
       this.record = stored && typeof stored === 'object' ? stored : {
         tick: 0, at: 0, anchors: {}, resumes: {},
         counters: { joins: 0, resumes: 0, refused: 0, movesIn: 0, ticks: 0, sends: 0 },
+        parties: [],
       };
+      // WO-302: the party schedules this zone carries
+      // ({ id, startsAt, endsAt }, soonest first). Records
+      // persisted before parties existed carry none.
+      if (!Array.isArray(this.record.parties)) this.record.parties = [];
     });
   }
 
@@ -155,7 +160,34 @@ export class ZoneRoom {
     return this.eventStamps.filter(t => t > floor).length;
   }
 
+  // WO-302: the party badge. The schedules sit in the
+  // record (a short list — a zone can hold tonight's
+  // party and tomorrow's at once), written by the
+  // governor worker when a party is created for this
+  // zone. Whether a party is LIVE is a pure function
+  // of the clock against its window — computed per
+  // frame, never polled (G2). mode 'party' = full
+  // co-presence (spec 4.4): the game loop renders these
+  // players as bodies. 'phantom' is the default haunting.
+  activeParty(nowMs = Date.now()) {
+    const parties = this.record ? this.record.parties : [];
+    return parties.find(p => nowMs >= p.startsAt && nowMs < p.endsAt) || null;
+  }
+
+  // The next schedule worth naming: the soonest one not
+  // yet over, else the most recent one still on record.
+  scheduledParty(nowMs = Date.now()) {
+    const parties = this.record ? this.record.parties : [];
+    return parties.find(p => p.endsAt > nowMs) || parties[parties.length - 1] || null;
+  }
+
+  partyBadge(nowMs = Date.now()) {
+    const active = this.activeParty(nowMs);
+    return { party: active, mode: active ? 'party' : 'phantom' };
+  }
+
   stats() {
+    const badge = this.partyBadge();
     return {
       zone: this.zoneName,
       tick: this.record ? this.record.tick : 0,
@@ -165,6 +197,9 @@ export class ZoneRoom {
       eventBudgetPerS: this.dials.eventBudgetPerS,
       counters: this.record ? { ...this.record.counters } : null,
       dials: { ...this.dials },
+      party: badge.party,
+      scheduledParty: this.scheduledParty(),
+      mode: badge.mode,
     };
   }
 
@@ -173,6 +208,35 @@ export class ZoneRoom {
   // WebSocketPair + acceptWebSocket (hibernation) ->
   // handleSession. Anything else is the snapshot read.
   async fetch(request) {
+    // WO-302: the governor worker's party-schedule call.
+    // Internal only by construction: the public routes
+    // match GET connect|state, so this path is reachable
+    // solely through the worker's own stub fetch.
+    if (request.method === 'POST'
+      && new URL(request.url).pathname.endsWith('/__party')) {
+      let body = null;
+      try { body = await request.json(); } catch { body = null; }
+      const party = body && body.t === 'party-schedule' ? body.party : null;
+      if (!party || typeof party.id !== 'string'
+        || !Number.isSafeInteger(party.startsAt) || !Number.isSafeInteger(party.endsAt)) {
+        return json(400, { ok: false, code: 'invalid-party-schedule' });
+      }
+      // Upsert into the schedule list: the same party
+      // re-notified replaces itself, nights already over
+      // fall off, and the list stays soonest-first and
+      // short (a zone's future is a handful of nights).
+      const nowMs = Date.now();
+      const kept = this.record.parties
+        .filter(p => p.id !== party.id && p.endsAt > nowMs);
+      kept.push({ id: party.id, startsAt: party.startsAt, endsAt: party.endsAt });
+      kept.sort((a, b) => a.startsAt - b.startsAt);
+      this.record.parties = kept.slice(0, 8);
+      await this.ctx.storage.put(STATE_KEY, this.record);
+      return json(200, {
+        ok: true, zone: this.zoneName,
+        party: this.record.parties.find(p => p.id === party.id) || null,
+      });
+    }
     const upgrade = request.headers.get('Upgrade');
     if (!upgrade || upgrade.toLowerCase() !== 'websocket') {
       this.ensureWarm();
@@ -241,6 +305,7 @@ export class ZoneRoom {
     else this.record.counters.joins += 1;
     await this.persist();
     await this.armAlarm();
+    const badge = this.partyBadge();
     ws.send(JSON.stringify({
       t: resumed ? 'resumed' : 'welcome',
       playerId: accountId,
@@ -251,6 +316,8 @@ export class ZoneRoom {
       you: { ...start },
       players: this.snapshotPlayers(),
       dials: { tickHz: this.dials.tickHz },
+      party: badge.party,
+      mode: badge.mode,
     }));
     this.fanout({ t: 'event', kind: resumed ? 'back' : 'joined', playerId: accountId }, ws);
   }
@@ -364,7 +431,11 @@ export class ZoneRoom {
     this.record.at = Date.now();
     this.record.counters.ticks += 1;
     const players = this.snapshotPlayers();
-    this.fanout({ t: 'state', tick: this.record.tick, at: this.record.at, players });
+    const badge = this.partyBadge(this.record.at);
+    this.fanout({
+      t: 'state', tick: this.record.tick, at: this.record.at, players,
+      party: badge.party, mode: badge.mode,
+    });
     await this.persist();
     await this.ctx.storage.setAlarm(Date.now() + this.tickMs);
   }

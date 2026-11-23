@@ -79,6 +79,15 @@ export function createZoneNetClient({
   let connected = false;
   let resumed = false;
   let lastError = null;
+  // WO-302: the zone's block-party badge, carried on the
+  // DO's welcome/state frames. mode 'party' = full
+  // co-presence — the game loop renders remote players
+  // as solid bodies (collision, trade, a sleeper dug out
+  // together); 'phantom' is the default haunting, where
+  // sampleRemote feeds ghosts. This client only reports
+  // the mode; rendering is the loop's call.
+  let party = null;
+  let mode = 'phantom';
   let frames = [];           // [{at, players: Map(id -> {x,y,vx,vy})}]
   let pendingMove = null;
   let lastMoveSentAt = -Infinity;
@@ -98,6 +107,11 @@ export function createZoneNetClient({
     let msg;
     try { msg = JSON.parse(data); } catch { return; }
     if (!msg || typeof msg.t !== 'string') return;
+    if ((msg.t === 'welcome' || msg.t === 'resumed' || msg.t === 'state')
+      && 'party' in msg) {
+      party = msg.party || null;
+      mode = msg.mode === 'party' ? 'party' : 'phantom';
+    }
     if (msg.t === 'welcome' || msg.t === 'resumed') {
       playerId = msg.playerId;
       resumed = msg.t === 'resumed';
@@ -130,6 +144,8 @@ export function createZoneNetClient({
     frames = [];
     resumed = false;
     lastError = null;
+    party = null;
+    mode = 'phantom';
     socket = socketFactory(url);
     socket.addEventListener('message', (ev) => handleMessage(ev.data));
     socket.addEventListener('close', () => { connected = false; });
@@ -224,6 +240,8 @@ export function createZoneNetClient({
       resumed,
       lastError,
       framesHeld: frames.length,
+      party: party ? { ...party } : null,
+      mode,
       dials: { ...dials },
     };
   }

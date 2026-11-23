@@ -98,7 +98,7 @@ const SQL = {
   // vector position; stain_count is the haunting stream's
   // (WO-103). Both live on the identity row: an author who
   // syncs is by definition a registered identity.
-  identityGet: 'SELECT account_id, key_id, public_key, envelope_count, stain_count, note_count, paper_count, wall_count, cognition_count, store_count, created_at FROM identities WHERE account_id = ?',
+  identityGet: 'SELECT account_id, key_id, public_key, envelope_count, stain_count, note_count, paper_count, wall_count, cognition_count, store_count, party_count, created_at FROM identities WHERE account_id = ?',
   identityInsert: 'INSERT INTO identities (account_id, key_id, public_key, envelope_count, stain_count, created_at) VALUES (?, ?, ?, 0, 0, ?)',
   identityBumpEnvelope: 'UPDATE identities SET envelope_count = envelope_count + 1 WHERE account_id = ?',
   identityBumpStain: 'UPDATE identities SET stain_count = stain_count + 1 WHERE account_id = ?',
@@ -107,6 +107,21 @@ const SQL = {
   identityBumpWall: 'UPDATE identities SET wall_count = wall_count + 1 WHERE account_id = ?',
   identityBumpCognition: 'UPDATE identities SET cognition_count = cognition_count + 1 WHERE account_id = ?',
   identityBumpStore: 'UPDATE identities SET store_count = store_count + 1 WHERE account_id = ?',
+  identityBumpParty: 'UPDATE identities SET party_count = party_count + 1 WHERE account_id = ?',
+  // WO-302: block parties (spec 4.4) — the schedule and
+  // the entry anchors. A party row fixes the night's
+  // window at creation; an entrant row fixes the
+  // entrant's life-chain head (seq + seal) at entry.
+  // The close writes closed_at + the folded result once;
+  // the result is a claim the receipts alone can re-prove
+  // (party.js verifyPartyResult), never a mutable score.
+  partyInsert: 'INSERT INTO parties (party_id, host, zone, night_key, starts_at, ends_at, created_at, closed_at, result) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, NULL)',
+  partyGet: 'SELECT party_id, host, zone, night_key, starts_at, ends_at, created_at, closed_at, result FROM parties WHERE party_id = ?',
+  partiesByZone: 'SELECT party_id, host, zone, night_key, starts_at, ends_at, created_at, closed_at, result FROM parties WHERE zone = ? ORDER BY starts_at DESC LIMIT ?',
+  entrantInsert: 'INSERT INTO party_entrants (party_id, account_id, entry_seq, entry_seal, entered_at) VALUES (?, ?, ?, ?, ?)',
+  entrantGet: 'SELECT party_id, account_id, entry_seq, entry_seal, entered_at FROM party_entrants WHERE party_id = ? AND account_id = ?',
+  entrantsForParty: 'SELECT party_id, account_id, entry_seq, entry_seal, entered_at FROM party_entrants WHERE party_id = ? ORDER BY entered_at ASC',
+  partyClose: 'UPDATE parties SET closed_at = ?, result = ? WHERE party_id = ? AND closed_at IS NULL',
   // WO-201: the entitlement ledger (spec 7.4) — one row
   // per grant/revoke entry, hash-chained per account
   // (the chain columns mirror the receipt tables). The
@@ -330,6 +345,7 @@ export async function getIdentity(db, accountId) {
     wallCount: row.wall_count || 0,
     cognitionCount: row.cognition_count || 0,
     storeCount: row.store_count || 0,
+    partyCount: row.party_count || 0,
     createdAt: row.created_at,
   };
 }
@@ -372,6 +388,10 @@ export async function bumpCognitionCount(db, accountId) {
 
 export async function bumpStoreCount(db, accountId) {
   await db.prepare(SQL.identityBumpStore).bind(accountId).run();
+}
+
+export async function bumpPartyCount(db, accountId) {
+  await db.prepare(SQL.identityBumpParty).bind(accountId).run();
 }
 
 // The pinned public key for an account, served so readers

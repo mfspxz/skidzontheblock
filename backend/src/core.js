@@ -97,12 +97,37 @@ const SQL = {
   // vector position; stain_count is the haunting stream's
   // (WO-103). Both live on the identity row: an author who
   // syncs is by definition a registered identity.
-  identityGet: 'SELECT account_id, key_id, public_key, envelope_count, stain_count, note_count, paper_count, created_at FROM identities WHERE account_id = ?',
+  identityGet: 'SELECT account_id, key_id, public_key, envelope_count, stain_count, note_count, paper_count, wall_count, cognition_count, created_at FROM identities WHERE account_id = ?',
   identityInsert: 'INSERT INTO identities (account_id, key_id, public_key, envelope_count, stain_count, created_at) VALUES (?, ?, ?, 0, 0, ?)',
   identityBumpEnvelope: 'UPDATE identities SET envelope_count = envelope_count + 1 WHERE account_id = ?',
   identityBumpStain: 'UPDATE identities SET stain_count = stain_count + 1 WHERE account_id = ?',
   identityBumpNote: 'UPDATE identities SET note_count = note_count + 1 WHERE account_id = ?',
   identityBumpPaper: 'UPDATE identities SET paper_count = paper_count + 1 WHERE account_id = ?',
+  identityBumpWall: 'UPDATE identities SET wall_count = wall_count + 1 WHERE account_id = ?',
+  identityBumpCognition: 'UPDATE identities SET cognition_count = cognition_count + 1 WHERE account_id = ?',
+  // WO-106: the walls registry (spec 5.4) — pieces on
+  // registered surfaces, the cover letters (ref-notify),
+  // the longevity rep-grant ledger (the WO-104 claim
+  // pattern), and the dawn buff schedule ledger.
+  pieceInsert: 'INSERT INTO wall_pieces (piece_id, account_id, surface_id, zone, strokes, drips, precip_mm, at, witnessed, status, covers_id, covered_by, buffed_at, buffed_by, envelope, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, NULL, ?, ?)',
+  pieceGet: 'SELECT piece_id, account_id, surface_id, zone, strokes, drips, precip_mm, at, witnessed, status, covers_id, covered_by, buffed_at, buffed_by, envelope FROM wall_pieces WHERE piece_id = ?',
+  piecesByZone: 'SELECT piece_id, account_id, surface_id, zone, strokes, drips, precip_mm, at, witnessed, status, covers_id, covered_by, buffed_at, buffed_by, envelope FROM wall_pieces WHERE zone = ? ORDER BY at ASC',
+  piecesBySurface: 'SELECT piece_id, account_id, surface_id, zone, strokes, drips, precip_mm, at, witnessed, status, covers_id, covered_by, buffed_at, buffed_by, envelope FROM wall_pieces WHERE surface_id = ? ORDER BY at ASC',
+  pieceLiveOnSurface: "SELECT piece_id, account_id, surface_id, zone, strokes, drips, precip_mm, at, witnessed, status, covers_id, covered_by, buffed_at, buffed_by, envelope FROM wall_pieces WHERE surface_id = ? AND status = 'live' ORDER BY at ASC",
+  pieceSetCovered: "UPDATE wall_pieces SET status = 'covered', covered_by = ? WHERE piece_id = ?",
+  pieceSetCovers: 'UPDATE wall_pieces SET covers_id = ? WHERE piece_id = ?',
+  pieceSetBuffed: "UPDATE wall_pieces SET status = 'buffed', buffed_at = ?, buffed_by = ? WHERE piece_id = ?",
+  letterInsert: 'INSERT INTO wall_letters (letter_id, account_id, kind, piece_id, by_account, surface_id, at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+  lettersForAccount: 'SELECT letter_id, account_id, kind, piece_id, by_account, surface_id, at FROM wall_letters WHERE account_id = ? ORDER BY created_at DESC LIMIT 100',
+  wallGrantInsert: 'INSERT INTO wall_grants (grant_id, piece_id, account_id, amount, claimed_at, created_at) VALUES (?, ?, ?, ?, NULL, ?)',
+  wallGrantsForAccount: 'SELECT grant_id, piece_id, account_id, amount FROM wall_grants WHERE account_id = ? AND claimed_at IS NULL ORDER BY created_at ASC',
+  wallGrantClaim: 'UPDATE wall_grants SET claimed_at = ? WHERE grant_id = ? AND account_id = ? AND claimed_at IS NULL',
+  buffCountForDawn: 'SELECT COUNT(*) AS n FROM wall_buffs WHERE dawn_key = ?',
+  buffInsert: 'INSERT INTO wall_buffs (dawn_key, piece_id, by_member, account_id, created_at) VALUES (?, ?, ?, ?, ?)',
+  // WO-107: the cognition receipt log (spec 6.5) — spend
+  // is folded from the log, never stored as a counter.
+  cognitionInsert: 'INSERT INTO cognition_calls (call_id, account_id, npc_id, kind, mode, model, provider, tokenizer, line_id, cost, seal, at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+  cognitionSpent: 'SELECT COALESCE(SUM(cost), 0) AS spent FROM cognition_calls WHERE account_id = ? AND npc_id = ?',
   // WO-104: the notes registry (spec 4.3) — template-phrase
   // notes by zone, reader ratings, and the rep-grant ledger
   // the rating trickle pays from. A grant row is created
@@ -266,6 +291,8 @@ export async function getIdentity(db, accountId) {
     stainCount: row.stain_count,
     noteCount: row.note_count || 0,
     paperCount: row.paper_count || 0,
+    wallCount: row.wall_count || 0,
+    cognitionCount: row.cognition_count || 0,
     createdAt: row.created_at,
   };
 }
@@ -296,6 +323,14 @@ export async function bumpNoteCount(db, accountId) {
 
 export async function bumpPaperCount(db, accountId) {
   await db.prepare(SQL.identityBumpPaper).bind(accountId).run();
+}
+
+export async function bumpWallCount(db, accountId) {
+  await db.prepare(SQL.identityBumpWall).bind(accountId).run();
+}
+
+export async function bumpCognitionCount(db, accountId) {
+  await db.prepare(SQL.identityBumpCognition).bind(accountId).run();
 }
 
 // The pinned public key for an account, served so readers

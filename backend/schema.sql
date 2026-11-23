@@ -156,3 +156,103 @@ CREATE TABLE IF NOT EXISTS papers (
 );
 
 CREATE INDEX IF NOT EXISTS papers_by_masthead ON papers (masthead, issue_no);
+
+-- WO-106: the walls registry (spec 5.4) — the surface
+-- store. One row per piece: a signed stroke set on a
+-- registered surface (surface ids are the compiled
+-- world's, validated against backend/src/surface-registry
+-- .js). A piece lives until it is BUFFED (crew event) or
+-- COVERED (painted over — the cover ends the covered
+-- piece's life, mints its author a letter in wall_letters
+-- and any longevity rep it earned into wall_grants, the
+-- same claim-then-propose ledger shape as WO-104's
+-- rep_grants). wall_buffs is the dawn schedule ledger:
+-- one row per (dawn, piece) buffed; the per-dawn count
+-- is the operator buff-rate dial enforced server-side.
+-- The full signed Noter envelope rides on the piece row
+-- so readers re-verify before display (spec 5.1's rule,
+-- applied to paint). Stroke sets ride in D1 until the
+-- R2 binding of spec 6.6 (ref-file-cas).
+CREATE TABLE IF NOT EXISTS wall_pieces (
+  piece_id   TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  surface_id TEXT NOT NULL,
+  zone       TEXT NOT NULL,
+  strokes    TEXT NOT NULL,
+  drips      TEXT NOT NULL,
+  precip_mm  REAL NOT NULL DEFAULT 0,
+  at         INTEGER NOT NULL,
+  witnessed  INTEGER NOT NULL DEFAULT 0,
+  status     TEXT NOT NULL DEFAULT 'live',
+  covers_id  TEXT,
+  covered_by TEXT,
+  buffed_at  INTEGER,
+  buffed_by  TEXT,
+  envelope   TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS wall_pieces_by_zone ON wall_pieces (zone, at);
+CREATE INDEX IF NOT EXISTS wall_pieces_by_surface ON wall_pieces (surface_id, at);
+
+CREATE TABLE IF NOT EXISTS wall_letters (
+  letter_id  TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  kind       TEXT NOT NULL,
+  piece_id   TEXT NOT NULL,
+  by_account TEXT NOT NULL,
+  surface_id TEXT NOT NULL,
+  at         INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS wall_letters_by_account ON wall_letters (account_id, created_at);
+
+CREATE TABLE IF NOT EXISTS wall_grants (
+  grant_id   TEXT PRIMARY KEY,
+  piece_id   TEXT NOT NULL,
+  account_id TEXT NOT NULL,
+  amount     INTEGER NOT NULL,
+  claimed_at INTEGER,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS wall_grants_by_account ON wall_grants (account_id, claimed_at);
+
+CREATE TABLE IF NOT EXISTS wall_buffs (
+  dawn_key   TEXT NOT NULL,
+  piece_id   TEXT NOT NULL,
+  by_member  TEXT NOT NULL,
+  account_id TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (dawn_key, piece_id)
+);
+
+-- WO-107: the cognition receipt log (spec 6.5). One row
+-- per settled model call: the exact-model binding
+-- (model/provider/tokenizer verbatim), the line served,
+-- and its token cost under the provider's tokenizer.
+-- Per-(account, NPC) spend is SUM(cost) over this log —
+-- the budget is folded from receipts, never stored as a
+-- mutable counter.
+CREATE TABLE IF NOT EXISTS cognition_calls (
+  call_id    TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  npc_id     TEXT NOT NULL,
+  kind       TEXT NOT NULL,
+  mode       TEXT NOT NULL,
+  model      TEXT NOT NULL,
+  provider   TEXT NOT NULL,
+  tokenizer  TEXT NOT NULL,
+  line_id    TEXT,
+  cost       INTEGER NOT NULL DEFAULT 0,
+  seal       TEXT NOT NULL,
+  at         INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS cognition_calls_by_account ON cognition_calls (account_id, npc_id);
+-- WO-106/107 migration for the identities table (run
+-- once; a duplicate-column error means it already ran):
+--   ALTER TABLE identities ADD COLUMN wall_count INTEGER NOT NULL DEFAULT 0;
+--   ALTER TABLE identities ADD COLUMN cognition_count INTEGER NOT NULL DEFAULT 0;

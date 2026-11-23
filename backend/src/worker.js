@@ -7,6 +7,13 @@
 //          zone, reader ratings, the rep trickle (spec 4.3).
 // WO-105 — the press service: the paper registry + the
 //          newspaper-box read view (spec 5.1/5.3).
+// WO-106 — the walls service: signed stroke sets on
+//          registered surfaces, covers + letters, the
+//          dawn buff on the operator dial (spec 5.4).
+// WO-107 — NPC cognition: ref-model-call -> the exchange
+//          (exact-model bound, per-NPC token budget,
+//          cognition receipts), scripted fallback when
+//          the exchange is unreachable (spec 6.5).
 //
 // Routes (reads/writes happen only while answering a request
 // — G2, no polling anywhere):
@@ -67,12 +74,35 @@
 //   GET  /v1/papers?paper=<id> | ?zone=<zone>
 //                           one issue (the notebook take)
 //                           or a zone's distributed issues
+//   POST /v1/walls          one Noter envelope, kind
+//                           'wall-submit': a signed stroke
+//                           set on a registered surface
+//   POST /v1/walls/buff     kind 'wall-buff': a crew buff
+//                           event (dawn schedule enforced)
+//   GET  /v1/walls?zone=<zone> | ?surface=<id>
+//                           the zone's / surface's pieces
+//   GET  /v1/letters?account=<id>
+//                           the account's letters (the
+//                           covered-author notices, 5.4)
+//   GET  /v1/walls/grants?account=<id>
+//   POST /v1/walls/grants/claim
+//                           kind 'wall-grant-claim':
+//                           claim longevity grants once,
+//                           then propose the rep locally
+//   POST /v1/cognition      one Noter envelope, kind
+//                           'cognition-call': a named NPC
+//                           thinks (ref-model-call); the
+//                           server folds the caller's
+//                           chain — claimed state is
+//                           ignored — and the receipt
+//                           binds the exact model
 
 import {
   GENESIS, verifyEnvelope, loadAccount, hydrateGovernor,
   persistCommit, persistStartLife, rateConfig, checkRateLimit,
   getIdentity, registerIdentity, bumpEnvelopeCount, bumpStainCount,
-  bumpNoteCount, bumpPaperCount, getIdentityKey,
+  bumpNoteCount, bumpPaperCount, bumpWallCount, bumpCognitionCount,
+  getIdentityKey,
 } from './core.js';
 import {
   keyIdFor, checkNoterShape, verifyNoterIdentity, checkVersionVector,
@@ -86,6 +116,11 @@ import {
 import {
   pressDials, publishPaper, getPaper, listPapers, boxFor,
 } from './press.js';
+import {
+  wallDials, submitPiece, buffPiece, listPiecesByZone,
+  listPiecesBySurface, lettersFor, wallGrantsFor, claimWallGrants,
+} from './walls.js';
+import { cognitionConfig, serveCognition } from './cognition.js';
 import { verifyLog } from '../../client/js/replay.js';
 
 function json(status, body) {
@@ -175,6 +210,8 @@ async function totals(url, env) {
     stainCount: identity ? identity.stainCount : 0,
     noteCount: identity ? identity.noteCount : 0,
     paperCount: identity ? identity.paperCount : 0,
+    wallCount: identity ? identity.wallCount : 0,
+    cognitionCount: identity ? identity.cognitionCount : 0,
   });
 }
 
@@ -524,6 +561,160 @@ async function papersRead(url, env) {
   return json(200, { ok: true, zone, papers: await withPublisherKeys(env, papers) });
 }
 
+// --- WO-106: the walls service ---------------------------------
+// Submissions, buffs, and grant claims are Noter envelopes
+// on the author's '<accountId>:walls' stream; fetches and
+// letters are plain reads on player events. Every piece
+// record served carries its author's pinned public key,
+// so readers verify the signed stroke set before
+// displaying it (spec 5.4/5.1's rule).
+
+async function wallsStreamGate(request, env, expectedKind) {
+  let envelope;
+  try {
+    envelope = await request.json();
+  } catch {
+    return { error: json(400, { ok: false, code: 'invalid-json' }) };
+  }
+  const shape = checkNoterShape(envelope);
+  if (!shape.ok) return { error: json(400, { ok: false, code: shape.code }) };
+  const accountId = envelope.author;
+  const identity = await getIdentity(env.DB, accountId);
+  const idCheck = await verifyNoterIdentity(envelope, identity);
+  if (!idCheck.ok) return { error: json(idCheck.status, { ok: false, code: idCheck.code }) };
+  if (envelope.kind !== expectedKind) {
+    return { error: json(400, { ok: false, code: 'invalid-noter-envelope' }) };
+  }
+  const streamKey = `${accountId}:walls`;
+  const vv = checkVersionVector(envelope, streamKey, identity.wallCount + 1);
+  if (!vv.ok) return { error: json(vv.status, { ok: false, code: vv.code }) };
+  return { envelope, accountId, identity };
+}
+
+async function withAuthorKeys(env, pieces) {
+  const keys = new Map();
+  for (const piece of pieces) {
+    if (!keys.has(piece.accountId)) {
+      const key = await getIdentityKey(env.DB, piece.accountId);
+      keys.set(piece.accountId, key ? key.publicKey : null);
+    }
+    piece.authorKey = keys.get(piece.accountId);
+  }
+  return pieces;
+}
+
+async function wallSubmit(request, env) {
+  const gate = await wallsStreamGate(request, env, 'wall-submit');
+  if (gate.error) return gate.error;
+  const nowS = Math.floor(Date.now() / 1000);
+  const rate = await checkRateLimit(env.DB, gate.accountId, rateConfig(env), nowS);
+  if (rate.limited) return json(429, { ok: false, code: 'rate-limited' });
+  const result = await submitPiece(env.DB, gate.accountId, gate.envelope, wallDials(env), nowS);
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpWallCount(env.DB, gate.accountId);
+  const [piece] = await withAuthorKeys(env, [result.piece]);
+  return json(200, {
+    ok: true, piece, already: result.already,
+    covered: result.covered, grants: result.grants, letters: result.letters,
+    wallCount: gate.identity.wallCount + 1,
+  });
+}
+
+async function wallBuff(request, env) {
+  const gate = await wallsStreamGate(request, env, 'wall-buff');
+  if (gate.error) return gate.error;
+  const nowS = Math.floor(Date.now() / 1000);
+  const result = await buffPiece(env.DB, gate.accountId, gate.envelope.content, wallDials(env), nowS);
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpWallCount(env.DB, gate.accountId);
+  const [piece] = await withAuthorKeys(env, [result.piece]);
+  return json(200, {
+    ok: true, piece, already: result.already, grant: result.grant,
+    wallCount: gate.identity.wallCount + 1,
+  });
+}
+
+async function wallsRead(url, env) {
+  const surface = url.searchParams.get('surface');
+  if (surface) {
+    const pieces = await listPiecesBySurface(env.DB, surface);
+    return json(200, { ok: true, surface, pieces: await withAuthorKeys(env, pieces) });
+  }
+  const zone = url.searchParams.get('zone');
+  if (!zone) return json(400, { ok: false, code: 'invalid-request' });
+  const pieces = await listPiecesByZone(env.DB, zone);
+  return json(200, { ok: true, zone, pieces: await withAuthorKeys(env, pieces) });
+}
+
+async function lettersRead(url, env) {
+  const accountId = url.searchParams.get('account');
+  if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
+  const letters = await lettersFor(env.DB, accountId);
+  return json(200, { ok: true, accountId, letters });
+}
+
+async function wallGrantsRead(url, env) {
+  const accountId = url.searchParams.get('account');
+  if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
+  const grants = await wallGrantsFor(env.DB, accountId);
+  return json(200, { ok: true, accountId, grants });
+}
+
+async function wallGrantClaim(request, env) {
+  const gate = await wallsStreamGate(request, env, 'wall-grant-claim');
+  if (gate.error) return gate.error;
+  const grantIds = gate.envelope.content && gate.envelope.content.grantIds;
+  const nowS = Math.floor(Date.now() / 1000);
+  const result = await claimWallGrants(env.DB, gate.accountId, grantIds, nowS);
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpWallCount(env.DB, gate.accountId);
+  return json(200, {
+    ok: true, claimed: result.claimed, wallCount: gate.identity.wallCount + 1,
+  });
+}
+
+// --- WO-107: NPC cognition --------------------------------------
+// A cognition call is a Noter envelope on the author's
+// '<accountId>:cognition' stream (kind 'cognition-call').
+// The service folds the caller's chain itself; claimed
+// state in the envelope is ignored. An exchange outage
+// is a 503 with NOTHING settled — no receipt row, no
+// stream position consumed — so the client degrades to
+// scripted behaviour and can retry the same position
+// when the exchange returns.
+
+async function cognitionCall(request, env) {
+  let envelope;
+  try {
+    envelope = await request.json();
+  } catch {
+    return json(400, { ok: false, code: 'invalid-json' });
+  }
+  const shape = checkNoterShape(envelope);
+  if (!shape.ok) return json(400, { ok: false, code: shape.code });
+  const accountId = envelope.author;
+  const identity = await getIdentity(env.DB, accountId);
+  const idCheck = await verifyNoterIdentity(envelope, identity);
+  if (!idCheck.ok) return json(idCheck.status, { ok: false, code: idCheck.code });
+  if (envelope.kind !== 'cognition-call') {
+    return json(400, { ok: false, code: 'invalid-noter-envelope' });
+  }
+  const streamKey = `${accountId}:cognition`;
+  const vv = checkVersionVector(envelope, streamKey, identity.cognitionCount + 1);
+  if (!vv.ok) return json(vv.status, { ok: false, code: vv.code });
+  const nowS = Math.floor(Date.now() / 1000);
+  const rate = await checkRateLimit(env.DB, accountId, rateConfig(env), nowS);
+  if (rate.limited) return json(429, { ok: false, code: 'rate-limited' });
+  const result = await serveCognition(
+    env.DB, accountId, envelope.content, cognitionConfig(env), nowS, identity.cognitionCount + 1,
+  );
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpCognitionCount(env.DB, accountId);
+  const { settled, ...served } = result;
+  void settled;
+  return json(200, { ok: true, ...served, cognitionCount: identity.cognitionCount + 1 });
+}
+
 async function identityKey(url, env) {
   const accountId = url.searchParams.get('account');
   if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
@@ -605,6 +796,27 @@ export default {
       }
       if (request.method === 'GET' && url.pathname === '/v1/papers') {
         return await papersRead(url, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/walls') {
+        return await wallSubmit(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/walls/buff') {
+        return await wallBuff(request, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/walls') {
+        return await wallsRead(url, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/letters') {
+        return await lettersRead(url, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/walls/grants') {
+        return await wallGrantsRead(url, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/walls/grants/claim') {
+        return await wallGrantClaim(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/cognition') {
+        return await cognitionCall(request, env);
       }
       return json(404, { ok: false, code: 'no-route' });
     } catch (err) {

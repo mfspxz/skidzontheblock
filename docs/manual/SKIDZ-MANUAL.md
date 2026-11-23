@@ -508,6 +508,18 @@ no section; DIAL-SHEET-ADDENDUM rides as an addendum under
 §DIALS. Receipts landing after this census are named in
 GAPS as the tail.*
 
+*Consolidation v1.4 (Lane D, Wave 5, 2026-11-23): the Law
+of Root re-cut is complete for the list named at v1.2 —
+fifteen sections re-cut (§STATUS, §RESPECT, §JOBS,
+§THE DEPOT, §HAUNTING, §SURVIVAL, §WEATHER + CLOCK,
+§TRANSIT, §THE EXCHANGE, §THE BUFF, §DAWN SETTLEMENT,
+§THE BOOKS, §CREDITS, §TELEMETRY, §ACCESSIBILITY — main
+sections where a section carries addenda), with fact
+preservation checked programmatically against the drafts.
+§DIALS is excepted with its reason recorded in the section
+and in GAPS. The sections still standing in verbatim draft
+shape are named in GAPS under Structure.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -548,24 +560,25 @@ Contents of Part V:
 [PREVIEW] in the draft — in the systems build, lands in-game
 with the HUD wiring.*
 
-Your account is forever; your character is not. Rep lives on
-the account and survives death. Tier, faction respect, and
-cash-handled belong to the character and die with them.
+**How.** Your account is forever; your character is not.
+Rep lives on the account and survives death. Tier, faction
+respect, and cash-handled belong to the character and die
+with them. The ladder: T0 Green, T1 Known, T2 Connected, T3
+Respected, T4 Block Royalty. Each step up needs three
+things at once — enough rep, enough total cash handled, and
+(from T2) enough respect with your best faction. All three
+are counted from receipts by the governor, the game's
+referee.
 
-The ladder: T0 Green, T1 Known, T2 Connected, T3 Respected,
-T4 Block Royalty. Each step up needs three things at once —
-enough rep, enough total cash handled, and (from T2) enough
-respect with your best faction. All three are counted from
-receipts by the governor, the game's referee. Your client
-can claim anything it wants; the governor only believes the
-receipt chain, and a forged or edited receipt breaks the
-chain and freezes promotion until it is resolved. Thresholds
-are dials the operator sets, not numbers welded into the
-code — a tuned block can make royalty harder or cheaper
-without a new build.
+**Why.** Your client can claim anything it wants; the
+governor only believes the receipt chain, and a forged or
+edited receipt breaks the chain and freezes promotion until
+it is resolved. Thresholds are dials the operator sets, not
+numbers welded into the code — a tuned block can make
+royalty harder or cheaper without a new build.
 
-ELI25: imagine the block keeps a notebook of everything you
-ever did, written in pen, pages glued together. Getting
+**ELI25.** Imagine the block keeps a notebook of everything
+you ever did, written in pen, pages glued together. Getting
 promoted is showing the notebook, not telling a story.
 
 ## §RESPECT — four meters, every action costs somebody
@@ -574,13 +587,11 @@ promoted is showing the notebook, not telling a story.
 [PREVIEW] in the draft — in the systems build, lands in-game
 with the jobs wiring.*
 
-The block keeps four opinions of you: DEALERS, OUTREACH,
-SECURITY, LAW, each from −100 to +100. Almost everything
-you do moves two of them in opposite directions. Dealing
-makes the dealers warmer and the law colder. Outreach work
-does the reverse trade with the dealers. There is no action
-that pleases everyone; that is the game.
-
+**How.** The block keeps four opinions of you: DEALERS,
+OUTREACH, SECURITY, LAW, each from −100 to +100. Almost
+everything you do moves two of them in opposite directions.
+Dealing makes the dealers warmer and the law colder.
+Outreach work does the reverse trade with the dealers.
 Respect is a key ring. Crew work opens at DEALERS 30. A
 couch to sleep on — the good sleep, the safe sleep — is an
 outreach favour at OUTREACH 30. Dealer prices literally get
@@ -590,32 +601,42 @@ opinion, the harder patrols lean — faster cars, wider eyes,
 a floor of suspicion you cannot wait out. Warm it back up
 the slow way, or live like weather is coming.
 
-ELI25: four thermometers, one pair of hands — every time
-you warm one up, you cool another one down. Doors around
-the block are locked to thermometer readings, not keys.
+**Why.** There is no action that pleases everyone; that is
+the game. Every gain is a trade somebody else on the block
+registers, and the doors are locked to the readings, not to
+keys — so the meters are not a score, they are the map of
+what your record opens and closes.
+
+**ELI25.** Four thermometers, one pair of hands — every
+time you warm one up, you cool another one down. Doors
+around the block are locked to thermometer readings, not
+keys.
 
 ## §JOBS
 
 *Source: receipts/WO-007-laneC.md (WO-007, Lane C), with the
 addendum from receipts/TIP-FIX-laneC.md (TIP-FIX, Lane C).*
 
-Work is how the block learns your name. At T0 the board and
-the depot are open: run errands for posted pay, haul cans to
-the depot and get paid on the depot's count — the split is
-69/21/10 and the receipt shows every cent. If more than a
-fifth of your haul is rejects, the depot holds your share
-under review and you get nothing until it clears. At T1 the
-trike shop puts you on shifts: three fares a shift, chained
-corner to corner, tips if the night likes you. Every cent
-you handle is receipted, and receipts are what promotions
-are made of — nobody ever got to T2 on a story. ELI25: jobs
-pay cash, cash leaves a paper trail, and the paper trail is
-your reputation. The depot's math never lies and never
-rounds in your favour.
+**How.** Work is how the block learns your name. At T0 the
+board and the depot are open: run errands for posted pay,
+haul cans to the depot and get paid on the depot's count —
+the split is 69/21/10 and the receipt shows every cent. If
+more than a fifth of your haul is rejects, the depot holds
+your share under review and you get nothing until it
+clears. At T1 the trike shop puts you on shifts: three
+fares a shift, chained corner to corner, and a tip computed
+from the ride itself — the addendum below has the parts.
 
-*Consolidation note: the "tips if the night likes you" line
-above is superseded by the TIP-FIX addendum below — tips are
-computed from the ride, never chanced (docs/CHANCE-DOCTRINE.md).*
+**Why.** Every cent you handle is receipted, and receipts
+are what promotions are made of — nobody ever got to T2 on
+a story. The original draft's "tips if the night likes you"
+is superseded by the TIP-FIX addendum below: tips are
+computed from the ride, never chanced
+(docs/CHANCE-DOCTRINE.md).
+
+**ELI25.** Jobs pay cash, cash leaves a paper trail, and
+the paper trail is your reputation. The depot's math never
+lies and never rounds in your favour.
 
 ### §JOBS addendum — why your tip is what it is (TIP-FIX)
 
@@ -632,18 +653,23 @@ tip, every time.
 
 *Source: receipts/U-016-laneD.md (U-016, Lane D).*
 
-The depot counts what you haul and pays on ITS count, never
-yours. Rejects come off first; the rest pays ten cents a
-container, split 69/21/10 — most of it goes back to the
-people who filled the bags, your share is the 21, the house
-keeps the remainder, and every cent of it is written in the
-depot's book where anyone can check the seals. Bring a
-dirty load — more than a fifth rejects — and your share is
-held under review: nothing pays, nothing counts, until the
-review clears or the house keeps it. The depot's math never
-lies and never rounds in your favour. ELI25: the depot is a
-scale, a ledger, and a judge, and all three are the same
-machine.
+**How.** The depot counts what you haul and pays on ITS
+count, never yours. Rejects come off first; the rest pays
+ten cents a container, split 69/21/10 — most of it goes
+back to the people who filled the bags, your share is the
+21, the house keeps the remainder, and every cent of it is
+written in the depot's book where anyone can check the
+seals. Bring a dirty load — more than a fifth rejects —
+and your share is held under review: nothing pays, nothing
+counts, until the review clears or the house keeps it.
+
+**Why.** The count is the depot's because the depot is the
+one paying, and the book is open because the split is a
+promise anyone can audit. The depot's math never lies and
+never rounds in your favour.
+
+**ELI25.** The depot is a scale, a ledger, and a judge, and
+all three are the same machine.
 
 ## §SLEEP
 
@@ -761,15 +787,24 @@ when. Nobody rolled anything.
 
 *Source: receipts/WO-010-laneC.md (WO-010, Lane C).*
 
-Your account outlives you. Rep, cosmetics and the 4-slot
-locker persist; cash, gear and respect die with the
+**How.** Your account outlives you. Rep, cosmetics and the
+4-slot locker persist; cash, gear and respect die with the
 character, and death takes a 10% rep tithe. Every death
 leaves a bloodstain holding your last 30 seconds as a
 sealed input log — anyone who touches it watches the real
 inputs, and a tampered log will not play. Sleepers can be
 dug for 10–90% of cash on hand; the locker cannot be dug,
 ever. Dream stains let the dug watch the digger's whole
-lap. ELI25: dying costs you a tenth of your name and
+lap.
+
+**Why.** The stain is a sealed log so a haunting is
+evidence, not a retelling: what a watcher sees is the real
+inputs, and a log anyone edited refuses to play at all. The
+locker is exempt from digging for the same reason it
+survives death (§SLEEP) — exactly one thing is forever, so
+the haunting costs you the night, not the box.
+
+**ELI25.** Dying costs you a tenth of your name and
 everything in your pockets, but the box by your bed is
 forever.
 
@@ -839,26 +874,44 @@ here.*
 
 *Source: receipts/WO-008-laneA.md (WO-008, Lane A).*
 
-Three things are always eating you: hunger, the wet cold,
-and being awake. Eat when you can — food costs money and
-the day resets nothing. Rain is real Vancouver rain; get
-under cover or get soaked, and a soaked sleep barely counts
-as sleep. Stay awake too long and you will collapse where
-you stand. And the night presses in: from ten the block
-gets meaner, three to four in the morning is the worst of
-it, and seven is when it breaks. Daylight is when the block
-does business — be awake for that part.
+**How.** Three things are always eating you: hunger, the
+wet cold, and being awake. Eat when you can. Rain is real
+Vancouver rain; get under cover or get soaked, and a soaked
+sleep barely counts as sleep. Stay awake too long and you
+will collapse where you stand. And the night presses in:
+from ten the block gets meaner, three to four in the
+morning is the worst of it, and seven is when it breaks.
+
+**Why.** Food costs money and the day resets nothing, so
+eating is a spending decision, not a refill. Daylight is
+when the block does business — be awake for that part; the
+night's worst hours are priced into the curve whether you
+are watching or not.
+
+**ELI25.** Three hungers are always eating you: an empty
+stomach, wet clothes, and no sleep. The night is worst
+right before dawn and the day is for business — sleep dry,
+eat when you can, and don't fall down in the street.
 
 ## §WEATHER + CLOCK
 
 *Source: receipts/WO-004-laneA.md (WO-004, Lane A).*
 
-The game's clock is Vancouver's clock and its weather is
-Vancouver's weather, read from Open-Meteo. When the network
-is down the game says OFFLINE MODEL and runs a fixed rain
-prior — it never invents a forecast. Rain and cold are
-survival pressures, exposed as numbers to the survival
-model; every threshold is an operator dial.
+**How.** The game's clock is Vancouver's clock and its
+weather is Vancouver's weather, read from Open-Meteo. When
+the network is down the game says OFFLINE MODEL and runs a
+fixed rain prior. Rain and cold are survival pressures,
+exposed as numbers to the survival model; every threshold
+is an operator dial.
+
+**Why.** It never invents a forecast: the numbers the
+survival model eats are either the real reading or a
+labelled stand-in, and the label is on screen — a sky the
+game made up would be a lie the whole block then lives by.
+
+**ELI25.** The game looks out a real Vancouver window. If
+the window is shuttered it says so and runs on a fixed
+stand-in rain — it never makes up a sunny day.
 
 ### §WEATHER + CLOCK addendum — one sky, one clock (WO-004-wiring)
 
@@ -927,12 +980,22 @@ written, and if there is no note it says so.
 addendum from receipts/U-010-integration-laneA.md
 (U-010 integration, Lane A).*
 
-Transit runs on the real TransLink feed through the estate
-repeater. When the repeater has no key or is down, the game
-runs its bundled schedule simulation and the HUD says
-SIMULATED TRANSIT with the reason. Vehicles are
+**How.** Transit runs on the real TransLink feed through
+the estate repeater. When the repeater has no key or is
+down, the game runs its bundled schedule simulation and the
+HUD says SIMULATED TRANSIT with the reason. Vehicles are
 interpolated from feed timestamps; boarding is wait, board,
 ride, alight — for buses, SkyTrain and SeaBus alike.
+
+**Why.** A simulated bus is a fine bus as long as nobody
+pretends it is a real one: the fallback is bundled so the
+block never empties, and the HUD label carries which world
+you are in and why.
+
+**ELI25.** The buses run on the real TransLink feed when
+the repeater answers, and on a printed timetable when it
+doesn't — and the screen tells you which one you're looking
+at.
 
 *Addendum (U-010 integration):* Buses no longer teleport
 you. Stand at a stop, wait, board, ride, get off at the
@@ -1007,78 +1070,114 @@ it so.
 
 *Source: receipts/U-015-laneC.md (U-015, Lane C).*
 
-Nobody on the block talks by dice roll. What an NPC offers
-you is read off who you are to them: your tier, your
-standing with their faction, the hour. Earn the dealers'
-respect and the prices and the offers change where you can
-see them change. Every NPC also has a head full of things
-to say — and a budget for saying them. While it lasts, they
-speak from the state of the block. When it runs dry, they
-fall back on the lines they have said a thousand times. You
-can watch it happen, and the ledger can prove it happened.
+**How.** Nobody on the block talks by dice roll. What an
+NPC offers you is read off who you are to them: your tier,
+your standing with their faction, the hour. Earn the
+dealers' respect and the prices and the offers change where
+you can see them change. Every NPC also has a head full of
+things to say — and a budget for saying them. While it
+lasts, they speak from the state of the block. When it runs
+dry, they fall back on the lines they have said a thousand
+times.
+
+**Why.** Offers are composed from your record, so getting a
+better offer is something you did, not something the dice
+did — and the change is visible where it happens. Speech is
+budgeted so a state-driven line is a spent resource, not an
+endless fountain. You can watch it happen, and the ledger
+can prove it happened.
+
+**ELI25.** People say what your record with them buys.
+While their words last, they talk about the block as it is;
+when the words run out, they go back to their old lines —
+and the ledger remembers which was which.
 
 ## §THE BUFF
 
 *Source: receipts/U-013-laneC.md (U-013, Lane C).*
 
-Every dawn the city sends its saddest crew to paint your
-work back into the wall. They work in order, they only have
-so much beige in the truck, and a piece that survives the
-nights earns its author a little name for every hour it
-stood. Buff enough pieces and their foreman, Doreen, starts
-leaving notes in your notebook rating what she destroyed —
-sorry, it was beautiful, paint again. Rain is a co-author:
-paint laid in a storm streaks as it dries, and the streaked
-version is the one that's yours. ELI25: the wall belongs to
-everyone in turns, the crew are people too, and one of them
-is definitely painting on the side.
+**How.** Every dawn the city sends its saddest crew to
+paint your work back into the wall. They work in order,
+they only have so much beige in the truck, and a piece that
+survives the nights earns its author a little name for
+every hour it stood. Buff enough pieces and their foreman,
+Doreen, starts leaving notes in your notebook rating what
+she destroyed — sorry, it was beautiful, paint again. Rain
+is a co-author: paint laid in a storm streaks as it dries,
+and the streaked version is the one that's yours.
+
+**Why.** A piece earns by surviving, not by being painted:
+the crew's route and the truck's beige budget are the wall's
+turnover, and the streaked version is the signed one
+because the rain was really there when it dried.
+
+**ELI25.** The wall belongs to everyone in turns, the crew
+are people too, and one of them is definitely painting on
+the side.
 
 ## §DAWN SETTLEMENT
 
 *Source: receipts/U-011-laneD.md (U-011, Lane D).*
 
-At seven the block settles its books. Everything the night
-did — every stain laid, every sleeper dug or left sleeping,
-every can the depot counted, every wall the buff crew took
-down — folds into one sealed settlement, printed in the
-morning paper. The buff crew's longevity rep lands at dawn
-and not before; depot money still held under review stays
-held, in print, until the review resolves. A night settles
-once. If any book in the pile doesn't verify, nothing
-settles and the paper says why. ELI25: night is when things
-happen; dawn is when they become true.
+**How.** At seven the block settles its books. Everything
+the night did — every stain laid, every sleeper dug or left
+sleeping, every can the depot counted, every wall the buff
+crew took down — folds into one sealed settlement, printed
+in the morning paper. The buff crew's longevity rep lands
+at dawn and not before; depot money still held under review
+stays held, in print, until the review resolves. A night
+settles once.
+
+**Why.** Settlement is all-or-nothing because a partial
+settlement would let one bad book hide inside a good night:
+if any book in the pile doesn't verify, nothing settles and
+the paper says why.
+
+**ELI25.** Night is when things happen; dawn is when they
+become true.
 
 ## §THE BOOKS
 
 *Source: receipts/U-012-laneD.md (U-012, Lane D).*
 
-Every morning the RAG prints the books — the block's own
-ledger, folded from the governor's receipts: what your
-account holds, what this life has handled, every faction
-move, every burn, each line stamped with its seal. If the
-chains verify, the paper says so. If they don't, the paper
-says THAT, in the same size type. Nobody edits the books —
-not you, not the house, not the paper. ELI25: the newspaper
-doesn't keep the score; it reads the score out loud, and
-the score is receipts.
+**How.** Every morning the RAG prints the books — the
+block's own ledger, folded from the governor's receipts:
+what your account holds, what this life has handled, every
+faction move, every burn, each line stamped with its seal.
+If the chains verify, the paper says so. If they don't, the
+paper says THAT, in the same size type.
+
+**Why.** Nobody edits the books — not you, not the house,
+not the paper — because a ledger anyone can edit is just a
+story with numbers in it. The failure prints as big as the
+success so a broken chain can't be buried in small type.
+
+**ELI25.** The newspaper doesn't keep the score; it reads
+the score out loud, and the score is receipts.
 
 ## §CREDITS
 
 *Source: receipts/U-017-laneC.md (U-017, Lane C).*
 
-When you're done playing, walk the alley. It's off Gastown,
-it takes four minutes, and everything this game claims is
-on its walls: who built it, every organelle with the hash
-of its signed code, every data source with its licence —
-the map itself is OpenStreetMap, ODbL, and the receipts are
-in the provenance file. If a hash on that wall ever stops
-matching the ledger, the wall is lying and the test suite
-will say so. On the RAG office door you'll find the block's
-dials, posted and sealed: the buff rate, the dig chances,
-the death tithe, all of it. When the operator turns a dial,
-the posting changes within the hour, new seal, no quiet
-edits. ELI25: the credits aren't a screen you skip. They're
-a street you walk, and the street is the receipt.
+**How.** When you're done playing, walk the alley. It's
+off Gastown, it takes four minutes, and everything this
+game claims is on its walls: who built it, every organelle
+with the hash of its signed code, every data source with
+its licence — the map itself is OpenStreetMap, ODbL, and
+the receipts are in the provenance file. On the RAG office
+door you'll find the block's dials, posted and sealed: the
+buff rate, the dig chances, the death tithe, all of it.
+When the operator turns a dial, the posting changes within
+the hour, new seal, no quiet edits.
+
+**Why.** The claims are posted where they can be checked:
+if a hash on that wall ever stops matching the ledger, the
+wall is lying and the test suite will say so. The dials
+ride the same rule — a tuning change is a new sealed
+posting, never a quiet edit.
+
+**ELI25.** The credits aren't a screen you skip. They're a
+street you walk, and the street is the receipt.
 
 *Consolidation note: "the dig chances" above predates the
 chance-doctrine rework — digs are now dealt and simulated,
@@ -1137,12 +1236,21 @@ sets of dials, not five.
 
 *Source: receipts/WO-X02-laneB.md (WO-X02, Lane B).*
 
-The game keeps a log of your own receipts — every rep
-grant, every cent handled, every promotion — on your own
-machine, in your own save. It is the same numbers the game
-shows you, kept in order. Nothing is sent anywhere; there
-is no code in the game that could send it. If you want a
-copy, the game exports it as a file, and the file is yours.
+**How.** The game keeps a log of your own receipts — every
+rep grant, every cent handled, every promotion — on your
+own machine, in your own save. It is the same numbers the
+game shows you, kept in order. If you want a copy, the game
+exports it as a file, and the file is yours.
+
+**Why.** Nothing is sent anywhere; there is no code in the
+game that could send it. The log exists so your own record
+is yours to audit — the same receipts the governor believes
+(§STATUS), in your hands, not on a server.
+
+**ELI25.** Your receipts live in your save, on your
+machine. The game couldn't phone them home if it wanted
+to — there's no code in it that can. Ask for a copy and it
+hands you a file.
 
 ## §ACCESSIBILITY
 
@@ -1150,13 +1258,24 @@ copy, the game exports it as a file, and the file is yours.
 the addendum from receipts/WO-X04-followthrough-laneA.md
 (WO-X04 follow-through, Lane A).*
 
-Text size is a dial (UI.setTextScale, 0.8–1.6×, default 1)
-applied to every HUD font. Factions are coded three ways at
-once — colour (Okabe–Ito safe palette), glyph, and label in
-text; shape markers on canvas — so no information rides on
-colour alone. Touch targets are at least 44 px
-(INPUT_DIALS.touchTargetMinPx), enforced on every action
-button and the joystick zone at bind time.
+**How.** Text size is a dial (UI.setTextScale, 0.8–1.6×,
+default 1) applied to every HUD font. Factions are coded
+three ways at once — colour (Okabe–Ito safe palette),
+glyph, and label in text; shape markers on canvas. Touch
+targets are at least 44 px (INPUT_DIALS.touchTargetMinPx),
+enforced on every action button and the joystick zone at
+bind time.
+
+**Why.** No information rides on colour alone: a player who
+can't separate the palette still gets the glyph, the label
+and the shape. Targets are enforced where the button is
+bound, not promised in a settings page — a target that
+ships small is a door some thumbs can't open.
+
+**ELI25.** Make the words bigger and everything grows.
+Nothing is told by colour alone — every faction also has a
+symbol and a name. Every button is big enough to hit with a
+thumb.
 
 *Addendum (WO-X04 follow-through):* At large text sizes the
 HUD wraps onto extra rows and menu panels grow to fit their
@@ -1177,6 +1296,14 @@ top). Fold into docs/manual/SKIDZ-MANUAL.md at integration.
 *Consolidation note: in v1 the fold-in is this pointer —
 the dial chapter itself lives at docs/DIAL-SHEET.md and is
 not duplicated here, so the sheet stays the single source.*
+
+*Consolidation note (v1.4): this section is EXCEPTED from
+the Law of Root re-cut, by design. Its content is WO-X01's
+verbatim pointer; the dial chapter it points at is the
+single source, and re-cutting the pointer into How / Why /
+ELI25 would either duplicate the sheet or replace the
+pointer with a summary of it. The exception and its reason
+are recorded here and in GAPS under Structure.*
 
 ### §DIALS addendum — the sheet grows (DIAL-SHEET-ADDENDUM)
 
@@ -1532,15 +1659,19 @@ above.)
   the MANUAL-V1 precedent.
 - **Committed after the v1.3 census** — the v1.3 census was
   taken at commit 3905fe8: 42 committed receipts, all
-  accounted for. Receipts landing after it are the next
-  pass's work, named here so the tail stays honest: none
-  had landed when this entry was written. In flight at
-  census time, receipts not yet committed: Lane B's
-  WO-102/WO-103 wave, Lane C's curated-hauntings unit
-  (client/data/hauntings-curated.json and the stain.js
-  loader, visible in the working tree), and Lane A's
-  transit live-flip proof (tools/transit_live_test.mjs,
-  visible in the working tree).
+  accounted for. Three receipts landed during this wave
+  itself, after the census — they are the next pass's
+  fold-in, named here so the tail stays honest:
+  HAUNTINGS-CURATED (receipts/HAUNTINGS-CURATED-laneC.md,
+  Lane C — the curated-hauntings slot whose absence
+  §BUNDLE recorded), TRANSIT-LIVE
+  (receipts/TRANSIT-LIVE-laneA.md, Lane A — the live-flip
+  proof for §TRANSIT's feed), and TRANSIT-DWELL-FIX
+  (receipts/TRANSIT-DWELL-FIX-coordinator.md — the
+  coordinator's alight-frame hazard fix). Lane D's own
+  MANUAL-CENSUS2 joins the embodied consolidation
+  receipts. Still in flight at this writing: Lane B's
+  WO-102/WO-103 wave, receipts not yet committed.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -1549,21 +1680,37 @@ above.)
 - **U-014** (receipts/U-014-laneC.md, Lane C) — NOT a gap:
   covered by §HAUNTING per its own receipt (see the note
   under §HAUNTING above).
-- **Structure** — the drafts arrived as single prose blocks,
-  several with an explicit ELI25 line. The SupDox Law of
-  Root target shape is how-to + why + ELI25 per system; v1
-  preserved the drafts verbatim rather than rewriting them.
-  The re-cut has landed (consolidation v1.2, Lane D Wave 4)
-  for seven sections: §SLEEP, §SLEEP-CHANCE, §SAVES,
-  §FULL-LIFE, §PERFORMANCE, and the §WEATHER + CLOCK and
-  §CREDITS addenda. §OFFLINE WEATHER already carried the
-  shape inline in its v1 draft (How / Why / ELI25 in the
-  text). Still awaiting the same re-cut, as drafted:
-  §STATUS, §RESPECT, §JOBS (with its addendum), §THE DEPOT,
-  §HAUNTING, §SURVIVAL, §WEATHER + CLOCK (the main section),
-  §TRANSIT, §THE EXCHANGE, §THE BUFF, §DAWN SETTLEMENT,
-  §THE BOOKS, §CREDITS (the main section), §TELEMETRY,
-  §ACCESSIBILITY, §DIALS. That list is the follow-on unit.
+- **Structure** — CLOSED in consolidation v1.4 (Lane D,
+  Wave 5), with one exception and one named remainder. The
+  Law of Root re-cut (how-to + why + ELI25 per system) has
+  landed for every Part V section that arrived as a single
+  prose block: the seven of v1.2 (§SLEEP, §SLEEP-CHANCE,
+  §SAVES, §FULL-LIFE, §PERFORMANCE, and the §WEATHER +
+  CLOCK and §CREDITS addenda), §OFFLINE WEATHER (already
+  shaped inline in its v1 draft), the v1.3 consolidation
+  drafts (written in the shape: §ADAPTER, §GOVERNOR ONLINE,
+  §BUNDLE, §ART PASS, the §DIALS addendum), and the fifteen
+  re-cut in v1.4 (§STATUS, §RESPECT, §JOBS, §THE DEPOT,
+  §HAUNTING, §SURVIVAL, §WEATHER + CLOCK, §TRANSIT,
+  §THE EXCHANGE, §THE BUFF, §DAWN SETTLEMENT, §THE BOOKS,
+  §CREDITS, §TELEMETRY, §ACCESSIBILITY — main sections
+  where a section carries addenda). Fact preservation for
+  the v1.4 set was checked programmatically (shape markers
+  + fact tokens per section, whitespace-normalized): all
+  kept; the §JOBS re-cut absorbed its v1 consolidation note
+  into the Why (the TIP-FIX supersession itself is kept).
+  THE EXCEPTION: §DIALS stands as WO-X01's verbatim
+  pointer, excepted with the reason recorded in the
+  section — the sheet it points at is the single source,
+  and re-cutting the pointer would duplicate or replace
+  it. THE REMAINDER, named rather than skipped: the four
+  sections transcribed verbatim in v1.3 (§CORNERS,
+  §ZONE STATUS, §WHO STANDS WHERE, §ENCOUNTERS) and the
+  §JOBS, §TRANSIT and §ACCESSIBILITY addenda still stand
+  in their units' draft shape; re-cutting a verbatim
+  transcription follows the §SLEEP pattern (facts
+  preserved, ELI25 carried) and is the next Structure
+  pass.
 - **Uncommitted receipts** — none at v1.3. (At v1 this
   entry named receipts/GAP-FIXES-laneB.md; it has since
   been committed and its section is §ADAPTER above.)

@@ -302,6 +302,10 @@
     "T3": "Boss. Holding, if you need — your price, not the corner's.",
     "T4": "The block's holding for you. Say the word."
    },
+   "zones": {
+    "merch-blanket": "Blanket rules on the merch ground: money talks first, names come later.",
+    "native_block": "This ain't the blanket. On the Native Block you ask plain, and you listen first."
+   },
    "role": "dealer",
    "time": "any",
    "zone": "merch_block_south"
@@ -323,6 +327,9 @@
    "registers": {
     "T3": "Any time, boss. You know where the corner is."
    },
+   "zones": {
+    "native_block": "The Block remembers who showed respect. Walk careful."
+   },
    "role": "dealer",
    "time": "any",
    "zone": "merch_block_south"
@@ -337,6 +344,38 @@
    "role": "dealer",
    "time": "any",
    "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-043",
+   "line": "Word travels the blanket faster than the trucks do.",
+   "factions": {
+    "DEALERS": {
+     "solid": "Boss says you been solid lately",
+     "known": "Dealers' word on you is good. Keep it that way.",
+     "rookie": "Watch yourself, rookie"
+    }
+   },
+   "role": "dealer",
+   "time": "any",
+   "zone": "merch_block_south"
+  }
+ ],
+ "factionBands": [
+  {
+   "band": "solid",
+   "min": 50
+  },
+  {
+   "band": "known",
+   "min": 10
+  },
+  {
+   "band": "neutral",
+   "min": -25
+  },
+  {
+   "band": "rookie",
+   "min": -100
   }
  ],
  "registers": {

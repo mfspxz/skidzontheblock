@@ -1,11 +1,12 @@
 // Headless acceptance test — U-041 DIALOGUE EVENT BUS +
-// U-042 STREET WRITING STYLE ENGINE (systems/dialogue.js
-// over client/data/dialogue-street.json). Conversations
-// are walks over authored trees reported on the real
-// event bus; every line resolves through the register
-// chain (exact → floor → base) at the player's tier.
-// No randomness is used or tolerated. Run:
-// node tools/dialogue_test.mjs
+// U-042 STREET WRITING STYLE ENGINE + U-043 FACTION
+// REPUTATION DIALOGUE TAGS + U-044 ZONE-BASED DIALOGUE
+// CONTEXT (systems/dialogue.js over
+// client/data/dialogue-street.json). Conversations are
+// walks over authored trees reported on the real event
+// bus; every line resolves through the composed chain
+// (faction → zone → register → base). No randomness is
+// used or tolerated. Run: node tools/dialogue_test.mjs
 import { readFileSync } from 'node:fs';
 
 const {
@@ -57,7 +58,9 @@ console.log('style engine');
   const audit = style.audit();
   ok(audit.ok && audit.rows.length === audit.lineCount * 5,
     `every bank line resolves at every tier (${audit.lineCount} lines × 5 tiers)`);
-  ok(audit.lineCount === 42, 'the bank carries 42 lines (38 street + 4 tree lines)');
+  // Superseded by U-043 (Wave 18): dlg-043 (the faction
+  // tag line) joined the bank — 43 lines.
+  ok(audit.lineCount === 43, 'the bank carries 43 lines (38 street + 4 tree lines + dlg-043)');
 
   const root0 = style.styled('dlg-039', 'T0');
   ok(root0.text === 'Hey, you need a fix?' && root0.via === 'exact',
@@ -103,8 +106,14 @@ console.log('dialogue engine');
     npcId: 'dusty_2023', zoneId: 'merch_block_south', tier: 'T0',
   });
   ok(started.ok, 'approach: the conversation starts');
-  ok(started.session.text === 'Hey, you need a fix?' && started.session.speaker === 'dealer',
-    'the root node renders the package line, spoken by a dealer');
+  // Superseded by U-044 (Wave 18): this session stands on
+  // merch_block_south, so the root renders dlg-039's
+  // merch-blanket zone variant — the package line itself
+  // still renders where no zone variant applies (proven
+  // in the U-044 section below).
+  ok(started.session.text === bank.lines.find((l) => l.id === 'dlg-039').zones['merch-blanket']
+    && started.session.speaker === 'dealer',
+    'the root node renders dlg-039\'s merch-blanket variant, spoken by a dealer (U-044)');
   ok(started.session.options.length === 3
     && started.session.options.map((o) => o.id).join(',') === 'holding,good,word',
     'the root offers exactly 3 response options, in authored order');
@@ -182,6 +191,126 @@ console.log('dialogue engine');
     return JSON.stringify(rs);
   };
   ok(run() === run(), 'the same tree + tier + choices replay byte-identically — no dice anywhere');
+}
+
+// ---------- U-043: faction reputation dialogue tags ----------
+console.log('faction tags (U-043)');
+{
+  const style = createStyleEngine(bank);
+  ok(style.factionBands.map((b) => b.band).join(',') === 'solid,known,neutral,rookie',
+    'the standing bands are data, warmest first: solid, known, neutral, rookie');
+  ok(style.factionBandFor(50) === 'solid' && style.factionBandFor(49) === 'known'
+    && style.factionBandFor(10) === 'known' && style.factionBandFor(0) === 'neutral'
+    && style.factionBandFor(-25) === 'neutral' && style.factionBandFor(-26) === 'rookie'
+    && style.factionBandFor(-100) === 'rookie',
+    'band edges are the dial thresholds (solid ≥ 50 = the dealers\' audience gate; known ≥ 10; neutral ≥ −25)');
+  ok(style.factionBandFor(undefined) === 'neutral' && style.factionBandFor(NaN) === 'neutral',
+    'an absent meter reads as neutral — warmth is never granted by omission');
+
+  // The package's own acceptance, verbatim lines:
+  const solid = style.factionStyled('dlg-043', 'DEALERS', 80);
+  ok(solid.text === 'Boss says you been solid lately' && solid.via === 'faction:solid',
+    'the package test: at solid DEALERS standing the dealer says "Boss says you been solid lately"');
+  const rookie = style.factionStyled('dlg-043', 'DEALERS', -60);
+  ok(rookie.text === 'Watch yourself, rookie' && rookie.via === 'faction:rookie',
+    'the package test: at rookie DEALERS standing the dealer says "Watch yourself, rookie"');
+  const neutral = style.factionStyled('dlg-043', 'DEALERS', 0);
+  ok(neutral.text === bank.lines.find((l) => l.id === 'dlg-043').line && neutral.via === 'base',
+    'at neutral standing the tag line falls to its base text — no variant is spoken across the pivot');
+  const known = style.factionStyled('dlg-043', 'DEALERS', 25);
+  ok(known.via === 'faction:known' && /word on you is good/.test(known.text),
+    'at known standing the authored known variant is spoken');
+  const untagged = style.factionStyled('dlg-001', 'DEALERS', 90);
+  ok(untagged.via === 'base' && untagged.text === bank.lines[0].line,
+    'a line with no DEALERS variants resolves at base at every standing');
+  const otherFaction = style.factionStyled('dlg-043', 'LAW', 90);
+  ok(otherFaction.via === 'base', 'a faction with no authored variants on the line gets the base text');
+  ok(style.factionStyled('dlg-999', 'DEALERS', 90) === null, 'an unknown line id resolves to null');
+
+  const fa = style.factionAudit();
+  ok(fa.ok && fa.rows.length === 4,
+    'faction audit: the tagged line resolves non-empty at all 4 bands, and every meter −100..+100 lands in a band');
+
+  // Engine level: a tree node declaring faction:'DEALERS'
+  // renders the tag line coloured by the session's meter.
+  const tagBank = JSON.parse(JSON.stringify(bank));
+  tagBank.trees['dealer-word'] = {
+    start: 'word',
+    nodes: { word: { line: 'dlg-043', faction: 'DEALERS', end: true } },
+  };
+  ok(validateTrees(tagBank).ok, 'a tree whose node declares a faction validates');
+  const hot = createDialogueEngine({ bus: createEventBus(), bank: tagBank })
+    .start('dealer-word', { npcId: 'dusty_2023', factionMeters: { DEALERS: 80 } });
+  ok(hot.session.text === 'Boss says you been solid lately'
+    && hot.session.factionBand === 'solid' && hot.session.via === 'faction:solid',
+    'in conversation, a solid player hears the solid tag — and the view names its cause');
+  const cold = createDialogueEngine({ bus: createEventBus(), bank: tagBank })
+    .start('dealer-word', { npcId: 'dusty_2023', factionMeters: { DEALERS: -60 } });
+  ok(cold.session.text === 'Watch yourself, rookie' && cold.session.factionBand === 'rookie',
+    'in conversation, a rookie player hears the warning');
+  const none = createDialogueEngine({ bus: createEventBus(), bank: tagBank })
+    .start('dealer-word', { npcId: 'dusty_2023' });
+  ok(none.session.factionBand === 'neutral'
+    && none.session.text === bank.lines.find((l) => l.id === 'dlg-043').line,
+    'with no meters supplied the tag renders neutral base — the session grants nothing');
+}
+
+// ---------- U-044: zone-based dialogue context ----------
+console.log('zone context (U-044)');
+{
+  const style = createStyleEngine(bank);
+  ok(style.zoneKindFor('merch_block_south') === 'merch-blanket'
+    && style.zoneKindFor('native_block') === 'native-block'
+    && style.zoneKindFor('no_such_zone') === null,
+    'zone kinds read from the compiled corners record (set pieces), unknown ids → null');
+  const corners = JSON.parse(readFileSync(new URL('../client/data/corners.json', import.meta.url), 'utf8'));
+  const derived = corners.derivedZones[0];
+  ok(corners.derivedZones.length === 74 && style.zoneKindFor(derived.zone) === derived.kind,
+    'the kind map covers the derived layer too (74 zones, first sampled by id)');
+
+  // The package's own acceptance: the SAME NPC, the SAME
+  // line, different ground.
+  const onBlanket = style.resolve('dlg-039', { zoneId: 'merch_block_south' });
+  const onNative = style.resolve('dlg-039', { zoneId: 'native_block' });
+  ok(onBlanket.text === bank.lines.find((l) => l.id === 'dlg-039').zones['merch-blanket']
+    && onBlanket.via === 'zone-kind:merch-blanket',
+    'the dealer on merch ground speaks the blanket variant (kind key, from the south blanket\'s id)');
+  ok(onNative.text === bank.lines.find((l) => l.id === 'dlg-039').zones.native_block
+    && onNative.via === 'zone:native_block',
+    'the same dealer on the Native Block speaks the Native Block variant (exact id key)');
+  ok(onBlanket.text !== onNative.text, 'the two grounds produce two different lines — the package test');
+  const onBenches = style.resolve('dlg-039', { zoneId: 'benches_south' });
+  ok(onBenches.text === 'Hey, you need a fix?' && onBenches.via === 'register:exact',
+    'on ground with no authored variant the chain falls through to the register layer (T0 exact)');
+  const eastBlanket = style.resolve('dlg-039', { zoneId: 'merch_block_main_east' });
+  ok(eastBlanket.text === onBlanket.text && eastBlanket.via === 'zone-kind:merch-blanket',
+    'the east blanket shares the south blanket\'s context — kind, not just id');
+
+  const za = style.zoneAudit();
+  ok(za.ok && za.rows.length === 3, 'zone audit: every zone-tagged variant resolves under its own key');
+
+  // Precedence, named: faction outranks zone; zone
+  // outranks register.
+  const both = style.resolve('dlg-043', { faction: 'DEALERS', meter: 80, zoneId: 'native_block', tier: 'T4' });
+  ok(both.via === 'faction:solid', 'when a faction variant applies it wins over zone and register');
+  const zoneOverRegister = style.resolve('dlg-039', { zoneId: 'native_block', tier: 'T3' });
+  ok(zoneOverRegister.via === 'zone:native_block' && !/Boss/.test(zoneOverRegister.text),
+    'a zone variant wins over the tier register — where you stand beats how warm the greeting would be');
+
+  // Engine level: the shipped tree walked on two grounds.
+  const walk = (zoneId) => {
+    const e = createDialogueEngine({ bus: createEventBus() });
+    const s = e.start('dealer-approach', { npcId: 'dusty_2023', zoneId, tier: 'T0' });
+    const off = e.choose('good');
+    return { root: s.session, off: off.session };
+  };
+  const nb = walk('native_block');
+  const mb = walk('merch_block_south');
+  ok(nb.root.text !== mb.root.text && nb.root.zoneKind === 'native-block' && mb.root.zoneKind === 'merch-blanket',
+    'the shipped dealer-approach opens with different lines on the Native Block vs the Merch Blanket');
+  ok(nb.off.text === bank.lines.find((l) => l.id === 'dlg-041').zones.native_block
+    && mb.off.text === 'Suit yourself. Corner\'ll be here.',
+    'even the brush-off is zoned: respect remembered on the Block, the corner line on the blanket');
 }
 
 console.log(`\ndialogue_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

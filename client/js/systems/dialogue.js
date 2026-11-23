@@ -5,9 +5,30 @@
 // not get rewritten by later units. The dialogue ENGINE
 // (U-041) and the street-writing STYLE ENGINE (U-042) live
 // at the bottom of this file, over the authored street
-// bank (client/data/dialogue-street.json).
+// bank (client/data/dialogue-street.json); U-043 (faction
+// reputation tags) and U-044 (zone-based dialogue
+// context) extend the style engine there, and the
+// engine's node views resolve through all three.
 
 import STREET_DIALOGUE from '../../data/dialogue-street.json' with { type: 'json' };
+import CORNERS from '../../data/corners.json' with { type: 'json' };
+
+// U-044: zone id → kind, over BOTH compiled layers of
+// corners.json (the six set pieces + the 74 derived
+// zones). The dialogue bank's zone variants key off
+// these ids and kinds; the map is data lookup, never
+// geometry — v1-corners.js owns where zones are, this
+// module only needs what a zone is CALLED.
+const ZONE_KIND_BY_ID = new Map();
+for (const layer of [CORNERS.zones || [], CORNERS.derivedZones || []]) {
+  for (const z of layer) {
+    if (z && z.zone && z.kind) ZONE_KIND_BY_ID.set(z.zone, z.kind);
+  }
+}
+
+export function zoneKindFor(zoneId) {
+  return ZONE_KIND_BY_ID.get(zoneId) || null;
+}
 
 const LINES = {
   // DIALOGUE: grandma.shout
@@ -136,9 +157,78 @@ export function tierIndex(tier) {
   return i === -1 ? 0 : i;
 }
 
+// ===============================================================
+// U-043 — FACTION REPUTATION DIALOGUE TAGS
+//
+// A bank line may carry FACTION variants (`factions: {
+// DEALERS: { solid: ..., rookie: ... } }`): what an NPC
+// says about you when your standing with their faction
+// is the subject. Standing is the faction METER
+// (systems/factions.js — governor.totals().meters,
+// −100..+100), banded by the bank's `factionBands`
+// table, warmest first, in the priceBands idiom (the
+// first band whose min the meter meets): solid ≥ +50
+// (the dealers' own audience gate, dials.js), known ≥
+// +10 (the squat gate), neutral ≥ −25, rookie below.
+// The thresholds are DATA (G3) — a bank without the
+// table gets the shipped defaults below, same values.
+//
+// Resolution walks from the player's band TOWARD
+// NEUTRAL and takes the first authored variant: a
+// 'solid' line is spoken only at solid standing, a
+// 'rookie' warning only at rookie standing, and
+// neither is ever spoken across the pivot. No variant
+// at or on the way to neutral → the base line. An
+// absent meter reads as 0 (neutral): warmth is never
+// granted by omission, the T0 rule one system over.
+//
+// THE OTHER HALF (client/js/v1-entities.js) is the
+// integration micro-stream's file while S3 is in
+// flight — the exact hookup is spec'd in
+// receipts/U-043-U-044-laneC.md §3, not built here.
+// ===============================================================
+
+export const DEFAULT_FACTION_BANDS = Object.freeze([
+  { band: 'solid', min: 50 },
+  { band: 'known', min: 10 },
+  { band: 'neutral', min: -25 },
+  { band: 'rookie', min: -100 },
+]);
+
+// ===============================================================
+// U-044 — ZONE-BASED DIALOGUE CONTEXT
+//
+// A bank line may carry ZONE variants (`zones: {
+// native_block: ..., 'merch-blanket': ... }`): the same
+// NPC says a different line standing on different
+// ground. Keys are zone ids from data/corners.json
+// (exact) or zone KINDS (the set pieces' vocabulary —
+// merch-blanket, native-block — plus the derived
+// kinds). Resolution: exact zone id → zone kind →
+// fall through. The zone layer keys off the compiled
+// record's ids/kinds only — corners.json itself is
+// the corner compiler's file and is NOT edited by
+// this unit; the contexts live in the bank.
+//
+// COMPOSED RESOLUTION (resolve(), used by the engine):
+// one chain for every layer, in this named order —
+//   faction (who you are to them)
+//   → zone (where you are standing)
+//   → register (your tier, U-042's chain)
+//   → base (the line as authored).
+// Each layer fires only when it carries an authored
+// variant for the player's actual state; the winning
+// layer is named in `via`, so every spoken line's
+// cause is traceable (CHANCE DOCTRINE rule 5). No
+// layer rolls anything: faction is a meter read, zone
+// is where the body stands, register is the tier fold.
+// ===============================================================
+
 export function createStyleEngine(bank = STREET_DIALOGUE) {
   const lines = new Map((bank.lines || []).map((l) => [l.id, l]));
   const registers = bank.registers || {};
+  const factionBands = (Array.isArray(bank.factionBands) && bank.factionBands.length)
+    ? bank.factionBands : DEFAULT_FACTION_BANDS;
 
   function lineById(id) {
     return lines.get(id) || null;
@@ -182,6 +272,145 @@ export function createStyleEngine(bank = STREET_DIALOGUE) {
     return (registers[t] && registers[t].pattern) || null;
   }
 
+  // ---- U-043: faction standing ----
+
+  // The band a meter stands in: the first band whose
+  // min the meter meets (bands are warmest-first). A
+  // non-number meter reads as 0 — neutral, never warm.
+  function factionBandFor(meter) {
+    const m = Number.isFinite(meter) ? meter : 0;
+    for (const b of factionBands) {
+      if (m >= b.min) return b.band;
+    }
+    return factionBands[factionBands.length - 1].band;
+  }
+
+  // The faction chain: exact band → toward neutral →
+  // base. Returns { lineId, text, faction, band, via }
+  // or null for an unknown line. A line with no variant
+  // for the faction resolves at base for every band.
+  function factionStyled(lineId, faction, meter) {
+    const entry = lines.get(lineId);
+    if (!entry) return null;
+    const band = factionBandFor(meter);
+    const variants = (entry.factions && entry.factions[faction]) || {};
+    const order = factionBands.map((b) => b.band);
+    const neutralAt = order.indexOf('neutral');
+    const at = order.indexOf(band);
+    if (variants[band]) {
+      return { lineId, text: variants[band], faction, band, via: `faction:${band}` };
+    }
+    if (at !== -1 && neutralAt !== -1 && at !== neutralAt) {
+      const step = at < neutralAt ? 1 : -1;
+      for (let i = at + step; step > 0 ? i <= neutralAt : i >= neutralAt; i += step) {
+        if (variants[order[i]]) {
+          return { lineId, text: variants[order[i]], faction, band, via: `faction:${order[i]}` };
+        }
+      }
+    }
+    return { lineId, text: entry.line, faction, band, via: 'base' };
+  }
+
+  // U-043 acceptance, mechanized: every faction-tagged
+  // line resolves non-empty text at every band, and
+  // every meter in −100..+100 lands in exactly one
+  // band (the band walk is total by construction —
+  // this proves it rather than trusting it).
+  function factionAudit() {
+    const rows = [];
+    for (const entry of lines.values()) {
+      for (const [faction, variants] of Object.entries(entry.factions || {})) {
+        for (const b of factionBands) {
+          const r = factionStyled(entry.id, faction, b.min);
+          rows.push({
+            lineId: entry.id, faction, band: b.band, via: r.via,
+            ok: typeof r.text === 'string' && r.text.length > 0,
+          });
+        }
+      }
+    }
+    let bandsTotal = true;
+    for (let m = -100; m <= 100; m += 1) {
+      if (!factionBands.some((b) => factionBandFor(m) === b.band)) bandsTotal = false;
+    }
+    return {
+      ok: bandsTotal && rows.every((r) => r.ok),
+      rows, bands: factionBands.map((b) => b.band),
+    };
+  }
+
+  // ---- U-044: zone context ----
+
+  // The zone chain: exact zone id → zone kind → null
+  // (no variant: the composed chain falls through).
+  function zoned(lineId, zone = {}) {
+    const entry = lines.get(lineId);
+    if (!entry) return null;
+    const variants = entry.zones || {};
+    const kind = zone.zoneKind || zoneKindFor(zone.zoneId);
+    if (zone.zoneId && variants[zone.zoneId]) {
+      return { lineId, text: variants[zone.zoneId], via: `zone:${zone.zoneId}` };
+    }
+    if (kind && variants[kind]) {
+      return { lineId, text: variants[kind], via: `zone-kind:${kind}` };
+    }
+    return { lineId, text: null, via: null };
+  }
+
+  // U-044 acceptance, mechanized: every zone-tagged
+  // line resolves non-empty text under each of its own
+  // keys — by id when the key is a zone id, by kind
+  // when it is a kind.
+  function zoneAudit() {
+    const rows = [];
+    for (const entry of lines.values()) {
+      for (const key of Object.keys(entry.zones || {})) {
+        const byId = zoneKindFor(key) !== null;
+        const r = zoned(entry.id, byId ? { zoneId: key } : { zoneKind: key });
+        rows.push({
+          lineId: entry.id, key, via: r.via,
+          ok: typeof r.text === 'string' && r.text.length > 0,
+        });
+      }
+    }
+    return { ok: rows.every((r) => r.ok), rows };
+  }
+
+  // ---- the composed chain (U-043 + U-044 over U-042) ----
+
+  // resolve(lineId, ctx) with ctx = { tier, zoneId,
+  // zoneKind, faction, meter }: faction → zone →
+  // register → base, first authored variant wins, the
+  // winner named in `via`. The register step reports
+  // U-042's own via prefixed ('register:exact',
+  // 'register:floor:T3', 'register:base').
+  function resolve(lineId, ctx = {}) {
+    const entry = lines.get(lineId);
+    if (!entry) return null;
+    if (ctx.faction) {
+      const f = factionStyled(lineId, ctx.faction, ctx.meter);
+      if (f.via !== 'base') {
+        return {
+          lineId, text: f.text, tier: ctx.tier || 'T0', via: f.via,
+          factionBand: f.band,
+        };
+      }
+    }
+    const z = zoned(lineId, ctx);
+    if (z.text) {
+      return {
+        lineId, text: z.text, tier: ctx.tier || 'T0', via: z.via,
+        factionBand: ctx.faction ? factionBandFor(ctx.meter) : null,
+      };
+    }
+    const s = styled(lineId, ctx.tier || 'T0');
+    return {
+      lineId, text: s.text, tier: s.tier,
+      via: s.via === 'base' ? 'base' : `register:${s.via}`,
+      factionBand: ctx.faction ? factionBandFor(ctx.meter) : null,
+    };
+  }
+
   // Package acceptance, mechanized: every line resolves
   // at every tier. Rows carry the resolution path so a
   // failure names the line, the tier, and the chain.
@@ -199,7 +428,11 @@ export function createStyleEngine(bank = STREET_DIALOGUE) {
     return { ok: rows.every((r) => r.ok), rows, lineCount: lines.size, tiers: [...DIALOGUE_TIERS] };
   }
 
-  return { styled, addressFor, patternFor, audit, lineById, tiers: [...DIALOGUE_TIERS] };
+  return {
+    styled, addressFor, patternFor, audit, lineById, tiers: [...DIALOGUE_TIERS],
+    factionBandFor, factionStyled, factionAudit, factionBands: factionBands.map((b) => ({ ...b })),
+    zoned, zoneAudit, resolve, zoneKindFor,
+  };
 }
 
 // ===============================================================
@@ -246,11 +479,24 @@ export function createStyleEngine(bank = STREET_DIALOGUE) {
 //   const dialogue = createDialogueEngine({ bus: gameBus });
 //   on interact key within range of an NPC body:
 //     dialogue.start(treeFor(npc), { npcId, zoneId,
-//       tier: governor.totals().tier });
+//       tier: governor.totals().tier,
+//       factionMeters: Factions.meters(governor) });
 //   the UI renders dialogue-node payloads (U-045's box);
 //   option keys call dialogue.choose(optionId); effects
 //   route to the encounter runner. treeFor maps an NPC to
 //   a tree id by role (dealer → 'dealer-approach').
+//
+// U-043/U-044 SESSION CONTEXT: start() also accepts
+// `factionMeters` (a plain { DEALERS: n, ... } object —
+// the host folds it from the governor; the engine reads
+// numbers, never the governor) and `zoneKind` (derived
+// from zoneId via corners.json when not supplied). A
+// tree node may declare `faction: 'DEALERS'`: that
+// node's line resolves through the composed chain with
+// the session's meter for the faction. Every node view
+// names its resolution: `via` (the winning layer) and
+// `factionBand` (the standing the line was coloured
+// by, when a faction was in play).
 // ===============================================================
 
 export const DIALOGUE_EVENTS = Object.freeze({
@@ -307,7 +553,15 @@ export function createDialogueEngine(options = {}) {
 
   function renderNode(session) {
     const node = trees[session.treeId].nodes[session.nodeId];
-    const resolved = style.styled(node.line, session.context.tier || 'T0');
+    const ctx = session.context;
+    const meters = ctx.factionMeters || {};
+    const resolved = style.resolve(node.line, {
+      tier: ctx.tier || 'T0',
+      zoneId: ctx.zoneId || null,
+      zoneKind: ctx.zoneKind || undefined,
+      faction: node.faction || null,
+      meter: node.faction ? meters[node.faction] : undefined,
+    });
     const entry = style.lineById(node.line);
     return {
       sessionId: session.id,
@@ -317,6 +571,11 @@ export function createDialogueEngine(options = {}) {
       speaker: entry ? entry.role : null,
       text: resolved ? resolved.text : null,
       registerVia: resolved ? resolved.via : null,
+      via: resolved ? resolved.via : null,
+      faction: node.faction || null,
+      factionBand: resolved ? resolved.factionBand : null,
+      zoneId: ctx.zoneId || null,
+      zoneKind: ctx.zoneKind || style.zoneKindFor(ctx.zoneId || null),
       options: (node.options || []).map((o) => ({ id: o.id, label: o.label })),
       end: node.end === true || !(node.options && node.options.length),
     };

@@ -119,3 +119,12 @@ the block are locked to thermometer readings, not keys.
 
 client/js/systems/factions.js (dials shared with WO-005),
 tools/wo006_factions_test.mjs, this receipt.
+
+## Signing status
+
+BLOCKED 2026-11-23: `pl wsign` could not run — the proof-ledger
+CLI binary is not present on this VM (PATH, ~/workspace/bin,
+~/.cargo/bin, and a full filesystem search all came up empty;
+~/workspace/proof-ledger holds docs only, no built binary).
+Sign this receipt and the unit files the moment the tool is
+restored: `pl wsign op=sign file=receipts/WO-006-laneB.md`.

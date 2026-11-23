@@ -127,3 +127,12 @@ client/js/systems/dials.js (shared with WO-006),
 client/js/systems/governor.js, client/js/systems/character.js,
 client/js/systems/trust.js, tools/wo005_status_test.mjs,
 this receipt.
+
+## Signing status
+
+BLOCKED 2026-11-23: `pl wsign` could not run — the proof-ledger
+CLI binary is not present on this VM (PATH, ~/workspace/bin,
+~/.cargo/bin, and a full filesystem search all came up empty;
+~/workspace/proof-ledger holds docs only, no built binary).
+Sign this receipt and the unit files the moment the tool is
+restored: `pl wsign op=sign file=receipts/WO-005-laneB.md`.

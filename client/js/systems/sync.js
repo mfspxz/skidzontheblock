@@ -180,6 +180,51 @@ export function importIdentity(storage, record) {
   return { ok: true, identity: clone(record) };
 }
 
+// --- recovery code (Closure Lane F, Unit 1) -------------------
+// The device-move path gets a player-carryable form: the
+// exportIdentity payload as ONE copyable code — versioned
+// prefix + base64url(JSON). Whoever holds the code holds the
+// account, exactly as the record itself does; the fiction is
+// honest about it (it is the notebook's key page — copy it,
+// keep it, lose it and the account stays on the server keyed
+// to a key nobody holds). Decoding validates NOTHING itself:
+// importIdentity is the judge (shape + key-id binding), so a
+// code that decodes is still refused if the record inside is
+// not a real identity.
+export const RECOVERY_CODE_PREFIX = 'SKIDZ-KEY-1:';
+
+export function encodeRecoveryCode(identity) {
+  const payload = JSON.stringify(exportIdentity(identity));
+  const bytes = new TextEncoder().encode(payload);
+  return RECOVERY_CODE_PREFIX + bytesToB64url(bytes);
+}
+
+export function decodeRecoveryCode(text) {
+  if (typeof text !== 'string') return { ok: false, code: 'not-a-code' };
+  const compact = text.replace(/\s+/g, '');
+  if (!compact.startsWith(RECOVERY_CODE_PREFIX)) {
+    return { ok: false, code: 'not-a-code' };
+  }
+  const body = compact.slice(RECOVERY_CODE_PREFIX.length);
+  if (!body || !/^[A-Za-z0-9_-]+$/.test(body)) {
+    return { ok: false, code: 'not-a-code' };
+  }
+  try {
+    const b64 = body.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+    const bin = atob(padded);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+    const record = JSON.parse(new TextDecoder().decode(bytes));
+    if (!record || typeof record !== 'object') {
+      return { ok: false, code: 'not-a-code' };
+    }
+    return { ok: true, record };
+  } catch {
+    return { ok: false, code: 'not-a-code' };
+  }
+}
+
 // --- Noter envelopes ----------------------------------------------
 // The signer is shared: sync signs kind 'governor-sync' on
 // the account stream; the haunting client (WO-103) signs

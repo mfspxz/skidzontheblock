@@ -2093,6 +2093,18 @@ U-002 lands and the tree is worth mirroring.
     verbatim) + SESSION ONE against bundle v5
     (the ◆ gates get real verdicts) + manifest
     refresh 5 + the full gate.
+  - Lane B W13 DONE 2026-11-23 (coordinator
+    spot-verified live): the deploy path is
+    first-class — cf-worker-deploy.py carries
+    DO bindings + migrations + vars + secret-
+    preservation declarations in the same surface
+    as KV/D1; proof by live flagship redeploy:
+    DO namespace id unchanged, secret preserved
+    (never rides a deploy), totals + block reads
+    byte-identical, zone counters CONTINUED
+    across the redeploy (tick 43→109), both live
+    smokes green. Runbook + §THE DEPLOY PATH
+    draft in receipts/DEPLOY-PATH-laneB.md.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

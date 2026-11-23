@@ -1,0 +1,156 @@
+// Weather + world clock (dev-plan WO-004).
+//
+// World clock is America/Vancouver, always: vancouverNow() formats the
+// real system clock in that zone on every call, so there is no game-side
+// accumulator to drift (acceptance: drift vs real time < 1 s by
+// construction — the value IS real time, re-derived per call).
+//
+// Weather is Open-Meteo current conditions for the twin's coordinates.
+// Honest fallback: any fetch failure drops to the offline model (the
+// same rain 0.35 prior the jam baseline used) and mode says so —
+// 'OFFLINE MODEL' is a label, never a silent lie. Rain/cold states are
+// exposed as numbers for the survival model (WO-008) via
+// survivalEffects(). No timers in this module: the game loop calls
+// updateWeather(), which refetches only past the refreshMs dial — the
+// 10-minute floor from the work order (one writer, cached upstream).
+
+export const WEATHER_CONFIG = {
+  lat: 49.2815,                 // dial: twin centre (matches baseline)
+  lon: -123.1000,
+  timezone: 'America/Vancouver',
+  refreshMs: 600000,            // dial: 10-min floor, never poll faster
+  coldThresholdC: 2,            // dial: at/below this, cold bites
+  wetRatePerMm: 0.25,           // dial: wetness gain per mm of rain
+  offlineRain: 0.35,            // dial: offline model's rain prior
+};
+
+const FIELDS = 'temperature_2m,precipitation,rain,weather_code,wind_speed_10m';
+
+export function weatherUrl(cfg = WEATHER_CONFIG) {
+  const tz = encodeURIComponent(cfg.timezone);
+  return `https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lon}&current=${FIELDS}&timezone=${tz}`;
+}
+
+export function createWeatherClient(options = {}) {
+  const cfg = { ...WEATHER_CONFIG, ...options };
+  return {
+    cfg,
+    mode: 'OFFLINE MODEL',      // 'LIVE' | 'OFFLINE MODEL'
+    temperature: null,          // °C
+    precipitation: 0,           // mm (interval)
+    rain: cfg.offlineRain,      // 0..1 exposure prior offline; mm live
+    weatherCode: null,          // WMO code
+    wind: null,                 // km/h
+    observedAt: null,           // ISO string from the API (Vancouver time)
+    lastAttemptAt: 0,
+    lastError: null,
+  };
+}
+
+// WMO weather codes → coarse condition the game reasons about.
+export function deriveCondition(code) {
+  if (code === null || code === undefined) return 'unknown';
+  if (code === 0) return 'clear';
+  if (code <= 3) return 'cloudy';
+  if (code === 45 || code === 48) return 'fog';
+  if (code >= 51 && code <= 57) return 'drizzle';
+  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+  if (code >= 95) return 'storm';
+  return 'cloudy';
+}
+
+export function isRaining(state) {
+  const c = deriveCondition(state.weatherCode);
+  return c === 'rain' || c === 'drizzle' || c === 'storm' || state.precipitation > 0;
+}
+
+export function isCold(state, cfg = WEATHER_CONFIG) {
+  return state.temperature !== null && state.temperature <= cfg.coldThresholdC;
+}
+
+// The survival-model surface (WO-008 consumes these numbers; dials, G3).
+export function survivalEffects(state) {
+  const { cfg } = state;
+  const raining = isRaining(state);
+  const rainMm = state.mode === 'LIVE' ? state.precipitation : 0;
+  const wetRate = state.mode === 'LIVE'
+    ? Math.min(1, rainMm * cfg.wetRatePerMm) + (raining ? 0.1 : 0)
+    : cfg.offlineRain * 0.5;
+  const cold = isCold(state, cfg);
+  return {
+    condition: deriveCondition(state.weatherCode),
+    raining,
+    rainMm,
+    wetRate: Math.min(1, wetRate),                    // 0..1 per-minute exposure
+    cold,
+    coldRate: cold ? (cfg.coldThresholdC - state.temperature + 1) * 0.1 : 0,
+    windKmh: state.wind,
+    temperatureC: state.temperature,
+    mode: state.mode,
+  };
+}
+
+export async function refreshWeather(state, fetchFn = fetch) {
+  state.lastAttemptAt = Date.now();
+  try {
+    const res = await fetchFn(weatherUrl(state.cfg));
+    if (!res.ok) throw new Error(`Weather HTTP ${res.status}`);
+    const body = await res.json();
+    const cur = body.current;
+    if (!cur) throw new Error('Weather payload missing current');
+    state.temperature = cur.temperature_2m ?? null;
+    state.precipitation = cur.precipitation ?? 0;
+    state.rain = cur.rain ?? 0;
+    state.weatherCode = cur.weather_code ?? null;
+    state.wind = cur.wind_speed_10m ?? null;
+    state.observedAt = cur.time ?? null;
+    state.mode = 'LIVE';
+    state.lastError = null;
+  } catch (e) {
+    state.mode = 'OFFLINE MODEL';
+    state.temperature = null;
+    state.precipitation = 0;
+    state.rain = state.cfg.offlineRain;
+    state.weatherCode = null;
+    state.wind = null;
+    state.observedAt = null;
+    state.lastError = String(e.message || e);
+  }
+  return state;
+}
+
+// Loop entry point: throttled by the refreshMs dial, fire-and-forget.
+export function updateWeather(state, nowMs = Date.now()) {
+  if (nowMs - state.lastAttemptAt >= state.cfg.refreshMs) {
+    refreshWeather(state).catch(() => {});
+  }
+  return survivalEffects(state);
+}
+
+// ---------------------------------------------------------------------
+// World clock — America/Vancouver, re-derived from the real clock.
+// ---------------------------------------------------------------------
+const vanFormat = new Intl.DateTimeFormat('en-CA', {
+  timeZone: WEATHER_CONFIG.timezone,
+  hour12: false,
+  year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit',
+});
+
+export function vancouverNow(nowMs = Date.now()) {
+  const parts = {};
+  for (const p of vanFormat.formatToParts(new Date(nowMs))) parts[p.type] = p.value;
+  const hour = Number(parts.hour) % 24;
+  const minute = Number(parts.minute);
+  const second = Number(parts.second);
+  return {
+    hour, minute, second,
+    day: Number(parts.day), month: Number(parts.month), year: Number(parts.year),
+    text: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
+    // Game-facing fractions for curves (WO-008 night curve keys off these).
+    hourFloat: hour + minute / 60 + second / 3600,
+    isNight: hour >= 22 || hour < 7,
+    rush: (hour >= 7 && hour < 9) || (hour >= 16 && hour < 18),
+  };
+}

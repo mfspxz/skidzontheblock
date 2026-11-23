@@ -1198,10 +1198,17 @@ gameBus.on(DIALOGUE_EVENTS.ENDED, (record) => {
     waves.goof.blanketClosed = false;
     game.journal.legit.push('The court heard the word and priced it. The blanket opens again; the block does not forget, it files.');
   }
-  if (ended.choices?.includes('treaty')) {
+  // The engine records choices as { nodeId, optionId } —
+  // read the option ids. (As shipped, this handler compared
+  // the records against bare strings, so no verdict could
+  // ever land: the treaty never granted and the closure
+  // never closed. Found by the last-remainders lane, in the
+  // machinery the goof's adjudication rides.)
+  const choseIds = (ended.choices || []).map((c) => (typeof c === 'string' ? c : c?.optionId));
+  if (choseIds.includes('treaty')) {
     waves.treaty = true;
     game.journal.legit.push('The grandmothers granted the treaty: bench-watched sleep and blanket price protection stand.');
-  } else if (ended.choices?.includes('refuse')) {
+  } else if (choseIds.includes('refuse')) {
     waves.treaty = false;
     waves.courtClosed = true;
     waves.closureOutreach = false;
@@ -1250,11 +1257,14 @@ function speakGoof(treeId) {
   }
   const goof = waves.goof;
   goof.speeches += 1;
+  // A new speech is a new debt: an old adjudication priced
+  // the old word, not this one.
+  goof.adjudicated = false;
   goof.heardBy.dealer = goof.heardBy.dealer || heardBy.dealer;
   goof.heardBy.grandmother = goof.heardBy.grandmother || heardBy.grandmother;
   goof.heardBy.law = goof.heardBy.law || heardBy.law;
   // (1) the blanket closes.
-  if (heardBy.dealer && !goof.adjudicated) goof.blanketClosed = true;
+  if (heardBy.dealer) goof.blanketClosed = true;
   // (2) the court is called in.
   if (!waves.courtClosed) {
     waves.summons.pending = true;

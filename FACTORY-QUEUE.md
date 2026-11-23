@@ -592,3 +592,44 @@ U-002 lands and the tree is worth mirroring.
     tracking → U-028 zone-specific NPC spawning (both
     on the corner runtime, main.js wiring left to the
     integration pass).
+  - U-018 SERVICE WORKER DONE 2026-11-23 (Lane D) —
+    extended the Kimi baseline sw.js (found in tree,
+    not assumed absent): config.js SW_CACHE stamp,
+    weather network-first, stale served with its TRUE
+    age labelled (headers + body field, doctrine rule
+    4), empty cache rejects honestly → OFFLINE MODEL.
+    tools/sw_cache_test.mjs 14/14. Commit 5f1f887.
+    INTEGRATION OWES: register the SW in main.js /
+    index.html as a MODULE worker
+    (navigator.serviceWorker.register('./sw.js',
+    {type:'module'})).
+  - MANUAL CONSOLIDATION v1 DONE 2026-11-23 (Lane D) —
+    SKIDZ-MANUAL.md Part V: census 30/30 receipts —
+    21 sections verbatim with attribution, 2 by
+    pointer, 7 named GAPS; supersessions marked
+    (TIP-FIX over WO-007; chance doctrine over §SLEEP/
+    §CREDITS). Parts I–IV untouched. Commit c34f799.
+  - DIAL-SHEET ADDENDUM DONE 2026-11-23 (Lane A) — five
+    new A11Y_DIALS + PERF_DIALS addendum, values
+    live-captured; renumber rulings in the header.
+    Commit 71bfc7d.
+  - WO-011 OFFLINE BUNDLE DONE 2026-11-23 (Lane A) —
+    dist/ assembled (1,513 files, 111 MB, inventory
+    diff-verified vs client/, U-018 worker included;
+    dist/ is gitignored — the on-disk bundle is the
+    deliverable). tools/bundle_test.mjs 15/15,
+    coordinator re-ran: BUNDLE OK, attempt log exactly
+    3 fetches (1 local rag JSON 200, 2 external
+    blocked), weather OFFLINE MODEL, transit
+    SIMULATED. Commit 3267c16. REMAINING WO-011 SCOPE:
+    the curated-hauntings slot does not exist in the
+    client tree and no code reads one — creating it is
+    a Lane C (haunting surface) unit, queued for its
+    next wave. The itch publish is the principal's
+    gate.
+  - Lane D Wave 4 DISPATCHED: manual GAPS closure (6
+    sections) → Law-of-Root re-cut exemplar set (the 6
+    new + §SLEEP).
+  - Lane A Wave 6 DISPATCHED: WO-X06 art pass (ui.js +
+    juice.js) → transit live-flip proof (fixture
+    repeater, everything but the network hop).

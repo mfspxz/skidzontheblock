@@ -187,6 +187,28 @@ const label = Map.transitLabel();
 check('transit lands on the labelled SIMULATED fallback',
   typeof label === 'string' && label.startsWith('SIMULATED TRANSIT'), `label=${label}`);
 
+// ---------- curated hauntings layer (Lane C wave 7, in-bundle since Wave 7 refresh) ----------
+// stain.js imports the JSON directly (no fetch), so the layer
+// must be present in dist/ and loadable with the network dead.
+const curatedPath = path.join(distRoot, 'data', 'hauntings-curated.json');
+check('dist/data/hauntings-curated.json exists in bundle', existsSync(curatedPath));
+let curatedFile = null;
+try { curatedFile = JSON.parse(await readFile(curatedPath, 'utf8')); } catch { /* check below reports it */ }
+check('curated hauntings file parses and ships 6 flagged, sourced stains',
+  Array.isArray(curatedFile?.stains) && curatedFile.stains.length === 6
+    && curatedFile.stains.every((s) => s.curated === true && typeof s.source === 'string' && s.source.length > 0),
+  curatedFile ? `${curatedFile.stains.length} record(s)` : 'unparseable');
+const Stain = await import(distFile('js/stain.js'));
+const curated = Stain.curatedHauntings();
+check('bundle stain.js loads the curated layer offline',
+  curated.length === 6 && curated.every((s) => Stain.isCurated(s)),
+  `${curated.length} curated stain(s) via the bundle module`);
+const emptyStore = Stain.createStainStore();
+const shippedGhosts = Stain.sampleGhosts({ stainStore: emptyStore, zone: 'pigeon-park', rng: () => 0.5, includeCurated: true });
+check('ghost sampler draws the shipped haunts from the bundle',
+  shippedGhosts.length === 3 && shippedGhosts.every((g) => g.curated === true && typeof g.source === 'string'),
+  `${shippedGhosts.length} ghost(s) at pigeon-park, all flagged curated`);
+
 // ---------- network verdicts ----------
 const external = attempts.filter((a) => a.class === 'external-blocked');
 const externalHosts = [...new Set(external.map((a) => a.host))];

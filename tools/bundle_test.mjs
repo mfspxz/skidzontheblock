@@ -16,6 +16,7 @@
 // labelled fallbacks, and it is what this test asserts. No
 // external request is ever passed to the real network stack.
 import http from 'node:http';
+import { deepStrictEqual } from 'node:assert';
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -208,6 +209,135 @@ const shippedGhosts = Stain.sampleGhosts({ stainStore: emptyStore, zone: 'pigeon
 check('ghost sampler draws the shipped haunts from the bundle',
   shippedGhosts.length === 3 && shippedGhosts.every((g) => g.curated === true && typeof g.source === 'string'),
   `${shippedGhosts.length} ghost(s) at pigeon-park, all flagged curated`);
+
+// ---------- new systems in the bundle (Wave 11 refresh) ----------
+// Since the Wave 7 bundle the tree gained the Phase 1 systems
+// (sync, haunting, notes, papers, manuals, bus, the real day.js)
+// and their data. Presence first, then behaviour — from the
+// BUNDLE's own modules, under the same dead network.
+const NEW_SYSTEM_FILES = [
+  'js/systems/sync.js', 'js/systems/haunting.js',
+  'js/systems/notes.js', 'js/systems/notes-grammar.js',
+  'js/systems/papers.js', 'js/systems/manuals.js',
+  'js/systems/bus.js', 'js/systems/day.js',
+  'data/manual-index.json', 'data/npc-routines.json',
+];
+for (const rel of NEW_SYSTEM_FILES) {
+  check(`dist/${rel} exists in bundle`, existsSync(path.join(distRoot, rel)));
+}
+let manualIndexFile = null;
+let routinesFile = null;
+try { manualIndexFile = JSON.parse(await readFile(path.join(distRoot, 'data', 'manual-index.json'), 'utf8')); } catch { /* reported below */ }
+try { routinesFile = JSON.parse(await readFile(path.join(distRoot, 'data', 'npc-routines.json'), 'utf8')); } catch { /* reported below */ }
+check('bundle manual-index.json parses with a section census',
+  manualIndexFile !== null && Number.isInteger(manualIndexFile.sectionCount) && manualIndexFile.sectionCount > 0,
+  manualIndexFile ? `sectionCount=${manualIndexFile.sectionCount}` : 'unparseable');
+check('bundle npc-routines.json parses with an identity table',
+  routinesFile !== null && Array.isArray(routinesFile.identities) && routinesFile.identities.length > 0,
+  routinesFile ? `${routinesFile.identities.length} identit(ies)` : 'unparseable');
+
+const Manuals = await import(distFile('js/systems/manuals.js'));
+const manualSections = Manuals.sections();
+check('bundle manuals.js reads the bundled snapshot (every section resolves)',
+  manualIndexFile !== null && manualSections.length === manualIndexFile.sectionCount
+    && manualSections.every((s) => Manuals.section(s.id)?.id === s.id),
+  `${manualSections.length} section(s) via the bundle module`);
+check('bundle manuals.js title search answers from the snapshot',
+  Manuals.search('the books').length > 0,
+  `${Manuals.search('the books').length} hit(s) for "the books"`);
+
+const Bus = await import(distFile('js/systems/bus.js'));
+const busSeen = [];
+const bundleBus = Bus.createEventBus();
+bundleBus.on(Bus.BUS_EVENTS.MOVEMENT, (rec) => busSeen.push(rec));
+const busRec = bundleBus.emit(Bus.BUS_EVENTS.MOVEMENT, { dx: 1, dy: 0 });
+check('bundle bus.js delivers a frozen sequenced record offline',
+  busSeen.length === 1 && busSeen[0].seq === 1 && busSeen[0].type === 'movement'
+    && Object.isFrozen(busSeen[0]) && busRec.seq === 1,
+  `seq=${busSeen[0]?.seq}, type=${busSeen[0]?.type}`);
+
+const NotesGrammar = await import(distFile('js/systems/notes-grammar.js'));
+const Notes = await import(distFile('js/systems/notes.js'));
+const noteParts = [NotesGrammar.NOTE_PARTS.opener[0], NotesGrammar.NOTE_PARTS.subject[0]];
+const composed = Notes.composeNote({ zone: 'main-hastings', x: 7180, y: 2811, at: 0, parts: noteParts });
+check('bundle notes.js composes a grammar-true note offline',
+  composed.ok === true && composed.note.text === NotesGrammar.renderParts(noteParts),
+  composed.ok ? `text="${composed.note.text}"` : `code=${composed.code}`);
+
+const Papers = await import(distFile('js/systems/papers.js'));
+check('bundle papers.js quotes print cost from its dials offline',
+  Papers.printQuote({ pages: [{}, {}] }) === Papers.PRESS_DIALS.printBase + 2 * Papers.PRESS_DIALS.printPerPage
+    && Papers.PRESS_DIALS.pageCap === 8,
+  `2 pages -> ${Papers.printQuote({ pages: [{}, {}] })} (base ${Papers.PRESS_DIALS.printBase} + 2/page)`);
+
+// ---------- the U-025 offline chain, from the bundle ----------
+// The chain surfaces composed from the BUNDLE's modules under
+// the harness gate (every external fetch already blocked):
+// weather -> day clock -> U-022 save -> WO-102 sync queue.
+// Transit's labelled simulation is asserted above from the
+// booted bundle (Map.transitLabel). Every degradation must
+// stay labelled here too.
+const BundleWeather = await import(distFile('js/weather.js'));
+const bundleWeatherClient = BundleWeather.createWeatherClient({ refreshMs: Number.MAX_SAFE_INTEGER });
+await BundleWeather.refreshWeather(bundleWeatherClient, globalThis.fetch);
+check('chain (bundle): weather lands on the labelled OFFLINE MODEL',
+  bundleWeatherClient.mode === 'OFFLINE MODEL', `mode=${bundleWeatherClient.mode}`);
+
+const { createDayCycle } = await import(distFile('js/systems/day.js'));
+const bundleDay = createDayCycle({ weatherClient: bundleWeatherClient });
+const chainMs = Date.UTC(2026, 10, 23, 11, 0, 0);
+bundleDay.update(chainMs);
+const bundleSnap = bundleDay.snapshot();
+check('chain (bundle): day cycle keeps Vancouver time and carries the weather label',
+  bundleSnap.now.hourFloat === BundleWeather.vancouverNow(chainMs).hourFloat
+    && bundleSnap.text === BundleWeather.vancouverNow(chainMs).text
+    && bundleSnap.weatherMode === 'OFFLINE MODEL',
+  `${bundleSnap.text} on ${bundleDay.dayKey()}, weatherMode=${bundleSnap.weatherMode}`);
+
+const BundlePlayer = await import(distFile('js/player.js'));
+// NB: this file already binds the game's `Map` module to the
+// name Map above — the storage map uses the global constructor.
+const chainStorageMap = new globalThis.Map();
+const chainStorage = {
+  get: (k) => (chainStorageMap.has(k) ? chainStorageMap.get(k) : null),
+  set: (k, v) => { chainStorageMap.set(k, String(v)); },
+  remove: (k) => { chainStorageMap.delete(k); },
+};
+const chainState = {
+  position: { x: 7180, y: 2811 },
+  facing: 'left',
+  status: { health: 76, sanity: 88, sleep: 41, battery: 63 },
+  inventory: { cash: 488, items: [{ id: 'side', count: 3 }] },
+};
+BundlePlayer.savePlayerState(chainStorage, chainState, { now: chainMs });
+const chainLoaded = BundlePlayer.loadPlayerState(chainStorage);
+let chainSaveEqual = false;
+try {
+  deepStrictEqual(chainLoaded?.state, BundlePlayer.normalizePlayerState(chainState));
+  chainSaveEqual = true;
+} catch { /* reported below */ }
+check('chain (bundle): the U-022 save loads from the bundle, deep-equal', chainSaveEqual);
+
+const BundleSync = await import(distFile('js/systems/sync.js'));
+const { createGovernor } = await import(distFile('js/systems/governor.js'));
+const { createMemoryStorage } = await import(distFile('js/replay.js'));
+const bundleIdentity = await BundleSync.generateIdentity();
+const bundleGovernor = createGovernor();
+const bundleSync = BundleSync.createSyncClient({
+  identity: bundleIdentity.identity,
+  governor: bundleGovernor,
+  transport: async () => { throw new Error('link down'); },
+  storage: createMemoryStorage(),
+});
+const bp1 = bundleSync.propose({ type: 'rep-grant', amount: 30, source: 'bundle-chain' });
+const bp2 = bundleSync.propose({ type: 'cash-handled', amount: 488, source: 'bundle-chain' });
+const bundleSyncResult = await bundleSync.sync();
+check('chain (bundle): WO-102 proposals queue offline and sync reports offline, labelled',
+  bundleIdentity.ok === true && bp1.ok && bp1.queued && bp2.ok && bp2.queued
+    && bundleSyncResult.ok === false && bundleSyncResult.code === 'offline'
+    && bundleSync.status().pending === 2
+    && bundleGovernor.totals().rep === 30 && bundleGovernor.totals().cashHandled === 488,
+  `pending=${bundleSync.status().pending}, rep=${bundleGovernor.totals().rep}, cash=${bundleGovernor.totals().cashHandled}`);
 
 // ---------- network verdicts ----------
 const external = attempts.filter((a) => a.class === 'external-blocked');

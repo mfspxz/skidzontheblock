@@ -1,0 +1,172 @@
+// Headless acceptance test — WO-108 MANUALS IN-WORLD
+// (Lane D, Wave 8, Unit 1).
+//
+// Proves the in-world manual snapshot is a faithful,
+// deterministic projection of the single source
+// (docs/manual/SKIDZ-MANUAL.md, v1.7 incl. Part V):
+//
+//  - regenerating the snapshot from the unchanged manual
+//    yields a byte-identical file — twice via the CLI and
+//    once in-process — and the committed snapshot is that
+//    file;
+//  - every entry in the manual's own Contents of Part V
+//    resolves to a snapshot section;
+//  - every section that carries the Law of Root layers in
+//    the source — bold-marker form ('root') or inline prose
+//    form ('inline') — carries all three layers in the
+//    snapshot, with text drawn from the source block;
+//  - §DIALS is recorded as the pointer it is by design
+//    (pointerTo docs/DIAL-SHEET.md, no duplicated layers);
+//  - §ZONE UI, whose v1.7 draft carries no layers, reads
+//    as honest nulls (shape 'draft') — nothing invented;
+//  - the reader surface (client/js/systems/manuals.js)
+//    serves parts/sections/section/search over the
+//    snapshot and refuses unknown ids with null.
+//
+// manuals.js, manual_snapshot.mjs and the manual are
+// consumed read-only here. Run: node tools/manuals_test.mjs
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildSnapshot, renderSnapshot } from './manual_snapshot.mjs';
+import * as Manuals from '../client/js/systems/manuals.js';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+
+let checks = 0;
+function ok(cond, label) {
+  checks += 1;
+  if (!cond) { console.error('FAIL:', label); process.exitCode = 1; }
+  else console.log('  ok', label);
+}
+const squash = (text) => String(text || '').replace(/\s+/g, ' ').trim();
+
+const manualText = readFileSync(join(ROOT, 'docs/manual/SKIDZ-MANUAL.md'), 'utf8');
+const committed = readFileSync(join(ROOT, 'client/data/manual-index.json'), 'utf8');
+const snapshot = JSON.parse(committed);
+
+// ----------------------------------------------------------------
+// Determinism: same manual bytes -> same snapshot bytes.
+console.log('determinism — byte-identical regeneration');
+{
+  const tmpA = join(tmpdir(), 'skidz-manual-index-a.json');
+  const tmpB = join(tmpdir(), 'skidz-manual-index-b.json');
+  const run = (out) => execFileSync('node', ['tools/manual_snapshot.mjs', '--out', out], { cwd: ROOT, encoding: 'utf8' });
+  run(tmpA); run(tmpB);
+  const bytesA = readFileSync(tmpA, 'utf8');
+  const bytesB = readFileSync(tmpB, 'utf8');
+  rmSync(tmpA, { force: true }); rmSync(tmpB, { force: true });
+  ok(bytesA === bytesB, 'two CLI regenerations are byte-identical');
+  ok(bytesA === committed, 'regeneration == the committed snapshot, byte for byte');
+  ok(renderSnapshot(manualText) === committed, 'in-process render == the committed snapshot');
+  ok(snapshot.sourceSha256 === createHash('sha256').update(manualText, 'utf8').digest('hex'),
+    'snapshot names the sha256 of the manual it was cut from');
+  const rebuilt = buildSnapshot(manualText);
+  ok(rebuilt.sectionCount === snapshot.sectionCount && rebuilt.parts.length === snapshot.parts.length,
+    'structure counts stable across builds');
+}
+
+// ----------------------------------------------------------------
+// Contents of Part V: every TOC entry resolves.
+console.log('contents — the manual\'s own Part V TOC resolves');
+const partV = snapshot.parts.find(p => p.id === 'part-v');
+ok(!!partV, 'snapshot carries Part V');
+{
+  const tocStart = manualText.indexOf('Contents of Part V:');
+  ok(tocStart !== -1, 'manual carries its Contents of Part V');
+  const tocRegion = manualText.slice(tocStart, manualText.indexOf('\n## ', tocStart));
+  const entries = [...tocRegion.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => m[1].trim());
+  ok(entries.length >= 36, `TOC lists ${entries.length} entries (36 at v1.7)`);
+  const titles = partV.sections.map(s => squash(s.title).toUpperCase());
+  for (const entry of entries) {
+    const name = squash(entry.replace(/\s*\(.*$/, '')).toUpperCase();
+    const hit = titles.some(t => t === name || t.startsWith(`${name} — `));
+    ok(hit, `TOC entry resolves: ${name}`);
+  }
+  // v1.7 anchors: the sections the Wave 7 census folded in.
+  for (const anchor of ['§SYNC', '§HAUNTING SERVICE', '§ZONE UI', '§PRESS KIT']) {
+    ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v1.7 section present: ${anchor}`);
+  }
+}
+
+// ----------------------------------------------------------------
+// Root layers: what the source carries, the snapshot carries.
+console.log('root layers — bold and inline forms, pointer, draft');
+{
+  // Independent scan of the Part V region of the source.
+  const region = manualText.slice(manualText.indexOf('# PART V'));
+  const blocks = [];
+  let current = null;
+  for (const line of region.split('\n')) {
+    const h = line.match(/^#{2,3} (.+)$/);
+    if (h) { current = { title: h[1], lines: [] }; blocks.push(current); }
+    else if (current) current.lines.push(line);
+  }
+  const byTitle = new Map(partV.sections.map(s => [s.title, s]));
+  let rootCount = 0; let inlineCount = 0;
+  for (const block of blocks) {
+    const sec = byTitle.get(block.title);
+    ok(!!sec, `source block has a snapshot section: ${block.title}`);
+    if (!sec) continue;
+    const body = block.lines.join('\n');
+    if (body.includes('**How.**')) {
+      rootCount += 1;
+      ok(sec.shape === 'root' && sec.how && sec.why && sec.eli25,
+        `${sec.id}: bold-marker layers all carried`);
+      ok(squash(body).includes(squash(sec.eli25)), `${sec.id}: eli25 text is the source's own`);
+    } else if (body.includes('ELI25:')) {
+      inlineCount += 1;
+      ok(sec.shape === 'inline' && sec.how && sec.why && sec.eli25,
+        `${sec.id}: inline layers all carried`);
+      ok(squash(body).includes(squash(sec.why)), `${sec.id}: why text is the source's own`);
+    } else {
+      ok(!sec.how && !sec.why && !sec.eli25 && sec.shape === 'draft',
+        `${sec.id}: no layers in source -> honest nulls in snapshot`);
+    }
+  }
+  ok(rootCount >= 35 && inlineCount === 4,
+    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections`);
+
+  const dials = byTitle.get('§DIALS');
+  ok(dials.pointer === true && dials.pointerTo === 'docs/DIAL-SHEET.md' && dials.how === null,
+    '§DIALS recorded as a pointer to docs/DIAL-SHEET.md, layers not duplicated');
+  const zoneUi = partV.sections.find(s => s.title.startsWith('§ZONE UI'));
+  ok(zoneUi.shape === 'draft' && zoneUi.how === null && zoneUi.why === null && zoneUi.eli25 === null,
+    '§ZONE UI stands in draft shape, named by its nulls (the v1.7 remainder)');
+}
+
+// ----------------------------------------------------------------
+// The reader surface.
+console.log('reader surface — manuals.js');
+{
+  ok(Manuals.MANUAL_FORMAT === 'skidz-manual-index/1', 'reader reports the snapshot format');
+  ok(Manuals.MANUAL_SOURCE_SHA256 === snapshot.sourceSha256, 'reader reports the source hash');
+  const partList = Manuals.parts();
+  ok(['part-i', 'part-ii', 'part-iii', 'part-iv', 'part-v'].every(id => partList.some(p => p.id === id)),
+    'parts I–V all present');
+  ok(Manuals.sections().length === snapshot.sectionCount, 'sections() serves every snapshot section');
+  ok(Manuals.sections('part-v').length === partV.sections.length, 'sections(part-v) scopes to Part V');
+  const status = Manuals.section('status-how-a-nobody-becomes-block-royalty');
+  ok(!!status && status.how.includes('Your account is forever') && !!status.why && !!status.eli25,
+    'section(id) returns the full §STATUS record with its layers');
+  const dials = Manuals.section('dials');
+  ok(dials.pointer === true && dials.pointerTo === 'docs/DIAL-SHEET.md',
+    'section(dials) is the pointer, honestly');
+  ok(Manuals.section('no-such-section') === null, 'unknown id -> null, never a guess');
+  const transit = Manuals.search('transit');
+  ok(transit.length >= 3 && transit.every(s => s.title.toLowerCase().includes('transit')),
+    `search('transit') finds the §TRANSIT family (${transit.length} hits)`);
+  ok(Manuals.search('').length === 0 && Manuals.search('zzz-no-match').length === 0,
+    'empty / unmatched searches return empty');
+  const summaries = Manuals.sections();
+  ok(summaries.every(s => s.body === undefined && s.how === undefined),
+    'sections() summaries carry no bodies (the lookup shape stays light)');
+  const mutated = Manuals.section('dials');
+  mutated.title = 'tampered';
+  ok(Manuals.section('dials').title === '§DIALS', 'returned records are clones — the index cannot be mutated');
+}
+
+console.log(`MANUALS TEST DONE: ${checks} checks, ${process.exitCode ? 'FAILURES PRESENT' : 'ALL PASS'}`);

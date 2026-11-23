@@ -1,0 +1,274 @@
+# PHASE 0 EXIT STATUS — the principal's ship-call sheet
+
+Lane D, Wave 12, Unit 2 (2026-11-23). Every claim below
+traces to a receipt, a suite, or a commit named beside it.
+Where a statement is judgement rather than evidence, it is
+flagged JUDGEMENT. Nothing here reaches past what the
+receipts carry.
+
+## The gate (verbatim)
+
+From docs/DEV-PLAN-WORK-ORDERS-2026-11-22.md, Phase 0:
+
+> Exit gate: a stranger can download the game, play a full
+> life offline — hustle, climb, sleep, get dug, die, haunt —
+> and the itch page ships. NO press or network features
+> beyond §0 scope.
+
+And WO-011, the unit that carries the gate:
+
+> Acceptance: clean-machine install plays the WO-010 loop
+> with networking disabled at the OS level. THIS is the
+> Phase 0 exit gate; the principal plays it before it ships.
+
+## The elements
+
+| # | Element | State | Owner of the gap |
+|---|---|---|---|
+| 1 | Full life proven at module level | **PROVEN** | — |
+| 2 | Full life wired in the shipped client loop | **BUILT-UNWIRED** | coordinator (integration pass) |
+| 3 | Offline bundle for the current tree | **OPEN** | Lane A (refresh v3) |
+| 4 | Stranger playtest (the gate itself) | **OPEN** | principal + factory |
+| 5 | Playtest kit | **PROVEN** (ready) | — |
+| 6 | Press kit | **BUILT** (drafts) | principal publishes |
+| 7 | Itch publish | **PRINCIPAL-GATE** | principal |
+| 8 | Repo LICENSE | **PRINCIPAL-GATE** | principal |
+| 9 | TRANSLINK_API_KEY (live transit data) | **PRINCIPAL-GATE**, non-blocking | principal |
+| 10 | WO-109 — the principal's first RAG issue | **PRINCIPAL-GATE** | principal |
+| 11 | Play-state performance run | **OPEN** | coordinator (integration pass) |
+
+### 1. Full life at module level — PROVEN
+
+One scripted life composed from the real modules, none
+edited for the test: errands pay 488¢ through the governor,
+promotion T0→T1 folds from receipts, storm survival drives
+the dealt night, the night reproduces exactly with every
+dig's cause named, collapse at the 3 AM peak, death writes
+the stain, the locker is byte-identical, rep persists, the
+new character replays the stain to the death frame.
+
+- receipts/WO-011-harness-laneB.md — tools/full_life_test.mjs
+  **46/46** (coordinator re-ran).
+- The same life settled through the live sync service,
+  server fold == local fold at every stage, the GAP-4 death
+  tithe executed as a governor transition:
+  receipts/FULL-LIFE-LIVE-laneD.md — tools/full_life_live_test.mjs
+  **119/119** (coordinator re-ran).
+- The factory's single gate over all of it:
+  receipts/REGRESSION-REFRESH-laneD.md — 54 suites,
+  **2,795/2,795 checks, ALL PASS**, with a manifest guard
+  that fails loudly on any unlisted test file.
+
+What this proves: the loop *closes* when the modules are
+composed by a harness. What it does not prove: that the
+shipped client's own loop composes them. That is element 2.
+
+### 2. Full life in the shipped loop — BUILT-UNWIRED
+
+Wired into main.js / v1.js today, each with its receipt:
+
+- Death → stain: the recorder runs per fixed update and
+  `game.onDeath` calls applyDeath at the v1.js respawn
+  point (stain + tithe before respawn); stain markers and
+  ghost playback render in the loop. Coordinator commit
+  3569b65; receipts/WO-010-laneC.md.
+- Transit: boarding replaces the instant hop in map.js /
+  main.js, HUD label is the client's statusLine() verbatim.
+  receipts/U-010-integration-laneA.md — 15/15.
+- Weather: v1-entities.js runs on the weather.js client and
+  the Vancouver clock; the private inline weather is
+  deleted. receipts/WO-004-wiring-laneB.md — 8/8.
+
+Not wired — the integration pass's named scope, each item
+from the owning lane's receipt wiring notes:
+
+- Sleep trigger + sleep spots in the loop, and dawn
+  settlement consumed at the 07:00 break (the day.js
+  rollover event exists — receipts/U-019-laneA.md,
+  U-023-laneA.md — and the dawn composition that routes
+  its governor move through the sync client is proven by
+  receipts/DAWN-LIVE-laneD.md; the loop does not yet
+  consume the event).
+- Governor boot + HUD status view; the WO-102 sync,
+  WO-103 haunting, WO-104 notes, WO-105 papers, WO-106
+  walls and WO-107 cognition clients in the loop.
+- Zone status feed + spawner + encounter runner hookup
+  (receipts/U-027-laneC.md, U-029-laneC.md carry the exact
+  call shapes); zone-transition A/V feedback (the events
+  fire — receipts/U-030-laneC.md numbering note).
+- The jobs.js depot rebind: proven to be one call + the
+  import (receipts/DEPOT-SWAP-laneD.md, 36/36); not yet
+  applied — at this writing jobs.js contains no
+  `depotPayout(` call (grep, 2026-11-23).
+- Service worker registration: the worker exists and is
+  tested (receipts/U-018-laneD.md, 14/14); nothing
+  registers it — at this writing `serviceWorker` appears
+  0 times in client/js/main.js and client/index.html
+  (grep, 2026-11-23). Without registration the offline
+  shell half is inert in a real browser.
+- resumeFromMs seeding at boot (receipts/U-023-laneA.md),
+  bus emissions (receipts/U-021-laneA.md), the manuals
+  shelf beside THE BOOKS (receipts/WO-108-laneD.md), the
+  U-033 bar-crowd loop hookup (receipts/U-033-laneC.md),
+  and the STALE-traffic widening call (receipts/
+  U-020-laneA.md, coordinator's inclination recorded
+  there).
+
+Independent bound on what the loop reaches today: the
+press-kit audit checked its claims against the LIVE LOOP
+and cut or softened seven — the respect system is not
+wired, the credits wall is carried but not loop-reachable,
+the curated-ghost sampler is not called by the loop
+(receipts/WO-X07-laneA.md).
+
+Owner: the coordinator's combined integration pass,
+in flight at this writing. Until it lands and re-passes
+the gates in §1, the honest statement is: **the life is
+proven in composition and unwired in the shipped loop.**
+
+### 3. Offline bundle for the current tree — OPEN
+
+The last verified bundle is refresh v2: dist/ reassembled
+sha256-identical to the client tree of its moment —
+1,522 files, 113,252,456 bytes — with bundle_test at
+40/40 including the offline chain composed from the
+bundle's own modules (receipts/BUNDLE-REFRESH2-laneA.md,
+commit 4e4d80e).
+
+That moment has passed. Client-tree commits since 4e4d80e
+include the zone-frame reconciliation (4a05176), U-034,
+U-035, U-033, WO-106, WO-107, the manual v2.0/v2.1
+snapshots, SPEND, U-036 and U-038 — none of them are in
+the verified bundle. At this writing the on-disk dist/
+holds 1,526 files / 113,399,382 bytes, which matches no
+verified manifest, and tools/bundle_test.mjs sits
+modified in the working tree: refresh v3 is Lane A's
+in-flight work, not a landed state.
+
+Owner: Lane A. The playtest kit names this dependency
+explicitly (receipts/PLAYTEST-KIT-laneD.md): the run
+sheet requires recording the bundle build id actually
+used.
+
+### 4. The stranger playtest — OPEN
+
+The gate itself has not been run: no playtest session
+receipt exists in receipts/ (the only playtest receipt
+is the kit's own). The protocol's pass rule — T1–T6
+clean on the offline bundle with networking down, no
+crash, and the two non-waivable gates (T4: the player
+names their night's cause; T2: shown numbers equal
+governor receipts) — stands in docs/PLAYTEST-PROTOCOL.md
+(receipts/WO-X02-laneB.md) and docs/playtest-kit/
+SESSION-VERDICT.md.
+
+Dependencies, in order: element 2 (the wired loop),
+element 3 (the bundle of that tree), then a stranger.
+A session run against the current tree would test the
+jam-era loop, not the Phase 0 life — JUDGEMENT, stated
+as the reason this element waits on 2 and 3 rather than
+being scheduled today.
+
+### 5. Playtest kit — PROVEN (ready)
+
+docs/playtest-kit/: FACILITATOR-RUN-SHEET.md,
+TASK-CARDS.md (T1–T7, the T4/T2 gates marked),
+FINDINGS-LOG.md, SESSION-VERDICT.md — every element
+cited to the WO-X02 protocol, nothing invented
+(receipts/PLAYTEST-KIT-laneD.md, commit fa94d94).
+
+### 6. Press kit — BUILT (drafts only)
+
+docs/press-kit/: ITCH-PAGE-DRAFT.md, SHOT-LIST.md
+(10 scenes capturable today + a NOT-list for unwired
+scenes), FACT-SHEET.md (receipts/WO-X07-laneA.md, commit
+3c45f4d). Nothing is published; the drafts' claims were
+audited against the live loop, which is also element 2's
+bound above. The kit will need a claims re-audit after
+the integration pass lands — JUDGEMENT, following from
+the audit's own method (claims are checked against the
+loop, and the loop is about to change).
+
+### 7. Itch publish — PRINCIPAL-GATE
+
+WO-011's acceptance ends: "the principal plays it before
+it ships." The jam-era page exists (the principal's own
+ship, November 21–22); the Phase 0 ship — the refreshed
+page carrying the verified bundle — has not happened.
+No factory unit can close this one.
+
+### 8. Repo LICENSE — PRINCIPAL-GATE
+
+The repo has no LICENSE file (found by the press-kit
+audit, receipts/WO-X07-laneA.md; confirmed at this
+writing — no LICENSE* at the repo root). The kit's
+licence line was cut rather than guessed. SupDox's
+MIT/CC0 terms are SupDox's, not this repo's. The terms
+are the principal's call, and the itch page cannot carry
+a licence line until he makes it.
+
+### 9. TRANSLINK_API_KEY — PRINCIPAL-GATE, non-blocking
+
+The mechanism is proven end to end except the network
+hop: against a fixture repeater speaking the real
+contract, the wired client flips LIVE, interpolates real
+fixes and completes a boarding cycle (receipts/
+TRANSIT-LIVE-laneA.md, 28/28), and the live-bus dwell
+hazard it caught is fixed (receipts/
+TRANSIT-DWELL-FIX-coordinator.md). The hop waits on the
+Worker secret TRANSLINK_API_KEY, set in the Cloudflare
+dashboard by the principal: at this writing the repeater
+answers /health with `key_configured: false` and
+/v1/vehicles with `key_not_configured` (live check,
+2026-11-23).
+
+Non-blocking, on the plan's own text: WO-003's acceptance
+provides for exactly this state — "with it down,
+simulation runs and the UI says so honestly" — and the
+client does (statusLine: "SIMULATED TRANSIT — repeater:
+key_not_configured"). Live data is a principal-gated
+upgrade to the shipped game, not a gate element.
+
+### 10. WO-109, the first issue — PRINCIPAL-GATE
+
+A Phase 1 unit, listed here because the brief names it.
+The filing path exists and is proven: the press registry
+is live, and the real RAG issue-001 was filed through it
+by a TEST identity only (receipts/WO-105-laneB.md). No
+estate identity has filed anything. Filing Vol. 1 No. 1
+under the principal's own key is his act.
+
+### 11. Play-state performance run — OPEN
+
+The standing baseline is boot/menu state only: whole
+frame best 2.843 ms = 17% of the 16.7 ms budget, map.draw
+at 94–97% of measured cost (receipts/PERF2-laneA.md, whose
+scope note names the debt). The play-state run — the
+frame cost with the Phase 1 systems in the loop — is owed
+by the integration pass, after element 2.
+
+## The ship call, in one place
+
+Between here and the gate, in dependency order:
+
+1. **Integration pass lands** (coordinator) — element 2
+   closes; the §1 harnesses re-pass against the wired
+   loop; the play-state perf run (11) is taken.
+2. **Bundle refresh v3** (Lane A) — element 3 closes on
+   the integrated tree, bundle_test green on the new
+   manifest.
+3. **Press-kit claims re-audit** (Lane A, by its own
+   method) — element 6's drafts match the wired loop.
+4. **The principal plays the build** (WO-011's own
+   requirement) and makes two calls: the LICENSE terms
+   (8) and the ship itself (7). TRANSLINK_API_KEY (9)
+   and WO-109 (10) are his whenever he wants them;
+   neither blocks the gate.
+5. **A stranger runs the kit** (4) — T1–T6 clean, T4
+   and T2 held, on the v3 bundle, networking down. A
+   FAIL spawns work orders against the owning systems
+   and the gate re-runs with a new stranger.
+
+Nothing on this list is a factory invention: every step
+is a receipt's named owe, a plan acceptance line, or a
+protocol rule.

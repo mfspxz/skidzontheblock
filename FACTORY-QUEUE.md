@@ -1469,6 +1469,40 @@ U-002 lands and the tree is worth mirroring.
     static layer as the measurement justifies) under
     a PIXEL-IDENTICAL bar (draw-output comparison
     harness), then perf baseline v4.
+  - MANUAL v2.2 DONE 2026-11-23 (Lane D): census
+    93 receipts, all accounted; §THE ASK folded
+    (fact preservation 26/26); snapshot 80 sections;
+    manuals_test 306/306 (coordinator-verified);
+    exit sheet element 3 PROVEN (bundle v3, re-run
+    at the update). Commit a1e63f2.
+  - SESSION ZERO DONE 2026-11-23 (Lane D) — the
+    kit walked bundle v3 as a stranger would; the
+    ranked findings ARE the integration pass's
+    stranger-impact order: F1 NO NIGHT CAN OCCUR in
+    the shipped loop (hour pinned at 7, sleep never
+    moves — T3/T4 blocked); F2 NO GOVERNOR BOOTED
+    (T2 ◆ unholdable — the HUD shows the jam loop's
+    own numbers, no receipts exist); F3 the Phase 0
+    earn loops aren't in the loop (T1 reached via
+    the jam phone-dig only); F4 NEW DEFECT — the
+    jam respawn SILENTLY TAKES $10 (Math.min(10,
+    cash), no receipt, no notice — a chance-doctrine
+    violation inside the death system; the fix is
+    the integration pass's: death costs flow through
+    applyDeath + governor transitions only); F5 the
+    haunt machinery works (stain written at the
+    death spot, playback constructs) but nothing
+    points a returning player at it. What holds:
+    ~12,400 frames zero throws; every network reach
+    blocked at the gate landed on a labelled
+    fallback. Kit friction K1–K9 logged against the
+    kit itself. Commit 04fc81c; findings at
+    docs/playtest-kit/SESSION-ZERO-FINDINGS.md.
+  - Lane D Wave 14 DISPATCHED: manual v2.3 (§DIVER-
+    GENCE fold-in closes the v2.2 tail; census at
+    wave start) + playtest kit v2 (K1–K9 fixed, one
+    fix per item; protocol amendments proposed in
+    an appendix, protocol itself untouched).
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

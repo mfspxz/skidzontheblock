@@ -1,0 +1,14 @@
+name = "skidz-governor"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+
+# Rate-limit bounds are config (WO-101): retune here, never
+# in code. Defaults mirror core.js rateConfig() fallbacks.
+[vars]
+RATE_LIMIT_MAX = "120"
+RATE_LIMIT_WINDOW_S = "60"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "skidz-governor-db"
+database_id = "39e813dd-93e4-4540-a382-3b8d959645cc"

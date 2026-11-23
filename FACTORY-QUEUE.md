@@ -2226,6 +2226,35 @@ U-002 lands and the tree is worth mirroring.
     DIALS8 closure flip, credits wall repost,
     name facade, manual v3.2, regression
     refresh 6). Then: bundle v7 + Session Two.
+  - S6 LANDED + coordinator-verified 2026-11-23:
+    S6a integration_closure 21/21 (scripted life
+    in the shipped loop: T2 → bag checked → serve
+    → fold exact → witnessed act → report lands
+    LAW −10 → fairy phone drains battery → eat →
+    bus death, stain cause 'bus'); three real
+    integration defects fixed in-stream (witness
+    perception keyed by re-dealt objects among
+    them). S6b: F1 FIXED (665 digs / 3,600 dealt
+    nights at loop placements, was 0), F2 FIXED
+    (fresh body at respawn), DIALS8 146/146,
+    credits 73/73, manual v3.2 (586/586),
+    regression refresh 6 run 2 = 103/103 suites,
+    4,783/4,783 checks. Acceptance 10/10.
+  - FINISH LANE DISPATCHED: bundle v7 + play-
+    host swap + itch zip v7 + SESSION TWO (T4
+    cause half re-run vs the F1 fix; closure
+    surfaces spot-checked in-session) +
+    regression refresh 7.
+  - WAVE-3 NAMED (not blocking the ship): a
+    witnessed SERVE is geometrically impossible
+    today (stall on open street, census zone-
+    scoped, bar crowd 2,448px away Fri nights) —
+    cast placement unit; merch-block.json lists
+    no product for stalls (the bridge would
+    carry it unchanged if the data lists it);
+    grandmother bodies absent from the cast
+    (bench-sight trigger unwired); F3 ambient
+    traffic lethality open under Session One.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

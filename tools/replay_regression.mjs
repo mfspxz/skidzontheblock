@@ -320,6 +320,14 @@ console.log('\nsuite manifest');
 // cause: the hit event threaded, a real bus kill reads
 // 'bus') listed as it lands: 107 suites. Receipt:
 // receipts/LAST-REMAINDERS.md.
+// WAVE-4 (2026-11-23): wave4_cast_test (the last two cast
+// debts: the Connection dealt at the east blanket around
+// the midnight sitting — dealer-court opens on INTERACT
+// at his body, the goof through his mouth closes the
+// blanket; the three tribes dealt — rock/down/side — and
+// the goof's tribe rung fires, held only by a grandmother
+// in earshot) listed as it lands: 108 suites. Receipt:
+// receipts/WAVE4-CAST.md.
 const SUITES = [
   'boot_test.mjs',
   'appearance_test.mjs',
@@ -402,6 +410,7 @@ const SUITES = [
   'wave3_cast_stock_test.mjs',
   'weed_supply_test.mjs',
   'last_remainders_test.mjs',
+  'wave4_cast_test.mjs',
   'wo004_wiring_test.mjs',
   'wo005_status_test.mjs',
   'wo006_factions_test.mjs',

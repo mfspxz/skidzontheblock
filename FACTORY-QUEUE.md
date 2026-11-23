@@ -716,3 +716,59 @@ U-002 lands and the tree is worth mirroring.
   - Lane D Wave 5 DISPATCHED: post-census completion
     (fresh census, transcribe + draft everything
     named) → Law-of-Root re-cut of the remaining 16.
+  - WO-X06 ART PASS DONE 2026-11-23 (Lane A) — one
+    palette: juice.js exports PALETTE (the U-008
+    identity), ui.js imports it, no private colour
+    sets remain; panels gained the CSS frame's hard
+    offset shadows; FACTION_CODING untouched. A11y
+    56/56, perf within budget. Commit 38d8b65.
+  - TRANSIT LIVE-FLIP PROOF DONE 2026-11-23 (Lane A) —
+    tools/transit_live_test.mjs 28/28: against a
+    fixture repeater speaking the real contract, the
+    WIRED client flips LIVE (label verbatim),
+    interpolates real fixes, completes a full boarding
+    cycle on live vehicles. Everything but the network
+    hop is proven; the hop waits on the principal's
+    TRANSLINK_API_KEY. Commit 1b6dbe3.
+  - FINDING → FIXED (coordinator, 2026-11-23): the
+    live-flip proof caught a live bus hitting its own
+    rider on the alight frame (24 damage). Cause: the
+    rect dwelling flag was sim-only. Fix in map.js:
+    (1) dwelling derives from reported speed vs the
+    transit dwell dial; (2) the hazard is skipped on
+    any step whose boarding events include 'alighted'
+    (part 1 alone raced on snapshot lag). 3 consecutive
+    live-test runs clean, integration + boot green.
+    Receipts/TRANSIT-DWELL-FIX-coordinator.md, commit
+    b9f4efc. NOTE: one pre-fix live-test run under load
+    failed 1 uncharacterized check; not reproduced in
+    any post-fix run.
+  - U-029 ZONE ENCOUNTERS DONE 2026-11-23 (Lane C) —
+    minigames.js is the encounter runner: kind typed
+    by the cast row alone (wrong-zone encounters
+    unreachable by construction), resolution through
+    the existing surfaces (npc-exchange lines,
+    Economy.buy at true prices, the bag check inside
+    dealer negotiation), every result carries its
+    because. Sweep: buy 108 / talk 128 / negotiate 50,
+    zero wrong-zone. tools/zone_encounters_test.mjs
+    27/27. Commit 3905fe8. NOTE: the package's own
+    U-029 line is a merch unit (v1-merch.js) — it is
+    worked as U-029b in Lane C Wave 8.
+  - CURATED HAUNTINGS DONE 2026-11-23 (Lane C) —
+    client/data/hauntings-curated.json (6 curated
+    stains, sources named, provenance replayRefs) +
+    the stain.js loader: curated records merge flagged,
+    never pruned, never counted as the player's own;
+    sampler draws them only when asked.
+    tools/hauntings_curated_test.mjs 22/22; stain
+    38/38; credits re-cut, 41/41. Commit 8ede7d5.
+    WO-011 SCOPE IS NOW COMPLETE (bundle + curated
+    hauntings + offline labels); the bundle refresh
+    carrying the hauntings file is Lane A Wave 7.
+  - Lane A Wave 7 DISPATCHED: bundle refresh (delta
+    vs Wave 5) → WO-X07 press kit materials (drafts
+    only; publishing is the principal's gate).
+  - Lane C Wave 8 DISPATCHED: U-030 zone UI (ui.js
+    free since the art pass landed) → U-029b merch
+    zones (the package's original U-029 line).

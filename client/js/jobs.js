@@ -25,6 +25,8 @@
 // G3 every number below is a dial. G4 manual section is drafted in
 // receipts/WO-007-laneC.md.
 //
+import { depotPayout } from './depot.js';
+
 // CHANCE-DOCTRINE (docs/CHANCE-DOCTRINE.md, binding): the fare tip
 // is NOT rolled. Wave 3 shipped a flat `rng() < fareTipChance`
 // output roll — deleted in the Wave 4 tip fix. The tip now EMERGES
@@ -447,7 +449,7 @@ export function createJobSystem(options = {}) {
       const rejects = Math.round(containers * rejectFrac);
       const accepted = containers - rejects;
       const grossCents = accepted * dials.containerRateCents;
-      const split = depotPayoutPlaceholder(grossCents, dials);
+      const split = depotPayout(grossCents);
       const review = containers > 0 && rejects / containers > dials.rejectReviewFrac;
       // Placeholder earning side: the character runs the route, so
       // the character is credited the DRIVER share. Lane D's U-016

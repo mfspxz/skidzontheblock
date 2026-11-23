@@ -7,9 +7,10 @@
 // themselves on the twin.
 //
 // Data: client/data/corners.json — geometry and rules are the
-// U-004 compiled record (data/corners.json via build-corners:
-// 6 zones anchored on the U-003 compiled world, Main × Hastings
-// at px 7180,2811); the presentation layer (label, kind, style)
+// U-004 compiled record, recompiled in the playable frame
+// (ZONE-FRAME, Lane C Wave 10: build-corners over measured
+// playable anchors, Main × Hastings at px 6983,2663); the
+// presentation layer (label, kind, style)
 // was merged in for this unit. Geometry is data, never code.
 //
 // OVERLAP RULE: the compiled zones overlap (the benches sit

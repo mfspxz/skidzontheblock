@@ -57,6 +57,20 @@
 // from her vendorCycles record in merch-block.json — see
 // the vendor section below and the Economy gap spec in
 // receipts/U-034-laneC.md.
+//
+// U-035 WEATHER + ROUTINE OVERRIDES: rain moves the outdoor
+// population, by rule, not by roll. When the day's weather
+// state (systems/day.js's snapshot, weather.js's
+// survivalEffects surface) says rain, the weather layer
+// below rewrites dealt states: dealers adjust in place —
+// they huddle on the benches; vendors and the crowd seek
+// cover at Carnegie; alley stops (the vendor's restocking
+// lane) are vacated; a stop anchored at a place the
+// compiled zone rules keep open (the NW corner's big
+// pharmacy) stands as dealt. Every moved body carries its
+// destination and its because. Clear the weather and the
+// dealt routines return exactly — the override is a layer
+// on the deal, never a re-deal.
 
 import { SHIPPED_NPCS } from './npc-exchange.js';
 import { Factions } from './systems/factions.js';
@@ -423,13 +437,15 @@ export function vendorStockAt(identity, record, minuteOfDay, dialOverrides = {},
   return { crate, held, alley, soldTotal, ledger };
 }
 
-// One vendor's full state at a minute: the routine state,
-// its spot, and its stock. An identity with no vendor
-// record returns the plain routine state with vendor null.
-export function vendorStateAt(identity, minuteOfDay, dialOverrides = {}, tableIndex = -1, merchData = MERCH_DATA) {
-  const state = routineStateAt(identity, minuteOfDay, dialOverrides, tableIndex);
+// Enrich a routine state with its vendor layer: the spot
+// computed from THE STATE GIVEN (so a weather-overridden
+// state spots at its destination — U-035), and the stock
+// fold, which is dealt from the identity's circuit and does
+// not move with the weather: the override moves bodies,
+// not books.
+function enrichVendorState(state, identity, minuteOfDay, dialOverrides = {}, tableIndex = -1, merchData = MERCH_DATA) {
   const record = vendorRecordFor(identity.id, merchData);
-  if (!record) return { ...state, vendor: null };
+  if (!record) return state;
   const stock = vendorStockAt(identity, record, minuteOfDay, dialOverrides, tableIndex);
   return {
     ...state,
@@ -442,6 +458,16 @@ export function vendorStateAt(identity, minuteOfDay, dialOverrides = {}, tableIn
   };
 }
 
+// One vendor's full state at a minute: the routine state,
+// its spot, and its stock. An identity with no vendor
+// record returns the plain routine state with vendor null.
+export function vendorStateAt(identity, minuteOfDay, dialOverrides = {}, tableIndex = -1, merchData = MERCH_DATA) {
+  const state = routineStateAt(identity, minuteOfDay, dialOverrides, tableIndex);
+  const record = vendorRecordFor(identity.id, merchData);
+  if (!record) return { ...state, vendor: null };
+  return enrichVendorState(state, identity, minuteOfDay, dialOverrides, tableIndex, merchData);
+}
+
 // Every dealt vendor's state at a minute of the day.
 export function dealVendorStates(minuteOfDay, dialOverrides = {}, routineData = ROUTINE_DATA, merchData = MERCH_DATA) {
   return (merchData.vendorCycles || [])
@@ -451,6 +477,198 @@ export function dealVendorStates(minuteOfDay, dialOverrides = {}, routineData = 
       identity, minuteOfDay, dialOverrides,
       routineData.identities.indexOf(identity), merchData,
     ));
+}
+
+// ------------------------------------------- weather overrides (U-035)
+//
+// The package's law, composed from three readable inputs —
+// the weather state, the zone record, and the dealt state:
+//
+//   dealer        adjusts in place: huddles on the benches
+//   vendor/crowd  seeks cover: Carnegie Community Centre
+//   alley stops   vacated — nobody stands in the lane in
+//                 the rain unless the zone record allows
+//   open anchors  a stop in a zone whose compiled rules
+//                 name an indoor anchor that stays open
+//                 (the NW corner's big pharmacy) stands as
+//                 dealt — the pharmacy remains open
+//
+// Outreach, security, and the law work in the rain; their
+// states pass through unmoved. The decision for a state is
+// pure, and applying it never re-deals: the dealt fields
+// stay, zoneId/activity move, and the move is recorded on
+// the state as `weatherOverride` with its destination and
+// its because. Weather cleared → the same function returns
+// the dealt states untouched, exactly.
+
+export const NPC_WEATHER_DIALS = {
+  coverZoneId: 'carnegie_sw',    // seek-cover destination (Carnegie CC)
+  coverActivity: 'under-cover',
+  huddleZoneId: 'benches_south', // dealers huddle near the benches
+  huddleActivity: 'huddling',
+  huddleRoles: ['dealer'],       // adjust in place
+  coverRoles: ['vendor', 'regular'], // seek cover (identities by
+                                 // role, the cast by type — the
+                                 // crowd is the cast's 'regular')
+  alleyActivities: ['restocking'], // stops that stand in the lane
+  openAnchorPattern: 'pharmacy', // zone rules naming this anchor
+                                 // keep the stop open in the rain
+};
+
+function weatherDials(overrides = {}) {
+  return { ...NPC_WEATHER_DIALS, ...overrides };
+}
+
+// Normalize a weather input: a day.js snapshot, a
+// survivalEffects() surface, or a plain { raining, condition }
+// — the three shapes the host can honestly hold. Returns
+// null when no weather was supplied at all.
+export function weatherStateOf(weather) {
+  if (!weather) return null;
+  const fx = weather.effects || weather;
+  const condition = fx.condition || weather.weatherPhase || weather.condition || null;
+  const raining = typeof fx.raining === 'boolean'
+    ? fx.raining
+    : (condition === 'rain' || condition === 'drizzle' || condition === 'storm');
+  return { raining, condition };
+}
+
+// A zone whose compiled rules name an indoor anchor that
+// remains open in the rain (corners.json: the NW corner's
+// rules name the big pharmacy). Read from the record, not
+// from a list kept here.
+function zoneStaysOpen(zone, dials) {
+  if (!zone || !Array.isArray(zone.rules)) return false;
+  const needle = String(dials.openAnchorPattern).toLowerCase();
+  return zone.rules.some((rule) => String(rule).toLowerCase().includes(needle));
+}
+
+// The weather decision for one dealt state (a routine state
+// or a cast spec — both carry role/type + zoneId). Pure.
+export function weatherDecisionFor(state, weather, dialOverrides = {}) {
+  const dials = weatherDials(dialOverrides);
+  const w = weatherStateOf(weather);
+  const role = state.role || state.type || null;
+  const from = { zoneId: state.zoneId || null, activity: state.activity || state.type || null };
+  const stay = (action, because) => ({
+    action, from, to: { ...from }, destinationZoneId: from.zoneId, alleyVacated: false,
+    condition: w ? w.condition : null, because,
+  });
+  if (!w) return stay('none', ['no weather supplied — the dealt state stands']);
+  if (!w.raining) return stay('none', [`weather ${w.condition || 'clear'}: not raining — the dealt state stands`]);
+  const zone = state.zoneId ? zoneById(state.zoneId) : null;
+  if (zoneStaysOpen(zone, dials)) {
+    return stay('stay-open-anchor', [
+      `rain (${w.condition}): ${zone.id}'s compiled rules name the ${dials.openAnchorPattern} — the anchor remains open, the stop stands`,
+    ]);
+  }
+  if (state.zoneId === dials.coverZoneId) {
+    return stay('stay-under-cover', [
+      `rain (${w.condition}): already under cover at ${dials.coverZoneId} — the stop stands`,
+    ]);
+  }
+  if (role && dials.huddleRoles.includes(role)) {
+    return {
+      action: 'huddle',
+      from,
+      to: { zoneId: dials.huddleZoneId, activity: dials.huddleActivity },
+      destinationZoneId: dials.huddleZoneId,
+      alleyVacated: false,
+      condition: w.condition,
+      because: [
+        `rain (${w.condition}): ${role} adjusts in place — huddle near the benches (${dials.huddleZoneId})`,
+      ],
+    };
+  }
+  if (role && dials.coverRoles.includes(role)) {
+    const alleyVacated = dials.alleyActivities.includes(state.activity);
+    return {
+      action: 'cover',
+      from,
+      to: { zoneId: dials.coverZoneId, activity: dials.coverActivity },
+      destinationZoneId: dials.coverZoneId,
+      alleyVacated,
+      condition: w.condition,
+      because: [
+        `rain (${w.condition}): ${role} seeks cover at ${dials.coverZoneId} (Carnegie CC)`,
+        ...(alleyVacated ? [`the ${state.activity} stop stands in the lane — alleys empty in the rain, the stop is vacated`] : []),
+      ],
+    };
+  }
+  return stay('none', [
+    `rain (${w.condition}): ${role || 'unroled'} works in the rain — the dealt state stands`,
+  ]);
+}
+
+// Apply the decision to one dealt state. Moved states keep
+// every dealt field (the dialogue tag stays the person's —
+// their lines do not change because it rains); zoneId and
+// activity move to the destination and the decision rides
+// on the state as `weatherOverride`. Unmoved states are
+// returned as-is.
+export function applyWeatherOverride(state, weather, dialOverrides = {}) {
+  const decision = weatherDecisionFor(state, weather, dialOverrides);
+  if (decision.action !== 'huddle' && decision.action !== 'cover') return state;
+  return {
+    ...state,
+    zoneId: decision.to.zoneId,
+    activity: decision.to.activity,
+    because: [...(state.because || []), ...decision.because],
+    weatherOverride: decision,
+  };
+}
+
+export function applyWeatherOverrides(states, weather, dialOverrides = {}) {
+  return states.map((state) => applyWeatherOverride(state, weather, dialOverrides));
+}
+
+// The cast form of the same law (U-028 specs): every spec is
+// annotated with its decision as `weatherOverride`, the
+// decision carrying `standsHere` — false when the body has
+// gone to its destination zone, where the population layer
+// (identities, below) is the conserved record. No weather
+// or no rain → the specs pass through untouched.
+export function overrideCastSpecs(zone, specs, weather, dialOverrides = {}) {
+  const w = weatherStateOf(weather);
+  if (!w || !w.raining || !zone) return specs;
+  return specs.map((spec) => {
+    const decision = weatherDecisionFor({ ...spec, zoneId: zone.id }, weather, dialOverrides);
+    const standsHere = decision.action !== 'huddle' && decision.action !== 'cover'
+      ? true
+      : decision.to.zoneId === zone.id;
+    return { ...spec, weatherOverride: { ...decision, standsHere } };
+  });
+}
+
+// The whole named population at a minute: every identity's
+// routine state, vendor-enriched where a record exists,
+// weather-overridden when a weather state is supplied. This
+// is the population the override law governs — persistent
+// people, conserved across zones: a moved body leaves its
+// dealt zone and stands at its named destination.
+export function populationStatesAt(minuteOfDay, options = {}) {
+  const data = options.data || ROUTINE_DATA;
+  const merchData = options.merchData || MERCH_DATA;
+  return data.identities.map((identity, i) => {
+    let state = routineStateAt(identity, minuteOfDay, options.routineDials || {}, i);
+    if (options.weather) {
+      state = applyWeatherOverride(state, options.weather, options.weatherDials || {});
+    }
+    if (vendorRecordFor(identity.id, merchData)) {
+      state = enrichVendorState(state, identity, minuteOfDay, options.routineDials || {}, i, merchData);
+    }
+    return state;
+  });
+}
+
+// The population standing in a zone at a minute, weather
+// applied — who is actually here now.
+export function populationInZone(zoneId, minuteOfDay, options = {}) {
+  if (!zoneId) return [];
+  const dials = routineDials(options.routineDials || {});
+  return populationStatesAt(minuteOfDay, options)
+    .filter((state) => state.zoneId === zoneId)
+    .slice(0, dials.maxIdentitiesPerZone);
 }
 
 // -------------------------------------------------------------- spawner
@@ -466,6 +684,7 @@ export function createZoneSpawner(options = {}) {
     ? ROUTINE_DATA
     : (options.routines && Array.isArray(options.routines.identities) ? options.routines : null);
   const rDials = routineDials(options.routineDials || {});
+  const wDials = options.weatherDials || {};
   let activeList = [];
   let signature = null;
 
@@ -473,16 +692,29 @@ export function createZoneSpawner(options = {}) {
   // (zone, hour). Zone may be a U-026 zone record, a zone id,
   // or null (open street — nobody stands). With routines on,
   // sync also takes minuteOfDay (default: hour × 60) and the
-  // zone's identity bodies stand alongside the cast. Returns
+  // zone's identity bodies stand alongside the cast. A
+  // weather state on the input (U-035) turns the override
+  // layer on for both the cast and the identities. Returns
   // { spawned, despawned, active }; an unchanged deal is a
   // no-op, so the host can call this every frame.
   function sync(input = {}) {
     const zone = typeof input.zone === 'string' ? zoneById(input.zone) : (input.zone || null);
     const hour = input.hour !== undefined ? input.hour : 12;
-    const specs = dealCast(zone, hour, governor, dials);
+    // U-035: a weather state on the sync input turns the
+    // override layer on. Absent or clear, the deal below is
+    // exactly U-028/U-031 — the layer is opt-in by input.
+    const wx = weatherStateOf(input.weather);
+    const raining = Boolean(wx && wx.raining);
+    let specs = dealCast(zone, hour, governor, dials);
+    if (raining && zone) {
+      specs = overrideCastSpecs(zone, specs, input.weather, wDials)
+        .filter((spec) => spec.weatherOverride.standsHere);
+    }
     const minuteOfDay = input.minuteOfDay !== undefined ? input.minuteOfDay : hour * 60;
     const idStates = routineData && zone
-      ? identitiesInZone(zone.id, minuteOfDay, rDials, routineData)
+      ? (raining
+        ? populationInZone(zone.id, minuteOfDay, { weather: input.weather, routineDials: rDials, weatherDials: wDials, data: routineData })
+        : identitiesInZone(zone.id, minuteOfDay, rDials, routineData))
       : [];
     const total = specs.length + idStates.length;
     const next = specs.map((spec, i) => {
@@ -512,11 +744,15 @@ export function createZoneSpawner(options = {}) {
         named: true,
         npcId: null,
         because: state.because,
+        ...(state.weatherOverride ? { weatherOverride: state.weatherOverride } : {}),
         zoneId: zone.id,
         x: pt.x, y: pt.y,
       });
     }
-    const sig = JSON.stringify(next.map((n) => [n.id, n.x, n.y, n.activity || null]));
+    const sig = JSON.stringify({
+      w: wx ? (wx.raining ? `rain:${wx.condition || ''}` : 'clear') : null,
+      bodies: next.map((n) => [n.id, n.x, n.y, n.activity || null]),
+    });
     if (sig === signature) return { spawned: [], despawned: [], active: [...activeList] };
     const despawned = activeList;
     activeList = next;

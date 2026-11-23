@@ -792,9 +792,11 @@ sheet is updated — the audit is re-runnable, not prose.
   "DEPOT_DIALS": {"containerRateCents":10,"rejectReviewFrac":0.2,"splitCustomerBp":6900,"splitDriverBp":2100},
   "Dials": {"character":{"lockerSlots":4},"factions":{"actions":{"dealing":{"minus":{"amount":10,"faction":"LAW"},"plus":{"amount":10,"faction":"DEALERS"}},"inform":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"LAW"}},"outreach-work":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"OUTREACH"}},"security-shift":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"SECURITY"}}},"burn":{"factionDelta":-30,"repDelta":-10},"gates":{"audience:dealers":{"faction":"DEALERS","kind":"faction","min":50},"job:crew-work":{"faction":"DEALERS","kind":"faction","min":30},"job:dealing":{"kind":"tier","tier":"T2"},"spot:couch":{"faction":"OUTREACH","kind":"faction","min":30},"spot:squat":{"faction":"DEALERS","kind":"faction","min":10}},"lawBands":[{"aggroRadiusPx":0,"level":0,"min":20,"patrolSpeedScale":0.65,"suspicionFloor":0},{"aggroRadiusPx":150,"level":1,"min":-19,"patrolSpeedScale":0.8,"suspicionFloor":10},{"aggroRadiusPx":220,"level":2,"min":-49,"patrolSpeedScale":1,"suspicionFloor":35},{"aggroRadiusPx":300,"level":3,"min":-100,"patrolSpeedScale":1.15,"suspicionFloor":60}],"meterMax":100,"meterMin":-100,"priceBands":[{"min":50,"multiplier":0.9},{"min":20,"multiplier":1},{"min":-19,"multiplier":1.1},{"min":-100,"multiplier":1.25}]},"status":{"tiers":{"T1":{"cashHandled":250,"factionMin":null,"rep":25},"T2":{"cashHandled":1000,"factionMin":25,"rep":75},"T3":{"cashHandled":3000,"factionMin":50,"rep":200},"T4":{"cashHandled":10000,"factionMin":75,"rep":500}},"unlocks":{"T0":["errands","depot"],"T1":["trike-shifts","paper-routes"],"T2":["dealing","commissions","better-sleep-spots"],"T3":["faction-audiences","crew-jobs","box-priority"],"T4":["golden-ghost","paper-leads-box"]}}},
   "ENCOUNTER_DIALS": {"dealItem":"phone","defaultWares":["soup","coffee"],"waresByKind":{"merch-blanket":["soup","coffee","collectible","spray_can"],"native-block":["soup","coffee"],"nw-corner":["coffee","soup","collectible"]}},
+  "EPISODE_DIALS": {"packageFormat":"skidz-episode/1","soldVia":"itch / the game's site"},
   "INPUT_DIALS": {"joystickDeadzone":0.15,"touchTargetMinPx":44},
   "JOBS_DIALS": {"arriveRadiusPx":4,"baseRejectFrac":0.06,"boardDwellSec":3,"collectDwellSec":5,"containerRateCents":10,"containersMaxPerStop":46,"containersMinPerStop":18,"countDwellSec":6,"depotCapacity":240,"errandBoardSize":4,"errandPayBaseCents":150,"errandPayPerMeterCents":0.5,"fareBaseCents":300,"farePerMeterCents":1.2,"faresPerShift":3,"pixelsPerMeter":8,"rejectReviewFrac":0.2,"splitCustomer":0.69,"splitDriver":0.21,"tipCollisionPenalty":0.34,"tipHitPenalty":0.5,"tipMaxFrac":0.3,"tipWeightClean":2,"tipWeightDirect":1,"tipWeightFast":1,"trikePxPerSec":200,"unlockTier":{"depot":"T0","errand":"T0","trike":"T1"},"walkPxPerSec":111},
   "MAP_RENDER_DIALS": {"cullMarginPx":0},
+  "MERCH_DIALS": {"bobRatePerSec":2,"browseNotifySec":2.5,"interactRangePx":72,"maxSalesRecords":120,"phaseStep":0.73,"sidewalkOffsetPx":16},
   "MERCH_ZONE_DIALS": {"buyDiscountLawHeavy":0.1,"buyDiscountLawPresent":0.05,"buyDiscountOutreachHeavy":0.05,"heatBuybackRefusalLevel":"heavy","sellBonusDealersHeavy":0.15,"sellBonusDealersPresent":0.05},
   "NOTE_DIALS": {"maxParts":5,"maxRepPerNote":10,"ratingRep":1},
   "NPC_EXCHANGE_DIALS": {"defaultTokenBudget":1200},
@@ -812,6 +814,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "TRANSIT_CONFIG": {"baseUrl":"https://translink-repeater.cutecity.workers.dev","boardRadiusPx":56,"dwellS":4,"dwellSpeedMaxMps":0.5,"maxExtrapolateS":120,"originLat":49.2845,"originLon":-123.112,"pixelsPerMeter":8,"refreshMs":20000,"simDefaultHeadwayS":300,"simDefaultSpeedPxS":140,"staleAfterS":90},
   "WALL_DIALS": {"buffsPerDawn":3,"coverPadPx":0,"longevityRepCap":10,"longevityRepPerHour":0.25,"maxPointsPerStroke":512,"maxStrokes":64},
   "WEATHER_CONFIG": {"coldRateOffsetC":1,"coldRatePerDegree":0.1,"coldThresholdC":2,"lat":49.2815,"lon":-123.1,"nightEndHour":7,"nightStartHour":22,"offlineRain":0.35,"offlineWetRateFactor":0.5,"refreshMs":600000,"rushWindows":[[7,9],[16,18]],"timezone":"America/Vancouver","wetRatePerMm":0.25,"wetRateRainingBump":0.1},
+  "ZONE_DIALS": {"deadReckonCapMs":250,"designConcurrent":100,"eventBudgetPerS":500,"frameBufferMs":1500,"interpDelayMs":200,"moveSendHz":4,"resumeTtlS":300,"tickHz":10},
   "ZONE_STATUS_DIALS": {"basePresence":{"anchored-retail":{"DEALERS":1,"LAW":1,"OUTREACH":0,"SECURITY":1},"bar-frontage":{"DEALERS":1,"LAW":1,"OUTREACH":0,"SECURITY":1},"bench-ground":{"DEALERS":2,"LAW":1,"OUTREACH":0,"SECURITY":0},"benches":{"DEALERS":3,"LAW":1,"OUTREACH":0,"SECURITY":0},"carnegie":{"DEALERS":0,"LAW":0,"OUTREACH":2,"SECURITY":1},"doorway-ground":{"DEALERS":1,"LAW":0,"OUTREACH":1,"SECURITY":0},"merch-blanket":{"DEALERS":2,"LAW":1,"OUTREACH":0,"SECURITY":0},"native-block":{"DEALERS":0,"LAW":0,"OUTREACH":2,"SECURITY":0},"nw-corner":{"DEALERS":1,"LAW":1,"OUTREACH":0,"SECURITY":1},"retail-frontage":{"DEALERS":2,"LAW":1,"OUTREACH":0,"SECURITY":0},"service-ground":{"DEALERS":0,"LAW":0,"OUTREACH":2,"SECURITY":1}},"heavyAt":3,"lightAt":1,"meterHigh":30,"meterLow":-30,"occupantCap":3,"presentAt":2},
   "ZONE_UI_DIALS": {"namePx":12,"padPx":10,"rowGapPx":4,"tagPx":10}
 }
@@ -860,6 +863,78 @@ now carries **35 registries** (34 named exports + systems
 
 ---
 
+## Addendum v4 — Wave 17 reconciliation (2026-11-23, Lane A)
+
+The door gap is **closed**. Lane C's Wave 14 wired the
+13 Addendum v2/v3 registries into credits.js
+`DIAL_REGISTRIES` under the keys this sheet proposed
+(receipts/CREDITS-DOOR-laneC.md), Wave 14 Unit 2 added
+MERCH_DIALS (`merch`), and Wave 15 Unit 1 added
+EPISODE_DIALS (`episodes`) once its module committed
+(receipts/DOOR2-laneC.md). The door now carries **36
+static entries + the live `systems` getter**. The tree
+carries **37 named registries** (36 named exports +
+systems `Dials` = 38 sheeted names); the snapshot above
+is re-captured live at this addendum. Three registries
+are new to the sheet:
+
+### EPISODE_DIALS — client/js/systems/episodes.js (WO-203, Lane B)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| packageFormat | "skidz-episode/1" | the episode package format tag; a package of any other format is refused at verify |
+| soldVia | "itch / the game's site" | where an episode is sold (spec 7.3); named in every gate refusal, so a closed district always says where the fare is paid |
+
+### MERCH_DIALS — client/js/v1-merch.js (Lane C, Wave 14)
+
+The DIALS2 scan's buried constants, relocated — values
+unchanged, a relocation not a retune (receipts/
+MERCH-DIALS-laneC.md).
+
+| Dial | Value | Meaning |
+|---|---|---|
+| interactRangePx | 72 | trade proximity (was INTERACT_RANGE) |
+| sidewalkOffsetPx | 16 | stall stand-off from the road edge (was SIDEWALK_OFFSET) |
+| maxSalesRecords | 120 | sealed sales-book window (was MAX_SALES_RECORDS) |
+| phaseStep | 0.73 | stall render phase factor |
+| bobRatePerSec | 2 | stall label bob frequency |
+| browseNotifySec | 2.5 | browse-result notification hold |
+
+### ZONE_DIALS — client/js/systems/zone-net.js (WO-301, Lane B)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| tickHz | 10 | zone state broadcast rate (plan) |
+| moveSendHz | 4 | client presence updates per second |
+| eventBudgetPerS | 500 | plan acceptance ceiling: events/s per zone DO |
+| designConcurrent | 100 | plan design point: concurrent per zone (50–100) |
+| interpDelayMs | 200 | render trails snapshots by this |
+| deadReckonCapMs | 250 | extrapolation cap past the newest snapshot |
+| resumeTtlS | 300 | a resume token's life |
+| frameBufferMs | 1500 | snapshot history kept for interpolation |
+
+- **Door**: EPISODE_DIALS and MERCH_DIALS are wired
+  (above). ZONE_DIALS is **not** wired: zone-net.js is
+  still Lane B's *uncommitted* WO-301 work-in-flight,
+  named in receipts/DOOR2-laneC.md with the proposed
+  door key **`zoneNet`** — wiring the door to an
+  uncommitted file would commit credits.js against a
+  moving target (the Wave 14 precedent). It is sheeted
+  here by live capture from the on-disk module, per
+  the mid-flight capture precedent (Waves 12/15), so
+  the reconciliation covers the tree the factory
+  actually runs; if Lane B's values move before the
+  module commits, this snapshot is the bell that
+  rings. The door gap is therefore exactly
+  **one named registry (ZONE_DIALS)**;
+  `tools/dial_sheet_test.mjs` names it alone in its
+  expectation, updated in the same commit. When
+  zone-net.js commits and the door wires `zoneNet`,
+  the expectation goes to `[]` and the gap check
+  becomes a pure closure assertion.
+
+---
+
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in
 receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
@@ -870,7 +945,10 @@ receipts/DIAL-SHEET-ADDENDUM-laneA.md; Addendum v2 (the
 door gap) is receipted in receipts/DIALS2-laneA.md;
 Addendum v3 (MAP_RENDER_DIALS + STORE_DIALS, the
 13-registry door gap) is receipted in
-receipts/MAP-RENDER-laneA.md. G4
+receipts/MAP-RENDER-laneA.md; Addendum v4 (the door
+closure, EPISODE_DIALS + MERCH_DIALS + ZONE_DIALS,
+the one-named-registry gap) is receipted in
+receipts/DIALS3-laneA.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at
 integration.*

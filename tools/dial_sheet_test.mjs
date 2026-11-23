@@ -8,9 +8,14 @@
 //           equal the live values exactly;
 //   DOOR  — credits.js DIAL_REGISTRIES, checked by object identity:
 //           the registries NOT reachable through the door must be
-//           exactly the gap the sheet names (13 since Addendum
-//           v3, Wave 15). If the door's
-//           owner closes the gap, this test goes red until the
+//           exactly the gap the sheet names. The 13 of
+//           Addendum v3 closed in Lane C Waves 14–15
+//           (receipts/CREDITS-DOOR-laneC.md, DOOR2-laneC.md);
+//           the gap is now the one named registry in
+//           EXPECTED_MISSING below, and goes to [] — a pure
+//           closure assertion — when its module commits and
+//           the door wires it. If the door's owner closes or
+//           grows the gap, this test goes red until the
 //           sheet + this expectation are updated — by design.
 // PERF_DIALS lives in tools/perf_probe.mjs (a harness registry)
 // and is sheeted but out of this test's tree scope.
@@ -93,7 +98,7 @@ for (const full of walk(jsRoot)) {
   if (names.length) treeByFile.set(path.relative(repoRoot, full), names);
 }
 const treeNames = [...treeByFile.values()].flat().sort();
-check('tree enumeration finds the 34 named registries', treeNames.length === 34, `${treeNames.length} found`);
+check('tree enumeration finds the 37 named registries', treeNames.length === 37, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -134,17 +139,24 @@ for (const name of allNames) {
   );
 }
 
-// DOOR: identity coverage; the gap is exactly the named 7.
+// DOOR: identity coverage; the gap is exactly the named remainder.
 const { DIAL_REGISTRIES } = await import(new URL('../client/js/credits.js', import.meta.url));
 check("door carries the live 'systems' getter", 'systems' in DIAL_REGISTRIES);
 const doorValues = new Set(
   Object.entries(DIAL_REGISTRIES).filter(([k]) => k !== 'systems').map(([, v]) => v),
 );
-check('door has 21 static entries + systems', doorValues.size === 21, `${doorValues.size} static`);
+check('door has 36 static entries + systems', doorValues.size === 36, `${doorValues.size} static`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
-const EXPECTED_MISSING = ['BAR_CROWD_DIALS', 'COGNITION_DIALS', 'DAY_DIALS', 'MAP_RENDER_DIALS', 'NOTE_DIALS', 'NPC_ROUTINE_DIALS', 'NPC_SPAWN_DIALS', 'NPC_WEATHER_DIALS', 'PRESS_DIALS', 'STORE_DIALS', 'SYNC_DIALS', 'WALL_DIALS', 'ZONE_STATUS_DIALS'];
+// The 13 Addendum v2/v3 registries are wired (Lane C
+// Waves 14–15), as is MERCH_DIALS. The one remaining gap
+// is named in receipts/DOOR2-laneC.md §2: ZONE_DIALS,
+// whose module (systems/zone-net.js, WO-301) is still
+// uncommitted Lane B work — proposed door key 'zoneNet'.
+// When it lands, this list goes to [] and the check
+// below becomes a pure closure assertion.
+const EXPECTED_MISSING = ['ZONE_DIALS'];
 check(
-  'door gap is exactly the 13 registries the sheet names (11 from Addendum v2 + MAP_RENDER_DIALS and STORE_DIALS from Addendum v3)',
+  'door gap is exactly the one named registry (ZONE_DIALS, in-flight WO-301; the 13 of Addendum v2/v3 + MERCH_DIALS are wired)',
   JSON.stringify(missing) === JSON.stringify(EXPECTED_MISSING),
   `missing=${missing.join(', ')}`,
 );

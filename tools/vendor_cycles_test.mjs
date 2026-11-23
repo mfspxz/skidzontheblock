@@ -130,8 +130,11 @@ console.log('U-034 vendor cycles: spawner integration');
   ok(idleBody && idleBody.activity === 'idle' && idleBody.zoneId === 'benches_south',
     'at 9:30 the spawner stands her idle on the benches');
   const dealt = dealVendorStates(540);
-  ok(dealt.length === 1 && dealt[0].identityId === 'tina_2010' && dealt[0].activity === 'selling',
-    'dealVendorStates deals exactly the table’s vendors');
+  ok(dealt.length === 2 && dealt.some((s) => s.identityId === 'eli_2018'),
+    'dealVendorStates deals the table’s vendors (Tina’s circuit + Eli’s train, U-037)');
+  const tinaDealt = dealt.find((s) => s.identityId === 'tina_2010');
+  ok(tinaDealt && tinaDealt.activity === 'selling',
+    'Tina is dealt selling at 9:00, as before');
 }
 
 // ---------- the v1-economy.js leg, pinned honestly ----------

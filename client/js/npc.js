@@ -575,15 +575,215 @@ export function vendorStockAt(identity, record, minuteOfDay, dialOverrides = {},
   return { crate, held, alley, soldTotal, ledger };
 }
 
+// --------------------------------- train-fed vendors (U-037)
+//
+// The package's bench vendor, re-expressed under the
+// chance doctrine. The package text rolled for his state
+// — spawns with 30% 'hungry', respawns with 80%
+// 'supplied' after a SkyTrain arrival — flat output
+// rolls, banned. As built, his state is DEALT and
+// DERIVED, never rolled:
+//
+//   - he starts the day with an empty slot, so he spawns
+//     hungry ALWAYS — not 30% of the time; the day
+//     starts unstocked, and that is a fact of the deal;
+//   - a SkyTrain arrival at his station is INPUT: dealt
+//     minutes, derived from the transit layer's vehicles
+//     by arrivalsFromVehicleFrames (the same derivation
+//     over the bundled sim or the live feed — the frames
+//     share one shape), handed in by the caller like
+//     U-035's weather and U-039's tax record. An arrival
+//     while he is short fills his slot to par;
+//   - sales come off the top good at his selling stops,
+//     the U-034 idiom (movements land when a stop
+//     begins; at a shared minute the train is processed
+//     first — the fill lands, then the sale);
+//   - his need state is READ OFF THE BOOKS: an empty
+//     slot is 'hungry' (the blinking stomach is data on
+//     the state, not a sprite decision), a stocked slot
+//     is 'supplied', and every state names its cause —
+//     the arrival minute that filled him, the next
+//     train's minute while he waits. Same dealt day +
+//     same arrivals in → same vendor out, every run.
+//
+// His goods are the package's slot verbatim: 5x 'Black
+// Market' at the $12 catalog ask (the U-037 fixed price,
+// U-036 data) and 3x 'Snacks' at $3 — both carried in
+// his vendorCycles record, both registry lines, his
+// stock in his own ledger under coordinator ruling (c),
+// exactly like Tina's syringes.
+
+// Derive dealt arrival minutes from transit vehicle
+// frames. A frame is { minute, vehicles } with vehicles
+// in the transit layer's own shape (updateSimulation's
+// output and the repeater's decoded vehicles share it:
+// kind, dwelling, atStopIndex, id). An arrival at a stop
+// is a vehicle of the named kind NEWLY dwelling at that
+// stop index — dwelling there in this frame, not in the
+// previous one. Pure: same frames in → same minutes out.
+export function arrivalsFromVehicleFrames(frames, stopIndex, kind = 'skytrain') {
+  const dwellingBefore = new Set();
+  const minutes = [];
+  const ordered = [...(frames || [])].sort((a, b) => a.minute - b.minute);
+  for (const frame of ordered) {
+    const now = new Set();
+    for (const v of frame.vehicles || []) {
+      if (v && v.kind === kind && v.dwelling && v.atStopIndex === stopIndex) now.add(v.id);
+    }
+    for (const id of now) {
+      if (!dwellingBefore.has(id)) minutes.push(frame.minute);
+    }
+    dwellingBefore.clear();
+    for (const id of now) dwellingBefore.add(id);
+  }
+  return [...new Set(minutes)].sort((a, b) => a - b);
+}
+
+// A train-fed vendor's need, read off his books. Stock
+// only ever enters his slot by train, so a stocked slot
+// is a supplied vendor and an empty one is hungry —
+// there is no third source to wonder about.
+function needForTrainVendor({ heldTotal, lastRefillMinute, arrivalsSupplied, nextArrival, soldTotal }) {
+  if (heldTotal > 0) {
+    return {
+      state: 'supplied',
+      icon: 'crate',
+      blink: false,
+      because: [
+        `stocked: ${heldTotal} in the slot`,
+        `the minute-${lastRefillMinute} train filled it (arrival dealt by the transit layer)`,
+      ],
+    };
+  }
+  const because = [
+    soldTotal > 0
+      ? `sold through: the slot emptied after the minute-${lastRefillMinute} fill`
+      : 'the day started with an empty slot — he spawns hungry',
+  ];
+  if (!arrivalsSupplied) because.push('no arrivals supplied — the dealt day-start state stands');
+  else if (nextArrival !== null) because.push(`next train at minute ${nextArrival} — scoutable, dealt, not rolled`);
+  else because.push('no more trains today in the dealt arrivals');
+  return { state: 'hungry', icon: 'stomach', blink: true, because };
+}
+
+// The train-fed stock fold. Pure: same identity + record
+// + minute + dealt arrivals in → same books out. The
+// ledger is in the U-034 shape; every movement names its
+// cause (the arrival that filled, the stop that sold).
+export function trainVendorStockAt(identity, record, minuteOfDay, arrivals = null, dialOverrides = {}, tableIndex = -1) {
+  const { cycle, offset } = routineClock(identity, dialOverrides, tableIndex);
+  const minute = ((Math.floor(minuteOfDay) % 1440) + 1440) % 1440;
+  const goods = record.goods || [];
+  const par = {};
+  const held = {};
+  const soldByGood = {};
+  for (const g of goods) { par[g.itemId] = g.parStock; held[g.itemId] = 0; soldByGood[g.itemId] = 0; }
+  const parTotal = goods.reduce((n, g) => n + g.parStock, 0);
+  const heldTotal = () => goods.reduce((n, g) => n + held[g.itemId], 0);
+  let soldTotal = 0;
+  let lastRefillMinute = null;
+  const ledger = [];
+  const push = (atMinute, movement, itemId, qty, reason, source) => {
+    if (qty <= 0) return;
+    ledger.push({
+      id: `train-stock-${ledger.length + 1}`,
+      minute: atMinute,
+      movement,
+      itemId,
+      qty,
+      reason,
+      source,
+      after: { held: { ...held }, soldTotal },
+    });
+  };
+  const dealtArrivals = [...new Set((arrivals || [])
+    .map((a) => Math.floor(a))
+    .filter((a) => Number.isFinite(a) && a >= 0 && a <= minute))]
+    .sort((a, b) => a - b);
+  const runArrival = (atMinute) => {
+    if (heldTotal() >= parTotal) return; // at par: the train passes, nothing to fill
+    for (const g of goods) {
+      const qty = par[g.itemId] - held[g.itemId];
+      if (qty > 0) {
+        held[g.itemId] += qty;
+        push(atMinute, 'train-refill', g.itemId, qty, 'skytrain-arrival', `transit:skytrain@${record.stationStop}`);
+      }
+    }
+    lastRefillMinute = atMinute;
+  };
+  const stopsBegun = Math.floor(minute / cycle);
+  let ai = 0;
+  for (let k = 0; k <= stopsBegun; k += 1) {
+    const stopMinute = k * cycle;
+    while (ai < dealtArrivals.length && dealtArrivals[ai] <= stopMinute) {
+      runArrival(dealtArrivals[ai]);
+      ai += 1;
+    }
+    const stop = identity.circuit[(k + offset) % identity.circuit.length];
+    if (stop.activity === 'selling') {
+      let toSell = Math.min(record.soldPerStop || 0, heldTotal());
+      for (const g of goods) {
+        if (toSell <= 0) break;
+        const qty = Math.min(toSell, held[g.itemId]);
+        if (qty > 0) {
+          held[g.itemId] -= qty;
+          soldByGood[g.itemId] += qty;
+          soldTotal += qty;
+          toSell -= qty;
+          push(stopMinute, 'sold', g.itemId, qty, 'vendor-cycle', `vendor:${identity.id}`);
+        }
+      }
+    }
+  }
+  while (ai < dealtArrivals.length) {
+    runArrival(dealtArrivals[ai]);
+    ai += 1;
+  }
+  const futureArrivals = (arrivals || [])
+    .map((a) => Math.floor(a))
+    .filter((a) => Number.isFinite(a) && a > minute)
+    .sort((a, b) => a - b);
+  const need = needForTrainVendor({
+    heldTotal: heldTotal(),
+    lastRefillMinute,
+    arrivalsSupplied: arrivals !== null && arrivals !== undefined,
+    nextArrival: futureArrivals.length > 0 ? futureArrivals[0] : null,
+    soldTotal,
+  });
+  return { held, par, soldTotal, soldByGood, lastRefillMinute, ledger, need };
+}
+
 // Enrich a routine state with its vendor layer: the spot
 // computed from THE STATE GIVEN (so a weather-overridden
 // state spots at its destination — U-035), and the stock
 // fold, which is dealt from the identity's circuit and does
 // not move with the weather: the override moves bodies,
 // not books.
-function enrichVendorState(state, identity, minuteOfDay, dialOverrides = {}, tableIndex = -1, merchData = MERCH_DATA) {
+function enrichVendorState(state, identity, minuteOfDay, dialOverrides = {}, tableIndex = -1, merchData = MERCH_DATA, extras = {}) {
   const record = vendorRecordFor(identity.id, merchData);
   if (!record) return state;
+  if (record.feed === 'train') {
+    // U-037: the train-fed vendor's books fold from the
+    // dealt arrivals (extras.arrivals — the caller's
+    // transit-derived minutes, or unsupplied, in which
+    // case the day-start state stands), and his need
+    // state rides on the vendor block.
+    const stock = trainVendorStockAt(identity, record, minuteOfDay, extras.arrivals, dialOverrides, tableIndex);
+    return {
+      ...state,
+      vendor: {
+        merch: record.merch || record.goods[0].itemId,
+        goods: record.goods.map((g) => ({ ...g, held: stock.held[g.itemId] || 0 })),
+        spot: vendorSpot(state, record),
+        stock: {
+          held: stock.held, par: stock.par,
+          soldTotal: stock.soldTotal, lastRefillMinute: stock.lastRefillMinute,
+        },
+        need: stock.need,
+        ledger: stock.ledger,
+      },
+    };
+  }
   const stock = vendorStockAt(identity, record, minuteOfDay, dialOverrides, tableIndex);
   return {
     ...state,
@@ -599,21 +799,21 @@ function enrichVendorState(state, identity, minuteOfDay, dialOverrides = {}, tab
 // One vendor's full state at a minute: the routine state,
 // its spot, and its stock. An identity with no vendor
 // record returns the plain routine state with vendor null.
-export function vendorStateAt(identity, minuteOfDay, dialOverrides = {}, tableIndex = -1, merchData = MERCH_DATA) {
+export function vendorStateAt(identity, minuteOfDay, dialOverrides = {}, tableIndex = -1, merchData = MERCH_DATA, extras = {}) {
   const state = routineStateAt(identity, minuteOfDay, dialOverrides, tableIndex);
   const record = vendorRecordFor(identity.id, merchData);
   if (!record) return { ...state, vendor: null };
-  return enrichVendorState(state, identity, minuteOfDay, dialOverrides, tableIndex, merchData);
+  return enrichVendorState(state, identity, minuteOfDay, dialOverrides, tableIndex, merchData, extras);
 }
 
 // Every dealt vendor's state at a minute of the day.
-export function dealVendorStates(minuteOfDay, dialOverrides = {}, routineData = ROUTINE_DATA, merchData = MERCH_DATA) {
+export function dealVendorStates(minuteOfDay, dialOverrides = {}, routineData = ROUTINE_DATA, merchData = MERCH_DATA, extras = {}) {
   return (merchData.vendorCycles || [])
     .map((record) => routineData.identities.find((i) => i.id === record.identityId))
     .filter(Boolean)
     .map((identity) => vendorStateAt(
       identity, minuteOfDay, dialOverrides,
-      routineData.identities.indexOf(identity), merchData,
+      routineData.identities.indexOf(identity), merchData, extras,
     ));
 }
 
@@ -793,7 +993,7 @@ export function populationStatesAt(minuteOfDay, options = {}) {
       state = applyWeatherOverride(state, options.weather, options.weatherDials || {});
     }
     if (vendorRecordFor(identity.id, merchData)) {
-      state = enrichVendorState(state, identity, minuteOfDay, options.routineDials || {}, i, merchData);
+      state = enrichVendorState(state, identity, minuteOfDay, options.routineDials || {}, i, merchData, { arrivals: options.arrivals });
     }
     return state;
   });

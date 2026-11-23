@@ -181,7 +181,7 @@ console.log('generality: june rotates on her own circuit');
   eq(juneAt30?.activity, 'outreach', 'minute 30: june is outreaching');
   ok(juneAt30 && juneAt30.zoneId !== juneAt0.zoneId, 'june rotates on her own offset, out of sync with dusty');
   eq(identitiesInZone(null, 0).length, 0, 'open street holds no identities');
-  eq(identitiesInZone('benches_south', 0).length, 0, 'no identity’s circuit touches the benches at minute 0 — none appears');
+  eq(identitiesInZone('benches_south', 0).map((s) => s.identityId).join(','), 'eli_2018', 'at minute 0 the benches hold exactly the bench vendor (U-037) — his circuit is the benches');
 }
 
 // ---------- doctrine guard: no dice in the module ----------

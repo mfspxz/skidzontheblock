@@ -181,7 +181,8 @@
       { "itemId": "ditch_share", "resolvesTo": "catalog", "label": "ditch share", "note": "Catalog item ('ditch_share'). As above." },
       { "itemId": "green_label", "resolvesTo": "catalog", "label": "Green Label", "note": "The package's named economy good (U-036 test): a $5 bag bought from a vendor, resold to a dealer at $7 — catalog buyPrice 5 / sellPrice 7 in v1-economy.js, hash-sealed in the economy's history." },
       { "itemId": "black_market", "resolvesTo": "catalog", "label": "Black Market", "note": "The registry's benchmark good: catalog buyPrice $12 (the U-037 fixed price), priced at $9 on merch-blanket ground under blanketTerms. Catalog sellPrice $8 is the standing dealer buyback under the $12 ask." },
-      { "itemId": "syringes", "resolvesTo": "registry-only", "label": "syringes", "note": "Tina's vendor line (U-034). NOT admitted to the player catalog (coordinator ruling (c)): her stock is tracked in her vendor ledger, in the economy's history shape, and Economy.addItem('syringes') keeps refusing 'unknown-item'." }
+      { "itemId": "syringes", "resolvesTo": "registry-only", "label": "syringes", "note": "Tina's vendor line (U-034). NOT admitted to the player catalog (coordinator ruling (c)): her stock is tracked in her vendor ledger, in the economy's history shape, and Economy.addItem('syringes') keeps refusing 'unknown-item'." },
+      { "itemId": "snacks", "resolvesTo": "registry-only", "label": "Snacks", "note": "Eli's bench-vendor line (U-037): the $3 half of the train-fed slot (5x Black Market at the $12 catalog ask + 3x Snacks at $3, both in his vendorCycles record). Registry-only under the same ruling (c) as syringes: his stock is tracked in his vendor ledger, never in the player catalog." }
     ]
   },
   "vendorCycles": [
@@ -194,6 +195,19 @@
       "laneY": 2770,
       "homeAlongInZone": 0.62,
       "source": "U-034 vendor cycle data for the tina_2010 identity (client/data/npc-routines.json). laneY is the centre of the east-west lane crossing the merch block, measured from DTES_ALLEYS bounds (y 2737.85-2801.7) in the playable frame. Stock numbers are dealt data, not rolls: she holds out her crate at the selling stop, sells soldPerStop over the stop, walks the rest back to the lane at the restocking stop, and refills to parStock from the alley supply. Fictional simulation bookkeeping only."
+    },
+    {
+      "identityId": "eli_2018",
+      "feed": "train",
+      "merch": "black_market",
+      "stationStop": "Main Street-Science World",
+      "goods": [
+        { "itemId": "black_market", "parStock": 5, "price": 12 },
+        { "itemId": "snacks", "parStock": 3, "price": 3 }
+      ],
+      "soldPerStop": 1,
+      "homeAlongInZone": 0.5,
+      "source": "U-037 train-fed vendor data for the eli_2018 identity (client/data/npc-routines.json): the bench vendor on benches_south whose slot the SkyTrain fills. The package's slot, verbatim: 5x 'Black Market' (fixed price $12 — the catalog ask, U-036) and 3x 'Snacks' ($3). Stock numbers are dealt data, not rolls: he starts the day empty, an arrival at his station while he is short fills the slot to par, and he sells soldPerStop off the top good at each selling stop. His need state is read off the books (empty = hungry, stocked = supplied) — the package's 30%/80% state rolls are superseded by the chance doctrine. Fictional simulation bookkeeping only."
     }
   ]
 }

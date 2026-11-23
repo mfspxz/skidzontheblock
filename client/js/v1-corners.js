@@ -22,6 +22,24 @@
 // callers that want the full stack can have it. No dice anywhere
 // in this module (chance doctrine: lookup is pure geometry).
 //
+// THE DERIVED LAYER (population pass, Lane C Wave 13): the six
+// zones above are set pieces the principal filled out from
+// memory — one corner of many. The same record carries a
+// DERIVED layer (corners.json `derivedZones`): a zone for
+// every qualifying block face across the whole map, derived
+// by the corner compiler from the real place data by
+// generalizing the set pieces' vocabulary (pharmacy →
+// anchored retail, pub cluster → bar frontage, SRO frontage
+// → doorway ground, …). Every derived zone carries its
+// provenance in `derived` (face, rule, member places). The
+// set pieces stay authoritative: derived ground is clipped
+// against them at compile time and never overlaps them.
+// zoneAt/zonesAt/zonesByKind/drawCorners keep their
+// set-piece meaning exactly; ALL_ZONES, zoneAtAll and
+// zonesAtAll resolve across both layers, and zoneById finds
+// either. Places in no zone are listed in the record's
+// openStreets with their reason — open street is data too.
+//
 // Gates: G1 offline data model, no invariant touched. G2 zero
 // polling — the tracker moves when the host feeds it a position.
 // G3 every render number lives in the zone's style data in
@@ -79,7 +97,7 @@ export function pointInPolygon(x, y, poly) {
 // --------------------------------------------------------------- zones
 
 function normalizeZone(raw) {
-  return {
+  const zone = {
     id: raw.zone,
     label: raw.label,
     kind: raw.kind,
@@ -90,15 +108,38 @@ function normalizeZone(raw) {
     areaPx: polyAreaPx(raw.poly),
     centroid: polyCentroid(raw.poly),
   };
+  // Derived zones carry their provenance: the compiler's
+  // derivation record (face, rule, trace, member places).
+  // memberCount/members are hoisted onto the zone because
+  // the spawner's density dials read them off the record.
+  if (raw.derived) {
+    zone.derived = raw.derived;
+    zone.memberCount = raw.derived.memberCount;
+    zone.members = raw.derived.members;
+  }
+  return zone;
 }
 
 export const CORNER_ZONES = DATA.zones.map(normalizeZone);
 
+// The derived layer: compiler-generalized zones for the rest
+// of the map (population pass). Empty when the record predates
+// the layer.
+export const DERIVED_ZONES = (DATA.derivedZones || []).map(normalizeZone);
+
+// Places in no zone, each with its reason (the record's own
+// coverage ledger — see tools/zone_derivation_test.mjs).
+export const OPEN_STREETS = DATA.openStreets || [];
+
+// Both layers, set pieces first: the whole zoned map.
+export const ALL_ZONES = [...CORNER_ZONES, ...DERIVED_ZONES];
+
 // Most specific first: smallest area wins an overlap.
 const BY_PRECEDENCE = [...CORNER_ZONES].sort((a, b) => a.areaPx - b.areaPx);
+const BY_PRECEDENCE_ALL = [...ALL_ZONES].sort((a, b) => a.areaPx - b.areaPx);
 
 export function zoneById(id) {
-  return CORNER_ZONES.find((z) => z.id === id) || null;
+  return ALL_ZONES.find((z) => z.id === id) || null;
 }
 
 export function zonesByKind(kind) {
@@ -115,6 +156,20 @@ export function zonesAt(x, y) {
 // corner — it is the crossing, not a corner).
 export function zoneAt(x, y) {
   return zonesAt(x, y)[0] || null;
+}
+
+// Every zone of either layer containing the point, most
+// specific first. Derived ground never overlaps a set piece
+// (compiler-asserted), so a point in a set piece resolves
+// exactly as zoneAt does.
+export function zonesAtAll(x, y) {
+  return BY_PRECEDENCE_ALL.filter((z) => pointInPolygon(x, y, z.poly));
+}
+
+// The zone under your feet anywhere on the map: set piece or
+// derived, or null on open street.
+export function zoneAtAll(x, y) {
+  return zonesAtAll(x, y)[0] || null;
 }
 
 // ------------------------------------------------------------- tracker
@@ -187,6 +242,16 @@ export const ZONE_STATUS_DIALS = {
     benches: { DEALERS: 3, OUTREACH: 0, SECURITY: 0, LAW: 1 },
     carnegie: { DEALERS: 0, OUTREACH: 2, SECURITY: 1, LAW: 0 },
     'nw-corner': { DEALERS: 1, OUTREACH: 0, SECURITY: 1, LAW: 1 },
+    // derived kinds (population pass): the same vocabulary
+    // generalized — anchored retail reads the NW corner's
+    // own row, bench ground the benches', service ground
+    // the Carnegie's
+    'retail-frontage': { DEALERS: 2, OUTREACH: 0, SECURITY: 0, LAW: 1 },
+    'bar-frontage': { DEALERS: 1, OUTREACH: 0, SECURITY: 1, LAW: 1 },
+    'service-ground': { DEALERS: 0, OUTREACH: 2, SECURITY: 1, LAW: 0 },
+    'anchored-retail': { DEALERS: 1, OUTREACH: 0, SECURITY: 1, LAW: 1 },
+    'doorway-ground': { DEALERS: 1, OUTREACH: 1, SECURITY: 0, LAW: 0 },
+    'bench-ground': { DEALERS: 2, OUTREACH: 0, SECURITY: 0, LAW: 1 },
   },
 };
 
@@ -260,10 +325,15 @@ export function createZoneStatusFeed(options = {}) {
   let seq = 0;
 
   // Census: bodies per zone per faction, from raw positions.
+  // Resolves across both layers (zoneAtAll): bodies standing
+  // on derived ground count toward that zone's status. Set
+  // pieces are unaffected — derived ground never overlaps
+  // them, so a body on a set piece resolves exactly as it
+  // did through zoneAt.
   function census(list) {
     const byZone = new Map();
     for (const occ of list || []) {
-      const zone = zoneAt(occ.x, occ.y);
+      const zone = zoneAtAll(occ.x, occ.y);
       if (!zone) continue;
       if (!byZone.has(zone.id)) {
         byZone.set(zone.id, { total: 0, byFaction: {} });

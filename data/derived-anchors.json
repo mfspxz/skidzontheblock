@@ -1,0 +1,5570 @@
+{
+ "frame": "playable — client/js/map.js projection (DTES_DATA meta origin 49.2845,-123.112, 8 px/m); measured by tools/measure-derived-frame.mjs, never hand-placed",
+ "scale_px_per_m": 8,
+ "world": {
+  "width": 21494,
+  "height": 13804
+ },
+ "avenues": [
+  {
+   "name": "Powell Street",
+   "y": 1009.96,
+   "height": 64,
+   "centerY": 1041.96
+  },
+  {
+   "name": "Cordova Street",
+   "y": 2016.29,
+   "height": 64,
+   "centerY": 2048.29
+  },
+  {
+   "name": "Hastings Street",
+   "y": 2622.77,
+   "height": 80,
+   "centerY": 2662.77
+  },
+  {
+   "name": "Pender Street",
+   "y": 3263.07,
+   "height": 64,
+   "centerY": 3295.07
+  },
+  {
+   "name": "Keefer Street",
+   "y": 4554.38,
+   "height": 64,
+   "centerY": 4586.38
+  },
+  {
+   "name": "Georgia Street",
+   "y": 5373.7,
+   "height": 64,
+   "centerY": 5405.7
+  },
+  {
+   "name": "Prior Street / Terminal Avenue",
+   "y": 10201.44,
+   "height": 80,
+   "centerY": 10241.44
+  }
+ ],
+ "crossStreets": [
+  {
+   "name": "Cambie Street",
+   "x": 1222.78,
+   "width": 64,
+   "centerX": 1254.78
+  },
+  {
+   "name": "Abbott Street",
+   "x": 2407.84,
+   "width": 64,
+   "centerX": 2439.84
+  },
+  {
+   "name": "Carrall Street",
+   "x": 4528.19,
+   "width": 64,
+   "centerX": 4560.19
+  },
+  {
+   "name": "Columbia Street",
+   "x": 5515.74,
+   "width": 64,
+   "centerX": 5547.74
+  },
+  {
+   "name": "Main Street",
+   "x": 6942.6,
+   "width": 80,
+   "centerX": 6982.6
+  },
+  {
+   "name": "Gore Avenue",
+   "x": 8391.27,
+   "width": 64,
+   "centerX": 8423.27
+  },
+  {
+   "name": "Jackson Avenue",
+   "x": 9524.06,
+   "width": 64,
+   "centerX": 9556.06
+  },
+  {
+   "name": "Heatley Avenue",
+   "x": 10889.21,
+   "width": 64,
+   "centerX": 10921.21
+  },
+  {
+   "name": "Hawks Avenue",
+   "x": 12051.04,
+   "width": 64,
+   "centerX": 12083.04
+  },
+  {
+   "name": "Campbell Avenue",
+   "x": 13154.78,
+   "width": 64,
+   "centerX": 13186.78
+  },
+  {
+   "name": "Raymur Avenue",
+   "x": 14258.52,
+   "width": 64,
+   "centerX": 14290.52
+  },
+  {
+   "name": "Glen Drive",
+   "x": 15768.9,
+   "width": 64,
+   "centerX": 15800.9
+  },
+  {
+   "name": "Clark Drive",
+   "x": 19420.67,
+   "width": 80,
+   "centerX": 19460.67
+  }
+ ],
+ "places": [
+  {
+   "name": "45 West",
+   "kind": "civic",
+   "x": 3382.44,
+   "y": 2267.19
+  },
+  {
+   "name": "8EAST",
+   "kind": "civic",
+   "x": 4512.19,
+   "y": 3773.84
+  },
+  {
+   "name": "BMO Theatre Centre",
+   "kind": "civic",
+   "x": 2252.91,
+   "y": 12815.87
+  },
+  {
+   "name": "Carnegie Community Centre",
+   "kind": "civic",
+   "x": 6926.6,
+   "y": 3007.24
+  },
+  {
+   "name": "China Cloud",
+   "kind": "civic",
+   "x": 7277.19,
+   "y": 4001.91
+  },
+  {
+   "name": "Chinese Cultural Centre",
+   "kind": "civic",
+   "x": 4847.33,
+   "y": 3898.34
+  },
+  {
+   "name": "Cineplex Odeon International Village Cinemas",
+   "kind": "civic",
+   "x": 2978.76,
+   "y": 3558.94
+  },
+  {
+   "name": "Creekside Community Recreation Centre",
+   "kind": "civic",
+   "x": 3812.26,
+   "y": 11323.29
+  },
+  {
+   "name": "Downtown Eastside Neighbourhood House",
+   "kind": "civic",
+   "x": 11737.86,
+   "y": 2718.77
+  },
+  {
+   "name": "Downtown Eastside Seniors Centre",
+   "kind": "civic",
+   "x": 10969.21,
+   "y": 2779.17
+  },
+  {
+   "name": "Electric Company Theatre",
+   "kind": "civic",
+   "x": 21349.11,
+   "y": 9560.16
+  },
+  {
+   "name": "Enterprising Women Making Art",
+   "kind": "civic",
+   "x": 14523.52,
+   "y": 3247.07
+  },
+  {
+   "name": "Evelyne Saller Centre",
+   "kind": "civic",
+   "x": 9981.11,
+   "y": 583.14
+  },
+  {
+   "name": "Firehall Arts Centre",
+   "kind": "civic",
+   "x": 8184.57,
+   "y": 2096.29
+  },
+  {
+   "name": "Game Center",
+   "kind": "civic",
+   "x": 2988.81,
+   "y": 3343.07
+  },
+  {
+   "name": "Goldcorp Centre for the Arts",
+   "kind": "civic",
+   "x": 2391.84,
+   "y": 1686.01
+  },
+  {
+   "name": "Hfour",
+   "kind": "civic",
+   "x": 12035.04,
+   "y": 622.68
+  },
+  {
+   "name": "Kong Chow Benevolent Association of Canada",
+   "kind": "civic",
+   "x": 7877.27,
+   "y": 3578.72
+  },
+  {
+   "name": "Korean Community Centre",
+   "kind": "civic",
+   "x": 20487.49,
+   "y": 2975.72
+  },
+  {
+   "name": "La Boussole Centre Communataire",
+   "kind": "civic",
+   "x": 7427.58,
+   "y": 2096.29
+  },
+  {
+   "name": "Lung Jen Benevolent Society",
+   "kind": "civic",
+   "x": 7309.66,
+   "y": 4634.38
+  },
+  {
+   "name": "Mah Society of Canada",
+   "kind": "civic",
+   "x": 6435.09,
+   "y": 3542.65
+  },
+  {
+   "name": "Piranha",
+   "kind": "civic",
+   "x": 2970.92,
+   "y": 3343.07
+  },
+  {
+   "name": "RayCam Co-operative Centre",
+   "kind": "civic",
+   "x": 16479.12,
+   "y": 3343.07
+  },
+  {
+   "name": "Samuel and Frances Belzberg Library",
+   "kind": "civic",
+   "x": 53.44,
+   "y": 233.33
+  },
+  {
+   "name": "Strathcona Community Centre",
+   "kind": "civic",
+   "x": 11785.09,
+   "y": 4324.38
+  },
+  {
+   "name": "TES Theatre Company",
+   "kind": "civic",
+   "x": 20584.97,
+   "y": 8681.89
+  },
+  {
+   "name": "The Chinese Freemasons",
+   "kind": "civic",
+   "x": 5928.36,
+   "y": 3727.71
+  },
+  {
+   "name": "The Rickshaw",
+   "kind": "civic",
+   "x": 7918.46,
+   "y": 3026.75
+  },
+  {
+   "name": "The Russian Hall",
+   "kind": "civic",
+   "x": 15848.9,
+   "y": 4946.08
+  },
+  {
+   "name": "Tighrope Improv Theatre",
+   "kind": "civic",
+   "x": 20583.23,
+   "y": 8646.71
+  },
+  {
+   "name": "Ukrainian Cultural Centre",
+   "kind": "civic",
+   "x": 14541.01,
+   "y": 3639.81
+  },
+  {
+   "name": "VPL: Carnegie Branch",
+   "kind": "civic",
+   "x": 6926.6,
+   "y": 3067.09
+  },
+  {
+   "name": "VPL: nə́c̓aʔmat ct Strathcona Branch",
+   "kind": "civic",
+   "x": 13443.54,
+   "y": 3247.07
+  },
+  {
+   "name": "Wongs' Benevolent Association",
+   "kind": "civic",
+   "x": 6130.4,
+   "y": 3533.12
+  },
+  {
+   "name": "YWCA Cause We Care House",
+   "kind": "civic",
+   "x": 13234.78,
+   "y": 3122.93
+  },
+  {
+   "name": "7-Eleven",
+   "kind": "convenience",
+   "x": 2672.21,
+   "y": 3751.31
+  },
+  {
+   "name": "Avella Foods",
+   "kind": "convenience",
+   "x": 7841.37,
+   "y": 2995.31
+  },
+  {
+   "name": "Bazaar Smoke & Convenience",
+   "kind": "convenience",
+   "x": 3616.2,
+   "y": 2320.62
+  },
+  {
+   "name": "Carrall Supermarket",
+   "kind": "convenience",
+   "x": 4571.22,
+   "y": 2000.29
+  },
+  {
+   "name": "Express News",
+   "kind": "convenience",
+   "x": 2891.22,
+   "y": 1467.46
+  },
+  {
+   "name": "Express News",
+   "kind": "convenience",
+   "x": 3110.45,
+   "y": 3891.93
+  },
+  {
+   "name": "Fresh Mart",
+   "kind": "convenience",
+   "x": 6668.56,
+   "y": 2096.29
+  },
+  {
+   "name": "Gah Lok Dim Sum",
+   "kind": "convenience",
+   "x": 10517.59,
+   "y": 1089.96
+  },
+  {
+   "name": "Jong Wah Company",
+   "kind": "convenience",
+   "x": 8375.27,
+   "y": 3809.01
+  },
+  {
+   "name": "KGS Convenience",
+   "kind": "convenience",
+   "x": 7775.26,
+   "y": 2606.77
+  },
+  {
+   "name": "Khwaja Convenience Store",
+   "kind": "convenience",
+   "x": 13138.78,
+   "y": 3131.3
+  },
+  {
+   "name": "Krave Smoke - Vape & Convenience",
+   "kind": "convenience",
+   "x": 1654.8,
+   "y": 2000.29
+  },
+  {
+   "name": "Main Food Store",
+   "kind": "convenience",
+   "x": 6770.8,
+   "y": 9980.86
+  },
+  {
+   "name": "Main Mini Mart",
+   "kind": "convenience",
+   "x": 7038.6,
+   "y": 1847.47
+  },
+  {
+   "name": "Mr Jones Convenience Store",
+   "kind": "convenience",
+   "x": 6926.6,
+   "y": 4078.14
+  },
+  {
+   "name": "My Convenience Store",
+   "kind": "convenience",
+   "x": 102.18,
+   "y": 635.86
+  },
+  {
+   "name": "Neotown",
+   "kind": "convenience",
+   "x": 2391.84,
+   "y": 4480.59
+  },
+  {
+   "name": "On the Run",
+   "kind": "convenience",
+   "x": 19516.67,
+   "y": 3139.94
+  },
+  {
+   "name": "Princess Market",
+   "kind": "convenience",
+   "x": 11795.43,
+   "y": 2718.77
+  },
+  {
+   "name": "Super Convenience",
+   "kind": "convenience",
+   "x": 7327.38,
+   "y": 3343.07
+  },
+  {
+   "name": "Vancity Corner Store",
+   "kind": "convenience",
+   "x": 5545.19,
+   "y": 2606.77
+  },
+  {
+   "name": "Vibe & Bite",
+   "kind": "convenience",
+   "x": 6926.6,
+   "y": 7638.96
+  },
+  {
+   "name": "Victory Smoke and Convenience",
+   "kind": "convenience",
+   "x": 1577.01,
+   "y": 2000.29
+  },
+  {
+   "name": "Washington Community Market",
+   "kind": "convenience",
+   "x": 6675.94,
+   "y": 2606.77
+  },
+  {
+   "name": "Wilder Snail",
+   "kind": "convenience",
+   "x": 14242.52,
+   "y": 4563.59
+  },
+  {
+   "name": "Xiang Wang Enterprise Inc",
+   "kind": "convenience",
+   "x": 7815.81,
+   "y": 4395.18
+  },
+  {
+   "name": "Yoko Yaya",
+   "kind": "convenience",
+   "x": 3307.62,
+   "y": 3691.28
+  },
+  {
+   "name": "Abdul's BBQ",
+   "kind": "food",
+   "x": 2750.05,
+   "y": 3704.91
+  },
+  {
+   "name": "Addah",
+   "kind": "food",
+   "x": 8471.27,
+   "y": 4177.88
+  },
+  {
+   "name": "Aiyaohno Cafe",
+   "kind": "food",
+   "x": 4340.02,
+   "y": 2933.59
+  },
+  {
+   "name": "Annabelle's",
+   "kind": "food",
+   "x": 5854.06,
+   "y": 4822.2
+  },
+  {
+   "name": "Arcana Food and Spirits",
+   "kind": "food",
+   "x": 3247.43,
+   "y": 1089.96
+  },
+  {
+   "name": "Ask for Luigi",
+   "kind": "food",
+   "x": 8375.27,
+   "y": 256.21
+  },
+  {
+   "name": "Aureliana",
+   "kind": "food",
+   "x": 1715.44,
+   "y": 2096.29
+  },
+  {
+   "name": "Axum Ethiopian Restaurant",
+   "kind": "food",
+   "x": 19871.26,
+   "y": 2606.77
+  },
+  {
+   "name": "Ba Le Sandwich Shop",
+   "kind": "food",
+   "x": 7259.23,
+   "y": 5091.78
+  },
+  {
+   "name": "Bali Thai",
+   "kind": "food",
+   "x": 3291.41,
+   "y": 3816.67
+  },
+  {
+   "name": "Bao Bei",
+   "kind": "food",
+   "x": 6639.69,
+   "y": 4345.67
+  },
+  {
+   "name": "Bar Tartar",
+   "kind": "food",
+   "x": 5330.13,
+   "y": 993.96
+  },
+  {
+   "name": "Barbara",
+   "kind": "food",
+   "x": 8722.5,
+   "y": 3590.03
+  },
+  {
+   "name": "Bean Around The World",
+   "kind": "food",
+   "x": 1573,
+   "y": 1756.27
+  },
+  {
+   "name": "Belgard Kitchen",
+   "kind": "food",
+   "x": 9604.06,
+   "y": 152.02
+  },
+  {
+   "name": "Between 2 Buns Burgers",
+   "kind": "food",
+   "x": 5825.07,
+   "y": 3526.8
+  },
+  {
+   "name": "Blenz Coffee",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 4334.8
+  },
+  {
+   "name": "Blnd Tger Dumplings",
+   "kind": "food",
+   "x": 8147.34,
+   "y": 5203.63
+  },
+  {
+   "name": "Boba Run",
+   "kind": "food",
+   "x": 2637.36,
+   "y": 2303.08
+  },
+  {
+   "name": "Brioche Ristorante & Wine Bar",
+   "kind": "food",
+   "x": 5595.74,
+   "y": 832.94
+  },
+  {
+   "name": "Bubble King",
+   "kind": "food",
+   "x": 3059.1,
+   "y": 4092.39
+  },
+  {
+   "name": "Bun & Beans Cafe",
+   "kind": "food",
+   "x": 3398.88,
+   "y": 2606.77
+  },
+  {
+   "name": "Buro Coffee Bar",
+   "kind": "food",
+   "x": 4198.8,
+   "y": 993.96
+  },
+  {
+   "name": "Cafe Duello",
+   "kind": "food",
+   "x": 284.07,
+   "y": 810.14
+  },
+  {
+   "name": "Calabash Bistro",
+   "kind": "food",
+   "x": 4512.19,
+   "y": 3085.26
+  },
+  {
+   "name": "Cantina Di Luigi",
+   "kind": "food",
+   "x": 7407.54,
+   "y": 5183.5
+  },
+  {
+   "name": "Captains Room",
+   "kind": "food",
+   "x": 1922.07,
+   "y": 5453.7
+  },
+  {
+   "name": "Carnitas Don Jose",
+   "kind": "food",
+   "x": 2838.93,
+   "y": 3723.7
+  },
+  {
+   "name": "Carve/Catch",
+   "kind": "food",
+   "x": 1302.78,
+   "y": 6103.63
+  },
+  {
+   "name": "Catfé",
+   "kind": "food",
+   "x": 2715.78,
+   "y": 3961.12
+  },
+  {
+   "name": "Caveman Cafe",
+   "kind": "food",
+   "x": 2895.86,
+   "y": 3247.07
+  },
+  {
+   "name": "Celeste Cafe",
+   "kind": "food",
+   "x": 5542.51,
+   "y": 993.96
+  },
+  {
+   "name": "Chambar",
+   "kind": "food",
+   "x": 1206.78,
+   "y": 3872.78
+  },
+  {
+   "name": "Charisma Social Club House",
+   "kind": "food",
+   "x": 1884.2,
+   "y": 4041.27
+  },
+  {
+   "name": "Chinatown BBQ",
+   "kind": "food",
+   "x": 6096.82,
+   "y": 3731.27
+  },
+  {
+   "name": "Cielito Lindo",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 2217.67
+  },
+  {
+   "name": "Cofu",
+   "kind": "food",
+   "x": 8615.21,
+   "y": 3588.42
+  },
+  {
+   "name": "Costco Food Court",
+   "kind": "food",
+   "x": 1590.55,
+   "y": 5104.87
+  },
+  {
+   "name": "Crackle Creme",
+   "kind": "food",
+   "x": 8081.52,
+   "y": 5981.62
+  },
+  {
+   "name": "Crisp",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 5850
+  },
+  {
+   "name": "Cuchillo",
+   "kind": "food",
+   "x": 8089.54,
+   "y": 1089.96
+  },
+  {
+   "name": "Dalina",
+   "kind": "food",
+   "x": 6926.6,
+   "y": 5158.3
+  },
+  {
+   "name": "Dawson's Hot Dogs",
+   "kind": "food",
+   "x": 542.11,
+   "y": 6392.44
+  },
+  {
+   "name": "DD Mau Chinatown",
+   "kind": "food",
+   "x": 6502.24,
+   "y": 3543.18
+  },
+  {
+   "name": "Deacon's Corner",
+   "kind": "food",
+   "x": 7038.6,
+   "y": 496.75
+  },
+  {
+   "name": "Di Beppe",
+   "kind": "food",
+   "x": 4342.05,
+   "y": 2000.29
+  },
+  {
+   "name": "Doe Coffee Roasters",
+   "kind": "food",
+   "x": 20361.72,
+   "y": 6324.85
+  },
+  {
+   "name": "Don José",
+   "kind": "food",
+   "x": 3255.16,
+   "y": 3888.81
+  },
+  {
+   "name": "Donair Dude",
+   "kind": "food",
+   "x": 1621.1,
+   "y": 2000.29
+  },
+  {
+   "name": "Dosanko Restaurant",
+   "kind": "food",
+   "x": 11655.49,
+   "y": 1425.25
+  },
+  {
+   "name": "East Van Roasters",
+   "kind": "food",
+   "x": 4349.31,
+   "y": 2096.29
+  },
+  {
+   "name": "Eden",
+   "kind": "food",
+   "x": 12449.31,
+   "y": 2718.77
+  },
+  {
+   "name": "Ed’s Daily",
+   "kind": "food",
+   "x": 12976.2,
+   "y": 1452.86
+  },
+  {
+   "name": "Einstein Wrap House",
+   "kind": "food",
+   "x": 2675.64,
+   "y": 3508.45
+  },
+  {
+   "name": "El Torito Mexican Restaurant",
+   "kind": "food",
+   "x": 6343.48,
+   "y": 4340.23
+  },
+  {
+   "name": "Entrecôte Restaurant",
+   "kind": "food",
+   "x": 4157.03,
+   "y": 1089.96
+  },
+  {
+   "name": "Fat Mao Noodles",
+   "kind": "food",
+   "x": 7579.96,
+   "y": 5185.11
+  },
+  {
+   "name": "Finch's Tea House",
+   "kind": "food",
+   "x": 10873.21,
+   "y": 5263.39
+  },
+  {
+   "name": "Fiorino",
+   "kind": "food",
+   "x": 7444.43,
+   "y": 5357.7
+  },
+  {
+   "name": "Focacciaza",
+   "kind": "food",
+   "x": 17430.89,
+   "y": 2096.29
+  },
+  {
+   "name": "Freshslice Pizza",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 4586.21
+  },
+  {
+   "name": "Giant Panda",
+   "kind": "food",
+   "x": 3311.1,
+   "y": 3776.15
+  },
+  {
+   "name": "Gina's",
+   "kind": "food",
+   "x": 7668.37,
+   "y": 3569.01
+  },
+  {
+   "name": "Golden Smell Mee Malaysian Singaporeon Cuisine",
+   "kind": "food",
+   "x": 6218.06,
+   "y": 3744
+  },
+  {
+   "name": "Gringo Gastown",
+   "kind": "food",
+   "x": 3903.58,
+   "y": 1089.96
+  },
+  {
+   "name": "Harvest Community Foods",
+   "kind": "food",
+   "x": 8026.33,
+   "y": 5980.47
+  },
+  {
+   "name": "Hiro Sushi",
+   "kind": "food",
+   "x": 2179.01,
+   "y": 1394.97
+  },
+  {
+   "name": "Hot Pie Pizza",
+   "kind": "food",
+   "x": 4608.19,
+   "y": 1182.49
+  },
+  {
+   "name": "House of India",
+   "kind": "food",
+   "x": 6926.6,
+   "y": 3923.18
+  },
+  {
+   "name": "Hoxton",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 2232.37
+  },
+  {
+   "name": "Hunnybee Bruncheonette",
+   "kind": "food",
+   "x": 8620.03,
+   "y": 6024.1
+  },
+  {
+   "name": "Hush",
+   "kind": "food",
+   "x": 8609.11,
+   "y": 3554.76
+  },
+  {
+   "name": "Jade Dynasty Restaurant",
+   "kind": "food",
+   "x": 6403.08,
+   "y": 3543.09
+  },
+  {
+   "name": "Jam Cafe",
+   "kind": "food",
+   "x": 1302.78,
+   "y": 3733.41
+  },
+  {
+   "name": "Java Cat",
+   "kind": "food",
+   "x": 147.61,
+   "y": 2420.9
+  },
+  {
+   "name": "JJ's Restaurant",
+   "kind": "food",
+   "x": 189.96,
+   "y": 2849.88
+  },
+  {
+   "name": "Juke",
+   "kind": "food",
+   "x": 6792.64,
+   "y": 4634.38
+  },
+  {
+   "name": "Kafka's",
+   "kind": "food",
+   "x": 1790.5,
+   "y": 1803.56
+  },
+  {
+   "name": "Kam Wai Dim Sum",
+   "kind": "food",
+   "x": 7839.22,
+   "y": 3577.2
+  },
+  {
+   "name": "Keto Caveman",
+   "kind": "food",
+   "x": 2672.27,
+   "y": 3343.07
+  },
+  {
+   "name": "Khoe",
+   "kind": "food",
+   "x": 21061.26,
+   "y": 5453.7
+  },
+  {
+   "name": "Kissa Tanto",
+   "kind": "food",
+   "x": 8030.05,
+   "y": 3581.57
+  },
+  {
+   "name": "Konica Minolta Champion's Club",
+   "kind": "food",
+   "x": 1493.48,
+   "y": 5852.67
+  },
+  {
+   "name": "Kozak Ukraïnian Restaurant",
+   "kind": "food",
+   "x": 4340.02,
+   "y": 1650.39
+  },
+  {
+   "name": "L'Abattoir",
+   "kind": "food",
+   "x": 4378.42,
+   "y": 1231.02
+  },
+  {
+   "name": "L'Apres Midi Patisserie",
+   "kind": "food",
+   "x": 4195.08,
+   "y": 1089.96
+  },
+  {
+   "name": "La Casita",
+   "kind": "food",
+   "x": 2923.75,
+   "y": 1278.84
+  },
+  {
+   "name": "La Playita Seafood",
+   "kind": "food",
+   "x": 1559.76,
+   "y": 1591.34
+  },
+  {
+   "name": "LanaLou's",
+   "kind": "food",
+   "x": 9153.08,
+   "y": 1325.78
+  },
+  {
+   "name": "Lee's Donuts",
+   "kind": "food",
+   "x": 1994.28,
+   "y": 94.4
+  },
+  {
+   "name": "Little Bangkok",
+   "kind": "food",
+   "x": 3274.1,
+   "y": 3851.4
+  },
+  {
+   "name": "Local Public Eatery",
+   "kind": "food",
+   "x": 4608.19,
+   "y": 817.62
+  },
+  {
+   "name": "Loreto Brunch & Diner",
+   "kind": "food",
+   "x": 7584.95,
+   "y": 5970.58
+  },
+  {
+   "name": "Loreto Brunch and Dinner",
+   "kind": "food",
+   "x": 7594.48,
+   "y": 6012.7
+  },
+  {
+   "name": "Los Sapos Tacos",
+   "kind": "food",
+   "x": 7503.1,
+   "y": 4538.38
+  },
+  {
+   "name": "Madrí Excepcional Lounge",
+   "kind": "food",
+   "x": 2134.05,
+   "y": 6157.51
+  },
+  {
+   "name": "Mamalee",
+   "kind": "food",
+   "x": 1969.3,
+   "y": 4336.58
+  },
+  {
+   "name": "Manpuku Bento",
+   "kind": "food",
+   "x": 8375.27,
+   "y": 3796.9
+  },
+  {
+   "name": "Marugame Udon",
+   "kind": "food",
+   "x": 875.44,
+   "y": 3715.86
+  },
+  {
+   "name": "Maxim's Bakery & Restaurant",
+   "kind": "food",
+   "x": 8226.23,
+   "y": 4396.43
+  },
+  {
+   "name": "McDonald's",
+   "kind": "food",
+   "x": 6552.26,
+   "y": 11216.69
+  },
+  {
+   "name": "McDonald's",
+   "kind": "food",
+   "x": 2786.53,
+   "y": 3247.07
+  },
+  {
+   "name": "Meat & Bread",
+   "kind": "food",
+   "x": 1542.91,
+   "y": 1671.58
+  },
+  {
+   "name": "Mello",
+   "kind": "food",
+   "x": 7630.5,
+   "y": 3569.99
+  },
+  {
+   "name": "Meo",
+   "kind": "food",
+   "x": 8058.46,
+   "y": 3582.9
+  },
+  {
+   "name": "Milano Espresso Lounge",
+   "kind": "food",
+   "x": 5030.67,
+   "y": 1089.96
+  },
+  {
+   "name": "Mirai Sushi",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 2844.72
+  },
+  {
+   "name": "Monarca",
+   "kind": "food",
+   "x": 4512.19,
+   "y": 674.24
+  },
+  {
+   "name": "Mortadella",
+   "kind": "food",
+   "x": 6926.6,
+   "y": 7001.58
+  },
+  {
+   "name": "Nelson the Seagull",
+   "kind": "food",
+   "x": 4353.5,
+   "y": 2096.29
+  },
+  {
+   "name": "Nemesis",
+   "kind": "food",
+   "x": 997.32,
+   "y": 1546.01
+  },
+  {
+   "name": "New Amsterdam Cafe",
+   "kind": "food",
+   "x": 1206.78,
+   "y": 1350.89
+  },
+  {
+   "name": "New Brandiz Fast Food",
+   "kind": "food",
+   "x": 5760.71,
+   "y": 2907.59
+  },
+  {
+   "name": "New Town Bakery & Restaurant",
+   "kind": "food",
+   "x": 6271.97,
+   "y": 3749.61
+  },
+  {
+   "name": "NiNNiN Ramen House",
+   "kind": "food",
+   "x": 2659.43,
+   "y": 4797.27
+  },
+  {
+   "name": "Nuba",
+   "kind": "food",
+   "x": 1302.78,
+   "y": 1548.59
+  },
+  {
+   "name": "Odo Sushi",
+   "kind": "food",
+   "x": 2930.14,
+   "y": 4538.38
+  },
+  {
+   "name": "Oku Izakaya",
+   "kind": "food",
+   "x": 4367.15,
+   "y": 993.96
+  },
+  {
+   "name": "Ovaltine Cafe",
+   "kind": "food",
+   "x": 7929.9,
+   "y": 2718.77
+  },
+  {
+   "name": "Oyster Express",
+   "kind": "food",
+   "x": 8486.24,
+   "y": 4634.38
+  },
+  {
+   "name": "Pallet Coffee Roasters HQ, Cafe + Roastery",
+   "kind": "food",
+   "x": 9346.35,
+   "y": 280.62
+  },
+  {
+   "name": "Panago",
+   "kind": "food",
+   "x": 1641.49,
+   "y": 6154.57
+  },
+  {
+   "name": "Pappa Roti",
+   "kind": "food",
+   "x": 1922.54,
+   "y": 3999.68
+  },
+  {
+   "name": "Peace and Culture Coffee",
+   "kind": "food",
+   "x": 18282.05,
+   "y": 5739.57
+  },
+  {
+   "name": "Petrichor French Farmhouse Restaurant",
+   "kind": "food",
+   "x": 3246.62,
+   "y": 993.96
+  },
+  {
+   "name": "Pho Khanh Express",
+   "kind": "food",
+   "x": 16968.65,
+   "y": 2938.76
+  },
+  {
+   "name": "Pidgin",
+   "kind": "food",
+   "x": 4512.19,
+   "y": 2359.81
+  },
+  {
+   "name": "Pizza Coming Soon",
+   "kind": "food",
+   "x": 6926.6,
+   "y": 3522.7
+  },
+  {
+   "name": "Pizzeria Ludica",
+   "kind": "food",
+   "x": 1976.04,
+   "y": 3970.03
+  },
+  {
+   "name": "Poke N Chat",
+   "kind": "food",
+   "x": 1643.47,
+   "y": 225.94
+  },
+  {
+   "name": "Prado",
+   "kind": "food",
+   "x": 2659.02,
+   "y": 2314.03
+  },
+  {
+   "name": "Prime Time Chicken and Chinese Food",
+   "kind": "food",
+   "x": 7329.53,
+   "y": 3247.07
+  },
+  {
+   "name": "Propaganda Coffee",
+   "kind": "food",
+   "x": 7535.81,
+   "y": 3565.45
+  },
+  {
+   "name": "Prototype Coffee",
+   "kind": "food",
+   "x": 15532.69,
+   "y": 2843.74
+  },
+  {
+   "name": "RedBeef Noodle Kitchen",
+   "kind": "food",
+   "x": 7273,
+   "y": 4369.27
+  },
+  {
+   "name": "Revolver",
+   "kind": "food",
+   "x": 1476.11,
+   "y": 1089.96
+  },
+  {
+   "name": "Robba da Matti",
+   "kind": "food",
+   "x": 4828.8,
+   "y": 1089.96
+  },
+  {
+   "name": "Rogers Studio Lounge",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 6017.69
+  },
+  {
+   "name": "Ryo",
+   "kind": "food",
+   "x": 3158.03,
+   "y": 4022.21
+  },
+  {
+   "name": "S2 Cafe House",
+   "kind": "food",
+   "x": 15437.88,
+   "y": 3247.07
+  },
+  {
+   "name": "Saan Saan Cafe and Restaurant",
+   "kind": "food",
+   "x": 7038.6,
+   "y": 1589.83
+  },
+  {
+   "name": "Sabina Mexican Food",
+   "kind": "food",
+   "x": 3249.12,
+   "y": 2233.88
+  },
+  {
+   "name": "Salad Loop",
+   "kind": "food",
+   "x": 16.15,
+   "y": 31.53
+  },
+  {
+   "name": "Santo Taco",
+   "kind": "food",
+   "x": 2487.84,
+   "y": 2275.83
+  },
+  {
+   "name": "Saunter",
+   "kind": "food",
+   "x": 409.08,
+   "y": 1767.58
+  },
+  {
+   "name": "Skewers Souvlaki Pita Bar",
+   "kind": "food",
+   "x": 4920.35,
+   "y": 1089.96
+  },
+  {
+   "name": "Social Crust Cafe & Catering",
+   "kind": "food",
+   "x": 366.03,
+   "y": 1721.1
+  },
+  {
+   "name": "St. Lawrence Restaurant",
+   "kind": "food",
+   "x": 8193.35,
+   "y": 1089.96
+  },
+  {
+   "name": "Stackhouse Steak Sandwiches",
+   "kind": "food",
+   "x": 2599.6,
+   "y": 2606.77
+  },
+  {
+   "name": "Steamers",
+   "kind": "food",
+   "x": 1477.38,
+   "y": 6123.94
+  },
+  {
+   "name": "Stega Eatery",
+   "kind": "food",
+   "x": 1608.67,
+   "y": 676.91
+  },
+  {
+   "name": "Straight Outta Brooklyn NYC Pizza",
+   "kind": "food",
+   "x": 7259.12,
+   "y": 5176.11
+  },
+  {
+   "name": "Straight Outta Brooklyn Pizza",
+   "kind": "food",
+   "x": 2880.06,
+   "y": 547.69
+  },
+  {
+   "name": "Subway",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 4663.33
+  },
+  {
+   "name": "Subway",
+   "kind": "food",
+   "x": 2041.92,
+   "y": 2000.29
+  },
+  {
+   "name": "Super Save Pizza",
+   "kind": "food",
+   "x": 3329.4,
+   "y": 2256.41
+  },
+  {
+   "name": "Sushi Den",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 4400.26
+  },
+  {
+   "name": "Taco Time",
+   "kind": "food",
+   "x": 3091.63,
+   "y": 4071.55
+  },
+  {
+   "name": "Taishoken",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 3306.74
+  },
+  {
+   "name": "Takenaka",
+   "kind": "food",
+   "x": 21223.92,
+   "y": 5357.7
+  },
+  {
+   "name": "Takenaka Uni Bar",
+   "kind": "food",
+   "x": 5207.33,
+   "y": 1089.96
+  },
+  {
+   "name": "Takeout Shack",
+   "kind": "food",
+   "x": 1639.34,
+   "y": 1323.1
+  },
+  {
+   "name": "TAKO",
+   "kind": "food",
+   "x": 2188.42,
+   "y": 4988.56
+  },
+  {
+   "name": "Tashkent",
+   "kind": "food",
+   "x": 3234.83,
+   "y": 3925.14
+  },
+  {
+   "name": "Tasty Market and Cafe",
+   "kind": "food",
+   "x": 8471.27,
+   "y": 5204.52
+  },
+  {
+   "name": "Tatos Kitchen",
+   "kind": "food",
+   "x": 7663.26,
+   "y": 4634.38
+  },
+  {
+   "name": "Tekkaba",
+   "kind": "food",
+   "x": 5378.87,
+   "y": 2000.29
+  },
+  {
+   "name": "Tequila Lounge",
+   "kind": "food",
+   "x": 2100.59,
+   "y": 1268.51
+  },
+  {
+   "name": "The Birds & The Beets",
+   "kind": "food",
+   "x": 5322.46,
+   "y": 993.96
+  },
+  {
+   "name": "The Boss Bakery & Restaurant",
+   "kind": "food",
+   "x": 7280.67,
+   "y": 4167.73
+  },
+  {
+   "name": "The Greek Gastown",
+   "kind": "food",
+   "x": 4379.4,
+   "y": 1286.77
+  },
+  {
+   "name": "The Hestia Hearth Cafe",
+   "kind": "food",
+   "x": 2663.73,
+   "y": 4538.38
+  },
+  {
+   "name": "The MacKenzie Room",
+   "kind": "food",
+   "x": 9924.71,
+   "y": 1089.96
+  },
+  {
+   "name": "The Old Spaghetti Factory",
+   "kind": "food",
+   "x": 3852.75,
+   "y": 598.9
+  },
+  {
+   "name": "The Ramen Butcher",
+   "kind": "food",
+   "x": 7705.38,
+   "y": 5178.87
+  },
+  {
+   "name": "The Uncommon Cafe",
+   "kind": "food",
+   "x": 10737.52,
+   "y": 1089.96
+  },
+  {
+   "name": "Tim Hortons",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 3143.59
+  },
+  {
+   "name": "Tim Hortons",
+   "kind": "food",
+   "x": 6558.59,
+   "y": 10185.44
+  },
+  {
+   "name": "Tim Hortons",
+   "kind": "food",
+   "x": 7356.02,
+   "y": 4634.38
+  },
+  {
+   "name": "Tim Hortons",
+   "kind": "food",
+   "x": 1206.78,
+   "y": 4282.44
+  },
+  {
+   "name": "Tim Hortons",
+   "kind": "food",
+   "x": 8375.27,
+   "y": 11002.6
+  },
+  {
+   "name": "Timbertrain Coffee Roasters",
+   "kind": "food",
+   "x": 1454.5,
+   "y": 529.44
+  },
+  {
+   "name": "Tina",
+   "kind": "food",
+   "x": 3124.8,
+   "y": 4047.33
+  },
+  {
+   "name": "Tokyo In April",
+   "kind": "food",
+   "x": 2669.54,
+   "y": 3666.17
+  },
+  {
+   "name": "Torimaru",
+   "kind": "food",
+   "x": 3018.9,
+   "y": 4110.2
+  },
+  {
+   "name": "Trees Organic Coffee",
+   "kind": "food",
+   "x": 18706.4,
+   "y": 7295.47
+  },
+  {
+   "name": "Triple O's",
+   "kind": "food",
+   "x": 1900.17,
+   "y": 5608.84
+  },
+  {
+   "name": "Triple Os",
+   "kind": "food",
+   "x": 1895.35,
+   "y": 6211.03
+  },
+  {
+   "name": "Tsuki Sushi Bar",
+   "kind": "food",
+   "x": 2391.84,
+   "y": 3209.76
+  },
+  {
+   "name": "Tuc Craft Kitchen",
+   "kind": "food",
+   "x": 3437.45,
+   "y": 1622.69
+  },
+  {
+   "name": "Twisted Fork",
+   "kind": "food",
+   "x": 4378.01,
+   "y": 1089.96
+  },
+  {
+   "name": "Uchu Cevicheria & Raw Bar",
+   "kind": "food",
+   "x": 6384.9,
+   "y": 3748.9
+  },
+  {
+   "name": "Uncle Fatih's Pizza",
+   "kind": "food",
+   "x": 2657.69,
+   "y": 4634.38
+  },
+  {
+   "name": "Virtuous Pie",
+   "kind": "food",
+   "x": 6926.6,
+   "y": 4275.4
+  },
+  {
+   "name": "Waffleland Café",
+   "kind": "food",
+   "x": 3910.66,
+   "y": 823.77
+  },
+  {
+   "name": "Water Street Cafe",
+   "kind": "food",
+   "x": 1724.16,
+   "y": 237.42
+  },
+  {
+   "name": "Waves Coffee House",
+   "kind": "food",
+   "x": 46.42,
+   "y": 582.78
+  },
+  {
+   "name": "World Wrap Place",
+   "kind": "food",
+   "x": 3557.12,
+   "y": 732.31
+  },
+  {
+   "name": "Yuan Coffee",
+   "kind": "food",
+   "x": 20392.45,
+   "y": 4092.57
+  },
+  {
+   "name": "Zenya",
+   "kind": "food",
+   "x": 3212.98,
+   "y": 3960.23
+  },
+  {
+   "name": "Zoomak Korean Tavern",
+   "kind": "food",
+   "x": 5283.08,
+   "y": 993.96
+  },
+  {
+   "name": "CareRx",
+   "kind": "pharmacy",
+   "x": 14242.52,
+   "y": 3164.96
+  },
+  {
+   "name": "Corning Drugs",
+   "kind": "pharmacy",
+   "x": 6926.6,
+   "y": 3978.67
+  },
+  {
+   "name": "Corning Drugs",
+   "kind": "pharmacy",
+   "x": 7855.72,
+   "y": 5357.7
+  },
+  {
+   "name": "Costco Pharmacy",
+   "kind": "pharmacy",
+   "x": 1457.87,
+   "y": 5130.25
+  },
+  {
+   "name": "Eastside Pharmacy Ltd.",
+   "kind": "pharmacy",
+   "x": 9508.06,
+   "y": 3017.48
+  },
+  {
+   "name": "Garlane Pharmacy",
+   "kind": "pharmacy",
+   "x": 7657.98,
+   "y": 3003.59
+  },
+  {
+   "name": "IIDA Pharmacy",
+   "kind": "pharmacy",
+   "x": 6777.48,
+   "y": 8955.74
+  },
+  {
+   "name": "London Drugs",
+   "kind": "pharmacy",
+   "x": 3570.6,
+   "y": 11823.34
+  },
+  {
+   "name": "Low Cost Western Pharmacy",
+   "kind": "pharmacy",
+   "x": 6926.6,
+   "y": 4137.1
+  },
+  {
+   "name": "Omnicare Pharmacy Ltd",
+   "kind": "pharmacy",
+   "x": 4608.19,
+   "y": 1720.74
+  },
+  {
+   "name": "Owl Drugs",
+   "kind": "pharmacy",
+   "x": 7038.6,
+   "y": 2659.48
+  },
+  {
+   "name": "Pharmatrust Pharmacy",
+   "kind": "pharmacy",
+   "x": 6474.07,
+   "y": 4538.38
+  },
+  {
+   "name": "Rexall",
+   "kind": "pharmacy",
+   "x": 3012.45,
+   "y": 4151.17
+  },
+  {
+   "name": "Sam's Pharmacy",
+   "kind": "pharmacy",
+   "x": 6983.71,
+   "y": 3343.07
+  },
+  {
+   "name": "SRx Pharmacy",
+   "kind": "pharmacy",
+   "x": 7038.6,
+   "y": 1528.65
+  },
+  {
+   "name": "Stepping Stone Pharmacy",
+   "kind": "pharmacy",
+   "x": 7038.6,
+   "y": 4032.63
+  },
+  {
+   "name": "Wellness Pharmacy",
+   "kind": "pharmacy",
+   "x": 2775.03,
+   "y": 2606.77
+  },
+  {
+   "name": "yYoung Medicine Mart",
+   "kind": "pharmacy",
+   "x": 6410.75,
+   "y": 12930.13
+  },
+  {
+   "name": "#NFSGASTOWN",
+   "kind": "place",
+   "x": 658.18,
+   "y": 21.2
+  },
+  {
+   "name": "157 Moments",
+   "kind": "place",
+   "x": 1734.85,
+   "y": 1800.36
+  },
+  {
+   "name": "1889 Trading Co.",
+   "kind": "place",
+   "x": 5177.06,
+   "y": 3491.8
+  },
+  {
+   "name": "3DSMITH Studios Inc.",
+   "kind": "place",
+   "x": 14603.86,
+   "y": 1246.78
+  },
+  {
+   "name": "531 Beatty Entrance Bike Parking",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 3515.49
+  },
+  {
+   "name": "Aarm Dental Group on Beatty",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 3339.6
+  },
+  {
+   "name": "Abbott & Cordova",
+   "kind": "place",
+   "x": 2901.67,
+   "y": 1619.39
+  },
+  {
+   "name": "Abbott Coin Laundry & Dry Cleaning",
+   "kind": "place",
+   "x": 2823.83,
+   "y": 2440.49
+  },
+  {
+   "name": "Abbott St (SB) at West Pender St",
+   "kind": "place",
+   "x": 2487.84,
+   "y": 3375.31
+  },
+  {
+   "name": "Aboriginal Front Door Society",
+   "kind": "place",
+   "x": 7340.91,
+   "y": 2606.77
+  },
+  {
+   "name": "Academie Duello",
+   "kind": "place",
+   "x": 344.19,
+   "y": 993.96
+  },
+  {
+   "name": "Aesop",
+   "kind": "place",
+   "x": 4248.82,
+   "y": 728.92
+  },
+  {
+   "name": "Agro Coffee",
+   "kind": "place",
+   "x": 21148.63,
+   "y": 993.96
+  },
+  {
+   "name": "Ai & Om Knives",
+   "kind": "place",
+   "x": 6266.74,
+   "y": 3540.15
+  },
+  {
+   "name": "Akashic Records",
+   "kind": "place",
+   "x": 7402.02,
+   "y": 3343.07
+  },
+  {
+   "name": "Alexander & Dunlevy",
+   "kind": "place",
+   "x": 9848.26,
+   "y": 393.89
+  },
+  {
+   "name": "Alexander & Main",
+   "kind": "place",
+   "x": 7038.6,
+   "y": 310
+  },
+  {
+   "name": "Alexander & Railway",
+   "kind": "place",
+   "x": 12131.04,
+   "y": 452.14
+  },
+  {
+   "name": "Allegra.ca",
+   "kind": "place",
+   "x": 19097.48,
+   "y": 6991.61
+  },
+  {
+   "name": "Amandas",
+   "kind": "place",
+   "x": 2896.5,
+   "y": 3675.52
+  },
+  {
+   "name": "Ammolite & Jade",
+   "kind": "place",
+   "x": 1697.26,
+   "y": 3.21
+  },
+  {
+   "name": "Angel Vancouver",
+   "kind": "place",
+   "x": 4608.19,
+   "y": 1187.29
+  },
+  {
+   "name": "Antique Market",
+   "kind": "place",
+   "x": 20597.57,
+   "y": 2096.29
+  },
+  {
+   "name": "Antiques Direct",
+   "kind": "place",
+   "x": 20594.61,
+   "y": 2288.12
+  },
+  {
+   "name": "AOI Beauty Studio & Esthetics",
+   "kind": "place",
+   "x": 1881.24,
+   "y": 3247.07
+  },
+  {
+   "name": "Aquilini Centre West",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 5936.29
+  },
+  {
+   "name": "Arcane Body Arts",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 168.05
+  },
+  {
+   "name": "Arteminisia",
+   "kind": "place",
+   "x": 924.82,
+   "y": 280.53
+  },
+  {
+   "name": "Artistic Gems & Rocks",
+   "kind": "place",
+   "x": 5870.44,
+   "y": 3530.27
+  },
+  {
+   "name": "Atelier Munro",
+   "kind": "place",
+   "x": 4608.19,
+   "y": 1433.8
+  },
+  {
+   "name": "Atex Designer Fabrics",
+   "kind": "place",
+   "x": 256.01,
+   "y": 793.22
+  },
+  {
+   "name": "Aurora Biomed",
+   "kind": "place",
+   "x": 17298.03,
+   "y": 3719.16
+  },
+  {
+   "name": "Australian Boot Company",
+   "kind": "place",
+   "x": 2487.84,
+   "y": 250.96
+  },
+  {
+   "name": "Avenue Road",
+   "kind": "place",
+   "x": 573.01,
+   "y": 2000.29
+  },
+  {
+   "name": "B3 Collective Commissary",
+   "kind": "place",
+   "x": 19247.59,
+   "y": 2718.77
+  },
+  {
+   "name": "Baldylox Vintage",
+   "kind": "place",
+   "x": 5322.99,
+   "y": 3504.44
+  },
+  {
+   "name": "Bamboo Village",
+   "kind": "place",
+   "x": 6345.16,
+   "y": 3537.3
+  },
+  {
+   "name": "Barefoot Oasis",
+   "kind": "place",
+   "x": 2072.71,
+   "y": 4352.26
+  },
+  {
+   "name": "Bayley Salon",
+   "kind": "place",
+   "x": 4303.19,
+   "y": 3343.07
+  },
+  {
+   "name": "BC - Vancouver Court Adult Probation",
+   "kind": "place",
+   "x": 8068.97,
+   "y": 1796.08
+  },
+  {
+   "name": "BC Marijuana Party Bookstore",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 1386.78
+  },
+  {
+   "name": "BC Place Stadium East/West",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 6829.88
+  },
+  {
+   "name": "Beat Street Records",
+   "kind": "place",
+   "x": 321.42,
+   "y": 524.54
+  },
+  {
+   "name": "Beauty Coworking Academy",
+   "kind": "place",
+   "x": 2969.41,
+   "y": 3743.29
+  },
+  {
+   "name": "Beauty Green",
+   "kind": "place",
+   "x": 2984.57,
+   "y": 3617.01
+  },
+  {
+   "name": "Ben Auto Body Ltd",
+   "kind": "place",
+   "x": 20378.51,
+   "y": 3900.47
+  },
+  {
+   "name": "Benny's Market",
+   "kind": "place",
+   "x": 11712.82,
+   "y": 6309.44
+  },
+  {
+   "name": "Big Joy",
+   "kind": "place",
+   "x": 15369.92,
+   "y": 2718.77
+  },
+  {
+   "name": "Bitcoin ATM Localcoin",
+   "kind": "place",
+   "x": 2885.76,
+   "y": 1228.26
+  },
+  {
+   "name": "Bitcoin ATM Localcoin",
+   "kind": "place",
+   "x": 11247.86,
+   "y": 2718.77
+  },
+  {
+   "name": "Biz Net Canada",
+   "kind": "place",
+   "x": 3083.62,
+   "y": 3682.91
+  },
+  {
+   "name": "Blim",
+   "kind": "place",
+   "x": 5981.69,
+   "y": 3529.56
+  },
+  {
+   "name": "Bling Nail Studio",
+   "kind": "place",
+   "x": 2748.89,
+   "y": 4538.38
+  },
+  {
+   "name": "Block",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 521.96
+  },
+  {
+   "name": "BMO",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 4593.69
+  },
+  {
+   "name": "Bob The Salon",
+   "kind": "place",
+   "x": 2281.84,
+   "y": 2718.77
+  },
+  {
+   "name": "Body Nutrition",
+   "kind": "place",
+   "x": 3106.1,
+   "y": 3628.14
+  },
+  {
+   "name": "Bossa nova",
+   "kind": "place",
+   "x": 2877.33,
+   "y": 3767.69
+  },
+  {
+   "name": "Brush Salon",
+   "kind": "place",
+   "x": 3399.4,
+   "y": 1575.49
+  },
+  {
+   "name": "Burrard Autostrasse Collision",
+   "kind": "place",
+   "x": 20998.06,
+   "y": 6247.63
+  },
+  {
+   "name": "Business Depot",
+   "kind": "place",
+   "x": 2995.26,
+   "y": 3779.27
+  },
+  {
+   "name": "Ca Wah Herbal Medicine",
+   "kind": "place",
+   "x": 8375.27,
+   "y": 3795.39
+  },
+  {
+   "name": "Cadeaux Bakery",
+   "kind": "place",
+   "x": 6689.18,
+   "y": 1245.8
+  },
+  {
+   "name": "Café Kitsuné",
+   "kind": "place",
+   "x": 2256.68,
+   "y": 165.64
+  },
+  {
+   "name": "Cambie Smoke & Vape Shop",
+   "kind": "place",
+   "x": 1665.37,
+   "y": 514.65
+  },
+  {
+   "name": "Cambie St (SB) at West Hastings St",
+   "kind": "place",
+   "x": 1268.54,
+   "y": 2000.29
+  },
+  {
+   "name": "Campbell & Hastings",
+   "kind": "place",
+   "x": 15848.9,
+   "y": 3434.53
+  },
+  {
+   "name": "Canada House West",
+   "kind": "place",
+   "x": 1711.09,
+   "y": 11198.17
+  },
+  {
+   "name": "Canadian Souvenirs",
+   "kind": "place",
+   "x": 2079.68,
+   "y": 119.51
+  },
+  {
+   "name": "Canucks Team Store",
+   "kind": "place",
+   "x": 2213.35,
+   "y": 6288.51
+  },
+  {
+   "name": "Carley Quality Meat Ltd.",
+   "kind": "place",
+   "x": 8197.53,
+   "y": 5200.69
+  },
+  {
+   "name": "Carnegie Library",
+   "kind": "place",
+   "x": 7038.6,
+   "y": 2987.74
+  },
+  {
+   "name": "Carnegie Library",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 3015.88
+  },
+  {
+   "name": "Carrall & Hastings",
+   "kind": "place",
+   "x": 4512.19,
+   "y": 3081.07
+  },
+  {
+   "name": "Carrall & Seawall",
+   "kind": "place",
+   "x": 3157.51,
+   "y": 7311.41
+  },
+  {
+   "name": "Carriage House Interiors",
+   "kind": "place",
+   "x": 5778.6,
+   "y": 3725.3
+  },
+  {
+   "name": "Casa de Nata Portuguese Custard Tarts",
+   "kind": "place",
+   "x": 2636.19,
+   "y": 2402.29
+  },
+  {
+   "name": "Casa Hair Studio",
+   "kind": "place",
+   "x": 4818.75,
+   "y": 2000.29
+  },
+  {
+   "name": "Cavalier",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 1435.32
+  },
+  {
+   "name": "CCHQ Vapour Lounge",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 1318.74
+  },
+  {
+   "name": "Cell Universe - The Mobile Store",
+   "kind": "place",
+   "x": 6985.86,
+   "y": 3247.07
+  },
+  {
+   "name": "CFRO-FM",
+   "kind": "place",
+   "x": 5796.9,
+   "y": 2404.6
+  },
+  {
+   "name": "Chatr",
+   "kind": "place",
+   "x": 3009.32,
+   "y": 3863.78
+  },
+  {
+   "name": "chenko studios",
+   "kind": "place",
+   "x": 5499.74,
+   "y": 1693.76
+  },
+  {
+   "name": "Cheung Sing Herbal and Birds Nest Company",
+   "kind": "place",
+   "x": 7278.64,
+   "y": 4229.54
+  },
+  {
+   "name": "Chevron",
+   "kind": "place",
+   "x": 19404.67,
+   "y": 3120.52
+  },
+  {
+   "name": "Chi Shing Trading Co Ltd",
+   "kind": "place",
+   "x": 8375.27,
+   "y": 5985.36
+  },
+  {
+   "name": "China Housewares Discount Centre",
+   "kind": "place",
+   "x": 8135.78,
+   "y": 5453.7
+  },
+  {
+   "name": "Chinatown",
+   "kind": "place",
+   "x": 7328.65,
+   "y": 3247.07
+  },
+  {
+   "name": "Chinatown Gift Shop",
+   "kind": "place",
+   "x": 7285.32,
+   "y": 4057.75
+  },
+  {
+   "name": "Chinatown Medical Group",
+   "kind": "place",
+   "x": 7716.82,
+   "y": 3005.37
+  },
+  {
+   "name": "Chinatown Peace Church",
+   "kind": "place",
+   "x": 9508.06,
+   "y": 3601.16
+  },
+  {
+   "name": "Chinatown Vintage Community Thrift Shop",
+   "kind": "place",
+   "x": 6302.76,
+   "y": 3541.22
+  },
+  {
+   "name": "Chinese Herbs Enterprises Ltd",
+   "kind": "place",
+   "x": 7775.67,
+   "y": 3007.06
+  },
+  {
+   "name": "Chocolats Favoris",
+   "kind": "place",
+   "x": 4130.13,
+   "y": 993.96
+  },
+  {
+   "name": "Christ Church of China",
+   "kind": "place",
+   "x": 8811.91,
+   "y": 3942.42
+  },
+  {
+   "name": "Chung Shan Trading Company",
+   "kind": "place",
+   "x": 8375.27,
+   "y": 3411.91
+  },
+  {
+   "name": "Chura",
+   "kind": "place",
+   "x": 144.07,
+   "y": 1799.29
+  },
+  {
+   "name": "CIBC",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 3811.24
+  },
+  {
+   "name": "Cigar Connoisseurs",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 71.69
+  },
+  {
+   "name": "CN New Westminster Subdivision",
+   "kind": "place",
+   "x": 13702.63,
+   "y": 10699.19
+  },
+  {
+   "name": "Coalition Skin",
+   "kind": "place",
+   "x": 355.64,
+   "y": 1351.78
+  },
+  {
+   "name": "Coffee Central Roasting",
+   "kind": "place",
+   "x": 20507.47,
+   "y": 4100.41
+  },
+  {
+   "name": "Colour Box",
+   "kind": "place",
+   "x": 1537.68,
+   "y": 603.53
+  },
+  {
+   "name": "Community Policing Centre",
+   "kind": "place",
+   "x": 2700.09,
+   "y": 2096.29
+  },
+  {
+   "name": "Community Thrift & Vintage",
+   "kind": "place",
+   "x": 4347.57,
+   "y": 2000.29
+  },
+  {
+   "name": "Community Thrift and Vintage - Unisex Shoppe",
+   "kind": "place",
+   "x": 3976.25,
+   "y": 2435.06
+  },
+  {
+   "name": "Community Transitional Care Team",
+   "kind": "place",
+   "x": 4512.19,
+   "y": 2890.05
+  },
+  {
+   "name": "Container Brewing Ltd.",
+   "kind": "place",
+   "x": 19321.25,
+   "y": 2096.29
+  },
+  {
+   "name": "Continental Herbal Co. Ltd.",
+   "kind": "place",
+   "x": 8215.19,
+   "y": 3792.9
+  },
+  {
+   "name": "Cordova & Columbia",
+   "kind": "place",
+   "x": 5859.98,
+   "y": 2000.29
+  },
+  {
+   "name": "COS",
+   "kind": "place",
+   "x": 4052.52,
+   "y": 993.96
+  },
+  {
+   "name": "CosmoProf",
+   "kind": "place",
+   "x": 462.41,
+   "y": 1826.98
+  },
+  {
+   "name": "Costco",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 5096.67
+  },
+  {
+   "name": "Costco Tire Centre",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 4809.29
+  },
+  {
+   "name": "Crosstown Dental",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 4715.25
+  },
+  {
+   "name": "CuE Hair Salon",
+   "kind": "place",
+   "x": 2138.12,
+   "y": 3951.24
+  },
+  {
+   "name": "Cute City Sales",
+   "kind": "place",
+   "x": 8037.95,
+   "y": 4634.38
+  },
+  {
+   "name": "Dad's Printing",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 1054.69
+  },
+  {
+   "name": "Daytona Motorsports",
+   "kind": "place",
+   "x": 14593.52,
+   "y": 2000.29
+  },
+  {
+   "name": "Deakin Industries",
+   "kind": "place",
+   "x": 21298.91,
+   "y": 993.96
+  },
+  {
+   "name": "DecoAmi Interiors",
+   "kind": "place",
+   "x": 6590.72,
+   "y": 3543.45
+  },
+  {
+   "name": "Decolonial Clothing",
+   "kind": "place",
+   "x": 8375.27,
+   "y": 5198.91
+  },
+  {
+   "name": "Diamond Deals Jewellery",
+   "kind": "place",
+   "x": 1553.95,
+   "y": 993.96
+  },
+  {
+   "name": "Diaz Combat Sports",
+   "kind": "place",
+   "x": 8153.5,
+   "y": 3794.85
+  },
+  {
+   "name": "Dick & Roger's Sound Studio",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 476.36
+  },
+  {
+   "name": "Dollar Meat Store",
+   "kind": "place",
+   "x": 8080.07,
+   "y": 3795.57
+  },
+  {
+   "name": "Dr Serge Agafontsev",
+   "kind": "place",
+   "x": 3102.09,
+   "y": 4538.38
+  },
+  {
+   "name": "Dr. Patk's Hair Studio",
+   "kind": "place",
+   "x": 2188.31,
+   "y": 4327.32
+  },
+  {
+   "name": "Dr. Y. M. Lam",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 3972.97
+  },
+  {
+   "name": "Dr.Simon Ko",
+   "kind": "place",
+   "x": 6054.88,
+   "y": 4634.38
+  },
+  {
+   "name": "Dress Mi",
+   "kind": "place",
+   "x": 2921.19,
+   "y": 3675.79
+  },
+  {
+   "name": "Drinking fountain station",
+   "kind": "place",
+   "x": 4381.55,
+   "y": 993.96
+  },
+  {
+   "name": "DRMERS CLUB",
+   "kind": "place",
+   "x": 4055.6,
+   "y": 666.05
+  },
+  {
+   "name": "Dunsmuir & Beatty",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 4265.6
+  },
+  {
+   "name": "Durant Sessions",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 509.04
+  },
+  {
+   "name": "Dutil Denim",
+   "kind": "place",
+   "x": 1564.52,
+   "y": 626.42
+  },
+  {
+   "name": "E & E Flowers + Gifts",
+   "kind": "place",
+   "x": 3311.68,
+   "y": 3631.88
+  },
+  {
+   "name": "Eagle Souvenir & Gift",
+   "kind": "place",
+   "x": 4965.08,
+   "y": 3491.08
+  },
+  {
+   "name": "East Georgia Dental",
+   "kind": "place",
+   "x": 7897.14,
+   "y": 5453.7
+  },
+  {
+   "name": "Eastend Grocers/Deli",
+   "kind": "place",
+   "x": 6618.78,
+   "y": 2933.5
+  },
+  {
+   "name": "Eastside Boxing Club",
+   "kind": "place",
+   "x": 7742.44,
+   "y": 4634.38
+  },
+  {
+   "name": "Elemental",
+   "kind": "place",
+   "x": 14670.09,
+   "y": 1263.79
+  },
+  {
+   "name": "Elite Vancouver Motors",
+   "kind": "place",
+   "x": 18656.33,
+   "y": 2882.12
+  },
+  {
+   "name": "Erin Templeton",
+   "kind": "place",
+   "x": 4315.1,
+   "y": 3670.53
+  },
+  {
+   "name": "Essi's",
+   "kind": "place",
+   "x": 117.05,
+   "y": 1775.15
+  },
+  {
+   "name": "Evergreen Taoist Church Of Canada",
+   "kind": "place",
+   "x": 7618.3,
+   "y": 4352.26
+  },
+  {
+   "name": "Expo & Carrall",
+   "kind": "place",
+   "x": 3659.3,
+   "y": 5745.8
+  },
+  {
+   "name": "F as in Frank Vintage Clothing",
+   "kind": "place",
+   "x": 1543.32,
+   "y": 993.96
+  },
+  {
+   "name": "Fabrictime Solutions",
+   "kind": "place",
+   "x": 20747.28,
+   "y": 2096.29
+  },
+  {
+   "name": "FactorE Motors",
+   "kind": "place",
+   "x": 19707.15,
+   "y": 4363.48
+  },
+  {
+   "name": "Fancy Gift",
+   "kind": "place",
+   "x": 3017.68,
+   "y": 3975.73
+  },
+  {
+   "name": "Far Out Vintage",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 1861
+  },
+  {
+   "name": "Fastcell",
+   "kind": "place",
+   "x": 3214.32,
+   "y": 3669.73
+  },
+  {
+   "name": "Fido",
+   "kind": "place",
+   "x": 2986.49,
+   "y": 4007.52
+  },
+  {
+   "name": "Filmgear Canada",
+   "kind": "place",
+   "x": 16573.75,
+   "y": 2096.29
+  },
+  {
+   "name": "Filson",
+   "kind": "place",
+   "x": 4010.99,
+   "y": 652.69
+  },
+  {
+   "name": "Fine Edge Beauty & Barber Supply",
+   "kind": "place",
+   "x": 7848.34,
+   "y": 4634.38
+  },
+  {
+   "name": "Fish Market Studio",
+   "kind": "place",
+   "x": 4608.19,
+   "y": 3481.91
+  },
+  {
+   "name": "Flatspot Longboard Shop",
+   "kind": "place",
+   "x": 5880.49,
+   "y": 3728.51
+  },
+  {
+   "name": "FLO",
+   "kind": "place",
+   "x": 2391.84,
+   "y": 467.1
+  },
+  {
+   "name": "Floba Flower Boutique",
+   "kind": "place",
+   "x": 1013.7,
+   "y": 360.85
+  },
+  {
+   "name": "Foo Dog Tattoos",
+   "kind": "place",
+   "x": 3471.55,
+   "y": 2296.4
+  },
+  {
+   "name": "Foo Hung Curios",
+   "kind": "place",
+   "x": 6466.46,
+   "y": 3741.87
+  },
+  {
+   "name": "Footbridge",
+   "kind": "place",
+   "x": 1799.85,
+   "y": 3991.4
+  },
+  {
+   "name": "Forastera Vintage",
+   "kind": "place",
+   "x": 12847.52,
+   "y": 3105.83
+  },
+  {
+   "name": "Forum Home Appliances",
+   "kind": "place",
+   "x": 7796.35,
+   "y": 3575.69
+  },
+  {
+   "name": "Frank and Oak",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 748.43
+  },
+  {
+   "name": "Freedom Mobile",
+   "kind": "place",
+   "x": 2910.15,
+   "y": 3963.35
+  },
+  {
+   "name": "From Another Vancouver",
+   "kind": "place",
+   "x": 4608.19,
+   "y": 1297.81
+  },
+  {
+   "name": "Fuling Gifts & Houseware",
+   "kind": "place",
+   "x": 5921.68,
+   "y": 3531.6
+  },
+  {
+   "name": "FvH Stamps",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 543.33
+  },
+  {
+   "name": "FYidoctors",
+   "kind": "place",
+   "x": 2233.04,
+   "y": 4021.06
+  },
+  {
+   "name": "Ga Cheong Herbal Medicine Co Ltd",
+   "kind": "place",
+   "x": 8375.27,
+   "y": 3976.35
+  },
+  {
+   "name": "Galaxy",
+   "kind": "place",
+   "x": 2945.01,
+   "y": 3508.27
+  },
+  {
+   "name": "Garlock Seafoods",
+   "kind": "place",
+   "x": 8194.1,
+   "y": 5453.7
+  },
+  {
+   "name": "Gastown Massage Therapy",
+   "kind": "place",
+   "x": 1476.69,
+   "y": 3919.62
+  },
+  {
+   "name": "Gastown Printers",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 646.81
+  },
+  {
+   "name": "Gastown Steam Clock",
+   "kind": "place",
+   "x": 1806.65,
+   "y": 103.22
+  },
+  {
+   "name": "Gastown Tattoo",
+   "kind": "place",
+   "x": 2866,
+   "y": 1258.63
+  },
+  {
+   "name": "Gens Interiors",
+   "kind": "place",
+   "x": 5532.93,
+   "y": 3343.07
+  },
+  {
+   "name": "Gentle Dental",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 2656.45
+  },
+  {
+   "name": "Gentle Dental",
+   "kind": "place",
+   "x": 12035.04,
+   "y": 3102
+  },
+  {
+   "name": "Georgia & Main",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 5325.82
+  },
+  {
+   "name": "Glen & Union",
+   "kind": "place",
+   "x": 17836.89,
+   "y": 6227.6
+  },
+  {
+   "name": "Glory Link",
+   "kind": "place",
+   "x": 2810.47,
+   "y": 3343.07
+  },
+  {
+   "name": "Glossalon",
+   "kind": "place",
+   "x": 8600.39,
+   "y": 3343.07
+  },
+  {
+   "name": "GMLK Gift Shop",
+   "kind": "place",
+   "x": 7278.17,
+   "y": 4293.48
+  },
+  {
+   "name": "Good Day Studio",
+   "kind": "place",
+   "x": 8471.27,
+   "y": 5557.54
+  },
+  {
+   "name": "Good Luck Entertainment Centre",
+   "kind": "place",
+   "x": 6170.19,
+   "y": 3533.21
+  },
+  {
+   "name": "Gore Street Vintage",
+   "kind": "place",
+   "x": 8563.04,
+   "y": 5453.7
+  },
+  {
+   "name": "gravitypope",
+   "kind": "place",
+   "x": 3561.48,
+   "y": 525.61
+  },
+  {
+   "name": "Guillevin",
+   "kind": "place",
+   "x": 16997.82,
+   "y": 4997.56
+  },
+  {
+   "name": "Gum Wing Trading Ltd",
+   "kind": "place",
+   "x": 5022.42,
+   "y": 3492.51
+  },
+  {
+   "name": "Hang Chang Herbal Medicine",
+   "kind": "place",
+   "x": 8375.27,
+   "y": 3592.96
+  },
+  {
+   "name": "Hang Fung Herbal Products Inc",
+   "kind": "place",
+   "x": 8471.27,
+   "y": 4290.27
+  },
+  {
+   "name": "Hang Loong Herbal Products",
+   "kind": "place",
+   "x": 7747.44,
+   "y": 3789.78
+  },
+  {
+   "name": "Harbour West Interceptor (Gravity Section)",
+   "kind": "place",
+   "x": 19404.67,
+   "y": 815.66
+  },
+  {
+   "name": "Hawks & Union",
+   "kind": "place",
+   "x": 14338.52,
+   "y": 6433.23
+  },
+  {
+   "name": "HC Express Hair Studio",
+   "kind": "place",
+   "x": 2095.94,
+   "y": 3959.43
+  },
+  {
+   "name": "Hifi Centre",
+   "kind": "place",
+   "x": 4329.33,
+   "y": 3034.67
+  },
+  {
+   "name": "High Pony Salon",
+   "kind": "place",
+   "x": 5270.3,
+   "y": 3503.37
+  },
+  {
+   "name": "Hoduya",
+   "kind": "place",
+   "x": 2893.6,
+   "y": 4538.38
+  },
+  {
+   "name": "Homer St (NB) at West Pender St",
+   "kind": "place",
+   "x": 324.85,
+   "y": 1343.41
+  },
+  {
+   "name": "Honey Gifts",
+   "kind": "place",
+   "x": 1067.66,
+   "y": 151.93
+  },
+  {
+   "name": "Hope to Health",
+   "kind": "place",
+   "x": 12208.4,
+   "y": 1089.96
+  },
+  {
+   "name": "Hopes Action Values Ethics Cafe",
+   "kind": "place",
+   "x": 9272.51,
+   "y": 1323.37
+  },
+  {
+   "name": "Hung Win Seafood Ltd",
+   "kind": "place",
+   "x": 8471.27,
+   "y": 4346.47
+  },
+  {
+   "name": "Hunter & Hare",
+   "kind": "place",
+   "x": 187.29,
+   "y": 1846.04
+  },
+  {
+   "name": "Hunter & Hare",
+   "kind": "place",
+   "x": 7805.64,
+   "y": 5975.48
+  },
+  {
+   "name": "Hype Chocolate",
+   "kind": "place",
+   "x": 15125.12,
+   "y": 2880.78
+  },
+  {
+   "name": "Icy Cool Automotive Parts & Service Ltd",
+   "kind": "place",
+   "x": 20383.74,
+   "y": 3978.84
+  },
+  {
+   "name": "Ignite",
+   "kind": "place",
+   "x": 2826.27,
+   "y": 1251.33
+  },
+  {
+   "name": "Impark Lot #1338",
+   "kind": "place",
+   "x": 3493.45,
+   "y": 3816.23
+  },
+  {
+   "name": "Impark Lot #1338",
+   "kind": "place",
+   "x": 2653.33,
+   "y": 3540.69
+  },
+  {
+   "name": "Impark Lot #1888",
+   "kind": "place",
+   "x": 872.53,
+   "y": 5812.95
+  },
+  {
+   "name": "Impark Lot #1888",
+   "kind": "place",
+   "x": 488.26,
+   "y": 4926.76
+  },
+  {
+   "name": "Imperial Autobody",
+   "kind": "place",
+   "x": 19971.46,
+   "y": 4368.73
+  },
+  {
+   "name": "Indonesian Trade Promotion Centre",
+   "kind": "place",
+   "x": 1455.19,
+   "y": 793.76
+  },
+  {
+   "name": "Inform",
+   "kind": "place",
+   "x": 3692.94,
+   "y": 774.43
+  },
+  {
+   "name": "Inform Kitchens",
+   "kind": "place",
+   "x": 3412.41,
+   "y": 484.38
+  },
+  {
+   "name": "Inglenuk",
+   "kind": "place",
+   "x": 3045.97,
+   "y": 3343.07
+  },
+  {
+   "name": "Insite",
+   "kind": "place",
+   "x": 6243.85,
+   "y": 2606.77
+  },
+  {
+   "name": "Instacoin ATM",
+   "kind": "place",
+   "x": 1652.24,
+   "y": 2096.29
+  },
+  {
+   "name": "International House Vancouver",
+   "kind": "place",
+   "x": 3470.91,
+   "y": 3625.92
+  },
+  {
+   "name": "Inuit Gallery",
+   "kind": "place",
+   "x": 1921.67,
+   "y": 308.67
+  },
+  {
+   "name": "IrRepair.ca",
+   "kind": "place",
+   "x": 3007.75,
+   "y": 3774.82
+  },
+  {
+   "name": "John Fluevog Shoes",
+   "kind": "place",
+   "x": 3628.69,
+   "y": 537.36
+  },
+  {
+   "name": "K2 Haircut Studio",
+   "kind": "place",
+   "x": 2994.62,
+   "y": 3519.85
+  },
+  {
+   "name": "Kado Flower Studios",
+   "kind": "place",
+   "x": 759.43,
+   "y": 1810.33
+  },
+  {
+   "name": "Katie's Nails and Waxing",
+   "kind": "place",
+   "x": 3057.36,
+   "y": 4538.38
+  },
+  {
+   "name": "Keefer & Abbott",
+   "kind": "place",
+   "x": 2391.84,
+   "y": 4186.08
+  },
+  {
+   "name": "Keefer & Columbia",
+   "kind": "place",
+   "x": 6021.54,
+   "y": 4634.38
+  },
+  {
+   "name": "Keefer & Hawks",
+   "kind": "place",
+   "x": 14242.52,
+   "y": 4706.34
+  },
+  {
+   "name": "Keefer & Princess",
+   "kind": "place",
+   "x": 12224.67,
+   "y": 4538.38
+  },
+  {
+   "name": "Keefer Walk-In and Medical Clinic",
+   "kind": "place",
+   "x": 6194.36,
+   "y": 4538.38
+  },
+  {
+   "name": "Ketaiya",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 270.55
+  },
+  {
+   "name": "Kickstand Community Bike Shop",
+   "kind": "place",
+   "x": 19020.85,
+   "y": 7427.45
+  },
+  {
+   "name": "Kimprints",
+   "kind": "place",
+   "x": 4945.16,
+   "y": 993.96
+  },
+  {
+   "name": "Kit + Ace",
+   "kind": "place",
+   "x": 2165.77,
+   "y": 145.43
+  },
+  {
+   "name": "Kitchen Infinity Atelier",
+   "kind": "place",
+   "x": 3153.44,
+   "y": 417.05
+  },
+  {
+   "name": "Kitchx Wholesale",
+   "kind": "place",
+   "x": 746.48,
+   "y": 99.56
+  },
+  {
+   "name": "KK Boutique",
+   "kind": "place",
+   "x": 6336.92,
+   "y": 3748.72
+  },
+  {
+   "name": "Knockout Thrift",
+   "kind": "place",
+   "x": 15544.19,
+   "y": 3247.07
+  },
+  {
+   "name": "Kool Thing Vintage",
+   "kind": "place",
+   "x": 5534.96,
+   "y": 3247.07
+  },
+  {
+   "name": "Krillapparel",
+   "kind": "place",
+   "x": 3317.72,
+   "y": 3570.26
+  },
+  {
+   "name": "La Bomba Floristry",
+   "kind": "place",
+   "x": 8093.89,
+   "y": 5201.94
+  },
+  {
+   "name": "Lagree West",
+   "kind": "place",
+   "x": 337.11,
+   "y": 541.82
+  },
+  {
+   "name": "Large Jade Antiques",
+   "kind": "place",
+   "x": 3011.76,
+   "y": 3343.07
+  },
+  {
+   "name": "Lavender Hair",
+   "kind": "place",
+   "x": 2391.84,
+   "y": 3411.29
+  },
+  {
+   "name": "Le Labo",
+   "kind": "place",
+   "x": 4378.88,
+   "y": 1393.9
+  },
+  {
+   "name": "Lee's Transmissions",
+   "kind": "place",
+   "x": 20965.82,
+   "y": 2979.55
+  },
+  {
+   "name": "Les Amis du Fromage",
+   "kind": "place",
+   "x": 14988.43,
+   "y": 2877.22
+  },
+  {
+   "name": "Lg Cashmere",
+   "kind": "place",
+   "x": 2950.47,
+   "y": 4043.77
+  },
+  {
+   "name": "Lian Hair Salon",
+   "kind": "place",
+   "x": 2663.5,
+   "y": 4634.38
+  },
+  {
+   "name": "Liang You Book Co Ltd",
+   "kind": "place",
+   "x": 7576.94,
+   "y": 5357.7
+  },
+  {
+   "name": "Life & Colour Salon",
+   "kind": "place",
+   "x": 7860.83,
+   "y": 5976.73
+  },
+  {
+   "name": "Light House Labs",
+   "kind": "place",
+   "x": 2214.45,
+   "y": 2307.89
+  },
+  {
+   "name": "Lightning Photo",
+   "kind": "place",
+   "x": 6572.36,
+   "y": 3742.67
+  },
+  {
+   "name": "LitCity",
+   "kind": "place",
+   "x": 776.8,
+   "y": 993.96
+  },
+  {
+   "name": "Little Mountain Gallery",
+   "kind": "place",
+   "x": 2967.84,
+   "y": 569.34
+  },
+  {
+   "name": "Livestock",
+   "kind": "place",
+   "x": 6465.41,
+   "y": 3542.38
+  },
+  {
+   "name": "Lock and Mortice",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 111.85
+  },
+  {
+   "name": "Loooks Wow",
+   "kind": "place",
+   "x": 2797.69,
+   "y": 3970.21
+  },
+  {
+   "name": "Lordco Auto Parts",
+   "kind": "place",
+   "x": 15752.9,
+   "y": 2365.24
+  },
+  {
+   "name": "Lovenote Bride",
+   "kind": "place",
+   "x": 1657.64,
+   "y": 546
+  },
+  {
+   "name": "Lucky Hair Cut",
+   "kind": "place",
+   "x": 7783.28,
+   "y": 4395.18
+  },
+  {
+   "name": "Lucy's Frozen Custard",
+   "kind": "place",
+   "x": 15848.9,
+   "y": 2913.11
+  },
+  {
+   "name": "Lulu",
+   "kind": "place",
+   "x": 2764.58,
+   "y": 3518.78
+  },
+  {
+   "name": "M Vape and Drinks",
+   "kind": "place",
+   "x": 2623.3,
+   "y": 2451.62
+  },
+  {
+   "name": "Mah Roy Market",
+   "kind": "place",
+   "x": 7875.82,
+   "y": 5188.76
+  },
+  {
+   "name": "Main Street - west side",
+   "kind": "place",
+   "x": 6825.47,
+   "y": 10185.44
+  },
+  {
+   "name": "Maison Kitsune",
+   "kind": "place",
+   "x": 2219.39,
+   "y": 153.35
+  },
+  {
+   "name": "Major Interiors",
+   "kind": "place",
+   "x": 425.93,
+   "y": 2096.29
+  },
+  {
+   "name": "MAKE Vancouver",
+   "kind": "place",
+   "x": 1968.14,
+   "y": 289.97
+  },
+  {
+   "name": "Maple Tree Square",
+   "kind": "place",
+   "x": 4894.91,
+   "y": 993.96
+  },
+  {
+   "name": "Massy Books",
+   "kind": "place",
+   "x": 7825.45,
+   "y": 5185.64
+  },
+  {
+   "name": "Mayflower Beauty Spa",
+   "kind": "place",
+   "x": 2130.22,
+   "y": 4346.02
+  },
+  {
+   "name": "Menu Skateboard Shop",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 220.86
+  },
+  {
+   "name": "Mexican Stop",
+   "kind": "place",
+   "x": 2609.47,
+   "y": 2606.77
+  },
+  {
+   "name": "Michelle’s Import Plus Ltd",
+   "kind": "place",
+   "x": 3717.57,
+   "y": 565.51
+  },
+  {
+   "name": "Mikei",
+   "kind": "place",
+   "x": 7278,
+   "y": 3926.03
+  },
+  {
+   "name": "Minit-Tune & Brake Auto Centres",
+   "kind": "place",
+   "x": 19912.91,
+   "y": 2606.77
+  },
+  {
+   "name": "Model Express",
+   "kind": "place",
+   "x": 3158.84,
+   "y": 2096.29
+  },
+  {
+   "name": "Modernize Tailors",
+   "kind": "place",
+   "x": 4768.39,
+   "y": 3486.81
+  },
+  {
+   "name": "Money Foods Enterprises",
+   "kind": "place",
+   "x": 8471.27,
+   "y": 4402.66
+  },
+  {
+   "name": "Montauk Sofa",
+   "kind": "place",
+   "x": 6157.06,
+   "y": 3738.04
+  },
+  {
+   "name": "Moonlight Natural Pet Store",
+   "kind": "place",
+   "x": 16402.38,
+   "y": 2928.07
+  },
+  {
+   "name": "Mr. Big & Tall",
+   "kind": "place",
+   "x": 249.74,
+   "y": 440.11
+  },
+  {
+   "name": "Mtt",
+   "kind": "place",
+   "x": 2920.61,
+   "y": 3841.88
+  },
+  {
+   "name": "Mtt Centre",
+   "kind": "place",
+   "x": 2839.34,
+   "y": 3818.9
+  },
+  {
+   "name": "Mushroom Dispensary",
+   "kind": "place",
+   "x": 12645.95,
+   "y": 2718.77
+  },
+  {
+   "name": "Mòdú Hair Salon",
+   "kind": "place",
+   "x": 2660.59,
+   "y": 4538.38
+  },
+  {
+   "name": "Nahual Cannabis",
+   "kind": "place",
+   "x": 2243.26,
+   "y": 2096.29
+  },
+  {
+   "name": "Naturally Urban",
+   "kind": "place",
+   "x": 7734.19,
+   "y": 4394.65
+  },
+  {
+   "name": "Neighbour",
+   "kind": "place",
+   "x": 3229.66,
+   "y": 1351.69
+  },
+  {
+   "name": "Neighbour Object",
+   "kind": "place",
+   "x": 5218.71,
+   "y": 993.96
+  },
+  {
+   "name": "Neighbour/Woman",
+   "kind": "place",
+   "x": 3156.17,
+   "y": 1331.74
+  },
+  {
+   "name": "Nesters Market",
+   "kind": "place",
+   "x": 2803.61,
+   "y": 1729.65
+  },
+  {
+   "name": "Nettle's Tale",
+   "kind": "place",
+   "x": 1495.74,
+   "y": 842.74
+  },
+  {
+   "name": "New Kowloon Salon & Beauty",
+   "kind": "place",
+   "x": 7259.99,
+   "y": 5131.85
+  },
+  {
+   "name": "New Shanghai Barbershop",
+   "kind": "place",
+   "x": 7842.24,
+   "y": 5357.7
+  },
+  {
+   "name": "Nika Shoe and Leather Repairs",
+   "kind": "place",
+   "x": 1527.81,
+   "y": 993.96
+  },
+  {
+   "name": "Noize To Go",
+   "kind": "place",
+   "x": 8025.46,
+   "y": 5986.88
+  },
+  {
+   "name": "Number 5 Orange",
+   "kind": "place",
+   "x": 7038.6,
+   "y": 1260.23
+  },
+  {
+   "name": "NÜLA Salon & Apothecary",
+   "kind": "place",
+   "x": 8136.65,
+   "y": 5982.87
+  },
+  {
+   "name": "OAK + FORT",
+   "kind": "place",
+   "x": 2391.84,
+   "y": 196.19
+  },
+  {
+   "name": "Ochi Chinese Fashion",
+   "kind": "place",
+   "x": 6084.91,
+   "y": 3531.87
+  },
+  {
+   "name": "OK Boot Corral",
+   "kind": "place",
+   "x": 4393.75,
+   "y": 1089.96
+  },
+  {
+   "name": "Old Faithful Shop",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 705.86
+  },
+  {
+   "name": "Olde Tyme Candy Shoppe",
+   "kind": "place",
+   "x": 1674.9,
+   "y": 211.06
+  },
+  {
+   "name": "One Of A Few",
+   "kind": "place",
+   "x": 1039.84,
+   "y": 14.61
+  },
+  {
+   "name": "One of a Kind Jade & Arts",
+   "kind": "place",
+   "x": 3036.21,
+   "y": 3961.21
+  },
+  {
+   "name": "Onsite Detox Facility",
+   "kind": "place",
+   "x": 6183.32,
+   "y": 2606.77
+  },
+  {
+   "name": "Onyx Aesthetics Studio",
+   "kind": "place",
+   "x": 4291.51,
+   "y": 2913.2
+  },
+  {
+   "name": "Ouro Fine Jewellery and Piercings",
+   "kind": "place",
+   "x": 5362.43,
+   "y": 3732.16
+  },
+  {
+   "name": "Out & About Botique",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 406.9
+  },
+  {
+   "name": "Pacific Oak Clinic",
+   "kind": "place",
+   "x": 2795.36,
+   "y": 2606.77
+  },
+  {
+   "name": "Pacific West Mechanical",
+   "kind": "place",
+   "x": 12626.54,
+   "y": 11233.52
+  },
+  {
+   "name": "Palace Tattoo",
+   "kind": "place",
+   "x": 12782.06,
+   "y": 3108.41
+  },
+  {
+   "name": "Panache Brow House",
+   "kind": "place",
+   "x": 2487.84,
+   "y": 2292.3
+  },
+  {
+   "name": "Paneficio",
+   "kind": "place",
+   "x": 14501.1,
+   "y": 4780.97
+  },
+  {
+   "name": "Pender & Gore",
+   "kind": "place",
+   "x": 8661.62,
+   "y": 3766
+  },
+  {
+   "name": "Pet Psychic",
+   "kind": "place",
+   "x": 3175.98,
+   "y": 1089.96
+  },
+  {
+   "name": "Po Kong Enterprises",
+   "kind": "place",
+   "x": 7613.24,
+   "y": 4391.97
+  },
+  {
+   "name": "Potter's",
+   "kind": "place",
+   "x": 2895.17,
+   "y": 3719.16
+  },
+  {
+   "name": "Potters Place Mission",
+   "kind": "place",
+   "x": 4753.17,
+   "y": 2606.77
+  },
+  {
+   "name": "Pour Noir Tattoo Collective",
+   "kind": "place",
+   "x": 7038.6,
+   "y": 1435.76
+  },
+  {
+   "name": "Powell Brewery",
+   "kind": "place",
+   "x": 21044.24,
+   "y": 993.96
+  },
+  {
+   "name": "Princess & Union",
+   "kind": "place",
+   "x": 11777.89,
+   "y": 6051.44
+  },
+  {
+   "name": "Print Print",
+   "kind": "place",
+   "x": 3352.11,
+   "y": 3247.07
+  },
+  {
+   "name": "Private & Co.",
+   "kind": "place",
+   "x": 5499.74,
+   "y": 3509.61
+  },
+  {
+   "name": "Proper Hair Salon",
+   "kind": "place",
+   "x": 1749.72,
+   "y": 3343.07
+  },
+  {
+   "name": "Provide",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 3555.12
+  },
+  {
+   "name": "Providence Crosstown Clinic",
+   "kind": "place",
+   "x": 5468.74,
+   "y": 2606.77
+  },
+  {
+   "name": "PureBread",
+   "kind": "place",
+   "x": 1680.94,
+   "y": 1785.66
+  },
+  {
+   "name": "Purple Haze Vapes And Smoke Shop",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 4099.87
+  },
+  {
+   "name": "QALI Hair Extension Studio & Salon",
+   "kind": "place",
+   "x": 7824.7,
+   "y": 5357.7
+  },
+  {
+   "name": "Quality Enterprise Ltd.",
+   "kind": "place",
+   "x": 7951.22,
+   "y": 5453.7
+  },
+  {
+   "name": "Rain City Games",
+   "kind": "place",
+   "x": 2845.15,
+   "y": 3497.94
+  },
+  {
+   "name": "RBC Royal Bank",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 4971.19
+  },
+  {
+   "name": "reBoot Canada",
+   "kind": "place",
+   "x": 14822.4,
+   "y": 1278.49
+  },
+  {
+   "name": "Reclaimed Wood Furniture Wholesale",
+   "kind": "place",
+   "x": 20514.33,
+   "y": 2096.29
+  },
+  {
+   "name": "Relove Furniture",
+   "kind": "place",
+   "x": 8413.46,
+   "y": 4634.38
+  },
+  {
+   "name": "Resource Furniture BC",
+   "kind": "place",
+   "x": 2275.45,
+   "y": 2096.29
+  },
+  {
+   "name": "Richards & Cordova",
+   "kind": "place",
+   "x": 453.52,
+   "y": 19.06
+  },
+  {
+   "name": "Rising Sun Fashion Gift Shop",
+   "kind": "place",
+   "x": 4874,
+   "y": 3488.06
+  },
+  {
+   "name": "Roden Gray",
+   "kind": "place",
+   "x": 4269.73,
+   "y": 993.96
+  },
+  {
+   "name": "Rogers Arena Parking Garage - Lot #987",
+   "kind": "place",
+   "x": 1847.83,
+   "y": 5841.45
+  },
+  {
+   "name": "Rogers Arena West Lot",
+   "kind": "place",
+   "x": 2150.78,
+   "y": 7142.2
+  },
+  {
+   "name": "Roldorf & Co",
+   "kind": "place",
+   "x": 1505.15,
+   "y": 582.43
+  },
+  {
+   "name": "Rowan Sky",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 567.73
+  },
+  {
+   "name": "Royal Vape",
+   "kind": "place",
+   "x": 4608.19,
+   "y": 1358.82
+  },
+  {
+   "name": "S Hair Salon",
+   "kind": "place",
+   "x": 6473.14,
+   "y": 4337.12
+  },
+  {
+   "name": "Sani Marc | Wood Wyant",
+   "kind": "place",
+   "x": 20915.86,
+   "y": 6827.39
+  },
+  {
+   "name": "Scotiabank",
+   "kind": "place",
+   "x": 8008.09,
+   "y": 4634.38
+  },
+  {
+   "name": "Seasons Travel Centre",
+   "kind": "place",
+   "x": 5841.45,
+   "y": 3728.24
+  },
+  {
+   "name": "Second Beauty Salon",
+   "kind": "place",
+   "x": 7260.05,
+   "y": 4987.49
+  },
+  {
+   "name": "Seiffert Market and Bakeshop",
+   "kind": "place",
+   "x": 126.64,
+   "y": 3054.26
+  },
+  {
+   "name": "Seksik",
+   "kind": "place",
+   "x": 11623.25,
+   "y": 2245.73
+  },
+  {
+   "name": "Serf to Surf",
+   "kind": "place",
+   "x": 8050.27,
+   "y": 2718.77
+  },
+  {
+   "name": "Settlement Brewing",
+   "kind": "place",
+   "x": 9604.06,
+   "y": 254.08
+  },
+  {
+   "name": "SFU Goldcorp Centre for the Arts",
+   "kind": "place",
+   "x": 1951.53,
+   "y": 1865.99
+  },
+  {
+   "name": "Shanghai Alley Tattoo",
+   "kind": "place",
+   "x": 4105.21,
+   "y": 3626.63
+  },
+  {
+   "name": "Sherwin-Williams",
+   "kind": "place",
+   "x": 18937.61,
+   "y": 6988.94
+  },
+  {
+   "name": "Shirtland Drycleaners",
+   "kind": "place",
+   "x": 13637.05,
+   "y": 1535.5
+  },
+  {
+   "name": "Siista Boutique",
+   "kind": "place",
+   "x": 1512.06,
+   "y": 1089.96
+  },
+  {
+   "name": "Silver Gallery",
+   "kind": "place",
+   "x": 1601.53,
+   "y": 194.5
+  },
+  {
+   "name": "Sincere Gift Shop",
+   "kind": "place",
+   "x": 4866.21,
+   "y": 3713.37
+  },
+  {
+   "name": "Sing Chong Food Center",
+   "kind": "place",
+   "x": 8165.23,
+   "y": 4392.33
+  },
+  {
+   "name": "Sino Bright School BC",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 183.81
+  },
+  {
+   "name": "Sino United Publishing",
+   "kind": "place",
+   "x": 5291.79,
+   "y": 3705.26
+  },
+  {
+   "name": "Sio Bread",
+   "kind": "place",
+   "x": 7260.05,
+   "y": 5055.26
+  },
+  {
+   "name": "Skwachays Lodge Aboriginal Fair Trade Gallery",
+   "kind": "place",
+   "x": 3444.25,
+   "y": 3247.07
+  },
+  {
+   "name": "Small World Tattooing",
+   "kind": "place",
+   "x": 8375.27,
+   "y": 3466.42
+  },
+  {
+   "name": "Smoke Valley Vapes, Gift & Smoke",
+   "kind": "place",
+   "x": 4376.56,
+   "y": 1416.44
+  },
+  {
+   "name": "Soft Peaks Ice Cream",
+   "kind": "place",
+   "x": 4829.56,
+   "y": 797.59
+  },
+  {
+   "name": "Soigne",
+   "kind": "place",
+   "x": 9480.36,
+   "y": 1089.96
+  },
+  {
+   "name": "Somn Home Inc.",
+   "kind": "place",
+   "x": 3874.12,
+   "y": 1089.96
+  },
+  {
+   "name": "Sparkle",
+   "kind": "place",
+   "x": 3054.28,
+   "y": 3706.33
+  },
+  {
+   "name": "Stadium Dental",
+   "kind": "place",
+   "x": 2026.81,
+   "y": 4351.37
+  },
+  {
+   "name": "Steamworks Baths",
+   "kind": "place",
+   "x": 2198.18,
+   "y": 2718.77
+  },
+  {
+   "name": "Strathcona Beer Company",
+   "kind": "place",
+   "x": 15599.15,
+   "y": 2876.06
+  },
+  {
+   "name": "Strathcona Denture Clinic",
+   "kind": "place",
+   "x": 8471.27,
+   "y": 5667.88
+  },
+  {
+   "name": "Strathcona Montessori",
+   "kind": "place",
+   "x": 9508.06,
+   "y": 4412.1
+  },
+  {
+   "name": "Strathcona Vineyard",
+   "kind": "place",
+   "x": 10537.81,
+   "y": 3499.28
+  },
+  {
+   "name": "Studio Black",
+   "kind": "place",
+   "x": 1026.48,
+   "y": 1089.96
+  },
+  {
+   "name": "Stüssy",
+   "kind": "place",
+   "x": 5164.28,
+   "y": 993.96
+  },
+  {
+   "name": "Sue Beauty Salon",
+   "kind": "place",
+   "x": 4842.98,
+   "y": 3487.79
+  },
+  {
+   "name": "Sun Fresh Bakery",
+   "kind": "place",
+   "x": 8044.23,
+   "y": 4391.17
+  },
+  {
+   "name": "Sunbelt Rentals",
+   "kind": "place",
+   "x": 17182.95,
+   "y": 4241.29
+  },
+  {
+   "name": "Sunrise Market",
+   "kind": "place",
+   "x": 8471.27,
+   "y": 1342.88
+  },
+  {
+   "name": "Super Champion Cycle Shop",
+   "kind": "place",
+   "x": 7038.6,
+   "y": 1817.01
+  },
+  {
+   "name": "Tak Hing Loong Trading Co Ltd",
+   "kind": "place",
+   "x": 7496.65,
+   "y": 4372.38
+  },
+  {
+   "name": "TD",
+   "kind": "place",
+   "x": 7352.12,
+   "y": 3521.72
+  },
+  {
+   "name": "Ten Ren Tea",
+   "kind": "place",
+   "x": 7298.62,
+   "y": 3783.9
+  },
+  {
+   "name": "Terminal Avenue (EB) at Western Street",
+   "kind": "place",
+   "x": 7624.69,
+   "y": 10713.88
+  },
+  {
+   "name": "The Archive Art and Printmaking Studio",
+   "kind": "place",
+   "x": 14949.1,
+   "y": 2895.74
+  },
+  {
+   "name": "The Chinese Tea Shop",
+   "kind": "place",
+   "x": 5737.47,
+   "y": 3524.75
+  },
+  {
+   "name": "The Corners",
+   "kind": "place",
+   "x": 7294.96,
+   "y": 2718.77
+  },
+  {
+   "name": "The Happening Dance Company",
+   "kind": "place",
+   "x": 14608.57,
+   "y": 2362.74
+  },
+  {
+   "name": "The Latest Scoop",
+   "kind": "place",
+   "x": 1740.42,
+   "y": 28.05
+  },
+  {
+   "name": "The Modern Bartender",
+   "kind": "place",
+   "x": 4748.63,
+   "y": 3713.46
+  },
+  {
+   "name": "The Onion",
+   "kind": "place",
+   "x": 18013.37,
+   "y": 6257.88
+  },
+  {
+   "name": "The Paper Hound",
+   "kind": "place",
+   "x": 91.78,
+   "y": 1750.57
+  },
+  {
+   "name": "The Permanent",
+   "kind": "place",
+   "x": 172.3,
+   "y": 2000.29
+  },
+  {
+   "name": "The Source",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 7300.45
+  },
+  {
+   "name": "The Vapory",
+   "kind": "place",
+   "x": 7260.22,
+   "y": 5019.2
+  },
+  {
+   "name": "The Warehouse Studio",
+   "kind": "place",
+   "x": 5837.97,
+   "y": 1325.15
+  },
+  {
+   "name": "The Way",
+   "kind": "place",
+   "x": 11756.51,
+   "y": 3595.81
+  },
+  {
+   "name": "Thousand Sunny Studio",
+   "kind": "place",
+   "x": 6026.76,
+   "y": 3529.11
+  },
+  {
+   "name": "Thrift Store",
+   "kind": "place",
+   "x": 236.96,
+   "y": 1476.99
+  },
+  {
+   "name": "Tin Lee Market",
+   "kind": "place",
+   "x": 8272.93,
+   "y": 5453.7
+  },
+  {
+   "name": "Tinseltown Dental",
+   "kind": "place",
+   "x": 2984.74,
+   "y": 4538.38
+  },
+  {
+   "name": "Tootsie Tootsie Kids",
+   "kind": "place",
+   "x": 8087.62,
+   "y": 4391.8
+  },
+  {
+   "name": "Tosi Italian Food Import Co",
+   "kind": "place",
+   "x": 7269.63,
+   "y": 4818.37
+  },
+  {
+   "name": "Touch of Africa",
+   "kind": "place",
+   "x": 2917.18,
+   "y": 3784.97
+  },
+  {
+   "name": "Toyota Ticket Centre",
+   "kind": "place",
+   "x": 2140.73,
+   "y": 5618.36
+  },
+  {
+   "name": "Trackstand Cycleworks",
+   "kind": "place",
+   "x": 8471.27,
+   "y": 5837.71
+  },
+  {
+   "name": "Treasure Green Tea Company",
+   "kind": "place",
+   "x": 7782.29,
+   "y": 5183.68
+  },
+  {
+   "name": "Underground Comedy Club",
+   "kind": "place",
+   "x": 2391.84,
+   "y": 2252.67
+  },
+  {
+   "name": "Union Gospel Mission Thrift Store",
+   "kind": "place",
+   "x": 12886.45,
+   "y": 2718.77
+  },
+  {
+   "name": "Uniques",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 475.02
+  },
+  {
+   "name": "Value Sports",
+   "kind": "place",
+   "x": 155.45,
+   "y": 686.8
+  },
+  {
+   "name": "Vancity",
+   "kind": "place",
+   "x": 7276.14,
+   "y": 4634.38
+  },
+  {
+   "name": "Vancouver Aboriginal Health Society Primary Care Clinic",
+   "kind": "place",
+   "x": 10333.56,
+   "y": 2718.77
+  },
+  {
+   "name": "Vancouver Buddhist Temple",
+   "kind": "place",
+   "x": 10969.21,
+   "y": 1499.08
+  },
+  {
+   "name": "Vancouver Film School",
+   "kind": "place",
+   "x": 2429.39,
+   "y": 1089.96
+  },
+  {
+   "name": "Vancouver Film School Production Centre",
+   "kind": "place",
+   "x": 2487.84,
+   "y": 460.69
+  },
+  {
+   "name": "Vancouver Moulding & Floors",
+   "kind": "place",
+   "x": 20555.69,
+   "y": 6996.68
+  },
+  {
+   "name": "Vancouver Police Training Academy – Centre of Excellence",
+   "kind": "place",
+   "x": 2343.3,
+   "y": 2000.29
+  },
+  {
+   "name": "Vancouver Urban Winery",
+   "kind": "place",
+   "x": 9604.06,
+   "y": 285.42
+  },
+  {
+   "name": "Vanmart Corner Store",
+   "kind": "place",
+   "x": 6986.67,
+   "y": 3247.07
+  },
+  {
+   "name": "Vegan Supply",
+   "kind": "place",
+   "x": 7853.74,
+   "y": 3793.07
+  },
+  {
+   "name": "Vespa Metro Vancouver",
+   "kind": "place",
+   "x": 20369.22,
+   "y": 4364.1
+  },
+  {
+   "name": "VGC Language School",
+   "kind": "place",
+   "x": 492.33,
+   "y": 686.62
+  },
+  {
+   "name": "Via Pasta",
+   "kind": "place",
+   "x": 7460.64,
+   "y": 4634.38
+  },
+  {
+   "name": "Vikings Dragons",
+   "kind": "place",
+   "x": 3000.6,
+   "y": 3814.54
+  },
+  {
+   "name": "Vinyl Records",
+   "kind": "place",
+   "x": 3810.22,
+   "y": 804.53
+  },
+  {
+   "name": "W Dental",
+   "kind": "place",
+   "x": 2391.84,
+   "y": 1340.38
+  },
+  {
+   "name": "Wankow Travel",
+   "kind": "place",
+   "x": 8002.4,
+   "y": 3793.25
+  },
+  {
+   "name": "Water Street Cannabis",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 54.24
+  },
+  {
+   "name": "West 1st Avenue",
+   "kind": "place",
+   "x": 3522.61,
+   "y": 12662.43
+  },
+  {
+   "name": "West 1st Avenue",
+   "kind": "place",
+   "x": 2391.84,
+   "y": 12619.59
+  },
+  {
+   "name": "West 1st Avenue",
+   "kind": "place",
+   "x": 924,
+   "y": 12830.65
+  },
+  {
+   "name": "West 1st Avenue",
+   "kind": "place",
+   "x": 2391.84,
+   "y": 12714.35
+  },
+  {
+   "name": "West 1st Avenue",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 12631.26
+  },
+  {
+   "name": "West 1st Avenue",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 12895.31
+  },
+  {
+   "name": "West 1st Avenue",
+   "kind": "place",
+   "x": 707.79,
+   "y": 13007.7
+  },
+  {
+   "name": "West 1st Avenue",
+   "kind": "place",
+   "x": 3527.9,
+   "y": 12750.5
+  },
+  {
+   "name": "West 1st Avenue",
+   "kind": "place",
+   "x": 4009.83,
+   "y": 12730.56
+  },
+  {
+   "name": "West 2nd Ave (WB) at Columbia St",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 13797
+  },
+  {
+   "name": "West 2nd Ave (WB) at Manitoba St",
+   "kind": "place",
+   "x": 2909.46,
+   "y": 13442.2
+  },
+  {
+   "name": "West 2nd Avenue",
+   "kind": "place",
+   "x": 4059.84,
+   "y": 13606.33
+  },
+  {
+   "name": "West 2nd Avenue",
+   "kind": "place",
+   "x": 4049.44,
+   "y": 13562.96
+  },
+  {
+   "name": "West 2nd Avenue",
+   "kind": "place",
+   "x": 3357.63,
+   "y": 13561.36
+  },
+  {
+   "name": "West 2nd Avenue",
+   "kind": "place",
+   "x": 3708.97,
+   "y": 13574.9
+  },
+  {
+   "name": "West 2nd Avenue",
+   "kind": "place",
+   "x": 2938.21,
+   "y": 13547.91
+  },
+  {
+   "name": "West Coast Shiatau Clinic",
+   "kind": "place",
+   "x": 2779.68,
+   "y": 3643.64
+  },
+  {
+   "name": "West Coast Strength & Movement",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 3810.53
+  },
+  {
+   "name": "West Cordova St (EB) at Abbott St",
+   "kind": "place",
+   "x": 3433.67,
+   "y": 1577
+  },
+  {
+   "name": "West Cordova St (EB) at Homer St",
+   "kind": "place",
+   "x": 1444.1,
+   "y": 747.45
+  },
+  {
+   "name": "West Cordova Street",
+   "kind": "place",
+   "x": 826.99,
+   "y": 45.95
+  },
+  {
+   "name": "West Cordova Street",
+   "kind": "place",
+   "x": 2391.84,
+   "y": 1225.32
+  },
+  {
+   "name": "West Cordova Street",
+   "kind": "place",
+   "x": 2893.02,
+   "y": 1356.06
+  },
+  {
+   "name": "West Cordova Street",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 630.43
+  },
+  {
+   "name": "West Cordova Street",
+   "kind": "place",
+   "x": 3740.86,
+   "y": 1595.17
+  },
+  {
+   "name": "West Cordova Street",
+   "kind": "place",
+   "x": 1870.61,
+   "y": 993.96
+  },
+  {
+   "name": "West Cordova Street",
+   "kind": "place",
+   "x": 1206.78,
+   "y": 315.61
+  },
+  {
+   "name": "West Cordova Street (WB) at Abbott Street",
+   "kind": "place",
+   "x": 2789.67,
+   "y": 1268.16
+  },
+  {
+   "name": "West Hastings St (EB) at Abbott St",
+   "kind": "place",
+   "x": 2996.54,
+   "y": 2371.12
+  },
+  {
+   "name": "West Hastings St (EB) at Cambie St",
+   "kind": "place",
+   "x": 1590.72,
+   "y": 2000.29
+  },
+  {
+   "name": "West Hastings St (EB) at Homer St",
+   "kind": "place",
+   "x": 806.83,
+   "y": 1274.39
+  },
+  {
+   "name": "West Hastings St (WB) at Hamilton St",
+   "kind": "place",
+   "x": 1016.54,
+   "y": 1262.37
+  },
+  {
+   "name": "West Hastings St (WB) FS Abbott St",
+   "kind": "place",
+   "x": 2232.4,
+   "y": 2000.29
+  },
+  {
+   "name": "West Hastings St (WB) NS Abbott St",
+   "kind": "place",
+   "x": 2986.95,
+   "y": 2096.29
+  },
+  {
+   "name": "West Hastings Street",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 1644.69
+  },
+  {
+   "name": "West Hastings Street",
+   "kind": "place",
+   "x": 319.62,
+   "y": 679.5
+  },
+  {
+   "name": "West Hastings Street",
+   "kind": "place",
+   "x": 891.24,
+   "y": 1246.69
+  },
+  {
+   "name": "West Hastings Street",
+   "kind": "place",
+   "x": 1704.29,
+   "y": 2000.29
+  },
+  {
+   "name": "West Hastings Street",
+   "kind": "place",
+   "x": 3616.14,
+   "y": 2461.42
+  },
+  {
+   "name": "West Hastings Street",
+   "kind": "place",
+   "x": 2257.5,
+   "y": 2096.29
+  },
+  {
+   "name": "West Hastings Street",
+   "kind": "place",
+   "x": 2652.23,
+   "y": 2096.29
+  },
+  {
+   "name": "West Hastings Street (WB) at Carrall Street",
+   "kind": "place",
+   "x": 3881.62,
+   "y": 2450.64
+  },
+  {
+   "name": "West Hotel",
+   "kind": "place",
+   "x": 4608.19,
+   "y": 3270.31
+  },
+  {
+   "name": "West Pender St (EB) at Abbott St",
+   "kind": "place",
+   "x": 2850.73,
+   "y": 3247.07
+  },
+  {
+   "name": "West Pender St (EB) at Hamilton St",
+   "kind": "place",
+   "x": 829.08,
+   "y": 2451.09
+  },
+  {
+   "name": "West Pender St (WB) at Abbott St",
+   "kind": "place",
+   "x": 2198.18,
+   "y": 2718.77
+  },
+  {
+   "name": "West Pender St (WB) at Hamilton St",
+   "kind": "place",
+   "x": 377.36,
+   "y": 1786.2
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 3909.15,
+   "y": 3343.07
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 1000.98,
+   "y": 2606.77
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 3304.6,
+   "y": 3247.07
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 2118.13,
+   "y": 2916.49
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 326.18,
+   "y": 1822.98
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 722.14,
+   "y": 2096.29
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 1427.31,
+   "y": 2718.77
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 1856.02,
+   "y": 2847.12
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 2391.84,
+   "y": 3002.79
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 2258.19,
+   "y": 2954.61
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 2733.73,
+   "y": 3085.97
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 4262.93,
+   "y": 3513.44
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 4081.69,
+   "y": 3343.07
+  },
+  {
+   "name": "West Pender Street",
+   "kind": "place",
+   "x": 3731.86,
+   "y": 3343.07
+  },
+  {
+   "name": "West Pender Street (WB) at Carrall Street",
+   "kind": "place",
+   "x": 4021.21,
+   "y": 3343.07
+  },
+  {
+   "name": "West Point Cycles",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 13634.83
+  },
+  {
+   "name": "West Point Cycles",
+   "kind": "place",
+   "x": 6926.6,
+   "y": 13583.27
+  },
+  {
+   "name": "Western Street",
+   "kind": "place",
+   "x": 7038.6,
+   "y": 11876.78
+  },
+  {
+   "name": "Western Street",
+   "kind": "place",
+   "x": 7342.42,
+   "y": 10801.96
+  },
+  {
+   "name": "Western Street",
+   "kind": "place",
+   "x": 7249.59,
+   "y": 11462.75
+  },
+  {
+   "name": "Western Street",
+   "kind": "place",
+   "x": 7329.35,
+   "y": 11138.32
+  },
+  {
+   "name": "Western Street",
+   "kind": "place",
+   "x": 7038.6,
+   "y": 12294.98
+  },
+  {
+   "name": "WestPark Lot 145",
+   "kind": "place",
+   "x": 5859.69,
+   "y": 12426.61
+  },
+  {
+   "name": "Woodwards West Tower",
+   "kind": "place",
+   "x": 2236,
+   "y": 1391.05
+  },
+  {
+   "name": "World Kids Books",
+   "kind": "place",
+   "x": 2820.23,
+   "y": 3489.66
+  },
+  {
+   "name": "Woven",
+   "kind": "place",
+   "x": 18176.84,
+   "y": 5735.03
+  },
+  {
+   "name": "Writer's Exchange",
+   "kind": "place",
+   "x": 15492.03,
+   "y": 2718.77
+  },
+  {
+   "name": "Xerxes Barber & Lounge",
+   "kind": "place",
+   "x": 2059.4,
+   "y": 2096.29
+  },
+  {
+   "name": "Yan Yuan Ye Barber Shop & Salon",
+   "kind": "place",
+   "x": 7324.82,
+   "y": 3343.07
+  },
+  {
+   "name": "Yuen Tai Hong Herbal Centre",
+   "kind": "place",
+   "x": 7280.26,
+   "y": 4115.01
+  },
+  {
+   "name": "Zaidi Leather Studios",
+   "kind": "place",
+   "x": 1302.78,
+   "y": 620.63
+  },
+  {
+   "name": "Zhao Mah Bakery Ltd",
+   "kind": "place",
+   "x": 8375.27,
+   "y": 3795.39
+  },
+  {
+   "name": "Zimt Chocolates",
+   "kind": "place",
+   "x": 4608.19,
+   "y": 3713.46
+  },
+  {
+   "name": "Zukay Beauty Center",
+   "kind": "place",
+   "x": 7261.67,
+   "y": 4953.29
+  },
+  {
+   "name": "Zwada Home",
+   "kind": "place",
+   "x": 167.65,
+   "y": 1825.02
+  },
+  {
+   "name": "大統華 T&T Supermarket",
+   "kind": "place",
+   "x": 2243.84,
+   "y": 4064.87
+  },
+  {
+   "name": "Alibi Room",
+   "kind": "pub",
+   "x": 6926.6,
+   "y": 249.53
+  },
+  {
+   "name": "Amber",
+   "kind": "pub",
+   "x": 5499.74,
+   "y": 1022.18
+  },
+  {
+   "name": "Back and Forth Bar",
+   "kind": "pub",
+   "x": 5595.74,
+   "y": 2052.3
+  },
+  {
+   "name": "Bagheera",
+   "kind": "pub",
+   "x": 7279.62,
+   "y": 3972.08
+  },
+  {
+   "name": "Bar Gobo",
+   "kind": "pub",
+   "x": 7915.96,
+   "y": 5977.97
+  },
+  {
+   "name": "Batch",
+   "kind": "pub",
+   "x": 860.57,
+   "y": 8710.12
+  },
+  {
+   "name": "Bleach@611 - Listening?? Room",
+   "kind": "pub",
+   "x": 8471.27,
+   "y": 4770.46
+  },
+  {
+   "name": "Brewhall",
+   "kind": "pub",
+   "x": 4923.26,
+   "y": 13414.68
+  },
+  {
+   "name": "Brickhouse",
+   "kind": "pub",
+   "x": 7337.08,
+   "y": 5769.85
+  },
+  {
+   "name": "Clough Club",
+   "kind": "pub",
+   "x": 3281.47,
+   "y": 820.03
+  },
+  {
+   "name": "Container Brewing Lounge",
+   "kind": "pub",
+   "x": 19360.05,
+   "y": 2096.29
+  },
+  {
+   "name": "CRAFT Beer Market (Olympic Village / False Creek)",
+   "kind": "pub",
+   "x": 3263.35,
+   "y": 12402.56
+  },
+  {
+   "name": "Devil's Elbow Ale and Smoke House",
+   "kind": "pub",
+   "x": 1302.78,
+   "y": 3770.27
+  },
+  {
+   "name": "ensō Event Centre",
+   "kind": "pub",
+   "x": 1302.78,
+   "y": 8098.22
+  },
+  {
+   "name": "Fionn MacCool's",
+   "kind": "pub",
+   "x": 6567.6,
+   "y": 11589.39
+  },
+  {
+   "name": "Fortune Sound Club",
+   "kind": "pub",
+   "x": 6542.5,
+   "y": 3543.81
+  },
+  {
+   "name": "Funky Winker Beans",
+   "kind": "pub",
+   "x": 3547.48,
+   "y": 2314.48
+  },
+  {
+   "name": "Greta YVR",
+   "kind": "pub",
+   "x": 3602.26,
+   "y": 1683.96
+  },
+  {
+   "name": "Guilt & Co",
+   "kind": "pub",
+   "x": 4608.19,
+   "y": 750.83
+  },
+  {
+   "name": "Hastings Mill Brewing",
+   "kind": "pub",
+   "x": 9895.14,
+   "y": 2718.77
+  },
+  {
+   "name": "Is That French?",
+   "kind": "pub",
+   "x": 3724.95,
+   "y": 1089.96
+  },
+  {
+   "name": "Laowai",
+   "kind": "pub",
+   "x": 8146.47,
+   "y": 5158.03
+  },
+  {
+   "name": "London Pub",
+   "kind": "pub",
+   "x": 7255.05,
+   "y": 5357.7
+  },
+  {
+   "name": "Molson Hockey House",
+   "kind": "pub",
+   "x": 1550.23,
+   "y": 6209.34
+  },
+  {
+   "name": "Off The Rail Tasting Room",
+   "kind": "pub",
+   "x": 20888.85,
+   "y": 6001.84
+  },
+  {
+   "name": "Playhaus Nightclub",
+   "kind": "pub",
+   "x": 1206.78,
+   "y": 42.75
+  },
+  {
+   "name": "Pourhouse",
+   "kind": "pub",
+   "x": 2101.23,
+   "y": 328.26
+  },
+  {
+   "name": "Powell Brewery Tasting Room",
+   "kind": "pub",
+   "x": 21051.39,
+   "y": 993.96
+  },
+  {
+   "name": "Pub 340",
+   "kind": "pub",
+   "x": 1589.38,
+   "y": 1505.76
+  },
+  {
+   "name": "Red Room",
+   "kind": "pub",
+   "x": 360.46,
+   "y": 242.32
+  },
+  {
+   "name": "Savoy Pub",
+   "kind": "pub",
+   "x": 8019.54,
+   "y": 3020.33
+  },
+  {
+   "name": "Shiny Tea",
+   "kind": "pub",
+   "x": 2992.7,
+   "y": 3823.35
+  },
+  {
+   "name": "Six Acres",
+   "kind": "pub",
+   "x": 4399.8,
+   "y": 993.96
+  },
+  {
+   "name": "Smith's Irish Pub",
+   "kind": "pub",
+   "x": 4608.19,
+   "y": 1407.08
+  },
+  {
+   "name": "Superflux Beer Store",
+   "kind": "pub",
+   "x": 20132.2,
+   "y": 3820.5
+  },
+  {
+   "name": "Tap & Barrel",
+   "kind": "pub",
+   "x": 3447.15,
+   "y": 11350.01
+  },
+  {
+   "name": "The American",
+   "kind": "pub",
+   "x": 7226.94,
+   "y": 7293.51
+  },
+  {
+   "name": "The Blarney Stone",
+   "kind": "pub",
+   "x": 4608.19,
+   "y": 1518.76
+  },
+  {
+   "name": "The Boxcar",
+   "kind": "pub",
+   "x": 6926.6,
+   "y": 7048.87
+  },
+  {
+   "name": "The Cambie",
+   "kind": "pub",
+   "x": 1714.28,
+   "y": 1089.96
+  },
+  {
+   "name": "The Cobalt",
+   "kind": "pub",
+   "x": 6926.6,
+   "y": 7128.49
+  },
+  {
+   "name": "The Cordova Room",
+   "kind": "pub",
+   "x": 4608.19,
+   "y": 1458.11
+  },
+  {
+   "name": "The Heatley",
+   "kind": "pub",
+   "x": 12932.05,
+   "y": 3109.48
+  },
+  {
+   "name": "The Irish Heather Shebeen",
+   "kind": "pub",
+   "x": 8080.42,
+   "y": 5453.7
+  },
+  {
+   "name": "The Ivanhoe Pub",
+   "kind": "pub",
+   "x": 7193.94,
+   "y": 8388.45
+  },
+  {
+   "name": "The Keefer Bar",
+   "kind": "pub",
+   "x": 6200.69,
+   "y": 4346.11
+  },
+  {
+   "name": "The Lamplighter Public House",
+   "kind": "pub",
+   "x": 3342.3,
+   "y": 672.82
+  },
+  {
+   "name": "The Magnet",
+   "kind": "pub",
+   "x": 497.21,
+   "y": 1865.28
+  },
+  {
+   "name": "The Metropole Community Pub",
+   "kind": "pub",
+   "x": 3017.16,
+   "y": 1771.59
+  },
+  {
+   "name": "The Moon Martini Bar & Restaurant",
+   "kind": "pub",
+   "x": 5443,
+   "y": 993.96
+  },
+  {
+   "name": "The Pint",
+   "kind": "pub",
+   "x": 2487.84,
+   "y": 2874.46
+  },
+  {
+   "name": "The Portside Pub",
+   "kind": "pub",
+   "x": 4608.19,
+   "y": 834.99
+  },
+  {
+   "name": "The Sportsbar LIVE! At Rogers Arena",
+   "kind": "pub",
+   "x": 1302.78,
+   "y": 5795.59
+  },
+  {
+   "name": "The West Pub",
+   "kind": "pub",
+   "x": 4529.4,
+   "y": 3247.07
+  },
+  {
+   "name": "Vancouver's Favorite Country Music Pub",
+   "kind": "pub",
+   "x": 3031.86,
+   "y": 2427.76
+  },
+  {
+   "name": "Adult Guardianship",
+   "kind": "services",
+   "x": 8757.82,
+   "y": 2718.77
+  },
+  {
+   "name": "Al Mitchell Shelter",
+   "kind": "services",
+   "x": 9139.6,
+   "y": 643.79
+  },
+  {
+   "name": "Atira",
+   "kind": "services",
+   "x": 14526.08,
+   "y": 3247.07
+  },
+  {
+   "name": "Charlie's Pet Food Bank",
+   "kind": "services",
+   "x": 11436.36,
+   "y": 1089.96
+  },
+  {
+   "name": "Drop-In Centre",
+   "kind": "services",
+   "x": 5791.26,
+   "y": 2096.29
+  },
+  {
+   "name": "Drop-In Centre",
+   "kind": "services",
+   "x": 4873.18,
+   "y": 2606.77
+  },
+  {
+   "name": "Elizabeth Fry Society",
+   "kind": "services",
+   "x": 3484.91,
+   "y": 3247.07
+  },
+  {
+   "name": "Emergency Shelter",
+   "kind": "services",
+   "x": 10070.98,
+   "y": 2242.61
+  },
+  {
+   "name": "Guru Nanak's Free Kitchen",
+   "kind": "services",
+   "x": 7828.24,
+   "y": 2718.77
+  },
+  {
+   "name": "Jacob's Well",
+   "kind": "services",
+   "x": 11433,
+   "y": 1089.96
+  },
+  {
+   "name": "Maple Square Lofts",
+   "kind": "services",
+   "x": 4608.19,
+   "y": 1328.89
+  },
+  {
+   "name": "May Wah Hotel",
+   "kind": "services",
+   "x": 7969,
+   "y": 3854.08
+  },
+  {
+   "name": "Mission Possible",
+   "kind": "services",
+   "x": 12494.91,
+   "y": 3113.66
+  },
+  {
+   "name": "New Fountain Shelter",
+   "kind": "services",
+   "x": 9209.95,
+   "y": 3049.28
+  },
+  {
+   "name": "Orange Hall",
+   "kind": "services",
+   "x": 8254.81,
+   "y": 2606.77
+  },
+  {
+   "name": "Overdose Prevention Society",
+   "kind": "services",
+   "x": 6314.96,
+   "y": 2606.77
+  },
+  {
+   "name": "Pennsylvania Supported Suites",
+   "kind": "services",
+   "x": 4512.19,
+   "y": 2977.59
+  },
+  {
+   "name": "Powell Place Emergency Shelter",
+   "kind": "services",
+   "x": 8647.97,
+   "y": 1089.96
+  },
+  {
+   "name": "Quest Non-Profit Grocery Market",
+   "kind": "services",
+   "x": 12388.83,
+   "y": 2718.77
+  },
+  {
+   "name": "Respite Space",
+   "kind": "services",
+   "x": 8175.34,
+   "y": 2718.77
+  },
+  {
+   "name": "Rights of Passage",
+   "kind": "services",
+   "x": 269.95,
+   "y": 2000.29
+  },
+  {
+   "name": "Safe Shelter",
+   "kind": "services",
+   "x": 10321.36,
+   "y": 309.56
+  },
+  {
+   "name": "Tamura House",
+   "kind": "services",
+   "x": 9508.06,
+   "y": 1409.31
+  },
+  {
+   "name": "The Ashtrey Resource Recovery Centre",
+   "kind": "services",
+   "x": 10300.04,
+   "y": 3063.7
+  },
+  {
+   "name": "The Door is Open",
+   "kind": "services",
+   "x": 9508.06,
+   "y": 1702.04
+  },
+  {
+   "name": "The Haven",
+   "kind": "services",
+   "x": 5903.15,
+   "y": 2919.7
+  },
+  {
+   "name": "The Lark",
+   "kind": "services",
+   "x": 5899.72,
+   "y": 2606.77
+  },
+  {
+   "name": "The Osborn",
+   "kind": "services",
+   "x": 3769.56,
+   "y": 2379.31
+  },
+  {
+   "name": "Triage",
+   "kind": "services",
+   "x": 13234.78,
+   "y": 1133.24
+  },
+  {
+   "name": "Warming & Respite Space",
+   "kind": "services",
+   "x": 9508.06,
+   "y": 1499.7
+  },
+  {
+   "name": "WISH Drop-In Centre",
+   "kind": "services",
+   "x": 8885.33,
+   "y": 524.54
+  },
+  {
+   "name": "Women's Emergency Shelter",
+   "kind": "services",
+   "x": 12131.04,
+   "y": 2337.45
+  },
+  {
+   "name": "Working Gear",
+   "kind": "services",
+   "x": 6983.59,
+   "y": 3343.07
+  }
+ ],
+ "sros": [
+  {
+   "id": "portland-hotel",
+   "name": "Portland Hotel",
+   "x": 3773.51,
+   "y": 2718.77
+  },
+  {
+   "id": "regent-hotel",
+   "name": "Regent Hotel",
+   "x": 6529.84,
+   "y": 3051.77
+  },
+  {
+   "id": "maple-hotel",
+   "name": "Maple Hotel",
+   "x": 6684.59,
+   "y": 2606.77
+  },
+  {
+   "id": "afton-hotel",
+   "name": "Afton Hotel",
+   "x": 7915.09,
+   "y": 2606.77
+  },
+  {
+   "id": "hazelwood-hotel",
+   "name": "Hazelwood Hotel",
+   "x": 9090.57,
+   "y": 3247.07
+  },
+  {
+   "id": "orwell-hotel",
+   "name": "The Orwell Hotel",
+   "x": 10357.49,
+   "y": 3247.07
+  },
+  {
+   "id": "astoria-hotel",
+   "name": "Astoria Hotel",
+   "x": 13973.16,
+   "y": 2718.77
+  }
+ ],
+ "dials": {
+  "maxFaceDepthPx": 512,
+  "blockGapMaxPx": 1600,
+  "fringeDepthPx": 1024,
+  "memberMaxDistancePx": 384,
+  "minFaceMembers": 2,
+  "serviceMin": 2,
+  "retailMin": 3,
+  "mixedRetailMin": 2,
+  "mixedRetailMembers": 5,
+  "benchPlaceMin": 4,
+  "parkNameWords": [
+   "park",
+   "square"
+  ],
+  "parkKinds": [
+   "place",
+   "civic"
+  ],
+  "minPieceSpanPx": 48,
+  "minPieceAreaPx": 6144
+ }
+}

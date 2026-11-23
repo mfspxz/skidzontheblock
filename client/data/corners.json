@@ -1,231 +1,6197 @@
 {
-  "meta": {
-    "alley_east_edge_px": 7337,
-    "blanket_row_east_edge_px": 7703,
-    "frame": "playable",
-    "intersection_px": [
-      6983,
-      2663
+ "derivedZones": [
+  {
+   "derived": {
+    "face": "powell-street_n_cambie-street-abbott-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 5,
+     "pharmacy": 0,
+     "place": 48,
+     "pub": 2,
+     "services": 0
+    },
+    "memberCount": 44,
+    "members": [
+     "Lee's Donuts",
+     "Poke N Chat",
+     "Stega Eatery",
+     "Timbertrain Coffee Roasters",
+     "Water Street Cafe",
+     "Ammolite & Jade",
+     "Arcane Body Arts",
+     "Café Kitsuné",
+     "Cambie Smoke & Vape Shop",
+     "Canadian Souvenirs",
+     "Colour Box",
+     "Diamond Deals Jewellery",
+     "Durant Sessions",
+     "Dutil Denim",
+     "F as in Frank Vintage Clothing",
+     "FLO",
+     "Frank and Oak",
+     "Gastown Printers",
+     "Gastown Steam Clock",
+     "Indonesian Trade Promotion Centre",
+     "Inuit Gallery",
+     "Ketaiya",
+     "Kit + Ace",
+     "Lock and Mortice",
+     "Lovenote Bride",
+     "Maison Kitsune",
+     "MAKE Vancouver",
+     "Menu Skateboard Shop",
+     "Nettle's Tale",
+     "Nika Shoe and Leather Repairs",
+     "OAK + FORT",
+     "Old Faithful Shop",
+     "Olde Tyme Candy Shoppe",
+     "Out & About Botique",
+     "Roldorf & Co",
+     "Silver Gallery",
+     "Sino Bright School BC",
+     "The Latest Scoop",
+     "Uniques",
+     "West Cordova St (EB) at Homer St",
+     "West Cordova Street",
+     "West Cordova Street",
+     "Zaidi Leather Studios",
+     "Pourhouse"
     ],
-    "scale_px_per_m": 8,
-    "source": "U-004 corner layouts recompiled in the playable frame (Lane C Wave 10, ZONE-FRAME): build-corners over data/playable-anchors.json, measured from the shipped client by tools/measure-playable-frame.mjs; geometry and rules are the compiled record, style is runtime presentation",
-    "runtime": "client/js/v1-corners.js"
+    "rule": "R2",
+    "sro": [],
+    "trace": "face powell-street_n_cambie-street-abbott-street (Powell Street — north side, Cambie Street to Abbott Street): 55 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Powell Street — north side, Cambie Street to Abbott Street",
+   "poly": [
+    [
+     1223,
+     0
+    ],
+    [
+     2472,
+     0
+    ],
+    [
+     2472,
+     1010
+    ],
+    [
+     1223,
+     1010
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (2 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "powell-street_n_cambie-street-abbott-street"
   },
-  "zones": [
+  {
+   "derived": {
+    "face": "powell-street_s_cambie-street-abbott-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 4,
+     "pharmacy": 0,
+     "place": 5,
+     "pub": 2,
+     "services": 0
+    },
+    "memberCount": 11,
+    "members": [
+     "Hiro Sushi",
+     "Revolver",
+     "Takeout Shack",
+     "Tequila Lounge",
+     "Siista Boutique",
+     "Vancouver Film School",
+     "W Dental",
+     "West Cordova Street",
+     "Woodwards West Tower",
+     "Pub 340",
+     "The Cambie"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face powell-street_s_cambie-street-abbott-street (Powell Street — south side, Cambie Street to Abbott Street): 11 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Powell Street — south side, Cambie Street to Abbott Street",
+   "poly": [
+    [
+     1223,
+     1074
+    ],
+    [
+     2472,
+     1074
+    ],
+    [
+     2472,
+     1545
+    ],
+    [
+     1223,
+     1545
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (2 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "powell-street_s_cambie-street-abbott-street"
+  },
+  {
+   "derived": {
+    "face": "powell-street_n_abbott-street-carrall-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 8,
+     "pharmacy": 0,
+     "place": 17,
+     "pub": 3,
+     "services": 0
+    },
+    "memberCount": 28,
+    "members": [
+     "Buro Coffee Bar",
+     "Monarca",
+     "Oku Izakaya",
+     "Petrichor French Farmhouse Restaurant",
+     "Straight Outta Brooklyn Pizza",
+     "The Old Spaghetti Factory",
+     "Waffleland Café",
+     "World Wrap Place",
+     "Aesop",
+     "Australian Boot Company",
+     "Chocolats Favoris",
+     "COS",
+     "Drinking fountain station",
+     "DRMERS CLUB",
+     "Filson",
+     "gravitypope",
+     "Inform",
+     "Inform Kitchens",
+     "John Fluevog Shoes",
+     "Kitchen Infinity Atelier",
+     "Little Mountain Gallery",
+     "Michelle’s Import Plus Ltd",
+     "Roden Gray",
+     "Vancouver Film School Production Centre",
+     "Vinyl Records",
+     "Clough Club",
+     "Six Acres",
+     "The Lamplighter Public House"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face powell-street_n_abbott-street-carrall-street (Powell Street — north side, Abbott Street to Carrall Street): 28 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Powell Street — north side, Abbott Street to Carrall Street",
+   "poly": [
+    [
+     2472,
+     0
+    ],
+    [
+     4592,
+     0
+    ],
+    [
+     4592,
+     1010
+    ],
+    [
+     2472,
+     1010
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (3 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "powell-street_n_abbott-street-carrall-street"
+  },
+  {
+   "derived": {
+    "face": "powell-street_s_abbott-street-carrall-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 1,
+     "food": 8,
+     "pharmacy": 0,
+     "place": 12,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 22,
+    "members": [
+     "Express News",
+     "Arcana Food and Spirits",
+     "Entrecôte Restaurant",
+     "Gringo Gastown",
+     "L'Abattoir",
+     "L'Apres Midi Patisserie",
+     "La Casita",
+     "The Greek Gastown",
+     "Twisted Fork",
+     "Bitcoin ATM Localcoin",
+     "Gastown Tattoo",
+     "Ignite",
+     "Le Labo",
+     "Neighbour",
+     "Neighbour/Woman",
+     "OK Boot Corral",
+     "Pet Psychic",
+     "Smoke Valley Vapes, Gift & Smoke",
+     "Somn Home Inc.",
+     "West Cordova Street",
+     "West Cordova Street (WB) at Abbott Street",
+     "Is That French?"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face powell-street_s_abbott-street-carrall-street (Powell Street — south side, Abbott Street to Carrall Street): 22 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Powell Street — south side, Abbott Street to Carrall Street",
+   "poly": [
+    [
+     2472,
+     1074
+    ],
+    [
+     4592,
+     1074
+    ],
+    [
+     4592,
+     1545
+    ],
+    [
+     2472,
+     1545
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (9 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "powell-street_s_abbott-street-carrall-street"
+  },
+  {
+   "derived": {
+    "face": "powell-street_n_carrall-street-columbia-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 5,
+     "pharmacy": 0,
+     "place": 5,
+     "pub": 3,
+     "services": 0
+    },
+    "memberCount": 13,
+    "members": [
+     "Bar Tartar",
+     "Celeste Cafe",
+     "Local Public Eatery",
+     "The Birds & The Beets",
+     "Zoomak Korean Tavern",
+     "Kimprints",
+     "Maple Tree Square",
+     "Neighbour Object",
+     "Soft Peaks Ice Cream",
+     "Stüssy",
+     "Guilt & Co",
+     "The Moon Martini Bar & Restaurant",
+     "The Portside Pub"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face powell-street_n_carrall-street-columbia-street (Powell Street — north side, Carrall Street to Columbia Street): 13 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Powell Street — north side, Carrall Street to Columbia Street",
+   "poly": [
+    [
+     4592,
+     0
+    ],
+    [
+     5580,
+     0
+    ],
+    [
+     5580,
+     1010
+    ],
+    [
+     4592,
+     1010
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (3 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "powell-street_n_carrall-street-columbia-street"
+  },
+  {
+   "derived": {
+    "face": "powell-street_s_carrall-street-columbia-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 5,
+     "pharmacy": 0,
+     "place": 4,
+     "pub": 3,
+     "services": 1
+    },
+    "memberCount": 13,
+    "members": [
+     "Hot Pie Pizza",
+     "Milano Espresso Lounge",
+     "Robba da Matti",
+     "Skewers Souvlaki Pita Bar",
+     "Takenaka Uni Bar",
+     "Angel Vancouver",
+     "Atelier Munro",
+     "From Another Vancouver",
+     "Royal Vape",
+     "Smith's Irish Pub",
+     "The Blarney Stone",
+     "The Cordova Room",
+     "Maple Square Lofts"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face powell-street_s_carrall-street-columbia-street (Powell Street — south side, Carrall Street to Columbia Street): 13 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Powell Street — south side, Carrall Street to Columbia Street",
+   "poly": [
+    [
+     4592,
+     1074
+    ],
+    [
+     5580,
+     1074
+    ],
+    [
+     5580,
+     1545
+    ],
+    [
+     4592,
+     1545
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (3 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "powell-street_s_carrall-street-columbia-street"
+  },
+  {
+   "derived": {
+    "face": "powell-street_n_columbia-street-main-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 1,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 3,
+    "members": [
+     "Brioche Ristorante & Wine Bar",
+     "Dick & Roger's Sound Studio",
+     "Alibi Room"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face powell-street_n_columbia-street-main-street (Powell Street — north side, Columbia Street to Main Street): 3 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Powell Street — north side, Columbia Street to Main Street",
+   "poly": [
+    [
+     5580,
+     0
+    ],
+    [
+     7023,
+     0
+    ],
+    [
+     7023,
+     1010
+    ],
+    [
+     5580,
+     1010
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (1 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "powell-street_n_columbia-street-main-street"
+  },
+  {
+   "derived": {
+    "face": "powell-street_s_main-street-gore-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 2,
+     "pharmacy": 1,
+     "place": 2,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 5,
+    "members": [
+     "Cuchillo",
+     "St. Lawrence Restaurant",
+     "SRx Pharmacy",
+     "Number 5 Orange",
+     "Pour Noir Tattoo Collective"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face powell-street_s_main-street-gore-avenue (Powell Street — south side, Main Street to Gore Avenue): 5 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Powell Street — south side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     6943,
+     1074
+    ],
+    [
+     8455,
+     1074
+    ],
+    [
+     8455,
+     1545
+    ],
+    [
+     6943,
+     1545
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (SRx Pharmacy) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "powell-street_s_main-street-gore-avenue"
+  },
+  {
+   "derived": {
+    "face": "powell-street_n_gore-avenue-jackson-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 0,
+     "pub": 0,
+     "services": 2
+    },
+    "memberCount": 3,
+    "members": [
+     "Pallet Coffee Roasters HQ, Cafe + Roastery",
+     "Al Mitchell Shelter",
+     "WISH Drop-In Centre"
+    ],
+    "rule": "R4",
+    "sro": [],
+    "trace": "face powell-street_n_gore-avenue-jackson-avenue (Powell Street — north side, Gore Avenue to Jackson Avenue): 3 member places dealt by nearest-face inside 384px; rule R4 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "service-ground",
+   "label": "Powell Street — north side, Gore Avenue to Jackson Avenue",
+   "poly": [
+    [
+     8391,
+     0
+    ],
+    [
+     9588,
+     0
+    ],
+    [
+     9588,
+     1010
+    ],
+    [
+     8391,
+     1010
+    ]
+   ],
+   "rules": [
+    "derived: service cluster (2 services/civic places) — Carnegie's rule generalized: morning queues, outreach, community"
+   ],
+   "style": {
+    "edge": "#5f8a72",
+    "edgeWidthPx": 1,
+    "fill": "rgba(60,110,90,0.12)",
+    "labelColor": "#b0d8c3",
+    "pattern": "solid",
+    "patternColor": null,
+    "patternStepPx": 0
+   },
+   "zone": "powell-street_n_gore-avenue-jackson-avenue"
+  },
+  {
+   "derived": {
+    "face": "powell-street_s_gore-avenue-jackson-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 3,
+     "pub": 0,
+     "services": 3
+    },
+    "memberCount": 7,
+    "members": [
+     "LanaLou's",
+     "Hopes Action Values Ethics Cafe",
+     "Soigne",
+     "Sunrise Market",
+     "Powell Place Emergency Shelter",
+     "Tamura House",
+     "Warming & Respite Space"
+    ],
+    "rule": "R4",
+    "sro": [],
+    "trace": "face powell-street_s_gore-avenue-jackson-avenue (Powell Street — south side, Gore Avenue to Jackson Avenue): 7 member places dealt by nearest-face inside 384px; rule R4 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "service-ground",
+   "label": "Powell Street — south side, Gore Avenue to Jackson Avenue",
+   "poly": [
+    [
+     8455,
+     1074
+    ],
+    [
+     9588,
+     1074
+    ],
+    [
+     9588,
+     1545
+    ],
+    [
+     8455,
+     1545
+    ]
+   ],
+   "rules": [
+    "derived: service cluster (3 services/civic places) — Carnegie's rule generalized: morning queues, outreach, community"
+   ],
+   "style": {
+    "edge": "#5f8a72",
+    "edgeWidthPx": 1,
+    "fill": "rgba(60,110,90,0.12)",
+    "labelColor": "#b0d8c3",
+    "pattern": "solid",
+    "patternColor": null,
+    "patternStepPx": 0
+   },
+   "zone": "powell-street_s_gore-avenue-jackson-avenue"
+  },
+  {
+   "derived": {
+    "face": "powell-street_n_jackson-avenue-heatley-avenue",
+    "kinds": {
+     "civic": 1,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 3,
+     "pub": 0,
+     "services": 1
+    },
+    "memberCount": 6,
+    "members": [
+     "Evelyne Saller Centre",
+     "Belgard Kitchen",
+     "Alexander & Dunlevy",
+     "Settlement Brewing",
+     "Vancouver Urban Winery",
+     "Safe Shelter"
+    ],
+    "rule": "R4",
+    "sro": [],
+    "trace": "face powell-street_n_jackson-avenue-heatley-avenue (Powell Street — north side, Jackson Avenue to Heatley Avenue): 6 member places dealt by nearest-face inside 384px; rule R4 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "service-ground",
+   "label": "Powell Street — north side, Jackson Avenue to Heatley Avenue",
+   "poly": [
+    [
+     9588,
+     0
+    ],
+    [
+     10953,
+     0
+    ],
+    [
+     10953,
+     1010
+    ],
+    [
+     9588,
+     1010
+    ]
+   ],
+   "rules": [
+    "derived: service cluster (2 services/civic places) — Carnegie's rule generalized: morning queues, outreach, community"
+   ],
+   "style": {
+    "edge": "#5f8a72",
+    "edgeWidthPx": 1,
+    "fill": "rgba(60,110,90,0.12)",
+    "labelColor": "#b0d8c3",
+    "pattern": "solid",
+    "patternColor": null,
+    "patternStepPx": 0
+   },
+   "zone": "powell-street_n_jackson-avenue-heatley-avenue"
+  },
+  {
+   "derived": {
+    "face": "powell-street_s_jackson-avenue-heatley-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 1,
+     "food": 2,
+     "pharmacy": 0,
+     "place": 0,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 3,
+    "members": [
+     "Gah Lok Dim Sum",
+     "The MacKenzie Room",
+     "The Uncommon Cafe"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face powell-street_s_jackson-avenue-heatley-avenue (Powell Street — south side, Jackson Avenue to Heatley Avenue): 3 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Powell Street — south side, Jackson Avenue to Heatley Avenue",
+   "poly": [
+    [
+     9588,
+     1074
+    ],
+    [
+     10953,
+     1074
+    ],
+    [
+     10953,
+     1545
+    ],
+    [
+     9588,
+     1545
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (3 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "powell-street_s_jackson-avenue-heatley-avenue"
+  },
+  {
+   "derived": {
+    "face": "powell-street_s_heatley-avenue-hawks-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 1,
+     "pub": 0,
+     "services": 2
+    },
+    "memberCount": 4,
+    "members": [
+     "Dosanko Restaurant",
+     "Vancouver Buddhist Temple",
+     "Charlie's Pet Food Bank",
+     "Jacob's Well"
+    ],
+    "rule": "R4",
+    "sro": [],
+    "trace": "face powell-street_s_heatley-avenue-hawks-avenue (Powell Street — south side, Heatley Avenue to Hawks Avenue): 4 member places dealt by nearest-face inside 384px; rule R4 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "service-ground",
+   "label": "Powell Street — south side, Heatley Avenue to Hawks Avenue",
+   "poly": [
+    [
+     10953,
+     1074
+    ],
+    [
+     12115,
+     1074
+    ],
+    [
+     12115,
+     1545
+    ],
+    [
+     10953,
+     1545
+    ]
+   ],
+   "rules": [
+    "derived: service cluster (2 services/civic places) — Carnegie's rule generalized: morning queues, outreach, community"
+   ],
+   "style": {
+    "edge": "#5f8a72",
+    "edgeWidthPx": 1,
+    "fill": "rgba(60,110,90,0.12)",
+    "labelColor": "#b0d8c3",
+    "pattern": "solid",
+    "patternColor": null,
+    "patternStepPx": 0
+   },
+   "zone": "powell-street_s_heatley-avenue-hawks-avenue"
+  },
+  {
+   "derived": {
+    "face": "cordova-street_n_cambie-street-abbott-street",
+    "kinds": {
+     "civic": 1,
+     "convenience": 2,
+     "food": 7,
+     "pharmacy": 0,
+     "place": 9,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 19,
+    "members": [
+     "Goldcorp Centre for the Arts",
+     "Krave Smoke - Vape & Convenience",
+     "Victory Smoke and Convenience",
+     "Bean Around The World",
+     "Donair Dude",
+     "Kafka's",
+     "La Playita Seafood",
+     "Meat & Bread",
+     "Nuba",
+     "Subway",
+     "157 Moments",
+     "Cambie St (SB) at West Hastings St",
+     "PureBread",
+     "SFU Goldcorp Centre for the Arts",
+     "Vancouver Police Training Academy – Centre of Excellence",
+     "West Hastings St (EB) at Cambie St",
+     "West Hastings St (WB) FS Abbott St",
+     "West Hastings Street",
+     "West Hastings Street"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face cordova-street_n_cambie-street-abbott-street (Cordova Street — north side, Cambie Street to Abbott Street): 19 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Cordova Street — north side, Cambie Street to Abbott Street",
+   "poly": [
+    [
+     1223,
+     1545
+    ],
+    [
+     2472,
+     1545
+    ],
+    [
+     2472,
+     2016
+    ],
+    [
+     1223,
+     2016
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (9 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "cordova-street_n_cambie-street-abbott-street"
+  },
+  {
+   "derived": {
+    "face": "cordova-street_s_cambie-street-abbott-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 3,
+     "pharmacy": 0,
+     "place": 7,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 10,
+    "members": [
+     "Aureliana",
+     "Cielito Lindo",
+     "Hoxton",
+     "Instacoin ATM",
+     "Light House Labs",
+     "Nahual Cannabis",
+     "Resource Furniture BC",
+     "Underground Comedy Club",
+     "West Hastings Street",
+     "Xerxes Barber & Lounge"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face cordova-street_s_cambie-street-abbott-street (Cordova Street — south side, Cambie Street to Abbott Street): 10 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Cordova Street — south side, Cambie Street to Abbott Street",
+   "poly": [
+    [
+     1223,
+     2080
+    ],
+    [
+     2472,
+     2080
+    ],
+    [
+     2472,
+     2352
+    ],
+    [
+     1223,
+     2352
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (3 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "cordova-street_s_cambie-street-abbott-street"
+  },
+  {
+   "derived": {
+    "face": "cordova-street_n_abbott-street-carrall-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 1,
+     "food": 3,
+     "pharmacy": 0,
+     "place": 6,
+     "pub": 2,
+     "services": 0
+    },
+    "memberCount": 12,
+    "members": [
+     "Carrall Supermarket",
+     "Di Beppe",
+     "Kozak Ukraïnian Restaurant",
+     "Tuc Craft Kitchen",
+     "Abbott & Cordova",
+     "Brush Salon",
+     "Community Thrift & Vintage",
+     "Nesters Market",
+     "West Cordova St (EB) at Abbott St",
+     "West Cordova Street",
+     "Greta YVR",
+     "The Metropole Community Pub"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face cordova-street_n_abbott-street-carrall-street (Cordova Street — north side, Abbott Street to Carrall Street): 12 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Cordova Street — north side, Abbott Street to Carrall Street",
+   "poly": [
+    [
+     2472,
+     1545
+    ],
+    [
+     4592,
+     1545
+    ],
+    [
+     4592,
+     2016
+    ],
+    [
+     2472,
+     2016
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (2 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "cordova-street_n_abbott-street-carrall-street"
+  },
+  {
+   "derived": {
+    "face": "cordova-street_s_abbott-street-carrall-street",
+    "kinds": {
+     "civic": 1,
+     "convenience": 1,
+     "food": 7,
+     "pharmacy": 0,
+     "place": 6,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 16,
+    "members": [
+     "45 West",
+     "Bazaar Smoke & Convenience",
+     "Boba Run",
+     "East Van Roasters",
+     "Nelson the Seagull",
+     "Prado",
+     "Sabina Mexican Food",
+     "Santo Taco",
+     "Super Save Pizza",
+     "Community Policing Centre",
+     "Foo Dog Tattoos",
+     "Model Express",
+     "Panache Brow House",
+     "West Hastings St (WB) NS Abbott St",
+     "West Hastings Street",
+     "Funky Winker Beans"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face cordova-street_s_abbott-street-carrall-street (Cordova Street — south side, Abbott Street to Carrall Street): 16 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Cordova Street — south side, Abbott Street to Carrall Street",
+   "poly": [
+    [
+     2472,
+     2080
+    ],
+    [
+     4592,
+     2080
+    ],
+    [
+     4592,
+     2352
+    ],
+    [
+     2472,
+     2352
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (8 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "cordova-street_s_abbott-street-carrall-street"
+  },
+  {
+   "derived": {
+    "face": "cordova-street_n_carrall-street-columbia-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 1,
+     "place": 2,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 4,
+    "members": [
+     "Tekkaba",
+     "Omnicare Pharmacy Ltd",
+     "Casa Hair Studio",
+     "chenko studios"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face cordova-street_n_carrall-street-columbia-street (Cordova Street — north side, Carrall Street to Columbia Street): 4 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Cordova Street — north side, Carrall Street to Columbia Street",
+   "poly": [
+    [
+     4592,
+     1545
+    ],
+    [
+     5580,
+     1545
+    ],
+    [
+     5580,
+     2016
+    ],
+    [
+     4592,
+     2016
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Omnicare Pharmacy Ltd) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "cordova-street_n_carrall-street-columbia-street"
+  },
+  {
+   "derived": {
+    "face": "cordova-street_s_main-street-gore-avenue",
+    "kinds": {
+     "civic": 2,
+     "convenience": 0,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 0,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 2,
+    "members": [
+     "Firehall Arts Centre",
+     "La Boussole Centre Communataire"
+    ],
+    "rule": "R4",
+    "sro": [],
+    "trace": "face cordova-street_s_main-street-gore-avenue (Cordova Street — south side, Main Street to Gore Avenue): 2 member places dealt by nearest-face inside 384px; rule R4 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "service-ground",
+   "label": "Cordova Street — south side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     6943,
+     2080
+    ],
+    [
+     8455,
+     2080
+    ],
+    [
+     8455,
+     2352
+    ],
+    [
+     6943,
+     2352
+    ]
+   ],
+   "rules": [
+    "derived: service cluster (2 services/civic places) — Carnegie's rule generalized: morning queues, outreach, community"
+   ],
+   "style": {
+    "edge": "#5f8a72",
+    "edgeWidthPx": 1,
+    "fill": "rgba(60,110,90,0.12)",
+    "labelColor": "#b0d8c3",
+    "pattern": "solid",
+    "patternColor": null,
+    "patternStepPx": 0
+   },
+   "zone": "cordova-street_s_main-street-gore-avenue"
+  },
+  {
+   "derived": {
+    "face": "cordova-street_s_glen-drive-clark-drive",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 2,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 4,
+    "members": [
+     "Focacciaza",
+     "Container Brewing Ltd.",
+     "Filmgear Canada",
+     "Container Brewing Lounge"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face cordova-street_s_glen-drive-clark-drive (Cordova Street — south side, Glen Drive to Clark Drive): 4 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Cordova Street — south side, Glen Drive to Clark Drive",
+   "poly": [
+    [
+     15769,
+     2080
+    ],
+    [
+     19501,
+     2080
+    ],
+    [
+     19501,
+     2352
+    ],
+    [
+     15769,
+     2352
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (1 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "cordova-street_s_glen-drive-clark-drive"
+  },
+  {
+   "derived": {
+    "face": "hastings-street_s_cambie-street-abbott-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 7,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 8,
+    "members": [
+     "Mirai Sushi",
+     "Bob The Salon",
+     "Steamworks Baths",
+     "West Pender St (WB) at Abbott St",
+     "West Pender Street",
+     "West Pender Street",
+     "West Pender Street",
+     "West Pender Street"
+    ],
+    "rule": "R6",
+    "sro": [],
+    "trace": "face hastings-street_s_cambie-street-abbott-street (Hastings Street — south side, Cambie Street to Abbott Street): 8 member places dealt by nearest-face inside 384px; rule R6 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bench-ground",
+   "label": "Hastings Street — south side, Cambie Street to Abbott Street",
+   "poly": [
+    [
+     1223,
+     2703
+    ],
+    [
+     2472,
+     2703
+    ],
+    [
+     2472,
+     2983
+    ],
+    [
+     1223,
+     2983
+    ]
+   ],
+   "rules": [
+    "derived: unnamed-place cluster (7 places, no defining kind) — bench ground: dealers and crowd"
+   ],
+   "style": {
+    "edge": "#8a774f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(96,84,60,0.12)",
+    "labelColor": "#d8c69a",
+    "pattern": "planks",
+    "patternColor": "rgba(220,200,150,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "hastings-street_s_cambie-street-abbott-street"
+  },
+  {
+   "derived": {
+    "face": "hastings-street_n_abbott-street-carrall-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 3,
+     "pharmacy": 1,
+     "place": 9,
+     "pub": 1,
+     "services": 1
+    },
+    "memberCount": 15,
+    "members": [
+     "Bun & Beans Cafe",
+     "Pidgin",
+     "Stackhouse Steak Sandwiches",
+     "Wellness Pharmacy",
+     "Abbott Coin Laundry & Dry Cleaning",
+     "Casa de Nata Portuguese Custard Tarts",
+     "Community Thrift and Vintage - Unisex Shoppe",
+     "M Vape and Drinks",
+     "Mexican Stop",
+     "Pacific Oak Clinic",
+     "West Hastings St (EB) at Abbott St",
+     "West Hastings Street",
+     "West Hastings Street (WB) at Carrall Street",
+     "Vancouver's Favorite Country Music Pub",
+     "The Osborn"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face hastings-street_n_abbott-street-carrall-street (Hastings Street — north side, Abbott Street to Carrall Street): 15 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Hastings Street — north side, Abbott Street to Carrall Street",
+   "poly": [
+    [
+     2472,
+     2352
+    ],
+    [
+     4592,
+     2352
+    ],
+    [
+     4592,
+     2623
+    ],
+    [
+     2472,
+     2623
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Wellness Pharmacy) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "hastings-street_n_abbott-street-carrall-street"
+  },
+  {
+   "derived": {
+    "face": "hastings-street_s_abbott-street-carrall-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 2,
+     "pub": 1,
+     "services": 1
+    },
+    "memberCount": 5,
+    "members": [
+     "Aiyaohno Cafe",
+     "Community Transitional Care Team",
+     "Onyx Aesthetics Studio",
+     "The Pint",
+     "Pennsylvania Supported Suites"
+    ],
+    "rule": "R2",
+    "sro": [
+     "portland-hotel"
+    ],
+    "trace": "face hastings-street_s_abbott-street-carrall-street (Hastings Street — south side, Abbott Street to Carrall Street): 5 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Hastings Street — south side, Abbott Street to Carrall Street",
+   "poly": [
+    [
+     2472,
+     2703
+    ],
+    [
+     4592,
+     2703
+    ],
+    [
+     4592,
+     2983
+    ],
+    [
+     2472,
+     2983
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (1 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "hastings-street_s_abbott-street-carrall-street"
+  },
+  {
+   "derived": {
+    "face": "hastings-street_n_columbia-street-main-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 1,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 3,
+     "pub": 0,
+     "services": 2
+    },
+    "memberCount": 3,
+    "members": [
+     "CFRO-FM",
+     "Onsite Detox Facility",
+     "The Lark"
+    ],
+    "rule": "R3",
+    "sro": [],
+    "trace": "face hastings-street_n_columbia-street-main-street (Hastings Street — north side, Columbia Street to Main Street): 6 member places dealt by nearest-face inside 384px; rule R3 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "doorway-ground",
+   "label": "Hastings Street — north side, Columbia Street to Main Street",
+   "poly": [
+    [
+     5516,
+     2352
+    ],
+    [
+     6223,
+     2352
+    ],
+    [
+     6223,
+     2623
+    ],
+    [
+     5516,
+     2623
+    ]
+   ],
+   "rules": [
+    "derived: SRO frontage (maple-hotel) — doorway ground: residents on the stoop, outreach by day, trade after dark"
+   ],
+   "style": {
+    "edge": "#6f6f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(90,90,130,0.12)",
+    "labelColor": "#c3c3e0",
+    "pattern": "planks",
+    "patternColor": "rgba(160,160,210,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "hastings-street_n_columbia-street-main-street"
+  },
+  {
+   "derived": {
+    "face": "hastings-street_n_main-street-gore-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 1,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 1,
+     "pub": 0,
+     "services": 1
+    },
+    "memberCount": 3,
+    "members": [
+     "KGS Convenience",
+     "Aboriginal Front Door Society",
+     "Orange Hall"
+    ],
+    "rule": "R3",
+    "sro": [
+     "afton-hotel"
+    ],
+    "trace": "face hastings-street_n_main-street-gore-avenue (Hastings Street — north side, Main Street to Gore Avenue): 3 member places dealt by nearest-face inside 384px; rule R3 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "doorway-ground",
+   "label": "Hastings Street — north side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     7337,
+     2352
+    ],
+    [
+     8455,
+     2352
+    ],
+    [
+     8455,
+     2623
+    ],
+    [
+     7337,
+     2623
+    ]
+   ],
+   "rules": [
+    "derived: SRO frontage (afton-hotel) — doorway ground: residents on the stoop, outreach by day, trade after dark"
+   ],
+   "style": {
+    "edge": "#6f6f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(90,90,130,0.12)",
+    "labelColor": "#c3c3e0",
+    "pattern": "planks",
+    "patternColor": "rgba(160,160,210,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "hastings-street_n_main-street-gore-avenue"
+  },
+  {
+   "derived": {
+    "face": "hastings-street_s_main-street-gore-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 2,
+     "pub": 0,
+     "services": 2
+    },
+    "memberCount": 4,
+    "members": [
+     "Ovaltine Cafe",
+     "Serf to Surf",
+     "Guru Nanak's Free Kitchen",
+     "Respite Space"
+    ],
+    "rule": "R4",
+    "sro": [],
+    "trace": "face hastings-street_s_main-street-gore-avenue (Hastings Street — south side, Main Street to Gore Avenue): 5 member places dealt by nearest-face inside 384px; rule R4 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "service-ground",
+   "label": "Hastings Street — south side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     7703,
+     2703
+    ],
+    [
+     8455,
+     2703
+    ],
+    [
+     8455,
+     2983
+    ],
+    [
+     7703,
+     2983
+    ]
+   ],
+   "rules": [
+    "derived: service cluster (2 services/civic places) — Carnegie's rule generalized: morning queues, outreach, community"
+   ],
+   "style": {
+    "edge": "#5f8a72",
+    "edgeWidthPx": 1,
+    "fill": "rgba(60,110,90,0.12)",
+    "labelColor": "#b0d8c3",
+    "pattern": "solid",
+    "patternColor": null,
+    "patternStepPx": 0
+   },
+   "zone": "hastings-street_s_main-street-gore-avenue"
+  },
+  {
+   "derived": {
+    "face": "hastings-street_s_jackson-avenue-heatley-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 1,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 2,
+    "members": [
+     "Vancouver Aboriginal Health Society Primary Care Clinic",
+     "Hastings Mill Brewing"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face hastings-street_s_jackson-avenue-heatley-avenue (Hastings Street — south side, Jackson Avenue to Heatley Avenue): 2 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Hastings Street — south side, Jackson Avenue to Heatley Avenue",
+   "poly": [
+    [
+     9524,
+     2703
+    ],
+    [
+     10953,
+     2703
+    ],
+    [
+     10953,
+     2983
+    ],
+    [
+     9524,
+     2983
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (1 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "hastings-street_s_jackson-avenue-heatley-avenue"
+  },
+  {
+   "derived": {
+    "face": "hastings-street_s_heatley-avenue-hawks-avenue",
+    "kinds": {
+     "civic": 2,
+     "convenience": 1,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 1,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 4,
+    "members": [
+     "Downtown Eastside Neighbourhood House",
+     "Downtown Eastside Seniors Centre",
+     "Princess Market",
+     "Bitcoin ATM Localcoin"
+    ],
+    "rule": "R4",
+    "sro": [],
+    "trace": "face hastings-street_s_heatley-avenue-hawks-avenue (Hastings Street — south side, Heatley Avenue to Hawks Avenue): 4 member places dealt by nearest-face inside 384px; rule R4 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "service-ground",
+   "label": "Hastings Street — south side, Heatley Avenue to Hawks Avenue",
+   "poly": [
+    [
+     10953,
+     2703
+    ],
+    [
+     12115,
+     2703
+    ],
+    [
+     12115,
+     2983
+    ],
+    [
+     10953,
+     2983
+    ]
+   ],
+   "rules": [
+    "derived: service cluster (2 services/civic places) — Carnegie's rule generalized: morning queues, outreach, community"
+   ],
+   "style": {
+    "edge": "#5f8a72",
+    "edgeWidthPx": 1,
+    "fill": "rgba(60,110,90,0.12)",
+    "labelColor": "#b0d8c3",
+    "pattern": "solid",
+    "patternColor": null,
+    "patternStepPx": 0
+   },
+   "zone": "hastings-street_s_heatley-avenue-hawks-avenue"
+  },
+  {
+   "derived": {
+    "face": "hastings-street_s_campbell-avenue-raymur-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 0,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 0,
+    "members": [],
+    "rule": "R3",
+    "sro": [
+     "astoria-hotel"
+    ],
+    "trace": "face hastings-street_s_campbell-avenue-raymur-avenue (Hastings Street — south side, Campbell Avenue to Raymur Avenue): 0 member places dealt by nearest-face inside 384px; rule R3 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "doorway-ground",
+   "label": "Hastings Street — south side, Campbell Avenue to Raymur Avenue",
+   "poly": [
+    [
+     13155,
+     2703
+    ],
+    [
+     14323,
+     2703
+    ],
+    [
+     14323,
+     2983
+    ],
+    [
+     13155,
+     2983
+    ]
+   ],
+   "rules": [
+    "derived: SRO frontage (astoria-hotel) — doorway ground: residents on the stoop, outreach by day, trade after dark"
+   ],
+   "style": {
+    "edge": "#6f6f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(90,90,130,0.12)",
+    "labelColor": "#c3c3e0",
+    "pattern": "planks",
+    "patternColor": "rgba(160,160,210,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "hastings-street_s_campbell-avenue-raymur-avenue"
+  },
+  {
+   "derived": {
+    "face": "hastings-street_s_raymur-avenue-glen-drive",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 6,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 7,
+    "members": [
+     "Prototype Coffee",
+     "Big Joy",
+     "Hype Chocolate",
+     "Les Amis du Fromage",
+     "Strathcona Beer Company",
+     "The Archive Art and Printmaking Studio",
+     "Writer's Exchange"
+    ],
+    "rule": "R6",
+    "sro": [],
+    "trace": "face hastings-street_s_raymur-avenue-glen-drive (Hastings Street — south side, Raymur Avenue to Glen Drive): 7 member places dealt by nearest-face inside 384px; rule R6 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bench-ground",
+   "label": "Hastings Street — south side, Raymur Avenue to Glen Drive",
+   "poly": [
+    [
+     14323,
+     2703
+    ],
+    [
+     15833,
+     2703
+    ],
+    [
+     15833,
+     2983
+    ],
+    [
+     14323,
+     2983
+    ]
+   ],
+   "rules": [
+    "derived: unnamed-place cluster (6 places, no defining kind) — bench ground: dealers and crowd"
+   ],
+   "style": {
+    "edge": "#8a774f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(96,84,60,0.12)",
+    "labelColor": "#d8c69a",
+    "pattern": "planks",
+    "patternColor": "rgba(220,200,150,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "hastings-street_s_raymur-avenue-glen-drive"
+  },
+  {
+   "derived": {
+    "face": "hastings-street_s_glen-drive-clark-drive",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 4,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 5,
+    "members": [
+     "Pho Khanh Express",
+     "B3 Collective Commissary",
+     "Elite Vancouver Motors",
+     "Lucy's Frozen Custard",
+     "Moonlight Natural Pet Store"
+    ],
+    "rule": "R6",
+    "sro": [],
+    "trace": "face hastings-street_s_glen-drive-clark-drive (Hastings Street — south side, Glen Drive to Clark Drive): 5 member places dealt by nearest-face inside 384px; rule R6 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bench-ground",
+   "label": "Hastings Street — south side, Glen Drive to Clark Drive",
+   "poly": [
+    [
+     15833,
+     2703
+    ],
+    [
+     19501,
+     2703
+    ],
+    [
+     19501,
+     2983
+    ],
+    [
+     15833,
+     2983
+    ]
+   ],
+   "rules": [
+    "derived: unnamed-place cluster (4 places, no defining kind) — bench ground: dealers and crowd"
+   ],
+   "style": {
+    "edge": "#8a774f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(96,84,60,0.12)",
+    "labelColor": "#d8c69a",
+    "pattern": "planks",
+    "patternColor": "rgba(220,200,150,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "hastings-street_s_glen-drive-clark-drive"
+  },
+  {
+   "derived": {
+    "face": "pender-street_s_cambie-street-abbott-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 5,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 7,
+    "members": [
+     "Jam Cafe",
+     "531 Beatty Entrance Bike Parking",
+     "Gastown Massage Therapy",
+     "Lavender Hair",
+     "Proper Hair Salon",
+     "West Coast Strength & Movement",
+     "Devil's Elbow Ale and Smoke House"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face pender-street_s_cambie-street-abbott-street (Pender Street — south side, Cambie Street to Abbott Street): 7 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Pender Street — south side, Cambie Street to Abbott Street",
+   "poly": [
+    [
+     1223,
+     3327
+    ],
+    [
+     2472,
+     3327
+    ],
+    [
+     2472,
+     3941
+    ],
+    [
+     1223,
+     3941
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (1 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "pender-street_s_cambie-street-abbott-street"
+  },
+  {
+   "derived": {
+    "face": "pender-street_n_abbott-street-carrall-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 3,
+     "pharmacy": 0,
+     "place": 7,
+     "pub": 1,
+     "services": 1
+    },
+    "memberCount": 12,
+    "members": [
+     "Calabash Bistro",
+     "Caveman Cafe",
+     "McDonald's",
+     "Carrall & Hastings",
+     "Hifi Centre",
+     "Print Print",
+     "Skwachays Lodge Aboriginal Fair Trade Gallery",
+     "West Pender St (EB) at Abbott St",
+     "West Pender Street",
+     "West Pender Street",
+     "The West Pub",
+     "Elizabeth Fry Society"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face pender-street_n_abbott-street-carrall-street (Pender Street — north side, Abbott Street to Carrall Street): 12 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Pender Street — north side, Abbott Street to Carrall Street",
+   "poly": [
+    [
+     2472,
+     2983
+    ],
+    [
+     4592,
+     2983
+    ],
+    [
+     4592,
+     3263
+    ],
+    [
+     2472,
+     3263
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (3 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "pender-street_n_abbott-street-carrall-street"
+  },
+  {
+   "derived": {
+    "face": "pender-street_s_abbott-street-carrall-street",
+    "kinds": {
+     "civic": 4,
+     "convenience": 3,
+     "food": 10,
+     "pharmacy": 0,
+     "place": 40,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 58,
+    "members": [
+     "8EAST",
+     "Cineplex Odeon International Village Cinemas",
+     "Game Center",
+     "Piranha",
+     "7-Eleven",
+     "Express News",
+     "Yoko Yaya",
+     "Abdul's BBQ",
+     "Bali Thai",
+     "Carnitas Don Jose",
+     "Don José",
+     "Einstein Wrap House",
+     "Giant Panda",
+     "Keto Caveman",
+     "Little Bangkok",
+     "Tashkent",
+     "Tokyo In April",
+     "Abbott St (SB) at West Pender St",
+     "Amandas",
+     "Bayley Salon",
+     "Beauty Coworking Academy",
+     "Beauty Green",
+     "Biz Net Canada",
+     "Body Nutrition",
+     "Bossa nova",
+     "Business Depot",
+     "Chatr",
+     "Dress Mi",
+     "E & E Flowers + Gifts",
+     "Erin Templeton",
+     "Fastcell",
+     "Galaxy",
+     "Glory Link",
+     "Impark Lot #1338",
+     "Impark Lot #1338",
+     "Inglenuk",
+     "International House Vancouver",
+     "IrRepair.ca",
+     "K2 Haircut Studio",
+     "Krillapparel",
+     "Large Jade Antiques",
+     "Lulu",
+     "Mtt",
+     "Mtt Centre",
+     "Potter's",
+     "Rain City Games",
+     "Shanghai Alley Tattoo",
+     "Sparkle",
+     "Touch of Africa",
+     "Vikings Dragons",
+     "West Coast Shiatau Clinic",
+     "West Pender Street",
+     "West Pender Street",
+     "West Pender Street",
+     "West Pender Street",
+     "West Pender Street (WB) at Carrall Street",
+     "World Kids Books",
+     "Shiny Tea"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face pender-street_s_abbott-street-carrall-street (Pender Street — south side, Abbott Street to Carrall Street): 58 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Pender Street — south side, Abbott Street to Carrall Street",
+   "poly": [
+    [
+     2472,
+     3327
+    ],
+    [
+     4592,
+     3327
+    ],
+    [
+     4592,
+     3941
+    ],
+    [
+     2472,
+     3941
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (13 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "pender-street_s_abbott-street-carrall-street"
+  },
+  {
+   "derived": {
+    "face": "pender-street_s_carrall-street-columbia-street",
+    "kinds": {
+     "civic": 1,
+     "convenience": 0,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 16,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 17,
+    "members": [
+     "Chinese Cultural Centre",
+     "1889 Trading Co.",
+     "Baldylox Vintage",
+     "Eagle Souvenir & Gift",
+     "Fish Market Studio",
+     "Gens Interiors",
+     "Gum Wing Trading Ltd",
+     "High Pony Salon",
+     "Modernize Tailors",
+     "Ouro Fine Jewellery and Piercings",
+     "Private & Co.",
+     "Rising Sun Fashion Gift Shop",
+     "Sincere Gift Shop",
+     "Sino United Publishing",
+     "Sue Beauty Salon",
+     "The Modern Bartender",
+     "Zimt Chocolates"
+    ],
+    "rule": "R6",
+    "sro": [],
+    "trace": "face pender-street_s_carrall-street-columbia-street (Pender Street — south side, Carrall Street to Columbia Street): 17 member places dealt by nearest-face inside 384px; rule R6 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bench-ground",
+   "label": "Pender Street — south side, Carrall Street to Columbia Street",
+   "poly": [
+    [
+     4592,
+     3327
+    ],
+    [
+     5580,
+     3327
+    ],
+    [
+     5580,
+     3941
+    ],
+    [
+     4592,
+     3941
+    ]
+   ],
+   "rules": [
+    "derived: unnamed-place cluster (16 places, no defining kind) — bench ground: dealers and crowd"
+   ],
+   "style": {
+    "edge": "#8a774f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(96,84,60,0.12)",
+    "labelColor": "#d8c69a",
+    "pattern": "planks",
+    "patternColor": "rgba(220,200,150,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "pender-street_s_carrall-street-columbia-street"
+  },
+  {
+   "derived": {
+    "face": "pender-street_n_columbia-street-main-street",
+    "kinds": {
+     "civic": 2,
+     "convenience": 0,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 3,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 2,
+    "members": [
+     "Cell Universe - The Mobile Store",
+     "Vanmart Corner Store"
+    ],
+    "rule": "R3",
+    "sro": [],
+    "trace": "face pender-street_n_columbia-street-main-street (Pender Street — north side, Columbia Street to Main Street): 5 member places dealt by nearest-face inside 384px; rule R3 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "doorway-ground",
+   "label": "Pender Street — north side, Columbia Street to Main Street",
+   "poly": [
+    [
+     6943,
+     2983
+    ],
+    [
+     7023,
+     2983
+    ],
+    [
+     7023,
+     3263
+    ],
+    [
+     6943,
+     3263
+    ]
+   ],
+   "rules": [
+    "derived: SRO frontage (regent-hotel) — doorway ground: residents on the stoop, outreach by day, trade after dark"
+   ],
+   "style": {
+    "edge": "#6f6f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(90,90,130,0.12)",
+    "labelColor": "#c3c3e0",
+    "pattern": "planks",
+    "patternColor": "rgba(160,160,210,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "pender-street_n_columbia-street-main-street"
+  },
+  {
+   "derived": {
+    "face": "pender-street_s_columbia-street-main-street",
+    "kinds": {
+     "civic": 3,
+     "convenience": 0,
+     "food": 9,
+     "pharmacy": 1,
+     "place": 20,
+     "pub": 1,
+     "services": 1
+    },
+    "memberCount": 35,
+    "members": [
+     "Mah Society of Canada",
+     "The Chinese Freemasons",
+     "Wongs' Benevolent Association",
+     "Between 2 Buns Burgers",
+     "Chinatown BBQ",
+     "DD Mau Chinatown",
+     "Golden Smell Mee Malaysian Singaporeon Cuisine",
+     "House of India",
+     "Jade Dynasty Restaurant",
+     "New Town Bakery & Restaurant",
+     "Pizza Coming Soon",
+     "Uchu Cevicheria & Raw Bar",
+     "Sam's Pharmacy",
+     "Ai & Om Knives",
+     "Artistic Gems & Rocks",
+     "Bamboo Village",
+     "Blim",
+     "Carriage House Interiors",
+     "Chinatown Vintage Community Thrift Shop",
+     "CIBC",
+     "DecoAmi Interiors",
+     "Flatspot Longboard Shop",
+     "Foo Hung Curios",
+     "Fuling Gifts & Houseware",
+     "Good Luck Entertainment Centre",
+     "KK Boutique",
+     "Lightning Photo",
+     "Livestock",
+     "Montauk Sofa",
+     "Ochi Chinese Fashion",
+     "Seasons Travel Centre",
+     "The Chinese Tea Shop",
+     "Thousand Sunny Studio",
+     "Fortune Sound Club",
+     "Working Gear"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face pender-street_s_columbia-street-main-street (Pender Street — south side, Columbia Street to Main Street): 35 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Pender Street — south side, Columbia Street to Main Street",
+   "poly": [
+    [
+     5580,
+     3327
+    ],
+    [
+     7023,
+     3327
+    ],
+    [
+     7023,
+     3941
+    ],
+    [
+     5580,
+     3941
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Sam's Pharmacy) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "pender-street_s_columbia-street-main-street"
+  },
+  {
+   "derived": {
+    "face": "pender-street_n_main-street-gore-avenue",
+    "kinds": {
+     "civic": 1,
+     "convenience": 1,
+     "food": 1,
+     "pharmacy": 1,
+     "place": 4,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 3,
+    "members": [
+     "Prime Time Chicken and Chinese Food",
+     "Garlane Pharmacy",
+     "Chinatown"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face pender-street_n_main-street-gore-avenue (Pender Street — north side, Main Street to Gore Avenue): 9 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 2"
+   },
+   "kind": "anchored-retail",
+   "label": "Pender Street — north side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     7151,
+     2983
+    ],
+    [
+     7703,
+     2983
+    ],
+    [
+     7703,
+     3263
+    ],
+    [
+     7151,
+     3263
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Garlane Pharmacy) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "pender-street_n_main-street-gore-avenue"
+  },
+  {
+   "derived": {
+    "face": "pender-street_n_main-street-gore-avenue",
+    "kinds": {
+     "civic": 1,
+     "convenience": 1,
+     "food": 1,
+     "pharmacy": 1,
+     "place": 4,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 5,
+    "members": [
+     "The Rickshaw",
+     "Avella Foods",
+     "Chinatown Medical Group",
+     "Chinese Herbs Enterprises Ltd",
+     "Savoy Pub"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face pender-street_n_main-street-gore-avenue (Pender Street — north side, Main Street to Gore Avenue): 9 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 2 of 2"
+   },
+   "kind": "anchored-retail",
+   "label": "Pender Street — north side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     7703,
+     2983
+    ],
+    [
+     8455,
+     2983
+    ],
+    [
+     8455,
+     3263
+    ],
+    [
+     7703,
+     3263
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Garlane Pharmacy) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "pender-street_n_main-street-gore-avenue-2"
+  },
+  {
+   "derived": {
+    "face": "pender-street_s_main-street-gore-avenue",
+    "kinds": {
+     "civic": 1,
+     "convenience": 2,
+     "food": 7,
+     "pharmacy": 0,
+     "place": 17,
+     "pub": 0,
+     "services": 1
+    },
+    "memberCount": 28,
+    "members": [
+     "Kong Chow Benevolent Association of Canada",
+     "Jong Wah Company",
+     "Super Convenience",
+     "Gina's",
+     "Kam Wai Dim Sum",
+     "Kissa Tanto",
+     "Manpuku Bento",
+     "Mello",
+     "Meo",
+     "Propaganda Coffee",
+     "Akashic Records",
+     "Ca Wah Herbal Medicine",
+     "Chung Shan Trading Company",
+     "Continental Herbal Co. Ltd.",
+     "Diaz Combat Sports",
+     "Dollar Meat Store",
+     "Forum Home Appliances",
+     "Hang Chang Herbal Medicine",
+     "Hang Loong Herbal Products",
+     "Mikei",
+     "Small World Tattooing",
+     "TD",
+     "Ten Ren Tea",
+     "Vegan Supply",
+     "Wankow Travel",
+     "Yan Yuan Ye Barber Shop & Salon",
+     "Zhao Mah Bakery Ltd",
+     "May Wah Hotel"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face pender-street_s_main-street-gore-avenue (Pender Street — south side, Main Street to Gore Avenue): 28 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Pender Street — south side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     7023,
+     3327
+    ],
+    [
+     8455,
+     3327
+    ],
+    [
+     8455,
+     3941
+    ],
+    [
+     7023,
+     3941
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (9 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "pender-street_s_main-street-gore-avenue"
+  },
+  {
+   "derived": {
+    "face": "pender-street_n_gore-avenue-jackson-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 0,
+     "pharmacy": 1,
+     "place": 0,
+     "pub": 0,
+     "services": 1
+    },
+    "memberCount": 2,
+    "members": [
+     "Eastside Pharmacy Ltd.",
+     "New Fountain Shelter"
+    ],
+    "rule": "R1",
+    "sro": [
+     "hazelwood-hotel"
+    ],
+    "trace": "face pender-street_n_gore-avenue-jackson-avenue (Pender Street — north side, Gore Avenue to Jackson Avenue): 2 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Pender Street — north side, Gore Avenue to Jackson Avenue",
+   "poly": [
+    [
+     8455,
+     2983
+    ],
+    [
+     9524,
+     2983
+    ],
+    [
+     9524,
+     3263
+    ],
+    [
+     8455,
+     3263
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Eastside Pharmacy Ltd.) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "pender-street_n_gore-avenue-jackson-avenue"
+  },
+  {
+   "derived": {
+    "face": "pender-street_s_gore-avenue-jackson-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 3,
+     "pharmacy": 0,
+     "place": 3,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 6,
+    "members": [
+     "Barbara",
+     "Cofu",
+     "Hush",
+     "Chinatown Peace Church",
+     "Glossalon",
+     "Pender & Gore"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face pender-street_s_gore-avenue-jackson-avenue (Pender Street — south side, Gore Avenue to Jackson Avenue): 6 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Pender Street — south side, Gore Avenue to Jackson Avenue",
+   "poly": [
+    [
+     8455,
+     3327
+    ],
+    [
+     9588,
+     3327
+    ],
+    [
+     9588,
+     3941
+    ],
+    [
+     8455,
+     3941
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (3 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "pender-street_s_gore-avenue-jackson-avenue"
+  },
+  {
+   "derived": {
+    "face": "pender-street_n_jackson-avenue-heatley-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 0,
+     "pub": 0,
+     "services": 1
+    },
+    "memberCount": 1,
+    "members": [
+     "The Ashtrey Resource Recovery Centre"
+    ],
+    "rule": "R3",
+    "sro": [
+     "orwell-hotel"
+    ],
+    "trace": "face pender-street_n_jackson-avenue-heatley-avenue (Pender Street — north side, Jackson Avenue to Heatley Avenue): 1 member places dealt by nearest-face inside 384px; rule R3 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "doorway-ground",
+   "label": "Pender Street — north side, Jackson Avenue to Heatley Avenue",
+   "poly": [
+    [
+     9588,
+     2983
+    ],
+    [
+     10953,
+     2983
+    ],
+    [
+     10953,
+     3263
+    ],
+    [
+     9588,
+     3263
+    ]
+   ],
+   "rules": [
+    "derived: SRO frontage (orwell-hotel) — doorway ground: residents on the stoop, outreach by day, trade after dark"
+   ],
+   "style": {
+    "edge": "#6f6f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(90,90,130,0.12)",
+    "labelColor": "#c3c3e0",
+    "pattern": "planks",
+    "patternColor": "rgba(160,160,210,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "pender-street_n_jackson-avenue-heatley-avenue"
+  },
+  {
+   "derived": {
+    "face": "pender-street_n_hawks-avenue-campbell-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 1,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 2,
+     "pub": 1,
+     "services": 1
+    },
+    "memberCount": 5,
+    "members": [
+     "Khwaja Convenience Store",
+     "Forastera Vintage",
+     "Palace Tattoo",
+     "The Heatley",
+     "Mission Possible"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face pender-street_n_hawks-avenue-campbell-avenue (Pender Street — north side, Hawks Avenue to Campbell Avenue): 5 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Pender Street — north side, Hawks Avenue to Campbell Avenue",
+   "poly": [
+    [
+     12115,
+     2983
+    ],
+    [
+     13155,
+     2983
+    ],
+    [
+     13155,
+     3263
+    ],
+    [
+     12115,
+     3263
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (1 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "pender-street_n_hawks-avenue-campbell-avenue"
+  },
+  {
+   "derived": {
+    "face": "pender-street_n_campbell-avenue-raymur-avenue",
+    "kinds": {
+     "civic": 2,
+     "convenience": 0,
+     "food": 0,
+     "pharmacy": 1,
+     "place": 0,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 3,
+    "members": [
+     "VPL: nə́c̓aʔmat ct Strathcona Branch",
+     "YWCA Cause We Care House",
+     "CareRx"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face pender-street_n_campbell-avenue-raymur-avenue (Pender Street — north side, Campbell Avenue to Raymur Avenue): 3 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Pender Street — north side, Campbell Avenue to Raymur Avenue",
+   "poly": [
+    [
+     13219,
+     2983
+    ],
+    [
+     14323,
+     2983
+    ],
+    [
+     14323,
+     3263
+    ],
+    [
+     13219,
+     3263
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (CareRx) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "pender-street_n_campbell-avenue-raymur-avenue"
+  },
+  {
+   "derived": {
+    "face": "pender-street_n_raymur-avenue-glen-drive",
+    "kinds": {
+     "civic": 1,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 1,
+     "pub": 0,
+     "services": 1
+    },
+    "memberCount": 4,
+    "members": [
+     "Enterprising Women Making Art",
+     "S2 Cafe House",
+     "Knockout Thrift",
+     "Atira"
+    ],
+    "rule": "R4",
+    "sro": [],
+    "trace": "face pender-street_n_raymur-avenue-glen-drive (Pender Street — north side, Raymur Avenue to Glen Drive): 4 member places dealt by nearest-face inside 384px; rule R4 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "service-ground",
+   "label": "Pender Street — north side, Raymur Avenue to Glen Drive",
+   "poly": [
+    [
+     14323,
+     2983
+    ],
+    [
+     15833,
+     2983
+    ],
+    [
+     15833,
+     3263
+    ],
+    [
+     14323,
+     3263
+    ]
+   ],
+   "rules": [
+    "derived: service cluster (2 services/civic places) — Carnegie's rule generalized: morning queues, outreach, community"
+   ],
+   "style": {
+    "edge": "#5f8a72",
+    "edgeWidthPx": 1,
+    "fill": "rgba(60,110,90,0.12)",
+    "labelColor": "#b0d8c3",
+    "pattern": "solid",
+    "patternColor": null,
+    "patternStepPx": 0
+   },
+   "zone": "pender-street_n_raymur-avenue-glen-drive"
+  },
+  {
+   "derived": {
+    "face": "keefer-street_n_cambie-street-abbott-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 1,
+     "food": 6,
+     "pharmacy": 0,
+     "place": 10,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 17,
+    "members": [
+     "Neotown",
+     "Blenz Coffee",
+     "Charisma Social Club House",
+     "Mamalee",
+     "Pappa Roti",
+     "Pizzeria Ludica",
+     "Sushi Den",
+     "Barefoot Oasis",
+     "CuE Hair Salon",
+     "Dr. Patk's Hair Studio",
+     "Footbridge",
+     "FYidoctors",
+     "HC Express Hair Studio",
+     "Keefer & Abbott",
+     "Mayflower Beauty Spa",
+     "Stadium Dental",
+     "大統華 T&T Supermarket"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face keefer-street_n_cambie-street-abbott-street (Keefer Street — north side, Cambie Street to Abbott Street): 17 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Keefer Street — north side, Cambie Street to Abbott Street",
+   "poly": [
+    [
+     1223,
+     3941
+    ],
+    [
+     2472,
+     3941
+    ],
+    [
+     2472,
+     4554
+    ],
+    [
+     1223,
+     4554
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (7 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "keefer-street_n_cambie-street-abbott-street"
+  },
+  {
+   "derived": {
+    "face": "keefer-street_n_abbott-street-carrall-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 9,
+     "pharmacy": 1,
+     "place": 12,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 22,
+    "members": [
+     "Bubble King",
+     "Catfé",
+     "Odo Sushi",
+     "Ryo",
+     "Taco Time",
+     "The Hestia Hearth Cafe",
+     "Tina",
+     "Torimaru",
+     "Zenya",
+     "Rexall",
+     "Bling Nail Studio",
+     "Dr Serge Agafontsev",
+     "Fancy Gift",
+     "Fido",
+     "Freedom Mobile",
+     "Hoduya",
+     "Katie's Nails and Waxing",
+     "Lg Cashmere",
+     "Loooks Wow",
+     "Mòdú Hair Salon",
+     "One of a Kind Jade & Arts",
+     "Tinseltown Dental"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face keefer-street_n_abbott-street-carrall-street (Keefer Street — north side, Abbott Street to Carrall Street): 22 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Keefer Street — north side, Abbott Street to Carrall Street",
+   "poly": [
+    [
+     2472,
+     3941
+    ],
+    [
+     4592,
+     3941
+    ],
+    [
+     4592,
+     4554
+    ],
+    [
+     2472,
+     4554
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Rexall) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "keefer-street_n_abbott-street-carrall-street"
+  },
+  {
+   "derived": {
+    "face": "keefer-street_n_columbia-street-main-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 1,
+     "food": 3,
+     "pharmacy": 3,
+     "place": 4,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 12,
+    "members": [
+     "Mr Jones Convenience Store",
+     "Bao Bei",
+     "El Torito Mexican Restaurant",
+     "Virtuous Pie",
+     "Corning Drugs",
+     "Low Cost Western Pharmacy",
+     "Pharmatrust Pharmacy",
+     "Dr. Y. M. Lam",
+     "Keefer Walk-In and Medical Clinic",
+     "Purple Haze Vapes And Smoke Shop",
+     "S Hair Salon",
+     "The Keefer Bar"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face keefer-street_n_columbia-street-main-street (Keefer Street — north side, Columbia Street to Main Street): 12 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Keefer Street — north side, Columbia Street to Main Street",
+   "poly": [
+    [
+     5580,
+     3941
+    ],
+    [
+     7023,
+     3941
+    ],
+    [
+     7023,
+     4554
+    ],
+    [
+     5580,
+     4554
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Corning Drugs) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "keefer-street_n_columbia-street-main-street"
+  },
+  {
+   "derived": {
+    "face": "keefer-street_s_columbia-street-main-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 2,
+     "pharmacy": 0,
+     "place": 4,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 6,
+    "members": [
+     "Annabelle's",
+     "Juke",
+     "Crosstown Dental",
+     "Dr.Simon Ko",
+     "Keefer & Columbia",
+     "RBC Royal Bank"
+    ],
+    "rule": "R5b",
+    "sro": [],
+    "trace": "face keefer-street_s_columbia-street-main-street (Keefer Street — south side, Columbia Street to Main Street): 6 member places dealt by nearest-face inside 384px; rule R5b fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Keefer Street — south side, Columbia Street to Main Street",
+   "poly": [
+    [
+     5516,
+     4618
+    ],
+    [
+     7023,
+     4618
+    ],
+    [
+     7023,
+     4996
+    ],
+    [
+     5516,
+     4996
+    ]
+   ],
+   "rules": [
+    "derived: mixed frontage (2 food/convenience among 6 member places) — a real strip is shops among other ground: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "keefer-street_s_columbia-street-main-street"
+  },
+  {
+   "derived": {
+    "face": "keefer-street_n_main-street-gore-avenue",
+    "kinds": {
+     "civic": 1,
+     "convenience": 1,
+     "food": 4,
+     "pharmacy": 1,
+     "place": 13,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 21,
+    "members": [
+     "China Cloud",
+     "Xiang Wang Enterprise Inc",
+     "Los Sapos Tacos",
+     "Maxim's Bakery & Restaurant",
+     "RedBeef Noodle Kitchen",
+     "The Boss Bakery & Restaurant",
+     "Stepping Stone Pharmacy",
+     "Cheung Sing Herbal and Birds Nest Company",
+     "Chinatown Gift Shop",
+     "Evergreen Taoist Church Of Canada",
+     "Ga Cheong Herbal Medicine Co Ltd",
+     "GMLK Gift Shop",
+     "Lucky Hair Cut",
+     "Naturally Urban",
+     "Po Kong Enterprises",
+     "Sing Chong Food Center",
+     "Sun Fresh Bakery",
+     "Tak Hing Loong Trading Co Ltd",
+     "Tootsie Tootsie Kids",
+     "Yuen Tai Hong Herbal Centre",
+     "Bagheera"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face keefer-street_n_main-street-gore-avenue (Keefer Street — north side, Main Street to Gore Avenue): 21 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Keefer Street — north side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     7023,
+     3941
+    ],
+    [
+     8455,
+     3941
+    ],
+    [
+     8455,
+     4554
+    ],
+    [
+     7023,
+     4554
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Stepping Stone Pharmacy) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "keefer-street_n_main-street-gore-avenue"
+  },
+  {
+   "derived": {
+    "face": "keefer-street_s_main-street-gore-avenue",
+    "kinds": {
+     "civic": 1,
+     "convenience": 0,
+     "food": 2,
+     "pharmacy": 0,
+     "place": 10,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 13,
+    "members": [
+     "Lung Jen Benevolent Society",
+     "Tatos Kitchen",
+     "Tim Hortons",
+     "Cute City Sales",
+     "Eastside Boxing Club",
+     "Fine Edge Beauty & Barber Supply",
+     "Relove Furniture",
+     "Scotiabank",
+     "Second Beauty Salon",
+     "Tosi Italian Food Import Co",
+     "Vancity",
+     "Via Pasta",
+     "Zukay Beauty Center"
+    ],
+    "rule": "R5b",
+    "sro": [],
+    "trace": "face keefer-street_s_main-street-gore-avenue (Keefer Street — south side, Main Street to Gore Avenue): 13 member places dealt by nearest-face inside 384px; rule R5b fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Keefer Street — south side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     7023,
+     4618
+    ],
+    [
+     8455,
+     4618
+    ],
+    [
+     8455,
+     4996
+    ],
+    [
+     7023,
+     4996
+    ]
+   ],
+   "rules": [
+    "derived: mixed frontage (2 food/convenience among 13 member places) — a real strip is shops among other ground: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "keefer-street_s_main-street-gore-avenue"
+  },
+  {
+   "derived": {
+    "face": "keefer-street_n_gore-avenue-jackson-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 5,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 6,
+    "members": [
+     "Addah",
+     "Christ Church of China",
+     "Hang Fung Herbal Products Inc",
+     "Hung Win Seafood Ltd",
+     "Money Foods Enterprises",
+     "Strathcona Montessori"
+    ],
+    "rule": "R6",
+    "sro": [],
+    "trace": "face keefer-street_n_gore-avenue-jackson-avenue (Keefer Street — north side, Gore Avenue to Jackson Avenue): 6 member places dealt by nearest-face inside 384px; rule R6 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bench-ground",
+   "label": "Keefer Street — north side, Gore Avenue to Jackson Avenue",
+   "poly": [
+    [
+     8455,
+     3941
+    ],
+    [
+     9588,
+     3941
+    ],
+    [
+     9588,
+     4554
+    ],
+    [
+     8455,
+     4554
+    ]
+   ],
+   "rules": [
+    "derived: unnamed-place cluster (5 places, no defining kind) — bench ground: dealers and crowd"
+   ],
+   "style": {
+    "edge": "#8a774f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(96,84,60,0.12)",
+    "labelColor": "#d8c69a",
+    "pattern": "planks",
+    "patternColor": "rgba(220,200,150,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "keefer-street_n_gore-avenue-jackson-avenue"
+  },
+  {
+   "derived": {
+    "face": "keefer-street_s_gore-avenue-jackson-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 0,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 2,
+    "members": [
+     "Oyster Express",
+     "Bleach@611 - Listening?? Room"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face keefer-street_s_gore-avenue-jackson-avenue (Keefer Street — south side, Gore Avenue to Jackson Avenue): 2 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Keefer Street — south side, Gore Avenue to Jackson Avenue",
+   "poly": [
+    [
+     8455,
+     4618
+    ],
+    [
+     9588,
+     4618
+    ],
+    [
+     9588,
+     4996
+    ],
+    [
+     8455,
+     4996
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (1 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "keefer-street_s_gore-avenue-jackson-avenue"
+  },
+  {
+   "derived": {
+    "face": "georgia-street_n_cambie-street-abbott-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 1,
+     "place": 1,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 3,
+    "members": [
+     "Costco Food Court",
+     "Costco Pharmacy",
+     "Costco"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face georgia-street_n_cambie-street-abbott-street (Georgia Street — north side, Cambie Street to Abbott Street): 3 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Georgia Street — north side, Cambie Street to Abbott Street",
+   "poly": [
+    [
+     1223,
+     4996
+    ],
+    [
+     2472,
+     4996
+    ],
+    [
+     2472,
+     5374
+    ],
+    [
+     1223,
+     5374
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Costco Pharmacy) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "georgia-street_n_cambie-street-abbott-street"
+  },
+  {
+   "derived": {
+    "face": "georgia-street_s_cambie-street-abbott-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 4,
+     "pharmacy": 0,
+     "place": 2,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 7,
+    "members": [
+     "Captains Room",
+     "Crisp",
+     "Konica Minolta Champion's Club",
+     "Triple O's",
+     "Rogers Arena Parking Garage - Lot #987",
+     "Toyota Ticket Centre",
+     "The Sportsbar LIVE! At Rogers Arena"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face georgia-street_s_cambie-street-abbott-street (Georgia Street — south side, Cambie Street to Abbott Street): 7 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Georgia Street — south side, Cambie Street to Abbott Street",
+   "poly": [
+    [
+     1223,
+     5438
+    ],
+    [
+     2472,
+     5438
+    ],
+    [
+     2472,
+     5950
+    ],
+    [
+     1223,
+     5950
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (4 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "georgia-street_s_cambie-street-abbott-street"
+  },
+  {
+   "derived": {
+    "face": "georgia-street_n_main-street-gore-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 7,
+     "pharmacy": 1,
+     "place": 12,
+     "pub": 2,
+     "services": 0
+    },
+    "memberCount": 22,
+    "members": [
+     "Ba Le Sandwich Shop",
+     "Blnd Tger Dumplings",
+     "Cantina Di Luigi",
+     "Fat Mao Noodles",
+     "Fiorino",
+     "Straight Outta Brooklyn NYC Pizza",
+     "The Ramen Butcher",
+     "Corning Drugs",
+     "Carley Quality Meat Ltd.",
+     "Decolonial Clothing",
+     "La Bomba Floristry",
+     "Liang You Book Co Ltd",
+     "Mah Roy Market",
+     "Massy Books",
+     "New Kowloon Salon & Beauty",
+     "New Shanghai Barbershop",
+     "QALI Hair Extension Studio & Salon",
+     "Sio Bread",
+     "The Vapory",
+     "Treasure Green Tea Company",
+     "Laowai",
+     "London Pub"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face georgia-street_n_main-street-gore-avenue (Georgia Street — north side, Main Street to Gore Avenue): 22 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Georgia Street — north side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     6943,
+     4996
+    ],
+    [
+     8455,
+     4996
+    ],
+    [
+     8455,
+     5374
+    ],
+    [
+     6943,
+     5374
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Corning Drugs) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "georgia-street_n_main-street-gore-avenue"
+  },
+  {
+   "derived": {
+    "face": "georgia-street_s_main-street-gore-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 5,
+     "pub": 2,
+     "services": 0
+    },
+    "memberCount": 7,
+    "members": [
+     "China Housewares Discount Centre",
+     "East Georgia Dental",
+     "Garlock Seafoods",
+     "Quality Enterprise Ltd.",
+     "Tin Lee Market",
+     "Brickhouse",
+     "The Irish Heather Shebeen"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face georgia-street_s_main-street-gore-avenue (Georgia Street — south side, Main Street to Gore Avenue): 7 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Georgia Street — south side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     6943,
+     5438
+    ],
+    [
+     8455,
+     5438
+    ],
+    [
+     8455,
+     5950
+    ],
+    [
+     6943,
+     5950
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (2 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "georgia-street_s_main-street-gore-avenue"
+  },
+  {
+   "derived": {
+    "face": "georgia-street_s_gore-avenue-jackson-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 0,
+     "pharmacy": 0,
+     "place": 4,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 4,
+    "members": [
+     "Good Day Studio",
+     "Gore Street Vintage",
+     "Strathcona Denture Clinic",
+     "Trackstand Cycleworks"
+    ],
+    "rule": "R6",
+    "sro": [],
+    "trace": "face georgia-street_s_gore-avenue-jackson-avenue (Georgia Street — south side, Gore Avenue to Jackson Avenue): 4 member places dealt by nearest-face inside 384px; rule R6 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bench-ground",
+   "label": "Georgia Street — south side, Gore Avenue to Jackson Avenue",
+   "poly": [
+    [
+     8455,
+     5438
+    ],
+    [
+     9588,
+     5438
+    ],
+    [
+     9588,
+     5950
+    ],
+    [
+     8455,
+     5950
+    ]
+   ],
+   "rules": [
+    "derived: unnamed-place cluster (4 places, no defining kind) — bench ground: dealers and crowd"
+   ],
+   "style": {
+    "edge": "#8a774f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(96,84,60,0.12)",
+    "labelColor": "#d8c69a",
+    "pattern": "planks",
+    "patternColor": "rgba(220,200,150,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "georgia-street_s_gore-avenue-jackson-avenue"
+  },
+  {
+   "derived": {
+    "face": "prior-street-terminal-avenue_s_columbia-street-main-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 0,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 1,
+    "members": [
+     "McDonald's"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face prior-street-terminal-avenue_s_columbia-street-main-street (Prior Street / Terminal Avenue — south side, Columbia Street to Main Street): 2 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Prior Street / Terminal Avenue — south side, Columbia Street to Main Street",
+   "poly": [
+    [
+     5516,
+     10281
+    ],
+    [
+     7023,
+     10281
+    ],
+    [
+     7023,
+     11305
+    ],
+    [
+     5516,
+     11305
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (1 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "prior-street-terminal-avenue_s_columbia-street-main-street"
+  },
+  {
+   "derived": {
+    "face": "prior-street-terminal-avenue_s_main-street-gore-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 4,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 4,
+    "members": [
+     "Tim Hortons",
+     "Terminal Avenue (EB) at Western Street",
+     "Western Street",
+     "Western Street"
+    ],
+    "rule": "R6",
+    "sro": [],
+    "trace": "face prior-street-terminal-avenue_s_main-street-gore-avenue (Prior Street / Terminal Avenue — south side, Main Street to Gore Avenue): 5 member places dealt by nearest-face inside 384px; rule R6 fired; clipped against the set pieces → piece 1 of 1"
+   },
+   "kind": "bench-ground",
+   "label": "Prior Street / Terminal Avenue — south side, Main Street to Gore Avenue",
+   "poly": [
+    [
+     7023,
+     10281
+    ],
+    [
+     8455,
+     10281
+    ],
+    [
+     8455,
+     11305
+    ],
+    [
+     7023,
+     11305
+    ]
+   ],
+   "rules": [
+    "derived: unnamed-place cluster (4 places, no defining kind) — bench ground: dealers and crowd"
+   ],
+   "style": {
+    "edge": "#8a774f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(96,84,60,0.12)",
+    "labelColor": "#d8c69a",
+    "pattern": "planks",
+    "patternColor": "rgba(220,200,150,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "prior-street-terminal-avenue_s_main-street-gore-avenue"
+  },
+  {
+   "derived": {
+    "face": "cambie-street_w_powell-street-cordova-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 5,
+     "pharmacy": 0,
+     "place": 28,
+     "pub": 1,
+     "services": 1
+    },
+    "memberCount": 22,
+    "members": [
+     "Nemesis",
+     "New Amsterdam Cafe",
+     "Saunter",
+     "Social Crust Cafe & Catering",
+     "Avenue Road",
+     "BC Marijuana Party Bookstore",
+     "Cavalier",
+     "CCHQ Vapour Lounge",
+     "Coalition Skin",
+     "CosmoProf",
+     "Dad's Printing",
+     "Homer St (NB) at West Pender St",
+     "Kado Flower Studios",
+     "Studio Black",
+     "Thrift Store",
+     "West Hastings St (EB) at Homer St",
+     "West Hastings St (WB) at Hamilton St",
+     "West Hastings Street",
+     "West Pender St (WB) at Hamilton St",
+     "West Pender Street",
+     "The Magnet",
+     "Rights of Passage"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face cambie-street_w_powell-street-cordova-street (Cambie Street — west side, Powell Street to Cordova Street): 35 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Cambie Street — west side, Powell Street to Cordova Street",
+   "poly": [
+    [
+     199,
+     1010
+    ],
+    [
+     1223,
+     1010
+    ],
+    [
+     1223,
+     2080
+    ],
+    [
+     199,
+     2080
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (5 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "cambie-street_w_powell-street-cordova-street"
+  },
+  {
+   "derived": {
+    "face": "cambie-street_w_cordova-street-hastings-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 4,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 4,
+    "members": [
+     "Major Interiors",
+     "West Pender St (EB) at Hamilton St",
+     "West Pender Street",
+     "West Pender Street"
+    ],
+    "rule": "R6",
+    "sro": [],
+    "trace": "face cambie-street_w_cordova-street-hastings-street (Cambie Street — west side, Cordova Street to Hastings Street): 5 member places dealt by nearest-face inside 384px; rule R6 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "bench-ground",
+   "label": "Cambie Street — west side, Cordova Street to Hastings Street",
+   "poly": [
+    [
+     199,
+     2080
+    ],
+    [
+     1223,
+     2080
+    ],
+    [
+     1223,
+     2703
+    ],
+    [
+     199,
+     2703
+    ]
+   ],
+   "rules": [
+    "derived: unnamed-place cluster (4 places, no defining kind) — bench ground: dealers and crowd"
+   ],
+   "style": {
+    "edge": "#8a774f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(96,84,60,0.12)",
+    "labelColor": "#d8c69a",
+    "pattern": "planks",
+    "patternColor": "rgba(220,200,150,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "cambie-street_w_cordova-street-hastings-street"
+  },
+  {
+   "derived": {
+    "face": "cambie-street_w_pender-street-keefer-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 3,
+     "pharmacy": 0,
+     "place": 3,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 6,
+    "members": [
+     "Chambar",
+     "Marugame Udon",
+     "Tim Hortons",
+     "Aarm Dental Group on Beatty",
+     "Dunsmuir & Beatty",
+     "Provide"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face cambie-street_w_pender-street-keefer-street (Cambie Street — west side, Pender Street to Keefer Street): 6 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Cambie Street — west side, Pender Street to Keefer Street",
+   "poly": [
+    [
+     199,
+     3263
+    ],
+    [
+     1223,
+     3263
+    ],
+    [
+     1223,
+     4618
+    ],
+    [
+     199,
+     4618
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (3 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "cambie-street_w_pender-street-keefer-street"
+  },
+  {
+   "derived": {
+    "face": "cambie-street_w_georgia-street-prior-street-terminal-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 2,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 4,
+    "members": [
+     "Dawson's Hot Dogs",
+     "Aquilini Centre West",
+     "Impark Lot #1888",
+     "Batch"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face cambie-street_w_georgia-street-prior-street-terminal-avenue (Cambie Street — west side, Georgia Street to Prior Street / Terminal Avenue): 4 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Cambie Street — west side, Georgia Street to Prior Street / Terminal Avenue",
+   "poly": [
+    [
+     199,
+     5374
+    ],
+    [
+     1223,
+     5374
+    ],
+    [
+     1223,
+     10281
+    ],
+    [
+     199,
+     10281
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (1 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "cambie-street_w_georgia-street-prior-street-terminal-avenue"
+  },
+  {
+   "derived": {
+    "face": "cambie-street_e_georgia-street-prior-street-terminal-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 3,
+     "pharmacy": 0,
+     "place": 1,
+     "pub": 2,
+     "services": 0
+    },
+    "memberCount": 6,
+    "members": [
+     "Carve/Catch",
+     "Panago",
+     "Steamers",
+     "BC Place Stadium East/West",
+     "ensō Event Centre",
+     "Molson Hockey House"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face cambie-street_e_georgia-street-prior-street-terminal-avenue (Cambie Street — east side, Georgia Street to Prior Street / Terminal Avenue): 6 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Cambie Street — east side, Georgia Street to Prior Street / Terminal Avenue",
+   "poly": [
+    [
+     1287,
+     5950
+    ],
+    [
+     1847,
+     5950
+    ],
+    [
+     1847,
+     10281
+    ],
+    [
+     1287,
+     10281
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (2 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "cambie-street_e_georgia-street-prior-street-terminal-avenue"
+  },
+  {
+   "derived": {
+    "face": "abbott-street_w_georgia-street-prior-street-terminal-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 3,
+     "pharmacy": 0,
+     "place": 2,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 5,
+    "members": [
+     "Madrí Excepcional Lounge",
+     "Rogers Studio Lounge",
+     "Triple Os",
+     "Canucks Team Store",
+     "Rogers Arena West Lot"
+    ],
+    "rule": "R5",
+    "sro": [],
+    "trace": "face abbott-street_w_georgia-street-prior-street-terminal-avenue (Abbott Street — west side, Georgia Street to Prior Street / Terminal Avenue): 5 member places dealt by nearest-face inside 384px; rule R5 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Abbott Street — west side, Georgia Street to Prior Street / Terminal Avenue",
+   "poly": [
+    [
+     1847,
+     5950
+    ],
+    [
+     2408,
+     5950
+    ],
+    [
+     2408,
+     10281
+    ],
+    [
+     1847,
+     10281
+    ]
+   ],
+   "rules": [
+    "derived: food cluster (3 food/convenience places) — the blanket's rule generalized: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "abbott-street_w_georgia-street-prior-street-terminal-avenue"
+  },
+  {
+   "derived": {
+    "face": "main-street_e_cordova-street-hastings-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 0,
+     "pharmacy": 1,
+     "place": 0,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 1,
+    "members": [
+     "Owl Drugs"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face main-street_e_cordova-street-hastings-street (Main Street — east side, Cordova Street to Hastings Street): 1 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Main Street — east side, Cordova Street to Hastings Street",
+   "poly": [
+    [
+     7023,
+     2623
+    ],
+    [
+     7337,
+     2623
+    ],
+    [
+     7337,
+     2703
+    ],
+    [
+     7023,
+     2703
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (Owl Drugs) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "main-street_e_cordova-street-hastings-street"
+  },
+  {
+   "derived": {
+    "face": "main-street_w_georgia-street-prior-street-terminal-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 1,
+     "food": 1,
+     "pharmacy": 1,
+     "place": 1,
+     "pub": 2,
+     "services": 0
+    },
+    "memberCount": 6,
+    "members": [
+     "Vibe & Bite",
+     "Mortadella",
+     "IIDA Pharmacy",
+     "The Source",
+     "The Boxcar",
+     "The Cobalt"
+    ],
+    "rule": "R1",
+    "sro": [],
+    "trace": "face main-street_w_georgia-street-prior-street-terminal-avenue (Main Street — west side, Georgia Street to Prior Street / Terminal Avenue): 6 member places dealt by nearest-face inside 384px; rule R1 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "anchored-retail",
+   "label": "Main Street — west side, Georgia Street to Prior Street / Terminal Avenue",
+   "poly": [
+    [
+     6261,
+     5374
+    ],
+    [
+     6943,
+     5374
+    ],
+    [
+     6943,
+     10281
+    ],
+    [
+     6261,
+     10281
+    ]
+   ],
+   "rules": [
+    "derived: a pharmacy anchors this face (IIDA Pharmacy) — the NW corner's rule generalized: vendors + pharmacy security, no hangout crowd"
+   ],
+   "style": {
+    "edge": "#a8a98f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(180,180,160,0.10)",
+    "labelColor": "#d8d8c3",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.20)",
+    "patternStepPx": 28
+   },
+   "zone": "main-street_w_georgia-street-prior-street-terminal-avenue"
+  },
+  {
+   "derived": {
+    "face": "main-street_e_georgia-street-prior-street-terminal-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 2,
+     "pharmacy": 0,
+     "place": 0,
+     "pub": 2,
+     "services": 0
+    },
+    "memberCount": 4,
+    "members": [
+     "Loreto Brunch & Diner",
+     "Loreto Brunch and Dinner",
+     "The American",
+     "The Ivanhoe Pub"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face main-street_e_georgia-street-prior-street-terminal-avenue (Main Street — east side, Georgia Street to Prior Street / Terminal Avenue): 4 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Main Street — east side, Georgia Street to Prior Street / Terminal Avenue",
+   "poly": [
+    [
+     7023,
+     5950
+    ],
+    [
+     7707,
+     5950
+    ],
+    [
+     7707,
+     10281
+    ],
+    [
+     7023,
+     10281
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (2 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "main-street_e_georgia-street-prior-street-terminal-avenue"
+  },
+  {
+   "derived": {
+    "face": "gore-avenue_w_georgia-street-prior-street-terminal-avenue",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 2,
+     "pharmacy": 0,
+     "place": 5,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 8,
+    "members": [
+     "Crackle Creme",
+     "Harvest Community Foods",
+     "Chi Shing Trading Co Ltd",
+     "Hunter & Hare",
+     "Life & Colour Salon",
+     "Noize To Go",
+     "NÜLA Salon & Apothecary",
+     "Bar Gobo"
+    ],
+    "rule": "R5b",
+    "sro": [],
+    "trace": "face gore-avenue_w_georgia-street-prior-street-terminal-avenue (Gore Avenue — west side, Georgia Street to Prior Street / Terminal Avenue): 8 member places dealt by nearest-face inside 384px; rule R5b fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "retail-frontage",
+   "label": "Gore Avenue — west side, Georgia Street to Prior Street / Terminal Avenue",
+   "poly": [
+    [
+     7707,
+     5950
+    ],
+    [
+     8391,
+     5950
+    ],
+    [
+     8391,
+     10281
+    ],
+    [
+     7707,
+     10281
+    ]
+   ],
+   "rules": [
+    "derived: mixed frontage (2 food/convenience among 8 member places) — a real strip is shops among other ground: vendors and crowd"
+   ],
+   "style": {
+    "edge": "#b07a3f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(198,120,44,0.10)",
+    "labelColor": "#d8b28a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.15)",
+    "patternStepPx": 16
+   },
+   "zone": "gore-avenue_w_georgia-street-prior-street-terminal-avenue"
+  },
+  {
+   "derived": {
+    "face": "clark-drive_e_cordova-street-hastings-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 5,
+     "pub": 0,
+     "services": 0
+    },
+    "memberCount": 3,
+    "members": [
+     "Axum Ethiopian Restaurant",
+     "Minit-Tune & Brake Auto Centres",
+     "Reclaimed Wood Furniture Wholesale"
+    ],
+    "rule": "R6",
+    "sro": [],
+    "trace": "face clark-drive_e_cordova-street-hastings-street (Clark Drive — east side, Cordova Street to Hastings Street): 6 member places dealt by nearest-face inside 384px; rule R6 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "bench-ground",
+   "label": "Clark Drive — east side, Cordova Street to Hastings Street",
+   "poly": [
+    [
+     19501,
+     2016
+    ],
+    [
+     20525,
+     2016
+    ],
+    [
+     20525,
+     2703
+    ],
+    [
+     19501,
+     2703
+    ]
+   ],
+   "rules": [
+    "derived: unnamed-place cluster (5 places, no defining kind) — bench ground: dealers and crowd"
+   ],
+   "style": {
+    "edge": "#8a774f",
+    "edgeWidthPx": 1,
+    "fill": "rgba(96,84,60,0.12)",
+    "labelColor": "#d8c69a",
+    "pattern": "planks",
+    "patternColor": "rgba(220,200,150,0.16)",
+    "patternStepPx": 14
+   },
+   "zone": "clark-drive_e_cordova-street-hastings-street"
+  },
+  {
+   "derived": {
+    "face": "clark-drive_e_pender-street-keefer-street",
+    "kinds": {
+     "civic": 0,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 6,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 8,
+    "members": [
+     "Yuan Coffee",
+     "Ben Auto Body Ltd",
+     "Coffee Central Roasting",
+     "FactorE Motors",
+     "Icy Cool Automotive Parts & Service Ltd",
+     "Imperial Autobody",
+     "Vespa Metro Vancouver",
+     "Superflux Beer Store"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face clark-drive_e_pender-street-keefer-street (Clark Drive — east side, Pender Street to Keefer Street): 8 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Clark Drive — east side, Pender Street to Keefer Street",
+   "poly": [
+    [
+     19501,
+     3263
+    ],
+    [
+     20525,
+     3263
+    ],
+    [
+     20525,
+     4618
+    ],
+    [
+     19501,
+     4618
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (1 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "clark-drive_e_pender-street-keefer-street"
+  },
+  {
+   "derived": {
+    "face": "clark-drive_e_georgia-street-prior-street-terminal-avenue",
+    "kinds": {
+     "civic": 2,
+     "convenience": 0,
+     "food": 1,
+     "pharmacy": 0,
+     "place": 1,
+     "pub": 1,
+     "services": 0
+    },
+    "memberCount": 1,
+    "members": [
+     "Doe Coffee Roasters"
+    ],
+    "rule": "R2",
+    "sro": [],
+    "trace": "face clark-drive_e_georgia-street-prior-street-terminal-avenue (Clark Drive — east side, Georgia Street to Prior Street / Terminal Avenue): 5 member places dealt by nearest-face inside 384px; rule R2 fired; clipped against the set pieces and avenue precedence → piece 1 of 1"
+   },
+   "kind": "bar-frontage",
+   "label": "Clark Drive — east side, Georgia Street to Prior Street / Terminal Avenue",
+   "poly": [
+    [
+     19501,
+     5374
+    ],
+    [
+     20525,
+     5374
+    ],
+    [
+     20525,
+     10281
+    ],
+    [
+     19501,
+     10281
+    ]
+   ],
+   "rules": [
+    "derived: pub cluster (1 pubs) — the Lamplighter pattern generalized: evening crowd, door security, late trade"
+   ],
+   "style": {
+    "edge": "#8a5f9e",
+    "edgeWidthPx": 1,
+    "fill": "rgba(120,60,140,0.12)",
+    "labelColor": "#cdb0dd",
+    "pattern": "stripes",
+    "patternColor": "rgba(200,150,230,0.18)",
+    "patternStepPx": 12
+   },
+   "zone": "clark-drive_e_georgia-street-prior-street-terminal-avenue"
+  }
+ ],
+ "meta": {
+  "alley_east_edge_px": 7337,
+  "blanket_row_east_edge_px": 7703,
+  "derived": {
+   "derivedZones": 74,
+   "facesBuilt": 324,
+   "facesClassified": 74,
+   "openStreet": 184,
+   "placesCovered": 711,
+   "placesTotal": 895,
+   "sroDisposition": [
     {
-      "zone": "merch_block_south",
-      "label": "Merch Blanket — Hastings, south side",
-      "kind": "merch-blanket",
-      "poly": [
-        [
-          6983,
-          2703
-        ],
-        [
-          7703,
-          2703
-        ],
-        [
-          7703,
-          2831
-        ],
-        [
-          6983,
-          2831
-        ]
-      ],
-      "rules": [
-        "vendors lay out cardboard/bag/blanket merch setups, purchasable",
-        "dense hanging-out population at all hours"
-      ],
-      "style": {
-        "fill": "rgba(198,64,44,0.20)",
-        "edge": "#e2725b",
-        "pattern": "checker",
-        "patternColor": "rgba(255,190,120,0.35)",
-        "patternStepPx": 16,
-        "edgeWidthPx": 2,
-        "labelColor": "#ffb59a"
-      }
+     "ground": "derived zone hastings-street_s_abbott-street-carrall-street",
+     "id": "portland-hotel",
+     "name": "Portland Hotel"
     },
     {
-      "zone": "merch_block_main_east",
-      "label": "Merch Blanket — Main, east side",
-      "kind": "merch-blanket",
-      "poly": [
-        [
-          7023,
-          2831
-        ],
-        [
-          7151,
-          2831
-        ],
-        [
-          7151,
-          3295
-        ],
-        [
-          7023,
-          3295
-        ]
-      ],
-      "rules": [
-        "merch setups continue down the east side of Main to Pender"
-      ],
-      "style": {
-        "fill": "rgba(198,64,44,0.14)",
-        "edge": "#d1603d",
-        "pattern": "checker",
-        "patternColor": "rgba(255,190,120,0.28)",
-        "patternStepPx": 16,
-        "edgeWidthPx": 2,
-        "labelColor": "#ffb59a"
-      }
+     "ground": "set piece carnegie_sw",
+     "id": "regent-hotel",
+     "name": "Regent Hotel"
     },
     {
-      "zone": "native_block",
-      "label": "Native Block",
-      "kind": "native-block",
-      "poly": [
-        [
-          6983,
-          2495
-        ],
-        [
-          7337,
-          2495
-        ],
-        [
-          7337,
-          2623
-        ],
-        [
-          6983,
-          2623
-        ]
-      ],
-      "rules": [
-        "Indigenous smoke vendors",
-        "no generic hangout crowd"
-      ],
-      "style": {
-        "fill": "rgba(38,120,113,0.22)",
-        "edge": "#39a08f",
-        "pattern": "stripes",
-        "patternColor": "rgba(240,220,160,0.40)",
-        "patternStepPx": 12,
-        "edgeWidthPx": 2,
-        "labelColor": "#bfe8dc"
-      }
+     "ground": "set piece nw_corner",
+     "id": "maple-hotel",
+     "name": "Maple Hotel"
     },
     {
-      "zone": "benches_south",
-      "label": "The Benches",
-      "kind": "benches",
-      "poly": [
-        [
-          6503,
-          2703
-        ],
-        [
-          6983,
-          2703
-        ],
-        [
-          6983,
-          2767
-        ],
-        [
-          6503,
-          2767
-        ]
-      ],
-      "rules": [
-        "benches, very busy always",
-        "dealer concentration"
-      ],
-      "style": {
-        "fill": "rgba(96,84,60,0.25)",
-        "edge": "#a98f5f",
-        "pattern": "planks",
-        "patternColor": "rgba(220,200,150,0.35)",
-        "patternStepPx": 14,
-        "edgeWidthPx": 2,
-        "labelColor": "#e6d3a3"
-      }
+     "ground": "derived zone hastings-street_n_main-street-gore-avenue",
+     "id": "afton-hotel",
+     "name": "Afton Hotel"
     },
     {
-      "zone": "carnegie_sw",
-      "label": "Carnegie SW",
-      "kind": "carnegie",
-      "poly": [
-        [
-          6223,
-          2703
-        ],
-        [
-          6943,
-          2703
-        ],
-        [
-          6943,
-          3295
-        ],
-        [
-          6223,
-          3295
-        ]
-      ],
-      "rules": [
-        "Carnegie Community Centre quadrant",
-        "steady community population"
-      ],
-      "style": {
-        "fill": "rgba(70,80,110,0.20)",
-        "edge": "#7d8db0",
-        "pattern": "solid",
-        "patternColor": null,
-        "patternStepPx": 0,
-        "edgeWidthPx": 2,
-        "labelColor": "#c3cfe8"
-      }
+     "ground": "derived zone pender-street_n_gore-avenue-jackson-avenue",
+     "id": "hazelwood-hotel",
+     "name": "Hazelwood Hotel"
     },
     {
-      "zone": "nw_corner",
-      "label": "NW Corner — the big pharmacy",
-      "kind": "nw-corner",
-      "poly": [
-        [
-          6223,
-          2495
-        ],
-        [
-          6943,
-          2495
-        ],
-        [
-          6943,
-          2623
-        ],
-        [
-          6223,
-          2623
-        ]
-      ],
-      "rules": [
-        "no hanging-out crowd",
-        "smoke vendors + the big pharmacy"
-      ],
-      "style": {
-        "fill": "rgba(180,180,160,0.16)",
-        "edge": "#cfd0b8",
-        "pattern": "cross",
-        "patternColor": "rgba(240,240,220,0.40)",
-        "patternStepPx": 28,
-        "edgeWidthPx": 2,
-        "labelColor": "#eeeed8"
-      }
+     "ground": "derived zone pender-street_n_jackson-avenue-heatley-avenue",
+     "id": "orwell-hotel",
+     "name": "The Orwell Hotel"
+    },
+    {
+     "ground": "derived zone hastings-street_s_campbell-avenue-raymur-avenue",
+     "id": "astoria-hotel",
+     "name": "Astoria Hotel"
     }
-  ]
+   ]
+  },
+  "frame": "playable",
+  "intersection_px": [
+   6983,
+   2663
+  ],
+  "runtime": "client/js/v1-corners.js",
+  "scale_px_per_m": 8,
+  "source": "U-004 corner layouts recompiled in the playable frame (Lane C Wave 10, ZONE-FRAME): build-corners over data/playable-anchors.json, measured from the shipped client by tools/measure-playable-frame.mjs; geometry and rules are the compiled record, style is runtime presentation. Wave 13 (POPULATION PASS): the derived layer — build-corners over data/derived-anchors.json (tools/measure-derived-frame.mjs), generalizing the set pieces' rules over all 895 DTES places; set pieces stay authoritative, derivedZones carry their derivation trace, openStreets names every uncovered place with its reason"
+ },
+ "openStreets": [
+  {
+   "kind": "civic",
+   "name": "BMO Theatre Centre",
+   "reason": "isolated: 1510px from the nearest block face, beyond the 384px membership band",
+   "x": 2252.91,
+   "y": 12815.87
+  },
+  {
+   "kind": "civic",
+   "name": "Creekside Community Recreation Centre",
+   "reason": "dealt to prior-street-terminal-avenue_s_abbott-street-carrall-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 3812.26,
+   "y": 11323.29
+  },
+  {
+   "kind": "civic",
+   "name": "Electric Company Theatre",
+   "reason": "isolated: 824px from the nearest block face, beyond the 384px membership band",
+   "x": 21349.11,
+   "y": 9560.16
+  },
+  {
+   "kind": "civic",
+   "name": "Hfour",
+   "reason": "below the cluster minimum on powell-street_n_heatley-avenue-hawks-avenue: 1 member place(s) (civic 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 12035.04,
+   "y": 622.68
+  },
+  {
+   "kind": "civic",
+   "name": "Korean Community Centre",
+   "reason": "no defining cluster on clark-drive_e_hastings-street-pender-street: 2 member place(s) (civic 1, convenience 1) — no derivation rule fired",
+   "x": 20487.49,
+   "y": 2975.72
+  },
+  {
+   "kind": "civic",
+   "name": "RayCam Co-operative Centre",
+   "reason": "no defining cluster on pender-street_s_glen-drive-clark-drive: 3 member place(s) (civic 1, place 2) — no derivation rule fired",
+   "x": 16479.12,
+   "y": 3343.07
+  },
+  {
+   "kind": "civic",
+   "name": "Samuel and Frances Belzberg Library",
+   "reason": "isolated: 790px from the nearest block face, beyond the 384px membership band",
+   "x": 53.44,
+   "y": 233.33
+  },
+  {
+   "kind": "civic",
+   "name": "Strathcona Community Centre",
+   "reason": "below the cluster minimum on keefer-street_n_heatley-avenue-hawks-avenue: 1 member place(s) (civic 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 11785.09,
+   "y": 4324.38
+  },
+  {
+   "kind": "civic",
+   "name": "TES Theatre Company",
+   "reason": "dealt to clark-drive_e_georgia-street-prior-street-terminal-avenue but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 20584.97,
+   "y": 8681.89
+  },
+  {
+   "kind": "civic",
+   "name": "The Russian Hall",
+   "reason": "below the cluster minimum on keefer-street_s_glen-drive-clark-drive: 1 member place(s) (civic 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 15848.9,
+   "y": 4946.08
+  },
+  {
+   "kind": "civic",
+   "name": "Tighrope Improv Theatre",
+   "reason": "dealt to clark-drive_e_georgia-street-prior-street-terminal-avenue but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 20583.23,
+   "y": 8646.71
+  },
+  {
+   "kind": "civic",
+   "name": "Ukrainian Cultural Centre",
+   "reason": "below the cluster minimum on pender-street_s_raymur-avenue-glen-drive: 1 member place(s) (civic 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 14541.01,
+   "y": 3639.81
+  },
+  {
+   "kind": "convenience",
+   "name": "Fresh Mart",
+   "reason": "no defining cluster on cordova-street_s_columbia-street-main-street: 2 member place(s) (convenience 1, services 1) — no derivation rule fired",
+   "x": 6668.56,
+   "y": 2096.29
+  },
+  {
+   "kind": "convenience",
+   "name": "Main Mini Mart",
+   "reason": "no defining cluster on cordova-street_n_main-street-gore-avenue: 4 member place(s) (convenience 1, food 1, place 2) — no derivation rule fired",
+   "x": 7038.6,
+   "y": 1847.47
+  },
+  {
+   "kind": "convenience",
+   "name": "My Convenience Store",
+   "reason": "isolated: 386px from the nearest block face, beyond the 384px membership band",
+   "x": 102.18,
+   "y": 635.86
+  },
+  {
+   "kind": "convenience",
+   "name": "On the Run",
+   "reason": "no defining cluster on clark-drive_e_hastings-street-pender-street: 2 member place(s) (civic 1, convenience 1) — no derivation rule fired",
+   "x": 19516.67,
+   "y": 3139.94
+  },
+  {
+   "kind": "convenience",
+   "name": "Wilder Snail",
+   "reason": "below the cluster minimum on raymur-avenue_w_pender-street-keefer-street: 1 member place(s) (convenience 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 14242.52,
+   "y": 4563.59
+  },
+  {
+   "kind": "food",
+   "name": "Ask for Luigi",
+   "reason": "no defining cluster on powell-street_n_main-street-gore-avenue: 3 member place(s) (food 2, place 1) — no derivation rule fired",
+   "x": 8375.27,
+   "y": 256.21
+  },
+  {
+   "kind": "food",
+   "name": "Cafe Duello",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 284.07,
+   "y": 810.14
+  },
+  {
+   "kind": "food",
+   "name": "Dalina",
+   "reason": "no defining cluster on georgia-street_n_columbia-street-main-street: 2 member place(s) (food 1, place 1) — no derivation rule fired",
+   "x": 6926.6,
+   "y": 5158.3
+  },
+  {
+   "kind": "food",
+   "name": "Deacon's Corner",
+   "reason": "no defining cluster on powell-street_n_main-street-gore-avenue: 3 member place(s) (food 2, place 1) — no derivation rule fired",
+   "x": 7038.6,
+   "y": 496.75
+  },
+  {
+   "kind": "food",
+   "name": "Eden",
+   "reason": "no defining cluster on hastings-street_s_hawks-avenue-campbell-avenue: 4 member place(s) (food 1, place 2, services 1) — no derivation rule fired",
+   "x": 12449.31,
+   "y": 2718.77
+  },
+  {
+   "kind": "food",
+   "name": "Ed’s Daily",
+   "reason": "no defining cluster on powell-street_s_hawks-avenue-campbell-avenue: 2 member place(s) (food 1, place 1) — no derivation rule fired",
+   "x": 12976.2,
+   "y": 1452.86
+  },
+  {
+   "kind": "food",
+   "name": "Finch's Tea House",
+   "reason": "below the cluster minimum on georgia-street_n_jackson-avenue-heatley-avenue: 1 member place(s) (food 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 10873.21,
+   "y": 5263.39
+  },
+  {
+   "kind": "food",
+   "name": "Freshslice Pizza",
+   "reason": "below the cluster minimum on abbott-street_w_pender-street-keefer-street: 1 member place(s) (food 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 2391.84,
+   "y": 4586.21
+  },
+  {
+   "kind": "food",
+   "name": "Hunnybee Bruncheonette",
+   "reason": "below the cluster minimum on gore-avenue_e_georgia-street-prior-street-terminal-avenue: 1 member place(s) (food 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 8620.03,
+   "y": 6024.1
+  },
+  {
+   "kind": "food",
+   "name": "Java Cat",
+   "reason": "dealt to cambie-street_w_cordova-street-hastings-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 147.61,
+   "y": 2420.9
+  },
+  {
+   "kind": "food",
+   "name": "JJ's Restaurant",
+   "reason": "no defining cluster on cambie-street_w_hastings-street-pender-street: 2 member place(s) (food 1, place 1) — no derivation rule fired",
+   "x": 189.96,
+   "y": 2849.88
+  },
+  {
+   "kind": "food",
+   "name": "Khoe",
+   "reason": "isolated: 537px from the nearest block face, beyond the 384px membership band",
+   "x": 21061.26,
+   "y": 5453.7
+  },
+  {
+   "kind": "food",
+   "name": "New Brandiz Fast Food",
+   "reason": "no defining cluster on hastings-street_s_columbia-street-main-street: 3 member place(s) (food 1, place 1, services 1) — no derivation rule fired",
+   "x": 5760.71,
+   "y": 2907.59
+  },
+  {
+   "kind": "food",
+   "name": "NiNNiN Ramen House",
+   "reason": "no defining cluster on keefer-street_s_abbott-street-carrall-street: 3 member place(s) (food 2, place 1) — no derivation rule fired",
+   "x": 2659.43,
+   "y": 4797.27
+  },
+  {
+   "kind": "food",
+   "name": "Peace and Culture Coffee",
+   "reason": "no defining cluster on georgia-street_s_glen-drive-clark-drive: 4 member place(s) (food 1, place 3) — no derivation rule fired",
+   "x": 18282.05,
+   "y": 5739.57
+  },
+  {
+   "kind": "food",
+   "name": "Saan Saan Cafe and Restaurant",
+   "reason": "no defining cluster on cordova-street_n_main-street-gore-avenue: 4 member place(s) (convenience 1, food 1, place 2) — no derivation rule fired",
+   "x": 7038.6,
+   "y": 1589.83
+  },
+  {
+   "kind": "food",
+   "name": "Salad Loop",
+   "reason": "isolated: 995px from the nearest block face, beyond the 384px membership band",
+   "x": 16.15,
+   "y": 31.53
+  },
+  {
+   "kind": "food",
+   "name": "Subway",
+   "reason": "no defining cluster on keefer-street_s_cambie-street-abbott-street: 3 member place(s) (food 2, place 1) — no derivation rule fired",
+   "x": 2391.84,
+   "y": 4663.33
+  },
+  {
+   "kind": "food",
+   "name": "Taishoken",
+   "reason": "below the cluster minimum on abbott-street_w_hastings-street-pender-street: 1 member place(s) (food 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 2391.84,
+   "y": 3306.74
+  },
+  {
+   "kind": "food",
+   "name": "Takenaka",
+   "reason": "isolated: 699px from the nearest block face, beyond the 384px membership band",
+   "x": 21223.92,
+   "y": 5357.7
+  },
+  {
+   "kind": "food",
+   "name": "TAKO",
+   "reason": "no defining cluster on keefer-street_s_cambie-street-abbott-street: 3 member place(s) (food 2, place 1) — no derivation rule fired",
+   "x": 2188.42,
+   "y": 4988.56
+  },
+  {
+   "kind": "food",
+   "name": "Tasty Market and Cafe",
+   "reason": "below the cluster minimum on georgia-street_n_gore-avenue-jackson-avenue: 1 member place(s) (food 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 8471.27,
+   "y": 5204.52
+  },
+  {
+   "kind": "food",
+   "name": "Tim Hortons",
+   "reason": "no defining cluster on pender-street_n_cambie-street-abbott-street: 4 member place(s) (food 2, place 2) — no derivation rule fired",
+   "x": 2391.84,
+   "y": 3143.59
+  },
+  {
+   "kind": "food",
+   "name": "Trees Organic Coffee",
+   "reason": "no defining cluster on clark-drive_w_georgia-street-prior-street-terminal-avenue: 4 member place(s) (food 1, place 3) — no derivation rule fired",
+   "x": 18706.4,
+   "y": 7295.47
+  },
+  {
+   "kind": "food",
+   "name": "Tsuki Sushi Bar",
+   "reason": "no defining cluster on pender-street_n_cambie-street-abbott-street: 4 member place(s) (food 2, place 2) — no derivation rule fired",
+   "x": 2391.84,
+   "y": 3209.76
+  },
+  {
+   "kind": "food",
+   "name": "Uncle Fatih's Pizza",
+   "reason": "no defining cluster on keefer-street_s_abbott-street-carrall-street: 3 member place(s) (food 2, place 1) — no derivation rule fired",
+   "x": 2657.69,
+   "y": 4634.38
+  },
+  {
+   "kind": "food",
+   "name": "Waves Coffee House",
+   "reason": "isolated: 454px from the nearest block face, beyond the 384px membership band",
+   "x": 46.42,
+   "y": 582.78
+  },
+  {
+   "kind": "pharmacy",
+   "name": "London Drugs",
+   "reason": "isolated: 518px from the nearest block face, beyond the 384px membership band",
+   "x": 3570.6,
+   "y": 11823.34
+  },
+  {
+   "kind": "pharmacy",
+   "name": "yYoung Medicine Mart",
+   "reason": "isolated: 1625px from the nearest block face, beyond the 384px membership band",
+   "x": 6410.75,
+   "y": 12930.13
+  },
+  {
+   "kind": "place",
+   "name": "#NFSGASTOWN",
+   "reason": "isolated: 565px from the nearest block face, beyond the 384px membership band",
+   "x": 658.18,
+   "y": 21.2
+  },
+  {
+   "kind": "place",
+   "name": "3DSMITH Studios Inc.",
+   "reason": "no defining cluster on powell-street_s_raymur-avenue-glen-drive: 3 member place(s) (place 3) — no derivation rule fired",
+   "x": 14603.86,
+   "y": 1246.78
+  },
+  {
+   "kind": "place",
+   "name": "Academie Duello",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 344.19,
+   "y": 993.96
+  },
+  {
+   "kind": "place",
+   "name": "Agro Coffee",
+   "reason": "isolated: 624px from the nearest block face, beyond the 384px membership band",
+   "x": 21148.63,
+   "y": 993.96
+  },
+  {
+   "kind": "place",
+   "name": "Alexander & Main",
+   "reason": "no defining cluster on powell-street_n_main-street-gore-avenue: 3 member place(s) (food 2, place 1) — no derivation rule fired",
+   "x": 7038.6,
+   "y": 310.0
+  },
+  {
+   "kind": "place",
+   "name": "Alexander & Railway",
+   "reason": "below the cluster minimum on powell-street_n_hawks-avenue-campbell-avenue: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 12131.04,
+   "y": 452.14
+  },
+  {
+   "kind": "place",
+   "name": "Allegra.ca",
+   "reason": "no defining cluster on clark-drive_w_georgia-street-prior-street-terminal-avenue: 4 member place(s) (food 1, place 3) — no derivation rule fired",
+   "x": 19097.48,
+   "y": 6991.61
+  },
+  {
+   "kind": "place",
+   "name": "Antique Market",
+   "reason": "dealt to clark-drive_e_cordova-street-hastings-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 20597.57,
+   "y": 2096.29
+  },
+  {
+   "kind": "place",
+   "name": "Antiques Direct",
+   "reason": "dealt to clark-drive_e_cordova-street-hastings-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 20594.61,
+   "y": 2288.12
+  },
+  {
+   "kind": "place",
+   "name": "AOI Beauty Studio & Esthetics",
+   "reason": "no defining cluster on pender-street_n_cambie-street-abbott-street: 4 member place(s) (food 2, place 2) — no derivation rule fired",
+   "x": 1881.24,
+   "y": 3247.07
+  },
+  {
+   "kind": "place",
+   "name": "Arteminisia",
+   "reason": "dealt to powell-street_n_cambie-street-abbott-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 924.82,
+   "y": 280.53
+  },
+  {
+   "kind": "place",
+   "name": "Atex Designer Fabrics",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 256.01,
+   "y": 793.22
+  },
+  {
+   "kind": "place",
+   "name": "Aurora Biomed",
+   "reason": "no defining cluster on pender-street_s_glen-drive-clark-drive: 3 member place(s) (civic 1, place 2) — no derivation rule fired",
+   "x": 17298.03,
+   "y": 3719.16
+  },
+  {
+   "kind": "place",
+   "name": "BC - Vancouver Court Adult Probation",
+   "reason": "no defining cluster on cordova-street_n_main-street-gore-avenue: 4 member place(s) (convenience 1, food 1, place 2) — no derivation rule fired",
+   "x": 8068.97,
+   "y": 1796.08
+  },
+  {
+   "kind": "place",
+   "name": "Beat Street Records",
+   "reason": "isolated: 485px from the nearest block face, beyond the 384px membership band",
+   "x": 321.42,
+   "y": 524.54
+  },
+  {
+   "kind": "place",
+   "name": "Benny's Market",
+   "reason": "no defining cluster on hawks-avenue_w_georgia-street-prior-street-terminal-avenue: 2 member place(s) (place 2) — no derivation rule fired",
+   "x": 11712.82,
+   "y": 6309.44
+  },
+  {
+   "kind": "place",
+   "name": "Block",
+   "reason": "dealt to powell-street_n_cambie-street-abbott-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 1206.78,
+   "y": 521.96
+  },
+  {
+   "kind": "place",
+   "name": "BMO",
+   "reason": "below the cluster minimum on main-street_w_pender-street-keefer-street: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 6926.6,
+   "y": 4593.69
+  },
+  {
+   "kind": "place",
+   "name": "Burrard Autostrasse Collision",
+   "reason": "isolated: 473px from the nearest block face, beyond the 384px membership band",
+   "x": 20998.06,
+   "y": 6247.63
+  },
+  {
+   "kind": "place",
+   "name": "Cadeaux Bakery",
+   "reason": "no defining cluster on powell-street_s_columbia-street-main-street: 2 member place(s) (place 2) — no derivation rule fired",
+   "x": 6689.18,
+   "y": 1245.8
+  },
+  {
+   "kind": "place",
+   "name": "Campbell & Hastings",
+   "reason": "no defining cluster on pender-street_s_glen-drive-clark-drive: 3 member place(s) (civic 1, place 2) — no derivation rule fired",
+   "x": 15848.9,
+   "y": 3434.53
+  },
+  {
+   "kind": "place",
+   "name": "Canada House West",
+   "reason": "below the cluster minimum on prior-street-terminal-avenue_s_cambie-street-abbott-street: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 1711.09,
+   "y": 11198.17
+  },
+  {
+   "kind": "place",
+   "name": "Carrall & Seawall",
+   "reason": "below the cluster minimum on abbott-street_e_georgia-street-prior-street-terminal-avenue: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 3157.51,
+   "y": 7311.41
+  },
+  {
+   "kind": "place",
+   "name": "Chevron",
+   "reason": "below the cluster minimum on pender-street_n_glen-drive-clark-drive: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 19404.67,
+   "y": 3120.52
+  },
+  {
+   "kind": "place",
+   "name": "Chura",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 144.07,
+   "y": 1799.29
+  },
+  {
+   "kind": "place",
+   "name": "Cigar Connoisseurs",
+   "reason": "dealt to powell-street_n_cambie-street-abbott-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 1206.78,
+   "y": 71.69
+  },
+  {
+   "kind": "place",
+   "name": "CN New Westminster Subdivision",
+   "reason": "below the cluster minimum on prior-street-terminal-avenue_s_campbell-avenue-raymur-avenue: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 13702.63,
+   "y": 10699.19
+  },
+  {
+   "kind": "place",
+   "name": "Cordova & Columbia",
+   "reason": "no defining cluster on cordova-street_n_columbia-street-main-street: 2 member place(s) (place 2) — no derivation rule fired",
+   "x": 5859.98,
+   "y": 2000.29
+  },
+  {
+   "kind": "place",
+   "name": "Costco Tire Centre",
+   "reason": "no defining cluster on keefer-street_s_cambie-street-abbott-street: 3 member place(s) (food 2, place 1) — no derivation rule fired",
+   "x": 1302.78,
+   "y": 4809.29
+  },
+  {
+   "kind": "place",
+   "name": "Daytona Motorsports",
+   "reason": "below the cluster minimum on cordova-street_n_raymur-avenue-glen-drive: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 14593.52,
+   "y": 2000.29
+  },
+  {
+   "kind": "place",
+   "name": "Deakin Industries",
+   "reason": "isolated: 774px from the nearest block face, beyond the 384px membership band",
+   "x": 21298.91,
+   "y": 993.96
+  },
+  {
+   "kind": "place",
+   "name": "Elemental",
+   "reason": "no defining cluster on powell-street_s_raymur-avenue-glen-drive: 3 member place(s) (place 3) — no derivation rule fired",
+   "x": 14670.09,
+   "y": 1263.79
+  },
+  {
+   "kind": "place",
+   "name": "Essi's",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 117.05,
+   "y": 1775.15
+  },
+  {
+   "kind": "place",
+   "name": "Expo & Carrall",
+   "reason": "below the cluster minimum on georgia-street_s_abbott-street-carrall-street: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 3659.3,
+   "y": 5745.8
+  },
+  {
+   "kind": "place",
+   "name": "Fabrictime Solutions",
+   "reason": "dealt to clark-drive_e_cordova-street-hastings-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 20747.28,
+   "y": 2096.29
+  },
+  {
+   "kind": "place",
+   "name": "Far Out Vintage",
+   "reason": "no defining cluster on cordova-street_n_columbia-street-main-street: 2 member place(s) (place 2) — no derivation rule fired",
+   "x": 6926.6,
+   "y": 1861.0
+  },
+  {
+   "kind": "place",
+   "name": "Floba Flower Boutique",
+   "reason": "dealt to powell-street_n_cambie-street-abbott-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 1013.7,
+   "y": 360.85
+  },
+  {
+   "kind": "place",
+   "name": "FvH Stamps",
+   "reason": "dealt to powell-street_n_cambie-street-abbott-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 1206.78,
+   "y": 543.33
+  },
+  {
+   "kind": "place",
+   "name": "Gentle Dental",
+   "reason": "below the cluster minimum on main-street_w_cordova-street-hastings-street: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 6926.6,
+   "y": 2656.45
+  },
+  {
+   "kind": "place",
+   "name": "Gentle Dental",
+   "reason": "below the cluster minimum on pender-street_n_heatley-avenue-hawks-avenue: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 12035.04,
+   "y": 3102.0
+  },
+  {
+   "kind": "place",
+   "name": "Georgia & Main",
+   "reason": "no defining cluster on georgia-street_n_columbia-street-main-street: 2 member place(s) (food 1, place 1) — no derivation rule fired",
+   "x": 6926.6,
+   "y": 5325.82
+  },
+  {
+   "kind": "place",
+   "name": "Glen & Union",
+   "reason": "no defining cluster on georgia-street_s_glen-drive-clark-drive: 4 member place(s) (food 1, place 3) — no derivation rule fired",
+   "x": 17836.89,
+   "y": 6227.6
+  },
+  {
+   "kind": "place",
+   "name": "Guillevin",
+   "reason": "below the cluster minimum on georgia-street_n_glen-drive-clark-drive: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 16997.82,
+   "y": 4997.56
+  },
+  {
+   "kind": "place",
+   "name": "Harbour West Interceptor (Gravity Section)",
+   "reason": "below the cluster minimum on powell-street_n_glen-drive-clark-drive: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 19404.67,
+   "y": 815.66
+  },
+  {
+   "kind": "place",
+   "name": "Hawks & Union",
+   "reason": "below the cluster minimum on raymur-avenue_e_georgia-street-prior-street-terminal-avenue: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 14338.52,
+   "y": 6433.23
+  },
+  {
+   "kind": "place",
+   "name": "Honey Gifts",
+   "reason": "dealt to powell-street_n_cambie-street-abbott-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 1067.66,
+   "y": 151.93
+  },
+  {
+   "kind": "place",
+   "name": "Hope to Health",
+   "reason": "no defining cluster on powell-street_s_hawks-avenue-campbell-avenue: 2 member place(s) (food 1, place 1) — no derivation rule fired",
+   "x": 12208.4,
+   "y": 1089.96
+  },
+  {
+   "kind": "place",
+   "name": "Hunter & Hare",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 187.29,
+   "y": 1846.04
+  },
+  {
+   "kind": "place",
+   "name": "Impark Lot #1888",
+   "reason": "below the cluster minimum on cambie-street_w_keefer-street-georgia-street: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 488.26,
+   "y": 4926.76
+  },
+  {
+   "kind": "place",
+   "name": "Keefer & Hawks",
+   "reason": "below the cluster minimum on keefer-street_s_campbell-avenue-raymur-avenue: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 14242.52,
+   "y": 4706.34
+  },
+  {
+   "kind": "place",
+   "name": "Keefer & Princess",
+   "reason": "below the cluster minimum on keefer-street_n_hawks-avenue-campbell-avenue: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 12224.67,
+   "y": 4538.38
+  },
+  {
+   "kind": "place",
+   "name": "Kickstand Community Bike Shop",
+   "reason": "no defining cluster on clark-drive_w_georgia-street-prior-street-terminal-avenue: 4 member place(s) (food 1, place 3) — no derivation rule fired",
+   "x": 19020.85,
+   "y": 7427.45
+  },
+  {
+   "kind": "place",
+   "name": "Kitchx Wholesale",
+   "reason": "isolated: 476px from the nearest block face, beyond the 384px membership band",
+   "x": 746.48,
+   "y": 99.56
+  },
+  {
+   "kind": "place",
+   "name": "Kool Thing Vintage",
+   "reason": "below the cluster minimum on pender-street_n_carrall-street-columbia-street: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 5534.96,
+   "y": 3247.07
+  },
+  {
+   "kind": "place",
+   "name": "Lagree West",
+   "reason": "isolated: 468px from the nearest block face, beyond the 384px membership band",
+   "x": 337.11,
+   "y": 541.82
+  },
+  {
+   "kind": "place",
+   "name": "Lee's Transmissions",
+   "reason": "isolated: 441px from the nearest block face, beyond the 384px membership band",
+   "x": 20965.82,
+   "y": 2979.55
+  },
+  {
+   "kind": "place",
+   "name": "Lian Hair Salon",
+   "reason": "no defining cluster on keefer-street_s_abbott-street-carrall-street: 3 member place(s) (food 2, place 1) — no derivation rule fired",
+   "x": 2663.5,
+   "y": 4634.38
+  },
+  {
+   "kind": "place",
+   "name": "LitCity",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 776.8,
+   "y": 993.96
+  },
+  {
+   "kind": "place",
+   "name": "Lordco Auto Parts",
+   "reason": "no defining cluster on hastings-street_n_raymur-avenue-glen-drive: 2 member place(s) (place 2) — no derivation rule fired",
+   "x": 15752.9,
+   "y": 2365.24
+  },
+  {
+   "kind": "place",
+   "name": "Mr. Big & Tall",
+   "reason": "isolated: 570px from the nearest block face, beyond the 384px membership band",
+   "x": 249.74,
+   "y": 440.11
+  },
+  {
+   "kind": "place",
+   "name": "Mushroom Dispensary",
+   "reason": "no defining cluster on hastings-street_s_hawks-avenue-campbell-avenue: 4 member place(s) (food 1, place 2, services 1) — no derivation rule fired",
+   "x": 12645.95,
+   "y": 2718.77
+  },
+  {
+   "kind": "place",
+   "name": "One Of A Few",
+   "reason": "dealt to powell-street_n_cambie-street-abbott-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 1039.84,
+   "y": 14.61
+  },
+  {
+   "kind": "place",
+   "name": "Pacific West Mechanical",
+   "reason": "below the cluster minimum on prior-street-terminal-avenue_s_hawks-avenue-campbell-avenue: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 12626.54,
+   "y": 11233.52
+  },
+  {
+   "kind": "place",
+   "name": "Paneficio",
+   "reason": "below the cluster minimum on keefer-street_s_raymur-avenue-glen-drive: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 14501.1,
+   "y": 4780.97
+  },
+  {
+   "kind": "place",
+   "name": "Potters Place Mission",
+   "reason": "no defining cluster on hastings-street_n_carrall-street-columbia-street: 4 member place(s) (convenience 1, place 2, services 1) — no derivation rule fired",
+   "x": 4753.17,
+   "y": 2606.77
+  },
+  {
+   "kind": "place",
+   "name": "Powell Brewery",
+   "reason": "isolated: 520px from the nearest block face, beyond the 384px membership band",
+   "x": 21044.24,
+   "y": 993.96
+  },
+  {
+   "kind": "place",
+   "name": "Princess & Union",
+   "reason": "no defining cluster on hawks-avenue_w_georgia-street-prior-street-terminal-avenue: 2 member place(s) (place 2) — no derivation rule fired",
+   "x": 11777.89,
+   "y": 6051.44
+  },
+  {
+   "kind": "place",
+   "name": "Providence Crosstown Clinic",
+   "reason": "no defining cluster on hastings-street_n_carrall-street-columbia-street: 4 member place(s) (convenience 1, place 2, services 1) — no derivation rule fired",
+   "x": 5468.74,
+   "y": 2606.77
+  },
+  {
+   "kind": "place",
+   "name": "reBoot Canada",
+   "reason": "no defining cluster on powell-street_s_raymur-avenue-glen-drive: 3 member place(s) (place 3) — no derivation rule fired",
+   "x": 14822.4,
+   "y": 1278.49
+  },
+  {
+   "kind": "place",
+   "name": "Richards & Cordova",
+   "reason": "isolated: 769px from the nearest block face, beyond the 384px membership band",
+   "x": 453.52,
+   "y": 19.06
+  },
+  {
+   "kind": "place",
+   "name": "Rowan Sky",
+   "reason": "dealt to powell-street_n_cambie-street-abbott-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 1206.78,
+   "y": 567.73
+  },
+  {
+   "kind": "place",
+   "name": "Sani Marc | Wood Wyant",
+   "reason": "isolated: 391px from the nearest block face, beyond the 384px membership band",
+   "x": 20915.86,
+   "y": 6827.39
+  },
+  {
+   "kind": "place",
+   "name": "Seiffert Market and Bakeshop",
+   "reason": "no defining cluster on cambie-street_w_hastings-street-pender-street: 2 member place(s) (food 1, place 1) — no derivation rule fired",
+   "x": 126.64,
+   "y": 3054.26
+  },
+  {
+   "kind": "place",
+   "name": "Seksik",
+   "reason": "below the cluster minimum on cordova-street_s_heatley-avenue-hawks-avenue: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 11623.25,
+   "y": 2245.73
+  },
+  {
+   "kind": "place",
+   "name": "Sherwin-Williams",
+   "reason": "no defining cluster on clark-drive_w_georgia-street-prior-street-terminal-avenue: 4 member place(s) (food 1, place 3) — no derivation rule fired",
+   "x": 18937.61,
+   "y": 6988.94
+  },
+  {
+   "kind": "place",
+   "name": "Shirtland Drycleaners",
+   "reason": "no defining cluster on powell-street_s_campbell-avenue-raymur-avenue: 2 member place(s) (place 1, services 1) — no derivation rule fired",
+   "x": 13637.05,
+   "y": 1535.5
+  },
+  {
+   "kind": "place",
+   "name": "Strathcona Vineyard",
+   "reason": "below the cluster minimum on pender-street_s_jackson-avenue-heatley-avenue: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 10537.81,
+   "y": 3499.28
+  },
+  {
+   "kind": "place",
+   "name": "Sunbelt Rentals",
+   "reason": "below the cluster minimum on keefer-street_n_glen-drive-clark-drive: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 17182.95,
+   "y": 4241.29
+  },
+  {
+   "kind": "place",
+   "name": "Super Champion Cycle Shop",
+   "reason": "no defining cluster on cordova-street_n_main-street-gore-avenue: 4 member place(s) (convenience 1, food 1, place 2) — no derivation rule fired",
+   "x": 7038.6,
+   "y": 1817.01
+  },
+  {
+   "kind": "place",
+   "name": "The Happening Dance Company",
+   "reason": "no defining cluster on hastings-street_n_raymur-avenue-glen-drive: 2 member place(s) (place 2) — no derivation rule fired",
+   "x": 14608.57,
+   "y": 2362.74
+  },
+  {
+   "kind": "place",
+   "name": "The Onion",
+   "reason": "no defining cluster on georgia-street_s_glen-drive-clark-drive: 4 member place(s) (food 1, place 3) — no derivation rule fired",
+   "x": 18013.37,
+   "y": 6257.88
+  },
+  {
+   "kind": "place",
+   "name": "The Paper Hound",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 91.78,
+   "y": 1750.57
+  },
+  {
+   "kind": "place",
+   "name": "The Permanent",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 172.3,
+   "y": 2000.29
+  },
+  {
+   "kind": "place",
+   "name": "The Warehouse Studio",
+   "reason": "no defining cluster on powell-street_s_columbia-street-main-street: 2 member place(s) (place 2) — no derivation rule fired",
+   "x": 5837.97,
+   "y": 1325.15
+  },
+  {
+   "kind": "place",
+   "name": "The Way",
+   "reason": "below the cluster minimum on pender-street_s_heatley-avenue-hawks-avenue: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 11756.51,
+   "y": 3595.81
+  },
+  {
+   "kind": "place",
+   "name": "Union Gospel Mission Thrift Store",
+   "reason": "no defining cluster on hastings-street_s_hawks-avenue-campbell-avenue: 4 member place(s) (food 1, place 2, services 1) — no derivation rule fired",
+   "x": 12886.45,
+   "y": 2718.77
+  },
+  {
+   "kind": "place",
+   "name": "Value Sports",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 155.45,
+   "y": 686.8
+  },
+  {
+   "kind": "place",
+   "name": "Vancouver Moulding & Floors",
+   "reason": "dealt to clark-drive_e_georgia-street-prior-street-terminal-avenue but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 20555.69,
+   "y": 6996.68
+  },
+  {
+   "kind": "place",
+   "name": "VGC Language School",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 492.33,
+   "y": 686.62
+  },
+  {
+   "kind": "place",
+   "name": "Water Street Cannabis",
+   "reason": "dealt to powell-street_n_cambie-street-abbott-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 1206.78,
+   "y": 54.24
+  },
+  {
+   "kind": "place",
+   "name": "West 1st Avenue",
+   "reason": "isolated: 1357px from the nearest block face, beyond the 384px membership band",
+   "x": 3522.61,
+   "y": 12662.43
+  },
+  {
+   "kind": "place",
+   "name": "West 1st Avenue",
+   "reason": "isolated: 1314px from the nearest block face, beyond the 384px membership band",
+   "x": 2391.84,
+   "y": 12619.59
+  },
+  {
+   "kind": "place",
+   "name": "West 1st Avenue",
+   "reason": "isolated: 1554px from the nearest block face, beyond the 384px membership band",
+   "x": 924.0,
+   "y": 12830.65
+  },
+  {
+   "kind": "place",
+   "name": "West 1st Avenue",
+   "reason": "isolated: 1409px from the nearest block face, beyond the 384px membership band",
+   "x": 2391.84,
+   "y": 12714.35
+  },
+  {
+   "kind": "place",
+   "name": "West 1st Avenue",
+   "reason": "isolated: 1326px from the nearest block face, beyond the 384px membership band",
+   "x": 1302.78,
+   "y": 12631.26
+  },
+  {
+   "kind": "place",
+   "name": "West 1st Avenue",
+   "reason": "isolated: 1590px from the nearest block face, beyond the 384px membership band",
+   "x": 1206.78,
+   "y": 12895.31
+  },
+  {
+   "kind": "place",
+   "name": "West 1st Avenue",
+   "reason": "isolated: 1778px from the nearest block face, beyond the 384px membership band",
+   "x": 707.79,
+   "y": 13007.7
+  },
+  {
+   "kind": "place",
+   "name": "West 1st Avenue",
+   "reason": "isolated: 1445px from the nearest block face, beyond the 384px membership band",
+   "x": 3527.9,
+   "y": 12750.5
+  },
+  {
+   "kind": "place",
+   "name": "West 1st Avenue",
+   "reason": "isolated: 1425px from the nearest block face, beyond the 384px membership band",
+   "x": 4009.83,
+   "y": 12730.56
+  },
+  {
+   "kind": "place",
+   "name": "West 2nd Ave (WB) at Columbia St",
+   "reason": "isolated: 2492px from the nearest block face, beyond the 384px membership band",
+   "x": 1302.78,
+   "y": 13797.0
+  },
+  {
+   "kind": "place",
+   "name": "West 2nd Ave (WB) at Manitoba St",
+   "reason": "isolated: 2137px from the nearest block face, beyond the 384px membership band",
+   "x": 2909.46,
+   "y": 13442.2
+  },
+  {
+   "kind": "place",
+   "name": "West 2nd Avenue",
+   "reason": "isolated: 2301px from the nearest block face, beyond the 384px membership band",
+   "x": 4059.84,
+   "y": 13606.33
+  },
+  {
+   "kind": "place",
+   "name": "West 2nd Avenue",
+   "reason": "isolated: 2258px from the nearest block face, beyond the 384px membership band",
+   "x": 4049.44,
+   "y": 13562.96
+  },
+  {
+   "kind": "place",
+   "name": "West 2nd Avenue",
+   "reason": "isolated: 2256px from the nearest block face, beyond the 384px membership band",
+   "x": 3357.63,
+   "y": 13561.36
+  },
+  {
+   "kind": "place",
+   "name": "West 2nd Avenue",
+   "reason": "isolated: 2269px from the nearest block face, beyond the 384px membership band",
+   "x": 3708.97,
+   "y": 13574.9
+  },
+  {
+   "kind": "place",
+   "name": "West 2nd Avenue",
+   "reason": "isolated: 2242px from the nearest block face, beyond the 384px membership band",
+   "x": 2938.21,
+   "y": 13547.91
+  },
+  {
+   "kind": "place",
+   "name": "West Cordova Street",
+   "reason": "isolated: 396px from the nearest block face, beyond the 384px membership band",
+   "x": 826.99,
+   "y": 45.95
+  },
+  {
+   "kind": "place",
+   "name": "West Cordova Street",
+   "reason": "dealt to powell-street_n_cambie-street-abbott-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 1206.78,
+   "y": 315.61
+  },
+  {
+   "kind": "place",
+   "name": "West Hastings Street",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 319.62,
+   "y": 679.5
+  },
+  {
+   "kind": "place",
+   "name": "West Hotel",
+   "reason": "below the cluster minimum on carrall-street_e_hastings-street-pender-street: 1 member place(s) (place 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 4608.19,
+   "y": 3270.31
+  },
+  {
+   "kind": "place",
+   "name": "West Pender Street",
+   "reason": "no defining cluster on pender-street_n_cambie-street-abbott-street: 4 member place(s) (food 2, place 2) — no derivation rule fired",
+   "x": 2391.84,
+   "y": 3002.79
+  },
+  {
+   "kind": "place",
+   "name": "West Point Cycles",
+   "reason": "isolated: 2329px from the nearest block face, beyond the 384px membership band",
+   "x": 6926.6,
+   "y": 13634.83
+  },
+  {
+   "kind": "place",
+   "name": "West Point Cycles",
+   "reason": "isolated: 2278px from the nearest block face, beyond the 384px membership band",
+   "x": 6926.6,
+   "y": 13583.27
+  },
+  {
+   "kind": "place",
+   "name": "Western Street",
+   "reason": "isolated: 571px from the nearest block face, beyond the 384px membership band",
+   "x": 7038.6,
+   "y": 11876.78
+  },
+  {
+   "kind": "place",
+   "name": "Western Street",
+   "reason": "dealt to prior-street-terminal-avenue_s_main-street-gore-avenue but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 7249.59,
+   "y": 11462.75
+  },
+  {
+   "kind": "place",
+   "name": "Western Street",
+   "reason": "isolated: 990px from the nearest block face, beyond the 384px membership band",
+   "x": 7038.6,
+   "y": 12294.98
+  },
+  {
+   "kind": "place",
+   "name": "WestPark Lot 145",
+   "reason": "isolated: 1121px from the nearest block face, beyond the 384px membership band",
+   "x": 5859.69,
+   "y": 12426.61
+  },
+  {
+   "kind": "place",
+   "name": "Woven",
+   "reason": "no defining cluster on georgia-street_s_glen-drive-clark-drive: 4 member place(s) (food 1, place 3) — no derivation rule fired",
+   "x": 18176.84,
+   "y": 5735.03
+  },
+  {
+   "kind": "place",
+   "name": "Zwada Home",
+   "reason": "dealt to cambie-street_w_powell-street-cordova-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 167.65,
+   "y": 1825.02
+  },
+  {
+   "kind": "pub",
+   "name": "Amber",
+   "reason": "below the cluster minimum on columbia-street_w_powell-street-cordova-street: 1 member place(s) (pub 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 5499.74,
+   "y": 1022.18
+  },
+  {
+   "kind": "pub",
+   "name": "Back and Forth Bar",
+   "reason": "below the cluster minimum on columbia-street_e_powell-street-cordova-street: 1 member place(s) (pub 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 5595.74,
+   "y": 2052.3
+  },
+  {
+   "kind": "pub",
+   "name": "Brewhall",
+   "reason": "isolated: 2109px from the nearest block face, beyond the 384px membership band",
+   "x": 4923.26,
+   "y": 13414.68
+  },
+  {
+   "kind": "pub",
+   "name": "CRAFT Beer Market (Olympic Village / False Creek)",
+   "reason": "isolated: 1097px from the nearest block face, beyond the 384px membership band",
+   "x": 3263.35,
+   "y": 12402.56
+  },
+  {
+   "kind": "pub",
+   "name": "Fionn MacCool's",
+   "reason": "dealt to prior-street-terminal-avenue_s_columbia-street-main-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 6567.6,
+   "y": 11589.39
+  },
+  {
+   "kind": "pub",
+   "name": "Off The Rail Tasting Room",
+   "reason": "dealt to clark-drive_e_georgia-street-prior-street-terminal-avenue but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 20888.85,
+   "y": 6001.84
+  },
+  {
+   "kind": "pub",
+   "name": "Playhaus Nightclub",
+   "reason": "dealt to powell-street_n_cambie-street-abbott-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 1206.78,
+   "y": 42.75
+  },
+  {
+   "kind": "pub",
+   "name": "Powell Brewery Tasting Room",
+   "reason": "isolated: 527px from the nearest block face, beyond the 384px membership band",
+   "x": 21051.39,
+   "y": 993.96
+  },
+  {
+   "kind": "pub",
+   "name": "Red Room",
+   "reason": "isolated: 768px from the nearest block face, beyond the 384px membership band",
+   "x": 360.46,
+   "y": 242.32
+  },
+  {
+   "kind": "pub",
+   "name": "Tap & Barrel",
+   "reason": "dealt to prior-street-terminal-avenue_s_abbott-street-carrall-street but stands outside its kept ground — roadway span, ground clipped by set-piece/avenue precedence, or a member dealt across the band edge",
+   "x": 3447.15,
+   "y": 11350.01
+  },
+  {
+   "kind": "services",
+   "name": "Adult Guardianship",
+   "reason": "below the cluster minimum on hastings-street_s_gore-avenue-jackson-avenue: 1 member place(s) (services 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 8757.82,
+   "y": 2718.77
+  },
+  {
+   "kind": "services",
+   "name": "Drop-In Centre",
+   "reason": "no defining cluster on cordova-street_s_columbia-street-main-street: 2 member place(s) (convenience 1, services 1) — no derivation rule fired",
+   "x": 5791.26,
+   "y": 2096.29
+  },
+  {
+   "kind": "services",
+   "name": "Drop-In Centre",
+   "reason": "no defining cluster on hastings-street_n_carrall-street-columbia-street: 4 member place(s) (convenience 1, place 2, services 1) — no derivation rule fired",
+   "x": 4873.18,
+   "y": 2606.77
+  },
+  {
+   "kind": "services",
+   "name": "Emergency Shelter",
+   "reason": "below the cluster minimum on cordova-street_s_jackson-avenue-heatley-avenue: 1 member place(s) (services 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 10070.98,
+   "y": 2242.61
+  },
+  {
+   "kind": "services",
+   "name": "Quest Non-Profit Grocery Market",
+   "reason": "no defining cluster on hastings-street_s_hawks-avenue-campbell-avenue: 4 member place(s) (food 1, place 2, services 1) — no derivation rule fired",
+   "x": 12388.83,
+   "y": 2718.77
+  },
+  {
+   "kind": "services",
+   "name": "The Door is Open",
+   "reason": "below the cluster minimum on cordova-street_n_gore-avenue-jackson-avenue: 1 member place(s) (services 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 9508.06,
+   "y": 1702.04
+  },
+  {
+   "kind": "services",
+   "name": "The Haven",
+   "reason": "no defining cluster on hastings-street_s_columbia-street-main-street: 3 member place(s) (food 1, place 1, services 1) — no derivation rule fired",
+   "x": 5903.15,
+   "y": 2919.7
+  },
+  {
+   "kind": "services",
+   "name": "Triage",
+   "reason": "no defining cluster on powell-street_s_campbell-avenue-raymur-avenue: 2 member place(s) (place 1, services 1) — no derivation rule fired",
+   "x": 13234.78,
+   "y": 1133.24
+  },
+  {
+   "kind": "services",
+   "name": "Women's Emergency Shelter",
+   "reason": "below the cluster minimum on cordova-street_s_hawks-avenue-campbell-avenue: 1 member place(s) (services 1), no anchor (pharmacy/SRO) to define the ground",
+   "x": 12131.04,
+   "y": 2337.45
+  }
+ ],
+ "zones": [
+  {
+   "kind": "merch-blanket",
+   "label": "Merch Blanket — Hastings, south side",
+   "poly": [
+    [
+     6983,
+     2703
+    ],
+    [
+     7703,
+     2703
+    ],
+    [
+     7703,
+     2831
+    ],
+    [
+     6983,
+     2831
+    ]
+   ],
+   "rules": [
+    "vendors lay out cardboard/bag/blanket merch setups, purchasable",
+    "dense hanging-out population at all hours"
+   ],
+   "style": {
+    "edge": "#e2725b",
+    "edgeWidthPx": 2,
+    "fill": "rgba(198,64,44,0.20)",
+    "labelColor": "#ffb59a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.35)",
+    "patternStepPx": 16
+   },
+   "zone": "merch_block_south"
+  },
+  {
+   "kind": "merch-blanket",
+   "label": "Merch Blanket — Main, east side",
+   "poly": [
+    [
+     7023,
+     2831
+    ],
+    [
+     7151,
+     2831
+    ],
+    [
+     7151,
+     3295
+    ],
+    [
+     7023,
+     3295
+    ]
+   ],
+   "rules": [
+    "merch setups continue down the east side of Main to Pender"
+   ],
+   "style": {
+    "edge": "#d1603d",
+    "edgeWidthPx": 2,
+    "fill": "rgba(198,64,44,0.14)",
+    "labelColor": "#ffb59a",
+    "pattern": "checker",
+    "patternColor": "rgba(255,190,120,0.28)",
+    "patternStepPx": 16
+   },
+   "zone": "merch_block_main_east"
+  },
+  {
+   "kind": "native-block",
+   "label": "Native Block",
+   "poly": [
+    [
+     6983,
+     2495
+    ],
+    [
+     7337,
+     2495
+    ],
+    [
+     7337,
+     2623
+    ],
+    [
+     6983,
+     2623
+    ]
+   ],
+   "rules": [
+    "Indigenous smoke vendors",
+    "no generic hangout crowd"
+   ],
+   "style": {
+    "edge": "#39a08f",
+    "edgeWidthPx": 2,
+    "fill": "rgba(38,120,113,0.22)",
+    "labelColor": "#bfe8dc",
+    "pattern": "stripes",
+    "patternColor": "rgba(240,220,160,0.40)",
+    "patternStepPx": 12
+   },
+   "zone": "native_block"
+  },
+  {
+   "kind": "benches",
+   "label": "The Benches",
+   "poly": [
+    [
+     6503,
+     2703
+    ],
+    [
+     6983,
+     2703
+    ],
+    [
+     6983,
+     2767
+    ],
+    [
+     6503,
+     2767
+    ]
+   ],
+   "rules": [
+    "benches, very busy always",
+    "dealer concentration"
+   ],
+   "style": {
+    "edge": "#a98f5f",
+    "edgeWidthPx": 2,
+    "fill": "rgba(96,84,60,0.25)",
+    "labelColor": "#e6d3a3",
+    "pattern": "planks",
+    "patternColor": "rgba(220,200,150,0.35)",
+    "patternStepPx": 14
+   },
+   "zone": "benches_south"
+  },
+  {
+   "kind": "carnegie",
+   "label": "Carnegie SW",
+   "poly": [
+    [
+     6223,
+     2703
+    ],
+    [
+     6943,
+     2703
+    ],
+    [
+     6943,
+     3295
+    ],
+    [
+     6223,
+     3295
+    ]
+   ],
+   "rules": [
+    "Carnegie Community Centre quadrant",
+    "steady community population"
+   ],
+   "style": {
+    "edge": "#7d8db0",
+    "edgeWidthPx": 2,
+    "fill": "rgba(70,80,110,0.20)",
+    "labelColor": "#c3cfe8",
+    "pattern": "solid",
+    "patternColor": null,
+    "patternStepPx": 0
+   },
+   "zone": "carnegie_sw"
+  },
+  {
+   "kind": "nw-corner",
+   "label": "NW Corner — the big pharmacy",
+   "poly": [
+    [
+     6223,
+     2495
+    ],
+    [
+     6943,
+     2495
+    ],
+    [
+     6943,
+     2623
+    ],
+    [
+     6223,
+     2623
+    ]
+   ],
+   "rules": [
+    "no hanging-out crowd",
+    "smoke vendors + the big pharmacy"
+   ],
+   "style": {
+    "edge": "#cfd0b8",
+    "edgeWidthPx": 2,
+    "fill": "rgba(180,180,160,0.16)",
+    "labelColor": "#eeeed8",
+    "pattern": "cross",
+    "patternColor": "rgba(240,240,220,0.40)",
+    "patternStepPx": 28
+   },
+   "zone": "nw_corner"
+  }
+ ]
 }

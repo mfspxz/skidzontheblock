@@ -661,6 +661,12 @@ basePresence — standing faction affinity per zone kind
 | benches | 3 | 0 | 0 | 1 |
 | carnegie | 0 | 2 | 1 | 0 |
 | nw-corner | 1 | 0 | 1 | 1 |
+| retail-frontage *(derived, Wave 13)* | 2 | 0 | 0 | 1 |
+| bar-frontage *(derived, Wave 13)* | 1 | 0 | 1 | 1 |
+| service-ground *(derived, Wave 13)* | 0 | 2 | 1 | 0 |
+| anchored-retail *(derived, Wave 13)* | 1 | 0 | 1 | 1 |
+| doorway-ground *(derived, Wave 13)* | 1 | 1 | 0 | 0 |
+| bench-ground *(derived, Wave 13)* | 2 | 0 | 0 | 1 |
 
 ### ZONE_UI_DIALS — client/js/ui.js (U-030, Lane C on Lane A's file)
 
@@ -794,7 +800,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "TRANSIT_CONFIG": {"baseUrl":"https://translink-repeater.cutecity.workers.dev","boardRadiusPx":56,"dwellS":4,"dwellSpeedMaxMps":0.5,"maxExtrapolateS":120,"originLat":49.2845,"originLon":-123.112,"pixelsPerMeter":8,"refreshMs":20000,"simDefaultHeadwayS":300,"simDefaultSpeedPxS":140,"staleAfterS":90},
   "WALL_DIALS": {"buffsPerDawn":3,"coverPadPx":0,"longevityRepCap":10,"longevityRepPerHour":0.25,"maxPointsPerStroke":512,"maxStrokes":64},
   "WEATHER_CONFIG": {"coldRateOffsetC":1,"coldRatePerDegree":0.1,"coldThresholdC":2,"lat":49.2815,"lon":-123.1,"nightEndHour":7,"nightStartHour":22,"offlineRain":0.35,"offlineWetRateFactor":0.5,"refreshMs":600000,"rushWindows":[[7,9],[16,18]],"timezone":"America/Vancouver","wetRatePerMm":0.25,"wetRateRainingBump":0.1},
-  "ZONE_STATUS_DIALS": {"basePresence":{"benches":{"DEALERS":3,"LAW":1,"OUTREACH":0,"SECURITY":0},"carnegie":{"DEALERS":0,"LAW":0,"OUTREACH":2,"SECURITY":1},"merch-blanket":{"DEALERS":2,"LAW":1,"OUTREACH":0,"SECURITY":0},"native-block":{"DEALERS":0,"LAW":0,"OUTREACH":2,"SECURITY":0},"nw-corner":{"DEALERS":1,"LAW":1,"OUTREACH":0,"SECURITY":1}},"heavyAt":3,"lightAt":1,"meterHigh":30,"meterLow":-30,"occupantCap":3,"presentAt":2},
+  "ZONE_STATUS_DIALS": {"basePresence":{"anchored-retail":{"DEALERS":1,"LAW":1,"OUTREACH":0,"SECURITY":1},"bar-frontage":{"DEALERS":1,"LAW":1,"OUTREACH":0,"SECURITY":1},"bench-ground":{"DEALERS":2,"LAW":1,"OUTREACH":0,"SECURITY":0},"benches":{"DEALERS":3,"LAW":1,"OUTREACH":0,"SECURITY":0},"carnegie":{"DEALERS":0,"LAW":0,"OUTREACH":2,"SECURITY":1},"doorway-ground":{"DEALERS":1,"LAW":0,"OUTREACH":1,"SECURITY":0},"merch-blanket":{"DEALERS":2,"LAW":1,"OUTREACH":0,"SECURITY":0},"native-block":{"DEALERS":0,"LAW":0,"OUTREACH":2,"SECURITY":0},"nw-corner":{"DEALERS":1,"LAW":1,"OUTREACH":0,"SECURITY":1},"retail-frontage":{"DEALERS":2,"LAW":1,"OUTREACH":0,"SECURITY":0},"service-ground":{"DEALERS":0,"LAW":0,"OUTREACH":2,"SECURITY":1}},"heavyAt":3,"lightAt":1,"meterHigh":30,"meterLow":-30,"occupantCap":3,"presentAt":2},
   "ZONE_UI_DIALS": {"namePx":12,"padPx":10,"rowGapPx":4,"tagPx":10}
 }
 ```

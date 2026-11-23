@@ -1,8 +1,10 @@
 // Updates and draws the player using contracted movement and stats.
 
-import { CONFIG } from './config.js';
+import { CONFIG, PLAYER_STATE_SCHEMA } from './config.js';
 import { Input } from './input.js';
 import { Map } from './map.js';
+import { saveSlot, loadSlot } from './systems/save.js';
+import { contentHash } from './systems/sync.js';
 
 const HALF_WIDTH = 6;
 const HALF_HEIGHT = 8;
@@ -137,3 +139,277 @@ export const Player = {
     ctx.restore();
   },
 };
+
+// ----------------------------------------------------------------
+// U-022 — SAVE CONTRACT SCHEMA (WO-05).
+//
+// The player state — position, inventory, status — as a
+// contract, not a dump of the live object:
+//
+//   { position: { x, y }, facing,
+//     status: { health, sanity, sleep, battery },
+//     inventory: { cash, items: [{ id, count }] } }
+//
+// canonicalPlayerState() renders a state as canonical JSON
+// (keys sorted at every depth, inventory items merged and
+// sorted by id): the same state produces the same byte
+// string whatever order its keys were inserted in, and those
+// bytes are exactly what an Ed25519 signature covers —
+// signPlayerState() wraps the state in a WO-102 Noter
+// envelope (sync.js's signer), and verifyPlayerState()
+// checks one against the signer's public key, following the
+// papers.js verification shape.
+//
+// Persistence rides systems/save.js's versioned envelope —
+// never a second envelope. The payload inside is versioned
+// under the schema's own name (config.js PLAYER_STATE_SCHEMA):
+//
+//   { schema: 'skidz.player-state', schemaVersion: 1, state }
+//
+// loadPlayerState() refuses what it cannot read honestly,
+// mirroring save.js's rules: a newer schemaVersion is
+// refused, never guessed at. A payload with no schema stamp
+// is a legacy plain state and migrates: either the schema
+// shape written before the stamp existed, or the raw live
+// Player shape ({ x, y, facing, stats }). Anything else
+// loads as null.
+
+export const PLAYER_STATE_KEY = 'skidz.player-state.v1';
+
+// Schema migrations, keyed by the version they migrate FROM
+// (the save.js pattern). Version 1 is the first stamped
+// schema, so there are no steps yet.
+const PLAYER_STATE_MIGRATIONS = {};
+
+// canonical(): byte-identical copy of the sync/governor
+// primitive (the established pattern — all copies swap
+// together when ref-hash-seal lands, spec 6.2).
+function canonical(value) {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  const keys = Object.keys(value).sort();
+  return `{${keys.map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`;
+}
+
+function clone(value) {
+  return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
+}
+
+function isPlainObject(value) {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function finiteOr(value, fallback) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function b64urlToBytes(text) {
+  if (typeof text !== 'string' || !text) return null;
+  try {
+    const bin = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  } catch {
+    return null;
+  }
+}
+
+// Inventory is part of the contract even though the live
+// Player carries none (the economy layer owns it): cash in
+// whole cents, items merged by id and sorted, so two
+// inventories holding the same things normalize identically.
+export function normalizeInventory(inventory) {
+  const inv = isPlainObject(inventory) ? inventory : {};
+  const items = Array.isArray(inv.items) ? inv.items : [];
+  // (A plain object, not a Map: this module imports the
+  // game's Map module under that name.)
+  const byId = Object.create(null);
+  for (const item of items) {
+    if (!isPlainObject(item) || typeof item.id !== 'string' || !item.id) continue;
+    const count = Math.floor(finiteOr(item.count, 0));
+    if (count <= 0) continue;
+    byId[item.id] = (byId[item.id] || 0) + count;
+  }
+  return {
+    cash: Math.max(0, Math.floor(finiteOr(inv.cash, 0))),
+    items: Object.keys(byId).sort().map((id) => ({ id, count: byId[id] })),
+  };
+}
+
+// Any state-shaped input -> the one contract shape. Missing
+// fields take the CONFIG.PLAYER starting values; unknown
+// fields do not survive (the contract is closed).
+export function normalizePlayerState(state) {
+  const s = isPlainObject(state) ? state : {};
+  const pos = isPlainObject(s.position) ? s.position : {};
+  const status = isPlainObject(s.status) ? s.status : {};
+  return {
+    position: { x: finiteOr(pos.x, 0), y: finiteOr(pos.y, 0) },
+    facing: typeof s.facing === 'string' ? s.facing : 'down',
+    status: {
+      health: finiteOr(status.health, CONFIG.PLAYER.health),
+      sanity: finiteOr(status.sanity, CONFIG.PLAYER.sanity),
+      sleep: finiteOr(status.sleep, CONFIG.PLAYER.sleep),
+      battery: finiteOr(status.battery, CONFIG.PLAYER.battery),
+    },
+    inventory: normalizeInventory(s.inventory),
+  };
+}
+
+// The live object (or anything shaped like it) -> contract
+// state. Inventory comes from the caller's economy surface
+// when it has one; the live Player's own `inventory` field
+// is read if a host attached one.
+export function snapshotPlayerState(source = Player, { inventory } = {}) {
+  return normalizePlayerState({
+    position: { x: source.x, y: source.y },
+    facing: source.facing,
+    status: { ...source.stats },
+    inventory: inventory !== undefined ? inventory : source.inventory,
+  });
+}
+
+// Contract state -> the live object (or a stand-in shaped
+// like it). Returns the target for chaining.
+export function applyPlayerState(state, target = Player) {
+  const s = normalizePlayerState(state);
+  target.x = s.position.x;
+  target.y = s.position.y;
+  target.facing = s.facing;
+  if (!isPlainObject(target.stats)) target.stats = {};
+  target.stats.health = s.status.health;
+  target.stats.sanity = s.status.sanity;
+  target.stats.sleep = s.status.sleep;
+  target.stats.battery = s.status.battery;
+  return target;
+}
+
+// The signable form: canonical JSON of the normalized state.
+// Stable across key insertion order by construction — the
+// test builds the same state two ways and compares bytes.
+export function canonicalPlayerState(state) {
+  return canonical(normalizePlayerState(state));
+}
+
+export function playerStateBytes(state) {
+  return new TextEncoder().encode(canonicalPlayerState(state));
+}
+
+// Persist through save.js's envelope (offline persistence is
+// the storage adapter's local store). Returns the envelope.
+export function savePlayerState(storage, state, { key = PLAYER_STATE_KEY, now = Date.now() } = {}) {
+  return saveSlot(storage, key, {
+    schema: PLAYER_STATE_SCHEMA.name,
+    schemaVersion: PLAYER_STATE_SCHEMA.version,
+    state: normalizePlayerState(state),
+  }, now);
+}
+
+// A payload with no schema stamp: either the schema shape
+// written before the stamp existed, or the raw live Player
+// shape. Both migrate; anything else is not a player state.
+function legacyPlayerState(data) {
+  if (!isPlainObject(data)) return null;
+  if (isPlainObject(data.position) && isPlainObject(data.status)) {
+    return normalizePlayerState(data);
+  }
+  if (Number.isFinite(data.x) && Number.isFinite(data.y) && isPlainObject(data.stats)) {
+    return normalizePlayerState({
+      position: { x: data.x, y: data.y },
+      facing: data.facing,
+      status: data.stats,
+      inventory: data.inventory,
+    });
+  }
+  return null;
+}
+
+// -> { state, migratedFrom } or null. migratedFrom is null
+// for a clean current save, 'legacy-plain' for an unstamped
+// payload, or the schema version a migration started from.
+export function loadPlayerState(storage, { key = PLAYER_STATE_KEY } = {}) {
+  const loaded = loadSlot(storage, key);
+  if (!loaded) return null;
+  const data = loaded.data;
+  if (isPlainObject(data) && data.schema === PLAYER_STATE_SCHEMA.name) {
+    if (!Number.isInteger(data.schemaVersion)) return null;
+    if (data.schemaVersion > PLAYER_STATE_SCHEMA.version) return null; // from the future
+    let state = data.state;
+    let version = data.schemaVersion;
+    const from = version;
+    while (version < PLAYER_STATE_SCHEMA.version) {
+      const step = PLAYER_STATE_MIGRATIONS[version];
+      if (!step) return null;
+      state = step(state);
+      version += 1;
+    }
+    if (!isPlainObject(state)) return null;
+    return {
+      state: normalizePlayerState(state),
+      migratedFrom: from === PLAYER_STATE_SCHEMA.version ? null : from,
+    };
+  }
+  const legacy = legacyPlayerState(data);
+  if (legacy) return { state: legacy, migratedFrom: 'legacy-plain' };
+  return null;
+}
+
+// Sign a state with the account identity (WO-102): the
+// normalized state rides as the content of a Noter envelope
+// on the account's player-state stream, signed by sync.js's
+// signer — the content hash and the Ed25519 signature cover
+// the canonical state bytes.
+export async function signPlayerState(signer, state, { position = 1, now = Date.now() } = {}) {
+  return signer.sign({
+    kind: 'player-state',
+    streamKey: `${signer.identity.accountId}:player-state`,
+    position,
+    content: normalizePlayerState(state),
+    now,
+  });
+}
+
+// Verify a signed player state before trusting it (the
+// papers.js shape): the envelope's content hash must cover
+// its content, the content must be exactly a contract state
+// (canonical form of its own normalization — no extra fields
+// ride along), and the Ed25519 signature must verify against
+// the signer's public key (the JWK x value sync.js carries).
+export async function verifyPlayerState(envelope, publicKeyX) {
+  if (!isPlainObject(envelope) || envelope.kind !== 'player-state' || !isPlainObject(envelope.content)) {
+    return { ok: false, code: 'player-state-unverifiable' };
+  }
+  if (envelope.content_hash !== contentHash(envelope.content)) {
+    return { ok: false, code: 'player-state-hash-mismatch' };
+  }
+  if (canonical(normalizePlayerState(envelope.content)) !== canonical(envelope.content)) {
+    return { ok: false, code: 'player-state-shape-mismatch' };
+  }
+  if (typeof publicKeyX !== 'string' || !publicKeyX) {
+    return { ok: false, code: 'player-state-unverifiable' };
+  }
+  const sigBytes = b64urlToBytes(envelope.signature);
+  if (!sigBytes || sigBytes.length !== 64) return { ok: false, code: 'player-state-signature-mismatch' };
+  let key;
+  try {
+    key = await globalThis.crypto.subtle.importKey(
+      'jwk', { kty: 'OKP', crv: 'Ed25519', x: publicKeyX, ext: true },
+      { name: 'Ed25519' }, false, ['verify'],
+    );
+  } catch {
+    return { ok: false, code: 'player-state-unverifiable' };
+  }
+  const { signature, ...unsigned } = envelope;
+  void signature;
+  let valid = false;
+  try {
+    valid = await globalThis.crypto.subtle.verify(
+      'Ed25519', key, sigBytes, new TextEncoder().encode(canonical(unsigned)),
+    );
+  } catch {
+    return { ok: false, code: 'player-state-signature-mismatch' };
+  }
+  return valid ? { ok: true, state: clone(envelope.content) } : { ok: false, code: 'player-state-signature-mismatch' };
+}

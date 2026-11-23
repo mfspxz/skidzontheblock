@@ -662,3 +662,36 @@ U-002 lands and the tree is worth mirroring.
     stain.js loader). U-030 zone UI waits — its ui.js
     surface is Lane A's live art pass; it folds into
     the integration pass instead.
+  - GAP FIXES DONE 2026-11-23 (Lane B) — governor
+    archivedLives()/archivedLivesCount() (GAP-5);
+    systems/adapter.js normalizeTransition +
+    transitionFromReceipt (GAP-2), proven against the
+    REAL emitters: a raw nested jobs.js transition is
+    rejected by the governor (invalid-amount — the gap
+    was real), the adapted one folds the exact pay;
+    depot folds identically on both paths.
+    tools/gap_fixes_test.mjs 27/27. Commit 3614115.
+  - WO-101 GOVERNOR ONLINE DONE 2026-11-23 (Lane B) —
+    DEPLOYED LIVE: Worker skidz-governor at
+    https://skidz-governor.cutecity.workers.dev, D1
+    skidz-governor-db. One semantics by construction:
+    the server hydrates the ACTUAL client governor
+    module from D1 chains (the fold was ported zero
+    times). POST /v1/propose (signed-envelope chain),
+    GET /v1/totals, start-life archives over the same
+    endpoint; rate limits are env config.
+    tools/wo101_governor_test.mjs 43/43 + LIVE SMOKE
+    5/5; coordinator re-verified incl. a live /health
+    curl from the coordinator side. Commit fe8bf37.
+    HONEST SCOPE (receipt): the envelope seal is
+    integrity + ordering, NOT identity auth — identity
+    is WO-102.
+  - Lane B Wave 5 DISPATCHED: WO-102 Noter-envelope
+    sync (identity-signed envelopes + systems/sync.js)
+    → WO-103 haunting service (stain registry on the
+    same Worker/D1 + systems/haunting.js).
+  - INTEGRATION PASS UNBLOCKED 2026-11-23: the GAP
+    fixes were its gate. Coordinator takes main.js /
+    v1.js / jobs.js wiring next (GAP rulings, SW
+    registration, zone feed + spawner, depot rebind,
+    sleep/buff/survival/governor into the live loop).

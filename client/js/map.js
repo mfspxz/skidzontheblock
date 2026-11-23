@@ -553,7 +553,12 @@ function toBusRect(v) {
     y: v.y - rectHeight / 2,
     width,
     height: rectHeight,
-    dwelling: v.dwelling === true,
+    // Dwelling: sim records carry the flag; live records express it
+    // as speed at/below the transit dwell dial (fix 2026-11-23 — a
+    // live bus was hitting its own rider on the alight frame because
+    // the hazard only ever saw the sim flag).
+    dwelling: v.dwelling === true
+      || (Number.isFinite(v.speed) && v.speed <= (transitClient?.cfg?.dwellSpeedMaxMps ?? 0.5)),
     simulated: v.simulated === true,
   };
 }
@@ -585,9 +590,15 @@ function stepTransit(dt, target) {
   // hits for BUS_TUNING.hitDamage on the old cooldown. Two deliberate
   // exceptions: dwelling buses never hit (you board them), and a
   // waiting/rider player is in the transit system, not in traffic.
+  // Third exception (fix 2026-11-23): the frame a ride ends — the
+  // boarding model emits 'alighted' on this step and the phase has
+  // just flipped to idle with the rider still standing in the bus's
+  // rect; the bus they rode is never a hazard on that frame. (Live
+  // snapshots lag, so the rect's dwelling flag alone raced here.)
   const { phase } = transitClient.boarding;
+  const justAlighted = events.some((e) => e.type === 'alighted');
   if (target && Number.isFinite(target.x) && Number.isFinite(target.y)
-      && target.stats && hitCooldown === 0 && phase === 'idle') {
+      && target.stats && hitCooldown === 0 && phase === 'idle' && !justAlighted) {
     const bounds = {
       x: target.x - BUS_TUNING.playerHalfWidth,
       y: target.y - BUS_TUNING.playerHalfHeight,

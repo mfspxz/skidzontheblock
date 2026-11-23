@@ -2127,6 +2127,19 @@ U-002 lands and the tree is worth mirroring.
     effect still has no consumer — named.
   - Wave 25 Lane A DISPATCHED: bundle v6 (S5's
     tree) + play-host swap + itch zip v6.
+  - BUNDLE v6 LIVE 2026-11-23 (Lane A W25,
+    coordinator-verified off the live manifest):
+    Build-Id skidz-bundle-v6-9c44c8ab9246 served
+    at play.cutecity.cc — S5's dialogue box ships
+    in the playable build; acceptance 10/10
+    against the bundle; itch zip v6 packaged
+    (27,355,808 B, sha256 78fcf1d8…).
+  - GAP AUDIT DELIVERED 2026-11-23: register at
+    docs/GAP-AUDIT-2026-11-23.md (1706ad7) +
+    four cluster reports. Proposed closure order
+    (promotion wire → dealing verb → eat → death
+    causes → front door → rides/ending) awaits
+    the principal's go.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

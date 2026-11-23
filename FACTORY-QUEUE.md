@@ -397,3 +397,37 @@ U-002 lands and the tree is worth mirroring.
   - Lane D Wave 2 DISPATCHED: DEPOT SWAP PROOF (jobs.js
     call pattern vs depot.js core, read-only) → WO-X03
     replay + regression harness.
+  - CHANCE FIX DONE 2026-11-23 (fix wave, Lane C
+    territory) — the flat rolls are DELETED from the
+    code: digChanceByTier, prowlChancePerHour,
+    hazardChancePerHour, sweepFindBonus, findBonus,
+    secretPaintChance, every rng()<chance find roll.
+    sleep.js rebuilt: dealNight(seed) deals the whole
+    night from finite seeded bags without replacement
+    (weather 7-card bag, roster + blanks, routes,
+    windows, sweep) as scoutable street knowledge;
+    simulateNight resolves deterministically in 10-min
+    ticks — diggers move on routes, pay the spot's
+    barrierMin (nerve is now a TIME budget: Kid Gloves
+    spends his 10 min against shelter's 20 and walks
+    on), detection accumulates as rate × perception ×
+    visibility (concealment/light/noise) × weather.
+    Every dig names its cause; report.exposures is the
+    full ledger; same seed → byte-identical report.
+    100 dealt nights: street 51.2% avg loss (dug 88) >
+    shelter 28.9% (58) > couch 7.2% (16) > lockup 4.1%
+    (9) — rough loses ~12× the best spot, from physics
+    alone; locker deep-equal across 400 nights.
+    buff.js: dealDawnRoster(seed); Mik answers the best
+    piece on his route iff rostered — proven against
+    hostile rng both ways. sleep 53/53, buff 35/35,
+    boot OK. Commits b87af83, 4d56b23, 7ed9a46.
+    Receipt: receipts/CHANCE-FIX-laneC.md.
+    Coordinator grep-verified: the deleted names survive
+    only in deletion comments + tests asserting they are
+    undefined.
+  - STALE FIXTURE found by that grep: tools/
+    credits_test.mjs:86-88 still mutates the deleted
+    digChanceByTier dial as its repost fixture. Fix with
+    the credits wall repost in the integration pass
+    (point it at a live dial).

@@ -118,14 +118,22 @@ console.log('U-036 package test: the $5 bag, the $7 resale, the $2 margin');
 }
 
 // ---------- the street tax: stored data, not applied ----------
-console.log('U-036 street tax: registry data, present but not applied (U-039 applies it)');
+console.log('U-036 street tax: registry data (application is U-039, proven in street_tax_test)');
 {
   eq(registry.streetTax.byZone.merch_block_south, 0.10, 'the 10% street tax is stored in merch-block.json zone tax rates');
-  eq(registry.streetTax.applied, false, 'the registry itself says the tax is not applied in this unit');
+  // U-036 stored the rate with applied:false and applied
+  // nothing — that was this section's assertion then. U-039
+  // has since applied it (accrual in trust.js, sealed into
+  // the ledger; tools/street_tax_test.mjs is its proof), so
+  // the registry now tells the new truth.
+  eq(registry.streetTax.applied, true, 'the registry now says the tax IS applied — by U-039 (was false under U-036, superseded)');
   eq(registry.streetTax.appliedBy, 'U-039', 'the applying unit is named in the data: U-039');
-  // Proven in the arithmetic above: the resale moved the full
-  // $7 with cashDelta === 7 — had 10% been taken, it would read
-  // 6 (integer) and the round trip would not foot to $42.
+  // The arithmetic above still foots: the sales in THIS
+  // suite carry no tax record (no taxed ground is dealt
+  // here), so the resale moved the full $7, cashDelta === 7,
+  // and the round trip foots to $42. Taxed sales accrue a
+  // debt in the ledger instead of skimming the settlement —
+  // street_tax_test proves both halves.
 }
 
 // ---------- registry <-> catalog consistency ----------

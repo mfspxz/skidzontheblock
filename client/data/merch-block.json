@@ -166,9 +166,9 @@
     },
     "streetTax": {
       "byZone": { "merch_block_south": 0.1 },
-      "applied": false,
+      "applied": true,
       "appliedBy": "U-039",
-      "note": "Zone street-tax rates as DATA (production package U-036: the 10% rate stored in merch-block.json zone tax rates). U-036 stores the rate and applies NOTHING — every trade in this wave settles at its full price, tax-free, and the economy test proves the full amount moved. The tax application (accrual, trucks, confiscation) is U-039's unit, against systems/trust.js."
+      "note": "Zone street-tax rates as DATA (production package U-036: the 10% rate stored in merch-block.json zone tax rates). U-036 stored the rate and applied nothing. U-039 applies it (systems/trust.js, the package's file list): a sale settled through the economy on taxed ground accrues tax owed at the zone's rate, sealed into the sale's ledger entry; past $15 owed the City white trucks come in 10 minutes; the next sale under the trucks is confiscated at the package's 20% — that cut to the City, the remainder to the dealer, none to the player — and a tax notice entry lands in the economy ledger. The byZone rate is the accrual rate; the trigger, delay, and confiscation split are the package's U-039 figures, held in trust.js."
     },
     "lines": [
       { "itemId": "blanket", "resolvesTo": "registry-only", "label": "blankets", "note": "Stall good (Mira, Eileen, Rita, Uncle Len). Not a player-catalog item; stall trades seal in the merch book." },

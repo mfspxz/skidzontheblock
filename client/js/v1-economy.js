@@ -69,7 +69,7 @@ function sealText(text) {
 }
 
 function entryCore(entry) {
-  return {
+  const core = {
     id: entry.id,
     at: entry.at,
     reason: entry.reason,
@@ -84,6 +84,14 @@ function entryCore(entry) {
     upgradesBefore: entry.upgradesBefore,
     upgradesAfter: entry.upgradesAfter,
   };
+  // U-039: an entry that carries a tax record seals over it —
+  // the tax figures are part of the book, tamper-evident like
+  // every other field. The key joins the core ONLY when the
+  // entry carries tax, so every seal written before U-039
+  // (and every untaxed entry since) computes exactly as it
+  // did under U-036.
+  if (entry.tax) core.tax = entry.tax;
+  return core;
 }
 
 function sealEntry(prevSeal, entry) {
@@ -303,6 +311,9 @@ function reset(target = null) {
 }
 
 function transact(transaction = {}) {
+  if (transaction.tax !== undefined && !isObject(transaction.tax)) {
+    return failure('invalid-tax', 'A transaction tax record must be an object.');
+  }
   const plan = buildPlan(transaction);
   if (!plan.ok) return plan;
   const before = {
@@ -328,6 +339,10 @@ function transact(transaction = {}) {
     upgradesBefore: before.upgrades,
     upgradesAfter: { ...plan.upgradesAfter },
   };
+  // U-039: the tax record (accrual / confiscation) rides the
+  // entry it belongs to, cloned so the caller cannot rewrite
+  // the book afterwards, and sealed via entryCore above.
+  if (transaction.tax) entry.tax = clone(transaction.tax);
   entry.seal = sealEntry(lastSeal, entry);
   lastSeal = entry.seal;
 
@@ -371,7 +386,43 @@ function sell(itemId, quantity = 1, options = {}) {
   if (!isCount(price)) return failure('invalid-price', 'Price must be a non-negative safe integer.');
   const total = price * quantity;
   if (!Number.isSafeInteger(total)) return failure('invalid-price', 'Sale total is too large.');
-  return transact({ cash: total, items: { [itemId]: -quantity }, reason: options.reason || 'sell', source: options.source, at: options.at });
+  return transact({ cash: total, items: { [itemId]: -quantity }, reason: options.reason || 'sell', source: options.source, at: options.at, tax: options.tax });
+}
+
+// U-039: a tax notice is a ledger entry that moves nothing —
+// the package's "a 'tax notice' appears in the v1-economy.js
+// ledger" made literal. It carries the confiscation split
+// (gross, confiscated, dealer-kept, owed before/after) in its
+// sealed tax record, sits in the chain like any other entry,
+// and is what Trust.taxNotices() reads back. Appending it
+// directly (not via transact) is deliberate: buildPlan
+// rightly refuses empty transactions, and a notice is not a
+// transaction — it is the book speaking.
+function recordTaxNotice(notice = {}) {
+  if (!isObject(notice.tax)) return failure('invalid-notice', 'A tax notice needs a tax record object.');
+  const generatedTime = clock();
+  const at = Number.isFinite(notice.at) ? notice.at : (Number.isFinite(generatedTime) ? generatedTime : nextTransactionId);
+  const entry = {
+    id: nextTransactionId,
+    at,
+    reason: 'tax-notice',
+    source: notice.source === undefined ? null : String(notice.source),
+    cashDelta: 0,
+    itemChanges: {},
+    upgradeChanges: {},
+    cashBefore: state.cash,
+    cashAfter: state.cash,
+    inventoryBefore: { ...state.inventory },
+    inventoryAfter: { ...state.inventory },
+    upgradesBefore: { ...state.upgrades },
+    upgradesAfter: { ...state.upgrades },
+    tax: { ...clone(notice.tax), kind: 'notice' },
+  };
+  entry.seal = sealEntry(lastSeal, entry);
+  lastSeal = entry.seal;
+  history.push(entry);
+  nextTransactionId += 1;
+  return success(entry);
 }
 
 function purchaseUpgrade(upgradeId, options = {}) {
@@ -453,6 +504,7 @@ export const Economy = {
   buy,
   purchase: buy,
   sell,
+  recordTaxNotice,
   purchaseUpgrade,
   buyUpgrade: purchaseUpgrade,
   changeCash,

@@ -4,6 +4,7 @@ import { CONFIG, PLAYER_STATE_SCHEMA } from './config.js';
 import { Input } from './input.js';
 import { Map } from './map.js';
 import { saveSlot, loadSlot } from './systems/save.js';
+import { createRide } from './v1-rides.js';
 import { contentHash } from './systems/sync.js';
 import { gameBus, BUS_EVENTS } from './systems/bus.js';
 import { simulateNight } from './sleep.js';
@@ -55,6 +56,33 @@ export const Player = {
     sanity: CONFIG.PLAYER.sanity,
     sleep: CONFIG.PLAYER.sleep,
     battery: CONFIG.PLAYER.battery,
+  },
+  // U-046: the ride the player is on — an instance from
+  // the v1-rides.js roster, or null on foot. This seam is
+  // instantiation only: the physics that move the body
+  // by the ride's stats are U-047's unit, and update()
+  // below is untouched by this one. The ride is not part
+  // of the U-022 state contract (the contract is closed;
+  // what you ride is a scene fact, not a saved status).
+  ride: null,
+
+  mount(rideOrId) {
+    const ride = typeof rideOrId === 'string' ? createRide(rideOrId) : rideOrId;
+    if (!ride || !ride.stats) {
+      return { ok: false, reason: 'unknown-ride', id: typeof rideOrId === 'string' ? rideOrId : null };
+    }
+    this.ride = ride;
+    return { ok: true, ride };
+  },
+
+  dismount() {
+    const ride = this.ride;
+    this.ride = null;
+    return ride;
+  },
+
+  rideStats() {
+    return this.ride ? this.ride.stats : null;
   },
 
   update(dt) {

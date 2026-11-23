@@ -609,6 +609,18 @@ midnight when start > end):
 | merch-blanket | vendor / DEALERS / 3 / 6–24 · regular / — / 3 / 0–24 · dealer / DEALERS / 1 / 18–6 |
 | native-block | vendor / — / 2 / 7–23 · outreach / OUTREACH / 2 / 8–22 |
 | nw-corner | vendor / — / 2 / 7–23 · security / SECURITY / 1 / 0–24 |
+| retail-frontage *(derived, Wave 13)* | vendor / DEALERS / 2 / 7–22 · regular / — / 3 / 7–23 · dealer / DEALERS / 1 / 18–6 |
+| bar-frontage *(derived, Wave 13)* | regular / — / 3 / 17–2 · security / SECURITY / 1 / 18–2 · dealer / DEALERS / 1 / 20–4 |
+| service-ground *(derived, Wave 13)* | regular / — / 3 / 7–12 · outreach / OUTREACH / 2 / 8–20 · security / SECURITY / 1 / 8–18 |
+| anchored-retail *(derived, Wave 13)* | vendor / — / 2 / 7–23 · security / SECURITY / 1 / 0–24 |
+| doorway-ground *(derived, Wave 13)* | regular / — / 2 / 6–24 · outreach / OUTREACH / 1 / 10–18 · dealer / DEALERS / 1 / 20–6 |
+| bench-ground *(derived, Wave 13)* | dealer / DEALERS / 2 / 0–24 · regular / — / 3 / 0–24 |
+
+densityBands *(Wave 13)* — derived zones only: a zone
+record carrying memberCount deals count = floor(base ×
+mult) for the last band whose minPlaces the count reaches
+— 0 → ×1 · 5 → ×1.5 · 10 → ×2 · 18 → ×2.5. Set pieces
+carry no memberCount and deal exactly as U-028 dealt them.
 
 ### NPC_ROUTINE_DIALS — client/js/npc.js (U-031, Lane C)
 
@@ -787,7 +799,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "NOTE_DIALS": {"maxParts":5,"maxRepPerNote":10,"ratingRep":1},
   "NPC_EXCHANGE_DIALS": {"defaultTokenBudget":1200},
   "NPC_ROUTINE_DIALS": {"cycleMinutes":30,"maxIdentitiesPerZone":4},
-  "NPC_SPAWN_DIALS": {"cast":{"benches":[{"base":3,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"carnegie":[{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[9,21],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[7,23],"type":"security"}],"merch-blanket":[{"base":3,"faction":"DEALERS","hours":[6,24],"type":"vendor"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"native-block":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":2,"faction":"OUTREACH","hours":[8,22],"type":"outreach"}],"nw-corner":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}]},"dealerMeterBonusAt":30,"dealerMeterPenaltyAt":-30,"heatDealerCutAt":2,"lawPatrolAt":2,"maxPerZone":12,"outreachMeterBonusAt":30},
+  "NPC_SPAWN_DIALS": {"cast":{"anchored-retail":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}],"bar-frontage":[{"base":3,"faction":null,"hours":[17,2],"type":"regular"},{"base":1,"faction":"SECURITY","hours":[18,2],"type":"security"},{"base":1,"faction":"DEALERS","hours":[20,4],"type":"dealer"}],"bench-ground":[{"base":2,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"benches":[{"base":3,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"carnegie":[{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[9,21],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[7,23],"type":"security"}],"doorway-ground":[{"base":2,"faction":null,"hours":[6,24],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[10,18],"type":"outreach"},{"base":1,"faction":"DEALERS","hours":[20,6],"type":"dealer"}],"merch-blanket":[{"base":3,"faction":"DEALERS","hours":[6,24],"type":"vendor"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"native-block":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":2,"faction":"OUTREACH","hours":[8,22],"type":"outreach"}],"nw-corner":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}],"retail-frontage":[{"base":2,"faction":"DEALERS","hours":[7,22],"type":"vendor"},{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"service-ground":[{"base":3,"faction":null,"hours":[7,12],"type":"regular"},{"base":2,"faction":"OUTREACH","hours":[8,20],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[8,18],"type":"security"}]},"dealerMeterBonusAt":30,"dealerMeterPenaltyAt":-30,"densityBands":[{"minPlaces":0,"mult":1},{"minPlaces":5,"mult":1.5},{"minPlaces":10,"mult":2},{"minPlaces":18,"mult":2.5}],"heatDealerCutAt":2,"lawPatrolAt":2,"maxPerZone":12,"outreachMeterBonusAt":30},
   "NPC_WEATHER_DIALS": {"alleyActivities":["restocking"],"coverActivity":"under-cover","coverRoles":["vendor","regular"],"coverZoneId":"carnegie_sw","huddleActivity":"huddling","huddleRoles":["dealer"],"huddleZoneId":"benches_south","openAnchorPattern":"pharmacy"},
   "PRESS_DIALS": {"bodyMaxChars":4000,"flagshipMasthead":"THE CUTE CITY RAG","headingMax":120,"mastheadMax":80,"pageCap":8,"printBase":5,"printPerPage":2},
   "REPLAY_DIALS": {"maxStoreSec":600,"tickHz":60,"windowSec":30},

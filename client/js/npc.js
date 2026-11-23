@@ -149,7 +149,67 @@ export const NPC_SPAWN_DIALS = {
       { type: 'security', faction: 'SECURITY', base: 1, hours: [0, 24] },
       // compiled rule: no hanging-out crowd — no regular row
     ],
+    // ---- derived kinds (population pass, Wave 13): the set
+    // pieces' tables generalized over the whole map. Same
+    // row law: a type with no row in a kind NEVER stands in
+    // that kind. Hour windows by kind: pubs peak late,
+    // services peak morning, retail peaks day, doorways
+    // peak evening.
+    'retail-frontage': [
+      { type: 'vendor', faction: 'DEALERS', base: 2, hours: [7, 22] },
+      { type: 'regular', faction: null, base: 3, hours: [7, 23] },
+      { type: 'dealer', faction: 'DEALERS', base: 1, hours: [18, 6] },
+    ],
+    'bar-frontage': [
+      { type: 'regular', faction: null, base: 3, hours: [17, 2] },
+      { type: 'security', faction: 'SECURITY', base: 1, hours: [18, 2] },
+      { type: 'dealer', faction: 'DEALERS', base: 1, hours: [20, 4] },
+    ],
+    'service-ground': [
+      // the morning queue: the Carnegie's regulars, dealt
+      // at opening — gone by noon, this ground works days
+      { type: 'regular', faction: null, base: 3, hours: [7, 12] },
+      { type: 'outreach', faction: 'OUTREACH', base: 2, hours: [8, 20] },
+      { type: 'security', faction: 'SECURITY', base: 1, hours: [8, 18] },
+    ],
+    'anchored-retail': [
+      // the NW corner's own table, generalized verbatim:
+      // vendors work the anchor, its security always stands,
+      // and there is no hanging-out crowd
+      { type: 'vendor', faction: null, base: 2, hours: [7, 23] },
+      { type: 'security', faction: 'SECURITY', base: 1, hours: [0, 24] },
+    ],
+    'doorway-ground': [
+      { type: 'regular', faction: null, base: 2, hours: [6, 24] },
+      { type: 'outreach', faction: 'OUTREACH', base: 1, hours: [10, 18] },
+      { type: 'dealer', faction: 'DEALERS', base: 1, hours: [20, 6] },
+    ],
+    'bench-ground': [
+      // the benches' law on thinner ground: dealers and
+      // crowd, all hours — one dealer fewer than THE
+      // benches deal, because a derived cluster is not
+      // the benches
+      { type: 'dealer', faction: 'DEALERS', base: 2, hours: [0, 24] },
+      { type: 'regular', faction: null, base: 3, hours: [0, 24] },
+    ],
   },
+  // Density scaling for derived zones (population pass):
+  // a zone record that carries memberCount (the compiler's
+  // count of the real places standing on its face) deals
+  // its rows scaled by the band the count falls in —
+  // count = floor(base × mult), applied before the meter
+  // and heat modifiers, and named in the row's because.
+  // A 14-place food strip is busier than a 2-place one
+  // because the data says so, not because a die said so.
+  // Set-piece records carry no memberCount: their casts
+  // are exactly as U-028 dealt them. Bands ascend by
+  // minPlaces; the last band at/under the count applies.
+  densityBands: [
+    { minPlaces: 0, mult: 1 },
+    { minPlaces: 5, mult: 1.5 },
+    { minPlaces: 10, mult: 2 },
+    { minPlaces: 18, mult: 2.5 },
+  ],
 };
 
 // Roster names by type, from the npc-exchange cast: the first
@@ -179,6 +239,16 @@ function inWindow(hour, [start, end]) {
 // state. Returns one spec per body — { type, faction, name,
 // npcId, named, because } — with every count decision traced.
 
+// The density band a member-place count falls in (the
+// last band whose minPlaces the count reaches).
+function densityBand(memberCount, dials) {
+  let band = dials.densityBands[0];
+  for (const b of dials.densityBands) {
+    if (memberCount >= b.minPlaces) band = b;
+  }
+  return band;
+}
+
 // Resolve one cast row to a count under the current state.
 function rowCount(row, ctx) {
   const { hour, meters, patrol, dials } = ctx;
@@ -189,6 +259,15 @@ function rowCount(row, ctx) {
   }
   because.push(`hour ${hour} inside window [${row.hours[0]}, ${row.hours[1]})`);
   let count = row.base;
+  // Density (population pass): only a record carrying a
+  // member-place count scales — derived zones do, set
+  // pieces do not, so set-piece casts stay byte-identical.
+  if (Number.isFinite(ctx.memberCount)) {
+    const band = densityBand(ctx.memberCount, dials);
+    const scaled = Math.floor(row.base * band.mult);
+    because.push(`density: ${ctx.memberCount} member places → band ×${band.mult} (≥ ${band.minPlaces} places) → base ${row.base} dealt as ${scaled}`);
+    count = scaled;
+  }
   if (meters) {
     if (row.type === 'dealer' && meters.DEALERS >= dials.dealerMeterBonusAt) {
       count += 1; because.push(`DEALERS meter ${meters.DEALERS} ≥ ${dials.dealerMeterBonusAt} → +1`);
@@ -232,7 +311,7 @@ export function dealCast(zone, hour, governor = null, dialOverrides = {}) {
   const dials = mergeDials(dialOverrides);
   const meters = governor ? Factions.meters(governor) : null;
   const patrol = governor ? Factions.patrolPressure(governor) : null;
-  const ctx = { kind: zone.kind, hour, meters, patrol, dials };
+  const ctx = { kind: zone.kind, hour, meters, patrol, dials, memberCount: zone.memberCount };
   const rows = (dials.cast[zone.kind] || []).map((row) => ({ row, ...rowCount(row, ctx) }));
   // Heat puts the law on the ground in every zone — a state
   // row, not a table row, and it says so in its because.

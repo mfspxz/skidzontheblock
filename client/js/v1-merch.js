@@ -5,9 +5,23 @@ import { zoneAt, zoneById, deriveStandingStatus } from './v1-corners.js';
 import { ITEMS, blanketPriceFor } from './v1-economy.js';
 
 const DATA_URL = new URL('../data/merch-block.json', import.meta.url);
-const INTERACT_RANGE = 72;
-const SIDEWALK_OFFSET = 16;
-const MAX_SALES_RECORDS = 120;
+
+// --- merch core dials (Wave 14) ---------------------------------
+// The head constants the DIALS2 scan flagged (G3: dials are
+// config, never buried constants). They live in a registry now,
+// values unchanged — a relocation, not a retune. The override
+// pattern matches MERCH_ZONE_DIALS below: the module reads a
+// working copy, hosts override through Merch.setMerchDials.
+export const MERCH_DIALS = {
+  interactRangePx: 72,   // trade proximity (was INTERACT_RANGE)
+  sidewalkOffsetPx: 16,  // stall stand-off from the road edge (was SIDEWALK_OFFSET)
+  maxSalesRecords: 120,  // sealed sales-book window (was MAX_SALES_RECORDS)
+  phaseStep: 0.73,       // stall render phase factor (was the 0.73 in install)
+  bobRatePerSec: 2,      // stall label bob frequency (was the 2 in draw)
+  browseNotifySec: 2.5,  // browse-result notification hold (was the 2.5 in cycle)
+};
+
+let merchDials = { ...MERCH_DIALS };
 
 // --- zone merch rules (U-029b) ------------------------------------
 // A stall standing in a corner zone trades under that zone's
@@ -46,7 +60,7 @@ let zoneFeed = null;
 // foot against the one pool they both settle: disjoint by
 // settlement path (stall trades seal here, Economy-API trades
 // seal there), jointly complete, each entry tamper-evident.
-// The book keeps a bounded window (MAX_SALES_RECORDS); when the
+// The book keeps a bounded window (MERCH_DIALS.maxSalesRecords); when the
 // window slides, the dropped entry's seal becomes the window's
 // base anchor, so the retained entries still verify against a
 // named head instead of a forgotten one.
@@ -124,7 +138,7 @@ function positionFor(spec) {
     const to = road(layout.to, Map.crossStreets);
     return {
       x: from.centerX + (to.centerX - from.centerX) * spec.along,
-      y: avenue.centerY + avenue.height / 2 + SIDEWALK_OFFSET,
+      y: avenue.centerY + avenue.height / 2 + merchDials.sidewalkOffsetPx,
     };
   }
   if (spec.layout === 'main-east') {
@@ -132,7 +146,7 @@ function positionFor(spec) {
     const from = road(layout.from, Map.streets);
     const to = road(layout.to, Map.streets);
     return {
-      x: crossStreet.centerX + crossStreet.width / 2 + SIDEWALK_OFFSET,
+      x: crossStreet.centerX + crossStreet.width / 2 + merchDials.sidewalkOffsetPx,
       y: from.centerY + (to.centerY - from.centerY) * spec.along,
     };
   }
@@ -205,7 +219,7 @@ function install(data) {
       unitsSold: 0,
       grossSales: 0,
       buybacks: 0,
-      phase: stalls.length * 0.73,
+      phase: stalls.length * merchDials.phaseStep,
     };
   });
   sales = [];
@@ -248,7 +262,7 @@ function update(dt) {
   if (Number.isFinite(dt)) elapsed += Math.max(0, dt);
 }
 
-function nearestTarget(point = Player, range = INTERACT_RANGE) {
+function nearestTarget(point = Player, range = merchDials.interactRangePx) {
   let nearest = null;
   for (const stall of stalls) {
     const current = distance(point, stall);
@@ -393,6 +407,11 @@ function setZoneDials(overrides = {}) {
   return { ...zoneDials };
 }
 
+function setMerchDials(overrides = {}) {
+  merchDials = { ...MERCH_DIALS, ...overrides };
+  return { ...merchDials };
+}
+
 function prompt(target) {
   const stall = resolveStall(target);
   const item = selectedItem(stall);
@@ -423,7 +442,7 @@ function record(type, stall, item, amount) {
   entry.seal = sealText(`${salesHeadSeal}:${canonicalValue(salesEntryCore(entry))}`);
   salesHeadSeal = entry.seal;
   sales.push(entry);
-  if (sales.length > MAX_SALES_RECORDS) {
+  if (sales.length > merchDials.maxSalesRecords) {
     // The window slides: the dropped entry's seal anchors the
     // retained window (see the sealed-book note above).
     salesBaseSeal = sales.shift().seal;
@@ -505,7 +524,7 @@ function cycle(target) {
   const item = selectedItem(stall);
   const { price: buyPrice, fx } = effectiveBuy(stall, item);
   const { price: sellPrice } = effectiveSell(stall, item);
-  context?.notify?.(`${stall.name}: ${item.label} · buy $${buyPrice} · sell $${sellPrice} · ${item.stock} in stock`, 2.5);
+  context?.notify?.(`${stall.name}: ${item.label} · buy $${buyPrice} · sell $${sellPrice} · ${item.stock} in stock`, merchDials.browseNotifySec);
   AudioSFX.play('click');
   return withZone(result(true, 'selected', stall, item), fx);
 }
@@ -568,7 +587,7 @@ function draw(ctx, camera = null) {
     ctx.fillStyle = '#f5e84a';
     ctx.fillText(stall.name.toUpperCase(), 0, -49);
     ctx.fillStyle = '#f1f0d8';
-    ctx.fillText(`${item.label.toUpperCase()} $${effectiveBuy(stall, item).price} ×${item.stock}`, 0, 34 + Math.sin(elapsed * 2 + stall.phase));
+    ctx.fillText(`${item.label.toUpperCase()} $${effectiveBuy(stall, item).price} ×${item.stock}`, 0, 34 + Math.sin(elapsed * merchDials.bobRatePerSec + stall.phase));
     ctx.restore();
   }
   ctx.restore();
@@ -579,6 +598,7 @@ function getDebug() {
     stalls, sales, source, loadError, ready, buy, sell, cycle, selectedItem,
     zoneFeedSet: Boolean(zoneFeed),
     zoneDials: { ...zoneDials },
+    merchDials: { ...merchDials },
     zoneEffects: target => zoneEffects(resolveStall(target)),
     statusFor: target => statusForStall(resolveStall(target)),
     registry: source?.registry || null,
@@ -609,6 +629,8 @@ export const Merch = {
   setZoneStatusFeed,
   setZoneDials,
   getZoneDials: () => ({ ...zoneDials }),
+  setMerchDials,
+  getMerchDials: () => ({ ...merchDials }),
   zoneGoodPrice,
   verifySalesBook,
   registry: () => source?.registry || null,

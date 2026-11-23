@@ -52,6 +52,7 @@ const { NPC_SPAWN_DIALS, NPC_ROUTINE_DIALS, NPC_WEATHER_DIALS, BAR_CROWD_DIALS }
 const { ZONE_STATUS_DIALS } = await import('../client/js/v1-corners.js');
 const { MAP_RENDER_DIALS } = await import('../client/js/map.js');
 const { STORE_DIALS } = await import('../client/js/systems/store-catalog.js');
+const { MERCH_DIALS } = await import('../client/js/v1-merch.js');
 
 let checks = 0;
 function ok(cond, label) {
@@ -101,8 +102,8 @@ console.log('credits alley');
 console.log('dials door');
 {
   ok(Object.keys(DIAL_REGISTRIES).sort().join(',')
-    === 'a11y,barCrowd,books,buff,bus,cognition,config,credits,dawn,day,depot,encounters,input,jobs,mapRender,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,press,replay,skytrain,sleep,stain,store,survival,sync,systems,transit,walls,weather,zoneStatus,zoneUi',
-    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries)');
+    === 'a11y,barCrowd,books,buff,bus,cognition,config,credits,dawn,day,depot,encounters,input,jobs,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,press,replay,skytrain,sleep,stain,store,survival,sync,systems,transit,walls,weather,zoneStatus,zoneUi',
+    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials)');
   // The door holds the registries themselves, not copies — the
   // Wave 14 closure, proven by object identity per registry.
   const gapClosure = {
@@ -115,6 +116,9 @@ console.log('dials door');
   for (const [key, registry] of Object.entries(gapClosure)) {
     ok(DIAL_REGISTRIES[key] === registry, `door key '${key}' is the registry itself`);
   }
+  ok(DIAL_REGISTRIES.merch === MERCH_DIALS, "door key 'merch' is the registry itself (Wave 14 buried-constant relocation)");
+  ok(snapshotDials().merch.interactRangePx === 72 && snapshotDials().merch.maxSalesRecords === 120,
+    'the snapshot seals the merch core dials at their shipped values');
   const snap = snapshotDials();
   ok(Object.keys(gapClosure).every((key) => snap[key] && typeof snap[key] === 'object'),
     'the snapshot seals every Wave 14 registry alongside the rest');

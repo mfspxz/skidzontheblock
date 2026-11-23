@@ -103,6 +103,11 @@ U-002 lands and the tree is worth mirroring.
   (CRT phosphor, newsprint HUD, graffiti halftone).
   NOTE: nothing imports Juice yet — wiring into main.js
   is U-009.
+  U-009 DONE 2026-11-23: Juice wired into main.js
+  (applyShake/restoreShake around the world draw,
+  drawWorld/drawScreen, hurt()+shake on health drop,
+  hitstop via timeScale on the frame accumulator).
+  Boot test still green: 180 frames, zero throws.
 - U-009 JUICE WIRING
   Wire Juice into main.js draw loop (applyShake/restore
   around world draw, hurt() on player damage, burst() on

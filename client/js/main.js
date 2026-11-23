@@ -7,6 +7,7 @@ import { Player } from './player.js';
 import { UI } from './ui.js';
 import { AudioSFX } from './audio.js';
 import { V1 } from './v1.js';
+import { Juice } from './juice.js';
 
 const FIXED_DT = 1 / 60;
 const MAX_FRAME_DELTA = 0.05;
@@ -30,6 +31,7 @@ let ctx;
 let previousTime = null;
 let accumulator = 0;
 let actionHeld = false;
+let prevHealth = null;
 
 function setState(state) {
   game.state = state;
@@ -65,6 +67,12 @@ function update(dt) {
   Player.update(dt);
   Map.update?.(dt, Player, game.hour);
   V1.update(dt, game);
+  Juice.update(dt);
+  if (prevHealth !== null && Player.stats.health < prevHealth) {
+    Juice.hurt();
+    Juice.shake(0.3);
+  }
+  prevHealth = Player.stats.health;
 
   if (Player.stats.health <= 0) setState('dead');
 }
@@ -73,9 +81,13 @@ function draw() {
   const camera = Map.camera || fallbackCamera;
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  Juice.applyShake(ctx);
   Map.draw(ctx, camera);
   V1.draw(ctx, camera);
   Player.draw(ctx, camera);
+  Juice.drawWorld(ctx, camera);
+  Juice.restoreShake(ctx);
+  Juice.drawScreen(ctx, canvas.width, canvas.height);
   UI.setHUD(game);
   V1.drawOverlay(ctx);
 }
@@ -85,7 +97,7 @@ function frame(time) {
 
   const frameDelta = Math.min((time - previousTime) / 1000, MAX_FRAME_DELTA);
   previousTime = time;
-  accumulator += frameDelta;
+  accumulator += frameDelta * Juice.timeScale();
 
   while (accumulator >= FIXED_DT) {
     update(FIXED_DT);

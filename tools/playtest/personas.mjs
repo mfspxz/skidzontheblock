@@ -1,0 +1,150 @@
+// WO-P1 — Personas: utility players, not scripts with legs.
+// A persona = skill profile (reaction, misclicks, reading dwell,
+// sprint habit) + goal routines that RE-PLAN from state each step.
+// If a build change breaks a path, the routine fails loudly —
+// it does not walk around the break with a brittle key macro.
+import { Pilot, WORLD, nodePos } from './pilot.mjs';
+
+export const PERSONAS = {
+  stranger: { skill: { reactionMs: 600, misclickRate: 0.06, readPausePerCharMs: 45 }, sprint: false, fantasy: 'Knows nothing. Follows on-screen prompts only, reads every box, misclicks. The E4 rehearsal.' },
+  hustler: { skill: { reactionMs: 200, misclickRate: 0.01, readPausePerCharMs: 4 }, sprint: true, fantasy: 'Pursues money: jobs -> promotion -> dealing arc.' },
+  survivor: { skill: { reactionMs: 300, misclickRate: 0.02, readPausePerCharMs: 10 }, sprint: false, fantasy: 'Pursues staying alive: food, shelter, sleep discipline.' },
+  dealer: { skill: { reactionMs: 200, misclickRate: 0.01, readPausePerCharMs: 6 }, sprint: true, fantasy: 'Full dealing loop: source, bag-check every buy, serve, manage heat.' },
+  completionist: { skill: { reactionMs: 250, misclickRate: 0.01, readPausePerCharMs: 15 }, sprint: true, fantasy: 'Story arc: courts, goof, Night Depot, endings.' },
+  monkey: { skill: { reactionMs: 60, misclickRate: 0, readPausePerCharMs: 0 }, sprint: false, fantasy: 'Seeded random input + menu thrash + chaos. Oracles only, no goals.' },
+  explorer: { skill: { reactionMs: 150, misclickRate: 0, readPausePerCharMs: 0 }, sprint: true, fantasy: 'Novelty-coverage: reward = unvisited (place x hour-band) cells; produces the coverage map.' },
+};
+
+export function makePilot(session, personaName) {
+  const p = PERSONAS[personaName];
+  if (!p) throw new Error('unknown persona ' + personaName);
+  return new Pilot(session, p.skill);
+}
+
+// --- shared goal routines (re-plan from state every step) --------
+
+// Run whatever job the loop offers: J starts one; then chase the
+// active job's current target node until it leaves activeJobs and
+// a jobs receipt lands. Returns evidence, never assumes success.
+export async function runJob(pilot, { timeoutMs = 420000, sprint = true } = {}) {
+  const s0 = await pilot.snap();
+  const receipts0 = s0 ? s0.jobsReceipts : 0;
+  const handled0 = s0 ? s0.cashHandled : 0;
+  let job = s0 && s0.jobsActive && s0.jobsActive[0];
+  if (!job) {
+    await pilot.key('KeyJ', 'start-job');
+    await pilot.page.waitForTimeout(900);
+    const s1 = await pilot.snap();
+    job = s1 && s1.jobsActive && s1.jobsActive[0];
+    if (!job) return { ok: false, reason: 'no-job-started', receiptsDelta: 0, handledDelta: 0 };
+  }
+  const kind = job.kind;
+  const t0 = Date.now();
+  let lastTarget = null, atTargetSince = null;
+  while (Date.now() - t0 < timeoutMs) {
+    const s = await pilot.snap();
+    if (!s) break;
+    if (s.state === 'dead') return { ok: false, reason: 'died', kind, receiptsDelta: s.jobsReceipts - receipts0, handledDelta: s.cashHandled - handled0 };
+    const active = s.jobsActive && s.jobsActive[0];
+    if (!active) {
+      const done = s.jobsReceipts > receipts0;
+      return { ok: done, reason: done ? 'completed' : 'job-vanished', kind, receiptsDelta: s.jobsReceipts - receipts0, handledDelta: s.cashHandled - handled0 };
+    }
+    const targetNode = active.targetNode;
+    const tp = targetNode ? nodePos(targetNode) : null;
+    if (!tp) { await pilot.page.waitForTimeout(600); continue; }
+    const dist = Math.hypot(tp.x - s.x, tp.y - s.y);
+    if (dist > 30) {
+      lastTarget = targetNode; atTargetSince = null;
+      await pilot.goto(tp.x, tp.y, { timeoutMs: 90000, arriveRadius: 22, sprint, label: 'job-' + kind });
+    } else {
+      if (lastTarget !== targetNode) { lastTarget = targetNode; atTargetSince = Date.now(); }
+      // At the node: legs may need dwell or an interact. Wait,
+      // then try E, then Space — state decides what worked.
+      if (Date.now() - atTargetSince > 12000) { await pilot.interact('job-node'); atTargetSince = Date.now(); }
+      if (Date.now() - atTargetSince > 24000) { await pilot.action('job-node-action'); atTargetSince = Date.now(); }
+      await pilot.page.waitForTimeout(700);
+    }
+  }
+  const sEnd = await pilot.snap();
+  return { ok: false, reason: 'timeout', kind, receiptsDelta: (sEnd?.jobsReceipts || 0) - receipts0, handledDelta: (sEnd?.cashHandled || 0) - handled0 };
+}
+
+// Talk to the first body matching `match` (re-read every step —
+// bodies move and the census re-deals). Then pick dialogue
+// choices per policy ('first' = Digit1; 'read-first' dwells).
+export async function talkTo(pilot, match, { timeoutMs = 180000, choicePolicy = 'first', maxChoices = 6, sprint = true } = {}) {
+  const t0 = Date.now();
+  let body = null;
+  while (Date.now() - t0 < timeoutMs) {
+    const s = await pilot.snap();
+    if (!s) break;
+    body = (s.bodies || []).find(match);
+    if (body) break;
+    await pilot.page.waitForTimeout(800);
+  }
+  if (!body) return { ok: false, reason: 'body-not-present' };
+  const go = await pilot.goto(body.x, body.y, { timeoutMs: 120000, arriveRadius: 60, sprint, label: 'talk:' + (body.name || body.role) });
+  if (!go.arrived) return { ok: false, reason: 'unreachable:' + go.reason, body };
+  const j0 = await pilot.snap();
+  const legit0 = (j0?.journalLegit || []).length;
+  const res = await pilot.interact('talk:' + (body.name || body.role));
+  // Dialogue, if it opened, is canvas-drawn: choose options and
+  // watch the journal/state for the conversation's footprint.
+  let choices = 0;
+  for (let i = 0; i < maxChoices; i++) {
+    const s = await pilot.snap();
+    const advanced = s && ((s.journalLegit || []).length > legit0 || s.cash !== j0.cash || s.questsActive !== j0.questsActive || s.missionsActive !== j0.missionsActive);
+    if (advanced && i > 0) break;
+    if (choicePolicy === 'read-first') await pilot.readPause(140);
+    await pilot.choose(1, 'dialogue-choice');
+    choices++;
+    await pilot.page.waitForTimeout(600);
+  }
+  const end = await pilot.snap();
+  return { ok: res.changed || choices > 0, body, interactChanged: res.changed, choices, journalDelta: ((end?.journalLegit || []).length - legit0) };
+}
+
+// Eat: try the world's own surfaces in order — a food place, a
+// vendor body, held food (E with nothing near). Hunger is the
+// oracle: success = hunger rose or an eat receipt/journal landed.
+export async function eatSomewhere(pilot, { places = [], timeoutMs = 240000 } = {}) {
+  const s0 = await pilot.snap();
+  const hunger0 = s0?.hunger;
+  for (const place of places) {
+    const go = await pilot.goto(place.x, place.y, { timeoutMs: 120000, arriveRadius: 70, sprint: true, label: 'eat:' + place.name });
+    if (!go.arrived) continue;
+    const r = await pilot.interact('eat:' + place.name);
+    await pilot.page.waitForTimeout(800);
+    const s = await pilot.snap();
+    if (s && hunger0 != null && s.hunger > hunger0 + 2) return { ok: true, via: place.name, hungerDelta: Math.round((s.hunger - hunger0) * 10) / 10 };
+    if (r.changed) return { ok: true, via: place.name + ' (state changed; hunger flat)', hungerDelta: s ? Math.round((s.hunger - hunger0) * 10) / 10 : null };
+  }
+  return { ok: false, reason: 'no-food-surface-worked', hunger0 };
+}
+
+// Sleep at a spot from the live registry. Space is the loop's
+// own verb at a sleeper/spot (loopPrompt: "Space dig"); sleeping
+// itself is entered via the spot — try E then Space, state rules.
+export async function sleepAtSpot(pilot, { tier = null, timeoutMs = 300000 } = {}) {
+  const s0 = await pilot.snap();
+  const spots = (s0?.spots || []).filter(sp => !tier || sp.tier === tier);
+  if (!spots.length) return { ok: false, reason: 'no-spots-in-tap' };
+  const me = { x: s0.x, y: s0.y };
+  spots.sort((a, b) => Math.hypot(a.x - me.x, a.y - me.y) - Math.hypot(b.x - me.x, b.y - me.y));
+  const spot = spots[0];
+  const go = await pilot.goto(spot.x, spot.y, { timeoutMs: 150000, arriveRadius: 40, sprint: true, label: 'sleep:' + spot.id });
+  if (!go.arrived) return { ok: false, reason: 'spot-unreachable:' + go.reason, spot };
+  const settlements0 = s0.settlements || 0;
+  const day0 = s0.day, hour0 = s0.hour;
+  await pilot.interact('sleep-spot');
+  let w = await pilot.waitFor(s => s.sleeping || s.day !== day0 || (s.settlements || 0) > settlements0, { timeoutMs: 20000, label: 'sleep-start' });
+  if (!w.ok) { await pilot.action('sleep-spot-action'); w = await pilot.waitFor(s => s.sleeping || s.day !== day0 || (s.settlements || 0) > settlements0, { timeoutMs: 20000, label: 'sleep-start-2' }); }
+  if (!w.ok) return { ok: false, reason: 'sleep-never-started', spot, hour0 };
+  // Wait out the night: sleeping ends, or dawn settlement lands.
+  const w2 = await pilot.waitFor(s => (!s.sleeping && s.hour >= 6 && s.hour <= 10) || (s.settlements || 0) > settlements0, { timeoutMs, label: 'dawn' });
+  const end = await pilot.snap();
+  return { ok: w2.ok, spot, dayFrom: day0, dayTo: end?.day, hourTo: end?.hour, settlements: end?.settlements, journalTail: end?.journalLegit };
+}
+
+export { WORLD, nodePos };

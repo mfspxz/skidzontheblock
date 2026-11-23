@@ -24,6 +24,9 @@
 //          the Hibernation API, 10 Hz state, resume
 //          tokens across drains. Routes:
 //          /v1/zones/<zone>/connect | /state.
+// WO-401 — the operator kit's server surface: the block
+//          introduces itself (identity, operator key,
+//          its own peer view, its dials) at GET /v1/block.
 //
 // Routes (reads/writes happen only while answering a request
 // — G2, no polling anywhere):
@@ -164,6 +167,7 @@ import {
 import {
   createParty, enterParty, getParty, listPartiesForZone,
 } from './party.js';
+import { operatorConfig, blockView } from './operator.js';
 import { catalogView, skuById } from '../../client/js/systems/store-catalog.js';
 import { verifyLog } from '../../client/js/replay.js';
 import { ZoneRoom } from './zone.js';
@@ -1092,6 +1096,11 @@ export default {
     try {
       if (request.method === 'GET' && url.pathname === '/health') {
         return json(200, { ok: true, service: 'skidz-governor' });
+      }
+      // WO-401: the block introduces itself — identity,
+      // operator public key, its own peer view, dials.
+      if (request.method === 'GET' && url.pathname === '/v1/block') {
+        return json(200, blockView(operatorConfig(env)));
       }
       // WO-301: zone realtime — the connect (WebSocket
       // upgrade) and state (snapshot read) routes forward

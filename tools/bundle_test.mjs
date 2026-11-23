@@ -270,6 +270,64 @@ check('bundle papers.js quotes print cost from its dials offline',
     && Papers.PRESS_DIALS.pageCap === 8,
   `2 pages -> ${Papers.printQuote({ pages: [{}, {}] })} (base ${Papers.PRESS_DIALS.printBase} + 2/page)`);
 
+// ---------- Wave 13 refresh (v3): walls, cognition, population ----------
+// Since the v2 bundle the tree gained the WO-106 walls and
+// WO-107 cognition clients, the U-036 merch registry data, and
+// the post-Wave-10 population units (U-033 bar crowds, U-034
+// vendor cycles, U-035 weather overrides). Presence first, then
+// the population smoke — composed from the BUNDLE's npc.js and
+// the BUNDLE's data, under the same dead network.
+const V3_FILES = [
+  'js/systems/walls.js', 'js/systems/cognition.js',
+  'data/merch-block.json',
+];
+for (const rel of V3_FILES) {
+  check(`dist/${rel} exists in bundle (v3)`, existsSync(path.join(distRoot, rel)));
+}
+check('bundle npc-routines.json carries the full population table (3 identities + the Lamplighter crowd)',
+  routinesFile !== null && routinesFile.identities.length === 3
+    && Array.isArray(routinesFile.barCrowds) && routinesFile.barCrowds.length === 1
+    && routinesFile.barCrowds[0].id === 'lamplighter-friday',
+  routinesFile ? `${routinesFile.identities.length} identities, ${routinesFile.barCrowds?.length} bar crowd(s)` : 'unparseable');
+
+const BundleNpc = await import(distFile('js/npc.js'));
+const friKids = BundleNpc.dealBarCrowds({ weekday: 5, minuteOfDay: 1380 });
+check('bundle population: Friday 23:00 deals the Lamplighter pair from bundle data',
+  friKids.length === 2 && friKids.every((b) => b.role === 'student'
+    && b.place === 'The Lamplighter Public House'
+    && b.dialogueTag === 'dialogue-street.json#uni-group'
+    && b.movement.leavesAtMinute === 60),
+  `${friKids.length} kid(s) at ${friKids[0]?.place ?? '(none)'}`);
+check('bundle population: the pair shares one dialogue group, resolved from bundle data',
+  friKids.length === 2 && friKids[0].dialogueTag === friKids[1].dialogueTag
+    && (BundleNpc.dialogueGroupFor(friKids[0].dialogueTag)?.resolvedLines.length ?? 0) > 0,
+  `${BundleNpc.dialogueGroupFor('dialogue-street.json#uni-group')?.resolvedLines.length ?? 0} shared line(s)`);
+check('bundle population: no bar crowd on a Tuesday night',
+  BundleNpc.dealBarCrowds({ weekday: 2, minuteOfDay: 1380 }).length === 0);
+
+const popById = (states, id) => states.find((s) => s.identityId === id);
+const dry840 = BundleNpc.populationStatesAt(840);
+const rain840 = BundleNpc.populationStatesAt(840, { weather: { condition: 'rain', raining: true } });
+const rain830 = BundleNpc.populationStatesAt(830, { weather: { condition: 'rain', raining: true } });
+check('bundle population: dry 14:00 baseline deals Dusty selling on the blanket, no override marks',
+  popById(dry840, 'dusty_2023')?.zoneId === 'merch_block_south'
+    && popById(dry840, 'dusty_2023')?.activity === 'selling'
+    && !('weatherOverride' in popById(dry840, 'dusty_2023')));
+check('bundle population: rain at 14:00 huddles Dusty to the benches and covers Tina at Carnegie',
+  popById(rain840, 'dusty_2023')?.weatherOverride?.action === 'huddle'
+    && popById(rain840, 'dusty_2023')?.weatherOverride?.from.zoneId === 'merch_block_south'
+    && popById(rain840, 'dusty_2023')?.weatherOverride?.destinationZoneId === 'benches_south'
+    && popById(rain840, 'tina_2010')?.weatherOverride?.action === 'cover'
+    && popById(rain840, 'tina_2010')?.zoneId === 'carnegie_sw',
+  `dusty->${popById(rain840, 'dusty_2023')?.zoneId}, tina->${popById(rain840, 'tina_2010')?.zoneId}`);
+check('bundle population: rain at 13:50 vacates Tina\'s alley stop, named on the override',
+  popById(rain830, 'tina_2010')?.weatherOverride?.alleyVacated === true
+    && rain830.every((s) => s.activity !== 'restocking'));
+check('bundle population: rain conserves the population (same people, moved — none created or destroyed)',
+  rain840.length === dry840.length
+    && rain840.every((s) => dry840.some((d) => d.identityId === s.identityId)),
+  `${dry840.length} dealt -> ${rain840.length} in the rain`);
+
 // ---------- the U-025 offline chain, from the bundle ----------
 // The chain surfaces composed from the BUNDLE's modules under
 // the harness gate (every external fetch already blocked):

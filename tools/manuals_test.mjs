@@ -3,7 +3,7 @@
 //
 // Proves the in-world manual snapshot is a faithful,
 // deterministic projection of the single source
-// (docs/manual/SKIDZ-MANUAL.md, v3.0 incl. Part V):
+// (docs/manual/SKIDZ-MANUAL.md, v3.1 incl. Part V):
 //
 //  - regenerating the snapshot from the unchanged manual
 //    yields a byte-identical file — twice via the CLI and
@@ -80,6 +80,18 @@
 //    taken, the S4 receipt it must be taken from
 //    having not landed, and its standing 8/10 shape
 //    is unchanged) carry the shape;
+//  - the v3.1 sections (§THE ROSTER carries its
+//    layers inline, as drafted; §THE DEPLOY PATH
+//    carries the root shape, as drafted; the
+//    INTEGRATION-S4 addendum under §INTEGRATION,
+//    re-cut at fold-in, and the DIALS7 addendum
+//    under §DIALS, a marked consolidation addendum,
+//    carry the root shape; the INTEGRATION-S5
+//    addendum under §THE BOX carries its layers
+//    inline, as drafted; §INTEGRATION VERIFICATION
+//    takes its FINAL shape — S4's pack table
+//    verbatim at 10/10, f3/f4 closed with their
+//    mechanisms, three runs cited) carry the shape;
 //  - the reader surface (client/js/systems/manuals.js)
 //    serves parts/sections/section/search over the
 //    snapshot and refuses unknown ids with null.
@@ -140,7 +152,7 @@ ok(!!partV, 'snapshot carries Part V');
   ok(tocStart !== -1, 'manual carries its Contents of Part V');
   const tocRegion = manualText.slice(tocStart, manualText.indexOf('\n## ', tocStart));
   const entries = [...tocRegion.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => m[1].trim());
-  ok(entries.length >= 81, `TOC lists ${entries.length} entries (81 at v3.0)`);
+  ok(entries.length >= 83, `TOC lists ${entries.length} entries (83 at v3.1)`);
   const titles = partV.sections.map(s => squash(s.title).toUpperCase());
   for (const entry of entries) {
     const name = squash(entry.replace(/\s*\(.*$/, '')).toUpperCase();
@@ -203,6 +215,10 @@ ok(!!partV, 'snapshot carries Part V');
   for (const anchor of ['§SYNDICATION']) {
     ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v3.0 section present: ${anchor}`);
   }
+  // v3.1 anchors: the sections the Wave 22 census folded in.
+  for (const anchor of ['§THE ROSTER', '§THE DEPLOY PATH']) {
+    ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v3.1 section present: ${anchor}`);
+  }
 }
 
 // ----------------------------------------------------------------
@@ -240,8 +256,8 @@ console.log('root layers — bold and inline forms, pointer, draft');
         `${sec.id}: no layers in source -> honest nulls in snapshot`);
     }
   }
-  ok(rootCount >= 69 && inlineCount === 26,
-    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (69 + 26 at v3.0)`);
+  ok(rootCount >= 72 && inlineCount === 28,
+    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (72 + 28 at v3.1)`);
 
   const dials = byTitle.get('§DIALS');
   ok(dials.pointer === true && dials.pointerTo === 'docs/DIAL-SHEET.md' && dials.how === null,
@@ -352,9 +368,10 @@ console.log('root layers — bold and inline forms, pointer, draft');
   ok(!!s3 && s3.shape === 'root' && s3.how && s3.why && s3.eli25,
     'INTEGRATION-S3 addendum in Law of Root shape at v2.9');
   const verif = partV.sections.find(s => s.title === '§INTEGRATION VERIFICATION' || s.title.startsWith('§INTEGRATION VERIFICATION — '));
-  ok(!!verif && squash(verif.body).includes('8/10') && squash(verif.body).includes('FAIL, open, S4')
-    && squash(verif.body).includes('13,780') && squash(verif.body).includes('v1-entities.js:471'),
-    '§INTEGRATION VERIFICATION final shape: 8/10 with f3/f4 FAILs named open, S4-owned');
+  // SUPERSEDED at v3.1 (in place, per the factory's pattern): the
+  // v2.9 assertion pinned this section at '8/10' with 'FAIL, open, S4'
+  // — true of the v2.9/v3.0 shape, false of the final shape below.
+  // The v3.1 block at the end of this suite carries the live pins.
   // v3.0: the fold-in re-cut carries the root shape; the hookup
   // addendum carries its layers inline, as drafted; the DIALS6
   // addendum is a marked consolidation addendum in the shape;
@@ -371,9 +388,35 @@ console.log('root layers — bold and inline forms, pointer, draft');
   const dials6 = partV.sections.find(s => s.title.startsWith('§DIALS addendum — the lag closes'));
   ok(!!dials6 && dials6.shape === 'root' && dials6.how && dials6.why && dials6.eli25,
     'DIALS6 addendum in Law of Root shape at v3.0');
-  ok(!!verif && squash(verif.body).includes('77aebdb') && squash(verif.body).includes('9e4ac3c')
-    && squash(verif.body).includes('no INTEGRATION-S4 receipt is'),
-    '§INTEGRATION VERIFICATION v3.0 rider: S4 code landed, receipt outstanding, shape untaken');
+  // SUPERSEDED at v3.1 (in place): the v3.0 rider assertion pinned
+  // the rider's own text ('77aebdb', 'no INTEGRATION-S4 receipt is')
+  // — the rider is gone in the final shape; the v3.1 block pins it.
+  // v3.1: the fold-in re-cut and the verbatim sections carry the
+  // shape; §INTEGRATION VERIFICATION takes its FINAL shape.
+  for (const name of ['§THE DEPLOY PATH']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
+      `${name} in Law of Root shape at v3.1`);
+  }
+  for (const name of ['§THE ROSTER']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'inline' && sec.how && sec.why && sec.eli25,
+      `${name} carries its layers inline at v3.1, as drafted`);
+  }
+  const s4 = partV.sections.find(s => s.title.startsWith('§INTEGRATION addendum — Stream 4'));
+  ok(!!s4 && s4.shape === 'root' && s4.how && s4.why && s4.eli25,
+    'INTEGRATION-S4 addendum in Law of Root shape at v3.1');
+  const boxAdd = partV.sections.find(s => s.title.startsWith('§THE BOX addendum'));
+  ok(!!boxAdd && boxAdd.shape === 'inline' && boxAdd.how && boxAdd.why && boxAdd.eli25,
+    'INTEGRATION-S5 addendum carries its layers inline at v3.1, as drafted');
+  const dials7 = partV.sections.find(s => s.title.startsWith('§DIALS addendum — the book closes'));
+  ok(!!dials7 && dials7.shape === 'root' && dials7.how && dials7.why && dials7.eli25,
+    'DIALS7 addendum in Law of Root shape at v3.1');
+  ok(!!verif && squash(verif.body).includes('INTEGRATION ACCEPTANCE: 10/10 items PASS')
+    && squash(verif.body).includes('unexplained 0¢') && squash(verif.body).includes('s_0c02bab9')
+    && squash(verif.body).includes('HAUNT_POINTER_SECONDS = 20') && squash(verif.body).includes('2025bee')
+    && squash(verif.body).includes('v1-entities.js:471') && squash(verif.body).includes('13,780'),
+    '§INTEGRATION VERIFICATION FINAL shape: S4 pack table verbatim at 10/10, f3/f4 closes + three runs cited');
 }
 
 // ----------------------------------------------------------------

@@ -25,16 +25,19 @@ function ok(cond, label) {
 
 Dials.reset();
 
-// Sample points inside each zone (from the U-026 suite).
+// Sample points inside each zone (from the U-026 suite;
+// Wave 10 ZONE-FRAME: playable-frame points, measured from
+// client/js/map.js — the old points stood in the compiled
+// frame, inside buildings and roadways).
 const POINTS = {
-  merch_block_south: [7403, 2979],
-  merch_block_main_east: [7330, 3300],
-  native_block: [7403, 2643],
-  benches_south: [6940, 2947],
-  carnegie_sw: [6500, 3300],
-  nw_corner: [6732, 2643],
+  merch_block_south: [7343, 2767],
+  merch_block_main_east: [7087, 3063],
+  native_block: [7160, 2559],
+  benches_south: [6743, 2735],
+  carnegie_sw: [6400, 3100],
+  nw_corner: [6583, 2559],
 };
-const OPEN_STREET = [7180, 2811]; // the crossing: no corner's ground
+const OPEN_STREET = [6983, 2663]; // the crossing: no corner's ground
 
 // ---------- entering each zone reports its faction presence ----------
 console.log('U-027 zone status: enter each zone');
@@ -72,8 +75,8 @@ console.log('leaving returns to baseline');
   const feed = createZoneStatusFeed({ governor: createGovernor() });
   const baseline = JSON.stringify(feed.snapshot());
   feed.update(...POINTS.benches_south, [
-    { x: 6940, y: 2947, faction: 'DEALERS' },
-    { x: 6950, y: 2950, faction: 'DEALERS' },
+    { x: 6700, y: 2735, faction: 'DEALERS' },
+    { x: 6710, y: 2740, faction: 'DEALERS' },
   ]);
   ok(JSON.stringify(feed.snapshot()) !== baseline, 'occupants + player move the snapshot off baseline');
   const { current, events } = feed.update(...OPEN_STREET, []);
@@ -126,11 +129,11 @@ console.log('occupants move presence; dials govern the counts');
   feed.update(...OPEN_STREET);
   const empty = feed.statusFor('native_block').presence.OUTREACH;
   feed.update(...OPEN_STREET, [
-    { x: 7403, y: 2643, faction: 'OUTREACH' },
-    { x: 7410, y: 2650, faction: 'OUTREACH' },
-    { x: 7420, y: 2660, faction: 'OUTREACH' },
-    { x: 7430, y: 2670, faction: 'OUTREACH' },
-    { x: 7440, y: 2680, faction: 'OUTREACH' },
+    { x: 7060, y: 2540, faction: 'OUTREACH' },
+    { x: 7080, y: 2560, faction: 'OUTREACH' },
+    { x: 7100, y: 2580, faction: 'OUTREACH' },
+    { x: 7120, y: 2600, faction: 'OUTREACH' },
+    { x: 7140, y: 2615, faction: 'OUTREACH' },
   ]);
   const full = feed.statusFor('native_block').presence.OUTREACH;
   ok(full.score - empty.score === ZONE_STATUS_DIALS.occupantCap,
@@ -138,8 +141,8 @@ console.log('occupants move presence; dials govern the counts');
   ok(feed.statusFor('native_block').occupants.total === 5, 'the census counts every body in the zone');
   const tuned = createZoneStatusFeed({ governor: createGovernor(), dials: { occupantCap: 1 } });
   tuned.update(...OPEN_STREET, [
-    { x: 7403, y: 2643, faction: 'OUTREACH' },
-    { x: 7410, y: 2650, faction: 'OUTREACH' },
+    { x: 7060, y: 2540, faction: 'OUTREACH' },
+    { x: 7080, y: 2560, faction: 'OUTREACH' },
   ]);
   ok(tuned.statusFor('native_block').presence.OUTREACH.score - empty.score === 1,
     'a dial override re-deals the cap — counts follow the dials');
@@ -161,8 +164,8 @@ console.log('events reach subscribers; derivation is deterministic');
 
   const a = createZoneStatusFeed({ governor: createGovernor() });
   const b = createZoneStatusFeed({ governor: createGovernor() });
-  a.update(...POINTS.carnegie_sw, [{ x: 6500, y: 3300, faction: 'SECURITY' }]);
-  b.update(...POINTS.carnegie_sw, [{ x: 6500, y: 3300, faction: 'SECURITY' }]);
+  a.update(...POINTS.carnegie_sw, [{ x: 6500, y: 3200, faction: 'SECURITY' }]);
+  b.update(...POINTS.carnegie_sw, [{ x: 6500, y: 3200, faction: 'SECURITY' }]);
   ok(JSON.stringify(a.snapshot()) === JSON.stringify(b.snapshot()),
     'same dealt state in → identical status feed out (no dice)');
 }

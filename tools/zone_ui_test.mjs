@@ -106,10 +106,12 @@ const { Dials } = await import(new URL('../client/js/systems/dials.js', import.m
 
 Dials.reset();
 
-const MERCH = [7403, 2979];
-const NATIVE = [7403, 2643];
-const BENCHES = [6940, 2947];
-const OPEN = [7180, 2811]; // the crossing: no corner's ground
+// Wave 10 ZONE-FRAME: playable-frame points (were compiled-
+// frame points standing inside buildings/roadways).
+const MERCH = [7343, 2767];
+const NATIVE = [7160, 2559];
+const BENCHES = [6743, 2735];
+const OPEN = [6983, 2663]; // the crossing: no corner's ground
 
 function stateAt([x, y], extra = {}) {
   return {

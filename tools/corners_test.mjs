@@ -6,6 +6,14 @@
 // deterministically (smallest containing zone wins an overlap),
 // and a recording canvas proves each named zone draws its own
 // boundary in its own style. Run: node tools/corners_test.mjs
+//
+// Wave 10 (ZONE-FRAME): the zones were recompiled in the
+// PLAYABLE frame (the shipped client's own projection —
+// Main × Hastings at px 6983,2663, not the data/world.json
+// frame's 7180,2811). Every sample point below is playable
+// geography, measured from client/js/map.js; the old points
+// landed inside buildings and roadways. See
+// receipts/ZONE-FRAME-laneC.md for the per-zone evidence.
 import {
   CORNERS_META, CORNER_ZONES, pointInPolygon,
   zoneAt, zonesAt, zoneById, zonesByKind,
@@ -22,7 +30,8 @@ function ok(cond, label) {
 // ---------- the compiled zones load ----------
 console.log('U-026 corner zones: compiled data');
 ok(CORNER_ZONES.length === 6, 'six compiled zones load (U-004 record)');
-ok(CORNERS_META.intersection_px.join(',') === '7180,2811', 'Main × Hastings anchor is px 7180,2811');
+ok(CORNERS_META.intersection_px.join(',') === '6983,2663', 'Main × Hastings anchor is px 6983,2663 (playable frame)');
+ok(CORNERS_META.frame === 'playable', 'the record declares the playable frame');
 ok(zonesByKind('merch-blanket').length === 2, 'the merch blanket runs both sides of the corner');
 ok(zoneById('native_block')?.kind === 'native-block', 'the Native Block zone is present');
 ok(zoneById('benches_south')?.kind === 'benches', 'the bench zone is present');
@@ -32,21 +41,22 @@ ok(CORNER_ZONES.every((z) => z.poly.length >= 4 && z.style && z.rules.length > 0
 // ---------- zone lookup at sample coordinates ----------
 console.log('zone lookup: inside / outside / overlap');
 const at = (x, y) => zoneAt(x, y)?.id ?? null;
-ok(at(7403, 2979) === 'merch_block_south', 'merch blanket centre → merch_block_south');
-ok(at(7330, 3300) === 'merch_block_main_east', 'Main east strip below the south block → merch_block_main_east');
-ok(at(7403, 2643) === 'native_block', 'Native Block centre → native_block');
-ok(at(6940, 2947) === 'benches_south', 'bench row centre → benches_south (smallest zone wins over carnegie_sw)');
-ok(at(6500, 3300) === 'carnegie_sw', 'Carnegie quadrant interior → carnegie_sw');
-ok(at(6732, 2643) === 'nw_corner', 'NW corner centre → nw_corner');
-ok(at(7330, 2980) === 'merch_block_south', 'merch overlap (south × main-east) resolves to the smaller zone');
-ok(at(7180, 2811) === null, 'the intersection itself is no corner’s ground → null');
-ok(at(7700, 2979) === null, 'east of the merch block → null');
+ok(at(7343, 2767) === 'merch_block_south', 'merch blanket centre → merch_block_south');
+ok(at(7087, 3063) === 'merch_block_main_east', 'Main east strip below the south block → merch_block_main_east');
+ok(at(7160, 2559) === 'native_block', 'Native Block centre → native_block');
+ok(at(6743, 2735) === 'benches_south', 'bench row centre → benches_south (smallest zone wins over carnegie_sw)');
+ok(at(6400, 3100) === 'carnegie_sw', 'Carnegie quadrant interior → carnegie_sw');
+ok(at(6583, 2559) === 'nw_corner', 'NW corner centre → nw_corner');
+ok(at(7098, 2719) === 'merch_block_south', 'the corner square (blanket-main-01’s ground) → merch_block_south');
+ok(zonesAt(7098, 2719).length === 1, 'the blanket strips share an edge, not an overlap (Wave 10 adjustment 2)');
+ok(at(6983, 2663) === null, 'the intersection itself is no corner’s ground → null');
+ok(at(7750, 2767) === null, 'east of the merch block → null');
 ok(at(0, 0) === null, 'far outside the twin’s corners → null');
 {
-  const stack = zonesAt(6940, 2947).map((z) => z.id);
+  const stack = zonesAt(6743, 2735).map((z) => z.id);
   ok(stack.join(',') === 'benches_south,carnegie_sw', 'zonesAt returns the full stack, most specific first');
   const merch = zoneById('merch_block_south');
-  ok(pointInPolygon(7403, 2979, merch.poly) && !pointInPolygon(7180, 2811, merch.poly),
+  ok(pointInPolygon(7343, 2767, merch.poly) && !pointInPolygon(6983, 2663, merch.poly),
     'pointInPolygon agrees with the lookup');
 }
 
@@ -55,13 +65,13 @@ console.log('corner tracker');
 {
   const tracker = createCornerTracker();
   ok(tracker.current() === null, 'tracker starts on open street');
-  const enter = tracker.update(7403, 2643);
+  const enter = tracker.update(7160, 2559);
   ok(enter.entered?.id === 'native_block' && enter.exited === null, 'walking in reports entered native_block');
-  const stay = tracker.update(7450, 2650);
+  const stay = tracker.update(7200, 2570);
   ok(stay.entered === null && stay.exited === null && stay.zone?.id === 'native_block', 'moving inside the zone reports no crossing');
-  const cross = tracker.update(6940, 2947);
+  const cross = tracker.update(6743, 2735);
   ok(cross.exited?.id === 'native_block' && cross.entered?.id === 'benches_south', 'crossing reports exited + entered');
-  const leave = tracker.update(7180, 2811);
+  const leave = tracker.update(6983, 2663);
   ok(leave.zone === null && leave.exited?.id === 'benches_south', 'stepping into the intersection leaves all zones');
 }
 

@@ -1,12 +1,14 @@
 {
   "meta": {
-    "alley_east_edge_px": 7626,
+    "alley_east_edge_px": 7337,
+    "blanket_row_east_edge_px": 7703,
+    "frame": "playable",
     "intersection_px": [
-      7180,
-      2811
+      6983,
+      2663
     ],
     "scale_px_per_m": 8,
-    "source": "U-004 compiled corner layouts (data/corners.json via build-corners) with the U-026 presentation layer merged in; geometry and rules are the compiled record, style is runtime presentation",
+    "source": "U-004 corner layouts recompiled in the playable frame (Lane C Wave 10, ZONE-FRAME): build-corners over data/playable-anchors.json, measured from the shipped client by tools/measure-playable-frame.mjs; geometry and rules are the compiled record, style is runtime presentation",
     "runtime": "client/js/v1-corners.js"
   },
   "zones": [
@@ -16,20 +18,20 @@
       "kind": "merch-blanket",
       "poly": [
         [
-          7180,
-          2915
+          6983,
+          2703
         ],
         [
-          7626,
-          2915
+          7703,
+          2703
         ],
         [
-          7626,
-          3043
+          7703,
+          2831
         ],
         [
-          7180,
-          3043
+          6983,
+          2831
         ]
       ],
       "rules": [
@@ -52,20 +54,20 @@
       "kind": "merch-blanket",
       "poly": [
         [
-          7268,
-          2811
+          7023,
+          2831
         ],
         [
-          7396,
-          2811
+          7151,
+          2831
         ],
         [
-          7396,
-          3653
+          7151,
+          3295
         ],
         [
-          7268,
-          3653
+          7023,
+          3295
         ]
       ],
       "rules": [
@@ -87,20 +89,20 @@
       "kind": "native-block",
       "poly": [
         [
-          7180,
-          2579
+          6983,
+          2495
         ],
         [
-          7626,
-          2579
+          7337,
+          2495
         ],
         [
-          7626,
-          2707
+          7337,
+          2623
         ],
         [
-          7180,
-          2707
+          6983,
+          2623
         ]
       ],
       "rules": [
@@ -123,20 +125,20 @@
       "kind": "benches",
       "poly": [
         [
-          6700,
-          2915
+          6503,
+          2703
         ],
         [
-          7180,
-          2915
+          6983,
+          2703
         ],
         [
-          7180,
-          2979
+          6983,
+          2767
         ],
         [
-          6700,
-          2979
+          6503,
+          2767
         ]
       ],
       "rules": [
@@ -159,20 +161,20 @@
       "kind": "carnegie",
       "poly": [
         [
-          6372,
-          2915
+          6223,
+          2703
         ],
         [
-          7092,
-          2915
+          6943,
+          2703
         ],
         [
-          7092,
-          3653
+          6943,
+          3295
         ],
         [
-          6372,
-          3653
+          6223,
+          3295
         ]
       ],
       "rules": [
@@ -195,20 +197,20 @@
       "kind": "nw-corner",
       "poly": [
         [
-          6372,
-          2579
+          6223,
+          2495
         ],
         [
-          7092,
-          2579
+          6943,
+          2495
         ],
         [
-          7092,
-          2707
+          6943,
+          2623
         ],
         [
-          6372,
-          2707
+          6223,
+          2623
         ]
       ],
       "rules": [

@@ -97,10 +97,40 @@ const SQL = {
   // vector position; stain_count is the haunting stream's
   // (WO-103). Both live on the identity row: an author who
   // syncs is by definition a registered identity.
-  identityGet: 'SELECT account_id, key_id, public_key, envelope_count, stain_count, created_at FROM identities WHERE account_id = ?',
+  identityGet: 'SELECT account_id, key_id, public_key, envelope_count, stain_count, note_count, paper_count, created_at FROM identities WHERE account_id = ?',
   identityInsert: 'INSERT INTO identities (account_id, key_id, public_key, envelope_count, stain_count, created_at) VALUES (?, ?, ?, 0, 0, ?)',
   identityBumpEnvelope: 'UPDATE identities SET envelope_count = envelope_count + 1 WHERE account_id = ?',
   identityBumpStain: 'UPDATE identities SET stain_count = stain_count + 1 WHERE account_id = ?',
+  identityBumpNote: 'UPDATE identities SET note_count = note_count + 1 WHERE account_id = ?',
+  identityBumpPaper: 'UPDATE identities SET paper_count = paper_count + 1 WHERE account_id = ?',
+  // WO-104: the notes registry (spec 4.3) — template-phrase
+  // notes by zone, reader ratings, and the rep-grant ledger
+  // the rating trickle pays from. A grant row is created
+  // once per rating (dial amount, per-note cap) and claimed
+  // exactly once by the author's client, which proposes the
+  // rep-grant through its own governor chain (WO-102 sync).
+  noteInsert: 'INSERT INTO notes (note_id, account_id, zone, x, y, at, parts, ratings, rep_issued, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0, ?)',
+  noteGet: 'SELECT note_id, account_id, zone, x, y, at, parts, ratings, rep_issued FROM notes WHERE note_id = ?',
+  notesByZone: 'SELECT note_id, account_id, zone, x, y, at, parts, ratings, rep_issued FROM notes WHERE zone = ? ORDER BY at DESC',
+  noteRateInsert: 'INSERT OR IGNORE INTO note_ratings (note_id, rater_id, created_at) VALUES (?, ?, ?)',
+  noteRatingGet: 'SELECT note_id FROM note_ratings WHERE note_id = ? AND rater_id = ?',
+  noteBumpRatings: 'UPDATE notes SET ratings = ratings + 1 WHERE note_id = ?',
+  noteBumpRepIssued: 'UPDATE notes SET rep_issued = rep_issued + ? WHERE note_id = ?',
+  grantInsert: 'INSERT INTO rep_grants (grant_id, note_id, account_id, amount, claimed_at, created_at) VALUES (?, ?, ?, ?, NULL, ?)',
+  grantsForAccount: 'SELECT grant_id, note_id, account_id, amount FROM rep_grants WHERE account_id = ? AND claimed_at IS NULL ORDER BY created_at ASC',
+  grantClaim: 'UPDATE rep_grants SET claimed_at = ? WHERE grant_id = ? AND account_id = ? AND claimed_at IS NULL',
+  // WO-105: the press registry (spec 5.1/5.3) — the press
+  // ledger. Issues are appended, never rewritten: one row
+  // per (publisher, masthead, issue_no). The full signed
+  // Noter envelope rides on the row so any client can
+  // re-verify the issue before displaying it (spec 5.1:
+  // signed before any client displays them). Bodies ride
+  // in D1 until the R2 binding of spec 6.6 (same deferral
+  // as WO-103's replays).
+  paperInsert: 'INSERT INTO papers (paper_id, account_id, masthead, issue_no, published_at, pages, zone_distribution, home_zone, effective_zones, print_cost, envelope, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+  paperGet: 'SELECT paper_id, account_id, masthead, issue_no, published_at, pages, zone_distribution, home_zone, effective_zones, print_cost, envelope FROM papers WHERE paper_id = ?',
+  paperByIssue: 'SELECT paper_id, account_id, masthead, issue_no, published_at, pages, zone_distribution, home_zone, effective_zones, print_cost, envelope FROM papers WHERE account_id = ? AND masthead = ? AND issue_no = ?',
+  papersAll: 'SELECT paper_id, account_id, masthead, issue_no, published_at, pages, zone_distribution, home_zone, effective_zones, print_cost, envelope FROM papers ORDER BY created_at DESC',
   // WO-103: the haunting registry — stain index by zone plus
   // the replay blobs the stains reference (spec 4.1; R2 is
   // the 6.6 production placement, D1 carries the blobs until
@@ -234,6 +264,8 @@ export async function getIdentity(db, accountId) {
     publicKey: row.public_key,
     envelopeCount: row.envelope_count,
     stainCount: row.stain_count,
+    noteCount: row.note_count || 0,
+    paperCount: row.paper_count || 0,
     createdAt: row.created_at,
   };
 }
@@ -256,4 +288,21 @@ export async function bumpEnvelopeCount(db, accountId) {
 
 export async function bumpStainCount(db, accountId) {
   await db.prepare(SQL.identityBumpStain).bind(accountId).run();
+}
+
+export async function bumpNoteCount(db, accountId) {
+  await db.prepare(SQL.identityBumpNote).bind(accountId).run();
+}
+
+export async function bumpPaperCount(db, accountId) {
+  await db.prepare(SQL.identityBumpPaper).bind(accountId).run();
+}
+
+// The pinned public key for an account, served so readers
+// can verify signed publications (papers, spec 5.1) against
+// the key the registry itself pinned at registration.
+export async function getIdentityKey(db, accountId) {
+  const identity = await getIdentity(db, accountId);
+  if (!identity) return null;
+  return { accountId: identity.accountId, keyId: identity.keyId, publicKey: identity.publicKey };
 }

@@ -19,9 +19,13 @@ export class FakeD1 {
     this.receipts = [];        // {account_id, scope, seq, type, data, prev, seal}
     this.archived = [];        // {account_id, life_index, seq, type, data, prev, seal}
     this.rates = new Map();    // `${id}|${window}` -> count
-    this.identities = new Map(); // id -> {key_id, public_key, envelope_count, stain_count, created_at}
+    this.identities = new Map(); // id -> {key_id, public_key, envelope_count, stain_count, note_count, paper_count, created_at}
     this.stains = new Map();   // stain_id -> {account_id, zone, x, y, at, cause, tier, char_name, replay_ref, views, created_at}
     this.replays = new Map();  // replay_ref -> log (JSON text)
+    this.notes = new Map();    // note_id -> {account_id, zone, x, y, at, parts, ratings, rep_issued, created_at}
+    this.noteRatings = new Set(); // `${note_id}|${rater_id}`
+    this.grants = new Map();   // grant_id -> {note_id, account_id, amount, claimed_at, created_at}
+    this.papers = new Map();   // paper_id -> {account_id, masthead, issue_no, published_at, pages, zone_distribution, home_zone, effective_zones, print_cost, envelope, created_at}
   }
 
   prepare(sql) {
@@ -104,7 +108,8 @@ export class FakeD1 {
     if (text === S.identityInsert) {
       if (this.identities.has(args[0])) throw new Error('UNIQUE constraint failed: identities');
       this.identities.set(args[0], {
-        key_id: args[1], public_key: args[2], envelope_count: 0, stain_count: 0, created_at: args[3],
+        key_id: args[1], public_key: args[2], envelope_count: 0, stain_count: 0,
+        note_count: 0, paper_count: 0, created_at: args[3],
       });
       return null;
     }
@@ -117,6 +122,118 @@ export class FakeD1 {
       const row = this.identities.get(args[0]);
       if (row) row.stain_count += 1;
       return null;
+    }
+    if (text === S.identityBumpNote) {
+      const row = this.identities.get(args[0]);
+      if (row) row.note_count = (row.note_count || 0) + 1;
+      return null;
+    }
+    if (text === S.identityBumpPaper) {
+      const row = this.identities.get(args[0]);
+      if (row) row.paper_count = (row.paper_count || 0) + 1;
+      return null;
+    }
+    // WO-104 notes registry.
+    const noteRow = (id, n) => ({
+      note_id: id, account_id: n.account_id, zone: n.zone, x: n.x, y: n.y, at: n.at,
+      parts: n.parts, ratings: n.ratings, rep_issued: n.rep_issued,
+    });
+    if (text === S.noteInsert) {
+      const [note_id, account_id, zone, x, y, at, parts, created_at] = args;
+      if (this.notes.has(note_id)) throw new Error('UNIQUE constraint failed: notes');
+      this.notes.set(note_id, {
+        account_id, zone, x, y, at, parts, ratings: 0, rep_issued: 0, created_at,
+      });
+      return null;
+    }
+    if (text === S.noteGet) {
+      const n = this.notes.get(args[0]);
+      return mode === 'first' ? (n ? noteRow(args[0], n) : null) : (n ? [noteRow(args[0], n)] : []);
+    }
+    if (text === S.notesByZone) {
+      const rows = [...this.notes.entries()]
+        .filter(([, n]) => n.zone === args[0])
+        .sort((a, b) => b[1].at - a[1].at)
+        .map(([id, n]) => noteRow(id, n));
+      return mode === 'first' ? (rows[0] || null) : rows;
+    }
+    if (text === S.noteRateInsert) {
+      this.noteRatings.add(`${args[0]}|${args[1]}`);
+      return null;
+    }
+    if (text === S.noteRatingGet) {
+      const hit = this.noteRatings.has(`${args[0]}|${args[1]}`);
+      return mode === 'first' ? (hit ? { note_id: args[0] } : null) : (hit ? [{ note_id: args[0] }] : []);
+    }
+    if (text === S.noteBumpRatings) {
+      const n = this.notes.get(args[0]);
+      if (n) n.ratings += 1;
+      return null;
+    }
+    if (text === S.noteBumpRepIssued) {
+      const n = this.notes.get(args[1]);
+      if (n) n.rep_issued += args[0];
+      return null;
+    }
+    if (text === S.grantInsert) {
+      const [grant_id, note_id, account_id, amount, created_at] = args;
+      if (this.grants.has(grant_id)) throw new Error('UNIQUE constraint failed: rep_grants');
+      this.grants.set(grant_id, { note_id, account_id, amount, claimed_at: null, created_at });
+      return null;
+    }
+    if (text === S.grantsForAccount) {
+      const rows = [...this.grants.entries()]
+        .filter(([, g]) => g.account_id === args[0] && g.claimed_at === null)
+        .sort((a, b) => a[1].created_at - b[1].created_at)
+        .map(([grant_id, g]) => ({
+          grant_id, note_id: g.note_id, account_id: g.account_id, amount: g.amount,
+        }));
+      return mode === 'first' ? (rows[0] || null) : rows;
+    }
+    if (text === S.grantClaim) {
+      const g = this.grants.get(args[1]);
+      if (g && g.account_id === args[2] && g.claimed_at === null) g.claimed_at = args[0];
+      return null;
+    }
+    // WO-105 press registry.
+    const paperRow = (id, p) => ({
+      paper_id: id, account_id: p.account_id, masthead: p.masthead, issue_no: p.issue_no,
+      published_at: p.published_at, pages: p.pages, zone_distribution: p.zone_distribution,
+      home_zone: p.home_zone, effective_zones: p.effective_zones, print_cost: p.print_cost,
+      envelope: p.envelope,
+    });
+    if (text === S.paperInsert) {
+      const [paper_id, account_id, masthead, issue_no, published_at, pages,
+        zone_distribution, home_zone, effective_zones, print_cost, envelope, created_at] = args;
+      if (this.papers.has(paper_id)) throw new Error('UNIQUE constraint failed: papers');
+      for (const p of this.papers.values()) {
+        if (p.account_id === account_id && p.masthead === masthead && p.issue_no === issue_no) {
+          throw new Error('UNIQUE constraint failed: papers (account_id, masthead, issue_no)');
+        }
+      }
+      this.papers.set(paper_id, {
+        account_id, masthead, issue_no, published_at, pages, zone_distribution,
+        home_zone, effective_zones, print_cost, envelope, created_at,
+      });
+      return null;
+    }
+    if (text === S.paperGet) {
+      const p = this.papers.get(args[0]);
+      return mode === 'first' ? (p ? paperRow(args[0], p) : null) : (p ? [paperRow(args[0], p)] : []);
+    }
+    if (text === S.paperByIssue) {
+      for (const [id, p] of this.papers.entries()) {
+        if (p.account_id === args[0] && p.masthead === args[1] && p.issue_no === args[2]) {
+          return mode === 'first' ? paperRow(id, p) : [paperRow(id, p)];
+        }
+      }
+      return mode === 'first' ? null : [];
+    }
+    if (text === S.papersAll) {
+      const rows = [...this.papers.entries()]
+        .sort((a, b) => b[1].created_at - a[1].created_at)
+        .map(([id, p]) => paperRow(id, p));
+      return mode === 'first' ? (rows[0] || null) : rows;
     }
     // WO-103 haunting registry.
     const stainRow = (id, s) => ({

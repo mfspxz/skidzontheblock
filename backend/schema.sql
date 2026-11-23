@@ -54,8 +54,15 @@ CREATE TABLE IF NOT EXISTS identities (
   public_key     TEXT NOT NULL,
   envelope_count INTEGER NOT NULL DEFAULT 0,
   stain_count    INTEGER NOT NULL DEFAULT 0,
+  note_count     INTEGER NOT NULL DEFAULT 0,
+  paper_count    INTEGER NOT NULL DEFAULT 0,
   created_at     INTEGER NOT NULL
 );
+-- WO-104/105 migration for DBs created before the notes /
+-- press streams existed (run once; a duplicate-column error
+-- means it already ran):
+--   ALTER TABLE identities ADD COLUMN note_count INTEGER NOT NULL DEFAULT 0;
+--   ALTER TABLE identities ADD COLUMN paper_count INTEGER NOT NULL DEFAULT 0;
 
 -- WO-103: the haunting registry (spec 4.1). The stain index
 -- is zone-keyed (reads on zone entry only, G2); replay blobs
@@ -83,3 +90,69 @@ CREATE TABLE IF NOT EXISTS replays (
   log        TEXT NOT NULL,
   created_at INTEGER NOT NULL
 );
+
+-- WO-104: the notes registry (spec 4.3). Notes are
+-- template-phrase compositions — the parts column is a JSON
+-- array of phrase-part ids, validated against the shared
+-- grammar before storage; there is no free-text column
+-- because a note has no free text. Ratings are one row per
+-- (note, rater); rep_grants is the trickle ledger (one row
+-- per rating under the cap, claimed exactly once).
+CREATE TABLE IF NOT EXISTS notes (
+  note_id    TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  zone       TEXT NOT NULL,
+  x          REAL NOT NULL,
+  y          REAL NOT NULL,
+  at         INTEGER NOT NULL,
+  parts      TEXT NOT NULL,
+  ratings    INTEGER NOT NULL DEFAULT 0,
+  rep_issued INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS notes_by_zone ON notes (zone, at);
+
+CREATE TABLE IF NOT EXISTS note_ratings (
+  note_id    TEXT NOT NULL,
+  rater_id   TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (note_id, rater_id)
+);
+
+CREATE TABLE IF NOT EXISTS rep_grants (
+  grant_id   TEXT PRIMARY KEY,
+  note_id    TEXT NOT NULL,
+  account_id TEXT NOT NULL,
+  amount     INTEGER NOT NULL,
+  claimed_at INTEGER,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS rep_grants_by_account ON rep_grants (account_id, claimed_at);
+
+-- WO-105: the press registry (spec 5.1/5.3) — the press
+-- ledger. One row per issue, appended on publish and never
+-- rewritten. effective_zones is computed at publish from
+-- the publisher's server-side tier (distribution reach is
+-- the T3+ perk, 5.3); the envelope column carries the full
+-- signed Noter envelope so readers can re-verify the issue
+-- before displaying it. Issue bodies ride in the pages
+-- column until the R2 binding of spec 6.6.
+CREATE TABLE IF NOT EXISTS papers (
+  paper_id          TEXT PRIMARY KEY,
+  account_id        TEXT NOT NULL,
+  masthead          TEXT NOT NULL,
+  issue_no          INTEGER NOT NULL,
+  published_at      TEXT NOT NULL,
+  pages             TEXT NOT NULL,
+  zone_distribution TEXT NOT NULL,
+  home_zone         TEXT NOT NULL,
+  effective_zones   TEXT NOT NULL,
+  print_cost        INTEGER NOT NULL,
+  envelope          TEXT NOT NULL,
+  created_at        INTEGER NOT NULL,
+  UNIQUE (account_id, masthead, issue_no)
+);
+
+CREATE INDEX IF NOT EXISTS papers_by_masthead ON papers (masthead, issue_no);

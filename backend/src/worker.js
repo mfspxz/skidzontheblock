@@ -41,6 +41,7 @@ import {
   GENESIS, verifyEnvelope, loadAccount, hydrateGovernor,
   persistCommit, persistStartLife, rateConfig, checkRateLimit,
   getIdentity, registerIdentity, bumpEnvelopeCount, bumpStainCount,
+  bumpNoteCount, bumpPaperCount, getIdentityKey,
 } from './core.js';
 import {
   keyIdFor, checkNoterShape, verifyNoterIdentity, checkVersionVector,
@@ -48,6 +49,9 @@ import {
 import {
   stainCap, submitStain, listStains, getReplay, touchStain,
 } from './haunting.js';
+import {
+  noteDials, submitNote, listNotes, rateNote, grantsFor, claimGrants,
+} from './notes.js';
 import { verifyLog } from '../../client/js/replay.js';
 
 function json(status, body) {
@@ -135,6 +139,8 @@ async function totals(url, env) {
     envelopeHead: stored.envelopeHead,
     envelopeCount: identity ? identity.envelopeCount : 0,
     stainCount: identity ? identity.stainCount : 0,
+    noteCount: identity ? identity.noteCount : 0,
+    paperCount: identity ? identity.paperCount : 0,
   });
 }
 
@@ -326,6 +332,98 @@ async function stainTouch(request, env) {
   return json(200, { ok: true, stain, stainCount: identity.stainCount + 1 });
 }
 
+// --- WO-104: the notes service ---------------------------------
+// Submissions, ratings, and grant claims are Noter envelopes
+// on the author's '<accountId>:notes' stream; fetches are
+// plain reads on player events (zone entry, the author's own
+// settle). The identity gate + version vector pipeline is
+// the WO-102 one, shared by every signed stream.
+
+async function notesStreamGate(request, env, expectedKind) {
+  let envelope;
+  try {
+    envelope = await request.json();
+  } catch {
+    return { error: json(400, { ok: false, code: 'invalid-json' }) };
+  }
+  const shape = checkNoterShape(envelope);
+  if (!shape.ok) return { error: json(400, { ok: false, code: shape.code }) };
+  const accountId = envelope.author;
+  const identity = await getIdentity(env.DB, accountId);
+  const idCheck = await verifyNoterIdentity(envelope, identity);
+  if (!idCheck.ok) return { error: json(idCheck.status, { ok: false, code: idCheck.code }) };
+  if (envelope.kind !== expectedKind) {
+    return { error: json(400, { ok: false, code: 'invalid-noter-envelope' }) };
+  }
+  const streamKey = `${accountId}:notes`;
+  const vv = checkVersionVector(envelope, streamKey, identity.noteCount + 1);
+  if (!vv.ok) return { error: json(vv.status, { ok: false, code: vv.code }) };
+  return { envelope, accountId, identity };
+}
+
+async function noteSubmit(request, env) {
+  const gate = await notesStreamGate(request, env, 'note-submit');
+  if (gate.error) return gate.error;
+  const nowS = Math.floor(Date.now() / 1000);
+  const rate = await checkRateLimit(env.DB, gate.accountId, rateConfig(env), nowS);
+  if (rate.limited) return json(429, { ok: false, code: 'rate-limited' });
+  const result = await submitNote(env.DB, gate.accountId, gate.envelope.content, nowS);
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpNoteCount(env.DB, gate.accountId);
+  return json(200, {
+    ok: true, note: result.note, already: result.already,
+    noteCount: gate.identity.noteCount + 1,
+  });
+}
+
+async function noteRate(request, env) {
+  const gate = await notesStreamGate(request, env, 'note-rate');
+  if (gate.error) return gate.error;
+  const nowS = Math.floor(Date.now() / 1000);
+  const result = await rateNote(env.DB, gate.accountId, gate.envelope.content, noteDials(env), nowS);
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpNoteCount(env.DB, gate.accountId);
+  return json(200, {
+    ok: true, note: result.note, already: result.already,
+    grant: result.grant, noteCount: gate.identity.noteCount + 1,
+  });
+}
+
+async function notesForZone(url, env) {
+  const zone = url.searchParams.get('zone');
+  if (!zone) return json(400, { ok: false, code: 'invalid-request' });
+  const notes = await listNotes(env.DB, zone);
+  return json(200, { ok: true, zone, notes });
+}
+
+async function noteGrants(url, env) {
+  const accountId = url.searchParams.get('account');
+  if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
+  const grants = await grantsFor(env.DB, accountId);
+  return json(200, { ok: true, accountId, grants });
+}
+
+async function noteGrantClaim(request, env) {
+  const gate = await notesStreamGate(request, env, 'note-grant-claim');
+  if (gate.error) return gate.error;
+  const grantIds = gate.envelope.content && gate.envelope.content.grantIds;
+  const nowS = Math.floor(Date.now() / 1000);
+  const result = await claimGrants(env.DB, gate.accountId, grantIds, nowS);
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpNoteCount(env.DB, gate.accountId);
+  return json(200, {
+    ok: true, claimed: result.claimed, noteCount: gate.identity.noteCount + 1,
+  });
+}
+
+async function identityKey(url, env) {
+  const accountId = url.searchParams.get('account');
+  if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
+  const key = await getIdentityKey(env.DB, accountId);
+  if (!key) return json(404, { ok: false, code: 'identity-unregistered' });
+  return json(200, { ok: true, ...key });
+}
+
 async function stainsForZone(url, env) {
   const zone = url.searchParams.get('zone');
   if (!zone) return json(400, { ok: false, code: 'invalid-request' });
@@ -372,6 +470,24 @@ export default {
       }
       if (request.method === 'GET' && url.pathname === '/v1/stains/replay') {
         return await stainReplay(url, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/notes') {
+        return await noteSubmit(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/notes/rate') {
+        return await noteRate(request, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/notes') {
+        return await notesForZone(url, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/notes/grants') {
+        return await noteGrants(url, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/notes/grants/claim') {
+        return await noteGrantClaim(request, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/identity') {
+        return await identityKey(url, env);
       }
       return json(404, { ok: false, code: 'no-route' });
     } catch (err) {

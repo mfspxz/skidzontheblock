@@ -520,6 +520,21 @@ preservation checked programmatically against the drafts.
 and in GAPS. The sections still standing in verbatim draft
 shape are named in GAPS under Structure.*
 
+*Consolidation v1.5 (Lane D, Wave 6, 2026-11-23): fresh
+census at commit e68c528 — 47 committed receipts, every one
+accounted for: the 42 of the v1.3 census, the three receipts
+that landed after it and were named as the tail
+(HAUNTINGS-CURATED, TRANSIT-LIVE, TRANSIT-DWELL-FIX), and
+Lane D's two Wave 5 consolidation receipts (MANUAL-CENSUS2,
+MANUAL-ROOT2), embodied in these intro notes per the
+MANUAL-V1 precedent. The tail is folded in here:
+HAUNTINGS-CURATED's draft is transcribed as §THE SHIPPED
+HAUNTS; TRANSIT-LIVE (a marked consolidation draft — its
+receipt drafted no section) and TRANSIT-DWELL-FIX (its
+coordinator receipt's draft, already in Law of Root shape)
+ride as addenda under §TRANSIT. Work still in flight when
+this census was taken is named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -529,30 +544,31 @@ Contents of Part V:
 5. §SLEEP (WO-009)
 6. §SLEEP-CHANCE (CHANCE-FIX, consolidation draft)
 7. §HAUNTING (WO-010, covering U-014)
-8. §SAVES (WO-011-readiness, consolidation draft)
-9. §SURVIVAL (WO-008)
-10. §WEATHER + CLOCK (WO-004, with the WO-004-wiring addendum)
-11. §OFFLINE WEATHER (U-018)
-12. §TRANSIT (U-010 + U-010 integration)
-13. §CORNERS (U-026)
-14. §ZONE STATUS (U-027)
-15. §WHO STANDS WHERE (U-028)
-16. §ENCOUNTERS (U-029)
-17. §THE EXCHANGE (U-015)
-18. §THE BUFF (U-013)
-19. §DAWN SETTLEMENT (U-011)
-20. §THE BOOKS (U-012)
-21. §CREDITS (U-017, with the CREDITS-REPOST addendum)
-22. §TELEMETRY (WO-X02)
-23. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
-24. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM addendum)
-25. §FULL-LIFE (WO-011-harness, consolidation draft)
-26. §PERFORMANCE (WO-X05, consolidation draft)
-27. §ADAPTER (GAP-FIXES, consolidation draft)
-28. §GOVERNOR ONLINE (WO-101, consolidation draft)
-29. §BUNDLE (WO-011-bundle, consolidation draft)
-30. §ART PASS (WO-X06, consolidation draft)
-31. GAPS
+8. §THE SHIPPED HAUNTS (HAUNTINGS-CURATED)
+9. §SAVES (WO-011-readiness, consolidation draft)
+10. §SURVIVAL (WO-008)
+11. §WEATHER + CLOCK (WO-004, with the WO-004-wiring addendum)
+12. §OFFLINE WEATHER (U-018)
+13. §TRANSIT (U-010 + U-010 integration, with the TRANSIT-LIVE and TRANSIT-DWELL-FIX addenda)
+14. §CORNERS (U-026)
+15. §ZONE STATUS (U-027)
+16. §WHO STANDS WHERE (U-028)
+17. §ENCOUNTERS (U-029)
+18. §THE EXCHANGE (U-015)
+19. §THE BUFF (U-013)
+20. §DAWN SETTLEMENT (U-011)
+21. §THE BOOKS (U-012)
+22. §CREDITS (U-017, with the CREDITS-REPOST addendum)
+23. §TELEMETRY (WO-X02)
+24. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
+25. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM addendum)
+26. §FULL-LIFE (WO-011-harness, consolidation draft)
+27. §PERFORMANCE (WO-X05, consolidation draft)
+28. §ADAPTER (GAP-FIXES, consolidation draft)
+29. §GOVERNOR ONLINE (WO-101, consolidation draft)
+30. §BUNDLE (WO-011-bundle, consolidation draft)
+31. §ART PASS (WO-X06, consolidation draft)
+32. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -813,6 +829,23 @@ receipts/U-014-laneC.md) drafted no separate section; its
 receipt states this section covers the cinema: "the block
 remembers what the block watches."*
 
+## §THE SHIPPED HAUNTS
+
+*Source: receipts/HAUNTINGS-CURATED-laneC.md
+(HAUNTINGS-CURATED, Lane C). Transcribed verbatim from the
+receipt's G4 draft in consolidation v1.5.*
+
+A fresh copy of the game is already
+haunted. Six deaths ship with it — the hero the bus got,
+the sleeper who was dug, the old-timer whose stain turned
+gold — each one a real fixture from the game's own
+testing, each one labelled with where it came from. They
+are not yours: they never fade, they never prune, and
+the game never counts them as your dead. They're the
+block's memory before you arrived. Your own stains join
+the same ground the first time you die — and yours are
+the ones the block can forget.
+
 ## §SAVES — your save carries a version stamp
 
 *Source: receipts/WO-011-readiness-laneB.md (WO-011-readiness,
@@ -1001,6 +1034,80 @@ at.
 you. Stand at a stop, wait, board, ride, get off at the
 next stop — and a moving bus in the street will still ruin
 your day if you cross in front of it.
+
+### §TRANSIT addendum — the flip is proven (TRANSIT-LIVE)
+
+*Addendum source: receipts/TRANSIT-LIVE-laneA.md
+(TRANSIT-LIVE, Lane A). Consolidation draft written by
+Lane D (Wave 6) from that receipt; the receipt drafted no
+section of its own.*
+
+**How.** The live flip is proven end to end against a
+fixture server speaking the deployed repeater's real
+contract (tools/transit_live_test.mjs, 28 checks, stable
+across repeated runs, driving the wired client over real
+HTTP). With the fixture answering 503
+key_not_configured — what the real repeater answers today
+— the client sits in simulation and the HUD label reads,
+verbatim, "SIMULATED TRANSIT — repeater:
+key_not_configured". When the fixture starts serving
+snapshots, the same client flips live through its own
+refresh path, no caller action and no code change:
+statusLine() and the HUD label read, verbatim, "LIVE —
+TransLink GTFS-RT via repeater"; envelope fields land
+(feed_ts, fetched_at), live records carry simulated:
+false, trips enrichment applies (delay on the fixture
+bus), the alerts feed loads, and positions interpolate
+from the fixture's real fixes — chained prev fixes, exact
+midpoint, dead-reckoning past the last fix along bearing
+at reported speed. A full boarding cycle completes on
+live-mode vehicles: wait at Hastings/Cambie, board the
+dwelling live bus, rider pinned every riding frame,
+alight at Hastings/Main — no hit while waiting or riding.
+
+**Why.** Everything about the flip is proven except the
+network hop itself — this VM to Cloudflare to TransLink,
+and whether TransLink's gateway accepts the Worker's
+egress. That hop goes live the moment the principal sets
+the TRANSLINK_API_KEY secret on the translink-repeater
+Worker; when the key lands, the shipped client flips on
+its own first refresh, exactly as it does against the
+fixture. Nothing else is outstanding.
+
+**ELI25.** The game has already rehearsed going live
+against a stand-in repeater and flipped by itself. The
+only missing piece is the key in the real repeater's
+lock.
+
+### §TRANSIT addendum — the bus you rode will not hit you (TRANSIT-DWELL-FIX)
+
+*Addendum source: receipts/TRANSIT-DWELL-FIX-coordinator.md
+(TRANSIT-DWELL-FIX, coordinator). The receipt's G4 draft,
+carried in consolidation v1.5; it was already in Law of
+Root shape. The fix it documents was found by the
+TRANSIT-LIVE proof above: on the alight frame a live bus
+hit its own rider for 24 damage (health 100 → 76),
+because the rect view's dwelling flag was only ever set
+on simulated records.*
+
+**How.** Buses you can board will not run you over — not
+while they wait at the stop, and not on the step where
+you climb off. The rect's dwelling flag now derives from
+the record's reported speed against the transit module's
+own dwell dial as well as from the sim flag, and the
+hazard step is skipped on any step whose boarding events
+include an alighting.
+
+**Why.** A bus is only a hazard while it is moving
+through you; the game reads "standing at the stop" off
+the same speed the real feed reports, and stepping off a
+bus is never the same frame as being hit by it.
+
+**ELI25.** The hazard is a property of motion, not of
+proximity — the fix names the two ways a bus is known to
+be still (its own dwelling flag, its reported speed) and
+the one frame where position alone would lie (the alight
+frame).
 
 ## §CORNERS
 
@@ -1657,21 +1764,27 @@ above.)
   receipts (MANUAL-V1, MANUAL-GAPS, MANUAL-ROOT, and this
   wave's pair) are embodied in Part V's intro notes, per
   the MANUAL-V1 precedent.
-- **Committed after the v1.3 census** — the v1.3 census was
-  taken at commit 3905fe8: 42 committed receipts, all
-  accounted for. Three receipts landed during this wave
-  itself, after the census — they are the next pass's
-  fold-in, named here so the tail stays honest:
-  HAUNTINGS-CURATED (receipts/HAUNTINGS-CURATED-laneC.md,
-  Lane C — the curated-hauntings slot whose absence
-  §BUNDLE recorded), TRANSIT-LIVE
-  (receipts/TRANSIT-LIVE-laneA.md, Lane A — the live-flip
-  proof for §TRANSIT's feed), and TRANSIT-DWELL-FIX
-  (receipts/TRANSIT-DWELL-FIX-coordinator.md — the
-  coordinator's alight-frame hazard fix). Lane D's own
-  MANUAL-CENSUS2 joins the embodied consolidation
-  receipts. Still in flight at this writing: Lane B's
-  WO-102/WO-103 wave, receipts not yet committed.
+- **Committed after the v1.3 census** — CLOSED in
+  consolidation v1.5 (Lane D, Wave 6). The three receipts
+  this entry named are folded in: HAUNTINGS-CURATED's
+  draft is transcribed as §THE SHIPPED HAUNTS;
+  TRANSIT-LIVE and TRANSIT-DWELL-FIX ride as addenda
+  under §TRANSIT. Lane D's own MANUAL-CENSUS2 and
+  MANUAL-ROOT2 join the embodied consolidation receipts.
+- **Committed after the v1.5 census** — the v1.5 census
+  was taken at commit e68c528: 47 committed receipts, all
+  accounted for. This wave's own MANUAL-CENSUS3 joins the
+  embodied consolidation receipts. Still in flight at
+  this writing, receipts not yet committed: Lane B's
+  WO-102/WO-103 wave (its code is visible in the working
+  tree — backend/src/noter.js, backend/src/haunting.js,
+  client/js/systems/sync.js, client/js/systems/haunting.js,
+  tools/wo102_sync_test.mjs — but no receipt files yet),
+  and Lane A's bundle-refresh + press-kit wave (no
+  receipts committed at census; tools/bundle_test.mjs
+  stands modified in the working tree). Whatever lands
+  after this census is the next pass's fold-in, named
+  here so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -1711,9 +1824,12 @@ above.)
   transcription follows the §SLEEP pattern (facts
   preserved, ELI25 carried) and is the next Structure
   pass.
-- **Uncommitted receipts** — none at v1.3. (At v1 this
-  entry named receipts/GAP-FIXES-laneB.md; it has since
-  been committed and its section is §ADAPTER above.)
+- **Uncommitted receipts** — none at v1.5 either: no
+  receipt files sit uncommitted in the working tree (the
+  in-flight waves named above have not written theirs
+  yet). (At v1 this entry named
+  receipts/GAP-FIXES-laneB.md; it has since been committed
+  and its section is §ADAPTER above.)
 
 ---
 

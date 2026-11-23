@@ -1,7 +1,13 @@
 // Buff — the dawn buff crew, the piece registry, template-note
 // ratings, and the rain-drip stroke pass. Queue U-013
 // (brainstorm #7 THE BUFF CREW HAS A UNION + #41 PAINT DRIPS IN
-// REAL WEATHER; spec §5.4 THE WALLS, §9.2 the crew).
+// REAL WEATHER; spec §5.4 THE WALLS, §9.2 the crew) + CHANCE
+// DOCTRINE (docs/CHANCE-DOCTRINE.md, 2026-11-23): the old
+// secretPaintChance roll is DELETED. Who works a dawn is DEALT
+// input — the night's crew roster, drawn from a finite bag
+// without replacement (dealDawnRoster) — and Mik the secret
+// painter answers the best piece on his route when, and only
+// when, he is rostered. A rule, not a roll.
 //
 // Built ALONGSIDE v1-spray.js, which is not edited: the baseline
 // spray model is strokes grouped by wall id ({color, points}).
@@ -29,7 +35,8 @@ export const BUFF_DIALS = {
   grievanceThreshold: 3,    // buffs before the foreman starts leaving notes (#7)
   longevityRepPerHour: 0.25, // §5.4: piece longevity accrues author rep…
   longevityRepCap: 10,       // …dial-capped
-  secretPaintChance: 0.25,   // the secret painter strikes after a dawn pass
+  rosterDraws: 3,            // crew cards drawn per dawn (dealt roster)
+  rosterBlankCards: 1,       // 'short-handed' cards in the crew bag
   dripPxPerMm: 1.2,          // drip length per mm of precipitation at signing
   dripMaxPx: 42,             // a storm can only streak so far
   dripEveryNthPoint: 3,      // drip sources along a stroke
@@ -46,6 +53,51 @@ export const BUFF_CREW = [
 
 export const FOREMAN = BUFF_CREW.find((m) => m.leavesNotes);
 export const SECRET_PAINTER = BUFF_CREW.find((m) => m.secretPainter);
+
+// --- the dealt dawn roster (chance doctrine: input, not output) ----------------
+// Who turns out at dawn is dealt before the route is worked:
+// rosterDraws cards from a finite bag — one card per crew member
+// plus blank 'short-handed' cards — drawn without replacement.
+// The composition is public; the roster is scoutable. Seeded, so
+// a dawn replays exactly.
+
+function rosterRng(seed) {
+  let a = (typeof seed === 'string'
+    ? [...seed].reduce((h, c) => (Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0), 0x811c9dc5)
+    : (seed >>> 0)) || 0x9e3779b9;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function dealDawnRoster(seed = 0, dials = BUFF_DIALS) {
+  const rng = rosterRng(seed);
+  const bag = [
+    ...BUFF_CREW.map((m) => m.id),
+    ...Array.from({ length: dials.rosterBlankCards }, () => null),
+  ];
+  for (let i = bag.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [bag[i], bag[j]] = [bag[j], bag[i]];
+  }
+  const roster = [];
+  for (let i = 0; i < dials.rosterDraws && bag.length; i += 1) {
+    const card = bag.pop();
+    if (card) roster.push(card);
+  }
+  return roster;
+}
+
+function resolveRoster(roster) {
+  if (!roster) return BUFF_CREW.slice(); // no dealt roster supplied: the full crew turns out
+  return roster
+    .map((m) => (typeof m === 'string' ? BUFF_CREW.find((x) => x.id === m) : m))
+    .filter(Boolean);
+}
 
 // --- template-note grammar (§4.3, #7) -----------------------------------------
 // Notes are composed from fixed phrase parts — the grammar
@@ -214,21 +266,32 @@ function accountFor(accountsById, id) {
   return accountsById[id] || null;
 }
 
-// One dawn pass. Buffs up to the operator's rate, pays longevity
-// rep to authors, and — once the grievance threshold is crossed —
-// the foreman rates every destroyed piece with a template note
-// in the author's notebook. The secret painter, some dawns,
-// answers a buffed wall with a tiny piece of his own (#7).
+// One dawn pass, worked by the DEALT roster (full crew when no
+// roster is supplied). Buffs up to the operator's rate, pays
+// longevity rep to authors, and — once the grievance threshold
+// is crossed — the foreman, when rostered, rates every destroyed
+// piece with a template note in the author's notebook. Mik the
+// secret painter, when rostered, answers the best piece on his
+// route with a tiny piece of his own (#7) — deterministically:
+// the buffed piece with the highest longevity rep, route order
+// breaking ties. Not rostered, no answer. No roll anywhere.
 
 export function runDawnBuff({
   pieceStore, crewStore, accountsById = null, at = 0, rng = Math.random, dials = BUFF_DIALS,
+  roster = null,
 }) {
+  const crew = resolveRoster(roster);
   const route = dawnRoute(pieceStore.list());
   const selected = route.slice(0, dials.buffsPerDawn);
-  const result = { route: route.map((p) => p.id), buffed: [], notes: [], secretPiece: null };
+  const result = {
+    route: route.map((p) => p.id),
+    roster: crew.map((m) => m.id),
+    buffed: [], notes: [], secretPiece: null,
+  };
+  const foremanOn = crew.some((m) => m.id === FOREMAN.id);
 
   selected.forEach((piece, i) => {
-    const member = BUFF_CREW[(crewStore.state().buffsTotal + i) % BUFF_CREW.length];
+    const member = crew.length ? crew[(crewStore.state().buffsTotal + i) % crew.length] : FOREMAN;
     const buffed = pieceStore.markBuffed(piece.id, at, member.id);
     if (!buffed) return;
     const state = crewStore.recordBuff(member.id);
@@ -237,7 +300,7 @@ export function runDawnBuff({
     if (author && repAwarded > 0) author.rep = (author.rep || 0) + repAwarded;
     const entry = { pieceId: buffed.id, surfaceId: buffed.surfaceId, by: member.id, repAwarded };
     result.buffed.push(entry);
-    if (state.notesStarted && author) {
+    if (state.notesStarted && author && foremanOn) {
       const composed = composeBuffNote(rng);
       const note = deliverNote(author, {
         id: 'n_' + idFrom(buffed.id, at, state.buffsTotal),
@@ -254,9 +317,13 @@ export function runDawnBuff({
     }
   });
 
-  // The secret painter answers a freshly buffed wall (#7).
-  if (result.buffed.length && rng() < dials.secretPaintChance) {
-    const target = pieceStore.get(result.buffed[0].pieceId);
+  // The secret painter answers the best piece on his route (#7):
+  // rostered or not — a rule, not a roll. Best = the buffed piece
+  // that paid the most longevity rep; route order breaks ties.
+  const mikOn = crew.some((m) => m.id === SECRET_PAINTER.id);
+  if (mikOn && result.buffed.length) {
+    const best = result.buffed.reduce((a, b) => (b.repAwarded > a.repAwarded ? b : a));
+    const target = pieceStore.get(best.pieceId);
     const anchor = target && target.strokes[0] && target.strokes[0].points[0];
     if (anchor) {
       const [ax, ay] = anchor;

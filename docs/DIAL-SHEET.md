@@ -803,6 +803,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "NPC_ROUTINE_DIALS": {"cycleMinutes":30,"maxIdentitiesPerZone":4},
   "NPC_SPAWN_DIALS": {"cast":{"anchored-retail":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}],"bar-frontage":[{"base":3,"faction":null,"hours":[17,2],"type":"regular"},{"base":1,"faction":"SECURITY","hours":[18,2],"type":"security"},{"base":1,"faction":"DEALERS","hours":[20,4],"type":"dealer"}],"bench-ground":[{"base":2,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"benches":[{"base":3,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"carnegie":[{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[9,21],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[7,23],"type":"security"}],"doorway-ground":[{"base":2,"faction":null,"hours":[6,24],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[10,18],"type":"outreach"},{"base":1,"faction":"DEALERS","hours":[20,6],"type":"dealer"}],"merch-blanket":[{"base":3,"faction":"DEALERS","hours":[6,24],"type":"vendor"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"native-block":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":2,"faction":"OUTREACH","hours":[8,22],"type":"outreach"}],"nw-corner":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}],"retail-frontage":[{"base":2,"faction":"DEALERS","hours":[7,22],"type":"vendor"},{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"service-ground":[{"base":3,"faction":null,"hours":[7,12],"type":"regular"},{"base":2,"faction":"OUTREACH","hours":[8,20],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[8,18],"type":"security"}]},"dealerMeterBonusAt":30,"dealerMeterPenaltyAt":-30,"densityBands":[{"minPlaces":0,"mult":1},{"minPlaces":5,"mult":1.5},{"minPlaces":10,"mult":2},{"minPlaces":18,"mult":2.5}],"heatDealerCutAt":2,"lawPatrolAt":2,"maxPerZone":12,"outreachMeterBonusAt":30},
   "NPC_WEATHER_DIALS": {"alleyActivities":["restocking"],"coverActivity":"under-cover","coverRoles":["vendor","regular"],"coverZoneId":"carnegie_sw","huddleActivity":"huddling","huddleRoles":["dealer"],"huddleZoneId":"benches_south","openAnchorPattern":"pharmacy"},
+  "PARTY_DIALS": {"endHour":7,"entryEarlyMin":0,"listLimit":20,"maxEntrants":100,"startHour":21,"tz":"America/Vancouver"},
   "PRESS_DIALS": {"bodyMaxChars":4000,"flagshipMasthead":"THE CUTE CITY RAG","headingMax":120,"mastheadMax":80,"pageCap":8,"printBase":5,"printPerPage":2},
   "REPLAY_DIALS": {"maxStoreSec":600,"tickHz":60,"windowSec":30},
   "SKYTRAIN_TUNING": {"cooldownSeconds":0.75,"interactionRadius":56,"labelSize":10,"platformHeight":18,"platformWidth":58,"promptSize":11},
@@ -933,6 +934,47 @@ MERCH-DIALS-laneC.md).
   the expectation goes to `[]` and the gap check
   becomes a pure closure assertion.
 
+## Addendum v5 — Wave 18: the closure landed, and the tree grew (2026-11-23, Lane A)
+
+The v4 prediction held. zone-net.js committed
+(6d198a7) and Lane C's Wave 16 wired `ZONE_DIALS` as
+`zoneNet` (receipts/DOOR3-laneC.md, e1af06b) — the door
+now carries **37 static entries + the live `systems`
+getter**, and every registry of the DOOR3 set is
+reachable through it. The v4 mid-flight flag is
+resolved: ZONE_DIALS' committed values equal the
+Wave 17 capture — this addendum's live re-capture
+changed **zero** existing snapshot values. Lane A's
+checker is flipped to match (door count 37; the gap
+check ran as the pure closure assertion and passed
+for that whole set).
+
+The gap did not stay empty, and the bell is why we
+know: Lane B's next module, `client/js/systems/
+party.js` (WO-302), is in the tree uncommitted and
+exports a new registry. The tree now carries **38
+named registries** (39 sheeted names with systems
+`Dials`); the snapshot above is re-captured live at
+this addendum, PARTY_DIALS captured from the on-disk,
+uncommitted module under the v4 precedent — if Lane
+B's values move before the module commits, the
+snapshot check is the bell that rings. The door gap
+is therefore exactly **one named registry
+(PARTY_DIALS)**; proposed door key `party`. When
+party.js commits and the door wires it, the
+expectation returns to `[]`.
+
+### PARTY_DIALS — client/js/systems/party.js (WO-302, Lane B, in flight)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| tz | "America/Vancouver" | RFC-001 D2: real Vancouver time |
+| startHour | 21 | doors: the night starts at 21:00 |
+| endHour | 7 | 7am: dawn, scoring closes (dawn.js mirror) |
+| entryEarlyMin | 0 | doors open AT startHour; early entry only ever widens your own window backwards |
+| maxEntrants | 100 | the zone design point (WO-301) |
+| listLimit | 20 | parties listed per zone read |
+
 ---
 
 *End of sheet. Audit findings (buried constants, doctrine
@@ -948,7 +990,9 @@ Addendum v3 (MAP_RENDER_DIALS + STORE_DIALS, the
 receipts/MAP-RENDER-laneA.md; Addendum v4 (the door
 closure, EPISODE_DIALS + MERCH_DIALS + ZONE_DIALS,
 the one-named-registry gap) is receipted in
-receipts/DIALS3-laneA.md. G4
+receipts/DIALS3-laneA.md; Addendum v5 (the closure
+landed, ZONE_DIALS' values held, PARTY_DIALS) is
+receipted in receipts/DIALS4-laneA.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at
 integration.*

@@ -10,13 +10,20 @@
 //           the registries NOT reachable through the door must be
 //           exactly the gap the sheet names. The 13 of
 //           Addendum v3 closed in Lane C Waves 14–15
-//           (receipts/CREDITS-DOOR-laneC.md, DOOR2-laneC.md);
-//           the gap is now the one named registry in
-//           EXPECTED_MISSING below, and goes to [] — a pure
-//           closure assertion — when its module commits and
-//           the door wires it. If the door's owner closes or
-//           grows the gap, this test goes red until the
-//           sheet + this expectation are updated — by design.
+//           (receipts/CREDITS-DOOR-laneC.md, DOOR2-laneC.md),
+//           EPISODE_DIALS with them, and ZONE_DIALS — the
+//           last one — in Wave 16 (receipts/DOOR3-laneC.md):
+//           the gap reached [] and the check below became
+//           the pure closure assertion (Lane A Wave 18,
+//           receipts/DIALS4-laneA.md). It did not stay
+//           empty: Lane B's in-flight party.js (WO-302)
+//           grew PARTY_DIALS in the tree before its module
+//           committed, so EXPECTED_MISSING names it alone
+//           until it lands and the door wires it — the
+//           designed bell, working as designed. If the
+//           door's owner closes or grows the gap, this
+//           test goes red until the sheet + this
+//           expectation are updated — by design.
 // PERF_DIALS lives in tools/perf_probe.mjs (a harness registry)
 // and is sheeted but out of this test's tree scope.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -98,7 +105,7 @@ for (const full of walk(jsRoot)) {
   if (names.length) treeByFile.set(path.relative(repoRoot, full), names);
 }
 const treeNames = [...treeByFile.values()].flat().sort();
-check('tree enumeration finds the 37 named registries', treeNames.length === 37, `${treeNames.length} found`);
+check('tree enumeration finds the 38 named registries', treeNames.length === 38, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -145,18 +152,24 @@ check("door carries the live 'systems' getter", 'systems' in DIAL_REGISTRIES);
 const doorValues = new Set(
   Object.entries(DIAL_REGISTRIES).filter(([k]) => k !== 'systems').map(([, v]) => v),
 );
-check('door has 36 static entries + systems', doorValues.size === 36, `${doorValues.size} static`);
+check('door has 37 static entries + systems', doorValues.size === 37, `${doorValues.size} static`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
-// The 13 Addendum v2/v3 registries are wired (Lane C
-// Waves 14–15), as is MERCH_DIALS. The one remaining gap
-// is named in receipts/DOOR2-laneC.md §2: ZONE_DIALS,
-// whose module (systems/zone-net.js, WO-301) is still
-// uncommitted Lane B work — proposed door key 'zoneNet'.
-// When it lands, this list goes to [] and the check
-// below becomes a pure closure assertion.
-const EXPECTED_MISSING = ['ZONE_DIALS'];
+// The DOOR3 gap is CLOSED: the 13 Addendum v2/v3
+// registries, MERCH_DIALS and EPISODE_DIALS were wired
+// in Lane C Waves 14–15 (receipts/CREDITS-DOOR-laneC.md,
+// DOOR2-laneC.md), and the last of that set, ZONE_DIALS
+// (systems/zone-net.js, WO-301, committed 6d198a7), was
+// wired as 'zoneNet' in Lane C Wave 16
+// (receipts/DOOR3-laneC.md, e1af06b) — the pure closure
+// assertion this check became in Lane A Wave 18 held
+// for that whole set. The one remaining gap is new and
+// named here: PARTY_DIALS, whose module
+// (systems/party.js, WO-302) is still uncommitted Lane B
+// work — proposed door key 'party'. When it lands, this
+// list returns to [].
+const EXPECTED_MISSING = ['PARTY_DIALS'];
 check(
-  'door gap is exactly the one named registry (ZONE_DIALS, in-flight WO-301; the 13 of Addendum v2/v3 + MERCH_DIALS are wired)',
+  'door gap is exactly the one named in-flight registry (PARTY_DIALS, WO-302; the Addendum v2/v3 13 + MERCH_DIALS + EPISODE_DIALS + ZONE_DIALS are wired)',
   JSON.stringify(missing) === JSON.stringify(EXPECTED_MISSING),
   `missing=${missing.join(', ')}`,
 );

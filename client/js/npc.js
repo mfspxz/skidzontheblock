@@ -103,7 +103,7 @@
 
 import { SHIPPED_NPCS } from './npc-exchange.js';
 import { Factions } from './systems/factions.js';
-import { zoneById, pointInPolygon } from './v1-corners.js';
+import { zoneById, zonesByKind, pointInPolygon } from './v1-corners.js';
 import { ITEMS, blanketPriceFor } from './v1-economy.js';
 import ROUTINE_DATA from '../data/npc-routines.json' with { type: 'json' };
 import MERCH_DATA from '../data/merch-block.json' with { type: 'json' };
@@ -1212,6 +1212,69 @@ export function dealStallCrowds(input = {}, data = ROUTINE_DATA) {
           because: [
             windowLine,
             `passer-by phase ${phase} (dealt ${pb.phaseMinutes}-minute rotation) puts ${member.name} (${member.type}) on the stall's street at spot ${s + 1}${member.watching ? ' — on his break, watching the corner: he faces the stall' : ' — facing along the street'}`,
+          ],
+        });
+      }
+    }
+  }
+  return bodies;
+}
+
+// ------------------------------------------- grandmothers (Wave-3)
+//
+// The court's bodies. Until Wave-3 the grandmothers
+// existed as a dialogue tree, a summons state, and a
+// synthetic name at the court anchor — but no grandmother
+// BODY stood in the cast, so the waves data's bench-sight
+// trigger ("selling within sight of the benches") and
+// Lane G's reaction-table role row had nobody to attach
+// to (S6a receipt, named gap 3). The records
+// (npc-routines.json `grandmothers`) deal them like the
+// other place-anchored casts: at the bench corners (the
+// zone centroid ± the record's offsets, facing the
+// centroid — they watch their ground), daytime-weighted
+// by dealt windows that thin honestly into the evening
+// and empty at night. Role 'grandmother' is the whole
+// point: the reaction table's first row is theirs.
+
+export const GRANDMOTHERS = ROUTINE_DATA.grandmothers || [];
+
+// Deal every grandmother standing at a minute of the
+// day. Pure: same minute in → same court out.
+export function dealGrandmothers(input = {}, data = ROUTINE_DATA) {
+  const minute = input.minuteOfDay !== undefined
+    ? Math.floor(input.minuteOfDay)
+    : (input.now ? input.now.hour * 60 + input.now.minute : null);
+  if (minute === null || !Number.isFinite(minute)) return [];
+  const bodies = [];
+  for (const rec of data.grandmothers || []) {
+    const win = (rec.windows || []).find((w) => minute >= w.startMinute && minute < w.endMinute);
+    if (!win) continue;
+    for (const zone of zonesByKind(rec.zoneKind)) {
+      const count = Math.min(win.count, rec.offsets.length);
+      for (let k = 0; k < count; k += 1) {
+        const [dx, dy] = rec.offsets[k];
+        const x = Math.round(zone.centroid.x + dx);
+        const y = Math.round(zone.centroid.y + dy);
+        bodies.push({
+          id: `${rec.id}:${zone.id}:${k + 1}`,
+          crowdId: rec.id,
+          place: rec.place,
+          role: 'grandmother',
+          type: 'grandmother',
+          name: `grandmother-${k + 1}`,
+          named: false,
+          faction: null,
+          standing: true,
+          zoneId: zone.id,
+          x, y,
+          // She faces her ground: toward the centroid
+          // from where she stands; a body on the centroid
+          // itself faces down, the block's reading dir.
+          facing: (dx === 0 && dy === 0) ? 'down' : Math.atan2(-dy, -dx),
+          because: [
+            `grandmother record ${rec.id}: ${rec.place} deals ${win.count} grandmother(s) from minute ${win.startMinute} to ${win.endMinute}; minute ${minute} is inside the window`,
+            `she stands at the bench corner (${dx >= 0 ? '+' : ''}${dx}, ${dy >= 0 ? '+' : ''}${dy}) from the ${zone.id} centroid, facing the ground she watches`,
           ],
         });
       }

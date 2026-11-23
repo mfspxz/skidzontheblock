@@ -3,7 +3,7 @@ import { Player } from './player.js';
 import { AudioSFX } from './audio.js';
 import { createWeatherClient, updateWeather, survivalEffects, vancouverNow } from './weather.js';
 import {
-  createZoneSpawner, dealBarCrowds, dealStallCrowds, dialogueGroupFor,
+  createZoneSpawner, dealBarCrowds, dealStallCrowds, dealGrandmothers, dialogueGroupFor,
   vendorStateAt, vendorRecordFor, NPC_IDENTITIES,
 } from './npc.js';
 import { Economy as V1Economy } from './v1-economy.js';
@@ -78,6 +78,7 @@ let dialogueBody = null;
 let population = [];
 let barCrowdBodies = [];
 let stallCrowdBodies = [];
+let grandmotherBodies = [];
 // WO-006 patrol pressure, blended into updatePolice. The
 // no-governor record is the identity blend (floor 0, scale
 // 1, the shipped 150 px observe distance).
@@ -122,6 +123,11 @@ function updatePopulation() {
   // spawner) is what puts bystanders within witness range
   // of a serve during dealing hours.
   stallCrowdBodies = dealStallCrowds({ minuteOfDay });
+  // Wave-3 Unit 3: the grandmothers' dealt presence —
+  // bench corners, daytime-weighted (npc.js
+  // dealGrandmothers). The bench-sight summons and the
+  // reaction table's grandmother row attach to these.
+  grandmotherBodies = dealGrandmothers({ minuteOfDay });
   // S6a: walking out of earshot walks from a pending dealer
   // offer — the walk half of check-first/trust-or-walk.
   if (pendingDealerOffer && distance(Player, pendingDealerOffer.body) > 140) {
@@ -182,6 +188,7 @@ function populationBodies() {
     ...barCrowdBodies.map((body, index) => stableBody(
       body?.id ? body : { ...body, id: `bar-crowd-${index}` }, 'bar-crowd')),
     ...stallCrowdBodies.map((body) => stableBody(body, 'stall-crowd')),
+    ...grandmotherBodies.map((body) => stableBody(body, 'grandmother')),
   ];
   const seen = new Set(all.map((body) => body.id));
   for (const id of [...stableBodies.keys()]) {
@@ -1160,7 +1167,7 @@ function drawOverlay(ctx) {
 function getDebug() {
   return {
     rides, serviceVehicles, traffic, people, weather, clock, weatherClient,
-    population, barCrowds: barCrowdBodies, stallCrowds: stallCrowdBodies, patrol: patrolPressureNow,
+    population, barCrowds: barCrowdBodies, stallCrowds: stallCrowdBodies, grandmothers: grandmotherBodies, patrol: patrolPressureNow,
     zoneNow: zoneAtAll(Player.x, Player.y)?.id ?? null,
     encounterLedger: encounterRunner ? encounterRunner.ledger : [],
     dialogue: {

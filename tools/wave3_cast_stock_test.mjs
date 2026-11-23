@@ -29,7 +29,7 @@
 import { readFile } from 'node:fs/promises';
 
 // ---------- the dealt layers (no loop needed) ----------
-const { dealStallCrowds } = await import('../client/js/npc.js');
+const { dealStallCrowds, dealGrandmothers } = await import('../client/js/npc.js');
 const { createGovernor } = await import('../client/js/systems/governor.js');
 const { createWitnessSystem } = await import('../client/js/systems/witness.js');
 const { vancouverNow } = await import('../client/js/weather.js');
@@ -66,6 +66,23 @@ const cast0300 = dealStallCrowds({ minuteOfDay: 3 * 60 });
 check('A3 overnight (03:00) the cast thins to the queue + lookout — the passers-by have gone home',
   cast0300.length === 3 && cast0300.every((b) => b.role === 'buyer' || b.role === 'lookout'),
   JSON.stringify(cast0300.map((b) => b.role)));
+
+// ---- A4. the grandmothers, dealt (Unit 3) ---------------------
+{
+  const noon = dealGrandmothers({ minuteOfDay: 13 * 60 });
+  check('A4 midday: the court stands — two grandmothers on the benches, one on the Carnegie ground',
+    noon.length === 3 && noon.every((b) => b.role === 'grandmother' && b.type === 'grandmother'),
+    JSON.stringify(noon.map((b) => [b.id, b.x, b.y])));
+  check('A4 the benches pair stands at the strip’s corners (centroid ±230), facing along the benches',
+    noon.filter((b) => b.zoneId === 'benches_south')
+      .every((b) => (b.x === 6513 || b.x === 6973) && b.y === 2735),
+    JSON.stringify(noon.map((b) => [b.zoneId, b.x, b.y])));
+  check('A4 morning (08:00) thins to one; evening (20:00) holds one; night (02:30) — they have gone home',
+    dealGrandmothers({ minuteOfDay: 8 * 60 }).length === 1
+      && dealGrandmothers({ minuteOfDay: 20 * 60 }).length === 1
+      && dealGrandmothers({ minuteOfDay: 150 }).length === 0,
+    `08:00=${dealGrandmothers({ minuteOfDay: 8 * 60 }).length} 20:00=${dealGrandmothers({ minuteOfDay: 20 * 60 }).length} 02:30=${dealGrandmothers({ minuteOfDay: 150 }).length}`);
+}
 
 // ---- B. the witness system against the dealt cast ------------
 {
@@ -434,6 +451,61 @@ check('C5 at the empty hour the loop clock reads 12:30 and the stall cast is gon
   check('C5 the same act at the empty hour: every body in the census MISSES it (nobody home)',
     records.every((r) => r.verdict === 'missed'),
     JSON.stringify(records.filter((r) => r.verdict !== 'missed').map((r) => [r.name, r.verdict])));
+}
+
+// ---- E. grandmothers in the loop; the bench-sight summons -----
+// (The clock stands at 12:30 from C5 — the court's full hour.)
+{
+  const { facingOf } = await import(`${root}systems/witness.js`);
+  const grans = (game.npcBodies || []).filter((b) => b.populationSource === 'grandmother');
+  check('E1 the loop census carries grandmother bodies at midday (benches pair + Carnegie)',
+    grans.length >= 3, `grandmothers=${grans.length}`);
+  check('E2 the reaction table’s grandmother row fires on a census body: dealing → CONFRONT',
+    grans.length > 0 && game.witnesses.reactionFor(grans[0], { kind: 'dealing' }) === 'confront',
+    `reaction=${grans.length ? game.witnesses.reactionFor(grans[0], { kind: 'dealing' }) : 'none'}`);
+
+  // Stage the bench-sight scene: a bench dealer standing
+  // inside a grandmother's cone. The summons state is
+  // reset first (facilitator staging, named) so the
+  // trigger's causality is this commit's alone — an
+  // earlier scan commit may already have been seen.
+  game.waves.summons.pending = false;
+  game.waves.summons.benchSight = false;
+  const bench = corners.zonesByKind('benches')[0];
+  goto(bench.centroid.x, bench.centroid.y);
+  await pump(8);
+  let pair = null;
+  for (const dealer of (game.npcBodies || []).filter((b) => b.askItem)) {
+    for (const gran of (game.npcBodies || []).filter((b) => b.type === 'grandmother')) {
+      const d = Math.hypot(dealer.x - gran.x, dealer.y - gran.y);
+      if (d > 240) continue;
+      let diff = Math.atan2(dealer.y - gran.y, dealer.x - gran.x) - facingOf(gran);
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      while (diff < -Math.PI) diff += 2 * Math.PI;
+      if (Math.abs(diff) <= (55 * Math.PI) / 180) { pair = { dealer, gran }; break; }
+    }
+    if (pair) break;
+  }
+  check('E3 a bench dealer stands inside a grandmother’s sight at the dealt hour',
+    Boolean(pair), `dealers=${(game.npcBodies || []).filter((b) => b.askItem).length} grans=${grans.length}`);
+  if (pair) {
+    if (Book.cash < 20) Book.changeCash(50, 'wave3-test', 'till');
+    goto(pair.dealer.x, pair.dealer.y);
+    await pump(6);
+    const commit = game.loopDealerCommit(pair.dealer);
+    await pump(220); // the act lives 2.5 s of loop steps
+    check('E3 DEALING IN HER SIGHT: the grandmother clocks it (awareness alerted)',
+      commit.ok && game.witnesses.awarenessOf(pair.gran) === 'alerted',
+      `commit.ok=${commit.ok} awareness=${game.witnesses.awarenessOf(pair.gran)}`);
+    check('E3 THE SUMMONS STANDS, named bench-sight — the court tree now has its trigger',
+      game.waves.summons.pending === true && game.waves.summons.benchSight === true,
+      `summons=${JSON.stringify(game.waves.summons)}`);
+    goto(pair.gran.x, pair.gran.y);
+    await pump(6);
+    const courted = game.loopCourt();
+    check('E4 the court CONVENES at the grandmother’s own body (loopCourt starts the tree)',
+      courted === true, `loopCourt=${courted} dialogue=${JSON.stringify(Entities.getDebug().dialogue)}`);
+  }
 }
 
 console.log(`\nwave3_cast_stock_test: ${total} checks, ${failures} failures`);

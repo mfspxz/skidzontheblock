@@ -575,11 +575,25 @@ function stepIntegration(dt) {
   game.exposure = computeExposure(dt);
   for (let i = liveActs.length - 1; i >= 0; i -= 1) {
     const act = liveActs[i];
-    witnesses.observe(
+    const records = witnesses.observe(
       { id: act.id, kind: act.kind, x: act.x, y: act.y, visibility: game.exposure.visibility },
       game.npcBodies,
       { dtS: dt },
     );
+    // Wave-3 Unit 3: the bench-sight summons — the waves
+    // data's standing trigger (encounters-waves.json,
+    // grandmother-summons: "selling within sight of the
+    // benches"). A grandmother body (Wave-3's dealt cast)
+    // who SEES a dealing act calls the court in: the
+    // summons stands, named bench-sight, and loopCourt
+    // convenes the tree. S6a wired the burn and dawn
+    // triggers; this one had no body to attach to until
+    // the grandmothers stood in the cast.
+    if (act.kind === 'dealing' && !waves.summons.pending && !waves.courtClosed
+      && records.some((r) => r.type === 'grandmother' && r.verdict === 'saw')) {
+      waves.summons.pending = true;
+      waves.summons.benchSight = true;
+    }
     act.left -= dt;
     if (act.left <= 0) liveActs.splice(i, 1);
   }
@@ -978,7 +992,7 @@ game.loopWitnessReach = (body) => {
 // dealt at settlement from the day seed — no scripts, no
 // rolls at trigger time.
 const waves = {
-  summons: { pending: false, burn: false, deathNight: false },
+  summons: { pending: false, burn: false, deathNight: false, benchSight: false },
   treaty: false,
   courtClosed: false, closureOutreach: false,
   cps: null, greyCar: null, takings: 0, blockProtected: false, lastGreyCarDay: -10,
@@ -1121,8 +1135,17 @@ function waveTick(dt) {
 function loopCourt() {
   if (!waves.summons.pending || waves.courtClosed) return false;
   const anchor = courtAnchor();
-  if (Math.hypot(Player.x - anchor.x, Player.y - anchor.y) > 110) return false;
-  const body = { id: 'grandmother-court', name: 'THE GRANDMOTHERS', x: anchor.x, y: anchor.y };
+  // Wave-3 Unit 3: the court convenes where a grandmother
+  // STANDS, when one stands near — the census body herself,
+  // not a synthetic name at the anchor. The anchor body
+  // remains the fallback for the hours the benches stand
+  // empty (a burn summons at 3 AM still has a court).
+  const gran = (game.npcBodies || []).find((b) => b.type === 'grandmother'
+    && Math.hypot(Player.x - b.x, Player.y - b.y) <= 130);
+  if (!gran && Math.hypot(Player.x - anchor.x, Player.y - anchor.y) > 110) return false;
+  const body = gran
+    ? { id: gran.id, name: gran.name, x: gran.x, y: gran.y }
+    : { id: 'grandmother-court', name: 'THE GRANDMOTHERS', x: anchor.x, y: anchor.y };
   const started = Entities.startDialogue ? Entities.startDialogue(body, 'grandmother-court') : null;
   if (started && started.outcome === 'started') {
     waves.summons.pending = false; // convened; the tree's end decides treaty or closure
@@ -1169,7 +1192,9 @@ gameBus.on(DIALOGUE_EVENTS.ENDED, (record) => {
 function loopPrompt() {
   if (waves.summons.pending && !waves.courtClosed) {
     const anchor = courtAnchor();
-    if (Math.hypot(Player.x - anchor.x, Player.y - anchor.y) <= 110) {
+    const nearGran = (game.npcBodies || []).some((b) => b.type === 'grandmother'
+      && Math.hypot(Player.x - b.x, Player.y - b.y) <= 110);
+    if (nearGran || Math.hypot(Player.x - anchor.x, Player.y - anchor.y) <= 110) {
       return 'The grandmothers are calling you in. E answer the summons.';
     }
   }

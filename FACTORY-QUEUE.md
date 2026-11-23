@@ -2273,6 +2273,21 @@ U-002 lands and the tree is worth mirroring.
     skidz-bundle-v8-14c3c9b54b8b, coordinator-
     verified); regression refresh 8: 105/105
     suites, 4,852/4,852 checks, exit 0.
+  - WEED + LAST REMAINDERS + WAVE-4 LANDED;
+    BUNDLE v11 LIVE 2026-11-23 (Build-Id
+    skidz-bundle-v11-b4402bde61bd, coordinator-
+    verified): weed sourced at Jo's blanket
+    (gate 106/106, 4,910/4,910); goof surface +
+    true bus cause + the court-verdict bug fix
+    (107/107, 4,949/4,949); the Connection holds
+    dealer-court at midnight, tribe bodies dealt,
+    goof rung built (Wave-4 gate as-run 106/108
+    — two non-wave reds, both re-ran green).
+    MACHINE BOARD EMPTY: every named remainder
+    from the closure campaign is closed. What
+    remains is human: E4 the stranger playtest,
+    the itch Turnstile click, F3 spawn lethality
+    (the principal's design call).
   - WEED SUPPLY LANE DISPATCHED: 'weed' has no
     supply path into holdings (dealers/catalog
     deal side/down/rock only) — the fourth

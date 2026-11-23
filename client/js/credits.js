@@ -63,6 +63,7 @@ import { MAP_RENDER_DIALS } from './map.js';
 import { STORE_DIALS } from './systems/store-catalog.js';
 import { EPISODE_DIALS } from './systems/episodes.js';
 import { ZONE_DIALS } from './systems/zone-net.js';
+import { PARTY_DIALS } from './systems/party.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -92,7 +93,7 @@ export const CREDITS_WALL = [
   { kind: 'organelle', artifact: 'client/js/buff.js', name: 'buff', role: 'the dawn buff crew and the life of pieces (U-013)', sha256: 'a840631951b4f2ba93116703b91a13d46b4031f6ccee777bbf0ad5d4eaa5be9e' },
   { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010)', sha256: 'e7d8afbff56ee3d9743b3dac4614a31c9c8d3a687638584d24b63564779c8264' },
   { kind: 'organelle', artifact: 'client/js/weather.js', name: 'weather', role: 'real Vancouver weather and the world clock (WO-004)', sha256: '7da87729e48543b4f2c885b4f727dab11dbcbb5d5e18e323d312d9cf90ea4fbb' },
-  { kind: 'organelle', artifact: 'client/js/jobs.js', name: 'jobs', role: 'trike shifts, depot runs, the errand board (WO-007)', sha256: '2511b759621a5f2c1ae54cfee4f885301b0482c33ec85b4078f7b622a3319ab7' },
+  { kind: 'organelle', artifact: 'client/js/jobs.js', name: 'jobs', role: 'trike shifts, depot runs, the errand board (WO-007)', sha256: '32a6f5cf963c83ac8ea4b9c23a4bb3c8918a13e9ad3d144eb9debe9f739ba735' },
   // data sources, with their licences
   { kind: 'data', name: 'OpenStreetMap — DTES core extract', role: 'the twin itself: 2,157 buildings, 2,490 roads (U-001)', licence: 'ODbL — © OpenStreetMap contributors; provenance in data/PROVENANCE.md' },
   { kind: 'data', name: 'TransLink GTFS-RT', role: 'the buses and trains, live (via the estate translink-repeater)', licence: 'Open data — served through the estate repeater' },
@@ -205,6 +206,13 @@ export const DIAL_REGISTRIES = {
   // so the door wires it under the proposed key and the
   // door's missing list is EMPTY.
   zoneNet: ZONE_DIALS,
+  // Wave 17 door follow-through: PARTY_DIALS (systems/party.js,
+  // WO-302) was named the door's one missing registry in Lane
+  // A's DIALS4 receipt while the module was uncommitted Lane B
+  // work; party.js has since committed (d4d6ab0), so the door
+  // wires it under the proposed key and the missing list is
+  // EMPTY again.
+  party: PARTY_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   skytrain: SKYTRAIN_TUNING,

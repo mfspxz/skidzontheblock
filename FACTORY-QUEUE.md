@@ -2105,6 +2105,13 @@ U-002 lands and the tree is worth mirroring.
     across the redeploy (tick 43→109), both live
     smokes green. Runbook + §THE DEPLOY PATH
     draft in receipts/DEPLOY-PATH-laneB.md.
+  - DIALS7 DONE 2026-11-23 (Lane A W24,
+    coordinator-verified 128/128): FULL CLOSURE
+    of the dial programme — tree 40 registries,
+    door 40 + systems, missing list EMPTY, the
+    checker asserts closure outright (Addendum
+    v8). A future registry reopens the gap by
+    name — the bell, by design.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

@@ -1557,6 +1557,40 @@ U-002 lands and the tree is worth mirroring.
     exclusions named) + press-kit technical-claims
     refresh only (gameplay claims untouched — the
     loop is still unwired).
+  - POPULATION PASS DONE 2026-11-23 (Lane C) — the
+    principal's order ("populate the REST of the
+    DTES") is built: the corner compiler now
+    generalizes his six set pieces as a RULE BOOK
+    over the real data — 74 derived zones (bar 20,
+    retail 17, anchored-retail 15, bench 9, service
+    8, doorway 5) compiled from the 895 places +
+    street grid + SROs; set pieces byte-identical
+    and authoritative, derived ground clipped
+    against them, zero overlap asserted at compile.
+    Coverage: 711/895 places zoned (79.4%); the
+    other 184 are ledgered as open streets, EACH
+    WITH ITS REASON (isolated 48, no-cluster 60,
+    below-minimum 40, dealt-but-outside 36); all 7
+    SROs zoned. Casts map-wide: census over all 80
+    zones — 376 @ 08:00, 356 @ 14:00, 486 @ 21:00,
+    264 @ 00:30 (bar ground 0 by day → 138 late;
+    services 52 morning → 0 at night); wrong-kind
+    sweep 7,909 bodies × 24 h, ZERO violations;
+    weather overrides move derived casts with no
+    code forks. Coordinator-verified 42/42 + 34/34.
+    Commits 65196b7 + 9ee12ba. Honesty note: the
+    place data carries no park POIs (Oppenheimer /
+    Pigeon Park are not among the 895), so bench
+    ground derives from place clusters + Maple Tree
+    Square — stated in the receipt, not papered
+    over. Loop consumption of derived zones is
+    integration-pass work (drawCorners stays
+    set-piece by design).
+  - Lane C Wave 14 DISPATCHED: credits-door fix
+    (13 dial registries unreachable through
+    credits.js — Lane A's audit finding) + the
+    v1-merch buried constants move into dials
+    (G3 relocation, values unchanged).
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

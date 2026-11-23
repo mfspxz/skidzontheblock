@@ -22,6 +22,13 @@ export const WEATHER_CONFIG = {
   coldThresholdC: 2,            // dial: at/below this, cold bites
   wetRatePerMm: 0.25,           // dial: wetness gain per mm of rain
   offlineRain: 0.35,            // dial: offline model's rain prior
+  wetRateRainingBump: 0.1,      // dial: wet-rate bump when raining but no mm rate is measured
+  offlineWetRateFactor: 0.5,    // dial: offline wet rate = offlineRain × this factor
+  coldRatePerDegree: 0.1,       // dial: cold-rate slope per °C below the threshold
+  coldRateOffsetC: 1,           // dial: cold-rate curve offset (rate at threshold = offset × slope)
+  nightStartHour: 22,           // dial: world-clock night window start (local)
+  nightEndHour: 7,              // dial: world-clock night window end (local)
+  rushWindows: [[7, 9], [16, 18]], // dial: rush windows [start, end) local hours
 };
 
 const FIELDS = 'temperature_2m,precipitation,rain,weather_code,wind_speed_10m';
@@ -75,8 +82,8 @@ export function survivalEffects(state) {
   const raining = isRaining(state);
   const rainMm = state.mode === 'LIVE' ? state.precipitation : 0;
   const wetRate = state.mode === 'LIVE'
-    ? Math.min(1, rainMm * cfg.wetRatePerMm) + (raining ? 0.1 : 0)
-    : cfg.offlineRain * 0.5;
+    ? Math.min(1, rainMm * cfg.wetRatePerMm) + (raining ? cfg.wetRateRainingBump : 0)
+    : cfg.offlineRain * cfg.offlineWetRateFactor;
   const cold = isCold(state, cfg);
   return {
     condition: deriveCondition(state.weatherCode),
@@ -84,7 +91,7 @@ export function survivalEffects(state) {
     rainMm,
     wetRate: Math.min(1, wetRate),                    // 0..1 per-minute exposure
     cold,
-    coldRate: cold ? (cfg.coldThresholdC - state.temperature + 1) * 0.1 : 0,
+    coldRate: cold ? (cfg.coldThresholdC - state.temperature + cfg.coldRateOffsetC) * cfg.coldRatePerDegree : 0,
     windKmh: state.wind,
     temperatureC: state.temperature,
     mode: state.mode,
@@ -138,7 +145,7 @@ const vanFormat = new Intl.DateTimeFormat('en-CA', {
   hour: '2-digit', minute: '2-digit', second: '2-digit',
 });
 
-export function vancouverNow(nowMs = Date.now()) {
+export function vancouverNow(nowMs = Date.now(), cfg = WEATHER_CONFIG) {
   const parts = {};
   for (const p of vanFormat.formatToParts(new Date(nowMs))) parts[p.type] = p.value;
   const hour = Number(parts.hour) % 24;
@@ -150,7 +157,7 @@ export function vancouverNow(nowMs = Date.now()) {
     text: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
     // Game-facing fractions for curves (WO-008 night curve keys off these).
     hourFloat: hour + minute / 60 + second / 3600,
-    isNight: hour >= 22 || hour < 7,
-    rush: (hour >= 7 && hour < 9) || (hour >= 16 && hour < 18),
+    isNight: hour >= cfg.nightStartHour || hour < cfg.nightEndHour,
+    rush: cfg.rushWindows.some(([start, end]) => hour >= start && hour < end),
   };
 }

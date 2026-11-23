@@ -22,6 +22,9 @@ export const TRANSIT_CONFIG = {
   staleAfterS: 90,         // dial: feed age past which live data is flagged stale
   boardRadiusPx: 56,       // dial: how close a vehicle must be to a stop to board
   dwellS: 4,               // dial: sim vehicles pause this long at each stop
+  dwellSpeedMaxMps: 0.5,   // dial: at/below this speed (m/s) a vehicle counts as dwelling
+  simDefaultSpeedPxS: 140, // dial: sim route speed when a route omits speedPxS
+  simDefaultHeadwayS: 300, // dial: sim headway when a route omits headwayS
   // World projection dials — MUST match map.js (DTES_DATA.meta). Passed in
   // by the wiring; defaults are the compiled-world values.
   originLat: 49.2845,
@@ -190,8 +193,8 @@ export function createSimulation(cfg, routes) {
       id: r.id,
       kind: r.kind || classifyRoute(r.id),
       path: r.path,                       // [{x, y, stop?: name}]
-      speedPxS: r.speedPxS || 140,
-      headwayS: r.headwayS || 300,
+      speedPxS: r.speedPxS || cfg.simDefaultSpeedPxS,
+      headwayS: r.headwayS || cfg.simDefaultHeadwayS,
       color: r.color || null,
     })),
     vehicles: [],
@@ -329,7 +332,7 @@ export function updateBoarding(boarding, vehicles, stops, cfg = TRANSIT_CONFIG) 
       if (v.x === null || v.y === null) continue;
       if (boarding.stop.routes && !boarding.stop.routes.includes(v.routeId)) continue;
       const near = Math.hypot(v.x - boarding.stop.x, v.y - boarding.stop.y) <= cfg.boardRadiusPx;
-      const dwelling = v.dwelling === true || (v.speed !== null && v.speed !== undefined && v.speed < 0.5);
+      const dwelling = v.dwelling === true || (v.speed !== null && v.speed !== undefined && v.speed < cfg.dwellSpeedMaxMps);
       if (near && dwelling) {
         boarding.phase = 'riding';
         boarding.vehicleId = v.id;
@@ -344,7 +347,7 @@ export function updateBoarding(boarding, vehicles, stops, cfg = TRANSIT_CONFIG) 
       events.push({ type: 'vehicle-lost', vehicleId: boarding.vehicleId });
       cancelRide(boarding);
     } else {
-      const dwelling = v.dwelling === true || (v.speed !== null && v.speed !== undefined && v.speed < 0.5);
+      const dwelling = v.dwelling === true || (v.speed !== null && v.speed !== undefined && v.speed < cfg.dwellSpeedMaxMps);
       if (dwelling) {
         for (const stop of stops) {
           if (stop.id === boarding.stop?.id) continue;

@@ -130,9 +130,63 @@ function taxNotices(history) {
   return (history || []).filter((entry) => entry?.tax?.kind === 'notice');
 }
 
+// --- heat: exposure, not dice (closure wave, spec §5.4) -------
+// Suspicion in the shipped loop had exactly one source (a bar
+// fight). The heat system's input side is exposure algebra,
+// the estate's risk shape (CHANCE-DOCTRINE rule 2): a base
+// rate per activity, scaled by how much law is already on the
+// ground, how long the act takes, and whether it is concealed
+// — accumulated, capped, and every point traceable to a named
+// factor in the returned `because`. No rolls: same act, same
+// ground, same duration in → same suspicion out. The host
+// adds `delta` to its moment-to-moment suspicion (v1.js
+// state.suspicion), where it composes with the LAW-meter
+// patrol pressure exactly as the rival's +35 already does.
+export const HEAT_DIALS = {
+  // Base suspicion per act, before exposure scaling.
+  base: { dealing: 6, selling: 4, buying: 2, painting: 5, digging: 8 },
+  // LAW presence on the ground multiplies the base: the same
+  // act in front of more law is more exposure. Levels are
+  // Factions.patrolPressure levels / zone presence bands.
+  lawFactor: { 0: 0.5, 1: 1.0, 2: 1.5, 3: 2.0 },
+  presenceFactor: { absent: 0.5, light: 0.75, present: 1.0, heavy: 1.5 },
+  concealedFactor: 0.5,   // working a doorway/alley, not the open sidewalk
+  minutesCap: 30,         // exposure time stops accumulating here
+  maxDelta: 25,           // one act never pegs the meter alone
+};
+
+function exposureFor(activity, ctx = {}) {
+  const base = HEAT_DIALS.base[activity];
+  if (!Number.isFinite(base)) {
+    return { delta: 0, because: [`no heat rate named for '${activity}' — the act is not exposure`] };
+  }
+  const because = [`${activity}: base ${base}`];
+  let factor = 1;
+  if (Number.isFinite(ctx.lawLevel)) {
+    const f = HEAT_DIALS.lawFactor[Math.max(0, Math.min(3, Math.floor(ctx.lawLevel)))] ?? 1;
+    factor *= f;
+    because.push(`law pressure level ${ctx.lawLevel} ×${f}`);
+  } else if (typeof ctx.lawPresence === 'string') {
+    const f = HEAT_DIALS.presenceFactor[ctx.lawPresence] ?? 1;
+    factor *= f;
+    because.push(`LAW ${ctx.lawPresence} on the ground ×${f}`);
+  }
+  const minutes = Number.isFinite(ctx.minutes) ? Math.max(0, Math.min(HEAT_DIALS.minutesCap, ctx.minutes)) : 1;
+  if (minutes !== 1) because.push(`exposure time ${minutes} min (capped at ${HEAT_DIALS.minutesCap})`);
+  if (ctx.concealed) {
+    factor *= HEAT_DIALS.concealedFactor;
+    because.push(`concealed ×${HEAT_DIALS.concealedFactor}`);
+  }
+  const raw = base * factor * (minutes > 1 ? 1 + (minutes - 1) / 10 : 1);
+  const delta = Math.max(0, Math.min(HEAT_DIALS.maxDelta, Math.round(raw)));
+  because.push(`→ suspicion +${delta} (cap ${HEAT_DIALS.maxDelta})`);
+  return { delta, because };
+}
+
 export const Trust = {
   rep, grant, burn, burnedFactions, knowsBurn,
   accrualFor, confiscationFor, taxState, taxNotices,
+  exposureFor, HEAT_DIALS,
   TAX_TRIGGER_OWED, TAX_CONFISCATION_RATE, TAX_TRUCK_DELAY_MS,
 };
 

@@ -118,7 +118,11 @@ export async function talkTo(pilot, match, { timeoutMs = 180000, choicePolicy = 
 export async function eatSomewhere(pilot, { places = [], timeoutMs = 240000 } = {}) {
   const s0 = await pilot.snap();
   const hunger0 = s0?.hunger;
-  const rose = async (from) => { const s = await pilot.snap(); return (s && from != null && s.hunger > from + 2) ? s : null; };
+  const log0 = s0?.effectsLog ?? 0;
+  // Success evidence: hunger rose, OR the effects log grew (a
+  // useItem receipt) — at full hunger an eat cannot raise the
+  // bar, but the log still testifies.
+  const rose = async (from) => { const s = await pilot.snap(); return (s && ((from != null && s.hunger > from + 2) || (s.effectsLog ?? 0) > log0)) ? s : null; };
   if ((s0?.cash ?? 0) >= 3) {
     const sp = { x: 1206.777 + 100, y: 2718.774 - 28 };
     await pilot.goto(sp.x, sp.y, { timeoutMs: 120000, arriveRadius: 22, sprint: true, label: 'eat:mira' });
@@ -132,7 +136,9 @@ export async function eatSomewhere(pilot, { places = [], timeoutMs = 240000 } = 
   for (const place of places) {
     const hB = (await pilot.snap())?.hunger ?? hunger0;
     const go = await pilot.goto(place.x, place.y, { timeoutMs: 120000, arriveRadius: 30, sprint: true, label: 'eat:' + place.name });
-    if (!go.arrived) continue;
+    // Even when the centroid is unreachable (footprints), the
+    // verbs get tried from the edge — the prompt radius may
+    // still cover where the walker stopped.
     await pilot.interact('eat:' + place.name);
     await pilot.action('eat-serve:' + place.name);
     await pilot.page.waitForTimeout(700);

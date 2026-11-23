@@ -162,7 +162,7 @@ export const SESSIONS = [
       });
       await c.step('sleep-at-a-spot', async () => {
         const r = await sleepAtSpot(p, { timeoutMs: 240000 });
-        return { ok: r.ok, reason: r.reason, detail: r.spot ? `spot=${r.spot.id} day ${r.dayFrom}->${r.dayTo}` : '' };
+        return { ok: r.ok, reason: r.reason, detail: (r.spot ? `spot=${r.spot.id} day ${r.dayFrom}->${r.dayTo}` : '') + ' reason=' + (r.reason || 'none') };
       });
       clearInterval(watch);
       c.metrics.sources = sources; c.metrics.minHungerSeen = Math.round(minHunger);

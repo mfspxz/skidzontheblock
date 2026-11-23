@@ -95,6 +95,7 @@ const TAP_FN = () => {
     hunger: surv.hunger, wet: surv.wet, cold: surv.cold, exhaustion: surv.exhaustion, hazard: surv.hazard,
     downed: surv.downed, od: !!surv.od, lastHarmCause: surv.lastHarmCause, damageByCause: surv.damageByCause,
     effectsActive: (g.effects && g.effects.active || []).map(e => e.id || e.name || String(e)),
+    effectsLog: (g.effects && g.effects.log || []).length,
     journalLegit: (g.journal && g.journal.legit || []).slice(-6),
     journalBurns: (g.journal && g.journal.burns || []).slice(-3),
     receiptsCount: Array.isArray(receipts) ? receipts.length : null,

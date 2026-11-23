@@ -794,3 +794,35 @@ U-002 lands and the tree is worth mirroring.
   - Lane D Wave 6 DISPATCHED: tail fold-in (fresh
     census incl. WO-102/103 when landed) → final
     re-cut — the manual reaches steady state.
+  - BUNDLE REFRESH DONE 2026-11-23 (Lane A) — dist/
+    reassembled, sha256-identical to the current
+    client tree: 1,515 files, 112,964,240 bytes.
+    Delta vs Wave 5: +3 (data/hauntings-curated.json;
+    systems/sync.js + systems/haunting.js — Lane B's
+    in-flight WO-102/103 surfaces, snapshot rule
+    named), 8 changed, 0 removed. bundle_test extended
+    to 19/19 incl. 4 curated-hauntings checks, two
+    consecutive runs; coordinator re-ran: BUNDLE OK.
+    Commit af38c7d.
+  - WO-X07 PRESS KIT DONE 2026-11-23 (Lane A) —
+    docs/press-kit/: itch page draft, 10-scene shot
+    list (all capturable today + a NOT-list for
+    unwired scenes), fact sheet with measured numbers.
+    DRAFTS ONLY, nothing published. Claims audited
+    against the LIVE LOOP, not the spec: 7 softened or
+    cut and named (respect system not wired → cut from
+    how-to-play; credits wall carried, not loop-
+    reachable; curated ghosts scoped — the sampler is
+    not called by the loop yet; live transit =
+    mechanism + label, not data; tie-ins named as
+    awaiting integration). Commit 3c45f4d.
+  - FINDING (Lane A, press-kit audit): the SkidZ repo
+    has NO LICENSE file (SupDox's MIT/CC0 is SupDox's,
+    not this repo's). The kit's licence line was cut
+    rather than guessed. GATE (one line): licence
+    terms for the repo are the principal's call.
+  - Lane A Wave 8 DISPATCHED: U-019 time-weather
+    synchronization (systems/day.js; main.js wiring
+    notes to the integration pass) → U-020 offline
+    weather fallback (weather.js consumes the SW
+    stale contract, true age surfaced).

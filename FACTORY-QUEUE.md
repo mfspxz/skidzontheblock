@@ -2383,3 +2383,5 @@ U-002 lands and the tree is worth mirroring.
     TRANSLINK_API_KEY. Detector fix owed (principal/
     coordinator): match QUEUED only in live status
     lines, not the historical record.
+
+- HOOK FIX LANDED 2026-11-23 (coordinator): never-done-skidz.sh work_remaining now reads only the ## Units section and matches "Status: (QUEUED|RUNNING)" — verified both ways (current file: no work; synthetic in-section QUEUED: detected). The false-fire loop is closed.

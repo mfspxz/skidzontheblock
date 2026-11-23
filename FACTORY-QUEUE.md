@@ -1960,6 +1960,20 @@ U-002 lands and the tree is worth mirroring.
     pack table takes §INTEGRATION VERIFICATION to
     its final shape) + conditional Session One
     behind bundle v5.
+  - DIALS6 DONE 2026-11-23 (Lane A): dial_sheet
+    128/128 (coordinator-verified) — DIALOGUE_UI_
+    DIALS sheeted from a live capture (values ==
+    the U-045 table); tree 40 registries, door 39
+    + systems. Federation's committed values ==
+    the DIALS5 snapshot exactly (no drift through
+    its landing). One flip remains in the whole
+    dial programme: `federation` doors → missing
+    list empty outright (Lane A W22 Unit 1,
+    conditional on Lane C W20 Unit 3).
+  - Wave 22 Lane A DISPATCHED: conditional DIALS7
+    closure flip + conditional itch zip v5 (the
+    principal's upload artifact, packaged from the
+    v5 bundle the moment it exists).
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

@@ -447,11 +447,335 @@ run; map.draw the dominant cost).
 
 ---
 
+---
+
+## Addendum v2 — Wave 12 re-audit (2026-11-23, Lane A)
+
+Full re-capture by the WO-X01 method: every client module
+imported, every exported registry read live. The tree now
+carries **31 registries** (30 named `*_DIALS` / `*_CONFIG` /
+`*_TUNING` exports + the systems `Dials` sheet). Capture state:
+Lane B Wave 7 and Lane C Wave 10 were in flight in the working
+tree — Lane B's walls + cognition clients (WALL_DIALS,
+COGNITION_DIALS) landed *during* this audit, were caught by
+the checker below on its first run, and are sheeted in this
+same addendum. Any future registry landing in the tree turns
+`tools/dial_sheet_test.mjs` red until it is sheeted here.
+That is by design: the checker enumerates the tree, it does
+not trust this prose.
+
+### Reconciliation — tree / sheet / door
+
+- **Sheet**: the original sheet + WO-X04 + Wave 5 addenda
+  covered 16 registries (13 + A11Y_DIALS, INPUT_DIALS,
+  PERF_DIALS — PERF_DIALS lives in tools/perf_probe.mjs, a
+  harness registry outside the client tree). This addendum
+  sheets the remaining **16** client registries below.
+- **Door** (credits.js `DIAL_REGISTRIES`): 22 entries including
+  the live `systems` getter. By object identity, **9 tree
+  registries are NOT reachable through the door**: DAY_DIALS,
+  SYNC_DIALS, NOTE_DIALS, PRESS_DIALS, NPC_SPAWN_DIALS,
+  NPC_ROUTINE_DIALS, ZONE_STATUS_DIALS, WALL_DIALS,
+  COGNITION_DIALS. **FINDING for the door's owner (Lane C)**
+  — this sheet does not edit credits.js. Proposed door keys:
+  `day`, `sync`, `notes`, `press`, `npcSpawn`, `npcRoutines`,
+  `zoneStatus`, `walls`, `cognition`.
+
+### BOOKS_DIALS — client/js/rag.js (U-012, Lane D)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| maxLines | 40 | receipt lines printed per issue of THE BOOKS |
+
+### DEPOT_DIALS — client/js/depot.js (U-016, Lane D)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| containerRateCents | 10 | BC deposit per accepted container |
+| rejectReviewFrac | 0.20 | rejects over this share → review, payout held |
+| splitCustomerBp | 6900 | LOCKED depot split, basis points (69%) |
+| splitDriverBp | 2100 | LOCKED split (21%); house share is the remainder (10%) |
+
+Note: jobs.js carries the same split as fractions
+(JOBS_DIALS splitCustomer/splitDriver 0.69/0.21) for the
+loop's placeholder path; depot.js is the accounting core
+(U-016) and speaks basis points because float math fails
+the locked vectors.
+
+### DAWN_DIALS — client/js/dawn.js (U-011, Lane D)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| settleHour | 7 | the settlement rite happens at 07:00, as the night breaks |
+
+### DAY_DIALS — client/js/systems/day.js (U-019, Lane A)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| dayStartHour | 7 | the game day breaks at 07:00 Vancouver — the same break DAWN_DIALS.settleHour names (asserted equal in day_cycle_test) |
+
+### SYNC_DIALS — client/js/systems/sync.js (WO-102, Lane B)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| endpoint | https://skidz-governor.cutecity.workers.dev | governor service base URL |
+| batchMax | 50 | envelopes per /v1/sync POST |
+| maxChainRetries | 3 | re-pull + re-chain attempts per sync |
+
+### NOTE_DIALS — client/js/systems/notes-grammar.js (WO-104, Lane B)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| maxParts | 5 | longest note the Souls grammar allows |
+| ratingRep | 1 | rep per reader rating (the §4.3 trickle) |
+| maxRepPerNote | 10 | cap on rep one note can ever earn its author |
+
+### PRESS_DIALS — client/js/systems/papers.js (WO-105, Lane B)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| pageCap | 8 | pages per issue (§5.1 launch dial; == server default, suite-asserted) |
+| printBase | 5 | print cost base, cash units (== server default) |
+| printPerPage | 2 | print cost per page |
+| mastheadMax | 80 | masthead length cap, chars |
+| headingMax | 120 | page heading length cap, chars |
+| bodyMaxChars | 4000 | page body cap, chars |
+| flagshipMasthead | THE CUTE CITY RAG | the flagship paper's masthead |
+
+### WALL_DIALS — client/js/systems/walls.js (WO-106, Lane B)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| buffsPerDawn | 3 | pieces per dawn route — mirrors BUFF_DIALS.buffsPerDawn (== server default, suite-asserted) |
+| longevityRepPerHour | 0.25 | mirrors BUFF_DIALS (§5.4 longevity rep) |
+| longevityRepCap | 10 | mirrors BUFF_DIALS (longevity rep cap per piece) |
+| maxStrokes | 64 | strokes per piece cap (== server default, suite-asserted) |
+| maxPointsPerStroke | 512 | points per stroke cap |
+| coverPadPx | 0 | cover padding around a piece's bounds, px |
+
+### COGNITION_DIALS — client/js/systems/cognition.js (WO-107, Lane B)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| provider | local-deterministic | the serving provider; the swap point for a real model |
+| model | skidz-local-deterministic-1 | model binding (== server default binding, suite-asserted) |
+| timeoutMs | 1500 | past this, scripted — the world does not wait on a brain |
+
+### NPC_EXCHANGE_DIALS — client/js/npc-exchange.js (U-015, Lane C)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| defaultTokenBudget | 1200 | tokens each NPC starts with; every serve is charged exactly tokenCount(line) against it |
+
+### ENCOUNTER_DIALS — client/js/minigames.js (U-029, Lane C)
+
+Content dials: what a vendor in each zone kind sells, in
+preference order (item ids from the v1-economy catalog; the
+buy takes the first ware the player's cash covers).
+
+| Dial | Value | Meaning |
+|---|---|---|
+| waresByKind.merch-blanket | soup, coffee, collectible, spray_can | vendor wares on the blanket |
+| waresByKind.native-block | soup, coffee | vendor wares on the Native Block |
+| waresByKind.nw-corner | coffee, soup, collectible | vendor wares at the NW corner |
+| defaultWares | soup, coffee | wares where a kind names none |
+| dealItem | phone | the dealer negotiation moves this one catalog item, priced through the DEALERS price bands |
+
+### NPC_SPAWN_DIALS — client/js/npc.js (U-028, Lane C)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| maxPerZone | 12 | hard cap on bodies per zone, whatever the table deals |
+| dealerMeterBonusAt | 30 | DEALERS meter ≥ this → +1 dealer where dealers stand |
+| dealerMeterPenaltyAt | −30 | DEALERS meter ≤ this → −1 dealer |
+| outreachMeterBonusAt | 30 | OUTREACH meter ≥ this → +1 outreach where outreach stands |
+| heatDealerCutAt | 2 | patrol level ≥ this → dealers thin by (level − 1) |
+| lawPatrolAt | 2 | patrol level ≥ this → the law stands (level − 1) strong, every zone |
+
+cast — the dealt cast table per zone kind; rows are
+{ type, faction, base, hours [start, end) } (window wraps
+midnight when start > end):
+
+| Zone kind | Rows (type / faction / base / hours) |
+|---|---|
+| benches | dealer / DEALERS / 3 / 0–24 · regular / — / 3 / 0–24 |
+| carnegie | regular / — / 3 / 7–23 · outreach / OUTREACH / 1 / 9–21 · security / SECURITY / 1 / 7–23 |
+| merch-blanket | vendor / DEALERS / 3 / 6–24 · regular / — / 3 / 0–24 · dealer / DEALERS / 1 / 18–6 |
+| native-block | vendor / — / 2 / 7–23 · outreach / OUTREACH / 2 / 8–22 |
+| nw-corner | vendor / — / 2 / 7–23 · security / SECURITY / 1 / 0–24 |
+
+### NPC_ROUTINE_DIALS — client/js/npc.js (U-031, Lane C)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| cycleMinutes | 30 | each circuit stop lasts this long (an identity may carry its own — vendors run 15) |
+| maxIdentitiesPerZone | 4 | hard cap on identity bodies per zone |
+
+### ZONE_STATUS_DIALS — client/js/v1-corners.js (U-027, Lane C)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| meterHigh | 30 | governor meter at/above this shifts presence +1 in every zone |
+| meterLow | −30 | meter at/below this shifts −1 |
+| occupantCap | 3 | occupant bodies counted toward presence, per faction |
+| lightAt | 1 | score ≥ this → 'light' |
+| presentAt | 2 | score ≥ this → 'present' |
+| heavyAt | 3 | score ≥ this → 'heavy' (below lightAt → 'absent') |
+
+basePresence — standing faction affinity per zone kind
+(the block's facts, from the compiled zone rules):
+
+| Zone kind | DEALERS | OUTREACH | SECURITY | LAW |
+|---|---|---|---|---|
+| merch-blanket | 2 | 0 | 0 | 1 |
+| native-block | 0 | 2 | 0 | 0 |
+| benches | 3 | 0 | 0 | 1 |
+| carnegie | 0 | 2 | 1 | 0 |
+| nw-corner | 1 | 0 | 1 | 1 |
+
+### ZONE_UI_DIALS — client/js/ui.js (U-030, Lane C on Lane A's file)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| namePx | 12 | zone nameplate font size (pre-scale) |
+| tagPx | 10 | faction presence tag font size (pre-scale) |
+| padPx | 10 | plate padding, matches the HUD's |
+| rowGapPx | 4 | gap between the name row and the tag rows |
+
+### MERCH_ZONE_DIALS — client/js/v1-merch.js (U-029b, Lane C)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| sellBonusDealersPresent | 0.05 | DEALERS present → sell price +5% (they bid) |
+| sellBonusDealersHeavy | 0.15 | DEALERS heavy → sell price +15% (dealer ground) |
+| buyDiscountLawPresent | 0.05 | LAW present → buy price −5% (heat nearby, vendors soften) |
+| buyDiscountLawHeavy | 0.10 | LAW heavy → buy price −10% (vendors dump stock) |
+| buyDiscountOutreachHeavy | 0.05 | OUTREACH heavy → buy price −5% (the block looks after its own) |
+| heatBuybackRefusalLevel | heavy | LAW presence at this level → the stall refuses buybacks |
+
+### Drift corrections to earlier sections
+
+Re-capture against the sections above this addendum:
+
+- **JOBS_DIALS** — `fareTipChance` and `fareTipFrac` are
+  **REMOVED** (TIP FIX, Lane C Wave 4): the flat tip roll is
+  gone; tips are `computeTipCents`, a pure function of ride
+  quality. Added: tipMaxFrac 0.30 (a perfect ride tips this
+  share of the fare), tipWeightFast 1, tipWeightClean 2,
+  tipWeightDirect 1, tipCollisionPenalty 0.34 (clean score
+  lost per collision), tipHitPenalty 0.50 (per hit taken).
+  The JOBS table above is corrected by this note.
+- **BUFF_DIALS** — added dripJitterBase 0.7, dripJitterSpan
+  0.6, dripMinPx 2 (Lane C Wave 5 — the WO-X01 minor drip
+  finding, dialled).
+- **STAIN_DIALS** — added ghostAlphaGolden 0.85,
+  ghostAlphaFlat 0.6, ghostAlphaDrip 0.6, ghostAlphaClutch
+  0.6, ghostAlphaPale 0.5, ghostDripAlphaFactor 0.7,
+  ghostScaleYFlat 0.25 (Lane C Wave 5 — the WO-X01 ghost
+  render findings, dialled).
+- Every other sheeted registry re-captured **identical** to
+  its table: TRANSIT_CONFIG, WEATHER_CONFIG, SURVIVAL_DIALS,
+  SLEEP_DIALS, REPLAY_DIALS, CREDITS_DIALS, CONFIG,
+  BUS_TUNING, SKYTRAIN_TUNING, A11Y_DIALS, INPUT_DIALS, and
+  the systems `Dials` sheet. The stale CREDITS_DIALS note
+  above ("aggregates only 5 of the 13") is superseded by
+  the reconciliation at the top of this addendum: the door
+  now carries 22 entries; the gap is the 9 named there.
+
+### Buried-constant findings (new modules; WO-X01 scan method)
+
+- **v1-merch.js (Lane C) — FINDING.** Play tuning in named
+  head constants outside MERCH_ZONE_DIALS: INTERACT_RANGE
+  72 (trade proximity), SIDEWALK_OFFSET 16,
+  MAX_SALES_RECORDS 120; plus the render phase factor 0.73
+  in stall construction. Named, not anonymous — same class
+  as the WO-X01 systems/economy.js finding. Owner fixes.
+- **npc.js (Lane C) — MINOR.** Placement geometry in named
+  constants PLACEMENT_STEP_PX 16 and STREET_SIDE_PX 16;
+  candidates for NPC_SPAWN_DIALS. Everything else is
+  structural (1440 min/day, 24 h windows, midpoint 0.5,
+  midday-12 hour defaults).
+- **systems/economy.js — WO-X01 finding stands** (restated
+  so the open-findings list is complete in one place):
+  STALL_INTERACT_RADIUS 88, QUEUE_INITIAL_SIZE 3,
+  QUEUE_MAX_SIZE 5, SPAWN_MIN_SEC 4, SPAWN_MAX_SEC 8,
+  SPAWN_DAY_STEP_SEC 0.35, ORDER_BASE_PATIENCE_SEC 46,
+  ORDER_MIN_PATIENCE_SEC 20, day-scale floor 0.45,
+  patience-urgency threshold 8 s — all outside `Dials`.
+- **CLEAN** — no tuning literals outside their registries:
+  minigames.js, v1-corners.js, rag.js, depot.js, dawn.js,
+  npc-exchange.js (its cast line thresholds are authored
+  content — lines and their gates, like dialogue text),
+  systems/day.js (the 4000-day loop guard is a safety
+  bound), systems/sync.js, systems/notes.js,
+  systems/notes-grammar.js, systems/papers.js,
+  systems/haunting.js, systems/manuals.js, systems/bus.js,
+  systems/save.js, systems/adapter.js, systems/telemetry.js,
+  systems/walls.js, systems/cognition.js (midday-12 hour
+  default, structural).
+  HTTP status codes, cyrb53 hash constants, the basis-point
+  10000, and protocol lengths (64-byte Ed25519 signatures)
+  are structural throughout.
+- **ui.js (own file)** — the U-030 zone plate is fully
+  dialled (ZONE_UI_DIALS above). The file-head HUD geometry
+  constants (DEFAULT_WIDTH 960, PANEL_WIDTH 570, …) are the
+  pre-existing named-constant pattern from the jam baseline;
+  named, not anonymous, and not new in this audit.
+
+### Machine-readable snapshot (canonical JSON, live at capture)
+
+`tools/dial_sheet_test.mjs` re-derives every value below
+from the tree and compares; it also asserts the tree/sheet/
+door reconciliation stated above. Any registry added to the
+tree, added to the door, or retuned turns it red until this
+sheet is updated — the audit is re-runnable, not prose.
+
+```json
+{
+  "A11Y_DIALS": {"charWidthRatio":0.62,"layoutGapPx":14,"layoutRowGapPx":6,"panelMarginPx":16,"promptMaxLines":2,"textScale":1,"textScaleMax":1.6,"textScaleMin":0.8,"touchTargetMinPx":44},
+  "BOOKS_DIALS": {"maxLines":40},
+  "BUFF_DIALS": {"buffsPerDawn":3,"dripEveryNthPoint":3,"dripJitterBase":0.7,"dripJitterSpan":0.6,"dripMaxPx":42,"dripMinPx":2,"dripPxPerMm":1.2,"grievanceThreshold":3,"longevityRepCap":10,"longevityRepPerHour":0.25,"rosterBlankCards":1,"rosterDraws":3},
+  "BUS_TUNING": {"articulatedInset":5,"busHeight":24,"hitCooldown":1.25,"hitDamage":24,"labelSize":13,"laneGap":4,"nightEndHour":5,"nightStartHour":1,"offscreenMargin":160,"playerHalfHeight":8,"playerHalfWidth":6,"retrySeconds":1,"spawnGap":2,"spawnSeconds":{"hastings":{"max":10,"min":6},"main":{"max":20,"min":15},"pender":{"max":18,"min":12}},"verticalLabelSize":12,"wheelSize":5,"windowGap":5,"windowHeight":6,"windowInset":9,"windowWidth":12},
+  "COGNITION_DIALS": {"model":"skidz-local-deterministic-1","provider":"local-deterministic","timeoutMs":1500},
+  "CONFIG": {"AGGRO":{"moneyThreshold":500},"DAY":{"lengthSec":300,"startHour":7},"ECONOMY":{"downPrice":30,"productCap":100,"rockPrice":40,"sidePrice":20,"startCash":40,"startProduct":10,"weedPrice":100},"PLAYER":{"battery":100,"health":100,"sanity":100,"sleep":100,"speed":180},"TILE":32,"TRUST":{"burnFaction":-30,"burnGlobal":-10,"cleanSale":2,"kingCash":5000,"kingRep":100},"WORLD":{"blocks":14,"streets":3}},
+  "CREDITS_DIALS": {"creditsWalkMinutes":4,"dialRepostWindowMin":60,"walkMetersPerSec":1.389},
+  "DAWN_DIALS": {"settleHour":7},
+  "DAY_DIALS": {"dayStartHour":7},
+  "DEPOT_DIALS": {"containerRateCents":10,"rejectReviewFrac":0.2,"splitCustomerBp":6900,"splitDriverBp":2100},
+  "Dials": {"character":{"lockerSlots":4},"factions":{"actions":{"dealing":{"minus":{"amount":10,"faction":"LAW"},"plus":{"amount":10,"faction":"DEALERS"}},"inform":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"LAW"}},"outreach-work":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"OUTREACH"}},"security-shift":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"SECURITY"}}},"burn":{"factionDelta":-30,"repDelta":-10},"gates":{"audience:dealers":{"faction":"DEALERS","kind":"faction","min":50},"job:crew-work":{"faction":"DEALERS","kind":"faction","min":30},"job:dealing":{"kind":"tier","tier":"T2"},"spot:couch":{"faction":"OUTREACH","kind":"faction","min":30},"spot:squat":{"faction":"DEALERS","kind":"faction","min":10}},"lawBands":[{"aggroRadiusPx":0,"level":0,"min":20,"patrolSpeedScale":0.65,"suspicionFloor":0},{"aggroRadiusPx":150,"level":1,"min":-19,"patrolSpeedScale":0.8,"suspicionFloor":10},{"aggroRadiusPx":220,"level":2,"min":-49,"patrolSpeedScale":1,"suspicionFloor":35},{"aggroRadiusPx":300,"level":3,"min":-100,"patrolSpeedScale":1.15,"suspicionFloor":60}],"meterMax":100,"meterMin":-100,"priceBands":[{"min":50,"multiplier":0.9},{"min":20,"multiplier":1},{"min":-19,"multiplier":1.1},{"min":-100,"multiplier":1.25}]},"status":{"tiers":{"T1":{"cashHandled":250,"factionMin":null,"rep":25},"T2":{"cashHandled":1000,"factionMin":25,"rep":75},"T3":{"cashHandled":3000,"factionMin":50,"rep":200},"T4":{"cashHandled":10000,"factionMin":75,"rep":500}},"unlocks":{"T0":["errands","depot"],"T1":["trike-shifts","paper-routes"],"T2":["dealing","commissions","better-sleep-spots"],"T3":["faction-audiences","crew-jobs","box-priority"],"T4":["golden-ghost","paper-leads-box"]}}},
+  "ENCOUNTER_DIALS": {"dealItem":"phone","defaultWares":["soup","coffee"],"waresByKind":{"merch-blanket":["soup","coffee","collectible","spray_can"],"native-block":["soup","coffee"],"nw-corner":["coffee","soup","collectible"]}},
+  "INPUT_DIALS": {"joystickDeadzone":0.15,"touchTargetMinPx":44},
+  "JOBS_DIALS": {"arriveRadiusPx":4,"baseRejectFrac":0.06,"boardDwellSec":3,"collectDwellSec":5,"containerRateCents":10,"containersMaxPerStop":46,"containersMinPerStop":18,"countDwellSec":6,"depotCapacity":240,"errandBoardSize":4,"errandPayBaseCents":150,"errandPayPerMeterCents":0.5,"fareBaseCents":300,"farePerMeterCents":1.2,"faresPerShift":3,"pixelsPerMeter":8,"rejectReviewFrac":0.2,"splitCustomer":0.69,"splitDriver":0.21,"tipCollisionPenalty":0.34,"tipHitPenalty":0.5,"tipMaxFrac":0.3,"tipWeightClean":2,"tipWeightDirect":1,"tipWeightFast":1,"trikePxPerSec":200,"unlockTier":{"depot":"T0","errand":"T0","trike":"T1"},"walkPxPerSec":111},
+  "MERCH_ZONE_DIALS": {"buyDiscountLawHeavy":0.1,"buyDiscountLawPresent":0.05,"buyDiscountOutreachHeavy":0.05,"heatBuybackRefusalLevel":"heavy","sellBonusDealersHeavy":0.15,"sellBonusDealersPresent":0.05},
+  "NOTE_DIALS": {"maxParts":5,"maxRepPerNote":10,"ratingRep":1},
+  "NPC_EXCHANGE_DIALS": {"defaultTokenBudget":1200},
+  "NPC_ROUTINE_DIALS": {"cycleMinutes":30,"maxIdentitiesPerZone":4},
+  "NPC_SPAWN_DIALS": {"cast":{"benches":[{"base":3,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"carnegie":[{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[9,21],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[7,23],"type":"security"}],"merch-blanket":[{"base":3,"faction":"DEALERS","hours":[6,24],"type":"vendor"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"native-block":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":2,"faction":"OUTREACH","hours":[8,22],"type":"outreach"}],"nw-corner":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}]},"dealerMeterBonusAt":30,"dealerMeterPenaltyAt":-30,"heatDealerCutAt":2,"lawPatrolAt":2,"maxPerZone":12,"outreachMeterBonusAt":30},
+  "PRESS_DIALS": {"bodyMaxChars":4000,"flagshipMasthead":"THE CUTE CITY RAG","headingMax":120,"mastheadMax":80,"pageCap":8,"printBase":5,"printPerPage":2},
+  "REPLAY_DIALS": {"maxStoreSec":600,"tickHz":60,"windowSec":30},
+  "SKYTRAIN_TUNING": {"cooldownSeconds":0.75,"interactionRadius":56,"labelSize":10,"platformHeight":18,"platformWidth":58,"promptSize":11},
+  "SLEEP_DIALS": {"detectionPerHour":3.4,"detectionThreshold":1,"maxDigsPerNight":2,"nightHours":8,"rosterBlankCards":2,"rosterDraws":3,"roughTiers":["street","doorway"],"spotPhysics":{"couch":{"barrierMin":35,"concealment":0.8,"light":0.3,"noise":0.35},"doorway":{"barrierMin":3,"concealment":0.3,"light":0.7,"noise":0.6},"lockup":{"barrierMin":45,"concealment":0.85,"light":0.25,"noise":0.3},"shelter":{"barrierMin":20,"concealment":0.7,"light":0.5,"noise":0.4},"squat":{"barrierMin":8,"concealment":0.55,"light":0.4,"noise":0.5},"street":{"barrierMin":0,"concealment":0.05,"light":0.9,"noise":0.7}},"sweepBag":[{"count":1,"id":"sweep"},{"count":3,"id":"none"}],"sweepDetectionPerHour":3.2,"sweepRadiusPx":110,"sweepSpeedPxPerHour":420,"ticksPerHour":6,"weatherBag":[{"count":3,"id":"clear"},{"count":2,"id":"rain"},{"count":1,"id":"wind"},{"count":1,"id":"storm"}]},
+  "STAIN_DIALS": {"cinemaProgrammeLimit":5,"cinemaZone":"pigeon-park","deathTithe":0.1,"digMax":0.9,"digMin":0.1,"ghostAlphaClutch":0.6,"ghostAlphaDrip":0.6,"ghostAlphaFlat":0.6,"ghostAlphaGolden":0.85,"ghostAlphaPale":0.5,"ghostDripAlphaFactor":0.7,"ghostSampleMax":6,"ghostScaleYFlat":0.25,"lockerSlots":4,"zoneStainCap":50},
+  "SURVIVAL_DIALS": {"coldDamagePerGameHour":8,"coldGainPerMinAtFullRate":30,"coldStart":0,"coldWarmPerGameHour":12,"dayLengthSec":300,"eatRestore":35,"exhaustionDamagePerGameHour":4,"exhaustionDrainPerGameHour":5,"exhaustionSleepRestorePerGameHour":14,"exhaustionStart":0,"exposureDamageThreshold":70,"hazardBreakHour":7,"hazardDayFloor":0.08,"hazardPeak":1,"hazardPeakEndHour":4,"hazardPeakStartHour":3,"hazardRiseStartHour":22,"hungerDrainPerGameHour":5,"hungerSleepDrainFactor":0.5,"hungerStart":100,"serviceCloseHour":22,"serviceOpenHour":7,"starveDamagePerGameHour":6,"wetDryPerGameHour":10,"wetGainPerMinAtFullRate":30,"wetSleepRestoreFactor":0.4,"wetSleepThreshold":50,"wetStart":0},
+  "SYNC_DIALS": {"batchMax":50,"endpoint":"https://skidz-governor.cutecity.workers.dev","maxChainRetries":3},
+  "TRANSIT_CONFIG": {"baseUrl":"https://translink-repeater.cutecity.workers.dev","boardRadiusPx":56,"dwellS":4,"dwellSpeedMaxMps":0.5,"maxExtrapolateS":120,"originLat":49.2845,"originLon":-123.112,"pixelsPerMeter":8,"refreshMs":20000,"simDefaultHeadwayS":300,"simDefaultSpeedPxS":140,"staleAfterS":90},
+  "WALL_DIALS": {"buffsPerDawn":3,"coverPadPx":0,"longevityRepCap":10,"longevityRepPerHour":0.25,"maxPointsPerStroke":512,"maxStrokes":64},
+  "WEATHER_CONFIG": {"coldRateOffsetC":1,"coldRatePerDegree":0.1,"coldThresholdC":2,"lat":49.2815,"lon":-123.1,"nightEndHour":7,"nightStartHour":22,"offlineRain":0.35,"offlineWetRateFactor":0.5,"refreshMs":600000,"rushWindows":[[7,9],[16,18]],"timezone":"America/Vancouver","wetRatePerMm":0.25,"wetRateRainingBump":0.1},
+  "ZONE_STATUS_DIALS": {"basePresence":{"benches":{"DEALERS":3,"LAW":1,"OUTREACH":0,"SECURITY":0},"carnegie":{"DEALERS":0,"LAW":0,"OUTREACH":2,"SECURITY":1},"merch-blanket":{"DEALERS":2,"LAW":1,"OUTREACH":0,"SECURITY":0},"native-block":{"DEALERS":0,"LAW":0,"OUTREACH":2,"SECURITY":0},"nw-corner":{"DEALERS":1,"LAW":1,"OUTREACH":0,"SECURITY":1}},"heavyAt":3,"lightAt":1,"meterHigh":30,"meterLow":-30,"occupantCap":3,"presentAt":2},
+  "ZONE_UI_DIALS": {"namePx":12,"padPx":10,"rowGapPx":4,"tagPx":10}
+}
+```
+
+---
+
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in
 receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
 in receipts/WO-X04-laneA.md; the Wave 5 addendum (A11Y
 layout dials + PERF_DIALS) is receipted in
-receipts/DIAL-SHEET-ADDENDUM-laneA.md. G4 manual section:
-this sheet is the dial chapter of the manual; fold into
-docs/manual/SKIDZ-MANUAL.md at integration.*
+receipts/DIAL-SHEET-ADDENDUM-laneA.md; Addendum v2 (the
+16 registries above, drift corrections, the 9-registry
+door gap) is receipted in receipts/DIALS2-laneA.md. G4
+manual section: this sheet is the dial chapter of the
+manual; fold into docs/manual/SKIDZ-MANUAL.md at
+integration.*

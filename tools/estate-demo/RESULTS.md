@@ -1,6 +1,6 @@
 # Estate Demo — RESULTS
 
-Run: 2026-11-23T02:53:33Z (script: `tools/estate-demo/estate_demo.py`)
+Run: 2026-11-23T03:13:44Z (script: `estate-demo`, Rust port of `tools/estate-demo/estate_demo.py`)
 Overall: **ALL 3 STEPS PASSED**
 
 ## 1. proof-ledger wsign sign + verify (game content file) — PASS
@@ -19,7 +19,7 @@ Overall: **ALL 3 STEPS PASSED**
 - hash re-validated from disk: True
 - author_key_id: d452a6b7bdefd1ac
 - version_vector: {"lucidota": 1, "skidzontheblock-press": 1} (well-formed: True)
-- timestamp: 2026-11-23T02:53:31Z (parses: True)
+- timestamp: 2026-11-23T03:13:43Z (parses: True)
 - wsign over envelope: sign rc=0, verify rc=0 -> True
 
 ## 3. ai-router chat completion (one-line NPC barker line) — PASS
@@ -27,7 +27,7 @@ Overall: **ALL 3 STEPS PASSED**
 - requested model: nim/google/gemma-4-31b-it
 - model actually returned: ministral-8b-2512
 - router rc=0, HTTP 200
-- barker line: "*"Yo, this ‘bike’ ain’t broke—just *creatively* assembled! Ten bucks, or I toss it in the gutter!"*"
-- raw response: tools/estate-demo/router-response-raw.txt (528 chars)
+- barker line: "*"Yo, this ‘98 Schwinn’s got more character than my ex—but hey, it *does* still spin! Fifty bucks, or I’ll sell ya my *soul*!"*"
+- raw response: tools/estate-demo/router-response-raw.txt (557 chars)
 
 Artifacts: `sample-issue-envelope.json` (+ `.sig`), `router-request.json`, `router-response-raw.txt`, this file. The chunk-1.md signature from step 1 lives in the proof-ledger manifest with its `.sig` sidecar beside the file.

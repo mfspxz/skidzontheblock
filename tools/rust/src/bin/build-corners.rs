@@ -366,7 +366,7 @@ fn main() {
     // Python: json.dump(out, f, sort_keys=True, indent=1) —
     // one-space indent, ": " after keys, no trailing newline.
     let mut buf: Vec<u8> = Vec::new();
-    let formatter = serde_json::PrettyFormatter::with_indent(b" ");
+    let formatter = serde_json::ser::PrettyFormatter::with_indent(b" ");
     let mut ser = serde_json::Serializer::with_formatter(&mut buf, formatter);
     serde::Serialize::serialize(&Value::Object(out), &mut ser).expect("serialize corners");
     fs::write("data/corners.json", &buf).expect("write data/corners.json");

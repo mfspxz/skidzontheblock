@@ -141,3 +141,11 @@ U-002 lands and the tree is worth mirroring.
 - RAG IN-GAME DONE 2026-11-23: client/js/rag.js renders
   issue #1 into the #menu overlay; R reads/closes;
   labelled fallback when the issue file can't load.
+
+- RUST PORTS VERIFIED 2026-11-23: all 6 tools live in
+  tools/rust/ (skidz-tools). Byte-identical: compile-world,
+  build-corners, build-dtes-places. Validator PASS.
+  nim-package + estate-demo (Rust) PASS. Python retired to
+  tools/python-legacy/ (provenance only). One owner fix on
+  the way: serde_json::ser::PrettyFormatter path in
+  build-corners.

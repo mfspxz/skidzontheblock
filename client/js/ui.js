@@ -7,6 +7,20 @@ import { PALETTE } from './juice.js';
 import { zoneAt, deriveStandingStatus } from './v1-corners.js';
 import { FACTION_IDS } from './systems/governor.js';
 import { DIALOGUE_ATTRIBUTION } from './systems/dialogue.js';
+// Closure Lane F (the front door): the shell's own wiring —
+// sound prefs, the creation screen's picks, the runner's
+// worn fold, the manuals shelf, and the account's recovery
+// surface. None of these import ui.js back (credits.js does,
+// which is why the credits wall arrives via a setter below).
+import { AudioSFX } from './audio.js';
+import { getSelectionView } from './select.js';
+import { drawFigurePreview } from './systems/appearance.js';
+import { sections as manualSections, section as manualSection } from './systems/manuals.js';
+import {
+  loadIdentity, encodeRecoveryCode, decodeRecoveryCode, importIdentity,
+} from './systems/sync.js';
+import { defaultStorage } from './replay.js';
+import { saveSlot, loadSlot } from './systems/save.js';
 
 const DEFAULT_WIDTH = 960;
 const DEFAULT_HEIGHT = 540;
@@ -29,6 +43,11 @@ const FONT_FAMILY = 'monospace';
 
 // DIALOGUE: hud.cash
 const CASH_LABEL = 'CASH';
+// DIALOGUE: hud.purse — the OTHER money (Closure Lane F,
+// Unit 5): the jam's CASH is what's in your hand tonight;
+// the PURSE is the governor's book — what the account holds.
+// Two purses, two labels, no more pretending they're one.
+const PURSE_LABEL = 'PURSE';
 // DIALOGUE: hud.product
 const PRODUCT_LABEL = 'PRODUCT';
 // DIALOGUE: hud.health
@@ -51,10 +70,14 @@ const DOWN_REP_LABEL = 'DOWN';
 const SIDE_REP_LABEL = 'SIDE';
 // DIALOGUE: hud.zoneUnknown
 const UNKNOWN_ZONE = 'THE BLOCK';
-// DIALOGUE: prompt.default
-const DEFAULT_PROMPT = 'WASD move · E interact · Space action · Shift sprint · J journal · Esc pause';
-// DIALOGUE: menu.title
-const GAME_TITLE = 'EAST VAN: CASH MONEY & CHAOS';
+// DIALOGUE: prompt.default — J is JOBS (the loop's binding:
+// it cycles the job board). It was labelled 'journal' while
+// the journal rode the same key's other life; one binding,
+// labelled true (Closure Lane F, Unit 5).
+const DEFAULT_PROMPT = 'WASD move · E interact · Space action · Shift sprint · J jobs · Esc pause · M sound';
+// DIALOGUE: menu.title — the game's real name (the audit's
+// §1.1: the shell sold a different game than the one inside).
+const GAME_TITLE = 'SKIDZ ON THE BLOCK';
 // DIALOGUE: menu.subtitle
 const GAME_SUBTITLE = 'The dirty side of the SkyTrain. Everybody owes somebody $40.';
 // DIALOGUE: menu.start
@@ -167,6 +190,155 @@ export const DIALOGUE_UI_DIALS = {
 
 // DIALOGUE: dialogue.offlineTag
 const OFFLINE_TAG = 'OFFLINE — LOCAL WORDS';
+
+// --- the front door (Closure Lane F) ------------------------------
+// The shell strings the audit found missing or lying: the
+// account told to the player's face, the death and win
+// screens' standing text, the pause surface's rows.
+// DIALOGUE: menu.accountNotice1
+const ACCOUNT_NOTICE_1 = 'You have an account on this block. It lives in this browser, under a key only this device holds.';
+// DIALOGUE: menu.accountNotice2
+const ACCOUNT_NOTICE_2 = 'Its key page — the recovery code — waits in the pause menu (Esc), under ACCOUNT. Copy it somewhere safe, or a cleared browser ends the life.';
+// DIALOGUE: menu.restoreLine
+const RESTORE_LINE = '4 · HAVE A CODE? RESTORE YOUR ACCOUNT';
+// DIALOGUE: menu.pauseHint
+const PAUSE_HINT = 'Esc pauses: your account code, the field manuals, and the credits wall live there.';
+// DIALOGUE: menu.deadTitle
+const DEAD_TITLE = 'YOU DIED';
+// DIALOGUE: menu.winTitle
+const WIN_TITLE = 'THE BLOCK IS YOURS';
+// DIALOGUE: menu.respawn
+const RESPAWN_LINE = 'Press ACTION — the block gives you another body. It keeps the rest.';
+// What took you, per cause (Lane C owns the cause vocabulary
+// in stain.js — closed set: bus, cold, starved, exhaustion,
+// dug, rival, od, traffic, puddle, dead. The epitaphs live
+// here, where the screen does; an unmapped cause falls back
+// to the standing line, never to silence).
+const DEATH_CAUSE_LINES = {
+  bus: 'The bus did not stop. It never stops.',
+  cold: 'The rain got in and the heat got out.',
+  starved: 'An empty stomach makes poor decisions.',
+  exhaustion: 'You ran until there was nothing left to run on.',
+  dug: 'Dug. Whatever it was cut with, it was not mercy.',
+  rival: 'A rival crew sends its regards.',
+  od: 'The bag was lying. It is always the quiet ones.',
+  traffic: 'The street collects its tolls in person.',
+  puddle: 'Face down in two inches of Main Street.',
+  dead: 'The block took you. It does not say why.',
+};
+
+// --- night lighting (U-088, Closure Lane F Unit 3) ----------------
+// Spec §9.4's lighting model, as dials: the dark is a function
+// of the game clock (it is dark when it is dark — the same
+// hour the HUD prints and the sleep gate reads), laid down as
+// ONE overlay pass after the world draws: a darkness fill,
+// warm light inside the buildings in view, streetlight pools
+// pooled along the lit streets' centrelines, and one pool on
+// the player. No per-entity lights — the map-culling
+// precedent: sample the street grid inside the camera view,
+// cap the count, one composite mode, done.
+export const LIGHTING_DIALS = {
+  dayAlpha: 0,          // dial: overlay darkness at full day
+  nightAlpha: 0.74,     // dial: overlay darkness at deep night
+  duskStartHour: 16.5,  // dial: the dark starts falling
+  nightStartHour: 19.5, // dial: fully night by here
+  nightEndHour: 5,      // dial: the dark starts lifting
+  dawnEndHour: 7.5,     // dial: fully day by here
+  lampSpacingPx: 170,   // dial: streetlight spacing along a street centreline
+  lampRadiusPx: 64,     // dial: one pool's radius
+  lampAlpha: 0.5,       // dial: one pool's peak warmth (additive)
+  lampWarmth: '255, 196, 110', // dial: streetlight colour (r, g, b)
+  maxLamps: 64,         // dial: hard cap on pools per frame (perf)
+  interiorAlpha: 0.1,   // dial: warm fill inside buildings in view at full dark
+  playerRadiusPx: 46,   // dial: the pool the player carries
+  playerAlpha: 0.32,    // dial: the player pool's peak warmth (additive)
+};
+
+// The darkness over the block at an hour: flat day, a dusk
+// ramp down, flat deep night, a dawn ramp back. Pure — the
+// headless proof drives it directly.
+export function darknessAt(hour, dials = LIGHTING_DIALS) {
+  const h = ((finite(hour, 12) % 24) + 24) % 24;
+  if (h >= dials.nightStartHour || h < dials.nightEndHour) return dials.nightAlpha;
+  if (h >= dials.duskStartHour) {
+    const t = (h - dials.duskStartHour) / (dials.nightStartHour - dials.duskStartHour);
+    return dials.dayAlpha + (dials.nightAlpha - dials.dayAlpha) * t;
+  }
+  if (h >= dials.nightEndHour && h < dials.dawnEndHour) {
+    const t = (h - dials.nightEndHour) / (dials.dawnEndHour - dials.nightEndHour);
+    return dials.nightAlpha + (dials.dayAlpha - dials.nightAlpha) * t;
+  }
+  return dials.dayAlpha;
+}
+
+// One warm pool, additive. Returns false when the ctx cannot
+// make gradients (bare stubs) — the dark still falls.
+function drawLightPool(ctx, sx, sy, radius, alpha, warmth) {
+  if (typeof ctx.createRadialGradient !== 'function') return false;
+  const gradient = ctx.createRadialGradient(sx, sy, 0, sx, sy, radius);
+  gradient.addColorStop(0, `rgba(${warmth}, ${alpha})`);
+  gradient.addColorStop(1, `rgba(${warmth}, 0)`);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(sx - radius, sy - radius, radius * 2, radius * 2);
+  return true;
+}
+
+// The overlay pass. Scene: { hour, camera, width, height,
+// streets, crossStreets, buildings, player }. Returns
+// { alpha, lamps } — the proof reads the lamps count and the
+// recorded paint; the host reads nothing (fire and forget).
+export function drawLightingOverlay(ctx, scene = {}, dials = LIGHTING_DIALS) {
+  if (!ctx) return { alpha: 0, lamps: 0 };
+  const alpha = darknessAt(scene.hour, dials);
+  if (alpha <= 0.001) return { alpha, lamps: 0 };
+  const camera = scene.camera || { x: 0, y: 0 };
+  const width = finite(scene.width, finite(ctx.canvas?.width, DEFAULT_WIDTH));
+  const height = finite(scene.height, finite(ctx.canvas?.height, DEFAULT_HEIGHT));
+  const viewL = camera.x - dials.lampRadiusPx;
+  const viewT = camera.y - dials.lampRadiusPx;
+  const viewR = camera.x + width + dials.lampRadiusPx;
+  const viewB = camera.y + height + dials.lampRadiusPx;
+  ctx.save();
+  ctx.fillStyle = `rgba(5, 6, 18, ${alpha})`;
+  ctx.fillRect(0, 0, width, height);
+  // Interiors lit: the buildings in view hold their warmth
+  // against the dark (a flat warm fill inside each bounds —
+  // the overlay stays one pass, no windows are modelled).
+  ctx.fillStyle = `rgba(255, 190, 105, ${dials.interiorAlpha * (alpha / dials.nightAlpha || 0)})`;
+  for (const building of scene.buildings || []) {
+    const b = building.bounds || building;
+    if (!b || b.x + b.width < viewL || b.x > viewR || b.y + b.height < viewT || b.y > viewB) continue;
+    ctx.fillRect(b.x - camera.x, b.y - camera.y, b.width, b.height);
+  }
+  // Streetlight pools along the lit streets, capped.
+  ctx.globalCompositeOperation = 'lighter';
+  let lamps = 0;
+  const streets = [...(scene.streets || []), ...(scene.crossStreets || [])];
+  for (const street of streets) {
+    if (lamps >= dials.maxLamps) break;
+    if (!street || street.x + street.width < viewL || street.x > viewR
+      || street.y + street.height < viewT || street.y > viewB) continue;
+    const horizontal = street.width >= street.height;
+    const from = horizontal ? Math.max(street.x, viewL) : Math.max(street.y, viewT);
+    const to = horizontal ? Math.min(street.x + street.width, viewR) : Math.min(street.y + street.height, viewB);
+    for (let at = from + dials.lampSpacingPx / 2; at < to && lamps < dials.maxLamps; at += dials.lampSpacingPx) {
+      const wx = horizontal ? at : street.x + street.width / 2;
+      const wy = horizontal ? street.y + street.height / 2 : at;
+      if (drawLightPool(ctx, wx - camera.x, wy - camera.y, dials.lampRadiusPx, dials.lampAlpha, dials.lampWarmth)) {
+        lamps += 1;
+      }
+    }
+  }
+  // The player's own pool — you are never fully in the dark
+  // you walk through.
+  const player = scene.player;
+  if (player && Number.isFinite(player.x) && Number.isFinite(player.y)) {
+    drawLightPool(ctx, player.x - camera.x, player.y - camera.y,
+      dials.playerRadiusPx, dials.playerAlpha, dials.lampWarmth);
+  }
+  ctx.restore();
+  return { alpha, lamps };
+}
 
 const a11y = { ...A11Y_DIALS };
 
@@ -287,6 +459,143 @@ let lastHUD = null;
 // tooling read this to prove nothing overflows at any scale.
 let layoutBoxes = [];
 let lastHudHeight = HUD_HEIGHT;
+
+// --- shell state (Closure Lane F) ---------------------------------
+// The front door's own memory: whether the account has been
+// told to the player's face, the pause surface's cursor, the
+// manuals shelf's place, the credits wall's scroll. Prefs
+// ride the save.js envelope like everything else on this
+// device (SHELL_PREFS_KEY) — text scale included, so the
+// a11y dial survives a reload next to the account it serves.
+const SHELL_PREFS_KEY = 'skidz.shell.v1';
+let shellPrefs = { accountTold: false };
+let pauseCursor = 0;
+let manualCursor = 0;
+let manualOpenId = null;
+let manualScroll = 0;
+let manualLinesCache = null;
+let creditsScroll = 0;
+let creditsEntries = [];
+let shellHandlers = {};
+let menuPrevSignX = 0;
+let menuPrevSignY = 0;
+let accountPanelWired = false;
+
+function shellStorage() {
+  try { return defaultStorage(); } catch { return null; }
+}
+
+function persistShellPrefs() {
+  const storage = shellStorage();
+  if (!storage) return;
+  try {
+    saveSlot(storage, SHELL_PREFS_KEY, { ...shellPrefs, textScale: getTextScale() });
+  } catch { /* session-only prefs: the shell still works */ }
+}
+
+function loadShellPrefs() {
+  const storage = shellStorage();
+  if (!storage) return;
+  try {
+    const loaded = loadSlot(storage, SHELL_PREFS_KEY);
+    const data = loaded && loaded.data && typeof loaded.data === 'object' ? loaded.data : null;
+    if (!data) return;
+    shellPrefs = { accountTold: data.accountTold === true };
+    if (Number.isFinite(data.textScale)) setTextScale(data.textScale);
+  } catch { /* unreadable prefs are no prefs */ }
+}
+loadShellPrefs();
+
+/** Host wiring for the shell (main.js): onResume (the pause
+ * surface's RESUME row — unpausing is the host's state),
+ * isPaused (so surfaces opened FROM pause return to it). */
+export function setShellHandlers(handlers = {}) {
+  shellHandlers = { ...shellHandlers, ...handlers };
+  return shellHandlers;
+}
+
+/** The credits wall's entries, set by the host (credits.js
+ * imports THIS module for its dials, so the wall's data
+ * travels by setter, never by import — no cycle). Each entry
+ * is an array of display lines (credits.panelText's shape). */
+export function setCreditsEntries(entries) {
+  creditsEntries = Array.isArray(entries) ? entries : [];
+  return creditsEntries.length;
+}
+
+function accountIdLine() {
+  try {
+    const identity = loadIdentity(shellStorage());
+    return identity ? identity.accountId : null;
+  } catch { return null; }
+}
+
+// --- the account panel (DOM, in index.html) -----------------------
+// The recovery code is no use as canvas pixels — the player
+// has to be able to COPY it. The panel is a DOM surface the
+// shell fills and wires: the code in a readonly field with a
+// copy button, and the restore path (paste a code, get your
+// life back) beside it. In-world voice, honest stakes.
+export function openAccountPanel() {
+  if (typeof document === 'undefined' || !document.getElementById) return false;
+  const panel = document.getElementById('account-panel');
+  if (!panel) return false;
+  const storage = shellStorage();
+  const identity = storage ? loadIdentity(storage) : null;
+  const codeField = document.getElementById('account-code');
+  if (codeField) codeField.value = identity ? encodeRecoveryCode(identity) : '';
+  const idLine = document.getElementById('account-id');
+  if (idLine) {
+    idLine.textContent = identity
+      ? `Account ${identity.accountId} — the governor's book has your name in it.`
+      : 'No account on this device yet. Step onto the block and one is made for you.';
+  }
+  const status = document.getElementById('account-status');
+  if (status) status.textContent = '';
+  if (!accountPanelWired) {
+    accountPanelWired = true;
+    const say = (text) => { if (status) status.textContent = text; };
+    document.getElementById('account-copy')?.addEventListener('click', async () => {
+      const code = codeField ? codeField.value : '';
+      if (!code) { say('There is no code to copy — no account lives on this device yet.'); return; }
+      try {
+        await navigator.clipboard.writeText(code);
+        say('Copied. That code IS the account — whoever holds it, holds the life. Keep it like a key.');
+      } catch {
+        if (codeField && typeof codeField.select === 'function') codeField.select();
+        say('The browser refused the copy. The code is selected — copy it by hand.');
+      }
+    });
+    document.getElementById('account-close')?.addEventListener('click', () => {
+      panel.hidden = true;
+    });
+    document.getElementById('account-restore-btn')?.addEventListener('click', () => {
+      const field = document.getElementById('account-restore');
+      const decoded = decodeRecoveryCode(field ? field.value : '');
+      if (!decoded.ok) {
+        say('That is not a recovery code. The block does not know it, and neither do I.');
+        return;
+      }
+      const imported = importIdentity(shellStorage(), decoded.record);
+      if (!imported.ok) {
+        say('That code is broken — the key inside does not bind. Nothing was restored.');
+        return;
+      }
+      say(`Restored: ${imported.identity.accountId}. The block reloads — your life picks up where it was.`);
+      setTimeout(() => { try { location.reload(); } catch { /* headless */ } }, 600);
+    });
+  }
+  panel.hidden = false;
+  return true;
+}
+
+export function closeAccountPanel() {
+  if (typeof document === 'undefined' || !document.getElementById) return false;
+  const panel = document.getElementById('account-panel');
+  if (!panel) return false;
+  panel.hidden = true;
+  return true;
+}
 
 export function getLayoutBoxes() {
   return layoutBoxes.map((b) => ({ ...b }));
@@ -419,8 +728,16 @@ function drawHUD(ctx, state, width) {
       drawStat(ctx, label, value, x, top + px10, barWidth);
     },
   });
+  // The second purse (Closure Lane F, Unit 5): the governor's
+  // book rides the state as character.cash (cents). When the
+  // host state carries it, the HUD shows it next to the jam
+  // cash — labelled, so nobody mistakes the book for the hand.
+  const purseCents = finite(state.character?.cash, NaN);
   const items = [
     textItem('cash', `${CASH_LABEL} $${Math.floor(hud.cash)}`, 13, true, COLORS.cash),
+    ...(Number.isFinite(purseCents)
+      ? [textItem('purse', `${PURSE_LABEL} ${Math.floor(purseCents)}¢`, 13, true, COLORS.good)]
+      : []),
     textItem('product', `${PRODUCT_LABEL} ${Math.floor(hud.product)}/${CONFIG.ECONOMY.productCap}`, 13, true, COLORS.product),
     textItem('clock', `${DAY_LABEL} ${hud.day}  ${hud.clock}`, 13, true, COLORS.text),
     textItem('globalRep', `${GLOBAL_REP_LABEL} ${Math.floor(hud.globalRep)}`, 13, true, COLORS.good),
@@ -900,34 +1217,255 @@ function registerMenuAction(ctx, text, cx, baselineY, px, panelW) {
   });
 }
 
+function pauseRowText(row) {
+  switch (row) {
+    case 'resume': return 'RESUME';
+    case 'sound': return `SOUND: ${AudioSFX.status().muted ? 'OFF' : 'ON'}`;
+    case 'volume': {
+      const v = Math.round(AudioSFX.getVolume() * 10);
+      return `VOLUME ${'█'.repeat(v)}${'░'.repeat(10 - v)} ${Math.round(AudioSFX.getVolume() * 100)}%`;
+    }
+    case 'text': return `TEXT SIZE: ${getTextScale().toFixed(2)}×  ◀ ▶`;
+    case 'account': return 'ACCOUNT + RECOVERY CODE';
+    case 'manuals': return 'FIELD MANUALS';
+    case 'credits': return 'CREDITS WALL';
+    case 'journal': return 'STREET JOURNAL';
+    default: return row;
+  }
+}
+
+// One manual's readable lines: the Root layers first (where
+// the record carries them), then the verbatim body, wrapped
+// to the panel. Cached per record + text scale.
+function manualLines(ctx, record, panelW) {
+  const key = `${record.id}@${getTextScale()}`;
+  if (manualLinesCache && manualLinesCache.key === key) return manualLinesCache.lines;
+  const blocks = [];
+  if (record.how) blocks.push(`HOW — ${record.how}`);
+  if (record.why) blocks.push(`WHY — ${record.why}`);
+  if (record.eli25) blocks.push(`ELI25 — ${record.eli25}`);
+  if (record.body) blocks.push(record.body);
+  const lines = [];
+  for (const block of blocks) {
+    for (const rawLine of String(block).split('\n')) {
+      if (!rawLine.trim()) { lines.push(''); continue; }
+      lines.push(...wrapText(ctx, rawLine, 11, false, panelW - 48, 40).lines);
+    }
+    lines.push('');
+  }
+  manualLinesCache = { key, lines };
+  return lines;
+}
+
 function drawMenu(ctx, state, width, height) {
   if (!activeMenu) return;
+  if (activeMenu !== 'select') {
+    for (const id of ['select-name-prev', 'select-name-next', 'select-look-prev', 'select-look-next']) {
+      unregisterHitTarget(id);
+    }
+  }
+  if (activeMenu !== 'menu') unregisterHitTarget('menu-restore');
   if (activeMenu === 'menu') {
     const panel = drawPanel(ctx, width, height, GAME_TITLE);
-    drawMenuLine(ctx, 'menu-subtitle', GAME_SUBTITLE, width / 2, panel.y + 115, panel.w, 13, false, COLORS.muted);
-    drawMenuLine(ctx, 'menu-start', START_PROMPT, width / 2, panel.y + 230, panel.w, 15, true, COLORS.cash);
-    registerMenuAction(ctx, START_PROMPT, width / 2, panel.y + 230, 15, panel.w);
+    drawMenuLine(ctx, 'menu-subtitle', GAME_SUBTITLE, width / 2, panel.y + 100, panel.w, 13, false, COLORS.muted);
+    // Told once, at first boot, in the open (Unit 1): an
+    // account exists, it lives and dies with this browser,
+    // and its key page has a home. After the telling, the
+    // line retires to the standing hint.
+    if (!shellPrefs.accountTold) {
+      let y = drawMenuLine(ctx, 'menu-account-1', ACCOUNT_NOTICE_1, width / 2, panel.y + 128, panel.w, 12, false, COLORS.text);
+      y = drawMenuLine(ctx, 'menu-account-2', ACCOUNT_NOTICE_2, width / 2, y + 4, panel.w, 12, false, COLORS.warn);
+      void y;
+    } else {
+      drawMenuLine(ctx, 'menu-pause-hint', PAUSE_HINT, width / 2, panel.y + 132, panel.w, 12, false, COLORS.muted);
+    }
+    drawMenuLine(ctx, 'menu-start', START_PROMPT, width / 2, panel.y + 228, panel.w, 15, true, COLORS.cash);
+    registerMenuAction(ctx, START_PROMPT, width / 2, panel.y + 228, 15, panel.w);
+    // The fresh-boot restore path (Unit 1): key 4, or the
+    // line itself as a canvas hit target — the same press.
+    drawMenuLine(ctx, 'menu-restore', RESTORE_LINE, width / 2, panel.y + 262, panel.w, 12, true, COLORS.good);
+    registerHitTarget({
+      id: 'menu-restore', action: 'choice4',
+      x: width / 2 - estTextWidth(RESTORE_LINE, 12) / 2, y: panel.y + 262 - scaledFontPx(12),
+      width: estTextWidth(RESTORE_LINE, 12), height: scaledFontPx(12) + 6,
+      bounds: { width, height },
+    });
     return;
   }
   if (activeMenu === 'select') {
     const panel = drawPanel(ctx, width, height, SELECT_TITLE);
-    drawMenuLine(ctx, 'select-body', SELECT_BODY, width / 2, panel.y + 115, panel.w, 13, false, COLORS.muted);
-    drawMenuLine(ctx, 'select-action', SELECT_ACTION, width / 2, panel.y + 230, panel.w, 15, true, COLORS.cash);
-    registerMenuAction(ctx, SELECT_ACTION, width / 2, panel.y + 230, 15, panel.w);
+    const view = getSelectionView();
+    drawMenuLine(ctx, 'select-body', SELECT_BODY, width / 2, panel.y + 84, panel.w, 13, false, COLORS.muted);
+    drawMenuLine(ctx, 'select-name-label', 'YOUR NAME ON THE BLOCK', width / 2, panel.y + 112, panel.w, 11, true, COLORS.muted);
+    const nameRow = `◀  ${view.name.toUpperCase()}  ▶`;
+    drawMenuLine(ctx, 'select-name', nameRow, width / 2, panel.y + 136, panel.w, 16, true,
+      view.cursor === 0 ? COLORS.cash : COLORS.text);
+    registerHitTarget({
+      id: 'select-name-prev', action: 'choice1',
+      x: width / 2 - 170, y: panel.y + 136 - scaledFontPx(16), width: 80, height: scaledFontPx(16) + 8,
+      bounds: { width, height },
+    });
+    registerHitTarget({
+      id: 'select-name-next', action: 'choice2',
+      x: width / 2 + 90, y: panel.y + 136 - scaledFontPx(16), width: 80, height: scaledFontPx(16) + 8,
+      bounds: { width, height },
+    });
+    drawMenuLine(ctx, 'select-look-label', 'YOUR LOOK', width / 2, panel.y + 166, panel.w, 11, true, COLORS.muted);
+    const lookRow = `◀  ${view.look.label}  ▶`;
+    drawMenuLine(ctx, 'select-look', lookRow, width / 2, panel.y + 190, panel.w, 16, true,
+      view.cursor === 1 ? COLORS.cash : COLORS.text);
+    registerHitTarget({
+      id: 'select-look-prev', action: 'choice3',
+      x: width / 2 - 170, y: panel.y + 190 - scaledFontPx(16), width: 80, height: scaledFontPx(16) + 8,
+      bounds: { width, height },
+    });
+    registerHitTarget({
+      id: 'select-look-next', action: 'choice4',
+      x: width / 2 + 90, y: panel.y + 190 - scaledFontPx(16), width: 80, height: scaledFontPx(16) + 8,
+      bounds: { width, height },
+    });
+    // The pick, standing there: what you choose is what walks.
+    drawFigurePreview(ctx, width / 2, panel.y + 246, view.look, 2);
+    const worn = [view.cosmetics.outfit?.name, view.cosmetics.title?.name, view.cosmetics.companion?.name]
+      .filter(Boolean);
+    if (worn.length) {
+      drawMenuLine(ctx, 'select-worn', `Wearing: ${worn.join(' · ')}`, width / 2, panel.y + 282, panel.w, 11, false, COLORS.muted);
+    }
+    drawMenuLine(ctx, 'select-action', SELECT_ACTION, width / 2, panel.y + panel.h - 30, panel.w, 15, true, COLORS.cash);
+    registerMenuAction(ctx, SELECT_ACTION, width / 2, panel.y + panel.h - 30, 15, panel.w);
     return;
   }
   if (activeMenu === 'pause') {
     const panel = drawPanel(ctx, width, height, 'PAUSED — EVEN THE PIGEONS ARE WAITING');
-    drawMenuLine(ctx, 'pause-keys', 'Esc resume · M sound · J journal', width / 2, panel.y + 145, panel.w, 15, true, COLORS.cash);
-    drawMenuLine(ctx, 'pause-note', 'Your poor decisions will be preserved exactly as you left them.', width / 2, panel.y + 185, panel.w, 13, false, COLORS.muted);
+    const rowH = scaledFontPx(13) + 7;
+    PAUSE_ROWS.forEach((row, i) => {
+      const selected = i === pauseCursor;
+      const text = `${selected ? '▶ ' : '  '}${pauseRowText(row)}`;
+      drawMenuLine(ctx, `pause-row-${row}`, text, width / 2, panel.y + 84 + i * rowH, panel.w, 13,
+        selected, selected ? COLORS.cash : COLORS.text);
+    });
+    // The standing account line (Unit 1): the pause surface
+    // always says whose life this is and where its key lives.
+    const account = accountIdLine();
+    drawMenuLine(ctx, 'pause-account', account
+      ? `Account ${account} — its key page is the ACCOUNT row above.`
+      : 'No account read on this device yet.', width / 2, panel.y + panel.h - 46, panel.w, 11, false, COLORS.muted);
+    drawMenuLine(ctx, 'pause-note', 'Your poor decisions will be preserved exactly as you left them.', width / 2, panel.y + panel.h - 24, panel.w, 12, false, COLORS.muted);
+    return;
+  }
+  if (activeMenu === 'dead') {
+    // Your own death, itemised (Unit 2): what took you (Lane
+    // C's cause, plumbed through the stain the loop wrote),
+    // what you lost, where the stain waits, how you come back.
+    const panel = drawPanel(ctx, width, height, DEAD_TITLE);
+    const stain = state.lastStain || null;
+    const causeLine = DEATH_CAUSE_LINES[stain?.cause] || DEATH_CAUSE_LINES.dead;
+    let y = drawMenuLine(ctx, 'dead-cause', causeLine, width / 2, panel.y + 104, panel.w, 15, true, COLORS.warn);
+    const status = state.status || {};
+    y = drawMenuLine(ctx, 'dead-kept', `The book keeps your standing: REP ${finite(status.rep, 0)} · ${status.tier || 'T0'}. Rep is not buried with the body.`,
+      width / 2, y + 14, panel.w, 13, false, COLORS.text);
+    const lockerCount = Array.isArray(state.character?.locker) ? state.character.locker.length : 0;
+    y = drawMenuLine(ctx, 'dead-locker', lockerCount
+      ? `The locker keeps its ${lockerCount} item${lockerCount === 1 ? '' : 's'}. The hand comes back empty.`
+      : 'The hand comes back empty. It left empty too.', width / 2, y + 8, panel.w, 13, false, COLORS.text);
+    if (stain && Number.isFinite(stain.x) && Number.isFinite(stain.y)) {
+      y = drawMenuLine(ctx, 'dead-stain', `Your stain waits at (${Math.round(stain.x)}, ${Math.round(stain.y)}) — go and meet yourself.`,
+        width / 2, y + 8, panel.w, 13, false, COLORS.muted);
+    }
+    void y;
+    drawMenuLine(ctx, 'dead-respawn', RESPAWN_LINE, width / 2, panel.y + panel.h - 32, panel.w, 15, true, COLORS.cash);
+    registerMenuAction(ctx, RESPAWN_LINE, width / 2, panel.y + panel.h - 32, 15, panel.w);
+    return;
+  }
+  if (activeMenu === 'win') {
+    // The ladder, topped (Unit 2): T4 with nowhere left to
+    // climb (status.next is null only at the top).
+    const panel = drawPanel(ctx, width, height, WIN_TITLE);
+    const status = state.status || {};
+    const name = String(state.character?.name || 'RUNNER').toUpperCase();
+    let y = drawMenuLine(ctx, 'win-name', `${name} · TIER 4 · REP ${finite(status.rep, 0)}`, width / 2, panel.y + 104, panel.w, 15, true, COLORS.cash);
+    y = drawMenuLine(ctx, 'win-cash', `$${Math.floor(finite(status.cashHandled, 0) / 100)} moved through your hands to get here.`,
+      width / 2, y + 14, panel.w, 13, false, COLORS.text);
+    y = drawMenuLine(ctx, 'win-line-1', 'Every corner knows the name. Every crew pays the tithe without being asked.',
+      width / 2, y + 8, panel.w, 13, false, COLORS.text);
+    y = drawMenuLine(ctx, 'win-line-2', 'The golden ghost walks at dawn now, and it is you.',
+      width / 2, y + 8, panel.w, 13, false, COLORS.muted);
+    void y;
+    drawMenuLine(ctx, 'win-action', 'Press ACTION — walk the block as a legend.', width / 2, panel.y + panel.h - 32, panel.w, 15, true, COLORS.cash);
+    registerMenuAction(ctx, 'Press ACTION — walk the block as a legend.', width / 2, panel.y + panel.h - 32, 15, panel.w);
+    return;
+  }
+  if (activeMenu === 'manuals') {
+    const panel = drawPanel(ctx, width, height, 'FIELD MANUALS');
+    const list = manualSections();
+    const pageSize = 9;
+    const pageStart = Math.floor(manualCursor / pageSize) * pageSize;
+    list.slice(pageStart, pageStart + pageSize).forEach((entry, i) => {
+      const index = pageStart + i;
+      const selected = index === manualCursor;
+      drawMenuLine(ctx, `manual-row-${entry.id}`, `${selected ? '▶ ' : '  '}${entry.title}`,
+        width / 2, panel.y + 88 + i * (scaledFontPx(12) + 6), panel.w, 12, selected,
+        selected ? COLORS.cash : COLORS.text);
+    });
+    if (!list.length) {
+      drawMenuLine(ctx, 'manuals-empty', 'The shelf is empty.', width / 2, panel.y + 120, panel.w, 13, false, COLORS.muted);
+    }
+    drawMenuLine(ctx, 'manuals-foot', '↑↓ choose · E open · Esc unpauses', width / 2, panel.y + panel.h - 26, panel.w, 12, false, COLORS.muted);
+    return;
+  }
+  if (activeMenu === 'manual') {
+    const record = manualOpenId ? manualSection(manualOpenId) : null;
+    const panel = drawPanel(ctx, width, height, record ? record.title : 'FIELD MANUALS');
+    if (record) {
+      const lines = manualLines(ctx, record, panel.w);
+      const perPage = 13;
+      const start = Math.min(Math.floor(manualScroll), Math.max(0, lines.length - perPage));
+      ctx.font = font(11);
+      lines.slice(start, start + perPage).forEach((line, i) => {
+        drawText(ctx, line, panel.x + 24, panel.y + 84 + i * (scaledFontPx(11) + 4), COLORS.text);
+      });
+      drawMenuLine(ctx, 'manual-foot', '↑↓ scroll · E back to the shelf', width / 2, panel.y + panel.h - 26, panel.w, 12, false, COLORS.muted);
+    }
+    return;
+  }
+  if (activeMenu === 'credits') {
+    const panel = drawPanel(ctx, width, height, 'CREDITS WALL');
+    const lines = creditsEntries.flatMap((entry) => [...entry, '']);
+    if (!lines.length) {
+      drawMenuLine(ctx, 'credits-empty', 'The wall is not hung yet.', width / 2, panel.y + 120, panel.w, 13, false, COLORS.muted);
+    } else {
+      const perPage = 14;
+      const start = Math.min(Math.floor(creditsScroll), Math.max(0, lines.length - perPage));
+      ctx.font = font(11);
+      lines.slice(start, start + perPage).forEach((line, i) => {
+        drawText(ctx, line, panel.x + 24, panel.y + 84 + i * (scaledFontPx(11) + 4),
+          i % 3 === 0 ? COLORS.text : COLORS.muted);
+      });
+    }
+    drawMenuLine(ctx, 'credits-foot', '↑↓ scroll · E back', width / 2, panel.y + panel.h - 26, panel.w, 12, false, COLORS.muted);
     return;
   }
   if (activeMenu === 'journal') {
     const panel = drawPanel(ctx, width, height, JOURNAL_TITLE);
     const journal = state.journal || {};
-    const total = (journal.legit?.length || 0) + (journal.burns?.length || 0);
+    const legit = journal.legit || [];
+    const burns = journal.burns || [];
+    const total = legit.length + burns.length;
     if (total === 0) {
       drawMenuLine(ctx, 'journal-empty', JOURNAL_EMPTY, width / 2, panel.y + 120, panel.w, 13, false, COLORS.muted);
+    } else {
+      // The book itself, latest first (the audit: the journal
+      // rendered a count and nothing else).
+      const entries = [...legit.map((e) => ({ e, burn: false })), ...burns.map((e) => ({ e, burn: true }))]
+        .slice(-8).reverse();
+      entries.forEach((entry, i) => {
+        const raw = entry.e;
+        const text = typeof raw === 'string' ? raw
+          : String(raw?.text || raw?.label || raw?.title || raw?.kind || 'a handoff');
+        drawMenuLine(ctx, `journal-entry-${i}`, `${entry.burn ? '✗ ' : '✓ '}${text}`,
+          width / 2, panel.y + 96 + i * (scaledFontPx(11) + 5), panel.w, 11, false,
+          entry.burn ? COLORS.warn : COLORS.text);
+      });
     }
     drawMenuLine(ctx, 'journal-close', CLOSE_PROMPT, width / 2, panel.y + panel.h - 32, panel.w, 13, false, COLORS.muted);
   }
@@ -959,6 +1497,64 @@ function setZoneFeed(feed) {
   return zoneFeed;
 }
 
+// The pause surface's rows, in cursor order (Closure Lane F).
+// Activation and adjustment live below; the draw side renders
+// exactly this list, so the two can never drift.
+const PAUSE_ROWS = [
+  'resume', 'sound', 'volume', 'text', 'account', 'manuals', 'credits', 'journal',
+];
+
+function menuMoveEdges() {
+  const move = input?.getMoveVector?.() || { x: 0, y: 0 };
+  const signX = Math.sign(move.x || 0);
+  const signY = Math.sign(move.y || 0);
+  const edges = {
+    x: signX !== 0 && menuPrevSignX === 0 ? signX : 0,
+    y: signY !== 0 && menuPrevSignY === 0 ? signY : 0,
+    levelY: signY,
+  };
+  menuPrevSignX = signX;
+  menuPrevSignY = signY;
+  return edges;
+}
+
+function adjustPauseRow(row, dir) {
+  if (row === 'sound') { AudioSFX.toggleMute(); return; }
+  if (row === 'volume') {
+    AudioSFX.setVolume(Math.round((AudioSFX.getVolume() + dir * 0.1) * 100) / 100);
+    return;
+  }
+  if (row === 'text') {
+    setTextScale(Math.round((getTextScale() + dir * 0.1) * 100) / 100);
+    persistShellPrefs();
+  }
+}
+
+function activatePauseRow(row) {
+  if (row === 'resume') { shellHandlers.onResume?.(); return; }
+  if (row === 'sound') { AudioSFX.toggleMute(); return; }
+  if (row === 'volume') {
+    const next = AudioSFX.getVolume() >= 1 ? 0 : Math.round((AudioSFX.getVolume() + 0.25) * 100) / 100;
+    AudioSFX.setVolume(next);
+    return;
+  }
+  if (row === 'text') {
+    const steps = [0.8, 1, 1.25, 1.6];
+    const at = steps.findIndex((s) => Math.abs(s - getTextScale()) < 0.01);
+    setTextScale(steps[(at + 1 + steps.length) % steps.length]);
+    persistShellPrefs();
+    return;
+  }
+  if (row === 'account') { openAccountPanel(); return; }
+  if (row === 'manuals') { manualCursor = 0; activeMenu = 'manuals'; return; }
+  if (row === 'credits') { creditsScroll = 0; activeMenu = 'credits'; return; }
+  if (row === 'journal') { activeMenu = 'journal'; }
+}
+
+function backToPauseOrClose() {
+  return shellHandlers.isPaused?.() ? 'pause' : null;
+}
+
 /** Update keyboard-driven menu state. Main calls this once per fixed step. */
 function update(dt, state = latestState) {
   latestState = state || latestState;
@@ -975,10 +1571,53 @@ function update(dt, state = latestState) {
       }
     }
   }
-  if (input?.isPressed?.('journal')) {
-    activeMenu = activeMenu === 'journal' ? null : 'journal';
+  // The front door's surfaces (Closure Lane F): the pause
+  // menu is a real settings surface now — cursor rows for
+  // sound, volume, text size, the account panel, the manuals
+  // shelf, the credits wall, and the journal. Surfaces opened
+  // FROM pause return to it; the journal keeps its old
+  // open-over-play life when it was not opened from pause.
+  if (activeMenu === 'pause') {
+    const edges = menuMoveEdges();
+    if (edges.y) pauseCursor = clamp(pauseCursor + edges.y, 0, PAUSE_ROWS.length - 1);
+    if (edges.x) adjustPauseRow(PAUSE_ROWS[pauseCursor], edges.x);
+    if (input?.isPressed?.('interact') || input?.isPressed?.('action')) {
+      activatePauseRow(PAUSE_ROWS[pauseCursor]);
+    }
+    return activeMenu;
+  }
+  if (activeMenu === 'manuals') {
+    const edges = menuMoveEdges();
+    const count = manualSections().length;
+    if (edges.y && count) manualCursor = clamp(manualCursor + edges.y, 0, count - 1);
+    if (input?.isPressed?.('interact') || input?.isPressed?.('action')) {
+      const list = manualSections();
+      if (list[manualCursor]) {
+        manualOpenId = list[manualCursor].id;
+        manualScroll = 0;
+        manualLinesCache = null;
+        activeMenu = 'manual';
+      }
+    }
+    return activeMenu;
+  }
+  if (activeMenu === 'manual') {
+    const move = input?.getMoveVector?.() || { x: 0, y: 0 };
+    manualScroll = Math.max(0, manualScroll + Math.sign(move.y || 0) * (dt || 0) * 14);
+    if (input?.isPressed?.('interact')) activeMenu = 'manuals';
+    return activeMenu;
+  }
+  if (activeMenu === 'credits') {
+    const move = input?.getMoveVector?.() || { x: 0, y: 0 };
+    creditsScroll = Math.max(0, creditsScroll + Math.sign(move.y || 0) * (dt || 0) * 14);
+    if (input?.isPressed?.('interact')) activeMenu = backToPauseOrClose() || 'pause';
+    return activeMenu;
+  }
+  if (input?.isPressed?.('journal')
+    && (activeMenu === null || activeMenu === 'journal' || activeMenu === 'pause')) {
+    activeMenu = activeMenu === 'journal' ? backToPauseOrClose() : 'journal';
   } else if (activeMenu === 'journal' && input?.isPressed?.('interact')) {
-    activeMenu = null;
+    activeMenu = backToPauseOrClose();
   }
   return activeMenu;
 }
@@ -1017,7 +1656,32 @@ function showPrompt(text, action = null) {
 
 function showMenu(name) {
   activeMenu = !name || name === 'play' || name === 'none' ? null : name;
+  if (activeMenu === 'pause') pauseCursor = 0;
+  // The telling happens when a first-boot surface (title or
+  // creation) is actually shown — once, then the prefs carry
+  // it and the notice retires (Unit 1).
+  if ((activeMenu === 'menu' || activeMenu === 'select') && !shellPrefs.accountTold) {
+    shellPrefs = { ...shellPrefs, accountTold: true };
+    persistShellPrefs();
+  }
   return activeMenu;
+}
+
+/** The night overlay, wired for the host's draw path
+ * (U-088): the live map + the latest state's player + the
+ * game clock the host passes. One pass, after the world,
+ * before the screen juice and HUD. */
+function drawLighting(ctx, scene = {}) {
+  return drawLightingOverlay(ctx, {
+    hour: scene.hour,
+    camera: scene.camera || { x: 0, y: 0 },
+    width: scene.width,
+    height: scene.height,
+    streets: cityMap?.streets || [],
+    crossStreets: cityMap?.crossStreets || [],
+    buildings: cityMap?.buildings || [],
+    player: playerFrom(latestState),
+  });
 }
 
 export const UI = {
@@ -1051,4 +1715,16 @@ export const UI = {
   setDialogueChoiceHandler,
   getDialogueDials: () => ({ ...DIALOGUE_UI_DIALS }),
   getDialogueAttribution: () => DIALOGUE_ATTRIBUTION,
+  // The front door (Closure Lane F): shell handlers, the
+  // credits wall's data setter, the account panel, and the
+  // U-088 night overlay.
+  setShellHandlers,
+  setCreditsEntries,
+  getCreditsEntries: () => creditsEntries,
+  openAccountPanel,
+  closeAccountPanel,
+  getShellPrefs: () => ({ ...shellPrefs }),
+  drawLighting,
+  getLightingDials: () => ({ ...LIGHTING_DIALS }),
+  darknessAt,
 };

@@ -5,6 +5,9 @@ import { Input } from './input.js';
 import { Map } from './map.js';
 import { Player } from './player.js';
 import { UI } from './ui.js';
+import { Selection } from './select.js';
+import { CREDITS_WALL, panelText } from './credits.js';
+import { refreshOwned } from './systems/appearance.js';
 import { AudioSFX } from './audio.js';
 import { V1 } from './v1.js';
 import { Juice } from './juice.js';
@@ -191,6 +194,20 @@ gameBus.on(DIALOGUE_EVENTS.ENDED, () => {
 // ENDED), which the subscriptions above render; the handler
 // itself paints nothing.
 UI.setDialogueChoiceHandler((optionId) => Entities.dialogueChoose(optionId));
+
+// --- The front door (Closure Lane F) -------------------------
+// The shell's host wiring, on the zone-feed pattern: ui.js
+// renders and routes; the host owns the state it names.
+//   - the credits wall's data (credits.js imports ui.js for
+//     its dials, so the wall travels by setter — no cycle);
+//   - the pause surface's RESUME (unpausing is V1's toggle,
+//     which also re-shows the right menu) and its isPaused
+//     probe (surfaces opened from pause return to it).
+UI.setCreditsEntries(CREDITS_WALL.map((entry) => panelText(entry)));
+UI.setShellHandlers({
+  onResume: () => { if (game.paused) V1.togglePause(game); },
+  isPaused: () => game.paused,
+});
 
 // The manuals shelf (WO-108): the in-world reader surface,
 // exposed beside the RAG's THE BOOKS (Rag.setBooks is fed the
@@ -913,6 +930,12 @@ function draw() {
   Player.draw(ctx, camera);
   Juice.drawWorld(ctx, camera);
   Juice.restoreShake(ctx);
+  // U-088 night lighting (Closure Lane F): one overlay pass
+  // over the drawn world — darkness from the game clock,
+  // streetlight pools on the lit streets, interiors lit.
+  // The screen juice and HUD draw over it, as they should:
+  // the night is the world's, the frame is the shell's.
+  UI.drawLighting(ctx, { hour: game.hour, camera, width: canvas.width, height: canvas.height });
   Juice.drawScreen(ctx, canvas.width, canvas.height);
   UI.setHUD(game);
   // U-010 transit honesty label, drawn under the HUD exactly as
@@ -935,13 +958,23 @@ function draw() {
   if (game.status) {
     const s = game.status;
     const line = `${s.tier} · REP ${s.rep} · HANDLED ${s.cashHandled}¢ · PURSE ${character.cash}¢`;
+    // The two purses, labelled (Closure Lane F, Unit 5): the
+    // line above is the governor's book; the HUD's CASH is
+    // the jam's money in hand. The gloss rides the same box
+    // (grown downward) so the pair can never be read as one
+    // number — and the F2 line itself is word-for-word what
+    // it was, because gates compare against it.
+    const gloss = 'CASH (top bar) = the hand tonight · PURSE = the governor book';
     ctx.save();
     ctx.font = 'bold 11px monospace';
     ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(10, 12, 14, 0.55)';
-    ctx.fillRect(6, 90, ctx.measureText(line).width + 12, 16);
+    ctx.fillRect(6, 90, Math.max(ctx.measureText(line).width, ctx.measureText(gloss).width * 0.82) + 12, 30);
     ctx.fillStyle = '#e8e4c8';
     ctx.fillText(line, 12, 102);
+    ctx.font = '9px monospace';
+    ctx.fillStyle = 'rgba(232, 228, 200, 0.75)';
+    ctx.fillText(gloss, 12, 114);
     ctx.restore();
   }
   // F5 haunt pointer (Integration S4): drawn on the canvas
@@ -968,12 +1001,38 @@ function draw() {
       ctx.textAlign = 'center';
       const w = ctx.measureText(hauntPointer.text).width + 24;
       ctx.fillStyle = 'rgba(40, 6, 8, 0.78)';
-      ctx.fillRect((canvas.width - w) / 2, 114, w, 22);
+      // y 130, not 114 (Closure Lane F): the F2 status box
+      // above grew a gloss line; the pointer keeps its own
+      // air. Text and lifetime are untouched.
+      ctx.fillRect((canvas.width - w) / 2, 130, w, 22);
       ctx.fillStyle = '#ff9a8a';
-      ctx.fillText(hauntPointer.text, canvas.width / 2, 130);
+      ctx.fillText(hauntPointer.text, canvas.width / 2, 146);
       ctx.restore();
       hauntPointer.drawnFrames += 1;
     }
+  }
+  // Closure Lane F, draw-side (the S4 precedent above: the
+  // frame stream is where frame-consumed records live; none
+  // of this touches the fixed-step update).
+  // The creation screen's input poll: picks apply live in
+  // the appearance module while the select state is up.
+  if (game.state === 'select') Selection.poll();
+  // The title's restore line is key 4: the account panel
+  // opens over the title — the fresh-boot import path.
+  if (game.state === 'menu' && Input.isPressed('choice4')) UI.openAccountPanel();
+  // THE WIN (Unit 2): reaching T4 with the ladder complete
+  // sets the win state, once. statusOf's `next` is null only
+  // at the top of the ladder, so this is a pure read of the
+  // fold Lane A's promotion wiring feeds — the draw side
+  // only notices the summit. Guarded by winReached so the
+  // screen shows on arrival, not on every frame at T4;
+  // ACTION on the win screen returns to 'menu' through the
+  // standing dead/win transition, and a fresh life (startLife
+  // folds a new chain) is how the legend walks again.
+  if (game.state === 'play' && !game.winReached
+    && game.status?.tier === 'T4' && game.status?.next === null) {
+    game.winReached = true;
+    setState('win');
   }
   V1.drawOverlay(ctx);
 }
@@ -1022,6 +1081,11 @@ function boot() {
   }
   refreshStainVisuals();
   bootSync();
+  // The worn fold (Closure Lane F): the store entitlements
+  // read starts at boot so the player's cosmetics are warm
+  // by the time the figure draws; offline it resolves to
+  // the store client's persisted local fold, labelled.
+  refreshOwned();
   UI.showMenu(game.state);
   UI.setHUD(game);
   document.body.dataset.gameReady = 'true';

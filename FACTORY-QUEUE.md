@@ -826,3 +826,51 @@ U-002 lands and the tree is worth mirroring.
     notes to the integration pass) → U-020 offline
     weather fallback (weather.js consumes the SW
     stale contract, true age surfaced).
+  - WO-102 NOTER-ENVELOPE SYNC DONE 2026-11-23
+    (Lane B) — DEPLOYED LIVE. Identity is real Ed25519
+    (WebCrypto): keypair client-side, private key only
+    in the local save envelope, public key pinned
+    server-side (re-register idempotent; a different
+    key = 409 identity-key-conflict, never a silent
+    re-pin). POST /v1/sync settles noter-federation/1
+    envelopes in order with distinct rejection codes;
+    client systems/sync.js applies locally at once
+    (provisional, §6.7) and drains a persisted outbox
+    on reconnect. CONFLICT RULE (tested): server chain
+    canonical for totals (GAP-4); sync never writes
+    the local governor, never destroys archived lives;
+    a settlement rejection moves the transition to a
+    persisted rejected list and divergence is REPORTED
+    with both folds — resolving a diverged local chain
+    is INTEGRATION-LAYER work (added to the pass).
+    tools/wo102_sync_test.mjs 50/50. Commit 47df64c.
+  - WO-103 HAUNTING SERVICE DONE 2026-11-23 (Lane B) —
+    DEPLOYED LIVE on the same Worker/D1: stain submit
+    (replay must verify by its own seal + ref match),
+    server view counts, prune mirroring stain.js
+    (cap asserted equal to STAIN_DIALS), client
+    systems/haunting.js merges local/server/curated
+    pools flagged; offline degrades labelled (C3).
+    tools/wo103_haunting_test.mjs 31/31; LIVE SMOKE
+    10/10 incl. a live wrong-key forgery rejected.
+    Commit 37e2fd7. DEFERRED (receipt): replay blobs
+    ride in D1 until the Worker grows the R2 binding
+    §6.6 assigns them (R2 is principal-gated).
+  - Coordinator owner-verified 2026-11-23: WO-102
+    50/50, WO-103 31/31, replay_regression 21/21
+    suites 473/473 ALL PASS, live /v1/totals for the
+    smoke account (rep 30, cashHandled 488 — the
+    full-life numbers, settled on production).
+  - MANUAL STEADY STATE 2026-11-23 (Lane D) — v1.6:
+    census 47/47; final re-cut landed (120 fact tokens
+    ALL KEPT first run); GAPS Structure CLOSED — every
+    Part V section in Law-of-Root shape except §DIALS
+    (excepted by design, reason recorded). Commits
+    af449f5, 81cce9b.
+  - Lane B Wave 6 DISPATCHED: WO-104 notes
+    (soapstone layer) → WO-105 papers + newspaper
+    boxes (RFC-001: the RAG masthead stays the
+    principal's).
+  - Lane D Wave 7 DISPATCHED: manual v1.7 fold-in →
+    depot live-settlement parity (depot receipts
+    settled through WO-102 sync, cent-for-cent).

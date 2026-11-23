@@ -491,6 +491,23 @@ addenda. The sections still awaiting the same re-cut are
 named in GAPS under Structure; that list is the follow-on
 unit.*
 
+*Consolidation v1.3 (Lane D, Wave 5, 2026-11-23): fresh
+census at commit 3905fe8 — 42 committed receipts, every one
+accounted for: 30 with their own section below, 6 covered
+by an addendum inside another unit's section (TIP-FIX,
+WO-004-wiring, U-010-integration, CREDITS-REPOST,
+WO-X04-followthrough, DIAL-SHEET-ADDENDUM), 2 by an explicit
+pointer (DEPOT-SWAP, U-014), 1 with no section by design
+(WO-X03), and Lane D's 3 consolidation receipts embodied in
+these intro notes. The post-census fold-in named at v1.1 is
+closed: §CORNERS, §ZONE STATUS, §WHO STANDS WHERE and
+§ENCOUNTERS are transcribed verbatim from Lane C's receipt
+drafts; §ADAPTER, §GOVERNOR ONLINE, §BUNDLE and §ART PASS
+are marked consolidation drafts from receipts that drafted
+no section; DIAL-SHEET-ADDENDUM rides as an addendum under
+§DIALS. Receipts landing after this census are named in
+GAPS as the tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -505,17 +522,25 @@ Contents of Part V:
 10. §WEATHER + CLOCK (WO-004, with the WO-004-wiring addendum)
 11. §OFFLINE WEATHER (U-018)
 12. §TRANSIT (U-010 + U-010 integration)
-13. §THE EXCHANGE (U-015)
-14. §THE BUFF (U-013)
-15. §DAWN SETTLEMENT (U-011)
-16. §THE BOOKS (U-012)
-17. §CREDITS (U-017, with the CREDITS-REPOST addendum)
-18. §TELEMETRY (WO-X02)
-19. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
-20. §DIALS (WO-X01)
-21. §FULL-LIFE (WO-011-harness, consolidation draft)
-22. §PERFORMANCE (WO-X05, consolidation draft)
-23. GAPS
+13. §CORNERS (U-026)
+14. §ZONE STATUS (U-027)
+15. §WHO STANDS WHERE (U-028)
+16. §ENCOUNTERS (U-029)
+17. §THE EXCHANGE (U-015)
+18. §THE BUFF (U-013)
+19. §DAWN SETTLEMENT (U-011)
+20. §THE BOOKS (U-012)
+21. §CREDITS (U-017, with the CREDITS-REPOST addendum)
+22. §TELEMETRY (WO-X02)
+23. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
+24. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM addendum)
+25. §FULL-LIFE (WO-011-harness, consolidation draft)
+26. §PERFORMANCE (WO-X05, consolidation draft)
+27. §ADAPTER (GAP-FIXES, consolidation draft)
+28. §GOVERNOR ONLINE (WO-101, consolidation draft)
+29. §BUNDLE (WO-011-bundle, consolidation draft)
+30. §ART PASS (WO-X06, consolidation draft)
+31. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -914,6 +939,70 @@ you. Stand at a stop, wait, board, ride, get off at the
 next stop — and a moving bus in the street will still ruin
 your day if you cross in front of it.
 
+## §CORNERS
+
+*Source: receipts/U-026-laneC.md (U-026, Lane C).*
+
+The twin's corners are zones, not vibes. Six zones were
+compiled from the real block (U-004): two merch-blanket
+stretches, the Native Block, the benches, the Carnegie
+quadrant, and the NW pharmacy corner. Standing somewhere is
+a geometric fact: the smallest zone containing you is your
+zone, and the crossing at Main & Hastings belongs to none
+of them. Each zone carries its compiled rules (who sets up,
+who hangs out, who never does) and renders in its own style
+— checker for the blankets, stripes for the Native Block,
+planks for the benches — so the ground itself tells you
+where you are before anyone says a word.
+
+## §ZONE STATUS
+
+*Source: receipts/U-027-laneC.md (U-027, Lane C).*
+
+A corner announces itself before anyone talks. Every zone
+carries a standing cast — dealers heavy on the benches,
+outreach holding the Native Block — and your reputation
+walks in ahead of you: run your dealer meter up and dealer
+presence thickens everywhere; let the heat climb and the
+law's presence climbs with it, patrol by patrol. Bodies
+count too — a zone full of outreach workers reads outreach,
+whatever the meters say. The status feed shows the levels
+and, underneath, the reasons: nothing on the block is
+atmosphere, everything is accounted for.
+
+## §WHO STANDS WHERE
+
+*Source: receipts/U-028-laneC.md (U-028, Lane C).*
+
+Nobody on the block is decoration. The blankets have their
+vendors, the benches have their dealers, the Native Block
+has its outreach workers and smoke sellers and no hangout
+crowd at all — because that's how the corner actually runs,
+and the game deals it that way. The cast changes when the
+inputs change: night closes the vendors' windows, a strong
+dealer reputation packs the benches deeper, and when the
+heat climbs the dealers thin out and Sergeant Park appears
+— not because a die said so, but because the pressure did.
+Read the corner before you work it; the corner is readable.
+
+## §ENCOUNTERS
+
+*Source: receipts/U-029-laneC.md (U-029, Lane C).*
+
+Walk up to somebody and the corner decides what kind of
+conversation it is. A vendor sells — what's on the blanket,
+at the price on the blanket, first thing your cash covers.
+Outreach talks, and what Ana can offer you depends on the
+doors your reputation has opened: earn the block's trust
+and the couch appears. A dealer negotiates, and the
+negotiation is the bag check — you look at what's on offer,
+and the price is the street price bent by your standing:
+run the dealer meter up and the bands soften, fifty buys
+you the audience rate. None of it is chance. The cast was
+dealt by the corner, the price was composed by your record,
+and every outcome will tell you exactly which inputs made
+it so.
+
 ## §THE EXCHANGE — why people say what they say
 
 *Source: receipts/U-015-laneC.md (U-015, Lane C).*
@@ -994,9 +1083,9 @@ a street you walk, and the street is the receipt.
 *Consolidation note: "the dig chances" above predates the
 chance-doctrine rework — digs are now dealt and simulated,
 not chanced (docs/CHANCE-DOCTRINE.md;
-receipts/CHANCE-FIX-laneC.md — see GAPS). The dials-door
-claim itself stands: the door posts dials, whatever the
-dials currently govern.*
+receipts/CHANCE-FIX-laneC.md — see §SLEEP-CHANCE). The
+dials-door claim itself stands: the door posts dials,
+whatever the dials currently govern.*
 
 ### §CREDITS addendum — the wall, re-cut (CREDITS-REPOST)
 
@@ -1089,6 +1178,42 @@ top). Fold into docs/manual/SKIDZ-MANUAL.md at integration.
 the dial chapter itself lives at docs/DIAL-SHEET.md and is
 not duplicated here, so the sheet stays the single source.*
 
+### §DIALS addendum — the sheet grows (DIAL-SHEET-ADDENDUM)
+
+*Addendum source: receipts/DIAL-SHEET-ADDENDUM-laneA.md
+(DIAL-SHEET-ADDENDUM, Lane A). Consolidation draft written
+by Lane D (Wave 5) from that receipt; the receipt drafted
+no section of its own.*
+
+**How.** The sheet at docs/DIAL-SHEET.md gained the five
+WO-X04 follow-through layout dials in its A11Y_DIALS table
+— charWidthRatio 0.62, layoutGapPx 14, layoutRowGapPx 6,
+panelMarginPx 16, promptMaxLines 2 — and a new PERF_DIALS
+section carrying the frame probe's registry:
+frameBudgetMs 16.7, warmupFrames 60, frameSamples 240,
+systemIterations 200, and the nine per-system budgetsMs
+entries (§PERFORMANCE). The addendum states plainly that
+PERF_DIALS lives in the harness (tools/perf_probe.mjs), not
+the client — it tunes the measurement and the budgets, not
+play. The sheet's header now also records the renumber
+rulings: the art pass is WO-X06, the press kit WO-X07 (the
+dev plan's WO-X05 press-kit slot was spent on the
+performance slice). Values were live-captured by importing
+the modules under the boot-test stub harness — the sheet's
+own method since WO-X01 — and match the source receipts
+exactly. No client code changed.
+
+**Why.** A dial that exists but is not on the sheet is a
+number welded into the code for anyone trying to tune the
+block — the sheet is the single source, so new dials land
+on it in the same wave that creates them, captured from the
+live modules rather than transcribed from memory.
+
+**ELI25.** The game's instruction sheet for its own knobs
+gained the five new accessibility knobs and the stopwatch's
+settings. The stopwatch's knobs are labelled as belonging
+to the stopwatch, not the game.
+
 ## §FULL-LIFE — one whole life, proven end to end
 
 *Source: receipts/WO-011-harness-laneB.md (WO-011-harness,
@@ -1146,6 +1271,12 @@ step left a receipt the next step could check. Where the
 parts didn't quite fit together, the test wrote down the
 exact gap instead of forcing it.
 
+*Consolidation note (v1.3): two of the five gaps named
+above have since been fixed — the transition-shape gap
+(GAP-2) and the archived-life count (GAP-5), both in
+receipts/GAP-FIXES-laneB.md; see §ADAPTER. The remaining
+gaps and the health-pool seam stand as written.*
+
 ## §PERFORMANCE — the frame has a budget
 
 *Source: receipts/WO-X05-laneA.md (WO-X05, Lane A).
@@ -1186,6 +1317,194 @@ is allowed. One part — drawing the map — does almost all of
 that work, so if the game ever feels slow in a real browser,
 that is the first place anyone looks.
 
+## §ADAPTER — one shape for every transition
+
+*Source: receipts/GAP-FIXES-laneB.md (GAP-FIXES, Lane B).
+Consolidation draft written by Lane D (Wave 5) from that
+receipt; the receipt drafted no section of its own.*
+
+**How.** Two of the composition gaps the full-life harness
+named (§FULL-LIFE) are fixed, both inside
+client/js/systems/ — no emitter was edited. GAP-5: the
+governor gained archivedLivesCount() and archivedLives() —
+a deep-cloned read of every archived life chain, in archive
+order, archivedLives()[i] equal to archivedLife(i); caller
+mutation cannot reach the archive. GAP-2: the game's two
+money modules spoke two shapes — jobs.js nests its governor
+transition ({type, data:{…}} on the job receipt), depot.js
+emits it flat (and nests it under .data on its own
+review-release receipts) — while the governor's propose()
+reads the flat shape only. systems/adapter.js is the one
+bridge: normalizeTransition() flattens either shape (flat
+fields win, canonical type-first order, a flat input passes
+through byte-stable, depot's explicit null for unpaid runs
+stays null), and transitionFromReceipt() finds the
+transition wherever a receipt carries it. Proven against
+the real emitters, 27 checks: a raw nested jobs transition
+is rejected by the governor (invalid-amount — the gap was
+real), the adapted one folds the exact posted pay; the
+governor folds 210 + 147 = 357 across both depot paths;
+archive counts run 0→1→2 and the archived chain audits
+clean.
+
+**Why.** The harness bridged the shape gap by hand and
+asserted around it; the adapter makes the bridge a module
+the integration pass can call instead of a trick every
+consumer would have to re-learn. Emitters keep their own
+shapes — the seam is shared, the modules are untouched.
+
+**ELI25.** Two parts of the game wrote the same note in two
+different layouts, and the referee only reads one. The
+adapter is a translator that sits between them: whatever
+layout a note arrives in, the referee gets it in the layout
+he reads, word for word.
+
+## §GOVERNOR ONLINE — the referee has an office now
+
+*Source: receipts/WO-101-laneB.md (WO-101, Lane B).
+Consolidation draft written by Lane D (Wave 5) from that
+receipt; the receipt drafted no section of its own.*
+
+**How.** The governor (§STATUS) now also runs as a service:
+Worker skidz-governor at
+https://skidz-governor.cutecity.workers.dev, backed by D1
+skidz-governor-db (accounts, receipts, archived_lives,
+rate_counters), answering GET /health, POST /v1/propose and
+GET /v1/totals. The server does not re-implement the
+governor — it hydrates the actual client governor module
+from the account's stored chains and lets it judge: same
+module, same dials, same seals, the fold ported zero times.
+Submissions ride as signed envelopes {accountId,
+transition, prevSeal, seal}, each chained to the account's
+last accepted envelope, so an edited envelope breaks its
+seal and a replayed one breaks the head. The start-life
+control rides the same endpoint: the life chain archives
+whole, the account chain is untouched, rep persists. Each
+account is rate-limited per window, the bounds carried as
+configuration, never constants (deployed: 120 submissions
+per 60 s). The service touches its database only while
+answering a request — nothing polls. Acceptance: 43 harness
+checks against the real fetch handler — local and server
+folds identical seal-for-seal across six transitions,
+tampered envelope 401 envelope-seal-mismatch, stale head
+401 envelope-stale-head, the governor's own rejections
+travelling the wire as 422s, the rate limit tripping at
+exactly its bound — plus a 5/5 live smoke against
+production. The receipt states the scope honestly: the
+envelope seal is integrity and ordering, NOT identity
+authentication — account-key auth is WO-102 sync territory,
+and the client was not touched this wave. The haunting
+index and paper registry surfaces belong to WO-103/WO-105.
+
+**Why.** Phase 1 needs the block's referee reachable from
+anywhere the game runs, with one semantics — so the same
+module judges on both sides of the wire instead of two
+implementations drifting apart. What the seal proves and
+what it does not prove is written down, not implied.
+
+**ELI25.** The notebook (§STATUS) now has a copy at the
+office. You mail in a page glued to the last page the
+office accepted; if someone rewrites a page or mails an old
+one twice, the glue tears and the office refuses it. The
+office reads with the same referee, the same rules — there
+is only one referee, he just works two desks now.
+
+## §BUNDLE — the whole game in one folder
+
+*Source: receipts/WO-011-bundle-laneA.md (WO-011-bundle,
+Lane A). Consolidation draft written by Lane D (Wave 5)
+from that receipt; the receipt drafted no section of its
+own.*
+
+**How.** dist/ at the repo root is the Phase 0 exit
+artifact: the client tree copied whole, minus the signature
+sidecar files, inventory-verified by diff against client/ —
+1,513 files, 112,903,881 bytes (~111 MB, mostly the
+baseline's audio and assets). The service worker inside is
+the U-018 worker (§OFFLINE WEATHER, config-stamped caches,
+stale weather labelled with its true age), not the baseline
+shell — the assemble-without-it fallback was not needed.
+dist/BUNDLE-MANIFEST.txt records the assembly command,
+timestamp, file count and provenance; dist/ itself is
+gitignored, so the bundle is an on-disk deliverable and the
+commit carries the test and the receipt. The bundle test
+(15/15, two identical runs) serves dist/ locally and gates
+the client's fetch — same-origin served, bundle files read
+from disk, every external request recorded and rejected
+before any real network sees it — and proves the page-level
+contract: the game boots from the bundle (240 frames, zero
+throws), weather lands on its labelled OFFLINE MODEL,
+transit on 'SIMULATED TRANSIT — repeater: unreachable'
+(statusLine() verbatim), and the whole attempt log is three
+fetches: the bundle's own RAG issue served locally, and the
+two known externals blocked. Not emulated: a real browser's
+service-worker path — that is U-018's own acceptance
+(sw_cache_test 14/14); this test proves what the page does
+when the network is simply not there.
+
+**Why.** The exit gate is a stranger playing a full life
+with networking disabled (§SAVES). The bundle is that gate
+made into a folder: everything the game needs, nothing it
+phones home for, and a test that counts the phone-home
+attempts instead of trusting that there are none.
+
+**ELI25.** The game, packed in a box with everything it
+needs and nothing it doesn't. The test opens the box with
+the internet unplugged and counts what tries to call out:
+two known numbers, both blocked, both announced on screen.
+The box itself is the deliverable; putting it on the store
+shelf (the itch page) is the principal's gate, and the
+receipt says so.
+
+## §ART PASS — one palette, everywhere
+
+*Source: receipts/WO-X06-laneA.md (WO-X06, Lane A).
+Consolidation draft written by Lane D (Wave 5) from that
+receipt; the receipt drafted no section of its own.*
+
+**How.** The draw paths of ui.js and juice.js now speak one
+palette. juice.js exports PALETTE — the canonical identity
+values, each commented with its style.css :root source
+(ink #07060b, panel #12101c, paper #f3ecd9, paper-dim
+#cfc5a5, pink #ff2e9a, pink-hot #ff5fb4, phosphor green
+#46ff7d, danger #ef1e50, and the spray neons cyan #28d6dc,
+orange #ff941f, yellow #f5e84a; the identity is U-008's CRT
+phosphor + newsprint + graffiti halftone, spec §9.4's
+Chinatown neon against rain-dark streets) — and ui.js
+imports that same PALETTE; neither module keeps a private
+colour set anymore. Off-identity colours are out (the bone
+#f1f0d8 splatter, the lavender product text, the blue-grey
+panel), replaced from the rack. Panels and the HUD gained
+the graffiti-print treatment from the CSS frame — hard
+offset shadows, no blur, pink dropped low-right, phosphor
+high-left, the pink rule with its phosphor hairline — with
+no geometry changed: every recorded layout box is
+byte-identical in position and size. Faction coding is
+untouched: Okabe–Ito colour + glyph + shape, never
+colour-only (§ACCESSIBILITY). One change was reverted
+inside the pass: the canvas font stack briefly switched to
+the identity's Courier stack, the accessibility suite pins
+the exact font strings the canvas sets, the suite went
+2-red, and the change was reverted the same session — a
+comment in ui.js records why the canvas font stays bare.
+Acceptance: boot green before and after, the accessibility
+suite 56/56, the whole frame inside its 16.7 ms budget in
+every probe run with the touched systems far inside their
+lines (§PERFORMANCE); map.draw's swings in the same runs
+are the pre-existing load noise on a file this pass did not
+touch.
+
+**Why.** Two modules keeping private colour sets is how a
+game drifts off its own identity one literal at a time. One
+exported rack, sourced from the stylesheet that defined the
+identity, makes drift a thing a test can catch.
+
+**ELI25.** The game had two paint boxes and they'd started
+to disagree. Now there's one box, labelled with where every
+colour came from, and both painters use it. One colour
+change got taken back the same day because a test guards
+the lettering — the note about why is written in the code.
+
 ## GAPS
 
 Committed receipts whose units drafted no G4 manual section.
@@ -1199,22 +1518,29 @@ above.)
   section by design, per its own receipt: a test harness
   has no player-facing surface; its documentation is the
   receipt and the header comment in the file.
-- **Committed after the v1 census** — the v1 census counted
-  30 receipts; the tree now holds more, and their fold-in is
-  the next consolidation pass, named here so this list stays
-  complete. U-026 (§CORNERS), U-027 (§ZONE STATUS) and U-028
-  (§WHO STANDS WHERE) drafted G4 sections in their receipts
-  (receipts/U-026-laneC.md, receipts/U-027-laneC.md,
-  receipts/U-028-laneC.md, Lane C) that are not yet
-  transcribed into Part V. GAP-FIXES
-  (receipts/GAP-FIXES-laneB.md, Lane B — the receipt v1
-  named as uncommitted; it has since landed), WO-101
-  (receipts/WO-101-laneB.md, Lane B), WO-011-bundle
-  (receipts/WO-011-bundle-laneA.md, Lane A) and
-  DIAL-SHEET-ADDENDUM (receipts/DIAL-SHEET-ADDENDUM-laneA.md,
-  Lane A) are committed with no G4 manual section found in
-  the receipt. MANUAL-V1's own note is embodied in Part V
-  itself.
+- **Committed after the v1 census** — CLOSED in
+  consolidation v1.3 (Lane D, Wave 5). Every receipt the
+  v1.1 version of this entry named is folded in: U-026,
+  U-027, U-028 and U-029's drafts are transcribed
+  (§CORNERS, §ZONE STATUS, §WHO STANDS WHERE, §ENCOUNTERS);
+  GAP-FIXES, WO-101, WO-011-bundle and WO-X06 have marked
+  consolidation drafts (§ADAPTER, §GOVERNOR ONLINE,
+  §BUNDLE, §ART PASS); DIAL-SHEET-ADDENDUM rides as an
+  addendum under §DIALS. Lane D's own consolidation
+  receipts (MANUAL-V1, MANUAL-GAPS, MANUAL-ROOT, and this
+  wave's pair) are embodied in Part V's intro notes, per
+  the MANUAL-V1 precedent.
+- **Committed after the v1.3 census** — the v1.3 census was
+  taken at commit 3905fe8: 42 committed receipts, all
+  accounted for. Receipts landing after it are the next
+  pass's work, named here so the tail stays honest: none
+  had landed when this entry was written. In flight at
+  census time, receipts not yet committed: Lane B's
+  WO-102/WO-103 wave, Lane C's curated-hauntings unit
+  (client/data/hauntings-curated.json and the stain.js
+  loader, visible in the working tree), and Lane A's
+  transit live-flip proof (tools/transit_live_test.mjs,
+  visible in the working tree).
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -1238,10 +1564,9 @@ above.)
   §TRANSIT, §THE EXCHANGE, §THE BUFF, §DAWN SETTLEMENT,
   §THE BOOKS, §CREDITS (the main section), §TELEMETRY,
   §ACCESSIBILITY, §DIALS. That list is the follow-on unit.
-- **Uncommitted receipts** — none at v1.1. (At v1 this
+- **Uncommitted receipts** — none at v1.3. (At v1 this
   entry named receipts/GAP-FIXES-laneB.md; it has since
-  been committed and is counted in the post-census entry
-  above.)
+  been committed and its section is §ADAPTER above.)
 
 ---
 

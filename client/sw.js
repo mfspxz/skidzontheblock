@@ -1,6 +1,28 @@
-const CACHE_VERSION = 'skidz-v1-r15.1';
-const CACHE_NAME = `skidz-static-${CACHE_VERSION}`;
-const CACHE_PREFIX = 'skidz-static-';
+// SkidZ service worker.
+//
+// Static shell cache: imported with the Kimi baseline (U-002b) and
+// kept behaviour-identical — precached shell, cache-first assets with
+// range support, network-first navigation with an offline page.
+//
+// Weather cache (U-018): the cache version is stamped from
+// client/js/config.js (SW_CACHE) — bump it there to invalidate every
+// SW cache here. The SW intercepts the Open-Meteo forecast calls
+// weather.js makes, keeps the last good response as an envelope whose
+// `state` snapshot uses weather.js's own client-state shape, and
+// during a network outage serves that stale weather back with its age
+// labelled (X-Skidz-Weather-Stale / X-Skidz-Weather-Age-S headers and
+// a `skidzCache` field in the body). If nothing is cached the request
+// fails honestly and the page's own OFFLINE MODEL takes over.
+//
+// No polling loops (G2): caches update on fetch events and on the
+// page's own throttled refresh only. Nothing here runs on a timer.
+import { SW_CACHE } from './js/config.js';
+
+const CACHE_NAME = `skidz-static-v${SW_CACHE.version}`;
+const WEATHER_CACHE_NAME = `skidz-weather-v${SW_CACHE.version}`;
+const CACHE_PREFIX = 'skidz-';
+const CURRENT_CACHES = new Set([CACHE_NAME, WEATHER_CACHE_NAME]);
+const WEATHER_KEY = new URL(SW_CACHE.weatherKey, self.registration.scope).href;
 const ASSET_ROOT = new URL('assets/', self.registration.scope).href;
 const OFFLINE_PAGE = new URL('index.html', self.registration.scope).href;
 
@@ -60,7 +82,7 @@ self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
     await Promise.all(names
-      .filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
+      .filter(name => name.startsWith(CACHE_PREFIX) && !CURRENT_CACHES.has(name))
       .map(name => caches.delete(name)));
     await self.clients.claim();
   })());
@@ -122,10 +144,88 @@ async function staticResponse(request, url, cache) {
   return response;
 }
 
+// ---------------------------------------------------------------------
+// Weather (U-018) — last-known Open-Meteo response, served stale with
+// its age labelled when the network is down.
+// ---------------------------------------------------------------------
+
+function isWeatherRequest(url) {
+  return url.hostname === SW_CACHE.weatherHost && url.pathname.startsWith(SW_CACHE.weatherPath);
+}
+
+// Map an Open-Meteo payload onto weather.js's client-state shape
+// (createWeatherClient's fields) — the snapshot stored in the envelope.
+function weatherStateFrom(body) {
+  const cur = (body && body.current) || {};
+  return {
+    mode: 'LIVE',
+    temperature: cur.temperature_2m ?? null,
+    precipitation: cur.precipitation ?? 0,
+    rain: cur.rain ?? 0,
+    weatherCode: cur.weather_code ?? null,
+    wind: cur.wind_speed_10m ?? null,
+    observedAt: cur.time ?? null,
+  };
+}
+
+async function weatherResponse(request) {
+  const cache = await caches.open(WEATHER_CACHE_NAME);
+  let response;
+  try {
+    response = await fetch(request);
+  } catch (networkError) {
+    const hit = await cache.match(WEATHER_KEY);
+    if (!hit) throw networkError; // nothing cached: fail honestly
+    const envelope = await hit.json();
+    const ageS = Math.max(0, Math.round((Date.now() - envelope.cachedAt) / 1000));
+    const body = {
+      ...envelope.body,
+      skidzCache: {
+        stale: true,
+        cachedAt: envelope.cachedAt,
+        ageS,
+        observedAt: envelope.state ? envelope.state.observedAt : null,
+      },
+    };
+    return new Response(JSON.stringify(body), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Skidz-Weather-Stale': '1',
+        'X-Skidz-Weather-Age-S': String(ageS),
+      },
+    });
+  }
+  if (response.ok) {
+    try {
+      const body = await response.clone().json();
+      const envelope = {
+        v: 1,
+        cachedAt: Date.now(),
+        url: request.url,
+        state: weatherStateFrom(body),
+        body,
+      };
+      await cache.put(WEATHER_KEY, new Response(JSON.stringify(envelope), {
+        headers: { 'Content-Type': 'application/json' },
+      }));
+    } catch (_parseError) {
+      // Unparseable payload: serve it untouched, cache nothing.
+    }
+  }
+  return response;
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+
+  if (isWeatherRequest(url)) {
+    event.respondWith(weatherResponse(request));
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {

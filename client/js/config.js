@@ -37,3 +37,17 @@ export const CONFIG = {
     moneyThreshold: 500,
   },
 };
+
+// Service-worker cache contract (U-018). The service worker stamps
+// every cache name from this version — bump it to invalidate all SW
+// caches on the next activate. weatherKey is the fixed cache key the
+// last-known weather envelope lives under; weatherHost is the only
+// cross-origin host the SW intercepts (the Open-Meteo forecast API
+// weather.js reads). No polling anywhere: caches update on fetch
+// events and page-driven refresh only (G2).
+export const SW_CACHE = {
+  version: 2,
+  weatherKey: 'last-known-weather',
+  weatherHost: 'api.open-meteo.com',
+  weatherPath: '/v1/forecast',
+};

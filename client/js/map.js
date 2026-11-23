@@ -708,8 +708,13 @@ const Map = {
   update(dt, target, hour = BUS_DEFAULT_HOUR) {
     updateCamera(dt, target);
     busTravelCooldown = Math.max(0, busTravelCooldown - dt);
-    stepTransit(dt, target);
+    // The transit step's events ride back to the caller —
+    // the 'hit' event among them. (The host used to infer
+    // a bus kill from health + proximity because this call
+    // discarded them; the event is the fact, so it travels.)
+    const events = stepTransit(dt, target);
     updateSkyTrain(skyTrainSystem, dt, target);
+    return events;
   },
   updateBuses(dt, hour = BUS_DEFAULT_HOUR, target = null, onHit = null) {
     const events = stepTransit(dt, target);

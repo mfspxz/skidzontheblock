@@ -1585,18 +1585,18 @@ function update(dt) {
 
   V1.beforeUpdate(dt, game);
   Player.update(dt);
-  const healthBeforeMap = Player.stats.health;
-  Map.update?.(dt, Player, game.hour);
-  // S6a / Lane C Unit 3: the bus names its own cause. Map's
-  // stepTransit lands the hit inside Map.update and its hit
-  // event is discarded by that call, so the host reads the
-  // one honest proxy the seam leaves: health fell this step,
-  // no applier named a cause, and a bus stands at the body.
-  if (Player.stats.health < healthBeforeMap && !game.lastDeathCause) {
-    const busNear = (Map.buses || []).some(
-      (b) => Math.hypot(b.x - Player.x, b.y - Player.y) <= 40,
-    );
-    if (busNear) game.lastDeathCause = 'bus';
+  const mapEvents = Map.update?.(dt, Player, game.hour) || [];
+  // The bus names its own cause — by event, not by proxy.
+  // stepTransit's hit event rides back on Map.update's
+  // return (map.js threads it now); a hit event IS the
+  // naming. Buses are the only vehicles on this channel:
+  // cars name 'traffic' through loopDamage, and no other
+  // health fall in this call can mint the cause. (The old
+  // read — health fell + a bus centre within 40px — missed
+  // any hit whose bus centre stood further off, which is
+  // most of a 104px bus.)
+  if (mapEvents.some((e) => e && e.type === 'hit')) {
+    game.lastDeathCause = 'bus';
   }
   game.transitLabel = Map.transitLabel(); // U-010: statusLine() verbatim, never hardcoded
   const mv = Input.getMoveVector();

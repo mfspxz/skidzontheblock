@@ -234,6 +234,13 @@ const DEATH_CAUSE_LINES = {
   dead: 'The block took you. It does not say why.',
 };
 
+// The death screen's lookup, exported pure (the darknessAt
+// precedent): the line for a cause, the standing line for
+// anything unmapped — never silence.
+export function deathCauseLine(cause) {
+  return DEATH_CAUSE_LINES[cause] || DEATH_CAUSE_LINES.dead;
+}
+
 // --- night lighting (U-088, Closure Lane F Unit 3) ----------------
 // Spec §9.4's lighting model, as dials: the dark is a function
 // of the game clock (it is dark when it is dark — the same
@@ -1394,7 +1401,7 @@ function drawMenu(ctx, state, width, height) {
     // what you lost, where the stain waits, how you come back.
     const panel = drawPanel(ctx, width, height, DEAD_TITLE);
     const stain = state.lastStain || null;
-    const causeLine = DEATH_CAUSE_LINES[stain?.cause] || DEATH_CAUSE_LINES.dead;
+    const causeLine = deathCauseLine(stain?.cause);
     let y = drawMenuLine(ctx, 'dead-cause', causeLine, width / 2, panel.y + 104, panel.w, 15, true, COLORS.warn);
     const status = state.status || {};
     y = drawMenuLine(ctx, 'dead-kept', `The book keeps your standing: REP ${finite(status.rep, 0)} · ${status.tier || 'T0'}. Rep is not buried with the body.`,

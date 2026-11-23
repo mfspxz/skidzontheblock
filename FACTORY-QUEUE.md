@@ -1140,3 +1140,27 @@ U-002 lands and the tree is worth mirroring.
     frame fix lands) → replay_regression manifest
     refresh (enumerate every suite; fail loudly on
     any unlisted test file; one full all-green gate).
+  - BUNDLE REFRESH v2 DONE 2026-11-23 (Lane A) —
+    dist/ reassembled: 1,522 files / 113,252,456 B,
+    sha256-verified identical to the client tree;
+    delta vs Wave 7: +7 files (notes, papers,
+    manuals, bus, manual-index, npc-routines),
+    12 changed, 0 removed. tools/bundle_test 40/40
+    twice — incl. the U-025 offline chain composed
+    FROM THE BUNDLE's own modules (the shippable
+    artifact degrades honestly on its own). Commit
+    4e4d80e.
+  - PERF BASELINE v2 DONE 2026-11-23 (Lane A) — whole
+    frame best 2.843 ms = 17% of the 16.7 ms budget
+    (beats Wave 4's best); map.draw still 94–97% of
+    measured cost (the integration pass's first
+    target); ui.draw grew with the zone plate, still
+    17× under its line. SCOPE NOTE (receipt): boot/
+    menu state only — the pass owes a PLAY-STATE perf
+    run once the Phase 1 systems are in the loop.
+    Commit fb48054.
+  - Lane A Wave 12 DISPATCHED: dial-sheet addendum
+    v2 (full-tree G3 re-audit, re-runnable checker;
+    credits-door gaps are findings for Lane C) →
+    WO-004 wiring test determinism (the twice-seen
+    load flake, mechanism named).

@@ -8,6 +8,7 @@ import { UI } from './ui.js';
 import { AudioSFX } from './audio.js';
 import { V1 } from './v1.js';
 import { Juice } from './juice.js';
+import { Rag } from './rag.js';
 
 const FIXED_DT = 1 / 60;
 const MAX_FRAME_DELTA = 0.05;
@@ -115,6 +116,7 @@ function boot() {
   ctx = canvas.getContext('2d');
 
   V1.init(game);
+  Rag.init(game);
   UI.showMenu(game.state);
   UI.setHUD(game);
   document.body.dataset.gameReady = 'true';

@@ -12,7 +12,7 @@ import { Rag } from './rag.js';
 import { createRecorder, createReplayStore, defaultStorage } from './replay.js';
 import {
   createAccount, loadAccount, saveAccount, createStainStore,
-  applyDeath, stainPlayback, ghostSkin, drawGhost, mergeStains,
+  applyDeath, stainPlayback, ghostSkin, drawGhost, mergeStains, curatedHauntings,
 } from './stain.js';
 import { createGovernor } from './systems/governor.js';
 import { statusOf } from './systems/character.js';
@@ -514,34 +514,88 @@ function refreshStainVisuals() {
       touched: false,
     }))
     .filter((visual) => visual.player);
+  // The merged list surface (own + curated, deduped by id):
+  // what a returning player is pointed at. Visuals above stay
+  // own-stain-only — curated replays are provenance refs
+  // (curated:<slug>), not logs in the local replay store.
+  game.stainList = mergeStains(stainStore.list(ZONE));
+}
+
+// F5: the haunting pool for the zone — local stains, the
+// curated hauntings, and the WO-103 registry's, merged by
+// the haunting client. Offline it degrades to the labelled
+// local-only pool (RFC-001 C3); the loop's own stain visuals
+// stay local (their replays live in the local store).
+async function refreshHauntings() {
+  if (!hauntingClient) { game.integration.haunting = 'local-only (no client)'; return; }
+  try {
+    const result = await hauntingClient.fetchZone(ZONE, {
+      localStains: stainStore.list(ZONE),
+      curatedStains: curatedHauntings(),
+    });
+    game.hauntingPool = result.pool;
+    game.integration.haunting = result.ok ? 'server' : `local-only (${result.code})`;
+  } catch (err) {
+    game.integration.haunting = `local-only (${err && err.message})`;
+  }
 }
 
 // Runs at the v1.js respawn point: the stain is written and the tithe
 // taken BEFORE the respawn wakes the next character at spawn.
+//
+// F4: death costs flow through applyDeath + governor
+// transitions ONLY. The jam respawn's old silent cash skim
+// lived in v1.js's respawn() — that line is Stream 2's file;
+// the cross-call is named in receipts/INTEGRATION-S1.md.
+// Nothing in this handler takes cash outside a receipt.
+//
+// GAP-4 composition (proven by full_life_live, 119/119): the
+// stain account's rep is first set to the governor's fold —
+// the canonical number — so stain.js's tithe arithmetic runs
+// on it; the tithe then lands as a negative rep-grant
+// through the sync client, and start-life rides the queue
+// behind it. Both ledgers read the same rep after death.
 function handleDeath() {
   recorder.record({
     mx: 0, my: 0, act: 0, x: Player.x, y: Player.y, f: Player.facing, ev: 'death',
   });
-  const character = {
-    name: 'green',
-    tier: 'T0',
-    cash: game.cash || 0,
-    inventory: [],
-    respect: { DEALERS: 0, OUTREACH: 0, SECURITY: 0, LAW: 0 },
-    alive: true,
-  };
+  const replayLog = recorder.lastSeconds(600);
+  const repBefore = governor.totals().rep;
+  account.rep = repBefore;
+  let stain = null;
   try {
-    applyDeath({
+    stain = applyDeath({
       account, character, stainStore, replayStore,
-      replayLog: recorder.lastSeconds(600),
+      replayLog,
       zone: ZONE, x: Player.x, y: Player.y, at: Date.now(), cause: 'dead',
     });
     saveAccount(storage, account);
   } catch (err) {
     console.warn('WO-010 death recording failed:', err);
   }
+  if (stain) {
+    tonight.stains.push(stain);
+    const tithe = repBefore - account.rep;
+    if (tithe > 0) {
+      proposeViaSync({ type: 'rep-grant', amount: -tithe, source: 'death-tithe' });
+    }
+    if (hauntingClient) {
+      hauntingClient.submitDeath(stain, replayLog)
+        .catch(() => { /* queued in the client; retried on flush */ });
+    }
+    game.lastStain = stain;
+  }
+  startLifeViaSync();
+  character.alive = true; // the next character is born at respawn
+  savePlayerNow();
   recorder = createRecorder({ charId: 'v1' });
   refreshStainVisuals();
+  if (stain) {
+    // F5: a returning player is POINTED at their stain.
+    UI.showPrompt(
+      `You died. Your stain waits at (${Math.round(stain.x)}, ${Math.round(stain.y)}) — go and meet yourself.`,
+    );
+  }
 }
 
 function setState(state) {

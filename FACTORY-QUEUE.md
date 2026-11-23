@@ -1634,6 +1634,24 @@ U-002 lands and the tree is worth mirroring.
     the dial-checker flip IF Lane C's credits-door
     receipt has landed (else skipped, not waited
     on).
+  - CREDITS DOOR CLOSED 2026-11-23 (Lane C): all
+    13 registries Lane A's audits found unreachable
+    are wired into credits.js under the proposed
+    keys, proven by object identity in credits_test
+    (57/57, coordinator-verified). v1-merch's
+    buried constants moved into MERCH_DIALS at
+    unchanged values (six dials — the four named
+    plus two the lane's sweep found); behaviour
+    byte-identical on the unedited suites. The
+    door's only remaining gaps are Lane B's two
+    newest registries (EPISODE_DIALS, ZONE_DIALS),
+    named with proposed keys episodes / zoneNet.
+    Commits 61a645d + 82b58fb.
+  - Lane C Wave 15 DISPATCHED: door follow-through
+    (episodes in; zoneNet when Lane B's module
+    commits) + U-039 street tax (the registry's
+    inert 10% on merch_block_south resales becomes
+    applied, named in every taxed record).
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

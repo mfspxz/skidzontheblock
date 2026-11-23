@@ -793,6 +793,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "Dials": {"character":{"lockerSlots":4},"factions":{"actions":{"dealing":{"minus":{"amount":10,"faction":"LAW"},"plus":{"amount":10,"faction":"DEALERS"}},"inform":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"LAW"}},"outreach-work":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"OUTREACH"}},"security-shift":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"SECURITY"}}},"burn":{"factionDelta":-30,"repDelta":-10},"gates":{"audience:dealers":{"faction":"DEALERS","kind":"faction","min":50},"job:crew-work":{"faction":"DEALERS","kind":"faction","min":30},"job:dealing":{"kind":"tier","tier":"T2"},"spot:couch":{"faction":"OUTREACH","kind":"faction","min":30},"spot:squat":{"faction":"DEALERS","kind":"faction","min":10}},"lawBands":[{"aggroRadiusPx":0,"level":0,"min":20,"patrolSpeedScale":0.65,"suspicionFloor":0},{"aggroRadiusPx":150,"level":1,"min":-19,"patrolSpeedScale":0.8,"suspicionFloor":10},{"aggroRadiusPx":220,"level":2,"min":-49,"patrolSpeedScale":1,"suspicionFloor":35},{"aggroRadiusPx":300,"level":3,"min":-100,"patrolSpeedScale":1.15,"suspicionFloor":60}],"meterMax":100,"meterMin":-100,"priceBands":[{"min":50,"multiplier":0.9},{"min":20,"multiplier":1},{"min":-19,"multiplier":1.1},{"min":-100,"multiplier":1.25}]},"status":{"tiers":{"T1":{"cashHandled":250,"factionMin":null,"rep":25},"T2":{"cashHandled":1000,"factionMin":25,"rep":75},"T3":{"cashHandled":3000,"factionMin":50,"rep":200},"T4":{"cashHandled":10000,"factionMin":75,"rep":500}},"unlocks":{"T0":["errands","depot"],"T1":["trike-shifts","paper-routes"],"T2":["dealing","commissions","better-sleep-spots"],"T3":["faction-audiences","crew-jobs","box-priority"],"T4":["golden-ghost","paper-leads-box"]}}},
   "ENCOUNTER_DIALS": {"dealItem":"phone","defaultWares":["soup","coffee"],"waresByKind":{"merch-blanket":["soup","coffee","collectible","spray_can"],"native-block":["soup","coffee"],"nw-corner":["coffee","soup","collectible"]}},
   "EPISODE_DIALS": {"packageFormat":"skidz-episode/1","soldVia":"itch / the game's site"},
+  "FEDERATION_DIALS": {"attestationTtlS":86400,"carrySource":"federation-carry","defederatedSource":"federation-defederated"},
   "INPUT_DIALS": {"joystickDeadzone":0.15,"touchTargetMinPx":44},
   "JOBS_DIALS": {"arriveRadiusPx":4,"baseRejectFrac":0.06,"boardDwellSec":3,"collectDwellSec":5,"containerRateCents":10,"containersMaxPerStop":46,"containersMinPerStop":18,"countDwellSec":6,"depotCapacity":240,"errandBoardSize":4,"errandPayBaseCents":150,"errandPayPerMeterCents":0.5,"fareBaseCents":300,"farePerMeterCents":1.2,"faresPerShift":3,"pixelsPerMeter":8,"rejectReviewFrac":0.2,"splitCustomer":0.69,"splitDriver":0.21,"tipCollisionPenalty":0.34,"tipHitPenalty":0.5,"tipMaxFrac":0.3,"tipWeightClean":2,"tipWeightDirect":1,"tipWeightFast":1,"trikePxPerSec":200,"unlockTier":{"depot":"T0","errand":"T0","trike":"T1"},"walkPxPerSec":111},
   "MAP_RENDER_DIALS": {"cullMarginPx":0},
@@ -975,6 +976,48 @@ expectation returns to `[]`.
 | maxEntrants | 100 | the zone design point (WO-301) |
 | listLimit | 20 | parties listed per zone read |
 
+## Addendum v6 — Wave 19: the PARTY closure landed, and the tree grew again (2026-11-23, Lane A)
+
+The v5 prediction's other half held. party.js
+committed (d4d6ab0) and Lane C's Wave 17 wired
+PARTY_DIALS as `party` (receipts/DOOR4-laneC.md,
+bc8e47f) — the door now carries **38 static entries +
+the live `systems` getter**, and every registry of
+the DOOR3 set plus PARTY_DIALS is reachable through
+it. PARTY_DIALS' committed values equal the v5
+mid-flight capture: this addendum's live re-capture
+changed **zero** existing snapshot values. Lane A's
+checker is flipped to match (door count 38; for that
+whole set the gap check is the pure closure
+assertion, and the missing list for it is **empty** —
+the closure the checker now asserts outright).
+
+The gap did not stay empty, and the bell is why we
+know — the same shape as v5: Lane B's next module,
+`client/js/systems/federation.js` (WO-402, Phase 4
+federation), is in the tree uncommitted and exports
+a new registry. The tree now carries **39 named
+registries** (40 sheeted names with systems `Dials`);
+the snapshot above is re-captured live at this
+addendum — its **only** change is FEDERATION_DIALS'
+addition, zero existing values moved. FEDERATION_DIALS
+is captured from the on-disk, uncommitted module
+under the v4 precedent — if Lane B's values move
+before the module commits, the snapshot check is the
+bell that rings. The door gap is therefore exactly
+**one named registry (FEDERATION_DIALS)**; proposed
+door key `federation`. When federation.js commits
+and the door wires it, the expectation returns to
+`[]`.
+
+### FEDERATION_DIALS — client/js/systems/federation.js (WO-402, Lane B, in flight)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| attestationTtlS | 86400 | how long a home block's word stands abroad (24 h; the issuing block's operator may override by env, FEDERATION_ATTESTATION_TTL_S) |
+| carrySource | "federation-carry" | entitlement-chain source stamped on a locker item carried in from its home block |
+| defederatedSource | "federation-defederated" | entitlement-chain source stamped when a carried item's home block is defederated |
+
 ---
 
 *End of sheet. Audit findings (buried constants, doctrine
@@ -992,7 +1035,10 @@ closure, EPISODE_DIALS + MERCH_DIALS + ZONE_DIALS,
 the one-named-registry gap) is receipted in
 receipts/DIALS3-laneA.md; Addendum v5 (the closure
 landed, ZONE_DIALS' values held, PARTY_DIALS) is
-receipted in receipts/DIALS4-laneA.md. G4
+receipted in receipts/DIALS4-laneA.md; Addendum v6
+(the PARTY closure landed, FEDERATION_DIALS sheeted
+mid-flight) is receipted in
+receipts/DIALS5-laneA.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at
 integration.*

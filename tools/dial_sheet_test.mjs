@@ -18,9 +18,20 @@
 //           receipts/DIALS4-laneA.md). It did not stay
 //           empty: Lane B's in-flight party.js (WO-302)
 //           grew PARTY_DIALS in the tree before its module
-//           committed, so EXPECTED_MISSING names it alone
-//           until it lands and the door wires it — the
-//           designed bell, working as designed. If the
+//           committed, so EXPECTED_MISSING named it alone
+//           — the designed bell, working as designed.
+//           party.js has since committed (d4d6ab0) and
+//           Lane C's Wave 17 wired it as `party`
+//           (receipts/DOOR4-laneC.md, bc8e47f); Lane A
+//           Wave 19 flipped the door count to 38 and the
+//           DOOR3+PARTY set stands closed, asserted
+//           outright (receipts/DIALS5-laneA.md). The tree
+//           grew again in the same wave: Lane B's
+//           in-flight federation.js (WO-402) exports
+//           FEDERATION_DIALS uncommitted, so
+//           EXPECTED_MISSING names it alone until it
+//           lands and the door wires it — the designed
+//           bell, working as designed. If the
 //           door's owner closes or grows the gap, this
 //           test goes red until the sheet + this
 //           expectation are updated — by design.
@@ -105,7 +116,7 @@ for (const full of walk(jsRoot)) {
   if (names.length) treeByFile.set(path.relative(repoRoot, full), names);
 }
 const treeNames = [...treeByFile.values()].flat().sort();
-check('tree enumeration finds the 38 named registries', treeNames.length === 38, `${treeNames.length} found`);
+check('tree enumeration finds the 39 named registries', treeNames.length === 39, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -152,24 +163,27 @@ check("door carries the live 'systems' getter", 'systems' in DIAL_REGISTRIES);
 const doorValues = new Set(
   Object.entries(DIAL_REGISTRIES).filter(([k]) => k !== 'systems').map(([, v]) => v),
 );
-check('door has 37 static entries + systems', doorValues.size === 37, `${doorValues.size} static`);
+check('door has 38 static entries + systems', doorValues.size === 38, `${doorValues.size} static`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
-// The DOOR3 gap is CLOSED: the 13 Addendum v2/v3
+// The DOOR3+PARTY gap is CLOSED (Lane A Wave 19,
+// receipts/DIALS5-laneA.md): the 13 Addendum v2/v3
 // registries, MERCH_DIALS and EPISODE_DIALS were wired
 // in Lane C Waves 14–15 (receipts/CREDITS-DOOR-laneC.md,
-// DOOR2-laneC.md), and the last of that set, ZONE_DIALS
-// (systems/zone-net.js, WO-301, committed 6d198a7), was
-// wired as 'zoneNet' in Lane C Wave 16
-// (receipts/DOOR3-laneC.md, e1af06b) — the pure closure
-// assertion this check became in Lane A Wave 18 held
-// for that whole set. The one remaining gap is new and
-// named here: PARTY_DIALS, whose module
-// (systems/party.js, WO-302) is still uncommitted Lane B
-// work — proposed door key 'party'. When it lands, this
-// list returns to [].
-const EXPECTED_MISSING = ['PARTY_DIALS'];
+// DOOR2-laneC.md); ZONE_DIALS (systems/zone-net.js,
+// WO-301, committed 6d198a7) was wired as 'zoneNet' in
+// Lane C Wave 16 (receipts/DOOR3-laneC.md, e1af06b);
+// and PARTY_DIALS (systems/party.js, WO-302, committed
+// d4d6ab0) was wired as 'party' in Lane C Wave 17
+// (receipts/DOOR4-laneC.md, bc8e47f) — for that whole
+// set this check is the pure closure assertion, and it
+// passes. The one remaining gap is new and named
+// here: FEDERATION_DIALS, whose module
+// (systems/federation.js, WO-402) is still uncommitted
+// Lane B work — proposed door key 'federation'. When
+// it lands, this list returns to [].
+const EXPECTED_MISSING = ['FEDERATION_DIALS'];
 check(
-  'door gap is exactly the one named in-flight registry (PARTY_DIALS, WO-302; the Addendum v2/v3 13 + MERCH_DIALS + EPISODE_DIALS + ZONE_DIALS are wired)',
+  'door gap is exactly the one named in-flight registry (FEDERATION_DIALS, WO-402; the Addendum v2/v3 13 + MERCH_DIALS + EPISODE_DIALS + ZONE_DIALS + PARTY_DIALS are wired)',
   JSON.stringify(missing) === JSON.stringify(EXPECTED_MISSING),
   `missing=${missing.join(', ')}`,
 );

@@ -19,6 +19,9 @@ export class FakeD1 {
     this.receipts = [];        // {account_id, scope, seq, type, data, prev, seal}
     this.archived = [];        // {account_id, life_index, seq, type, data, prev, seal}
     this.rates = new Map();    // `${id}|${window}` -> count
+    this.identities = new Map(); // id -> {key_id, public_key, envelope_count, stain_count, created_at}
+    this.stains = new Map();   // stain_id -> {account_id, zone, x, y, at, cause, tier, char_name, replay_ref, views, created_at}
+    this.replays = new Map();  // replay_ref -> log (JSON text)
   }
 
   prepare(sql) {
@@ -90,6 +93,84 @@ export class FakeD1 {
     if (text === S.rateRead) {
       const count = this.rates.get(`${args[0]}|${args[1]}`) || 0;
       return mode === 'first' ? { count } : [{ count }];
+    }
+    // WO-102 identities.
+    if (text === S.identityGet) {
+      const row = this.identities.get(args[0]);
+      return mode === 'first'
+        ? (row ? { account_id: args[0], ...row } : null)
+        : (row ? [{ account_id: args[0], ...row }] : []);
+    }
+    if (text === S.identityInsert) {
+      if (this.identities.has(args[0])) throw new Error('UNIQUE constraint failed: identities');
+      this.identities.set(args[0], {
+        key_id: args[1], public_key: args[2], envelope_count: 0, stain_count: 0, created_at: args[3],
+      });
+      return null;
+    }
+    if (text === S.identityBumpEnvelope) {
+      const row = this.identities.get(args[0]);
+      if (row) row.envelope_count += 1;
+      return null;
+    }
+    if (text === S.identityBumpStain) {
+      const row = this.identities.get(args[0]);
+      if (row) row.stain_count += 1;
+      return null;
+    }
+    // WO-103 haunting registry.
+    const stainRow = (id, s) => ({
+      stain_id: id, account_id: s.account_id, zone: s.zone, x: s.x, y: s.y, at: s.at,
+      cause: s.cause, tier: s.tier, char_name: s.char_name, replay_ref: s.replay_ref, views: s.views,
+    });
+    if (text === S.stainInsert) {
+      const [stain_id, account_id, zone, x, y, at, cause, tier, char_name, replay_ref, created_at] = args;
+      if (this.stains.has(stain_id)) throw new Error('UNIQUE constraint failed: stains');
+      this.stains.set(stain_id, {
+        account_id, zone, x, y, at, cause, tier, char_name, replay_ref, views: 0, created_at,
+      });
+      return null;
+    }
+    if (text === S.stainGet) {
+      const s = this.stains.get(args[0]);
+      return mode === 'first' ? (s ? stainRow(args[0], s) : null) : (s ? [stainRow(args[0], s)] : []);
+    }
+    if (text === S.stainsByZone) {
+      const rows = [...this.stains.entries()]
+        .filter(([, s]) => s.zone === args[0])
+        .sort((a, b) => b[1].at - a[1].at)
+        .map(([id, s]) => stainRow(id, s));
+      return mode === 'first' ? (rows[0] || null) : rows;
+    }
+    if (text === S.stainTouch) {
+      const s = this.stains.get(args[0]);
+      if (s) s.views += 1;
+      return null;
+    }
+    if (text === S.stainCountZone) {
+      const n = [...this.stains.values()].filter(s => s.zone === args[0]).length;
+      return mode === 'first' ? { n } : [{ n }];
+    }
+    if (text === S.stainFadeCandidates || text === S.stainPrune) {
+      const [zone, limit] = args;
+      const candidates = [...this.stains.entries()]
+        .filter(([, s]) => s.zone === zone && s.views === 0)
+        .sort((a, b) => a[1].at - b[1].at)
+        .slice(0, limit)
+        .map(([stain_id]) => ({ stain_id }));
+      if (text === S.stainPrune) {
+        for (const c of candidates) this.stains.delete(c.stain_id);
+        return null;
+      }
+      return mode === 'first' ? (candidates[0] || null) : candidates;
+    }
+    if (text === S.replayPut) {
+      if (!this.replays.has(args[0])) this.replays.set(args[0], args[1]);
+      return null;
+    }
+    if (text === S.replayGet) {
+      const log = this.replays.get(args[0]);
+      return mode === 'first' ? (log !== undefined ? { log } : null) : (log !== undefined ? [{ log }] : []);
     }
     throw new Error(`FakeD1: unknown SQL: ${text}`);
   }

@@ -41,3 +41,45 @@ CREATE TABLE IF NOT EXISTS rate_counters (
   count        INTEGER NOT NULL,
   PRIMARY KEY (account_id, window_start)
 );
+
+-- WO-102: identity pins. One Ed25519 public key per account,
+-- pinned at registration; a different key is a conflict,
+-- never a silent re-pin. The two counters are the author's
+-- version-vector positions on their two Noter streams:
+-- envelope_count for governor sync, stain_count for the
+-- haunting stream (WO-103).
+CREATE TABLE IF NOT EXISTS identities (
+  account_id     TEXT PRIMARY KEY,
+  key_id         TEXT NOT NULL,
+  public_key     TEXT NOT NULL,
+  envelope_count INTEGER NOT NULL DEFAULT 0,
+  stain_count    INTEGER NOT NULL DEFAULT 0,
+  created_at     INTEGER NOT NULL
+);
+
+-- WO-103: the haunting registry (spec 4.1). The stain index
+-- is zone-keyed (reads on zone entry only, G2); replay blobs
+-- are the sealed input logs the stains name — D1 carries
+-- them until the Worker grows the R2 binding of spec 6.6.
+CREATE TABLE IF NOT EXISTS stains (
+  stain_id   TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  zone       TEXT NOT NULL,
+  x          REAL NOT NULL,
+  y          REAL NOT NULL,
+  at         INTEGER NOT NULL,
+  cause      TEXT NOT NULL,
+  tier       TEXT NOT NULL,
+  char_name  TEXT NOT NULL,
+  replay_ref TEXT NOT NULL,
+  views      INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS stains_by_zone ON stains (zone, at);
+
+CREATE TABLE IF NOT EXISTS replays (
+  replay_ref TEXT PRIMARY KEY,
+  log        TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);

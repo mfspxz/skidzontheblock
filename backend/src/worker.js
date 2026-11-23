@@ -1,4 +1,8 @@
 // WO-101 — skidz-governor: the governor, online (spec 6.3).
+// WO-102 — Noter-envelope sync: identity-pinned accounts,
+//          offline queues settling in order (spec 6.7).
+// WO-103 — the haunting service: stains/ghosts per zone
+//          (spec 4.1/4.2).
 //
 // Routes (reads/writes happen only while answering a request
 // — G2, no polling anywhere):
@@ -6,18 +10,45 @@
 //   POST /v1/propose        one signed envelope: a governor
 //                           transition, or the control
 //                           transition {type:'start-life'}
+//                           (WO-101 raw path; sync below is
+//                           the identity-bearing one)
+//   POST /v1/register       pin an account's Ed25519 key
+//   POST /v1/sync           a batch of Noter envelopes, each
+//                           carrying one WO-101 envelope:
+//                           identity -> version vector ->
+//                           envelope chain -> governor
 //   GET  /v1/totals?account=<id>
-//                           totals folded server-side from the
-//                           stored receipt chains
-//
-// The client is not wired to this yet (WO-102 sync does
-// that); the local governor remains the Phase 0 authority
-// until then. Both run the same module.
+//                           totals folded server-side from
+//                           the stored receipt chains, plus
+//                           the envelope head + stream count
+//                           a sync client chains from
+//   POST /v1/stains         one Noter envelope, kind
+//                           'stain-submit': a death, with
+//                           its sealed replay log
+//   POST /v1/stains/touch   one Noter envelope, kind
+//                           'stain-touch': play a stain,
+//                           incrementing its server-side
+//                           view count
+//   GET  /v1/stains?zone=<zone>
+//                           the zone's stain index (zone
+//                           entry is the player event)
+//   GET  /v1/stains/replay?ref=<replayRef>
+//                           the sealed replay log a stain
+//                           names (touch/playback is the
+//                           player event)
 
 import {
   GENESIS, verifyEnvelope, loadAccount, hydrateGovernor,
   persistCommit, persistStartLife, rateConfig, checkRateLimit,
+  getIdentity, registerIdentity, bumpEnvelopeCount, bumpStainCount,
 } from './core.js';
+import {
+  keyIdFor, checkNoterShape, verifyNoterIdentity, checkVersionVector,
+} from './noter.js';
+import {
+  stainCap, submitStain, listStains, getReplay, touchStain,
+} from './haunting.js';
+import { verifyLog } from '../../client/js/replay.js';
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
@@ -94,13 +125,221 @@ async function totals(url, env) {
   if (!chainCheck.ok) {
     return json(500, { ok: false, code: 'stored-chain-broken', detail: chainCheck.code });
   }
+  const identity = await getIdentity(env.DB, accountId);
   return json(200, {
     ok: true,
     accountId,
     totals: gov.totals(),
     archivedLives: stored.archivedLives,
     receipts: { account: stored.accountReceipts.length, life: stored.lifeReceipts.length },
+    envelopeHead: stored.envelopeHead,
+    envelopeCount: identity ? identity.envelopeCount : 0,
+    stainCount: identity ? identity.stainCount : 0,
   });
+}
+
+// --- WO-102: identity registration ---------------------------
+
+async function register(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json(400, { ok: false, code: 'invalid-json' });
+  }
+  if (!body || typeof body.accountId !== 'string' || !body.accountId
+    || typeof body.keyId !== 'string' || !body.keyId
+    || typeof body.publicKey !== 'string' || !body.publicKey) {
+    return json(400, { ok: false, code: 'invalid-registration' });
+  }
+  // The key id must name the key it claims to name.
+  if (keyIdFor(body.publicKey) !== body.keyId) {
+    return json(400, { ok: false, code: 'identity-key-id-mismatch' });
+  }
+  const nowS = Math.floor(Date.now() / 1000);
+  const result = await registerIdentity(env.DB, body.accountId, body.keyId, body.publicKey, nowS);
+  if (!result.ok) return json(409, { ok: false, code: result.code });
+  return json(200, { ok: true, accountId: body.accountId, keyId: body.keyId, already: result.already });
+}
+
+// --- WO-102: the sync batch ------------------------------------
+// Envelopes settle in order. The batch stops at the first
+// failure: everything before it is sealed history and stays
+// committed; the response carries per-envelope results plus
+// the failing code, the current head, and the folded totals,
+// so the client can re-chain the remainder and continue.
+
+function syncFailure(status, code, results, view) {
+  return json(status, {
+    ok: false, code, results,
+    totals: view.totals, head: view.head,
+    envelopeCount: view.envelopeCount, archivedLives: view.archivedLives,
+  });
+}
+
+async function syncBatch(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json(400, { ok: false, code: 'invalid-json' });
+  }
+  const maxBatch = Number.parseInt(env.SYNC_BATCH_MAX ?? '100', 10) || 100;
+  if (!body || !Array.isArray(body.envelopes) || body.envelopes.length === 0 || body.envelopes.length > maxBatch) {
+    return json(400, { ok: false, code: 'invalid-sync-batch' });
+  }
+  const envelopes = body.envelopes;
+  const first = envelopes[0];
+  const shape0 = checkNoterShape(first);
+  if (!shape0.ok) return json(400, { ok: false, code: shape0.code, results: [] });
+  const accountId = first.author;
+  const nowS = Math.floor(Date.now() / 1000);
+
+  const identity = await getIdentity(env.DB, accountId);
+  if (!identity) return json(403, { ok: false, code: 'identity-unregistered', results: [] });
+
+  const rate = await checkRateLimit(env.DB, accountId, rateConfig(env), nowS);
+  if (rate.limited) {
+    return json(429, { ok: false, code: 'rate-limited', count: rate.count, windowStart: rate.windowStart, results: [] });
+  }
+
+  const results = [];
+  let accepted = 0;
+  const view = async () => {
+    const stored = await loadAccount(env.DB, accountId);
+    const base = stored || { envelopeHead: GENESIS, accountReceipts: [], lifeReceipts: [], archivedLives: 0 };
+    return {
+      totals: hydrateGovernor(base).totals(),
+      head: base.envelopeHead,
+      envelopeCount: identity.envelopeCount + accepted,
+      archivedLives: base.archivedLives,
+    };
+  };
+
+  for (let i = 0; i < envelopes.length; i += 1) {
+    const envelope = envelopes[i];
+    const fail = async (status, code) => {
+      results.push({ index: i, ok: false, code });
+      return syncFailure(status, code, results, await view());
+    };
+    if (!envelope || envelope.author !== accountId || envelope.kind !== 'governor-sync') {
+      return fail(400, 'invalid-noter-envelope');
+    }
+    const idCheck = await verifyNoterIdentity(envelope, identity);
+    if (!idCheck.ok) return fail(idCheck.status, idCheck.code);
+    const vv = checkVersionVector(envelope, accountId, identity.envelopeCount + accepted + 1);
+    if (!vv.ok) return fail(vv.status, vv.code);
+
+    const content = envelope.content;
+    if (!content || content.accountId !== accountId) return fail(400, 'invalid-envelope');
+    const stored = await loadAccount(env.DB, accountId);
+    const expectedHead = stored ? stored.envelopeHead : GENESIS;
+    const verdict = verifyEnvelope(content, expectedHead);
+    if (!verdict.ok) return fail(401, verdict.code);
+
+    const base = stored || { envelopeHead: GENESIS, accountReceipts: [], lifeReceipts: [], archivedLives: 0 };
+    const gov = hydrateGovernor(base);
+    const chainCheck = gov.verifyChain();
+    if (!chainCheck.ok) return fail(500, 'stored-chain-broken');
+
+    if (content.transition.type === 'start-life') {
+      await persistStartLife(env.DB, accountId, base, content, nowS);
+      await bumpEnvelopeCount(env.DB, accountId);
+      accepted += 1;
+      const fresh = hydrateGovernor({ accountReceipts: base.accountReceipts, lifeReceipts: [] });
+      results.push({ index: i, ok: true, control: 'start-life', totals: fresh.totals() });
+      continue;
+    }
+    const before = { account: base.accountReceipts.length, life: base.lifeReceipts.length };
+    const result = gov.propose(content.transition);
+    if (!result.ok) return fail(422, result.code);
+    await persistCommit(env.DB, accountId, gov, before, content, nowS);
+    await bumpEnvelopeCount(env.DB, accountId);
+    accepted += 1;
+    results.push({ index: i, ok: true, receipts: result.receipts, totals: result.totals });
+  }
+
+  const finalView = await view();
+  return json(200, {
+    ok: true, results,
+    totals: finalView.totals, head: finalView.head,
+    envelopeCount: finalView.envelopeCount, archivedLives: finalView.archivedLives,
+  });
+}
+
+// --- WO-103: the haunting service --------------------------------
+// Submissions and touches are Noter envelopes on the author's
+// '<accountId>:stains' stream; fetches are plain reads on
+// player events (zone entry, stain touch).
+
+async function stainSubmit(request, env) {
+  let envelope;
+  try {
+    envelope = await request.json();
+  } catch {
+    return json(400, { ok: false, code: 'invalid-json' });
+  }
+  const shape = checkNoterShape(envelope);
+  if (!shape.ok) return json(400, { ok: false, code: shape.code });
+  const accountId = envelope.author;
+  const identity = await getIdentity(env.DB, accountId);
+  const idCheck = await verifyNoterIdentity(envelope, identity);
+  if (!idCheck.ok) return json(idCheck.status, { ok: false, code: idCheck.code });
+  if (envelope.kind !== 'stain-submit') return json(400, { ok: false, code: 'invalid-noter-envelope' });
+  const streamKey = `${accountId}:stains`;
+  const vv = checkVersionVector(envelope, streamKey, identity.stainCount + 1);
+  if (!vv.ok) return json(vv.status, { ok: false, code: vv.code });
+  const nowS = Math.floor(Date.now() / 1000);
+  const rate = await checkRateLimit(env.DB, accountId, rateConfig(env), nowS);
+  if (rate.limited) return json(429, { ok: false, code: 'rate-limited' });
+  const result = await submitStain(env.DB, accountId, envelope.content, stainCap(env), nowS);
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpStainCount(env.DB, accountId);
+  return json(200, {
+    ok: true, stain: result.stain, pruned: result.pruned,
+    already: result.already, stainCount: identity.stainCount + 1,
+  });
+}
+
+async function stainTouch(request, env) {
+  let envelope;
+  try {
+    envelope = await request.json();
+  } catch {
+    return json(400, { ok: false, code: 'invalid-json' });
+  }
+  const shape = checkNoterShape(envelope);
+  if (!shape.ok) return json(400, { ok: false, code: shape.code });
+  const accountId = envelope.author;
+  const identity = await getIdentity(env.DB, accountId);
+  const idCheck = await verifyNoterIdentity(envelope, identity);
+  if (!idCheck.ok) return json(idCheck.status, { ok: false, code: idCheck.code });
+  if (envelope.kind !== 'stain-touch') return json(400, { ok: false, code: 'invalid-noter-envelope' });
+  const streamKey = `${accountId}:stains`;
+  const vv = checkVersionVector(envelope, streamKey, identity.stainCount + 1);
+  if (!vv.ok) return json(vv.status, { ok: false, code: vv.code });
+  const stainId = envelope.content && envelope.content.stainId;
+  if (typeof stainId !== 'string' || !stainId) return json(400, { ok: false, code: 'invalid-stain' });
+  const stain = await touchStain(env.DB, stainId);
+  if (!stain) return json(404, { ok: false, code: 'unknown-stain' });
+  await bumpStainCount(env.DB, accountId);
+  return json(200, { ok: true, stain, stainCount: identity.stainCount + 1 });
+}
+
+async function stainsForZone(url, env) {
+  const zone = url.searchParams.get('zone');
+  if (!zone) return json(400, { ok: false, code: 'invalid-request' });
+  const stains = await listStains(env.DB, zone);
+  return json(200, { ok: true, zone, stains, cap: stainCap(env) });
+}
+
+async function stainReplay(url, env) {
+  const ref = url.searchParams.get('ref');
+  if (!ref) return json(400, { ok: false, code: 'invalid-request' });
+  const log = await getReplay(env.DB, ref);
+  if (!log) return json(404, { ok: false, code: 'unknown-replay' });
+  if (!verifyLog(log)) return json(500, { ok: false, code: 'stored-replay-broken' });
+  return json(200, { ok: true, replayRef: ref, replayLog: log });
 }
 
 export default {
@@ -113,8 +352,26 @@ export default {
       if (request.method === 'POST' && url.pathname === '/v1/propose') {
         return await propose(request, env);
       }
+      if (request.method === 'POST' && url.pathname === '/v1/register') {
+        return await register(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/sync') {
+        return await syncBatch(request, env);
+      }
       if (request.method === 'GET' && url.pathname === '/v1/totals') {
         return await totals(url, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/stains') {
+        return await stainSubmit(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/stains/touch') {
+        return await stainTouch(request, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/stains') {
+        return await stainsForZone(url, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/stains/replay') {
+        return await stainReplay(url, env);
       }
       return json(404, { ok: false, code: 'no-route' });
     } catch (err) {

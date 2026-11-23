@@ -19,7 +19,7 @@ export const GENESIS = 'GENESIS';
 
 // --- seal primitives (byte-identical to governor.js) -------
 
-function sealFor(text) {
+export function sealFor(text) {
   let h1 = 0xdeadbeef;
   let h2 = 0x41c6ce57;
   for (let i = 0; i < text.length; i += 1) {
@@ -32,7 +32,7 @@ function sealFor(text) {
   return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
 }
 
-function canonical(value) {
+export function canonical(value) {
   if (value === null || typeof value !== 'object') return JSON.stringify(value);
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
   const keys = Object.keys(value).sort();
@@ -92,6 +92,28 @@ const SQL = {
   lifeDelete: "DELETE FROM receipts WHERE account_id = ? AND scope = 'life'",
   rateUpsert: 'INSERT INTO rate_counters (account_id, window_start, count) VALUES (?, ?, 1) ON CONFLICT(account_id, window_start) DO UPDATE SET count = count + 1',
   rateRead: 'SELECT count FROM rate_counters WHERE account_id = ? AND window_start = ?',
+  // WO-102: identity pins + per-author stream counters. The
+  // envelope_count is the governor-sync stream's version
+  // vector position; stain_count is the haunting stream's
+  // (WO-103). Both live on the identity row: an author who
+  // syncs is by definition a registered identity.
+  identityGet: 'SELECT account_id, key_id, public_key, envelope_count, stain_count, created_at FROM identities WHERE account_id = ?',
+  identityInsert: 'INSERT INTO identities (account_id, key_id, public_key, envelope_count, stain_count, created_at) VALUES (?, ?, ?, 0, 0, ?)',
+  identityBumpEnvelope: 'UPDATE identities SET envelope_count = envelope_count + 1 WHERE account_id = ?',
+  identityBumpStain: 'UPDATE identities SET stain_count = stain_count + 1 WHERE account_id = ?',
+  // WO-103: the haunting registry — stain index by zone plus
+  // the replay blobs the stains reference (spec 4.1; R2 is
+  // the 6.6 production placement, D1 carries the blobs until
+  // the Worker grows an R2 binding — see the WO-103 receipt).
+  stainInsert: 'INSERT INTO stains (stain_id, account_id, zone, x, y, at, cause, tier, char_name, replay_ref, views, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)',
+  stainGet: 'SELECT stain_id, account_id, zone, x, y, at, cause, tier, char_name, replay_ref, views FROM stains WHERE stain_id = ?',
+  stainsByZone: 'SELECT stain_id, account_id, zone, x, y, at, cause, tier, char_name, replay_ref, views FROM stains WHERE zone = ? ORDER BY at DESC',
+  stainTouch: 'UPDATE stains SET views = views + 1 WHERE stain_id = ?',
+  stainCountZone: 'SELECT COUNT(*) AS n FROM stains WHERE zone = ?',
+  stainPrune: 'DELETE FROM stains WHERE stain_id IN (SELECT stain_id FROM stains WHERE zone = ? AND views = 0 ORDER BY at ASC LIMIT ?)',
+  stainFadeCandidates: 'SELECT stain_id FROM stains WHERE zone = ? AND views = 0 ORDER BY at ASC LIMIT ?',
+  replayPut: 'INSERT OR IGNORE INTO replays (replay_ref, log, created_at) VALUES (?, ?, ?)',
+  replayGet: 'SELECT log FROM replays WHERE replay_ref = ?',
 };
 export { SQL };
 
@@ -193,4 +215,45 @@ export async function checkRateLimit(db, accountId, cfg, nowS) {
   const row = await db.prepare(SQL.rateRead).bind(accountId, windowStart).first();
   const count = row ? row.count : 0;
   return { limited: count > cfg.max, count, windowStart };
+}
+
+// --- identities (WO-102) --------------------------------------
+// One pinned Ed25519 public key per account. Registration is
+// explicit and first-come: re-registering the SAME key is an
+// idempotent no-op; a DIFFERENT key for an existing account
+// is a conflict, never a silent re-pin (identity is the
+// account's root of trust — rotation is an operator act,
+// not a wire act).
+
+export async function getIdentity(db, accountId) {
+  const row = await db.prepare(SQL.identityGet).bind(accountId).first();
+  if (!row) return null;
+  return {
+    accountId: row.account_id,
+    keyId: row.key_id,
+    publicKey: row.public_key,
+    envelopeCount: row.envelope_count,
+    stainCount: row.stain_count,
+    createdAt: row.created_at,
+  };
+}
+
+export async function registerIdentity(db, accountId, keyId, publicKey, nowS) {
+  const existing = await getIdentity(db, accountId);
+  if (existing) {
+    if (existing.keyId === keyId && existing.publicKey === publicKey) {
+      return { ok: true, already: true, identity: existing };
+    }
+    return { ok: false, code: 'identity-key-conflict' };
+  }
+  await db.prepare(SQL.identityInsert).bind(accountId, keyId, publicKey, nowS).run();
+  return { ok: true, already: false, identity: await getIdentity(db, accountId) };
+}
+
+export async function bumpEnvelopeCount(db, accountId) {
+  await db.prepare(SQL.identityBumpEnvelope).bind(accountId).run();
+}
+
+export async function bumpStainCount(db, accountId) {
+  await db.prepare(SQL.identityBumpStain).bind(accountId).run();
 }

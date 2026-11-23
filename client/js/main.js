@@ -335,6 +335,7 @@ game.spotRegistry = spotRegistry;
 
 function beginNightSleep() {
   sleeping = true;
+  Player.sleeping = true; // S3's gate: Player.update refuses movement while set
   const placement = placementFor(character, spotRegistry);
   const nightSeed = `${dayCycle.dayKey() || 'night'}:${account.deaths}:${Date.now()}`;
   const dealt = dealNight(nightSeed);
@@ -357,6 +358,7 @@ function beginNightSleep() {
 
 function endNightSleep() {
   sleeping = false;
+  Player.sleeping = false; // S3's gate released: the body is its own again
   if (currentSleeper) sleeperStore.remove(currentSleeper.id);
   currentSleeper = null;
 }

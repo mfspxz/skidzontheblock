@@ -733,6 +733,30 @@ snapshot is regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v2.4 (Lane D, Wave 15, 2026-11-23): fresh
+census at commit 533635a — 109 committed receipts, every
+one accounted for: the 102 of the v2.3 census and seven
+more. Lane D's MANUAL-CENSUS10 is embodied in these intro
+notes per the standing precedent. Folded in here: Lane
+C's population pass — ZONE-DERIVATION as §THE REST OF
+THE BLOCK and POPULATION as §THE CENSUS, both
+consolidation sections written in the Law of Root shape
+in this pass (their receipts drafted no sections), with
+fact preservation checked programmatically
+(receipts/MANUAL-CENSUS11-laneD.md) — the tail the v2.2
+and v2.3 censuses carried is closed; Lane B's WO-203
+draft is transcribed verbatim as §THE BRIDGE FARE (its
+layers inline, as drafted); PERF5, which drafted no
+section, rides as a marked consolidation addendum under
+§PERFORMANCE — the composed play-state baseline, the
+integration pass's before-number. Two of the seven are
+accounted in GAPS without sections: PLAYTEST-KIT2 and
+PRESSKIT-TECH, both docs deliverables. The WO-108
+snapshot is regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -770,7 +794,7 @@ Contents of Part V:
 33. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
 34. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM addendum)
 35. §FULL-LIFE (WO-011-harness, consolidation draft, with the FULL-LIFE-LIVE addendum)
-36. §PERFORMANCE (WO-X05, consolidation draft, with the PERF2, PERF3 and PERF4 addenda)
+36. §PERFORMANCE (WO-X05, consolidation draft, with the PERF2, PERF3, PERF4 and PERF5 addenda)
 37. §ADAPTER (GAP-FIXES, consolidation draft)
 38. §BUS (U-021, consolidation draft)
 39. §GOVERNOR ONLINE (WO-101, consolidation draft)
@@ -793,7 +817,10 @@ Contents of Part V:
 56. §THE LEDGER OF THINGS YOU OWN (WO-201)
 57. §MAP RENDER (MAP-RENDER)
 58. §DRESSED FOR THE HAUNTING (WO-202)
-59. GAPS
+59. §THE REST OF THE BLOCK (ZONE-DERIVATION, consolidation draft)
+60. §THE CENSUS (POPULATION, consolidation draft)
+61. §THE BRIDGE FARE (WO-203)
+62. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -2433,6 +2460,61 @@ this is still the game at its menu with a map scenario
 beside it — the playing measurement is still owed by
 the pass that wires the new systems in.
 
+*Addendum (perf baseline v5 — composed play-state,
+receipts/PERF5-laneA.md, Lane A; consolidation draft
+written by Lane D in v2.4 — the receipt drafted no
+section of its own).*
+
+**How.** The play-state run the earlier baselines owed
+is composed headlessly from the real modules
+(tools/perf_composed.mjs, a sibling of the probe): the
+player stands on the merch blanket at Main & Hastings
+on Friday at 23:00, and each frame runs map update and
+draw with transit stepping, Entities.update driven
+exactly as the Wave 14 acceptance drives it, the
+population dealt (spawner sync with routines, plus the
+Friday bar crowds), the zone plate fed live from a
+real governor fold, and the weather-to-survival tick.
+Two weather variants, sources stated: the client's own
+OFFLINE MODEL, and a rain-pinned LIVE-shaped fixture
+(2.5 mm). Sixty warmup frames, 240 timed frames, three
+runs per variant, on a shared box at load ~25 — heavier
+weather than v4's runs, stated in the receipt. Best
+composed frame: 1.241 ms dry, 1.770 ms in rain — 7–11%
+of the 16.7 ms budget. The biggest composed surfaces
+are entities.update (0.31–0.51 ms) and ui.draw with
+the plate fed live (0.31–0.33 ms, inside its 2.00 ms
+budget): the standing ui watch gets its composed
+reading here and does not become a finding. The
+population-deal line (0.22–0.30 ms) is a ceiling — the
+deal is minute-keyed by construction, so an integrated
+loop that deals on minute change pays a fraction of
+it.
+
+**Why.** This number is a floor with named exclusions,
+not the play-state run itself: input, save-envelope
+writes, governor sync traffic, Entities.draw (no
+caller exists in the shipped client — if integration
+wires it, its cost adds here, unmeasured), the loop's
+own glue, and raster/GPU time are all outside it, each
+named in the receipt. What it settles is the question
+the debt actually asked: at these magnitudes there is
+no perf obstacle to the integration pass — the
+composed play frame costs roughly the v4 boot frame
+plus the play surfaces. The pass still owes its own
+play-state run on the wired loop; this is the BEFORE
+number it will be read against.
+
+**ELI25.** Instead of waiting for the wired game to
+time a real playing frame, Lane A sewed the organs
+together on the bench and timed that: standing on the
+blanket at 11 PM on a Friday, with the crowd dealt,
+the buses stepping and the rain on, a full frame costs
+about a tenth of the allowance. The few things the
+bench can't include — your keys, your saves, the
+network — are listed by name, so nobody mistakes the
+bench number for the shipped one.
+
 ## §ADAPTER — one shape for every transition
 
 *Source: receipts/GAP-FIXES-laneB.md (GAP-FIXES, Lane B).
@@ -3337,6 +3419,216 @@ photo of your coat; you carry the receipt book, and
 every world you haunt adds it up before it lets you
 wear anything.
 
+## §THE REST OF THE BLOCK — the corner was a rule book
+
+*Source: receipts/ZONE-DERIVATION-laneC.md
+(ZONE-DERIVATION, Lane C). Consolidation section
+written by Lane D (Wave 15) from that receipt — the
+receipt drafted no section of its own; fact
+preservation checked programmatically
+(receipts/MANUAL-CENSUS11-laneD.md).*
+
+**How.** The six corners the principal filled out from
+memory are set pieces, and this unit treats them as a
+rule book, not a boundary. The measuring tool,
+tools/measure-derived-frame.mjs, measures the
+playable frame from the shipped modules — map.js's
+own snapped places are the ground truth — and writes
+data/derived-anchors.json: 895
+snapped places, the 7 SRO positions from
+client/data/sros.json, the avenue/cross-street grid,
+and every derivation threshold as a dial. The corner
+compiler builds every block face of the grid — avenue
+faces and cross faces, each running from its street
+edge to the block's midline; across an open-lands gap
+a face caps at 512 px deep and the interior stays
+open, on the fringe a face extends 1,024 px, and
+corner squares are claimed through roadway-span
+extensions on both axes, so a place snapped to a
+sidewalk over a crossing street stands on zoned
+ground (Owl Drugs at Main × Hastings is the named
+case) — while the crossing centre itself belongs to
+no face. Every place and SRO is dealt to its nearest
+face within a 384 px band; beyond the band it is open
+street, reason isolated. Set pieces win: derived
+pieces are clipped against the six set-piece rects
+first, and the compiler asserts zero overlap and
+exact accounting — covered + open == 895 — on every
+run. A piece holding no member place and no SRO is
+not emitted; an SRO alone keeps its piece (the
+Astoria). Classification is the set pieces'
+vocabulary, generalized, in priority order: R1 a
+pharmacy makes anchored-retail (the NW corner's
+rule); R2 pubs make bar-frontage (the Lamplighter
+pattern); R3 an SRO fronting makes doorway-ground; R4
+services+civic makes service-ground (Carnegie
+generalized); R5 and R5b food+convenience makes
+retail-frontage (the blanket generalized, full and
+mixed strips); R6 a park/square-flagged member or a
+generic cluster makes bench-ground. Every derived
+zone's rules text is the compiler's one sentence for
+the rule that fired, starting "derived:" — compiler
+sentences never masquerade as the principal's words.
+The result: 324 faces built, 74 classified —
+bar-frontage 20 zones / 180 members, retail-frontage
+17 / 258, anchored-retail 15 / 159, bench-ground 9 /
+58, service-ground 8 / 34, doorway-ground 5 / 9. 711
+of 895 places (79.4%) stand in a zone; the other 184
+are listed in the record's openStreets, each with its
+reason — isolated 48, below-minimum 40, no-cluster
+60, dealt-but-outside 36. All 7 SROs stand in zones:
+Regent in carnegie_sw and Maple in nw_corner (set
+pieces); Portland, Afton, Hazelwood, Orwell and
+Astoria in derived zones. The six set pieces in the
+regenerated record are deep-equal to the pre-change
+record value for value, and data/corners.json is
+byte-identical. At runtime DERIVED_ZONES, ALL_ZONES
+and OPEN_STREETS load from the same record; zoneById
+resolves both layers, set pieces first;
+zoneAtAll/zonesAtAll resolve across both layers with
+the same smallest-wins rule; zoneAt and drawCorners
+keep their set-piece meaning exactly; the §ZONE
+STATUS census now resolves through zoneAtAll, and
+ZONE_STATUS_DIALS.basePresence gains the six derived
+kinds, each row read off its set-piece analogue.
+
+**Why.** One corner of many is not a map. The set
+pieces encode the principal's judgment about what
+kind of ground deals what kind of crowd — the
+compiler's job is to apply that judgment to the real
+895 places instead of asking him to author seventy
+more corners from memory, and instead of inventing a
+new taxonomy. The honesty rules are the same as
+everywhere else in this book: membership is dealt,
+never rolled; a place the data cannot support a zone
+for is named open street with its reason, not
+silently zoned; and the data's own limits are stated
+— DTES_DATA carries no park POIs (no Oppenheimer, no
+Pigeon Park among the 895), so bench ground derives
+from generic-place clusters plus the one flagged
+place (Maple Tree Square), which is what the data
+supports. Set-piece supremacy means his hand-authored
+ground can never be overwritten by the generalization
+of it.
+
+**ELI25.** The six corners Zack drew from memory
+became the rule book, and the compiler read the whole
+map with it: every block face in the DTES gets judged
+by the same rules — a pharmacy anchors a corner, pubs
+make a bar strip, an SRO makes a doorway — and three
+quarters of the real places on the map now stand in a
+zone with a kind and a reason. The places that got no
+zone aren't hidden; they're listed as open street,
+each with why. His six corners didn't move a pixel.
+
+## §THE CENSUS — the whole map, counted at four hours
+
+*Source: receipts/POPULATION-laneC.md (POPULATION,
+Lane C). Consolidation section written by Lane D
+(Wave 15) from that receipt — the receipt drafted no
+section of its own; fact preservation checked
+programmatically (receipts/MANUAL-CENSUS11-laneD.md).*
+
+**How.** NPC_SPAWN_DIALS gains cast tables for the
+six derived kinds, in the same row shape as the
+set-piece tables (§WHO STANDS WHERE): a type with no
+row in a kind never stands in that kind.
+Retail-frontage: vendor 2 (7–22), regular 3 (7–23),
+dealer 1 (18–6) — the blanket's vendors and crowd
+plus its night dealers. Bar-frontage: regular 3
+(17–2), security 1 (18–2), dealer 1 (20–4) — the
+Lamplighter pattern: the crowd gathers at opening,
+the door is kept, trade runs late. Service-ground:
+regular 3 (7–12, the morning queue), outreach 2
+(8–20), security 1 (8–18) — Carnegie's table with its
+queue made explicit; this ground works days.
+Anchored-retail takes the NW corner's own table
+verbatim — vendor 2 (7–23), security 1 (0–24), no
+regular row, no hanging-out crowd. Doorway-ground:
+regular 2 (6–24), outreach 1 (10–18), dealer 1
+(20–6) — residents all day, outreach on its rounds,
+trade after dark. Bench-ground: dealer 2 and regular
+3, all hours — the benches' law on thinner ground,
+one dealer fewer than the benches deal, because a
+derived cluster is not the benches. Density is data:
+a derived zone's record carries memberCount, and
+densityBands deals a row's count as floor(base ×
+mult) — ×1 at 0 member places, ×1.5 at 5, ×2 at 10,
+×2.5 at 18 — applied after the window check and named
+in every affected row's because. Set-piece records
+carry no memberCount, the branch never fires for
+them, and their casts are byte-identical (npc_spawn's
+674 checks, unedited, ALL PASS). The census, all 80
+zones dealt with no governor: 376 bodies at 08:00
+(service-ground 52 at its peak, retail 157, bar 0),
+356 at 14:00 (retail 157, service 26 — the queue
+gone, workers remain, bar still 0), 486 at 21:00 —
+the day's peak (bar-frontage 138 arrives, retail 174,
+service 0) — and 264 at 00:30 (bar 138 still standing,
+retail thinned to its 27 night dealers, service 0).
+The sweep generalizes the set-piece proof: every body
+dealCast produces for every zone in ALL_ZONES at
+every hour 0–23 — 7,909 bodies, zero wrong-kind. The
+spawner, the §ZONE STATUS feed and the §RAIN ON THE
+BLOCK weather overrides consume derived zones with no
+code forks: rain sends a derived retail strip's crowd
+to cover and its dealers to the huddle, and an
+anchored-retail cast stands via stay-open-anchor off
+its own compiled rules text.
+
+**Why.** A zone that deals nobody is a spreadsheet,
+not a place. The cast tables are the set pieces'
+social law stated a second time, over the derived
+kinds — pubs peak late, services peak in the morning,
+retail peaks by day, doorways peak in the evening —
+and the density rule makes a busy strip busier than a
+quiet one because the record's own member count says
+so, dealt, never rolled. The wrong-kind sweep is the
+point of the whole construction: because casts key on
+zone records alone, the surfaces the set pieces proved
+now answer for the whole map without a single new
+code path — when the loop asks, every surface it
+already uses answers from the records.
+
+**ELI25.** Every zone on the map now deals its crowd
+the way the six corners always did: lineups outside
+the services in the morning, the bars filling after
+nine, dealers on the benches all night. Busy blocks
+deal more people than quiet ones because the map
+counted their real storefronts. And a checker walked
+all 7,909 people the system dealt across a full day
+and found nobody standing somewhere their kind never
+stands.
+
+## §THE BRIDGE FARE
+
+*Source: receipts/WO-203-laneB.md (WO-203, Lane B).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v2.4; the draft carries its Law of Root
+layers inline, as drafted.*
+
+§THE BRIDGE FARE. Gastown is not locked; it is owed.
+At the edge of the episode districts stands a keeper,
+and the fare he collects is not cash — it is a line
+in your entitlement book, the same receipt chain that
+dresses your ghost. Show him the line and you cross:
+the district loads, its streets and storefronts
+resolved out of the same world record as the free
+block. Without the line he is polite about it — he
+tells you the fare, what it costs, and where fares are
+paid — and the block stays closed the way a door is
+closed, not the way a wall is built. Offline, your
+last verified book speaks for you and says so on its
+face; a book whose seals do not add up speaks for no
+one, and the keeper keeps the bridge. Why a fare and
+not a lock screen: the base box is free forever, and
+what is sold is a place, so the selling is done by
+the world — a man at a bridge, reading a book of
+receipts. ELI25: the keeper doesn't want your money.
+He wants to see the receipt that says you already
+paid it, somewhere else, and receipts can be checked
+by anyone.
+
 ## GAPS
 
 Committed receipts whose units drafted no G4 manual section.
@@ -3566,16 +3858,68 @@ above.)
   tools/zone_derivation_test.mjs untracked). It is
   carried into the new tail below, named again, not
   chased.
-- **Committed after the v2.3 census** — the v2.3
-  census was taken at commit 65431dd: 102 committed
-  receipts, all accounted for. In flight at this
-  writing, receipts not yet committed: Lane C's Wave 13
-  population pass (the six corner zones generalized
-  over the whole DTES, on the principal's order;
-  derivation work uncommitted in the tree — carried
-  from the v2.2 tail), the coordinator's integration
-  pass, and Lane D's own Wave 14 Unit 2 (the playtest
-  kit's v2 revision, answering Session Zero's K1–K9).
+- **Committed after the v2.3 census** — CLOSED in
+  consolidation v2.4 (Lane D, Wave 15). The v2.3 census
+  was taken at commit 65431dd: 102 committed receipts,
+  all accounted for. MANUAL-CENSUS10 joined the embodied
+  consolidation receipts. Everything this entry named
+  has landed and is folded in: Lane C's Wave 13
+  population pass (ZONE-DERIVATION as §THE REST OF THE
+  BLOCK and POPULATION as §THE CENSUS — consolidation
+  sections written in the Law of Root shape in this
+  pass, their receipts having drafted none; fact
+  preservation checked programmatically,
+  receipts/MANUAL-CENSUS11-laneD.md) and Lane D's own
+  Wave 14 Unit 2 (PLAYTEST-KIT2, accounted below
+  without a section). Landed beside them and folded in
+  the same pass: Lane B's Wave 10 Unit 1 (WO-203 as
+  §THE BRIDGE FARE, transcribed verbatim — its draft
+  carries the Law of Root layers inline) and Lane A's
+  Wave 16 Unit 1 (PERF5, which drafted no section, as
+  a marked consolidation addendum under §PERFORMANCE).
+  Two receipts of the seven are accounted without a
+  section: PLAYTEST-KIT2 (Lane D, Wave 14, Unit 2)
+  drafted no G4 section — a docs deliverable whose
+  documentation is the kit itself (docs/playtest-kit/,
+  now at v2, answering Session Zero's K1–K9) and its
+  receipt, per the PLAYTEST-KIT precedent;
+  PRESSKIT-TECH (Lane A, Wave 16, Unit 2) drafted no
+  G4 section — a docs deliverable whose documentation
+  is the refreshed fact sheet (docs/press-kit/
+  FACT-SHEET.md) and its receipt; the sheet's state is
+  maintained on the sheet, per the PHASE0-EXIT
+  precedent. One item this entry named has still NOT
+  landed as a receipt: the coordinator's integration
+  pass (in flight, no receipt at this census). It is
+  carried into the new tail below.
+- **Committed after the v2.4 census** — the v2.4
+  census was taken at commit 533635a: 109 committed
+  receipts, all accounted for. Landed after the census
+  point, in Lane D's own Wave 15 Unit 1:
+  REGRESSION-REFRESH2 (the replay-regression manifest
+  refresh) — a test-harness receipt of the WO-X03
+  class, accounted here without a section per the
+  REGRESSION-REFRESH precedent; its documentation is
+  the receipt and the harness header in
+  tools/replay_regression.mjs. Its standing result is
+  recorded here so the gate's state is on the book:
+  the manifest now enumerates all 68 suites under
+  tools/ (the population pair and Lane A's two
+  integration acceptances listed; the guard passes),
+  and the full gate stands at 65/68 suites green,
+  3,445/3,456 checks — the reds are entities_update
+  (10/12) and stale_traffic (7/10), both red by design
+  until the integration pass lands its wiring, and
+  dial_sheet (108/114), not by design: the dial sheet
+  and the credits door lag two landed registries
+  (EPISODE_DIALS, ZONE_DIALS), named in the receipt
+  for their owning lanes. Also landed after the
+  census point, awaiting the next census: Lane C's
+  Wave 14 pair (CREDITS-DOOR, MERCH-DIALS — the door
+  fix itself among them). In flight at this writing,
+  receipts not yet committed: Lane B's WO-301 (the
+  Phase 3 opener — its code stands uncommitted in the
+  tree) and the coordinator's integration pass.
   Whatever else lands after this census is named here
   so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
@@ -3685,13 +4029,24 @@ above.)
   HAUNTING carry their layers inline, as drafted; the
   PERF4 addendum added in v2.3 rides inside a section
   already in the shape. The standing exception list is
-  §DIALS by design, alone.)
-- **Uncommitted receipts** — none at v2.3 either: no
+  §DIALS by design, alone.) (v2.4 rider: of the
+  sections folded in v2.4, §THE BRIDGE FARE carries
+  its layers inline, as drafted; §THE REST OF THE
+  BLOCK and §THE CENSUS are consolidation sections
+  written in the shape at fold-in, their source
+  receipts having drafted none — on the v1.3 precedent
+  (the consolidation drafts written in the shape) —
+  with fact preservation checked programmatically
+  against the receipts' facts
+  (receipts/MANUAL-CENSUS11-laneD.md). The PERF5
+  addendum added in v2.4 rides inside a section
+  already in the shape. The standing exception list
+  is §DIALS by design, alone.)
+- **Uncommitted receipts** — none at v2.4 either: no
   receipt files sit uncommitted in the working tree.
-  The in-flight waves named in the tail entry have
-  uncommitted code, tests and data in the tree (Lane
-  C's population derivation) but have not written
-  their receipts yet.
+  The in-flight wave named in the tail entry has
+  uncommitted code and tests in the tree (Lane B's
+  WO-301) but has not written its receipt yet.
   (At v1 this entry named
   receipts/GAP-FIXES-laneB.md; it has since been committed
   and its section is §ADAPTER above.)

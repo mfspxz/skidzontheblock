@@ -2196,6 +2196,36 @@ U-002 lands and the tree is worth mirroring.
     F (front door), W22 (manual/Session One).
     S6 integration stream wires the lanes'
     hookup specs when the wave closes.
+  - CLOSURE WAVE 1 ALL LANDED + coordinator-
+    verified (promotion loop 8/8, quests 35/35,
+    dealing 47+54+31, food/death/survival green,
+    witness WITNESS OK, lighting/identity/
+    appearance OK, rides 12/12, secret loop
+    21/21, fare 18/18): the ladder climbs, the
+    dealing verb exists, food/powerups/death
+    causes real, rides rideable, the ending
+    reachable, night is dark, accounts
+    recoverable.
+  - SESSION ONE (W22, vs bundle v6): T1/T2 ◆
+    HELD (HUD == fold field-for-field); T3
+    HELD; T4 ◆ account HELD, cause BROKEN —
+    F1: digger routes live in a 1000x920 design
+    space, placements in world px: 0 digs in
+    2,400 dealt nights. F2: survival never
+    resets at respawn (death-loop at spawn).
+    Manual v3.1 (508) + regression refresh 5
+    (92/95; reds = wall, dial_sheet, and
+    transit_live — the last root-caused to
+    Lane D's own fare gate and fixed by it).
+  - S6 DISPATCHED in two lanes: S6a INTEGRATION
+    (dealing/witness/waves/quest-log/fairy-
+    phone/HUD bars wired into the shipped loop
+    per the lanes' receipts + the scripted-life
+    closure suite) and S6b FIXES (F1 digger
+    coordinate worlds, F2 respawn reset,
+    DIALS8 closure flip, credits wall repost,
+    name facade, manual v3.2, regression
+    refresh 6). Then: bundle v7 + Session Two.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

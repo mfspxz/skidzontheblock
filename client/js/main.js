@@ -1008,7 +1008,7 @@ game.loopWitnessReach = (body) => {
 // rolls at trigger time.
 const waves = {
   summons: { pending: false, burn: false, deathNight: false, benchSight: false },
-  goof: null, // the spoken word's account: { day, speeches, heardBy, blanketClosed, adjudicated }
+  goof: null, // the spoken word's account: { day, speeches, heardBy (dealer/grandmother/tribe/law), blanketClosed, adjudicated, tribeAnswered }
   treaty: false,
   courtClosed: false, closureOutreach: false,
   cps: null, greyCar: null, takings: 0, blockProtected: false, lastGreyCarDay: -10,
@@ -1229,11 +1229,15 @@ gameBus.on(DIALOGUE_EVENTS.ENDED, (record) => {
 //       summons stands here, loopCourt convenes it where a
 //       grandmother stands (the anchor is the fallback);
 //   (3) a tribe member who hears it with no grandmother in
-//       earshot answers it physically — the shipped cast
-//       deals NO tribe bodies (the tribes ride the DEALERS
-//       faction; no census body carries a tribe type), so
-//       this rung has no hearers to resolve against yet:
-//       named, not faked;
+//       earshot answers it physically — the jam
+//       confrontation's own path (dialogue.js LINES:
+//       confrontation.insult / confrontation.stab): a
+//       knife through the lethal-damage door, cause
+//       'rival'. Wave-4 dealt the tribes their bodies
+//       (rock / down / side, npc.js dealTribes), so this
+//       rung has hearers now; a grandmother in earshot is
+//       the only thing that stands between the word and
+//       the answer — the court prices it instead;
 //   (4) the law who hears it takes the player in first —
 //       arrest as rescue (dlg-065), confiscation as usual.
 // The word is never rolled and never expires on its own:
@@ -1241,18 +1245,21 @@ gameBus.on(DIALOGUE_EVENTS.ENDED, (record) => {
 const GOOF_EARSHOT_PX = 180; // Lane G's loud noise radius — a shouted word carries like a shout
 function speakGoof(treeId) {
   const bodies = Array.isArray(game.npcBodies) ? game.npcBodies : [];
-  const heardBy = { dealer: treeId === 'dealer-court', grandmother: false, law: treeId === 'law-stop' };
+  const heardBy = { dealer: treeId === 'dealer-court', grandmother: false, tribe: false, law: treeId === 'law-stop' };
   for (const b of bodies) {
     if (Math.hypot(b.x - Player.x, b.y - Player.y) > GOOF_EARSHOT_PX) continue;
     if (b.type === 'grandmother') heardBy.grandmother = true;
-    else if (b.type === 'dealer') heardBy.dealer = true;
+    // The Connection IS the dealer above the dealers —
+    // his ear closes the blanket like any dealer's.
+    else if (b.type === 'dealer' || b.type === 'connection') heardBy.dealer = true;
+    else if (b.tribe) heardBy.tribe = true;
     else if (b.type === 'law') heardBy.law = true;
   }
   if (!waves.goof) {
     waves.goof = {
       day: game.day, speeches: 0,
-      heardBy: { dealer: false, grandmother: false, law: false },
-      blanketClosed: false, adjudicated: false,
+      heardBy: { dealer: false, grandmother: false, tribe: false, law: false },
+      blanketClosed: false, adjudicated: false, tribeAnswered: 0,
     };
   }
   const goof = waves.goof;
@@ -1262,6 +1269,7 @@ function speakGoof(treeId) {
   goof.adjudicated = false;
   goof.heardBy.dealer = goof.heardBy.dealer || heardBy.dealer;
   goof.heardBy.grandmother = goof.heardBy.grandmother || heardBy.grandmother;
+  goof.heardBy.tribe = goof.heardBy.tribe || heardBy.tribe;
   goof.heardBy.law = goof.heardBy.law || heardBy.law;
   // (1) the blanket closes.
   if (heardBy.dealer) goof.blanketClosed = true;
@@ -1269,6 +1277,18 @@ function speakGoof(treeId) {
   if (!waves.courtClosed) {
     waves.summons.pending = true;
     waves.summons.goof = true;
+  }
+  // (3) a tribe hand answers — unless a grandmother heard
+  // it too, in which case the word is the court's, and
+  // the tribes hold their hands for her sentence. The
+  // answer is the jam confrontation's own weight (the
+  // rival's hit: 10, cause 'rival') through the lethal-
+  // damage door, and the journal keeps the jam's words
+  // for it — confrontation.insult, then confrontation.stab.
+  if (heardBy.tribe && !heardBy.grandmother) {
+    goof.tribeAnswered = (goof.tribeAnswered || 0) + 1;
+    game.journal.burns.push('You insulted them. They pulled a knife! STABBED! Choose your words more carefully. (A tribe hand answered the word before the court could price it.)');
+    game.loopDamage(10, 'rival');
   }
   // (4) the law takes you in before the corner can.
   if (heardBy.law) {

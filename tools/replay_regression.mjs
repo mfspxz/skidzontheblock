@@ -257,7 +257,24 @@ console.log('\nsuite manifest');
 // (Lane C, U-040), wo302_party (Lane B, WO-302) and
 // wo303_gift (Lane B, WO-303) listed, 74 suites — the
 // WO-302/303 suites listed now that their units have
-// committed, per the Refresh 3 rule. The manifest tracks
+// committed, per the Refresh 3 rule; and in
+// REGRESSION-REFRESH5 (Lane D, Wave 22): the 21 committed
+// suites the closure waves landed since Refresh 4 —
+// dealing + dealing_supply + dealing_crime (Closure B),
+// death_causes + food_effects (Closure C), dialogue
+// (CLOSURE-STORY laneE), dialogue_box_loop (integration
+// S5), dialogue_loop (Lane C, U-043), dialogue_ui
+// (Lane C, U-045), identity_recovery (Closure F), jobs2
+// + promotion + promotion_loop + quests (Closure A),
+// rides (Lane C, U-046), rides_physics (U-047),
+// transit_fare (U-065), witness (Closure G),
+// wo401_operator_kit + wo402_federation +
+// wo403_syndication (Lane B, Phase 4) — listed, 95
+// suites. Three suites stand on disk UNcommitted at
+// this refresh (appearance, lighting, sro_interior —
+// another lane's in-flight work): not listed, per the
+// same rule, and the guard naming them in this tree is
+// the guard working as designed. The manifest tracks
 // COMMITTED suites: a suite standing on disk
 // uncommitted is deliberately NOT listed until it
 // commits — the guard naming it in a working tree that
@@ -278,17 +295,28 @@ const SUITES = [
   'dawn_live_test.mjs',
   'dawn_test.mjs',
   'day_cycle_test.mjs',
+  'dealing_crime_test.mjs',
+  'dealing_supply_test.mjs',
+  'dealing_test.mjs',
+  'death_causes_test.mjs',
   'depot_live_test.mjs',
   'depot_swap_test.mjs',
   'depot_test.mjs',
   'dial_sheet_test.mjs',
+  'dialogue_box_loop_test.mjs',
+  'dialogue_loop_test.mjs',
+  'dialogue_test.mjs',
+  'dialogue_ui_test.mjs',
   'divergence_test.mjs',
   'economy_core_test.mjs',
   'entities_update_test.mjs',
+  'food_effects_test.mjs',
   'full_life_live_test.mjs',
   'full_life_test.mjs',
   'gap_fixes_test.mjs',
   'hauntings_curated_test.mjs',
+  'identity_recovery_test.mjs',
+  'jobs2_test.mjs',
   'jobs_test.mjs',
   'locker_dug_test.mjs',
   'manuals_test.mjs',
@@ -299,6 +327,11 @@ const SUITES = [
   'npc_spawn_test.mjs',
   'offline_chain_test.mjs',
   'population_test.mjs',
+  'promotion_loop_test.mjs',
+  'promotion_test.mjs',
+  'quests_test.mjs',
+  'rides_physics_test.mjs',
+  'rides_test.mjs',
   'save_schema_test.mjs',
   'sleep_test.mjs',
   'spend_test.mjs',
@@ -309,6 +342,7 @@ const SUITES = [
   'sw_cache_test.mjs',
   'telemetry_test.mjs',
   'tip_test.mjs',
+  'transit_fare_test.mjs',
   'transit_integration_test.mjs',
   'transit_live_test.mjs',
   'transit_test.mjs',
@@ -317,6 +351,7 @@ const SUITES = [
   'vendor_train_test.mjs',
   'weather_overrides_test.mjs',
   'weather_test.mjs',
+  'witness_test.mjs',
   'wo004_wiring_test.mjs',
   'wo005_status_test.mjs',
   'wo006_factions_test.mjs',
@@ -334,6 +369,9 @@ const SUITES = [
   'wo301_zone_test.mjs',
   'wo302_party_test.mjs',
   'wo303_gift_test.mjs',
+  'wo401_operator_kit_test.mjs',
+  'wo402_federation_test.mjs',
+  'wo403_syndication_test.mjs',
   'wo_x04_a11y_test.mjs',
   'zone_derivation_test.mjs',
   'zone_encounters_test.mjs',

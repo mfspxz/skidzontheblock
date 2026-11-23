@@ -1,0 +1,97 @@
+// Headless acceptance test — U-017 CREDITS ALLEY + DIALS DOOR
+// (brainstorm U-015, ideas #47/#48). Every hash on the wall
+// verifies against the REAL proof-ledger manifest and the files
+// on disk; a dial change produces a new sealed posting within
+// one in-game hour. Run: node tools/credits_test.mjs
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import {
+  CREDITS_WALL, CREDITS_DIALS, DIAL_REGISTRIES,
+  verifyCreditsWall, buildCreditsAlley, panelText,
+  snapshotDials, createDialsDoor, verifyPosting, canonical,
+} from '../client/js/credits.js';
+
+let checks = 0;
+function ok(cond, label) {
+  checks += 1;
+  if (!cond) { console.error('FAIL:', label); process.exitCode = 1; }
+  else console.log('  ok', label);
+}
+
+// ---------- the wall verifies against the proof-ledger ----------
+console.log('credits wall vs proof-ledger manifest');
+const manifestUrl = new URL('../../proof-ledger/signatures/manifest.jsonl', import.meta.url);
+const manifestEntries = readFileSync(manifestUrl, 'utf8')
+  .split('\n').filter(Boolean).map((line) => JSON.parse(line));
+const verification = verifyCreditsWall(CREDITS_WALL, manifestEntries);
+ok(verification.ok, 'every organelle hash on the wall verifies against the manifest');
+for (const r of verification.results.filter((x) => x.kind === 'organelle')) {
+  ok(r.verified, `${r.name}: wall hash == latest manifest hash for ${r.artifact}`);
+  const diskHash = createHash('sha256')
+    .update(readFileSync(new URL(`../client/js/${r.artifact.split('/').at(-1)}`, import.meta.url)))
+    .digest('hex');
+  ok(diskHash === r.wallHash, `${r.name}: wall hash == the file on disk`);
+}
+ok(verification.results.some((r) => r.kind === 'data' ), 'the wall carries data sources');
+const osm = CREDITS_WALL.find((e) => e.kind === 'data' && /OpenStreetMap/.test(e.name));
+ok(osm && /ODbL/.test(osm.licence), 'the OSM panel carries the ODbL licence');
+ok(CREDITS_WALL.some((e) => e.kind === 'contributor'), 'the wall carries contributors');
+
+// ---------- the alley is walkable ----------
+console.log('credits alley');
+{
+  const alley = buildCreditsAlley();
+  ok(alley.walkMinutes === CREDITS_DIALS.creditsWalkMinutes, `the walk takes its dial of minutes (${alley.walkMinutes})`);
+  ok(alley.panels.length === CREDITS_WALL.length + 1, 'one panel per wall entry, plus the door');
+  const seen = new Set(alley.panels.slice(0, -1).map((p) => p.entry));
+  ok(seen.size === CREDITS_WALL.length && CREDITS_WALL.every((e) => seen.has(e)), 'every wall entry appears exactly once');
+  ok(alley.panels.slice(0, -1).every((p, i) => p.side === (i % 2 === 0 ? 'left' : 'right')), 'panels alternate down the two walls');
+  ok(alley.panels.every((p, i, a) => i === 0 || p.atM > a[i - 1].atM), 'panels advance down the alley');
+  const door = alley.panels.at(-1);
+  ok(door.entry.kind === 'door' && door.entry.name === 'Main & Hastings', 'the last panel is the door back to Main & Hastings');
+  ok(/pigeon/.test(door.entry.fixture), 'the pigeon waits at the door');
+  const stainPanel = panelText(CREDITS_WALL.find((e) => e.name === 'stain'));
+  ok(stainPanel.some((l) => l.startsWith('sha256 6ec1ff16')), 'an organelle panel shows its hash');
+}
+
+// ---------- the dials door ----------
+console.log('dials door');
+{
+  ok(Object.keys(DIAL_REGISTRIES).sort().join(',') === 'buff,sleep,stain,transit,weather',
+    'the door aggregates the five estate registries');
+  const snap = snapshotDials();
+  ok(snap.stain.deathTithe === 0.10 && snap.weather.timezone === 'America/Vancouver'
+    && /translink-repeater/.test(snap.transit.baseUrl), 'the snapshot carries the real dials');
+  snap.buff.buffsPerDawn = 999;
+  ok(DIAL_REGISTRIES.buff.buffsPerDawn !== 999, 'the snapshot is a copy, not a reference');
+
+  // Clone registries so the test never mutates the imported dials.
+  const clones = JSON.parse(canonical(DIAL_REGISTRIES));
+  const door = createDialsDoor({ registries: clones });
+  const first = door.tick(0);
+  ok(first && first.seq === 1 && first.reason === 'initial', 'a bare door gets its initial posting');
+  ok(verifyPosting(first), 'the initial posting seal verifies');
+  ok(door.tick(30) === null, 'no change, no repost — the door does not spam');
+
+  const changedAt = 100; // a dial turns at minute 100
+  clones.buff.buffsPerDawn = 5;
+  const second = door.tick(130);
+  ok(second && second.seq === 2 && second.reason === 'dial-change', 'a dial change reposts');
+  ok(second.atGameMin - changedAt <= CREDITS_DIALS.dialRepostWindowMin,
+    `the new posting lands within one in-game hour (${second.atGameMin - changedAt} min)`);
+  ok(second.seal !== first.seal, 'the repost carries a new seal');
+  ok(second.dials.buff.buffsPerDawn === 5, 'the repost carries the new dial value');
+  ok(verifyPosting(second), 'the repost seal verifies');
+
+  clones.sleep.digChanceByTier.street = 0.77; // a nested dial turns
+  const third = door.tick(200);
+  ok(third && third.seq === 3 && third.dials.sleep.digChanceByTier.street === 0.77,
+    'a nested dial change is caught and reposted');
+  ok(door.history().length === 3, 'the door keeps its posting history');
+
+  const tampered = { ...third, dials: JSON.parse(canonical(third.dials)) };
+  tampered.dials.buff.buffsPerDawn = 42;
+  ok(!verifyPosting(tampered), 'a tampered posting fails seal verification');
+}
+
+console.log(`\ncredits_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

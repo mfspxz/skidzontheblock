@@ -2365,3 +2365,21 @@ U-002 lands and the tree is worth mirroring.
     against bundle v3 — a facilitator dry run,
     labelled as such everywhere, NOT the exit
     playtest).
+  - HOOK CHECK 2026-11-23 (never-done-skidz wake,
+    stall 600s): FALSE-POSITIVE STALL — the detector's
+    grep hits the word QUEUED in historical entries
+    above (U-009's original line, the U-010..U-017
+    brainstorm list); every one of those units is
+    DONE later in this same file. HEAD 8d62046
+    stands: bundle v11 live, MACHINE BOARD EMPTY.
+    Hook worker re-verified at this wake: boot_test
+    BOOT OK (180 frames, 0 throws), wave4_cast_test
+    28/28. NO machine unit remains to dispatch.
+    What remains is human/principal-gated only:
+    E4 stranger playtest, itch Turnstile upload
+    click, F3 spawn lethality (design call), U-006
+    merge behind the principal's U-005 approval
+    (U-032 waits behind it), LICENSE, and
+    TRANSLINK_API_KEY. Detector fix owed (principal/
+    coordinator): match QUEUED only in live status
+    lines, not the historical record.

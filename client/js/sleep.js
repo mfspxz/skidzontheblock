@@ -57,7 +57,20 @@ export const SLEEP_DIALS = {
   ],
   sweepSpeedPxPerHour: 420, // the sweep crew moves fast and lit
   sweepRadiusPx: 110,
-  sweepDetectionPerHour: 3.2,
+  // 5.6 since the Wave-3 move-on repair (was 3.2). The
+  // sweep has 6 ticks in its hour; per-tick exposure is
+  // rate × visibility / 6. At 3.2 the doorway tier peaked
+  // at 0.718 on the best pass the old deal could produce
+  // (probe-measured) — under the 1.0 threshold always, so
+  // the tier could never be moved on. At 5.6 the tiers
+  // part by ticks-in-radius (clear weather): street
+  // crosses at 2 ticks (1.36), doorway at 3 (1.20); a
+  // one-tick glance — ten minutes inside the lamp — stays
+  // under for both (0.68 street, 0.40 doorway).
+  // Calibrated against the tick geometry, not raised
+  // until it fired. See SWEEP_START_FRACTIONS for the
+  // repair's other half.
+  sweepDetectionPerHour: 5.6,
   roughTiers: ['street', 'doorway'], // the sweep only moves on rough sleepers
   // §3.6 ladder as PHYSICS, worst → best tier. concealment and
   // noise are 0..1 properties of the spot; light is 0..1;
@@ -293,14 +306,31 @@ export function dealNight(seed = 0, dials = SLEEP_DIALS) {
     };
   });
 
-  // Sweep: one card from the 4-card bag; if dealt, a route and
-  // an hour are drawn from their own bags.
+  // Sweep: one card from the 4-card bag; if dealt, a route, an
+  // hour and a start offset are drawn from their own bags.
   const sweepBag = shuffled(buildBag(dials.sweepBag.map((e) => ({ value: e.id, count: e.count }))), rng);
   let sweep = null;
   if (sweepBag.pop() === 'sweep') {
     const sRouteBag = shuffled(ROUTES.map((r) => r.id), rng);
     const sHourBag = shuffled([1, 2, 3, 4, 5], rng);
-    sweep = { routeId: sRouteBag.pop(), hour: sHourBag.pop() };
+    const routeId = sRouteBag.pop();
+    // Wave-3 move-on repair: the start offset. The sweep used
+    // to ALWAYS enter its route at position 0 at its dealt
+    // hour, so in its single hour it covered at most 350px of
+    // travel (420 px/h, last tick at hour+5/6) — while
+    // sleepers lay where hours of walking put them, hundreds
+    // of px further along. Measured of the old deal over 600
+    // nights at the loop's own placements: the sweep never
+    // once came within its 110px radius (best approach
+    // 184px); move-ons at rough placements were unreachable
+    // by construction. A crew starts its hour where the
+    // route needs it — the bag deals that start, face-up.
+    const sStartBag = shuffled(SWEEP_START_FRACTIONS, rng);
+    sweep = {
+      routeId,
+      hour: sHourBag.pop(),
+      startPx: Math.round(sStartBag.pop() * routeLength(routeById(routeId))),
+    };
   }
 
   return {
@@ -318,6 +348,17 @@ export function dealNight(seed = 0, dials = SLEEP_DIALS) {
     },
   };
 }
+
+// The sweep's start offsets: a finite bag of fractions of
+// the route's length, dealt face-up on the night card (the
+// sweep record's startPx). See dealNight's sweep draw.
+// Eighths, not quarters: the sweep moves 70px per tick, and
+// at quarter starts the loop's doorway placement drew at
+// most 2 in-radius ticks on any pass (the third missed the
+// window's edge by <2px at both ends) — under the doorway
+// tier's 3-tick crossing no matter the rate. A crew can
+// enter its route anywhere; the bag deals eighths.
+export const SWEEP_START_FRACTIONS = [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875];
 
 // --- sleep spots -------------------------------------------------------
 // A spot is a world entity: a doorway, a squat, a shelter bed.
@@ -478,9 +519,12 @@ export function simulateNight({
     const tickRec = report.hours[hour];
     if (dealt.sweep && hour === dealt.sweep.hour) tickRec.hazard = 'sweep';
 
-    // The sweep works its dealt hour on its dealt route.
+    // The sweep works its dealt hour on its dealt route,
+    // entering at the dealt start offset (startPx). Nights
+    // dealt before the repair carry no startPx and read 0 —
+    // the old deal, kept honest.
     if (sweepState && hour === dealt.sweep.hour && dials.roughTiers.includes(placement.tier)) {
-      const pos = routePosition(sweepState.route, dials.sweepSpeedPxPerHour * (elapsedH - hour));
+      const pos = routePosition(sweepState.route, (dealt.sweep.startPx || 0) + dials.sweepSpeedPxPerHour * (elapsedH - hour));
       if (Math.hypot(pos.x - placement.x, pos.y - placement.y) <= dials.sweepRadiusPx) {
         sweepState.exposure = Math.min(
           dials.detectionThreshold,
@@ -489,6 +533,7 @@ export function simulateNight({
         if (sweepState.exposure >= dials.detectionThreshold) {
           report.movedOn = {
             routeId: dealt.sweep.routeId, hour, exposure: sweepState.exposure,
+            startPx: dealt.sweep.startPx || 0,
             cause: `city sweep on ${dealt.sweep.routeId} reached the sleeper at hour ${hour} (exposure ${sweepState.exposure.toFixed(2)})`,
           };
           nightOver = true;

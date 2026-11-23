@@ -179,7 +179,7 @@ physics (spotPhysics), never a percentage.
 | sweepBag | sweep×1, none×3 | the 4-card sweep bag |
 | sweepSpeedPxPerHour | 420 | the sweep crew moves fast and lit |
 | sweepRadiusPx | 110 | sweep detection radius |
-| sweepDetectionPerHour | 3.2 | sweep detection rate |
+| sweepDetectionPerHour | 5.6 | sweep detection rate |
 | roughTiers | [street, doorway] | the sweep only moves on rough sleepers |
 
 spotPhysics — per tier: concealment / light / noise are
@@ -815,7 +815,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "QUEST_DIALS": {"rewardCentsPerDollar":100},
   "REPLAY_DIALS": {"maxStoreSec":600,"tickHz":60,"windowSec":30},
   "SKYTRAIN_TUNING": {"cooldownSeconds":0.75,"interactionRadius":56,"labelSize":10,"platformHeight":18,"platformWidth":58,"promptSize":11},
-  "SLEEP_DIALS": {"detectionPerHour":3.4,"detectionThreshold":1,"maxDigsPerNight":2,"nightHours":8,"rosterBlankCards":2,"rosterDraws":3,"roughTiers":["street","doorway"],"spotPhysics":{"couch":{"barrierMin":35,"concealment":0.8,"light":0.3,"noise":0.35},"doorway":{"barrierMin":3,"concealment":0.3,"light":0.7,"noise":0.6},"lockup":{"barrierMin":45,"concealment":0.85,"light":0.25,"noise":0.3},"shelter":{"barrierMin":20,"concealment":0.7,"light":0.5,"noise":0.4},"squat":{"barrierMin":8,"concealment":0.55,"light":0.4,"noise":0.5},"street":{"barrierMin":0,"concealment":0.05,"light":0.9,"noise":0.7}},"sweepBag":[{"count":1,"id":"sweep"},{"count":3,"id":"none"}],"sweepDetectionPerHour":3.2,"sweepRadiusPx":110,"sweepSpeedPxPerHour":420,"ticksPerHour":6,"weatherBag":[{"count":3,"id":"clear"},{"count":2,"id":"rain"},{"count":1,"id":"wind"},{"count":1,"id":"storm"}]},
+  "SLEEP_DIALS": {"detectionPerHour":3.4,"detectionThreshold":1,"maxDigsPerNight":2,"nightHours":8,"rosterBlankCards":2,"rosterDraws":3,"roughTiers":["street","doorway"],"spotPhysics":{"couch":{"barrierMin":35,"concealment":0.8,"light":0.3,"noise":0.35},"doorway":{"barrierMin":3,"concealment":0.3,"light":0.7,"noise":0.6},"lockup":{"barrierMin":45,"concealment":0.85,"light":0.25,"noise":0.3},"shelter":{"barrierMin":20,"concealment":0.7,"light":0.5,"noise":0.4},"squat":{"barrierMin":8,"concealment":0.55,"light":0.4,"noise":0.5},"street":{"barrierMin":0,"concealment":0.05,"light":0.9,"noise":0.7}},"sweepBag":[{"count":1,"id":"sweep"},{"count":3,"id":"none"}],"sweepDetectionPerHour":5.6,"sweepRadiusPx":110,"sweepSpeedPxPerHour":420,"ticksPerHour":6,"weatherBag":[{"count":3,"id":"clear"},{"count":2,"id":"rain"},{"count":1,"id":"wind"},{"count":1,"id":"storm"}]},
   "STAIN_DIALS": {"cinemaProgrammeLimit":5,"cinemaZone":"pigeon-park","deathTithe":0.1,"digMax":0.9,"digMin":0.1,"ghostAlphaClutch":0.6,"ghostAlphaDrip":0.6,"ghostAlphaFlat":0.6,"ghostAlphaGolden":0.85,"ghostAlphaPale":0.5,"ghostDripAlphaFactor":0.7,"ghostSampleMax":6,"ghostScaleYFlat":0.25,"lockerSlots":4,"zoneStainCap":50},
   "STEALTH_DIALS": {"carryOpenFactor":1.25,"exposedAbove":0.67,"hiddenBelow":0.34,"minLightFactor":0.25,"minVisibility":0.05,"runFactor":1.3,"stillFactor":0.55,"walkSpeedPxS":90},
   "STORE_DIALS": {"characterBonusCap":3,"currency":"USD","inventoryBaseSlots":8,"inventoryBonusCap":10,"inventorySlotsPerPurchase":2,"lockerBaseSlots":4,"lockerBonusCap":12,"lockerSlotsPerPurchase":4,"paymentProvider":"none"},

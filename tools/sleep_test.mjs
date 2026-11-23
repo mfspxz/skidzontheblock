@@ -16,6 +16,7 @@ import {
   SLEEP_DIALS, SPOT_TIERS, tierRank, createSpot, createSpotRegistry,
   placementFor, createSleeperStore, beginSleep, simulateNight, dealNight,
   drawSleeper, DIGGERS, NIGHT_WEATHER, ROUTES, physicsForTier, spotVisibility,
+  SWEEP_START_FRACTIONS,
 } from '../client/js/sleep.js';
 
 let checks = 0;
@@ -184,6 +185,83 @@ console.log('WO-009 traceability: every dig names digger, route, hour, exposure'
     account: a2, character: c2, placement: placementFor(c2, registry), night: sweepNight,
   });
   ok(sheltered.movedOn === null, 'the same sweep passes a shelter bed by (rough tiers only)');
+}
+
+// ---------- Wave-3: the move-on repair (Session Two F1's second half) ----------
+// Session Two measured move-ons at 0 across 7,200+ dealt
+// nights while digs dealt 607/3,600. The probe
+// (skidz-wave3-scratch/probe_moveon.mjs) found TWO defects,
+// not rarity: (1) REACH — the sweep always entered its
+// route at position 0 and covered ≤350px in its hour, while
+// the loop's projected placements sit hundreds of px along
+// their routes: over 600 dealt nights the sweep never once
+// came within its 110px radius (best approach 184px).
+// (2) THRESHOLD — at sweepDetectionPerHour 3.2 a doorway
+// sleeper dead-centre under the lamp peaked at 0.718
+// exposure (clear) / 0.854 (storm), under the 1.0 threshold
+// on ANY pass: the doorway tier could never be moved on.
+// The repair: the sweep's start is DEALT from a finite bag
+// of route-length fractions (face-up on the night card as
+// startPx), and the rate is recalibrated to 5.6 — the
+// tiers part by ticks-in-radius (street crosses at 2,
+// doorway at 3; a one-tick glance stays under for both).
+console.log('Wave-3 move-on repair: the sweep starts where the route needs it');
+{
+  // The dealt start is on the face of the card, from the bag.
+  const lengthOf = (route) => route.waypoints.reduce((L, w, i) => (i === 0 ? 0
+    : L + Math.hypot(w[0] - route.waypoints[i - 1][0], w[1] - route.waypoints[i - 1][1])), 0);
+  const seenStarts = new Set();
+  let startsOk = true; let swept = 0;
+  for (let s = 0; s < 240; s += 1) {
+    const n = dealNight(31000 + s);
+    if (!n.sweep) continue;
+    swept += 1;
+    const L = lengthOf(ROUTES.find((r) => r.id === n.sweep.routeId));
+    const legal = SWEEP_START_FRACTIONS.map((f) => Math.round(f * L));
+    if (!legal.includes(n.sweep.startPx)) startsOk = false;
+    seenStarts.add(n.sweep.startPx);
+  }
+  ok(swept > 30 && startsOk, `every dealt sweep carries a startPx from the fraction bag (${swept} sweeps in 240 nights)`);
+  ok(seenStarts.size >= 3, `the start bag genuinely varies (distinct starts: ${[...seenStarts].sort((a, b) => a - b).join(', ')})`);
+
+  // The doorway tier, dead-centre: impossible before, fires now.
+  const doorNight = {
+    seed: 9, weather: NIGHT_WEATHER.clear, roster: [],
+    sweep: { routeId: 'route-hastings', hour: 0, startPx: 400 },
+    bag: { rosterCards: 5, rosterDraws: 3, weatherCards: 7, sweepCards: 4 },
+  };
+  const da = createAccount(0);
+  const dc = createCharacter('doored');
+  dc.cash = 1000; dc.zone = 'core';
+  const door = simulateNight({
+    account: da, character: dc, night: doorNight,
+    placement: { zone: 'core', x: 500, y: 40, tier: 'doorway', spotId: null, kind: 'in-place' },
+  });
+  ok(door.movedOn && door.movedOn.routeId === 'route-hastings' && door.movedOn.startPx === 400,
+    'a doorway sleeper dead-centre on the sweep’s path IS moved on — the record names route, hour and the dealt start');
+
+  // The distribution at the loop's own projected placements
+  // (S6b seam: spawn0 street (58.4, 262.8), spawn1 doorway
+  // (324.9, 262.8) in route frame): move-ons now OCCUR, with
+  // records; the shelter control at the same ground stays 0
+  // (the rough-tiers law is untouched).
+  const countMoveOns = (placement) => {
+    let n = 0;
+    for (let s = 0; s < 600; s += 1) {
+      const acc = createAccount(0);
+      const ch = createCharacter('dist');
+      ch.cash = 1000; ch.zone = 'core';
+      const r = simulateNight({ account: acc, character: ch, placement, seed: `wave3:${s}` });
+      if (r.movedOn) n += 1;
+    }
+    return n;
+  };
+  const streetCount = countMoveOns({ zone: 'core', x: 58.4, y: 262.8, tier: 'street', spotId: null, kind: 'in-place' });
+  const doorwayCount = countMoveOns({ zone: 'core', x: 324.9, y: 262.8, tier: 'doorway', spotId: null, kind: 'in-place' });
+  const shelterCount = countMoveOns({ zone: 'core', x: 58.4, y: 262.8, tier: 'shelter', spotId: null, kind: 'in-place' });
+  ok(streetCount >= 1, `move-ons OCCUR at the loop's street placement across 600 dealt nights (count: ${streetCount}; was 0 in 7,200+)`);
+  ok(doorwayCount >= 1, `move-ons OCCUR at the loop's doorway placement across 600 dealt nights (count: ${doorwayCount}; the tier was unreachable at any placement)`);
+  ok(shelterCount === 0, 'the shelter control at the same ground: still 0 — the sweep only moves on rough sleepers');
 }
 
 // ---------- Kid Gloves: nerve as a barrier-budget rule ----------

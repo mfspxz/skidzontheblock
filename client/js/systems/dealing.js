@@ -574,7 +574,9 @@ export function createDealing({ governor = null, economy = null, jamEconomy = nu
       if (night.sweep && hourNow === night.sweep.hour) {
         const route = routeById(night.sweep.routeId);
         if (route) {
-          const pos = routePosition(route, dialsSleep.sweepSpeedPxPerHour * (elapsedH - hourNow));
+          // The sweep enters at its dealt start offset —
+          // the same card sleep.js simulates (Wave-3).
+          const pos = routePosition(route, (night.sweep.startPx || 0) + dialsSleep.sweepSpeedPxPerHour * (elapsedH - hourNow));
           if (Math.hypot(pos.x - spot.x, pos.y - spot.y) <= dialsSleep.sweepRadiusPx) {
             exposure = Math.min(
               dialsSleep.detectionThreshold,

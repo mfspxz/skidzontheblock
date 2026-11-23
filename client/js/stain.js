@@ -15,6 +15,7 @@
 import {
   createReplayStore, createPlayer, trimLog, verifyLog, defaultStorage, REPLAY_DIALS,
 } from './replay.js';
+import CURATED_DATA from '../data/hauntings-curated.json' with { type: 'json' };
 
 export const STAIN_DIALS = {
   deathTithe: 0.10,      // fraction of rep the account loses per death (§3.7)
@@ -172,12 +173,14 @@ export function createStainStore(storage = defaultStorage(), key = STAIN_KEY) {
     },
     prune(zone, cap = STAIN_DIALS.zoneStainCap) {
       const list = all();
-      const inZone = list.filter((s) => s.zone === zone);
-      if (inZone.length <= cap) return [];
-      const faded = inZone
+      // Curated records are invisible to prune: they do not
+      // count toward the cap and they never fade (WO-011).
+      const own = list.filter((s) => s.zone === zone && !s.curated);
+      if (own.length <= cap) return [];
+      const faded = own
         .filter((s) => s.views === 0)
         .sort((a, b) => a.at - b.at)
-        .slice(0, inZone.length - cap);
+        .slice(0, own.length - cap);
       const fadedIds = new Set(faded.map((s) => s.id));
       persist(list.filter((s) => !fadedIds.has(s.id)));
       return faded;
@@ -240,6 +243,43 @@ export function dreamStainPlayback(dreamStain, replayStore) {
   };
 }
 
+// --- curated hauntings (WO-011) -------------------------------------------
+// A small authored haunt layer that ships with the game
+// (client/data/hauntings-curated.json, so the offline bundle
+// carries it): stains in this module's own record shape,
+// derived from the WO-010 test fixtures and the U-014 cinema
+// vocabulary, each marked curated with its source named.
+// They are READ-ONLY and they are not the player's: they are
+// never written to the stain store (store.list() never
+// returns one), never counted as the player's own, and prune
+// never fades one (prune skips curated records structurally).
+// mergeStains layers them under a consumer — the ghost
+// sampler, the cinema — with the curated flag on the record
+// saying which world each stain came from.
+
+export const CURATED_HAUNTINGS = Object.freeze(
+  (CURATED_DATA.stains || []).map((s) => Object.freeze({ ...s, curated: true })),
+);
+
+export function curatedHauntings() {
+  return CURATED_HAUNTINGS.map((s) => ({ ...s }));
+}
+
+export function isCurated(stain) {
+  return Boolean(stain) && stain.curated === true;
+}
+
+// Player stains first, then curated ones (deduplicated by
+// id). Returns fresh copies of the curated side; the player
+// side passes through as given.
+export function mergeStains(playerStains, curated = CURATED_HAUNTINGS) {
+  const seen = new Set(playerStains.map((s) => s.id));
+  return [
+    ...playerStains,
+    ...curated.filter((s) => !seen.has(s.id)).map((s) => ({ ...s })),
+  ];
+}
+
 // --- ghosts (§4.2) --------------------------------------------------------
 // Translucent replays sampled per zone from the local stain store,
 // playing on loop offsets. A ghost cannot touch you — it is pure
@@ -257,8 +297,15 @@ export function ghostSkin(cause, tier, dials = STAIN_DIALS) {
   }
 }
 
-export function sampleGhosts({ stainStore, zone, rng = Math.random, max = STAIN_DIALS.ghostSampleMax }) {
-  const stains = stainStore.list(zone).slice();
+export function sampleGhosts({
+  stainStore, zone, rng = Math.random, max = STAIN_DIALS.ghostSampleMax, includeCurated = false,
+}) {
+  const own = stainStore.list(zone).slice();
+  // The shipped haunt layer (WO-011) joins the pool only when
+  // the caller asks — a player's own hauntings are the default.
+  const stains = includeCurated
+    ? mergeStains(own, CURATED_HAUNTINGS.filter((s) => s.zone === zone))
+    : own;
   // Fisher–Yates with the injected rng so tests are deterministic.
   for (let i = stains.length - 1; i > 0; i -= 1) {
     const j = Math.floor(rng() * (i + 1));
@@ -270,6 +317,8 @@ export function sampleGhosts({ stainStore, zone, rng = Math.random, max = STAIN_
     skin: ghostSkin(stain.cause, stain.tier),
     offsetSec: rng() * REPLAY_DIALS.windowSec,
     loop: true,
+    curated: isCurated(stain),
+    source: stain.source || null,
   }));
 }
 

@@ -184,9 +184,9 @@ function roadCenter(road) {
   return road.orientation === 'horizontal' ? road.centerY : road.centerX;
 }
 
-function intersectionSpawn(name, avenue, crossStreet) {
-  return { name, x: crossStreet.centerX, y: avenue.centerY };
-}
+// Spawn points are computed after the collision grid exists
+// (see SPAWN below): the corner a body can stand on depends on
+// which ground is buildable, and that is grid knowledge.
 
 const cambie = crossStreets[0];
 const carrall = crossStreets[2];
@@ -196,14 +196,6 @@ const clark = crossStreets[crossStreets.length - 1];
 const hastings = streets[2];
 const pender = streets[3];
 const cordova = streets[1];
-const spawnPoints = [
-  intersectionSpawn('Hastings at Cambie', hastings, cambie),
-  intersectionSpawn('Hastings at Main', hastings, mainStreet),
-  intersectionSpawn('Cordova at Carrall', cordova, carrall),
-  { name: 'Main Street–Science World', x: mainStreet.centerX, y: WORLD_HEIGHT - 240 },
-  { name: 'Pigeon Park', x: carrall.centerX + 90, y: hastings.centerY + 85 },
-];
-
 const busStops = [cambie, carrall, mainStreet, heatley, clark].map((road, index) => ({
   id: `hastings-${index}`,
   name: `${road.name} / Hastings`,
@@ -274,6 +266,103 @@ function isSolid(tx, ty) {
   if (worldX < 0 || worldY < 0 || worldX >= WORLD_WIDTH || worldY >= WORLD_HEIGHT) return true;
   return collisionGrid[gridIndex(Math.floor(worldX / CELL), Math.floor(worldY / CELL))] === 1;
 }
+
+// --- SPAWN: THE SIDEWALK (Zack's ruling, 2026-11-23) ---------------
+// Fresh spawn AND respawn stand on the sidewalk at the corner —
+// never in a traffic lane. (Hall of Fame #1: the old points were
+// the intersection centres themselves, inside live lanes on both
+// streets, and fresh bodies were beaten to 16 health in ~90
+// frames.) No grace, no invulnerability: the sidewalk is the fix.
+// The stand-off clears every lane the block runs: car lanes ride
+// ±18px (avenues) / ±15px (cross streets) off the centrelines
+// with a 22px clip reach, bus rects hug the road edges, and the
+// drawn sidewalk band is 12px — half the road plus the stand-off
+// puts the body's whole box past all of it. The corner quadrant
+// is dealt deterministically per point (name hash), first corner
+// whose ground the body fits wins.
+export const SPAWN_SIDEWALK = {
+  standOffPx: 16, // past the road edge, on top of half the road
+  playerHalfWidth: 6,
+  playerHalfHeight: 8,
+};
+
+function bodyFitsAt(x, y) {
+  const hw = SPAWN_SIDEWALK.playerHalfWidth;
+  const hh = SPAWN_SIDEWALK.playerHalfHeight;
+  const left = Math.floor((x - hw) / TILE);
+  const right = Math.floor((x + hw - 0.0001) / TILE);
+  const top = Math.floor((y - hh) / TILE);
+  const bottom = Math.floor((y + hh - 0.0001) / TILE);
+  for (let ty = top; ty <= bottom; ty += 1) {
+    for (let tx = left; tx <= right; tx += 1) {
+      if (isSolid(tx, ty)) return false;
+    }
+  }
+  return true;
+}
+
+function sidewalkCorner(name, avenue, crossStreet) {
+  const dx = crossStreet.width / 2 + SPAWN_SIDEWALK.standOffPx;
+  const dy = avenue.height / 2 + SPAWN_SIDEWALK.standOffPx;
+  const quadrants = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+  const start = hashId(name) % quadrants.length;
+  for (let i = 0; i < quadrants.length; i += 1) {
+    const [sx, sy] = quadrants[(start + i) % quadrants.length];
+    const x = crossStreet.centerX + sx * dx;
+    const y = avenue.centerY + sy * dy;
+    if (bodyFitsAt(x, y)) {
+      return { name, x, y, corner: `${sy < 0 ? 'north' : 'south'}${sx < 0 ? 'west' : 'east'}` };
+    }
+  }
+  // No corner is open ground (Main & Hastings: the real
+  // footprints run to all four corners): walk both streets'
+  // sidewalk bands outward in rings for the first ground the
+  // body fits — still the corner's own block face, still off
+  // every lane.
+  for (let step = 1; step <= 40; step += 1) {
+    for (const sy of [1, -1]) {
+      for (const sx of [1, -1]) {
+        const along = { x: crossStreet.centerX + sx * (dx + step * 16), y: avenue.centerY + sy * dy };
+        if (bodyFitsAt(along.x, along.y)) return { name, ...along, corner: 'band' };
+        const beside = { x: crossStreet.centerX + sx * dx, y: avenue.centerY + sy * (dy + step * 16) };
+        if (bodyFitsAt(beside.x, beside.y)) return { name, ...beside, corner: 'band' };
+      }
+    }
+  }
+  const [sx, sy] = quadrants[start];
+  return { name, x: crossStreet.centerX + sx * dx, y: avenue.centerY + sy * dy, corner: 'unfit' };
+}
+
+const spawnPoints = [
+  sidewalkCorner('Hastings at Cambie', hastings, cambie),
+  sidewalkCorner('Hastings at Main', hastings, mainStreet),
+  sidewalkCorner('Cordova at Carrall', cordova, carrall),
+  (() => {
+    // Main Street–Science World stands on Main's sidewalk, off
+    // the roadway (the old point sat on the centreline itself).
+    const y = WORLD_HEIGHT - 240;
+    for (const sx of [1, -1]) {
+      const x = mainStreet.centerX + sx * (mainStreet.width / 2 + SPAWN_SIDEWALK.standOffPx);
+      if (bodyFitsAt(x, y)) return { name: 'Main Street–Science World', x, y, corner: sx > 0 ? 'east' : 'west' };
+    }
+    return { name: 'Main Street–Science World', x: mainStreet.centerX + mainStreet.width / 2 + SPAWN_SIDEWALK.standOffPx, y, corner: 'unfit' };
+  })(),
+  (() => {
+    // Pigeon Park: the nominal point sits under a footprint in
+    // the real geometry; take the nearest open ground in rings
+    // around it — the park's own ground, off every road.
+    const base = { x: carrall.centerX + 90, y: hastings.centerY + 85 };
+    if (bodyFitsAt(base.x, base.y)) return { name: 'Pigeon Park', ...base, corner: 'park' };
+    for (let ring = 1; ring <= 10; ring += 1) {
+      for (let a = 0; a < 8; a += 1) {
+        const x = base.x + Math.round(Math.cos(a * Math.PI / 4) * ring * 16);
+        const y = base.y + Math.round(Math.sin(a * Math.PI / 4) * ring * 16);
+        if (bodyFitsAt(x, y)) return { name: 'Pigeon Park', x, y, corner: 'park' };
+      }
+    }
+    return { name: 'Pigeon Park', ...base, corner: 'unfit' };
+  })(),
+];
 
 function contains(rect, x, y) {
   return x >= rect.x && x < rect.x + rect.width && y >= rect.y && y < rect.y + rect.height;

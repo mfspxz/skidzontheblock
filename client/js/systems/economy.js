@@ -50,7 +50,11 @@ const BUYER_IDENTITIES = [
   { id: 'ivo', alias: IVO_ALIAS, faction: 'rock' },
 ];
 
-const spawn = Map.spawnPoints?.[Math.max(0, (Map.spawnPoints?.length || 1) - 1)] || { x: 0, y: 0 };
+// The stall stands at Map.stallAnchor — a place of its
+// own (the Pigeon Park corner), NOT derived from the
+// spawn points: the 2026-11-23 sidewalk-spawn move
+// dragged the stall out of witness sight when it was.
+const spawn = Map.stallAnchor || Map.spawnPoints?.[Math.max(0, (Map.spawnPoints?.length || 1) - 1)] || { x: 0, y: 0 };
 let randomSource = Math.random;
 let eventHandler = null;
 let wrongBagHandler = null;

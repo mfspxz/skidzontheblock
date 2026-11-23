@@ -785,6 +785,18 @@ const Map = {
   places,
   busStops,
   spawnPoints,
+  // THE STALL'S ANCHOR: the Pigeon Park corner the blanket
+  // has always stood at — the exact point the old Pigeon
+  // Park spawn named (carrall.centerX + 90,
+  // hastings.centerY + 85), so the stall keeps the precise
+  // spot the witness geometry was dealt around. The stall
+  // is a PLACE, not a shadow of the spawn list: it used to
+  // derive from the last spawn point, and the sidewalk-
+  // spawn move (2026-11-23) dragged it ~144px and out of
+  // the security guard's sight, silently unwitnessing
+  // every serve (wave3 C4 / closure §4b caught it).
+  // systems/economy.js reads this, never the spawn points.
+  stallAnchor: { x: carrall.centerX + 90, y: hastings.centerY + 85 },
   camera,
   isSolid,
   getZone,

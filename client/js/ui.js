@@ -4,6 +4,8 @@ import { CONFIG } from './config.js';
 import { Input, INPUT_DIALS, registerHitTarget, unregisterHitTarget } from './input.js';
 import { Map } from './map.js';
 import { PALETTE } from './juice.js';
+import { zoneAt, deriveStandingStatus } from './v1-corners.js';
+import { FACTION_IDS } from './systems/governor.js';
 
 const DEFAULT_WIDTH = 960;
 const DEFAULT_HEIGHT = 540;
@@ -113,6 +115,23 @@ export const A11Y_DIALS = {
   promptMaxLines: 2,    // dial: prompt text wraps to at most this many lines
 };
 
+// --- zone plate (U-030) -------------------------------------------
+// Where the player stands announces itself: the corner zone's
+// nameplate (label from corners.json presentation data) plus the
+// U-027 presence readout — every faction's level, glyph + label +
+// level word, never colour-only. The plate READS the zone status
+// feed's exported state; it derives nothing itself. With no feed
+// wired it falls back to the zone's standing status (the same
+// derivation, flagged standing) so the plate never invents a
+// level. All sizes are dials (G3) and flow through the same
+// scaled-font + flow-layout discipline as the HUD.
+export const ZONE_UI_DIALS = {
+  namePx: 12,   // dial: zone nameplate font size (pre-scale)
+  tagPx: 10,    // dial: faction presence tag font size (pre-scale)
+  padPx: 10,    // dial: plate padding, matches the HUD's
+  rowGapPx: 4,  // dial: gap between the name row and the tag rows
+};
+
 const a11y = { ...A11Y_DIALS };
 
 export function setTextScale(value) {
@@ -218,6 +237,7 @@ let cityMap = Map;
 let economy = null;
 let trust = null;
 let daySystem = null;
+let zoneFeed = null;
 let latestState = {};
 let activeMenu = null;
 let promptText = '';
@@ -407,6 +427,85 @@ function drawHUD(ctx, state, width) {
     recordBox(item.id, item.x, item.y, item.w, item.h);
   }
   return hudHeight;
+}
+
+// The zone status record the plate shows, by precedence: a
+// record the host put on the state wins; then the wired feed's
+// current zone (the host feeds it the player's position per
+// step — the plate only reads); then the standing derivation
+// for the ground under the player. Null on open street: the
+// crossing belongs to no corner and gets no plate.
+function zoneStatusFrom(state) {
+  if (state.zoneStatus) return state.zoneStatus;
+  if (zoneFeed) return zoneFeed.current();
+  const player = playerFrom(state);
+  if (!Number.isFinite(player.x) || !Number.isFinite(player.y)) return null;
+  const zone = zoneAt(player.x, player.y);
+  return zone ? deriveStandingStatus(zone) : null;
+}
+
+// Draw the zone plate directly under the HUD. Returns its
+// height (0 when there is no plate) so the minimap stacks
+// below it. Layout is the HUD's flow discipline: items place
+// left→right and wrap inside the canvas at any text scale,
+// and every placed box is recorded for the layout probe.
+function drawZonePlate(ctx, state, width, top) {
+  const status = zoneStatusFrom(state);
+  if (!status || !status.presence) return 0;
+  const pad = ZONE_UI_DIALS.padPx;
+  const namePx = scaledFontPx(ZONE_UI_DIALS.namePx);
+  const tagPx = scaledFontPx(ZONE_UI_DIALS.tagPx);
+  const gap = a11y.layoutGapPx;
+
+  const nameItem = {
+    id: 'zone-name', w: estTextWidth(status.label, ZONE_UI_DIALS.namePx), h: namePx,
+    draw(x, rowTop) {
+      ctx.font = font(ZONE_UI_DIALS.namePx, true);
+      drawText(ctx, status.label, x, rowTop + namePx, COLORS.text);
+    },
+  };
+  const tagItems = FACTION_IDS.map((faction) => {
+    const level = status.presence[faction]?.level || 'absent';
+    const text = `${factionTag(faction)} ${level}`;
+    return {
+      id: `zone-presence-${faction}`, w: estTextWidth(text, ZONE_UI_DIALS.tagPx), h: tagPx,
+      draw(x, rowTop) {
+        ctx.font = font(ZONE_UI_DIALS.tagPx);
+        drawText(ctx, text, x, rowTop + tagPx, FACTION_CODING[faction].color);
+      },
+    };
+  });
+
+  // Flow pass: name first, then the faction tags, wrapping at
+  // the right edge exactly like the HUD rows.
+  const placed = [];
+  let cursorX = pad;
+  let rowTop = top + pad;
+  let rowH = 0;
+  for (const item of [nameItem, ...tagItems]) {
+    if (cursorX > pad && cursorX + item.w > width - pad) {
+      rowTop += rowH + ZONE_UI_DIALS.rowGapPx;
+      cursorX = pad;
+      rowH = 0;
+    }
+    item.x = cursorX;
+    item.y = rowTop;
+    placed.push(item);
+    cursorX += item.w + gap;
+    rowH = Math.max(rowH, item.h);
+  }
+  const plateHeight = rowTop + rowH + pad - top;
+
+  ctx.fillStyle = COLORS.shade;
+  ctx.fillRect(0, top, width, plateHeight);
+  ctx.fillStyle = COLORS.panelEdge;
+  ctx.fillRect(0, top + plateHeight - 2, width, 2);
+  recordBox('zone-plate', 0, top, width, plateHeight);
+  for (const item of placed) {
+    item.draw(item.x, item.y);
+    recordBox(item.id, item.x, item.y, item.w, item.h);
+  }
+  return plateHeight;
 }
 
 function drawMinimap(ctx, state, width, hudHeight = lastHudHeight) {
@@ -639,8 +738,17 @@ function init(options = {}) {
   economy = options.economy || economy;
   trust = options.trust || trust;
   daySystem = options.daySystem || options.day || daySystem;
+  // An explicit zoneFeed key (even null) replaces the wired
+  // feed; omitting the key leaves it alone.
+  if ('zoneFeed' in options) zoneFeed = options.zoneFeed || null;
   if (!context) resolveContext();
   return UI;
+}
+
+/** Wire (or clear) the U-027 zone status feed the plate reads. */
+function setZoneFeed(feed) {
+  zoneFeed = feed || null;
+  return zoneFeed;
 }
 
 /** Update keyboard-driven menu state. Main calls this once per fixed step. */
@@ -665,7 +773,8 @@ function draw(ctx, state = latestState) {
   layoutBoxes = [];
   unregisterHitTarget('menu-action');
   const hudHeight = drawHUD(ctx, latestState, width);
-  drawMinimap(ctx, latestState, width, hudHeight);
+  const plateHeight = drawZonePlate(ctx, latestState, width, hudHeight);
+  drawMinimap(ctx, latestState, width, hudHeight + plateHeight);
   drawPrompt(ctx, width, height);
   drawMenu(ctx, latestState, width, height);
   ctx.restore();
@@ -707,4 +816,9 @@ export const UI = {
   drawFactionMarker,
   getA11yDials: () => ({ ...a11y }),
   getLayoutBoxes,
+  // U-030 zone plate surface.
+  setZoneFeed,
+  getZoneFeed: () => zoneFeed,
+  getZoneStatus: (state = latestState) => zoneStatusFrom(state),
+  getZoneDials: () => ({ ...ZONE_UI_DIALS }),
 };

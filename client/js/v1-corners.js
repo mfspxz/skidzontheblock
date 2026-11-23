@@ -198,6 +198,56 @@ function presenceLevel(score, dials) {
   return 'absent';
 }
 
+// Compose one zone's faction presence from its named parts —
+// the single derivation the status feed (live governor state +
+// census) and deriveStandingStatus (the zone kind's standing
+// facts alone) both read, so the two can never drift apart.
+// Sources strings are part of the record's contract: every part
+// that moved a score is named.
+function composePresence(zone, { meters, patrol, occ, dials }) {
+  const base = dials.basePresence[zone.kind] || {};
+  const presence = {};
+  for (const faction of FACTION_IDS) {
+    const sources = [];
+    let score = base[faction] || 0;
+    if (score) sources.push(`base ${score} (${zone.kind})`);
+    if (meters) {
+      const meter = meters[faction];
+      if (meter >= dials.meterHigh) { score += 1; sources.push(`meter ${faction} ${meter} ≥ ${dials.meterHigh} → +1`); }
+      else if (meter <= dials.meterLow) { score -= 1; sources.push(`meter ${faction} ${meter} ≤ ${dials.meterLow} → −1`); }
+    } else {
+      sources.push('no governor — meters neutral');
+    }
+    if (faction === 'LAW' && patrol) {
+      const shift = patrol.level - 1;
+      if (shift !== 0) { score += shift; sources.push(`patrol pressure level ${patrol.level} → ${shift > 0 ? '+' : ''}${shift}`); }
+    }
+    const bodies = Math.min(occ.byFaction[faction] || 0, dials.occupantCap);
+    if (bodies) { score += bodies; sources.push(`${bodies} ${faction} bodies in zone → +${bodies}`); }
+    presence[faction] = { score, level: presenceLevel(score, dials), sources };
+  }
+  return presence;
+}
+
+// The standing status of a zone: its kind's dealt facts with no
+// governor consulted and no census fed — the record a surface
+// shows when no live feed is wired (U-030 zone UI fallback,
+// U-029b merch rules). Same shape as a feed record, flagged
+// `standing: true` so no reader mistakes it for live state.
+export function deriveStandingStatus(zone, dials = ZONE_STATUS_DIALS) {
+  if (!zone) return null;
+  return {
+    zoneId: zone.id, kind: zone.kind, label: zone.label,
+    playerHere: true,
+    presence: composePresence(zone, {
+      meters: null, patrol: null, occ: { total: 0, byFaction: {} }, dials,
+    }),
+    patrol: null,
+    occupants: { total: 0, byFaction: {} },
+    standing: true,
+  };
+}
+
 export function createZoneStatusFeed(options = {}) {
   const governor = options.governor || null;
   const dials = { ...ZONE_STATUS_DIALS, ...(options.dials || {}) };
@@ -230,31 +280,10 @@ export function createZoneStatusFeed(options = {}) {
     const meters = governor ? Factions.meters(governor) : null;
     const patrol = governor ? Factions.patrolPressure(governor) : null;
     const occ = censusByZone.get(zone.id) || { total: 0, byFaction: {} };
-    const base = dials.basePresence[zone.kind] || {};
-    const presence = {};
-    for (const faction of FACTION_IDS) {
-      const sources = [];
-      let score = base[faction] || 0;
-      if (score) sources.push(`base ${score} (${zone.kind})`);
-      if (meters) {
-        const meter = meters[faction];
-        if (meter >= dials.meterHigh) { score += 1; sources.push(`meter ${faction} ${meter} ≥ ${dials.meterHigh} → +1`); }
-        else if (meter <= dials.meterLow) { score -= 1; sources.push(`meter ${faction} ${meter} ≤ ${dials.meterLow} → −1`); }
-      } else {
-        sources.push('no governor — meters neutral');
-      }
-      if (faction === 'LAW' && patrol) {
-        const shift = patrol.level - 1;
-        if (shift !== 0) { score += shift; sources.push(`patrol pressure level ${patrol.level} → ${shift > 0 ? '+' : ''}${shift}`); }
-      }
-      const bodies = Math.min(occ.byFaction[faction] || 0, dials.occupantCap);
-      if (bodies) { score += bodies; sources.push(`${bodies} ${faction} bodies in zone → +${bodies}`); }
-      presence[faction] = { score, level: presenceLevel(score, dials), sources };
-    }
     return {
       zoneId: zone.id, kind: zone.kind, label: zone.label,
       playerHere: playerZoneId === zone.id,
-      presence,
+      presence: composePresence(zone, { meters, patrol, occ, dials }),
       patrol: patrol ? { level: patrol.level, law: patrol.law, suspicionFloor: patrol.suspicionFloor } : null,
       occupants: { total: occ.total, byFaction: { ...occ.byFaction } },
     };

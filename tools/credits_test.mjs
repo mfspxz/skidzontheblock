@@ -88,8 +88,8 @@ console.log('credits alley');
 console.log('dials door');
 {
   ok(Object.keys(DIAL_REGISTRIES).sort().join(',')
-    === 'a11y,books,buff,bus,config,credits,dawn,depot,encounters,input,jobs,npcExchange,replay,skytrain,sleep,stain,survival,systems,transit,weather',
-    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters)');
+    === 'a11y,books,buff,bus,config,credits,dawn,depot,encounters,input,jobs,npcExchange,replay,skytrain,sleep,stain,survival,systems,transit,weather,zoneUi',
+    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi)');
   const snap = snapshotDials();
   ok(snap.stain.deathTithe === 0.10 && snap.weather.timezone === 'America/Vancouver'
     && /translink-repeater/.test(snap.transit.baseUrl), 'the snapshot carries the real dials');

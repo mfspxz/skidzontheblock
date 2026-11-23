@@ -46,7 +46,7 @@ import { NPC_EXCHANGE_DIALS } from './npc-exchange.js';
 import { ENCOUNTER_DIALS } from './minigames.js';
 import { CONFIG } from './config.js';
 import { BUS_TUNING, SKYTRAIN_TUNING } from './minigames-extra.js';
-import { A11Y_DIALS } from './ui.js';
+import { A11Y_DIALS, ZONE_UI_DIALS } from './ui.js';
 import { INPUT_DIALS } from './input.js';
 import { Dials } from './systems/dials.js';
 
@@ -159,6 +159,7 @@ export const DIAL_REGISTRIES = {
   dawn: DAWN_DIALS,
   npcExchange: NPC_EXCHANGE_DIALS,
   encounters: ENCOUNTER_DIALS,
+  zoneUi: ZONE_UI_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   skytrain: SKYTRAIN_TUNING,

@@ -2,13 +2,16 @@ import DATA from '../data/native-block.json' with { type: 'json' };
 import { Map } from './map.js';
 import { Player } from './player.js';
 import { AudioSFX } from './audio.js';
-import { zoneAt, zoneById, drawZone } from './v1-corners.js';
+import { zoneAt, zoneById, drawZone, deriveStandingStatus } from './v1-corners.js';
+import { FACTION_IDS } from './systems/governor.js';
+import { drawFactionMarker } from './ui.js';
 
 let context = null;
 let map = Map;
 let places = [];
 let people = [];
 let elapsed = 0;
+let zoneFeed = null;
 
 function anchorPoint(anchor) {
   const street = map.streets?.find(candidate => candidate.name === anchor.street);
@@ -46,6 +49,12 @@ function positioned(place, offset = { x: 0, y: 0 }) {
 function init(entityContext, options = {}) {
   context = entityContext;
   map = options.map || entityContext?.map || Map;
+  // U-030: the block reads the U-027 zone status feed when one
+  // is wired (init option wins; the game context's feed is the
+  // integration pass's hookup). Without one, zoneStatus()
+  // falls back to the standing derivation — never invented.
+  if ('zoneFeed' in options) zoneFeed = options.zoneFeed || null;
+  else if (entityContext?.game?.zoneFeed) zoneFeed = entityContext.game.zoneFeed;
   elapsed = 0;
   places = DATA.places.map(source => ({
     ...source,
@@ -199,6 +208,41 @@ function recover(place) {
   return true;
 }
 
+// U-030: this block's zone status — the wired feed's live
+// record for the native_block zone, or the standing derivation
+// when no feed is wired (flagged `standing` on the record).
+function zoneStatus() {
+  const zone = zoneById('native_block');
+  if (!zone) return null;
+  return zoneFeed ? zoneFeed.statusFor(zone.id) : deriveStandingStatus(zone);
+}
+
+// U-030: world-space presence pips for the block — one faction
+// marker (glyph-shape, WO-X04 coding) per faction whose
+// presence is not absent, in a centred row under the zone's
+// centroid label. Pure derivation from zoneStatus(); draw()
+// renders exactly this list.
+function zonePips() {
+  const status = zoneStatus();
+  const zone = zoneById('native_block');
+  if (!status || !zone) return [];
+  const present = FACTION_IDS.filter(faction => {
+    const level = status.presence[faction]?.level;
+    return level && level !== 'absent';
+  });
+  return present.map((faction, i) => ({
+    faction,
+    level: status.presence[faction].level,
+    x: Math.round(zone.centroid.x + (i - (present.length - 1) / 2) * 16),
+    y: Math.round(zone.centroid.y + 16),
+  }));
+}
+
+function setZoneFeed(feed) {
+  zoneFeed = feed || null;
+  return zoneFeed;
+}
+
 function draw(ctx) {
   if (!ctx) return;
   ctx.save();
@@ -208,6 +252,9 @@ function draw(ctx) {
   if (nativeZone) drawZone(ctx, nativeZone);
   for (const place of places) drawPlace(ctx, place);
   for (const person of people) drawPerson(ctx, person);
+  // U-030: presence pips under the zone label — who holds this
+  // ground right now, in faction shapes, never colour-only.
+  for (const pip of zonePips()) drawFactionMarker(ctx, pip.faction, pip.x, pip.y, 10);
   ctx.restore();
 }
 
@@ -264,6 +311,8 @@ function getDebug() {
     vendors: people.filter(person => person.offer),
     elapsed,
     zone: zoneById('native_block'),
+    zoneStatus: zoneStatus(),
+    zonePips: zonePips(),
   };
 }
 
@@ -276,4 +325,7 @@ export const NativeBlock = {
   businessStatus,
   draw,
   getDebug,
+  setZoneFeed,
+  zoneStatus,
+  zonePips,
 };

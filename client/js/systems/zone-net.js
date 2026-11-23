@@ -231,6 +231,24 @@ export function createZoneNetClient({
     };
   }
 
+  // The loop's draw list (Closure Lane D, Unit 3b): every
+  // remote player the newest frame holds, sampled at
+  // render time through the same interpolation as
+  // sampleRemote. The local player is excluded — the DO
+  // echoes everyone, and you are not your own ghost. A
+  // player the newest frame no longer holds is gone.
+  function remotePlayers(renderAt = null) {
+    if (!frames.length) return [];
+    const newest = frames[frames.length - 1];
+    const out = [];
+    for (const id of newest.players.keys()) {
+      if (id === playerId) continue;
+      const pos = sampleRemote(id, renderAt);
+      if (pos) out.push({ id, ...pos });
+    }
+    return out;
+  }
+
   function status() {
     return {
       accountId,
@@ -246,7 +264,7 @@ export function createZoneNetClient({
     };
   }
 
-  return { connect, disconnect, sendMove, flush, sampleRemote, status };
+  return { connect, disconnect, sendMove, flush, sampleRemote, remotePlayers, status };
 }
 
 export default createZoneNetClient;

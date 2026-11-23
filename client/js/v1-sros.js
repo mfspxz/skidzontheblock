@@ -147,6 +147,7 @@ function setHour(value) {
     const site = sites.find(item => item.id === resident.siteId);
     resident.active = Boolean(site?.available && resident.shifts.includes(rotation.id));
   }
+  if (interior) refreshInteriorPresence();
   return rotation;
 }
 
@@ -161,6 +162,139 @@ function update(dt, game = null) {
     for (const resident of residents) resident.phase = 0;
   }
   for (const resident of residents) resident.phase += Math.max(0, Number(dt) || 0);
+}
+
+// --- INTERIORS (Closure Lane D, Unit 3a) ------------------
+// The module shipped as a stoop: entrances, rotating casts,
+// a housing note. The interior is the same data walked
+// through the door. What the data honestly supports: one
+// room per cast resident (the cast IS the building's
+// population), numbered in cast order, with presence read
+// off the same rotation rule the stoop uses — a resident
+// is IN when their shift covers the hour, OUT otherwise.
+// What the data does NOT carry, named rather than invented:
+// no floor plans, no room layouts, no interior collision,
+// no per-room contents — data/sros.json holds sites, casts,
+// lines and shifts, nothing spatial inside the walls. The
+// interior below is therefore a corridor view DERIVED from
+// the cast, and says so on its face.
+let interior = null;
+
+function refreshInteriorPresence() {
+  if (!interior) return;
+  // (A plain object, not a Map: this module imports the
+  // game's Map module under that name.)
+  const byId = Object.create(null);
+  for (const resident of residents) byId[resident.id] = resident;
+  for (const room of interior.rooms) {
+    const resident = byId[room.residentId];
+    room.present = Boolean(resident?.active);
+    room.line = resident?.lines?.[resident.lineIndex % resident.lines.length] || room.line;
+  }
+}
+
+function enterInterior(siteId) {
+  if (!status.ready) return { ok: false, reason: 'no-data' };
+  const site = sites.find(item => item.id === siteId);
+  if (!site) return { ok: false, reason: 'unknown-site' };
+  if (!site.available) return { ok: false, reason: 'no-entrance' };
+  const cast = residents.filter(resident => resident.siteId === site.id);
+  interior = {
+    siteId: site.id,
+    name: site.name,
+    address: site.address,
+    operationVerified: site.operationVerification.verified,
+    operationStatus: site.operationVerification.status,
+    rooms: cast.map((resident, index) => ({
+      n: index + 1,
+      residentId: resident.id,
+      name: resident.name,
+      color: resident.color,
+      present: Boolean(resident.active),
+      line: resident.lines[0] || '',
+    })),
+  };
+  return { ok: true, interior: interiorState() };
+}
+
+function exitInterior() {
+  const was = interior;
+  interior = null;
+  return was;
+}
+
+function interiorActive() {
+  return interior !== null;
+}
+
+function interiorState() {
+  if (!interior) return null;
+  return {
+    ...interior,
+    rotation: rotation.id,
+    rotationLabel: rotation.label,
+    presentCount: interior.rooms.filter(room => room.present).length,
+  };
+}
+
+// Screen-space corridor view. Rooms are doors on a
+// corridor, derived from the cast (see the header note):
+// a lit door is a resident whose shift covers the hour.
+function drawInterior(ctx, view = {}) {
+  if (!interior) return;
+  const width = view.width || ctx.canvas.width;
+  const height = view.height || ctx.canvas.height;
+  ctx.save();
+  ctx.fillStyle = '#0d0b16';
+  ctx.fillRect(0, 0, width, height);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#e0f780';
+  ctx.font = 'bold 16px monospace';
+  ctx.fillText(`${interior.name.toUpperCase()} — INSIDE`, 24, 40);
+  ctx.fillStyle = '#f1f0d8';
+  ctx.font = '12px monospace';
+  ctx.fillText(`${interior.address} · ${rotation.label} · ${interiorState().presentCount} of ${interior.rooms.length} home`, 24, 62);
+  ctx.fillStyle = '#aeb6b3';
+  ctx.fillText('Rooms are the cast, one door each — the data carries no floor plan, so none is invented.', 24, 80);
+  const cols = Math.min(4, Math.max(1, interior.rooms.length));
+  const cellW = Math.min(190, (width - 48) / cols);
+  const cellH = 108;
+  interior.rooms.forEach((room, index) => {
+    const col = index % cols;
+    const row = Math.floor(index / cols);
+    const x = 24 + col * cellW;
+    const y = 104 + row * (cellH + 14);
+    ctx.fillStyle = room.present ? '#2a2438' : '#171426';
+    ctx.fillRect(x, y, cellW - 12, cellH);
+    ctx.strokeStyle = room.present ? (room.color || '#e927a9') : '#3a3548';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x + 1, y + 1, cellW - 14, cellH - 2);
+    ctx.fillStyle = '#f5e84a';
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText(`ROOM ${room.n}`, x + 10, y + 20);
+    ctx.fillStyle = room.present ? '#f1f0d8' : '#77717b';
+    ctx.fillText(room.name, x + 10, y + 38);
+    ctx.fillStyle = room.present ? '#e0f780' : '#77717b';
+    ctx.font = '11px monospace';
+    ctx.fillText(room.present ? 'IN' : 'OUT', x + 10, y + 56);
+    if (room.present) {
+      ctx.fillStyle = room.color || '#e927a9';
+      ctx.fillRect(x + 12, y + 66, 10, 14);
+      ctx.fillStyle = '#d9a066';
+      ctx.fillRect(x + 13, y + 59, 8, 7);
+    }
+  });
+  const presentLines = interior.rooms.filter(room => room.present).slice(0, 2);
+  ctx.font = '12px monospace';
+  presentLines.forEach((room, index) => {
+    ctx.fillStyle = '#f1f0d8';
+    ctx.fillText(`${room.name}: ${room.line}`, 24, height - 64 + index * 18);
+  });
+  ctx.fillStyle = '#e0f780';
+  ctx.fillText(interior.operationVerified
+    ? `Operator-listed housing · ${interior.operationStatus} · E step back out`
+    : `CURRENT OPERATION UNVERIFIED · E step back out`, 24, height - 24);
+  ctx.restore();
 }
 
 function distance(a, b) {
@@ -291,4 +425,7 @@ function getDebug() {
   };
 }
 
-export const SROS = { init, load, update, setHour, getRotationAtHour, nearestTarget, prompt, interact, draw, drawWorld: draw, drawOverlay, getDebug };
+export const SROS = {
+  init, load, update, setHour, getRotationAtHour, nearestTarget, prompt, interact, draw, drawWorld: draw, drawOverlay, getDebug,
+  enterInterior, exitInterior, interiorActive, interiorState, drawInterior,
+};

@@ -8,6 +8,14 @@ import { Entities } from './v1-entities.js';
 import { Spray } from './v1-spray.js';
 import { rideById, weatherFactorFor } from './v1-rides.js';
 import { attachFareGate, setFareMode } from './transit.js';
+import { SROS } from './v1-sros.js';
+import { createZoneNetClient } from './systems/zone-net.js';
+import { zoneAtAll } from './v1-corners.js';
+import { createStoreClient } from './systems/store.js';
+import { createEpisodeGate, EPISODE_PACKAGES } from './systems/episodes.js';
+import { createTravelClient } from './systems/travel.js';
+import { fetchTransport, SYNC_DIALS } from './systems/sync.js';
+import { defaultStorage } from './replay.js';
 
 const INTERACT_RANGE = 78;
 const images = {};
@@ -85,6 +93,12 @@ function init(game) {
   const entityContext = { game, notify, showDialogue, damage, changeCash, gameJournal, getState: () => state };
   Entities.init(entityContext);
   Spray.init(entityContext);
+  // U-005's stoop module, imported at last (Closure Lane
+  // D, Unit 3a): load is fire-and-forget — it validates
+  // the bundled data, derives entrances from the map's
+  // OSM footprints, and reports through the context's
+  // notify if the data cannot be read.
+  SROS.init(entityContext, {});
   const entities = Entities.getDebug();
   rides = entities.rides;
   serviceVehicles = entities.serviceVehicles;
@@ -168,12 +182,30 @@ function update(dt, game) {
   // on that body, as it did when this check stood at the
   // bottom of the step. (Integration S4, acceptance F3.)
   if (Player.stats.health <= 0) { game.onDeath?.(); respawn(); }
+  // SRO INTERIOR (Unit 3a): inside, the scene owns the
+  // frame — the world holds still behind the walls, E
+  // steps back out, and the corridor view (drawOverlay)
+  // is the screen. The tail duties that matter (notice
+  // and dialogue expiry, the cash mirror, the prompt)
+  // still run before the early return.
+  if (sroInteriorHeld) {
+    SROS.update(dt, game);
+    if (Input.isPressed('interact')) interact(game);
+    if (state.notice && state.time >= state.notice.until) state.notice = null;
+    if (state.dialogue && state.time >= state.dialogue.until) state.dialogue = null;
+    game.cash = state.cash;
+    UI.showPrompt(currentPrompt());
+    return;
+  }
   // INTEGRATION (Stream 2, WO-004): the loop drive v1-entities
   // was built for — re-derives the clock from vancouverNow()
   // on its 1 s cadence, re-syncs the weather view, and steps
   // traffic, services and people. v1 owns the exact state
   // object it consumes (suspicion, merchCooldown, downed).
   Entities.update(dt, state);
+  SROS.update(dt, game);
+  stepZoneNet();
+  stepEpisodeGate();
   drainTransitEvents();
   advanceTrainRide(dt);
   if (Input.isPressed('interact') && !trainRide) interact(game);
@@ -277,6 +309,205 @@ function advanceTrainRide(dt) {
   }
 }
 
+// --- THE UNWIRED WORLD, WIRED (Closure Lane D, Unit 3) ---
+// Three services stood finished and live with no door in
+// the loop: the zone Durable Objects (WO-301/302), the
+// Gastown episode gate (WO-203), and federation travel
+// (WO-402). Their consumption surfaces live here. All
+// three are lazy and fail-open in the C3 shape: no
+// identity yet, no WebSocket, no network — the world
+// stays single-player and nothing pretends otherwise.
+
+// (b) THE ZONE, LIVE — one client per zone the player
+// stands in; presence out at the client's own dial rate;
+// remote players drawn from remotePlayers(): SOLID
+// bodies in party mode, translucent ghosts in phantom
+// mode (the WO-302 contract — this client only reports,
+// rendering is the loop's call). The party badge rides
+// drawOverlay.
+const GASTOWN_BASE_URL = 'https://gastown.cutecity.cc';
+let zoneClient = null;
+let zoneClientZoneId = null;
+let zoneStatusCache = null;
+
+function currentZoneId() {
+  return zoneAtAll(Player.x, Player.y)?.id || null;
+}
+
+function loopIdentity() {
+  return lastGame?.syncClient?.signer?.identity || null;
+}
+
+function ensureZoneClient() {
+  const identity = loopIdentity();
+  if (!identity || typeof WebSocket === 'undefined') return null;
+  const zoneId = currentZoneId();
+  if (!zoneId) return null;
+  if (zoneClient && zoneClientZoneId === zoneId) return zoneClient;
+  zoneClient?.disconnect();
+  zoneClient = createZoneNetClient({
+    identity,
+    socketFactory: (url) => new WebSocket(url),
+  });
+  zoneClientZoneId = zoneId;
+  const wsBase = SYNC_DIALS.endpoint.replace(/^http/, 'ws');
+  zoneClient.connect(zoneId, `${wsBase}/v1/zones/${encodeURIComponent(zoneId)}/connect`);
+  return zoneClient;
+}
+
+function stepZoneNet() {
+  const client = ensureZoneClient();
+  if (!client) {
+    zoneStatusCache = null;
+    return;
+  }
+  client.sendMove({ x: Player.x, y: Player.y, vx: Player.vx, vy: Player.vy });
+  client.flush();
+  zoneStatusCache = client.status();
+}
+
+function drawZoneRemotes(ctx) {
+  if (!zoneClient || !zoneStatusCache?.connected) return;
+  const party = zoneStatusCache.mode === 'party';
+  for (const remote of zoneClient.remotePlayers()) {
+    if (party) {
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.fillRect(remote.x - 9, remote.y + 8, 18, 4);
+      ctx.fillStyle = '#7ec3ea';
+      ctx.fillRect(remote.x - 7, remote.y - 6, 14, 16);
+      ctx.fillStyle = '#d9a066';
+      ctx.fillRect(remote.x - 6, remote.y - 14, 12, 9);
+      label(ctx, 'NEIGHBOUR', remote.x, remote.y - 22, '#7ec3ea');
+    } else {
+      ctx.save();
+      ctx.globalAlpha = 0.45;
+      ctx.strokeStyle = '#aeb6b3';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(remote.x - 7, remote.y - 6, 14, 16);
+      ctx.strokeRect(remote.x - 6, remote.y - 14, 12, 9);
+      ctx.restore();
+    }
+  }
+}
+
+// (c) THE BRIDGE GATE — the Gastown package's zones are
+// derived zones west of Carrall; crossing into one asks
+// the WO-203 gate ONCE per entry. The gate decides from
+// the store fold alone. Entitled: the package intro,
+// once. Refused: the Bridge Keeper's own closed lines,
+// and the body is put back on the last ground it stood
+// on outside the district. Withheld (the books cannot be
+// read): closed too, with the code named — a gate that
+// cannot read its books does not wave people through.
+const EPISODE_ZONE_IDS = new Set(EPISODE_PACKAGES.flatMap((pkg) => pkg.content.zones));
+let storeClientCache = null;
+let episodeVerdict = null;
+// The last COMPLETED gate answer, kept after the working
+// verdict clears on exit — the gate's answer is a fact
+// about the books, and surfaces (HUD, suites) read it
+// here rather than racing the pushback frame.
+let lastEpisodeVerdict = null;
+let episodeIntroShownFor = null;
+let lastOutsideEpisodePos = null;
+
+function stepEpisodeGate() {
+  const zoneId = currentZoneId();
+  if (!zoneId || !EPISODE_ZONE_IDS.has(zoneId)) {
+    lastOutsideEpisodePos = { x: Player.x, y: Player.y };
+    episodeVerdict = null;
+    return;
+  }
+  if (episodeVerdict?.zoneId === zoneId) {
+    if (episodeVerdict.decision === 'closed') pushOutOfEpisode();
+    return;
+  }
+  episodeVerdict = { zoneId, decision: 'pending' };
+  askEpisodeGate(zoneId);
+}
+
+function pushOutOfEpisode() {
+  if (lastOutsideEpisodePos) {
+    Player.x = lastOutsideEpisodePos.x;
+    Player.y = lastOutsideEpisodePos.y;
+  }
+}
+
+async function askEpisodeGate(zoneId) {
+  const pkg = EPISODE_PACKAGES.find((p) => p.content.zones.includes(zoneId));
+  const identity = loopIdentity();
+  if (!pkg || !identity) {
+    episodeVerdict = { zoneId, decision: 'closed', code: 'no-identity' };
+    lastEpisodeVerdict = { ...episodeVerdict };
+    showDialogue('THE BRIDGE KEEPER', 'Bridge is closed to you, friend — no name on the books yet.', null, 1);
+    pushOutOfEpisode();
+    return;
+  }
+  if (!storeClientCache) {
+    storeClientCache = createStoreClient({ identity, transport: fetchTransport(), storage: defaultStorage() });
+  }
+  const gate = createEpisodeGate({ storeClient: storeClientCache });
+  const verdict = await gate.enter({ accountId: identity.accountId, skuId: pkg.skuId });
+  if (currentZoneId() !== zoneId) return; // walked away mid-ask; the next entry re-asks
+  if (verdict.ok) {
+    episodeVerdict = { zoneId, decision: 'open', code: null };
+    lastEpisodeVerdict = { ...episodeVerdict };
+    if (episodeIntroShownFor !== pkg.skuId) {
+      episodeIntroShownFor = pkg.skuId;
+      const lines = Array.isArray(verdict.episode?.intro) ? verdict.episode.intro : [];
+      showDialogue('THE BRIDGE KEEPER', lines.slice(0, 2).join(' ') || 'The bridge is open to you.', null, 1);
+    }
+    return;
+  }
+  episodeVerdict = { zoneId, decision: 'closed', code: verdict.code || 'closed' };
+  lastEpisodeVerdict = { ...episodeVerdict };
+  const closedLines = verdict.closed?.lines || [];
+  const storeNote = verdict.store
+    ? ` ${verdict.store.name} — $${(verdict.store.priceCents / 100).toFixed(2)} via ${verdict.store.soldVia}.`
+    : '';
+  showDialogue('THE BRIDGE KEEPER',
+    `${closedLines.join(' ') || 'The bridge is closed.'}${verdict.withheld ? ` (The books cannot be read: ${verdict.code}.)` : storeNote}`,
+    null, 1);
+  pushOutOfEpisode();
+}
+
+// (d) THE TRAVEL DESK — WO-402's attestation flow at the
+// Main Street–Science World station: attest at home,
+// arrive at Gastown, and the weighted standing the other
+// block computed is the answer, spoken at the desk. The
+// services are live; this is only their door.
+let travelClientCache = null;
+let lastTravel = null;
+
+async function runTravelDesk() {
+  const identity = loopIdentity();
+  if (!identity) {
+    showDialogue('TRAVEL DESK', 'The desk is dark. No name is registered on this block yet — the desk carries nobody it cannot name.', null, 1);
+    return;
+  }
+  if (!travelClientCache) {
+    travelClientCache = createTravelClient({
+      identity, transportFor: (base) => fetchTransport(base), storage: defaultStorage(),
+    });
+  }
+  notify('The desk stamps your name…');
+  const att = await travelClientCache.attest(SYNC_DIALS.endpoint, 'gastown');
+  if (!att.ok) {
+    lastTravel = { ok: false, code: att.code, stage: 'attest' };
+    notify(`Travel desk: home would not attest (${att.code}).`);
+    return;
+  }
+  const arr = await travelClientCache.arrive(GASTOWN_BASE_URL, att.attestation);
+  if (!arr.ok) {
+    lastTravel = { ok: false, code: arr.code, stage: 'arrive' };
+    notify(`Travel desk: Gastown would not land you (${arr.code}).`);
+    return;
+  }
+  lastTravel = { ok: true, standing: arr.standing, carried: arr.carried || null };
+  showDialogue('TRAVEL DESK',
+    `Your name landed in Gastown. Standing there: REP ${arr.standing.weighted} — raw ${arr.standing.raw} at trust ${arr.standing.trust}. The block keeps your shape while you are gone.`,
+    null, 1);
+}
+
 function currentPrompt() {
   const target = nearestTarget();
   if (!target) return 'WASD move · E interact · Space action · Shift sprint · J journal · Esc pause';
@@ -285,6 +516,9 @@ function currentPrompt() {
     return `E talk to ${target.ref.name}${extra}`;
   }
   if (target.type === 'population') return Entities.populationPrompt(target.ref);
+  if (target.type === 'sro-exit') return 'E step back out to the street';
+  if (target.type === 'sro') return `E step inside ${target.ref.name}`;
+  if (target.type === 'sro-resident') return SROS.prompt(target);
   if (target.type === 'ball') return 'E pick up orange ball · Space throw';
   if (target.type === 'dog') return `E greet Brisket · trust ${state.dogTrust}`;
   if (target.type === 'mount') {
@@ -304,6 +538,7 @@ function currentPrompt() {
     return `E wait for the bus · ${target.ref.route} · fare ${Map.transit.cfg.fareCents}¢`;
   }
   if (target.type === 'station') return `E SkyTrain to ${target.ref.shortName}`;
+  if (target.type === 'travel-desk') return 'E travel desk · visit another block';
   if (target.type === 'rival') return 'E talk · Space start an extremely avoidable argument';
   return '';
 }
@@ -321,6 +556,7 @@ function rosterIdFor(entity) {
 
 function nearestTarget() {
   if (!state) return null;
+  if (sroInteriorHeld) return { type: 'sro-exit', ref: SROS.interiorState(), distance: 0 };
   if (state.mounted) return { type: 'mount', ref: state.rideEntity, distance: 0 };
   const targets = [];
   for (const npc of npcs) targets.push({ type: 'npc', ref: npc, distance: distance(Player, npc) });
@@ -338,10 +574,22 @@ function nearestTarget() {
   targets.push({ type: 'rival', ref: rival, distance: distance(Player, rival) });
   for (const dig of digs) targets.push({ type: 'dig', ref: dig, distance: distance(Player, dig) });
   for (const station of Map.skyTrainStations || []) targets.push({ type: 'station', ref: station, distance: distance(Player, station) });
+  // Unit 3d: the travel desk stands at the Main Street–
+  // Science World station — federation's door.
+  const deskStation = (Map.skyTrainStations || []).find((s) => s.id === 'main-science-world');
+  if (deskStation) {
+    const desk = { x: deskStation.x + 34, y: deskStation.y - 30 };
+    targets.push({ type: 'travel-desk', ref: deskStation, distance: distance(Player, desk) });
+  }
   // U-065: the five Hastings stops are targets — E starts
   // the wait Map.rideBus owns (nothing in the loop called
   // it before this unit).
   for (const stop of Map.busStops || []) targets.push({ type: 'bus-stop', ref: stop, distance: distance(Player, stop) });
+  // Unit 3a: the SRO stoop — entrances and the residents
+  // whose rotation is on — stands in the same target
+  // space, on the module's own range and distances.
+  const sroTarget = SROS.nearestTarget();
+  if (sroTarget) targets.push(sroTarget);
   return targets.filter(target => target.distance <= INTERACT_RANGE).sort((a, b) => a.distance - b.distance)[0] || null;
 }
 
@@ -353,6 +601,29 @@ function interact(game) {
   }
   if (target.type === 'npc') return talk(target.ref);
   if (target.type === 'population') return Entities.encounterInteract(target.ref);
+  if (target.type === 'sro-exit') {
+    SROS.exitInterior();
+    sroInteriorHeld = false;
+    notify('Back on the street.');
+    return;
+  }
+  if (target.type === 'sro-resident') {
+    SROS.interact(target);
+    return;
+  }
+  if (target.type === 'sro') {
+    // The door loads the interior (Unit 3a). If the
+    // interior cannot open, the module's housing note is
+    // the fallback surface — the door is never dead.
+    const entered = SROS.enterInterior(target.ref.id);
+    if (entered.ok) {
+      sroInteriorHeld = true;
+      notify(`Inside ${entered.interior.name}. ${entered.interior.presentCount} of ${entered.interior.rooms.length} home. E steps back out.`);
+    } else {
+      SROS.interact(target);
+    }
+    return;
+  }
   if (target.type === 'ball') {
     state.hasBall = true;
     ball.mode = 'held';
@@ -428,6 +699,10 @@ function interact(game) {
     Player.x = origin.x;
     Player.y = origin.y;
     showDialogue('SKYTRAIN', `Now boarding. Next stop ${trainRide.toName}. Mind the gap between income and rent.`, 'voice/the_last_train_to_thursday_000.wav', 1.04);
+    return;
+  }
+  if (target.type === 'travel-desk') {
+    runTravelDesk();
     return;
   }
   if (target.type === 'rival') {
@@ -674,6 +949,10 @@ function respawn() {
   state.ride = null;
   Player.dismount();
   trainRide = null;
+  if (sroInteriorHeld) {
+    SROS.exitInterior();
+    sroInteriorHeld = false;
+  }
   state.suspicion = 0;
   state.slow = 0;
   state.hasBall = false;
@@ -742,6 +1021,8 @@ function draw(ctx, camera) {
   Entities.drawPopulation(ctx);
   drawRival(ctx);
   drawRides(ctx);
+  SROS.draw(ctx);
+  drawZoneRemotes(ctx);
   drawDog(ctx);
   if (trainRide) {
     ctx.fillStyle = '#2764a5';
@@ -895,6 +1176,13 @@ function drawOverlay(ctx) {
     ctx.fillStyle = '#aeb6b3';
     ctx.fillText('M mute · Esc pause', 24, 134);
   }
+  // WO-302's badge, consumed (Unit 3b): the player's zone
+  // is throwing a block party — the mode the DO reports,
+  // in the player's face, while it lasts.
+  if (zoneStatusCache?.mode === 'party') {
+    panel(ctx, width - 262, 76, 250, 34);
+    centered(ctx, `BLOCK PARTY · ${(zoneStatusCache.zone || '').replaceAll('-', ' ').toUpperCase()}`, width - 137, 98, '#e0f780', 'bold 12px monospace');
+  }
   if (state.notice) {
     panel(ctx, width / 2 - 280, 148, 560, 44);
     centered(ctx, state.notice.text, width / 2, 176, '#f5e84a', 'bold 14px monospace');
@@ -910,6 +1198,10 @@ function drawOverlay(ctx) {
     const lines = wrapText(state.dialogue.text, 74);
     lines.slice(0, 3).forEach((line, index) => ctx.fillText(line, 132, height - 94 + index * 20));
   }
+  SROS.drawOverlay(ctx);
+  // The interior is a full-screen scene: it draws last,
+  // over the street view it replaced.
+  if (sroInteriorHeld) SROS.drawInterior(ctx, { width, height });
   ctx.restore();
 }
 
@@ -953,7 +1245,11 @@ function demo(game, npcId = 'mira') {
 }
 
 function getDebugState() {
-  return { state, npcs, dog, ball, bike, rival, digs, puddles, trainRide };
+  return {
+    state, npcs, dog, ball, bike, rival, digs, puddles, trainRide,
+    zoneStatus: zoneStatusCache, lastTravel,
+    episodeVerdict: lastEpisodeVerdict ? { ...lastEpisodeVerdict } : (episodeVerdict ? { ...episodeVerdict } : null),
+  };
 }
 
 export const V1 = { init, beforeUpdate, update, interact, action, draw, drawOverlay, togglePause, demo, getDebugState };

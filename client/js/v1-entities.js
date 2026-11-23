@@ -1,6 +1,7 @@
 import { Map } from './map.js';
 import { Player } from './player.js';
 import { AudioSFX } from './audio.js';
+import { createWeatherClient, updateWeather, survivalEffects, vancouverNow } from './weather.js';
 
 const RIDE_SPECS = [
   ['wheelchair', 'Wheelchair', 32], ['electric-wheelchair', 'Electric wheelchair', 64],
@@ -33,10 +34,37 @@ let rides = [];
 let serviceVehicles = [];
 let traffic = [];
 let people = [];
-let weather = { mode: 'OFFLINE MODEL', rain: 0.35, temperature: null, wind: null, code: null };
+// WO-004 wiring: weather + the world clock come from weather.js —
+// the Open-Meteo client (mode labelled 'LIVE' / 'OFFLINE MODEL',
+// verbatim) and the real America/Vancouver clock. `weather` below is
+// a view refreshed from the client on every update; its display
+// fields are read from survivalEffects(), per the WO-004 receipt.
+let weatherClient = createWeatherClient();
+let weather = weatherView();
 let clock = { hour: 12, minute: 0, weekday: 1, text: '12:00', rush: false };
 let clockTimer = 0;
-let weatherTimer = 0;
+
+function weatherView() {
+  const fx = survivalEffects(weatherClient);
+  return {
+    mode: fx.mode,
+    // 0..1 rain factor for traffic scaling — the baseline's own
+    // normalization (live mm/5 clamped to [0.08, 1]; offline prior),
+    // now computed off the weather client's state.
+    rain: weatherClient.mode === 'LIVE'
+      ? Math.max(0.08, Math.min(1, (weatherClient.rain || weatherClient.precipitation || 0) / 5))
+      : weatherClient.cfg.offlineRain,
+    temperature: fx.temperatureC,
+    wind: fx.windKmh,
+    code: weatherClient.weatherCode,
+    effects: fx,
+  };
+}
+
+function syncWeather() {
+  updateWeather(weatherClient);
+  weather = weatherView();
+}
 let vendorSequence = 0;
 let personSequence = 0;
 
@@ -147,7 +175,7 @@ function init(entityContext) {
     addPerson(role, x, y, personSequence);
   }
   updateClock();
-  refreshWeather();
+  syncWeather();
 }
 
 function addPerson(role, x, y, seed) {
@@ -163,50 +191,24 @@ function addPerson(role, x, y, seed) {
 }
 
 function updateClock() {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Vancouver', hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false,
-  }).formatToParts(new Date());
-  const get = type => parts.find(part => part.type === type)?.value;
-  clock.hour = Number(get('hour')) % 24;
-  clock.minute = Number(get('minute'));
-  clock.weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-  clock.text = `${String(clock.hour).padStart(2, '0')}:${String(clock.minute).padStart(2, '0')} PT`;
-  const decimal = clock.hour + clock.minute / 60;
-  clock.rush = (decimal >= 7 && decimal < 9.5) || (decimal >= 15 && decimal < 18.5);
-  if (context?.game) context.game.hour = decimal;
-}
-
-async function refreshWeather() {
-  weatherTimer = 600;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 6000);
-  try {
-    const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=49.2815&longitude=-123.1000&current=temperature_2m,precipitation,rain,weather_code,wind_speed_10m&timezone=America%2FVancouver', { signal: controller.signal });
-    if (!response.ok) throw new Error(`Weather HTTP ${response.status}`);
-    const data = await response.json();
-    const current = data.current;
-    weather = {
-      mode: 'LIVE OPEN-METEO',
-      rain: Math.max(0.08, Math.min(1, (current.rain || current.precipitation || 0) / 5)),
-      temperature: current.temperature_2m,
-      wind: current.wind_speed_10m,
-      code: current.weather_code,
-    };
-  } catch (_error) {
-    weather.mode = 'OFFLINE MODEL';
-  } finally {
-    clearTimeout(timeout);
-  }
+  const now = vancouverNow();
+  clock.hour = now.hour;
+  clock.minute = now.minute;
+  clock.weekday = new Date(Date.UTC(now.year, now.month - 1, now.day)).getUTCDay();
+  clock.text = now.text;
+  // The baseline's rush windows, now fed by weather.js's hourFloat.
+  clock.rush = (now.hourFloat >= 7 && now.hourFloat < 9.5) || (now.hourFloat >= 15 && now.hourFloat < 18.5);
+  if (context?.game) context.game.hour = now.hourFloat;
 }
 
 function update(dt, state) {
   clockTimer -= dt;
-  weatherTimer -= dt;
   if (clockTimer <= 0) {
     clockTimer = 1;
     updateClock();
   }
-  if (weatherTimer <= 0) refreshWeather();
+  // weather.js throttles itself by its refreshMs dial (10-min floor).
+  syncWeather();
   updateTraffic(dt, state);
   updateServices(dt, state);
   updatePeople(dt, state);
@@ -658,7 +660,7 @@ function drawOverlay(ctx) {
 }
 
 function getDebug() {
-  return { rides, serviceVehicles, traffic, people, weather, clock };
+  return { rides, serviceVehicles, traffic, people, weather, clock, weatherClient };
 }
 
 export const Entities = { init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug };

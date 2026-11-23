@@ -812,6 +812,29 @@ the drift rule in receipts/WO-108-laneD.md. Receipts
 landing after this census are named in GAPS as the
 new tail.*
 
+*Consolidation v2.7 (Lane D, Wave 18, 2026-11-23): fresh
+census at commit 6ea2c35 — 129 committed receipts, every
+one accounted for: the 124 of the v2.6 census and five
+more. Lane D's MANUAL-CENSUS13 is embodied in these
+intro notes per the standing precedent. Folded in here:
+U-040's G4 draft is transcribed verbatim as §DUG WHILE
+YOU WERE GONE (the draft carries the Law of Root shape
+in bold-marker form, as drafted); Lane B's WO-302 and
+WO-303 drafts, which carry no Root markers, are re-cut
+into Law of Root shape in this same pass as §BLOCK
+PARTY NIGHTS and §GIVING THINGS AWAY, on the v2.0–v2.2
+precedent, with fact preservation checked
+programmatically (receipts/MANUAL-CENSUS14-laneD.md).
+REGRESSION-REFRESH3 is accounted in GAPS — a
+test-harness receipt of the WO-X03 class; its standing
+result is recorded there. This wave's manifest refresh
+(REGRESSION-REFRESH4) lands after this census by
+construction and is named in GAPS as the tail. The
+WO-108 snapshot is regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -881,7 +904,10 @@ Contents of Part V:
 65. §THE TAX (U-039)
 66. §THE TRAIN VENDOR (U-037)
 67. §TWO FEEDERS (POLLER)
-68. GAPS
+68. §DUG WHILE YOU WERE GONE (U-040)
+69. §BLOCK PARTY NIGHTS (WO-302)
+70. §GIVING THINGS AWAY (WO-303)
+71. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -4067,6 +4093,151 @@ is open, the store fills the same way.
 its buses, and neither can anyone reading the
 snapshots. Two mailmen, same letters.
 
+## §DUG WHILE YOU WERE GONE
+
+*Source: receipts/U-040-laneC.md (U-040, Lane C).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v2.7; the draft carries the Law of
+Root shape in bold-marker form, as drafted.*
+
+**How.** Log off and the block keeps your body where you
+left it. On return, the game deals the nights you missed
+and simulates them exactly as if you had slept through
+them at the keyboard: the diggers dealt onto their routes
+search your spot, and whether they find you is exposure,
+time, weather and the spot's barrier — never a dice roll
+against your wallet. Each dig that lands takes what a dig
+takes (a dealt fraction of the cash ON HAND) and writes
+its name, route and hour into the night report and into
+the economy book as a sealed entry. Whatever cash
+survives on your body is swept into your account's
+safe-cash vault before you take control again: you come
+back with empty pockets, a vault balance, and a named
+accounting of the difference.
+
+**Why.** The old text rolled 70% because a flat number is
+easy to write and impossible to argue with — which is
+precisely the dishonesty the chance doctrine exists to
+kill. A loss you cannot trace teaches nothing and trusts
+no one. Dealing the away night through the same
+simulation as every other night means logging off is a
+DECISION with knowable shape: leave your body in a
+lockup-tier spot with a real barrier and the dealt
+diggers mostly cannot reach you in time; collapse in the
+open on Hastings and Shovel's route is a fact about the
+world you chose to sleep in. The vault exists so the
+lesson is not total: the locker principle — the account
+endures, the character is mortal — applied to cash.
+What the street cannot reach, it cannot take; what it
+takes, it signs for.
+
+**ELI25.** You left your guy sleeping on the block with
+$50 in his pocket and went to bed in real life. The game
+does not roll dice to rob you. It deals the night like a
+hand of cards — who is out prowling, which routes they
+walk, what the weather is — and plays it through. If
+Shovel's route passes your spot and he searches long
+enough to beat the spot's barrier, he digs you, and the
+report says "Shovel, Hastings route, hour 0" — a loss
+with a return address. Whatever he did not take is not
+left in the pocket for tomorrow's digger: it goes into
+your safe-cash vault, which lives on your account, where
+no digger and not even your own death can reach it. Log
+off somewhere with a door that locks and the same night
+usually takes nothing. The danger was never a
+percentage. It was an address.
+
+## §BLOCK PARTY NIGHTS
+
+*Source: receipts/WO-302-laneB.md (WO-302, Lane B).
+Transcribed from the receipt's G4 draft and re-cut
+into Law of Root shape in consolidation v2.7, on
+the v2.0–v2.2 precedent (drafts carrying no Root
+markers are re-cut at fold-in); fact preservation
+is checked programmatically
+(receipts/MANUAL-CENSUS14-laneD.md).*
+
+**How.** A block party is a scheduled night in one
+zone. A host creates it ahead of time for a night —
+the Vancouver date of the evening; doors open at
+21:00 and scoring closes at 07:00 — dawn. While the
+night runs, the zone is in party mode: everyone
+present is fully present, bodies not phantoms.
+Entering is your baseline: the moment you enter, the
+server records where your receipt chain stands, and
+only cash handled after that point counts — and cash
+you spend counts against you. When the night ends,
+the first person to look fixes the result: every
+entrant's chain head is recorded, each window is
+folded (cash in minus cash out), the highest fold
+wins — ties share the win — and the result never
+changes afterwards.
+
+**Why.** The anchor is what makes the night a
+contest instead of a savings account: money you made
+before you entered is last night's business, and you
+cannot re-enter to reset a bad start — your first
+anchor stands. The result is not a claim you have to
+trust, because the window is bounded by the anchors
+on the chains themselves: anyone can read the
+party's record and the players' public receipt
+chains and re-run the fold. The winner is provable
+from the receipts alone.
+
+**ELI25.** Somebody books the corner for the night.
+From nine to dawn everyone in the zone is really
+there, solid. When you walk in, the book writes down
+where your page stands; from then on what you earn
+counts and what you spend counts against you. At
+dawn the first person who checks slams the book
+shut: every page is folded, in minus out, and the
+biggest number wins, ties split it. Nobody argues
+with the result, because the book is public and the
+math re-runs for anyone who asks.
+
+## §GIVING THINGS AWAY
+
+*Source: receipts/WO-303-laneB.md (WO-303, Lane B).
+Transcribed from the receipt's G4 draft and re-cut
+into Law of Root shape in consolidation v2.7, on
+the v2.0–v2.2 precedent (drafts carrying no Root
+markers are re-cut at fold-in); fact preservation
+is checked programmatically
+(receipts/MANUAL-CENSUS14-laneD.md).*
+
+**How.** Anything in your locker that you hold under
+a ref can be given to another player. Giving is a
+ledger operation, not a handshake: your chain
+records the gift-out, the receiver's chain records
+the grant, and the ref they receive it under names
+you — gift:<your account>:<the ref you held>. It
+leaves your locker the moment it lands in theirs.
+Sending the same gift twice changes nothing — the
+second send finds the transfer already standing.
+Gifts can be passed on: when the receiver gives the
+item onward, the next ref nests the whole path, so
+the chain of custody is readable from the refs
+alone.
+
+**Why.** A gift can be refused, and a refused gift
+writes nothing anywhere: you cannot give what you do
+not hold, cannot give to yourself, and cannot give a
+one-of-one item to someone who already owns it — so
+a gift can never mint a copy the store itself would
+refuse to sell. And nobody has to take the game's
+word for any of it: both chains are public reads,
+and the transfer re-verifies end-to-end from them —
+seals, order, and all.
+
+**ELI25.** You hand a guy your jacket. The book
+writes out on your page and in on his, under a name
+that says it came from you. If he hands it on, the
+name grows the whole road it travelled. Try to give
+something you don't have and the book just says no —
+nothing written, nothing moved. Trade — two-way,
+simultaneous exchange — is not in this build. It
+waits on the O3 review, by design.
+
 ## GAPS
 
 Committed receipts whose units drafted no G4 manual section.
@@ -4410,10 +4581,23 @@ above.)
   exists). One item this entry named has still NOT
   landed as a receipt: the coordinator's integration
   pass. It is carried into the new tail below.
-- **Committed after the v2.6 census** — the v2.6
+- **Committed after the v2.6 census** — CLOSED in
+  consolidation v2.7 (Lane D, Wave 18). The v2.6
   census was taken at commit 5f7f07f: 124 committed
-  receipts, all accounted for. Named here so the
-  tail stays honest: Lane D's own Wave 17 Unit 1
+  receipts, all accounted for. MANUAL-CENSUS13
+  joined the embodied consolidation receipts.
+  Everything this entry named has landed and is
+  folded in: Lane C's U-040 (as §DUG WHILE YOU WERE
+  GONE, transcribed verbatim — its draft carries
+  the Law of Root shape in bold-marker form) and
+  Lane B's Wave 11 pair (WO-302 as §BLOCK PARTY
+  NIGHTS and WO-303 as §GIVING THINGS AWAY — both
+  drafts carry no Root markers and are re-cut into
+  Law of Root shape in this pass, fact preservation
+  checked programmatically,
+  receipts/MANUAL-CENSUS14-laneD.md). One receipt of
+  the five is accounted in this entry without a
+  section: Lane D's own Wave 17 Unit 1
   (REGRESSION-REFRESH3 — a test-harness receipt of
   the WO-X03 class, per the REGRESSION-REFRESH
   precedent; it lands after this census by
@@ -4429,20 +4613,36 @@ above.)
   the guard working as designed; dial_sheet stands
   green in the gate at 122/122, the reconciliation
   the v2.4/v2.5 entries carried now closed on both
-  sides, door and sheet); Lane B's WO-302 (in
-  flight — its party surfaces and suite stand
-  uncommitted in the tree: backend/src/party.js and
-  client/js/systems/party.js untracked,
-  tools/wo302_party_test.mjs untracked, the backend
-  modified; no receipt yet; its PARTY_DIALS registry
-  is sheeted by DIALS4 as the one named door gap and
-  joins the door when the module commits); Lane C's
-  U-040 (not landed at this census — no receipt, no
-  commit); the coordinator's integration pass (in
-  flight, no receipt at this census); and this
-  census's own receipt (MANUAL-CENSUS13), embodied
-  by construction. Whatever else lands after this
-  census is named here so the tail stays honest.
+  sides, door and sheet). One item this entry named
+  has still NOT landed as a receipt: the
+  coordinator's integration pass. It is carried
+  into the new tail below. One door item rides with
+  the WO-302 fold: PARTY_DIALS is sheeted in
+  docs/DIAL-SHEET.md and its module
+  (client/js/systems/party.js) committed with
+  WO-302 (d4d6ab0), but the credits door does not
+  carry the registry yet — proposed key `party`,
+  per the sheet; it is named in the new tail.
+- **Committed after the v2.7 census** — the v2.7
+  census was taken at commit 6ea2c35: 129 committed
+  receipts, all accounted for. Named here so the
+  tail stays honest: this wave's Unit 2
+  (REGRESSION-REFRESH4 — a test-harness receipt of
+  the WO-X03 class; it lands after this census by
+  construction, listing the suites that committed
+  with U-040, WO-302 and WO-303 — locker_dug,
+  wo302_party and wo303_gift; its standing result
+  is recorded in the next pass); PARTY_DIALS' door
+  wiring (sheeted in docs/DIAL-SHEET.md as the one
+  named gap, its module committed with WO-302 —
+  the credits door does not carry it yet; proposed
+  key `party`; the wiring is Lane C's follow-through
+  by the DOOR precedent); the coordinator's
+  integration pass (in flight, no receipt at this
+  census); and this census's own receipt
+  (MANUAL-CENSUS14), embodied by construction.
+  Whatever else lands after this census is named
+  here so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -4585,13 +4785,22 @@ above.)
   the shape, and the DIALS4 addendum under §DIALS
   is a consolidation draft written in the shape.
   The standing exception list is §DIALS by design,
-  alone.)
-- **Uncommitted receipts** — none at v2.6 either: no
+  alone.) (v2.7 rider: of the three sections folded
+  in v2.7, §DUG WHILE YOU WERE GONE carries the Law
+  of Root shape in bold-marker form, as drafted;
+  §BLOCK PARTY NIGHTS and §GIVING THINGS AWAY —
+  whose source drafts carried no Root markers — are
+  re-cut at fold-in on the v2.0–v2.2 precedent, fact
+  preservation checked programmatically
+  (receipts/MANUAL-CENSUS14-laneD.md). The standing
+  exception list is §DIALS by design, alone.)
+- **Uncommitted receipts** — none at v2.7 either: no
   receipt files sit uncommitted in the working tree.
-  The in-flight work named in the tail entry has
-  uncommitted code and tests in the tree (Lane B's
-  WO-302 party surfaces and its suite) but has not
-  written its receipt yet.
+  The in-flight work named in the tail entry (the
+  coordinator's integration pass) has not written
+  its receipt yet; the other uncommitted files in
+  the tree (the coordinator's queue and Rust
+  tooling edits) are not receipts.
   (At v1 this entry named
   receipts/GAP-FIXES-laneB.md; it has since been committed
   and its section is §ADAPTER above.)

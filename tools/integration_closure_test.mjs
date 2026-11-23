@@ -352,8 +352,10 @@ check('a reporting witness stands in the dealt stall cast (SECURITY at the deali
 // the player can actually supply, supply it into HOLDINGS
 // (green_label converts to side deterministically;
 // black_market converts to down/rock by its dealt seed;
-// 'weed' has no supply path into holdings at all and is
-// passed over, named), and serve at once. §3's serve may
+// weed converts to weed — its supply path landed with
+// receipts/WEED-SUPPLY.md: Jo's stall stocks it, the pool
+// bridge carries it, bagFromCatalog deals the bag), and
+// serve at once. §3's serve may
 // already have a report travelling/landed from this same
 // cast; §4b's claim is about THIS act's report, tracked by
 // its act id from travelling to landed.
@@ -378,8 +380,11 @@ for (let s = 0; s < 60 && !reportActId; s += 1) {
         }
         game.dealing.bagFromCatalog('black_market', `closure-4b:bm:${s}:${k}`);
       }
+    } else if (first.product === 'weed') {
+      if (!((Book.inventory.weed || 0) > 0)) Book.buy('weed', 1, { reason: 'closure-test', source: 'till' });
+      game.dealing.bagFromCatalog('weed', `closure-4b:weed:${s}`);
     } else {
-      continue; // weed: no supply path into holdings exists — the next dealt queue
+      continue; // an unlisted product — no supply path exists for it
     }
     first = firstWaiting();
     if (!first || !heldProducts().has(first.product)) continue;

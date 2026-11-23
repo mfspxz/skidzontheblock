@@ -308,6 +308,100 @@ async function bootSync() {
   }
 }
 
+// --- F1: survival, sleep, the dealt night -----------------------
+// WO-008 survival is consumed here: its returned damage lands
+// on the character's health pool (Player.stats.health — the
+// character owns the pool, per the harness ruling), and
+// restedness IS the HUD sleep stat. At exhaustion 100 the
+// collapse event fires (§3.6): the character sleeps where
+// they lie — or at their chosen spot — and the DEALT night
+// (WO-009 + CHANCE-DOCTRINE) resolves against the body.
+const survival = createSurvival();
+game.survival = survival;
+let sleeping = false;
+let currentSleeper = null;
+const sleeperStore = createSleeperStore(storage);
+game.sleeperStore = sleeperStore;
+
+// Sleep spots are content: real places on the block, one per
+// reachable tier of the §3.6 ladder's lower half.
+const spotRegistry = createSpotRegistry([
+  createSpot({ id: 'spot-shelter-carnegie', zone: ZONE, x: Map.spawnPoints[0].x, y: Map.spawnPoints[0].y, tier: 'shelter', label: 'Carnegie shelter bed' }),
+  createSpot({ id: 'spot-doorway-main', zone: ZONE, x: Map.spawnPoints[1].x, y: Map.spawnPoints[1].y, tier: 'doorway', label: 'Main St doorway' }),
+  createSpot({ id: 'spot-couch-cordova', zone: ZONE, x: Map.spawnPoints[2].x, y: Map.spawnPoints[2].y, tier: 'couch', label: 'Cordova couch (a favour owed)' }),
+  createSpot({ id: 'spot-squat-pigeon', zone: ZONE, x: Map.spawnPoints[4].x, y: Map.spawnPoints[4].y, tier: 'squat', label: 'Pigeon Park squat' }),
+]);
+game.spotRegistry = spotRegistry;
+
+function beginNightSleep() {
+  sleeping = true;
+  const placement = placementFor(character, spotRegistry);
+  const nightSeed = `${dayCycle.dayKey() || 'night'}:${account.deaths}:${Date.now()}`;
+  const dealt = dealNight(nightSeed);
+  const sleeper = beginSleep({ character, placement, at: Date.now() });
+  sleeperStore.put(sleeper);
+  currentSleeper = sleeper;
+  const report = simulateNight({
+    account, character, placement, night: dealt, at: Date.now(),
+  });
+  tonight.digReports.push(report);
+  game.lastNight = report;
+  if (report.dug && report.digs.length) {
+    // Doctrine rule 5: every loss is traceable — the morning
+    // prompt names the dig's cause, not just its amount.
+    UI.showPrompt(`Dug in the night. ${report.digs[0].cause}`);
+  } else if (report.movedOn) {
+    UI.showPrompt(`Moved on in the night. ${report.movedOn.cause}`);
+  }
+}
+
+function endNightSleep() {
+  sleeping = false;
+  if (currentSleeper) sleeperStore.remove(currentSleeper.id);
+  currentSleeper = null;
+}
+
+// Per-step F1 consumption, called from update() after
+// V1.update (game.hour is the jam clock there).
+let prevJamHour = null;
+function stepIntegration(dt) {
+  character.x = Player.x;
+  character.y = Player.y;
+
+  // Standing at a sleep spot marks it as the chosen spot
+  // (§3.6 placement: chosen spot if set, else where they lie).
+  const nearSpot = spotRegistry.nearest(Player.x, Player.y, ZONE);
+  if (nearSpot && Math.hypot(nearSpot.x - Player.x, nearSpot.y - Player.y) <= 30) {
+    character.sleepSpotId = nearSpot.id;
+  }
+
+  const snap = dayCycle.snapshot();
+  const result = updateSurvival(survival, dt, {
+    hourFloat: game.hour,
+    effects: snap ? snap.effects : null,
+    sleeping,
+    sheltered: false,
+  });
+  if (result.damage > 0) {
+    Player.stats.health = Math.max(0, Player.stats.health - result.damage);
+  }
+  Player.stats.sleep = restedness(survival);
+  for (const ev of drainEvents(survival)) {
+    if (ev.type === 'collapse' && !sleeping) beginNightSleep();
+    if (ev.type === 'recovered' && sleeping) endNightSleep();
+  }
+
+  // The jam day's own 07:00 break: the in-session night
+  // settles under a jam:-prefixed key, so it can never
+  // collide in the dawn ledger with a real-clock rollover
+  // settlement (U-019/U-023 own those, consumed in frame()).
+  if (prevJamHour === 6 && game.hour === 7) {
+    game.day += 1;
+    settleNight(`jam:day-${game.day - 1}`);
+  }
+  prevJamHour = game.hour;
+}
+
 function refreshStainVisuals() {
   stainVisuals = stainStore.list(ZONE)
     .map((stain) => ({
@@ -396,6 +490,7 @@ function update(dt) {
   prevPlayerX = Player.x;
   prevPlayerY = Player.y;
   V1.update(dt, game);
+  stepIntegration(dt);
   for (const visual of stainVisuals) {
     if (visual.player.ended) visual.player.restart();
     visual.player.step(dt);
@@ -433,6 +528,7 @@ function draw() {
     ctx.restore();
     drawGhost(ctx, visual.player.stateAt(visual.player.timeSec), visual.skin, camera);
   }
+  for (const sleeper of sleeperStore.list(ZONE)) drawSleeper(ctx, sleeper, camera);
   Player.draw(ctx, camera);
   Juice.drawWorld(ctx, camera);
   Juice.restoreShake(ctx);

@@ -83,9 +83,28 @@
 // weekday comes from the day cycle's Vancouver reading
 // (weekdayOf, over the reading's own date fields).
 
+// U-038 DEALER ASK: a dealer standing on a corner quotes the
+// registry's benchmark good (merch-block.json registry:
+// Black Market) at the price of the ground he stands on —
+// the v1-merch.js zone check, carried on the body. On
+// merch-blanket ground the registry's blanket terms price it
+// ($12 catalog → $9); on any other ground the ask is the
+// catalog price. The arithmetic is v1-economy.js's one
+// pricing core (blanketPriceFor — the catalog owns prices),
+// called here over the same registry data v1-merch.js reads,
+// so the ask on a body and the zoneGoodPrice check in
+// v1-merch.js cannot drift; tools/blanket_pricing_test.mjs
+// pins the two surfaces equal in every zone. (npc.js cannot
+// import v1-merch.js headless — its chain needs a DOM — so
+// the shared core lives in dep-free v1-economy.js.) Dealt
+// cast dealers carry the ask at all hours they stand; a
+// dealer identity (Dusty) carries it on his selling stop.
+// Prices are data and state, never rolls.
+
 import { SHIPPED_NPCS } from './npc-exchange.js';
 import { Factions } from './systems/factions.js';
 import { zoneById, pointInPolygon } from './v1-corners.js';
+import { ITEMS, blanketPriceFor } from './v1-economy.js';
 import ROUTINE_DATA from '../data/npc-routines.json' with { type: 'json' };
 import MERCH_DATA from '../data/merch-block.json' with { type: 'json' };
 import STREET_DIALOGUE from '../data/dialogue-street.json' with { type: 'json' };
@@ -187,6 +206,27 @@ function rowCount(row, ctx) {
   return { count: Math.max(0, count), because };
 }
 
+// The dealer ask for a zone (U-038): the benchmark good
+// priced by the ground, via the one pricing core. Null when
+// the registry or the good is missing — a dealer with no
+// registry quotes nothing rather than inventing a price.
+function dealerAsk(zone) {
+  const registry = MERCH_DATA.registry || null;
+  const goodId = registry?.benchmarkGood || null;
+  const item = goodId ? ITEMS[goodId] : null;
+  if (!registry || !item || !zone) return null;
+  const priced = blanketPriceFor(item, registry.blanketTerms || null, zone.kind);
+  if (!priced) return null;
+  return { item: goodId, price: priced.price, catalog: item.buyPrice, blanket: priced.blanket, discount: priced.discount };
+}
+
+function askBecause(ask, zone) {
+  const name = ITEMS[ask.item]?.name || ask.item;
+  return ask.blanket
+    ? `dealer ask: $${ask.price} for ${name} on ${zone.label} — blanket terms −${Math.round(ask.discount * 100)}% off the $${ask.catalog} catalog (merch registry)`
+    : `dealer ask: $${ask.price} for ${name} on ${zone.label} — the catalog ask; blanket terms reach merch-blanket ground only`;
+}
+
 export function dealCast(zone, hour, governor = null, dialOverrides = {}) {
   if (!zone) return [];
   const dials = mergeDials(dialOverrides);
@@ -206,6 +246,10 @@ export function dealCast(zone, hour, governor = null, dialOverrides = {}) {
   const specs = [];
   const claimed = new Set();
   for (const { row, count, because } of rows) {
+    // U-038: every dealer the cast deals carries the ask for
+    // the ground the whole cast stands on — computed once per
+    // row, quoted in its because.
+    const ask = row.type === 'dealer' ? dealerAsk(zone) : null;
     for (let k = 0; k < count; k += 1) {
       if (specs.length >= dials.maxPerZone) break;
       const roster = ROSTER_BY_TYPE[row.type];
@@ -217,7 +261,10 @@ export function dealCast(zone, hour, governor = null, dialOverrides = {}) {
         name: named ? roster.name : `${row.type}-${k + 1}`,
         npcId: named ? roster.id : null,
         named,
-        because: [...because],
+        because: ask ? [...because, askBecause(ask, zone)] : [...because],
+        ...(ask ? {
+          askItem: ask.item, askPrice: ask.price, askCatalog: ask.catalog, askBlanket: ask.blanket,
+        } : {}),
       });
     }
   }
@@ -850,6 +897,9 @@ export function createZoneSpawner(options = {}) {
     for (let k = 0; k < idStates.length; k += 1) {
       const state = idStates[k];
       const pt = standingPoint(zone, specs.length + k, total);
+      // U-038: a dealer identity on his selling stop carries
+      // the same ask as a cast dealer on the same ground.
+      const ask = state.role === 'dealer' && state.activity === 'selling' ? dealerAsk(zone) : null;
       next.push({
         id: `identity:${state.identityId}`,
         identityId: state.identityId,
@@ -864,7 +914,10 @@ export function createZoneSpawner(options = {}) {
         identity: true,
         named: true,
         npcId: null,
-        because: state.because,
+        because: ask ? [...state.because, askBecause(ask, zone)] : state.because,
+        ...(ask ? {
+          askItem: ask.item, askPrice: ask.price, askCatalog: ask.catalog, askBlanket: ask.blanket,
+        } : {}),
         ...(state.weatherOverride ? { weatherOverride: state.weatherOverride } : {}),
         zoneId: zone.id,
         x: pt.x, y: pt.y,

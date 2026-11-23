@@ -14,6 +14,11 @@
 //          (exact-model bound, per-NPC token budget,
 //          cognition receipts), scripted fallback when
 //          the exchange is unreachable (spec 6.5).
+// WO-201 — the store: the entitlement ledger (spec 7.4).
+//          Grants/revokes are signed receipts on the
+//          account's '<account>:store' stream; purchases
+//          route through the payment swap point, which
+//          refuses honestly until a provider is wired.
 //
 // Routes (reads/writes happen only while answering a request
 // — G2, no polling anywhere):
@@ -100,12 +105,34 @@
 //                           chain — claimed state is
 //                           ignored — and the receipt
 //                           binds the exact model
+//   GET  /v1/store/catalog  the launch catalog (spec 7.1)
+//   GET  /v1/store/entitlements?account=<id>
+//                           the account's entitlement
+//                           entries + folded owned view
+//                           (public read: other worlds
+//                           render your ghost dressed,
+//                           spec 7.3)
+//   POST /v1/store/grant    kind 'store-grant': a signed
+//                           grant receipt (the promo /
+//                           grant path) lands an entitlement
+//   POST /v1/store/revoke   kind 'store-revoke': a refund
+//                           revokes the named grant;
+//                           the earned world is untouched
+//   POST /v1/store/purchase kind 'store-purchase': a
+//                           purchase attempt, routed to
+//                           the payment swap point —
+//                           refused 'payment-not-
+//                           configured' until the
+//                           principal wires a provider;
+//                           a refusal grants/charges
+//                           nothing and writes no entry
 
 import {
   GENESIS, verifyEnvelope, loadAccount, loadAccountChains, hydrateGovernor,
   persistCommit, persistStartLife, rateConfig, checkRateLimit,
   getIdentity, registerIdentity, bumpEnvelopeCount, bumpStainCount,
   bumpNoteCount, bumpPaperCount, bumpWallCount, bumpCognitionCount,
+  bumpStoreCount,
   getIdentityKey,
 } from './core.js';
 import {
@@ -125,6 +152,11 @@ import {
   listPiecesBySurface, lettersFor, wallGrantsFor, claimWallGrants,
 } from './walls.js';
 import { cognitionConfig, serveCognition } from './cognition.js';
+import {
+  storeDials, paymentProvider, grantEntitlement, revokeEntitlement,
+  entitlementsFor, CATALOG_AUDIT,
+} from './store.js';
+import { catalogView, skuById } from '../../client/js/systems/store-catalog.js';
 import { verifyLog } from '../../client/js/replay.js';
 
 function json(status, body) {
@@ -216,6 +248,7 @@ async function totals(url, env) {
     paperCount: identity ? identity.paperCount : 0,
     wallCount: identity ? identity.wallCount : 0,
     cognitionCount: identity ? identity.cognitionCount : 0,
+    storeCount: identity ? identity.storeCount : 0,
   });
 }
 
@@ -754,6 +787,124 @@ async function cognitionCall(request, env) {
   return json(200, { ok: true, ...served, cognitionCount: identity.cognitionCount + 1 });
 }
 
+// --- WO-201: the store ---------------------------------------
+// Grants, revokes, and purchase attempts are Noter
+// envelopes on the author's '<accountId>:store' stream;
+// catalog + entitlement reads are plain reads on player
+// events. A purchase attempt is a settled stream act even
+// when the swap point refuses it (the attempt is
+// receipted by the stream position it consumed) — but a
+// refusal writes NO ledger entry and touches NO governor
+// state: nothing granted, nothing charged.
+
+async function storeStreamGate(request, env, expectedKind) {
+  let envelope;
+  try {
+    envelope = await request.json();
+  } catch {
+    return { error: json(400, { ok: false, code: 'invalid-json' }) };
+  }
+  const shape = checkNoterShape(envelope);
+  if (!shape.ok) return { error: json(400, { ok: false, code: shape.code }) };
+  const accountId = envelope.author;
+  const identity = await getIdentity(env.DB, accountId);
+  const idCheck = await verifyNoterIdentity(envelope, identity);
+  if (!idCheck.ok) return { error: json(idCheck.status, { ok: false, code: idCheck.code }) };
+  if (envelope.kind !== expectedKind) {
+    return { error: json(400, { ok: false, code: 'invalid-noter-envelope' }) };
+  }
+  const streamKey = `${accountId}:store`;
+  const vv = checkVersionVector(envelope, streamKey, identity.storeCount + 1);
+  if (!vv.ok) return { error: json(vv.status, { ok: false, code: vv.code }) };
+  return { envelope, accountId, identity };
+}
+
+async function storeCatalog(url, env) {
+  if (!CATALOG_AUDIT.ok) {
+    return json(500, { ok: false, code: 'catalog-audit-failed', failures: CATALOG_AUDIT.failures });
+  }
+  const dials = storeDials(env);
+  return json(200, { ok: true, ...catalogView(dials) });
+}
+
+async function storeEntitlements(url, env) {
+  const accountId = url.searchParams.get('account');
+  if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
+  const view = await entitlementsFor(env.DB, accountId);
+  if (!view.ok) return json(view.status, { ok: false, code: view.code, detail: view.detail });
+  return json(200, {
+    ok: true, accountId, entries: view.entries, owned: view.owned, bonuses: view.bonuses,
+  });
+}
+
+async function storeGrant(request, env) {
+  const gate = await storeStreamGate(request, env, 'store-grant');
+  if (gate.error) return gate.error;
+  const nowS = Math.floor(Date.now() / 1000);
+  const rate = await checkRateLimit(env.DB, gate.accountId, rateConfig(env), nowS);
+  if (rate.limited) return json(429, { ok: false, code: 'rate-limited' });
+  const result = await grantEntitlement(
+    env.DB, gate.accountId, gate.envelope.content, storeDials(env), nowS,
+  );
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpStoreCount(env.DB, gate.accountId);
+  return json(200, {
+    ok: true, already: result.already, entry: result.entry,
+    owned: result.owned, bonuses: result.bonuses,
+    storeCount: gate.identity.storeCount + 1,
+  });
+}
+
+async function storeRevoke(request, env) {
+  const gate = await storeStreamGate(request, env, 'store-revoke');
+  if (gate.error) return gate.error;
+  const nowS = Math.floor(Date.now() / 1000);
+  const result = await revokeEntitlement(env.DB, gate.accountId, gate.envelope.content, nowS);
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpStoreCount(env.DB, gate.accountId);
+  return json(200, {
+    ok: true, already: result.already, entry: result.entry,
+    owned: result.owned, bonuses: result.bonuses,
+    storeCount: gate.identity.storeCount + 1,
+  });
+}
+
+async function storePurchase(request, env) {
+  const gate = await storeStreamGate(request, env, 'store-purchase');
+  if (gate.error) return gate.error;
+  const content = gate.envelope.content;
+  const skuId = content && typeof content === 'object' ? content.skuId : null;
+  if (!skuById(skuId)) return json(404, { ok: false, code: 'unknown-sku' });
+  const provider = paymentProvider(env);
+  const verdict = await provider.verifyPurchase({
+    accountId: gate.accountId,
+    skuId,
+    providerRef: content.providerRef ?? null,
+  });
+  await bumpStoreCount(env.DB, gate.accountId);
+  if (!verdict.ok) {
+    // The honest refusal: no entry, no charge, no grant.
+    return json(503, {
+      ok: false, code: verdict.code, provider: provider.name, skuId,
+      storeCount: gate.identity.storeCount + 1,
+    });
+  }
+  // A wired provider verified the sale (spec 7.4): the
+  // entitlement lands through the same grant path, with
+  // the provider's name as source and its purchase id as
+  // the ref. Unreachable until a provider exists.
+  const nowS = Math.floor(Date.now() / 1000);
+  const result = await grantEntitlement(env.DB, gate.accountId, {
+    skuId, source: provider.name, ref: verdict.ref,
+  }, storeDials(env), nowS);
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  return json(200, {
+    ok: true, provider: provider.name, entry: result.entry,
+    owned: result.owned, bonuses: result.bonuses,
+    storeCount: gate.identity.storeCount + 1,
+  });
+}
+
 async function identityKey(url, env) {
   const accountId = url.searchParams.get('account');
   if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
@@ -859,6 +1010,21 @@ export default {
       }
       if (request.method === 'POST' && url.pathname === '/v1/cognition') {
         return await cognitionCall(request, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/store/catalog') {
+        return await storeCatalog(url, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/store/entitlements') {
+        return await storeEntitlements(url, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/store/grant') {
+        return await storeGrant(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/store/revoke') {
+        return await storeRevoke(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/store/purchase') {
+        return await storePurchase(request, env);
       }
       return json(404, { ok: false, code: 'no-route' });
     } catch (err) {

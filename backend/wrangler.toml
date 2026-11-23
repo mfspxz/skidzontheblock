@@ -7,6 +7,10 @@ compatibility_date = "2026-10-01"
 [vars]
 RATE_LIMIT_MAX = "120"
 RATE_LIMIT_WINDOW_S = "60"
+# WO-201 payment swap point: no provider is wired. Until
+# the principal names one, every purchase attempt is
+# refused 'payment-not-configured' and grants nothing.
+STORE_PAYMENT_PROVIDER = "none"
 
 [[d1_databases]]
 binding = "DB"

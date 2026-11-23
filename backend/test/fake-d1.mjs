@@ -31,6 +31,7 @@ export class FakeD1 {
     this.wallGrants = new Map(); // grant_id -> {piece_id, account_id, amount, claimed_at, created_at}
     this.wallBuffs = [];       // {dawn_key, piece_id, by_member, account_id, created_at}
     this.cognitionCalls = [];  // {call_id, account_id, npc_id, kind, mode, model, provider, tokenizer, line_id, cost, seal, at, created_at}
+    this.entitlements = [];    // {entry_id, account_id, seq, sku_id, action, source, ref, prev, seal, created_at}
   }
 
   prepare(sql) {
@@ -124,7 +125,7 @@ export class FakeD1 {
       if (this.identities.has(args[0])) throw new Error('UNIQUE constraint failed: identities');
       this.identities.set(args[0], {
         key_id: args[1], public_key: args[2], envelope_count: 0, stain_count: 0,
-        note_count: 0, paper_count: 0, wall_count: 0, cognition_count: 0, created_at: args[3],
+        note_count: 0, paper_count: 0, wall_count: 0, cognition_count: 0, store_count: 0, created_at: args[3],
       });
       return null;
     }
@@ -157,6 +158,33 @@ export class FakeD1 {
       const row = this.identities.get(args[0]);
       if (row) row.cognition_count = (row.cognition_count || 0) + 1;
       return null;
+    }
+    if (text === S.identityBumpStore) {
+      const row = this.identities.get(args[0]);
+      if (row) row.store_count = (row.store_count || 0) + 1;
+      return null;
+    }
+    // WO-201 entitlement ledger.
+    if (text === S.entitlementInsert) {
+      const [entry_id, account_id, seq, sku_id, action, source, ref, prev, seal, created_at] = args;
+      if (this.entitlements.some(e => e.entry_id === entry_id)) {
+        throw new Error('UNIQUE constraint failed: entitlements');
+      }
+      if (this.entitlements.some(e => e.account_id === account_id && e.seq === seq)) {
+        throw new Error('UNIQUE constraint failed: entitlements (account_id, seq)');
+      }
+      this.entitlements.push({ entry_id, account_id, seq, sku_id, action, source, ref, prev, seal, created_at });
+      return null;
+    }
+    if (text === S.entitlementsForAccount) {
+      const rows = this.entitlements
+        .filter(e => e.account_id === args[0])
+        .sort((a, b) => a.seq - b.seq)
+        .map(e => ({
+          entry_id: e.entry_id, account_id: e.account_id, seq: e.seq, sku_id: e.sku_id,
+          action: e.action, source: e.source, ref: e.ref, prev: e.prev, seal: e.seal,
+        }));
+      return mode === 'first' ? (rows[0] || null) : rows;
     }
     // WO-106 walls registry.
     const pieceRow = (id, p) => ({

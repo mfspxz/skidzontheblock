@@ -98,7 +98,7 @@ const SQL = {
   // vector position; stain_count is the haunting stream's
   // (WO-103). Both live on the identity row: an author who
   // syncs is by definition a registered identity.
-  identityGet: 'SELECT account_id, key_id, public_key, envelope_count, stain_count, note_count, paper_count, wall_count, cognition_count, created_at FROM identities WHERE account_id = ?',
+  identityGet: 'SELECT account_id, key_id, public_key, envelope_count, stain_count, note_count, paper_count, wall_count, cognition_count, store_count, created_at FROM identities WHERE account_id = ?',
   identityInsert: 'INSERT INTO identities (account_id, key_id, public_key, envelope_count, stain_count, created_at) VALUES (?, ?, ?, 0, 0, ?)',
   identityBumpEnvelope: 'UPDATE identities SET envelope_count = envelope_count + 1 WHERE account_id = ?',
   identityBumpStain: 'UPDATE identities SET stain_count = stain_count + 1 WHERE account_id = ?',
@@ -106,6 +106,14 @@ const SQL = {
   identityBumpPaper: 'UPDATE identities SET paper_count = paper_count + 1 WHERE account_id = ?',
   identityBumpWall: 'UPDATE identities SET wall_count = wall_count + 1 WHERE account_id = ?',
   identityBumpCognition: 'UPDATE identities SET cognition_count = cognition_count + 1 WHERE account_id = ?',
+  identityBumpStore: 'UPDATE identities SET store_count = store_count + 1 WHERE account_id = ?',
+  // WO-201: the entitlement ledger (spec 7.4) — one row
+  // per grant/revoke entry, hash-chained per account
+  // (the chain columns mirror the receipt tables). The
+  // owned view is folded from these rows on every read;
+  // there is no mutable owned-flag anywhere.
+  entitlementInsert: 'INSERT INTO entitlements (entry_id, account_id, seq, sku_id, action, source, ref, prev, seal, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+  entitlementsForAccount: 'SELECT entry_id, account_id, seq, sku_id, action, source, ref, prev, seal FROM entitlements WHERE account_id = ? ORDER BY seq ASC',
   // WO-106: the walls registry (spec 5.4) — pieces on
   // registered surfaces, the cover letters (ref-notify),
   // the longevity rep-grant ledger (the WO-104 claim
@@ -321,6 +329,7 @@ export async function getIdentity(db, accountId) {
     paperCount: row.paper_count || 0,
     wallCount: row.wall_count || 0,
     cognitionCount: row.cognition_count || 0,
+    storeCount: row.store_count || 0,
     createdAt: row.created_at,
   };
 }
@@ -359,6 +368,10 @@ export async function bumpWallCount(db, accountId) {
 
 export async function bumpCognitionCount(db, accountId) {
   await db.prepare(SQL.identityBumpCognition).bind(accountId).run();
+}
+
+export async function bumpStoreCount(db, accountId) {
+  await db.prepare(SQL.identityBumpStore).bind(accountId).run();
 }
 
 // The pinned public key for an account, served so readers

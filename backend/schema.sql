@@ -56,6 +56,9 @@ CREATE TABLE IF NOT EXISTS identities (
   stain_count    INTEGER NOT NULL DEFAULT 0,
   note_count     INTEGER NOT NULL DEFAULT 0,
   paper_count    INTEGER NOT NULL DEFAULT 0,
+  wall_count     INTEGER NOT NULL DEFAULT 0,
+  cognition_count INTEGER NOT NULL DEFAULT 0,
+  store_count    INTEGER NOT NULL DEFAULT 0,
   created_at     INTEGER NOT NULL
 );
 -- WO-104/105 migration for DBs created before the notes /
@@ -256,3 +259,30 @@ CREATE INDEX IF NOT EXISTS cognition_calls_by_account ON cognition_calls (accoun
 -- once; a duplicate-column error means it already ran):
 --   ALTER TABLE identities ADD COLUMN wall_count INTEGER NOT NULL DEFAULT 0;
 --   ALTER TABLE identities ADD COLUMN cognition_count INTEGER NOT NULL DEFAULT 0;
+-- WO-201 migration:
+--   ALTER TABLE identities ADD COLUMN store_count INTEGER NOT NULL DEFAULT 0;
+
+-- WO-201: the entitlement ledger (spec 7.4) — ownership
+-- as a hash-chained ledger per account (proof-ledger
+-- pattern): one row per grant/revoke entry, appended and
+-- never rewritten; a refund appends the revoke that
+-- names the grant's ref. The owned view is folded from
+-- these rows on every read. The governor's receipt
+-- tables are a different ledger and are never touched
+-- by the store (refunds revoke the entry, never the
+-- earned world).
+CREATE TABLE IF NOT EXISTS entitlements (
+  entry_id   TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  seq        INTEGER NOT NULL,
+  sku_id     TEXT NOT NULL,
+  action     TEXT NOT NULL,
+  source     TEXT NOT NULL,
+  ref        TEXT NOT NULL,
+  prev       TEXT NOT NULL,
+  seal       TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  UNIQUE (account_id, seq)
+);
+
+CREATE INDEX IF NOT EXISTS entitlements_by_account ON entitlements (account_id, seq);

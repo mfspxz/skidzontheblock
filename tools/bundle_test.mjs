@@ -328,6 +328,95 @@ check('bundle population: rain conserves the population (same people, moved — 
     && rain840.every((s) => dry840.some((d) => d.identityId === s.identityId)),
   `${dry840.length} dealt -> ${rain840.length} in the rain`);
 
+// ---------- Wave 17 refresh (v4): store, episodes, derived zones ----------
+// Since the v3 bundle the tree gained the WO-201/WO-202 store
+// (catalog + client), the WO-203 episode framework, and Lane
+// C's population pass: corners.json grew a derived layer — 74
+// zones compiler-generalized from the principal's six set
+// pieces over the real place data — plus the open-streets
+// ledger (184 places in no zone, each with its reason). The
+// set-piece smoke above proves the corner; this section
+// proves the REST of the map ships in the bundle: the derived
+// record is in the bundled data, the bundle's own corners
+// runtime resolves it, and the bundle's npc.js deals casts
+// for derived ground under the same row law Lane C's suites
+// pin against the client tree.
+const V4_FILES = [
+  'js/systems/store.js', 'js/systems/store-catalog.js',
+  'js/systems/episodes.js',
+];
+for (const rel of V4_FILES) {
+  check(`dist/${rel} exists in bundle (v4)`, existsSync(path.join(distRoot, rel)));
+}
+let cornersFile = null;
+try { cornersFile = JSON.parse(await readFile(path.join(distRoot, 'data', 'corners.json'), 'utf8')); } catch { /* reported below */ }
+check('bundle corners.json carries the full zone record (6 set pieces + 74 derived + 184 open streets, each with its reason)',
+  cornersFile !== null && cornersFile.zones.length === 6
+    && cornersFile.derivedZones.length === 74
+    && cornersFile.openStreets.length === 184
+    && cornersFile.openStreets.every((s) => typeof s.reason === 'string' && s.reason.length > 0),
+  cornersFile ? `${cornersFile.zones.length} set + ${cornersFile.derivedZones.length} derived + ${cornersFile.openStreets.length} open` : 'unparseable');
+
+const BundleCorners = await import(distFile('js/v1-corners.js'));
+const derivedKinds = {};
+for (const z of BundleCorners.DERIVED_ZONES) derivedKinds[z.kind] = (derivedKinds[z.kind] || 0) + 1;
+check('bundle corners runtime loads the derived layer (74 zones: 20 bar, 17 retail, 15 anchored, 9 bench, 8 service, 5 doorway)',
+  BundleCorners.DERIVED_ZONES.length === 74 && BundleCorners.ALL_ZONES.length === 80
+    && BundleCorners.OPEN_STREETS.length === 184
+    && derivedKinds['bar-frontage'] === 20 && derivedKinds['retail-frontage'] === 17
+    && derivedKinds['anchored-retail'] === 15 && derivedKinds['bench-ground'] === 9
+    && derivedKinds['service-ground'] === 8 && derivedKinds['doorway-ground'] === 5,
+  `derived=${BundleCorners.DERIVED_ZONES.length}, all=${BundleCorners.ALL_ZONES.length}`);
+const centroidHits = BundleCorners.DERIVED_ZONES.filter(
+  (z) => BundleCorners.zoneAtAll(z.centroid.x, z.centroid.y)?.id === z.id,
+).length;
+check('bundle corners runtime resolves every derived zone at its own centroid',
+  centroidHits === BundleCorners.DERIVED_ZONES.length,
+  `${centroidHits}/${BundleCorners.DERIVED_ZONES.length} centroids resolve to their own zone`);
+
+const derivedOf = (kind) => BundleCorners.DERIVED_ZONES.filter((z) => z.kind === kind);
+const thickBar = derivedOf('bar-frontage').sort((a, b) => b.memberCount - a.memberCount)[0];
+const barDay = BundleNpc.dealCast(thickBar, 9, null);
+const barNight = BundleNpc.dealCast(thickBar, 21, null);
+check('bundle population: no 09:00 crowd on derived bar ground, a cast by 21:00 (pub hours by kind)',
+  barDay.length === 0 && barNight.length > 0
+    && barNight.every((s) => ['regular', 'security', 'dealer'].includes(s.type)),
+  `${thickBar.id}: ${barDay.length} body(ies) at 09:00, ${barNight.length} at 21:00`);
+const svcZone = derivedOf('service-ground')[0];
+check('bundle population: derived service ground deals its morning queue and no regulars at 23:00',
+  BundleNpc.dealCast(svcZone, 9, null).some((s) => s.type === 'regular')
+    && BundleNpc.dealCast(svcZone, 23, null).every((s) => s.type !== 'regular'),
+  svcZone.id);
+const anchZone = derivedOf('anchored-retail')[0];
+check('bundle population: derived anchored-retail never deals a regular or a dealer (the NW-corner law, map-wide)',
+  [0, 8, 14, 21].every((h) => BundleNpc.dealCast(anchZone, h, null)
+    .every((s) => s.type !== 'regular' && s.type !== 'dealer')),
+  anchZone.id);
+const retailByMembers = derivedOf('retail-frontage').sort((a, b) => b.memberCount - a.memberCount);
+const thickRetailCast = BundleNpc.dealCast(retailByMembers[0], 14, null);
+const thinRetailCast = BundleNpc.dealCast(retailByMembers[retailByMembers.length - 1], 14, null);
+check('bundle population: derived cast density scales with member places (thick retail face out-deals the thin one at 14:00)',
+  thickRetailCast.length > thinRetailCast.length,
+  `${retailByMembers[0].id} (${retailByMembers[0].memberCount} places) ${thickRetailCast.length} vs ${retailByMembers[retailByMembers.length - 1].id} (${retailByMembers[retailByMembers.length - 1].memberCount} places) ${thinRetailCast.length}`);
+
+const BundleStoreCatalog = await import(distFile('js/systems/store-catalog.js'));
+const catalogAudit = BundleStoreCatalog.auditCatalog();
+check('bundle store catalog audits clean against the never-list (15 launch SKUs)',
+  catalogAudit.ok === true && BundleStoreCatalog.STORE_SKUS.length === 15,
+  `${BundleStoreCatalog.STORE_SKUS.length} SKU(s), failures=${catalogAudit.failures.length}`);
+const BundleEpisodes = await import(distFile('js/systems/episodes.js'));
+const gastownPkg = BundleEpisodes.EPISODE_PACKAGES[0];
+const accessDenied = BundleEpisodes.episodeAccess([], gastownPkg?.skuId);
+const accessGranted = BundleEpisodes.episodeAccess([{ skuId: gastownPkg?.skuId, refs: ['bundle-smoke'] }], gastownPkg?.skuId);
+check('bundle episodes: the sealed Gastown package verifies, refuses the unentitled naming the store, and opens for an owner',
+  BundleEpisodes.EPISODE_PACKAGES.length === 1
+    && BundleEpisodes.verifyPackage(gastownPkg).ok === true
+    && accessDenied.ok === false && accessDenied.code === 'episode-not-entitled'
+    && accessDenied.store?.skuId === gastownPkg.skuId
+    && accessGranted.ok === true && accessGranted.district === 'gastown'
+    && BundleEpisodes.baseAccess('the-base-box').ok === true,
+  `pkg=${gastownPkg?.skuId}, denied=${accessDenied.code}, granted district=${accessGranted.district}`);
+
 // ---------- the U-025 offline chain, from the bundle ----------
 // The chain surfaces composed from the BUNDLE's modules under
 // the harness gate (every external fetch already blocked):

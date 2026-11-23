@@ -1,0 +1,324 @@
+// Stain — account persistence, the locker, death, bloodstains,
+// ghosts, dream stains, and the Pigeon Park stain cinema.
+// WO-010 (spec §3.1, §3.6, §3.7, §4.1, §4.2) + U-014 (brainstorm
+// #13/#15/#16), local/offline half: everything persists through a
+// storage adapter in this client; the Phase 1 haunting service
+// (WO-103) serves the same record shapes from D1/R2.
+//
+// STRUCTURAL RULE (spec §3.6/§3.7): the locker lives on the
+// ACCOUNT; cash and carried inventory live on the CHARACTER.
+// Digging and death only ever receive the character, so locker
+// contents cannot be touched by either — the tests assert it.
+//
+// Dials live in STAIN_DIALS (G3: config, not constants).
+
+import {
+  createReplayStore, createPlayer, trimLog, verifyLog, defaultStorage, REPLAY_DIALS,
+} from './replay.js';
+
+export const STAIN_DIALS = {
+  deathTithe: 0.10,      // fraction of rep the account loses per death (§3.7)
+  lockerSlots: 4,        // base locker size (§3.7; more are a shop slot, §7)
+  digMin: 0.10,          // diggers take 10–90% of cash on hand (§3.6)
+  digMax: 0.90,
+  zoneStainCap: 50,      // stains kept per zone; oldest UNVIEWED fade first (§4.1)
+  ghostSampleMax: 6,     // ambient ghosts sampled per zone (§4.2)
+  cinemaProgrammeLimit: 5, // stains screened per cinema night (U-014)
+  cinemaZone: 'pigeon-park',
+};
+
+const ACCOUNT_KEY = 'skidz.account.v1';
+const STAIN_KEY = 'skidz.stains.v1';
+
+function readJSON(storage, key, fallback) {
+  try {
+    const raw = storage.get(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch { return fallback; }
+}
+
+function writeJSON(storage, key, value) {
+  storage.set(key, JSON.stringify(value));
+}
+
+function idFrom(...parts) {
+  // Stable local id: same FNV family as the replay seal.
+  let h = 0x811c9dc5;
+  const s = parts.join('|');
+  for (let i = 0; i < s.length; i += 1) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
+}
+
+// --- account (§3.1) ---------------------------------------------------
+// Persistent across deaths: rep, cosmetics, locker, papers, paint,
+// dream stains. The character is mortal; the account is not.
+
+export function createAccount(now = 0) {
+  return {
+    v: 1,
+    rep: 0,
+    cosmetics: [],
+    locker: Array.from({ length: STAIN_DIALS.lockerSlots }, () => null),
+    papers: [],
+    paint: [],
+    dreamStains: [],
+    deaths: 0,
+    createdAt: now,
+  };
+}
+
+export function loadAccount(storage = defaultStorage()) {
+  const acc = readJSON(storage, ACCOUNT_KEY, null);
+  if (!acc || acc.v !== 1) return null;
+  // Tolerate dial changes: grow the locker, never shrink it.
+  while (acc.locker.length < STAIN_DIALS.lockerSlots) acc.locker.push(null);
+  return acc;
+}
+
+export function saveAccount(storage, account) {
+  writeJSON(storage, ACCOUNT_KEY, account);
+  return account;
+}
+
+export function lockerDeposit(account, item) {
+  const slot = account.locker.indexOf(null);
+  if (slot === -1) return -1;
+  account.locker[slot] = item;
+  return slot;
+}
+
+export function lockerWithdraw(account, slot) {
+  if (slot < 0 || slot >= account.locker.length) return null;
+  const item = account.locker[slot];
+  account.locker[slot] = null;
+  return item;
+}
+
+// --- character (mortal) ------------------------------------------------
+
+export function createCharacter(name = 'green') {
+  return {
+    name,
+    alive: true,
+    cash: 0,
+    inventory: [],
+    respect: { DEALERS: 0, OUTREACH: 0, SECURITY: 0, LAW: 0 },
+    tier: 'T0',
+  };
+}
+
+// --- sleep + dug (WO-009 slice WO-010 needs) ---------------------------
+// A digger robs a sleeper of digMin–digMax of CASH ON HAND. The
+// account is passed only so the dream stain (§4.2) can be recorded
+// on the owner; this function never reads or writes the locker.
+
+export function digSleeper(account, character, { rng = Math.random, diggerId = 'unknown', replayRef = null, at = 0 } = {}) {
+  const frac = STAIN_DIALS.digMin + rng() * (STAIN_DIALS.digMax - STAIN_DIALS.digMin);
+  const stolen = Math.floor(character.cash * frac);
+  character.cash -= stolen;
+  const dreamStain = {
+    id: 'ds_' + idFrom(diggerId, at, stolen, account.dreamStains.length),
+    diggerId,
+    stolen,
+    at,
+    replayRef, // the DIGGER's sealed log — replays the whole lap (§U-014/#15)
+  };
+  account.dreamStains.push(dreamStain);
+  return { stolen, fraction: frac, dreamStain };
+}
+
+// --- stain store (§4.1) -------------------------------------------------
+
+export function createStainStore(storage = defaultStorage(), key = STAIN_KEY) {
+  function all() { return readJSON(storage, key, []); }
+  function persist(list) { writeJSON(storage, key, list); }
+  return {
+    write({ zone, x, y, at = 0, cause = 'unknown', tier = 'T0', charName = '', replayRef }) {
+      if (!replayRef) throw new Error('a stain needs a replay_ref (spec §4.1)');
+      const stain = {
+        id: 's_' + idFrom(zone, x, y, at, replayRef),
+        zone, x, y, at, cause, tier, charName, replayRef, views: 0,
+      };
+      const list = all();
+      list.push(stain);
+      persist(list);
+      return stain;
+    },
+    list(zone) {
+      const list = all();
+      return zone ? list.filter((s) => s.zone === zone) : list;
+    },
+    get(id) { return all().find((s) => s.id === id) || null; },
+    // Touching a stain plays it (§4.1) and marks it viewed — viewed
+    // stains persist; only unviewed ones fade under the zone cap.
+    touch(id) {
+      const list = all();
+      const stain = list.find((s) => s.id === id);
+      if (!stain) return null;
+      stain.views += 1;
+      persist(list);
+      return stain;
+    },
+    prune(zone, cap = STAIN_DIALS.zoneStainCap) {
+      const list = all();
+      const inZone = list.filter((s) => s.zone === zone);
+      if (inZone.length <= cap) return [];
+      const faded = inZone
+        .filter((s) => s.views === 0)
+        .sort((a, b) => a.at - b.at)
+        .slice(0, inZone.length - cap);
+      const fadedIds = new Set(faded.map((s) => s.id));
+      persist(list.filter((s) => !fadedIds.has(s.id)));
+      return faded;
+    },
+  };
+}
+
+// --- death (§3.7) --------------------------------------------------------
+// Permadeath: character + cash + inventory + respect die. Account
+// keeps rep (less the tithe), cosmetics, and the locker — untouched.
+// The death writes its bloodstain before the character is cleared.
+
+export function applyDeath({
+  account, character, stainStore, replayStore, replayLog, zone, x, y, at = 0, cause = 'unknown',
+}) {
+  if (!verifyLog(replayLog)) throw new Error('death requires a sealed replay log');
+  const replayRef = replayStore.save(replayLog);
+  const stain = stainStore.write({
+    zone, x, y, at, cause, tier: character.tier, charName: character.name, replayRef,
+  });
+  account.rep = Math.floor(account.rep * (1 - STAIN_DIALS.deathTithe));
+  account.deaths += 1;
+  character.alive = false;
+  character.cash = 0;
+  character.inventory = [];
+  character.respect = { DEALERS: 0, OUTREACH: 0, SECURITY: 0, LAW: 0 };
+  return stain;
+}
+
+// --- playback ------------------------------------------------------------
+// Bloodstain: the dead character's last 30 s (§4.1). If the stored
+// log is longer, playback trims to the window (seal re-chained).
+
+export function stainPlayback(stain, replayStore) {
+  const log = replayStore.load(stain.replayRef);
+  if (!log) return null;
+  const windowLog = log.frames.length > REPLAY_DIALS.windowSec * log.tickHz
+    ? trimLog(log, REPLAY_DIALS.windowSec)
+    : log;
+  return createPlayer(windowLog);
+}
+
+// Dream stain: the digger's FULL input log, untrimmed — including
+// whatever happened to them right after (§U-014/#15). Markers say
+// where the dig happens and whether the log carries the digger's
+// own death (a frame with ev === 'death').
+
+export function dreamStainPlayback(dreamStain, replayStore) {
+  if (!dreamStain || !dreamStain.replayRef) return null;
+  const log = replayStore.load(dreamStain.replayRef);
+  if (!log) return null;
+  const player = createPlayer(log);
+  let diggerDeathFrame = -1;
+  log.frames.forEach((f, i) => { if (f.ev === 'death' && diggerDeathFrame === -1) diggerDeathFrame = i; });
+  return {
+    player,
+    digAtSec: 0, // the log starts at the dig by construction of the fixture/route
+    diggerDeathAtSec: diggerDeathFrame === -1 ? null : diggerDeathFrame / log.tickHz,
+    fullLog: true,
+  };
+}
+
+// --- ghosts (§4.2) --------------------------------------------------------
+// Translucent replays sampled per zone from the local stain store,
+// playing on loop offsets. A ghost cannot touch you — it is pure
+// playback state plus a skin.
+
+export function ghostSkin(cause, tier) {
+  if (tier === 'T4') return { style: 'golden', alpha: 0.85, scaleY: 1, drip: false, clutch: false };
+  switch (cause) {
+    case 'bus': return { style: 'flat', alpha: 0.6, scaleY: 0.25, drip: false, clutch: false };
+    case 'rain':
+    case 'cold':
+    case 'wet': return { style: 'drip', alpha: 0.6, scaleY: 1, drip: true, clutch: false };
+    case 'dug': return { style: 'clutch', alpha: 0.6, scaleY: 1, drip: false, clutch: true };
+    default: return { style: 'pale', alpha: 0.5, scaleY: 1, drip: false, clutch: false };
+  }
+}
+
+export function sampleGhosts({ stainStore, zone, rng = Math.random, max = STAIN_DIALS.ghostSampleMax }) {
+  const stains = stainStore.list(zone).slice();
+  // Fisher–Yates with the injected rng so tests are deterministic.
+  for (let i = stains.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [stains[i], stains[j]] = [stains[j], stains[i]];
+  }
+  return stains.slice(0, max).map((stain) => ({
+    stainId: stain.id,
+    replayRef: stain.replayRef,
+    skin: ghostSkin(stain.cause, stain.tier),
+    offsetSec: rng() * REPLAY_DIALS.windowSec,
+    loop: true,
+  }));
+}
+
+// --- stain cinema (U-014, brainstorm #13) ---------------------------------
+// One corner — Pigeon Park — projects the day's most-viewed stains
+// on a building face each night. View counts decide the programme;
+// viewed stains persist (§4.1), so the cinema is the persistence
+// engine wearing a projector.
+
+export function buildProgramme(stains, { sinceMs = 0, limit = STAIN_DIALS.cinemaProgrammeLimit } = {}) {
+  return stains
+    .filter((s) => s.at >= sinceMs)
+    .slice()
+    .sort((a, b) => (b.views - a.views) || (b.at - a.at))
+    .slice(0, limit)
+    .map((stain, i) => ({
+      slot: i + 1,
+      stainId: stain.id,
+      replayRef: stain.replayRef,
+      zone: stain.zone,
+      cause: stain.cause,
+      views: stain.views,
+      skin: ghostSkin(stain.cause, stain.tier),
+      venue: STAIN_DIALS.cinemaZone,
+    }));
+}
+
+// --- rendering helper (wiring aid for main.js) ----------------------------
+// Ghosts render unlit — full-bright against the dark twin (brainstorm
+// #40). Skin modifiers: flat (bus), drip (rain), clutch (dug), golden
+// (T4). Plain canvas calls only; safe under the boot-test ctx stub.
+
+export function drawGhost(ctx, state, skin, camera = { x: 0, y: 0 }) {
+  if (!state) return;
+  ctx.save();
+  ctx.translate(-camera.x, -camera.y);
+  ctx.translate(Math.round(state.x), Math.round(state.y));
+  ctx.globalAlpha = skin.alpha;
+  ctx.scale(1, skin.scaleY);
+  const body = skin.style === 'golden' ? '#ffd94a' : '#cfe8ff';
+  ctx.fillStyle = body;
+  ctx.fillRect(-6, -13, 12, 9);   // head block
+  ctx.fillRect(-7, -4, 14, 11);   // torso
+  ctx.fillRect(-6, 7, 5, 6);      // legs
+  ctx.fillRect(1, 7, 5, 6);
+  if (skin.clutch) {
+    ctx.fillRect(-9, 2, 3, 4);    // hands buried in pockets, forever
+    ctx.fillRect(6, 2, 3, 4);
+  }
+  ctx.restore();
+  if (skin.drip) {
+    ctx.save();
+    ctx.translate(-camera.x, -camera.y);
+    ctx.globalAlpha = skin.alpha * 0.7;
+    ctx.fillStyle = '#9fd0ff';
+    ctx.fillRect(Math.round(state.x) - 4, Math.round(state.y) + 14, 1, 3);
+    ctx.fillRect(Math.round(state.x) + 3, Math.round(state.y) + 15, 1, 2);
+    ctx.restore();
+  }
+}

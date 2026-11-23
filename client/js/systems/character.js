@@ -98,6 +98,31 @@ export function requestPromotion(governor) {
   return governor.propose({ type: 'promotion', toTier: nextTier });
 }
 
+// The loop's promotion door (Closure Lane A, Unit 1 — the
+// keystone wire the gap audit named: requestPromotion had
+// zero call sites and the ladder was frozen at T0). The
+// host calls this once per step with anything that answers
+// totals() + propose() — the real governor, or the sync
+// facade whose propose() applies locally and queues for
+// the wire. It proposes ONLY when statusOf() shows every
+// condition for the next tier already met in the fold, so
+// a refusal is never written and the governor's own
+// re-check remains the verdict. On success it names what
+// opened: the unlocks the new tier adds, diffed against
+// the tier below, so the host can surface exactly those.
+export function tryPromote(governor) {
+  const before = statusOf(governor);
+  if (!before.next) return { promoted: false, code: 'top-of-ladder', status: before };
+  const needs = before.next.needs;
+  const met = needs.rep.met && needs.cashHandled.met && (!needs.faction || needs.faction.met);
+  if (!met) return { promoted: false, code: 'threshold-not-met', status: before };
+  const result = requestPromotion(governor);
+  if (!result.ok) return { promoted: false, code: result.code, status: before, result };
+  const after = statusOf(governor);
+  const opened = after.unlocks.filter((feature) => !before.unlocks.includes(feature));
+  return { promoted: true, from: before.tier, to: after.tier, opened, status: after, result };
+}
+
 export function isUnlocked(governor, feature) {
   return statusOf(governor).unlocks.includes(feature);
 }
@@ -107,6 +132,7 @@ export const Character = {
   createCharacter,
   statusOf,
   requestPromotion,
+  tryPromote,
   isUnlocked,
   TIER_ORDER,
 };

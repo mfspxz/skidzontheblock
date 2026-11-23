@@ -15,7 +15,8 @@ import {
   applyDeath, stainPlayback, ghostSkin, drawGhost, mergeStains, curatedHauntings,
 } from './stain.js';
 import { createGovernor } from './systems/governor.js';
-import { statusOf } from './systems/character.js';
+import { statusOf, tryPromote } from './systems/character.js';
+import { createQuestLog, createMissionBook, QUEST_DIALS, MISSION_DEFS } from './systems/quests.js';
 import { createSyncClient, loadOrCreateIdentity, fetchTransport } from './systems/sync.js';
 import { saveSlot, loadSlot } from './systems/save.js';
 import { createDayCycle } from './systems/day.js';
@@ -476,6 +477,17 @@ function stepIntegration(dt) {
   // routes; completions land as receipts, collected here.
   jobs.update(dt);
   collectJobReceipts();
+
+  // The quest log's active entries track the running jobs.
+  for (const job of jobs.activeJobs()) {
+    const offerId = jobOfferIds.get(job.id);
+    if (offerId) questLog.progress(offerId, { phase: job.phaseIdx, distancePx: Math.round(job.distancePx) });
+  }
+
+  // Closure Lane A: the promotion wire + the mission book's
+  // observation of the jam soup run (see both functions).
+  checkPromotion();
+  observeJamMissions();
 }
 
 // --- F3: the earn loops (WO-007 jobs, in the loop) --------------
@@ -498,10 +510,58 @@ const jobs = createJobSystem({
   graph: jobGraph,
   rng: createSeededRng(Date.now()),
   places: Map.spawnPoints.map((p, i) => ({ node: `sp${i}`, name: p.name })),
+  governor,
 });
 game.jobs = jobs;
-const jobRotation = ['errand', 'depot', 'trike'];
+const jobRotation = ['errand', 'depot', 'trike', 'paper-route', 'commission', 'crew-job'];
 let receiptsSeen = 0;
+
+// --- Closure Lane A: the quest log + the mission book -------
+// quests.js is the data layer the audit found ABSENT: offers,
+// active jobs with progress, completion records (game.quests),
+// and the authored missions driven by their data file
+// (game.missions; the raw defs ride game.missionData for the
+// jam layer's delegation — see observeJamMissions below).
+// Mission rewards are authored in dollars; the conversion to
+// the governor's cents happens here, at the QUEST_DIALS dial,
+// and lands as a cash-handled transition through the sync
+// client like every other earning in the loop.
+const questLog = createQuestLog();
+const missionBook = createMissionBook({
+  onReward: ({ missionId, reward }) => {
+    const cents = Math.round((reward.cash || 0) * QUEST_DIALS.rewardCentsPerDollar);
+    if (cents > 0) {
+      character.cash += cents;
+      proposeViaSync({ type: 'cash-handled', amount: cents, source: `mission:${missionId}` });
+    }
+    UI.showPrompt(`Mission complete: ${missionId} (+${cents}¢).`);
+  },
+});
+game.quests = questLog;
+game.missions = missionBook;
+game.missionData = MISSION_DEFS;
+
+// The boards are browsable offers in the log: errand postings
+// and commission offers register by id (idempotent — a board
+// refresh updates faces, never duplicates). Jobs taken any
+// other way register at start. jobOfferIds maps a running
+// job back to the offer its completion closes.
+const jobOfferIds = new globalThis.Map(); // Map is the game-map module here
+function syncQuestOffers() {
+  for (const post of jobs.board) {
+    questLog.offer({
+      id: post.id, kind: 'errand', payCents: post.payCents,
+      title: `Errand: ${post.item} — ${post.fromName} → ${post.toName}`,
+    });
+  }
+  for (const def of jobs.commissions) {
+    questLog.offer({
+      id: def.id, kind: 'commission', payCents: def.payCents, giver: def.giver,
+      title: `Commission (${def.giver}): ${def.fromName} → ${def.toName}`,
+    });
+  }
+}
+syncQuestOffers();
 
 function nearestJobNode(x, y) {
   let best = jobNodes[0].id;
@@ -522,19 +582,41 @@ function cycleJob() {
   jobRotation.push(kind);
   const from = nearestJobNode(Player.x, Player.y);
   let result;
+  let offerId = null;
   if (kind === 'errand') {
     const post = jobs.board[0];
+    offerId = post ? post.id : null;
     result = post
       ? jobs.startErrand(character, post.id, from)
       : { ok: false, code: 'empty-board' };
   } else if (kind === 'depot') {
     result = jobs.startDepotRun(character, from, ['sp0', 'sp4'], 'sp1');
-  } else {
+  } else if (kind === 'trike') {
     result = jobs.startTrikeShift(character, from);
+  } else if (kind === 'paper-route') {
+    result = jobs.startPaperRoute(character, from);
+  } else if (kind === 'commission') {
+    const def = jobs.commissions[0];
+    offerId = def ? def.id : null;
+    result = def
+      ? jobs.startCommission(character, def.id, from)
+      : { ok: false, code: 'empty-board' };
+  } else {
+    result = jobs.startCrewJob(character, from);
+  }
+  if (result.ok) {
+    // The quest log tracks the run: board offers accept by
+    // their board id; the rest register under the job's id.
+    if (!offerId) {
+      offerId = result.job.id;
+      questLog.offer({ id: offerId, kind, title: `Job: ${kind} (${result.job.id})` });
+    }
+    questLog.accept(offerId, { jobId: result.job.id });
+    jobOfferIds.set(result.job.id, offerId);
   }
   UI.showPrompt(result.ok
     ? `Job started: ${kind} (${result.job.id}). It runs the route — watch your purse.`
-    : `${kind} unavailable: ${result.code}${result.need ? ` — needs ${result.need}` : ''}`);
+    : `${kind} unavailable: ${result.code}${result.need ? ` — needs ${result.need}` : ''}${result.gate ? ` — gate ${result.gate}` : ''}`);
 }
 
 function collectJobReceipts() {
@@ -543,6 +625,18 @@ function collectJobReceipts() {
     receiptsSeen += 1;
     const transition = transitionFromReceipt(receipt);
     if (transition) proposeViaSync(transition);
+    // A commission's receipt carries its giver's faction
+    // action: proposed flat through the same door, so the
+    // meters move by the dials' own effects.
+    if (receipt.factionAction) {
+      proposeViaSync({ type: 'faction-action', action: receipt.factionAction });
+    }
+    // The quest log closes the run's entry with its pay.
+    const offerId = jobOfferIds.get(receipt.jobId);
+    if (offerId) {
+      questLog.complete(offerId, { paidCents: receipt.paidCents ?? receipt.cashHandled ?? 0 });
+      jobOfferIds.delete(receipt.jobId);
+    }
     if (receipt.kind === 'depot') {
       depotLedger.recordRun({
         runId: receipt.jobId,
@@ -558,7 +652,65 @@ function collectJobReceipts() {
       UI.showPrompt(`Errand done: ${receipt.item} delivered, +${receipt.paidCents}¢.`);
     } else if (receipt.kind === 'trike') {
       UI.showPrompt(`Fare ${receipt.fareNumber}: ${receipt.passenger}, +${receipt.paidCents}¢ (tip ${receipt.tipCents}¢).`);
+    } else if (receipt.kind === 'paper-route') {
+      UI.showPrompt(`Paper route done: ${receipt.stops.length} boxes, +${receipt.paidCents}¢.`);
+    } else if (receipt.kind === 'commission') {
+      UI.showPrompt(`Commission done for ${receipt.giver}: +${receipt.paidCents}¢.`);
+    } else if (receipt.kind === 'crew-job') {
+      UI.showPrompt(`Crew job done at ${receipt.siteName}: +${receipt.paidCents}¢.`);
     }
+  }
+  syncQuestOffers();
+}
+
+// --- Closure Lane A, Unit 1: THE PROMOTION WIRE -------------
+// The audit's keystone: requestPromotion had zero call sites
+// and the ladder was frozen at T0. Now, every step after the
+// job receipts land, the loop asks tryPromote — which reads
+// the fold through statusOf and proposes ONLY when every
+// condition for the next tier is already met (the governor
+// re-checks from receipts; a met fold is the only trigger,
+// so the door is never spammed and never writes a refusal).
+// The proposal rides proposeViaSync: applied locally at
+// once, queued for settlement, persisted with the chains.
+// The player is told, in the prompt and in the journal,
+// exactly what opened.
+function checkPromotion() {
+  const attempt = tryPromote({
+    totals: () => governor.totals(),
+    propose: (transition) => proposeViaSync(transition),
+  });
+  if (attempt.promoted) {
+    const line = `Promoted: ${attempt.from} → ${attempt.to}. Unlocked: ${attempt.opened.join(', ') || 'the next rung'}.`;
+    UI.showPrompt(line);
+    game.journal.legit.push(line);
+  }
+}
+
+// --- Closure Lane A, Unit 3: the data-driven soup courier ---
+// v1-missions.json is loaded by quests.js and the mission
+// book runs missions FROM it. The jam layer's hardcoded soup
+// run (v1.js talk()) still performs the errand in its own
+// pool; the loop observes its state transitions through the
+// debug seam and the book records the SAME mission from the
+// data — briefing, objectives, completion text — with
+// observed:true, so the jam's pay is never doubled. The
+// mirror inventory tracks only the mission's own grant /
+// consume (the jam's soup count moves identically).
+let jamMissionSeen = 'start';
+const jamQuestInventory = { soup: 0 };
+function observeJamMissions() {
+  const jam = V1.getDebugState().state;
+  if (!jam || jam.mission === jamMissionSeen) return;
+  jamMissionSeen = jam.mission;
+  if (jam.mission === 'deliver_soup') {
+    jamQuestInventory.soup = 0;
+    missionBook.start('soup_courier');
+    missionBook.advance('soup_courier', 'collect_soup',
+      { inventory: jamQuestInventory, npc: 'mira' }, { observed: true });
+  } else if (jam.mission === 'soup_done') {
+    missionBook.advance('soup_courier', 'deliver_soup',
+      { inventory: jamQuestInventory, recipient: 'eileen' }, { observed: true });
   }
 }
 

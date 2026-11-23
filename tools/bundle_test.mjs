@@ -284,8 +284,12 @@ const V3_FILES = [
 for (const rel of V3_FILES) {
   check(`dist/${rel} exists in bundle (v3)`, existsSync(path.join(distRoot, rel)));
 }
-check('bundle npc-routines.json carries the full population table (3 identities + the Lamplighter crowd)',
-  routinesFile !== null && routinesFile.identities.length === 3
+// SUPERSEDED 2026-11-23 (Lane A W23, bundle v5): the table carries FOUR
+// identities — Eli (eli_2018, U-037 train vendor, Lane C W16) joined
+// Dusty/June/Tina after this check was pinned at 3. Count re-pinned to
+// current client truth; the check's shape (exact count + the crowd) is unchanged.
+check('bundle npc-routines.json carries the full population table (4 identities + the Lamplighter crowd)',
+  routinesFile !== null && routinesFile.identities.length === 4
     && Array.isArray(routinesFile.barCrowds) && routinesFile.barCrowds.length === 1
     && routinesFile.barCrowds[0].id === 'lamplighter-friday',
   routinesFile ? `${routinesFile.identities.length} identities, ${routinesFile.barCrowds?.length} bar crowd(s)` : 'unparseable');
@@ -489,14 +493,20 @@ check('chain (bundle): WO-102 proposals queue offline and sync reports offline, 
 // ---------- network verdicts ----------
 const external = attempts.filter((a) => a.class === 'external-blocked');
 const externalHosts = [...new Set(external.map((a) => a.host))];
-const KNOWN_EXTERNAL = new Set(['api.open-meteo.com', 'translink-repeater.cutecity.workers.dev']);
+// SUPERSEDED 2026-11-23 (Lane A W23, bundle v5): a third labelled
+// dependency joins the set — skidz-governor.cutecity.workers.dev, the
+// WO-102 sync service. Integration Stream 1 boots the sync client in the
+// shipped loop, so the governor is attempted at boot and, blocked here,
+// degrades to its labelled local-only path (RFC-001 C3) exactly like the
+// other two. The invariant is unchanged: no UNLABELLED host may appear.
+const KNOWN_EXTERNAL = new Set(['api.open-meteo.com', 'translink-repeater.cutecity.workers.dev', 'skidz-governor.cutecity.workers.dev']);
 check('Open-Meteo was attempted and blocked (weather fallback exercised)',
   external.some((a) => a.host === 'api.open-meteo.com'),
   `${external.filter((a) => a.host === 'api.open-meteo.com').length} attempt(s)`);
 check('TransLink repeater was attempted and blocked (transit fallback exercised)',
   external.some((a) => a.host === 'translink-repeater.cutecity.workers.dev'),
   `${external.filter((a) => a.host === 'translink-repeater.cutecity.workers.dev').length} attempt(s)`);
-check('no external host beyond the two labelled dependencies was attempted',
+check('no external host beyond the labelled dependencies was attempted',
   externalHosts.every((h) => KNOWN_EXTERNAL.has(h)), `hosts=${externalHosts.join(', ') || '(none)'}`);
 check('the real network stack only ever saw 127.0.0.1',
   realFetchUrls.every((u) => new URL(u).hostname === '127.0.0.1'),

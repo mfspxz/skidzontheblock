@@ -1065,6 +1065,44 @@ full closure outright.
 
 ---
 
+## Addendum v8 — Wave 24: FULL CLOSURE (2026-11-23, Lane A)
+
+The last named gap is closed. FEDERATION_DIALS —
+whose module (client/js/systems/federation.js,
+WO-402) committed in 0d1daad with values equal to
+this sheet's DIALS5 mid-flight capture — was wired
+into credits.js DIAL_REGISTRIES as `federation` by
+Lane C Wave 20 (receipts/DOOR5-laneC.md, fa3fed1;
+credits_test 67/67, identity + snapshot proof).
+Lane A's checker is flipped to match: door count
+39 → **40 static entries + the live `systems`
+getter**, and EXPECTED_MISSING is now **`[]`** —
+the gap check is the pure closure assertion
+outright, no longer an assertion about a named
+remainder.
+
+**FULL CLOSURE, stated plainly:** every registry
+in the tree is sheeted AND doored. The tree
+carries **40 named registries** (41 sheeted names
+with systems `Dials`); the snapshot above equals
+the live values for every one of them (this flip
+changed **zero** sheeted values — FEDERATION_DIALS'
+committed values are the values already captured);
+and the door reaches every one of them by object
+identity. The missing list is **empty**, with zero
+named gaps and zero unnamed ones: the checker run
+at this addendum reports `missing=` (empty) and
+**DIAL SHEET OK: 128/128**.
+
+The bell still stands: if a future module grows a
+new registry, the tree count, the snapshot, and
+the door gap each go red by name until the new
+registry is sheeted and doored — the same designed
+posture that caught PARTY_DIALS, FEDERATION_DIALS,
+and every gap before them.
+
+---
+
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in
 receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
@@ -1086,7 +1124,11 @@ mid-flight) is receipted in
 receipts/DIALS5-laneA.md; Addendum v7
 (DIALOGUE_UI_DIALS sheeted, door 39, the federation
 gap alone remaining) is receipted in
-receipts/DIALS6-laneA.md. G4
+receipts/DIALS6-laneA.md; Addendum v8 (FULL
+CLOSURE — FEDERATION_DIALS doored, door 40, the
+missing list empty, the checker asserting closure
+outright) is receipted in
+receipts/DIALS7-laneA.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at
 integration.*

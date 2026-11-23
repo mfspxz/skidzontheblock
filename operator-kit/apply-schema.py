@@ -19,6 +19,7 @@ uuid printed (an operator's first step).
 import argparse
 import json
 import sys
+import urllib.error
 import urllib.request
 
 sys.path.insert(0, "/opt/hatch/skills/skill-creator/bin")
@@ -56,11 +57,30 @@ def split_statements(text):
     return [s.strip() for s in joined.split(";") if s.strip()]
 
 
+def split_migrations(text):
+    """The schema's migrations ride in its comments as
+    '--   ALTER TABLE ...;' lines (the file's own
+    convention). A fresh database needs them all; an old
+    one has some already — the caller applies them one
+    by one and tolerates duplicate-column refusals."""
+    out = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("--"):
+            body = stripped[2:].strip()
+            if body.upper().startswith("ALTER TABLE"):
+                out.append(body.rstrip(";").strip())
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--account", required=True)
     ap.add_argument("--db")
-    ap.add_argument("--schema", default="../backend/schema.sql")
+    import os
+    default_schema = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "backend", "schema.sql")
+    ap.add_argument("--schema", default=default_schema)
     ap.add_argument("--create", action="store_true")
     ap.add_argument("--name")
     args = ap.parse_args()
@@ -79,14 +99,36 @@ def main():
         sys.exit("ERR: --db <uuid> required (or --create --name)")
 
     with open(args.schema) as f:
-        statements = split_statements(f.read())
+        text = f.read()
+    statements = split_statements(text)
     batch = [{"sql": s} for s in statements]
     r = api("POST", f"/accounts/{args.account}/d1/database/{db}/query",
             {"batch": batch})
     if not r.get("success"):
         sys.exit("ERR apply schema: " + json.dumps(r.get("errors"))[:800])
+    applied_migrations = 0
+    skipped_migrations = 0
+    for migration in split_migrations(text):
+        try:
+            r = api("POST", f"/accounts/{args.account}/d1/database/{db}/query",
+                    {"sql": migration})
+            success = bool(r.get("success"))
+            errors = json.dumps(r.get("errors") or [])
+        except urllib.error.HTTPError as e:
+            # D1 answers a refused statement with HTTP 400
+            # and the reason in the body.
+            success = False
+            errors = e.read().decode("utf-8", "replace")
+        if success:
+            applied_migrations += 1
+        elif "duplicate column" in errors.lower():
+            skipped_migrations += 1
+        else:
+            sys.exit("ERR apply migration: " + errors[:500])
     print(json.dumps({
         "applied": len(statements), "db": db, "success": True,
+        "migrationsApplied": applied_migrations,
+        "migrationsSkipped": skipped_migrations,
     }))
 
 

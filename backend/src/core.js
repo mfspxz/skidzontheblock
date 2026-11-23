@@ -98,7 +98,7 @@ const SQL = {
   // vector position; stain_count is the haunting stream's
   // (WO-103). Both live on the identity row: an author who
   // syncs is by definition a registered identity.
-  identityGet: 'SELECT account_id, key_id, public_key, envelope_count, stain_count, note_count, paper_count, wall_count, cognition_count, store_count, party_count, created_at FROM identities WHERE account_id = ?',
+  identityGet: 'SELECT account_id, key_id, public_key, envelope_count, stain_count, note_count, paper_count, wall_count, cognition_count, store_count, party_count, travel_count, created_at FROM identities WHERE account_id = ?',
   identityInsert: 'INSERT INTO identities (account_id, key_id, public_key, envelope_count, stain_count, created_at) VALUES (?, ?, ?, 0, 0, ?)',
   identityBumpEnvelope: 'UPDATE identities SET envelope_count = envelope_count + 1 WHERE account_id = ?',
   identityBumpStain: 'UPDATE identities SET stain_count = stain_count + 1 WHERE account_id = ?',
@@ -108,6 +108,30 @@ const SQL = {
   identityBumpCognition: 'UPDATE identities SET cognition_count = cognition_count + 1 WHERE account_id = ?',
   identityBumpStore: 'UPDATE identities SET store_count = store_count + 1 WHERE account_id = ?',
   identityBumpParty: 'UPDATE identities SET party_count = party_count + 1 WHERE account_id = ?',
+  identityBumpTravel: 'UPDATE identities SET travel_count = travel_count + 1 WHERE account_id = ?',
+  // WO-402: federation — attestations issued by this
+  // block, arrivals honoured from peers, and the
+  // operator's defederation switch. Rows store the
+  // signed envelopes whole: the document is the truth,
+  // the row is its filing.
+  attestationInsert: 'INSERT INTO federation_attestations (attestation_id, account_id, dest_block, envelope, issued_at, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+  attestationGet: 'SELECT attestation_id, account_id, dest_block, envelope, issued_at, expires_at FROM federation_attestations WHERE attestation_id = ?',
+  attestationCount: 'SELECT COUNT(*) AS n FROM federation_attestations',
+  arrivalInsert: 'INSERT INTO federation_arrivals (arrival_id, attestation_id, account_id, home_block, raw_rep, weighted_rep, weight, locker, arrived_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+  arrivalByAttestation: 'SELECT arrival_id, attestation_id, account_id, home_block, raw_rep, weighted_rep, weight, locker, arrived_at FROM federation_arrivals WHERE attestation_id = ?',
+  arrivalsForAccount: 'SELECT arrival_id, attestation_id, account_id, home_block, raw_rep, weighted_rep, weight, locker, arrived_at FROM federation_arrivals WHERE account_id = ? ORDER BY arrived_at DESC',
+  arrivalsAll: 'SELECT arrival_id, attestation_id, account_id, home_block, raw_rep, weighted_rep, weight, locker, arrived_at FROM federation_arrivals ORDER BY arrived_at ASC',
+  defederationInsert: 'INSERT OR REPLACE INTO federation_defederations (peer_block, revoke_carried, envelope, created_at) VALUES (?, ?, ?, ?)',
+  defederationGet: 'SELECT peer_block, revoke_carried, envelope FROM federation_defederations WHERE peer_block = ?',
+  defederationsAll: 'SELECT peer_block, revoke_carried, envelope FROM federation_defederations',
+  // WO-403: syndication — carried papers (the foreign
+  // record republished + this block's endorsement).
+  carryInsert: 'INSERT INTO press_carries (carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+  carryGet: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement FROM press_carries WHERE carry_id = ?',
+  carryByPaper: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement FROM press_carries WHERE source_block = ? AND paper_id = ?',
+  carriesByZone: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement FROM press_carries WHERE zone = ? ORDER BY created_at DESC',
+  carriesAll: 'SELECT carry_id, source_block, paper_id, author, zone, carried_by, record, endorsement FROM press_carries',
+  carryCount: 'SELECT COUNT(*) AS n FROM press_carries',
   // WO-302: block parties (spec 4.4) — the schedule and
   // the entry anchors. A party row fixes the night's
   // window at creation; an entrant row fixes the
@@ -346,6 +370,7 @@ export async function getIdentity(db, accountId) {
     cognitionCount: row.cognition_count || 0,
     storeCount: row.store_count || 0,
     partyCount: row.party_count || 0,
+    travelCount: row.travel_count || 0,
     createdAt: row.created_at,
   };
 }
@@ -392,6 +417,10 @@ export async function bumpStoreCount(db, accountId) {
 
 export async function bumpPartyCount(db, accountId) {
   await db.prepare(SQL.identityBumpParty).bind(accountId).run();
+}
+
+export async function bumpTravelCount(db, accountId) {
+  await db.prepare(SQL.identityBumpTravel).bind(accountId).run();
 }
 
 // The pinned public key for an account, served so readers

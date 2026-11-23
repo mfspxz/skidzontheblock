@@ -34,6 +34,10 @@ export class FakeD1 {
     this.entitlements = [];    // {entry_id, account_id, seq, sku_id, action, source, ref, prev, seal, created_at}
     this.parties = new Map();  // party_id -> {host, zone, night_key, starts_at, ends_at, created_at, closed_at, result}
     this.partyEntrants = [];   // {party_id, account_id, entry_seq, entry_seal, entered_at}
+    this.attestations = new Map(); // attestation_id -> {account_id, dest_block, envelope, issued_at, expires_at, created_at}
+    this.arrivals = [];        // {arrival_id, attestation_id, account_id, home_block, raw_rep, weighted_rep, weight, locker, arrived_at, created_at}
+    this.defederations = new Map(); // peer_block -> {revoke_carried, envelope, created_at}
+    this.carries = new Map();  // carry_id -> {source_block, paper_id, author, zone, carried_by, record, endorsement, created_at}
   }
 
   prepare(sql) {
@@ -128,7 +132,7 @@ export class FakeD1 {
       this.identities.set(args[0], {
         key_id: args[1], public_key: args[2], envelope_count: 0, stain_count: 0,
         note_count: 0, paper_count: 0, wall_count: 0, cognition_count: 0, store_count: 0,
-        party_count: 0, created_at: args[3],
+        party_count: 0, travel_count: 0, created_at: args[3],
       });
       return null;
     }
@@ -171,6 +175,128 @@ export class FakeD1 {
       const row = this.identities.get(args[0]);
       if (row) row.party_count = (row.party_count || 0) + 1;
       return null;
+    }
+    if (text === S.identityBumpTravel) {
+      const row = this.identities.get(args[0]);
+      if (row) row.travel_count = (row.travel_count || 0) + 1;
+      return null;
+    }
+    // WO-402 federation.
+    if (text === S.attestationInsert) {
+      const [attestation_id, account_id, dest_block, envelope, issued_at, expires_at, created_at] = args;
+      if (this.attestations.has(attestation_id)) {
+        throw new Error('UNIQUE constraint failed: federation_attestations');
+      }
+      this.attestations.set(attestation_id, {
+        account_id, dest_block, envelope, issued_at, expires_at, created_at,
+      });
+      return null;
+    }
+    if (text === S.attestationGet) {
+      const a = this.attestations.get(args[0]);
+      return mode === 'first'
+        ? (a ? { attestation_id: args[0], ...a } : null)
+        : (a ? [{ attestation_id: args[0], ...a }] : []);
+    }
+    if (text === S.attestationCount) {
+      return mode === 'first' ? { n: this.attestations.size } : [{ n: this.attestations.size }];
+    }
+    if (text === S.arrivalInsert) {
+      const [arrival_id, attestation_id, account_id, home_block, raw_rep,
+        weighted_rep, weight, locker, arrived_at, created_at] = args;
+      if (this.arrivals.some(a => a.attestation_id === attestation_id)) {
+        throw new Error('UNIQUE constraint failed: federation_arrivals.attestation_id');
+      }
+      this.arrivals.push({
+        arrival_id, attestation_id, account_id, home_block, raw_rep,
+        weighted_rep, weight, locker, arrived_at, created_at,
+      });
+      return null;
+    }
+    const arrivalRow = (a) => ({
+      arrival_id: a.arrival_id, attestation_id: a.attestation_id,
+      account_id: a.account_id, home_block: a.home_block, raw_rep: a.raw_rep,
+      weighted_rep: a.weighted_rep, weight: a.weight, locker: a.locker,
+      arrived_at: a.arrived_at,
+    });
+    if (text === S.arrivalByAttestation) {
+      const a = this.arrivals.find(x => x.attestation_id === args[0]);
+      return mode === 'first' ? (a ? arrivalRow(a) : null) : (a ? [arrivalRow(a)] : []);
+    }
+    if (text === S.arrivalsForAccount) {
+      const rows = this.arrivals
+        .filter(a => a.account_id === args[0])
+        .sort((a, b) => b.arrived_at - a.arrived_at)
+        .map(arrivalRow);
+      return mode === 'first' ? (rows[0] || null) : rows;
+    }
+    if (text === S.arrivalsAll) {
+      const rows = [...this.arrivals]
+        .sort((a, b) => a.arrived_at - b.arrived_at)
+        .map(arrivalRow);
+      return mode === 'first' ? (rows[0] || null) : rows;
+    }
+    if (text === S.defederationInsert) {
+      const [peer_block, revoke_carried, envelope, created_at] = args;
+      this.defederations.set(peer_block, { revoke_carried, envelope, created_at });
+      return null;
+    }
+    if (text === S.defederationGet) {
+      const d = this.defederations.get(args[0]);
+      return mode === 'first'
+        ? (d ? { peer_block: args[0], ...d } : null)
+        : (d ? [{ peer_block: args[0], ...d }] : []);
+    }
+    if (text === S.defederationsAll) {
+      const rows = [...this.defederations.entries()]
+        .map(([peer_block, d]) => ({ peer_block, ...d }));
+      return mode === 'first' ? (rows[0] || null) : rows;
+    }
+    // WO-403 press carries.
+    const carryRow = (id, c) => ({
+      carry_id: id, source_block: c.source_block, paper_id: c.paper_id,
+      author: c.author, zone: c.zone, carried_by: c.carried_by,
+      record: c.record, endorsement: c.endorsement,
+    });
+    if (text === S.carryInsert) {
+      const [carry_id, source_block, paper_id, author, zone, carried_by,
+        record, endorsement, created_at] = args;
+      if (this.carries.has(carry_id)) throw new Error('UNIQUE constraint failed: press_carries');
+      for (const c of this.carries.values()) {
+        if (c.source_block === source_block && c.paper_id === paper_id) {
+          throw new Error('UNIQUE constraint failed: press_carries (source_block, paper_id)');
+        }
+      }
+      this.carries.set(carry_id, {
+        source_block, paper_id, author, zone, carried_by, record, endorsement, created_at,
+      });
+      return null;
+    }
+    if (text === S.carryGet) {
+      const c = this.carries.get(args[0]);
+      return mode === 'first' ? (c ? carryRow(args[0], c) : null) : (c ? [carryRow(args[0], c)] : []);
+    }
+    if (text === S.carryByPaper) {
+      for (const [id, c] of this.carries.entries()) {
+        if (c.source_block === args[0] && c.paper_id === args[1]) {
+          return mode === 'first' ? carryRow(id, c) : [carryRow(id, c)];
+        }
+      }
+      return mode === 'first' ? null : [];
+    }
+    if (text === S.carriesByZone) {
+      const rows = [...this.carries.entries()]
+        .filter(([, c]) => c.zone === args[0])
+        .sort((a, b) => b[1].created_at - a[1].created_at)
+        .map(([id, c]) => carryRow(id, c));
+      return mode === 'first' ? (rows[0] || null) : rows;
+    }
+    if (text === S.carriesAll) {
+      const rows = [...this.carries.entries()].map(([id, c]) => carryRow(id, c));
+      return mode === 'first' ? (rows[0] || null) : rows;
+    }
+    if (text === S.carryCount) {
+      return mode === 'first' ? { n: this.carries.size } : [{ n: this.carries.size }];
     }
     // WO-302 block parties.
     const partyRow = (id, p) => ({

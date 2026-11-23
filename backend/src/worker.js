@@ -27,6 +27,11 @@
 // WO-401 — the operator kit's server surface: the block
 //          introduces itself (identity, operator key,
 //          its own peer view, its dials) at GET /v1/block.
+// WO-402 — federation: travel attestations, arrivals
+//          weighted by the receiving block's trust dial,
+//          carried lockers, the defederation switch.
+//          Routes: /v1/federation/attest | arrive |
+//          defederate | peers | standing | stream.
 //
 // Routes (reads/writes happen only while answering a request
 // — G2, no polling anywhere):
@@ -140,7 +145,7 @@ import {
   persistCommit, persistStartLife, rateConfig, checkRateLimit,
   getIdentity, registerIdentity, bumpEnvelopeCount, bumpStainCount,
   bumpNoteCount, bumpPaperCount, bumpWallCount, bumpCognitionCount,
-  bumpStoreCount, bumpPartyCount,
+  bumpStoreCount, bumpPartyCount, bumpTravelCount,
   getIdentityKey,
 } from './core.js';
 import {
@@ -168,6 +173,9 @@ import {
   createParty, enterParty, getParty, listPartiesForZone,
 } from './party.js';
 import { operatorConfig, blockView } from './operator.js';
+import {
+  issueAttestation, honourArrival, defederate, standingFor, peersView,
+} from './federation.js';
 import { catalogView, skuById } from '../../client/js/systems/store-catalog.js';
 import { verifyLog } from '../../client/js/replay.js';
 import { ZoneRoom } from './zone.js';
@@ -267,6 +275,7 @@ async function totals(url, env) {
     cognitionCount: identity ? identity.cognitionCount : 0,
     storeCount: identity ? identity.storeCount : 0,
     partyCount: identity ? identity.partyCount : 0,
+    travelCount: identity ? identity.travelCount : 0,
   });
 }
 
@@ -1042,6 +1051,116 @@ async function partyStream(url, env) {
   });
 }
 
+// --- WO-402: federation --------------------------------------
+// Travel documents and their landings (spec 8.2/8.3).
+// Attest is a player act on the '<account>:travel'
+// stream; arrive and defederate are document acts (the
+// home operator's envelope + the player's arrival
+// envelope; the operator's own signed switch) verified
+// in federation.js; peers + standing are plain reads.
+
+async function travelStreamGate(request, env, expectedKind) {
+  let envelope;
+  try {
+    envelope = await request.json();
+  } catch {
+    return { error: json(400, { ok: false, code: 'invalid-json' }) };
+  }
+  const shape = checkNoterShape(envelope);
+  if (!shape.ok) return { error: json(400, { ok: false, code: shape.code }) };
+  const accountId = envelope.author;
+  const identity = await getIdentity(env.DB, accountId);
+  const idCheck = await verifyNoterIdentity(envelope, identity);
+  if (!idCheck.ok) return { error: json(idCheck.status, { ok: false, code: idCheck.code }) };
+  if (envelope.kind !== expectedKind) {
+    return { error: json(400, { ok: false, code: 'invalid-noter-envelope' }) };
+  }
+  const streamKey = `${accountId}:travel`;
+  const vv = checkVersionVector(envelope, streamKey, identity.travelCount + 1);
+  if (!vv.ok) return { error: json(vv.status, { ok: false, code: vv.code }) };
+  return { envelope, accountId, identity };
+}
+
+async function federationAttest(request, env) {
+  const gate = await travelStreamGate(request, env, 'travel-attest');
+  if (gate.error) return gate.error;
+  const nowMs = Date.now();
+  const nowS = Math.floor(nowMs / 1000);
+  const rate = await checkRateLimit(env.DB, gate.accountId, rateConfig(env), nowS);
+  if (rate.limited) return json(429, { ok: false, code: 'rate-limited' });
+  const result = await issueAttestation(
+    env.DB, env, operatorConfig(env), gate.accountId, gate.identity,
+    gate.envelope.content, nowMs,
+  );
+  await bumpTravelCount(env.DB, gate.accountId);
+  if (!result.ok) {
+    return json(result.status, {
+      ok: false, code: result.code, detail: result.detail || null,
+      travelCount: gate.identity.travelCount + 1,
+    });
+  }
+  return json(200, {
+    ok: true, attestation: result.attestation,
+    travelCount: gate.identity.travelCount + 1,
+  });
+}
+
+async function federationArrive(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json(400, { ok: false, code: 'invalid-json' });
+  }
+  const result = await honourArrival(
+    env.DB, env, operatorConfig(env), body, Date.now(),
+  );
+  if (!result.ok) return json(result.status, { ok: false, code: result.code, via: result.via || null });
+  return json(200, {
+    ok: true, already: result.already, arrival: result.arrival,
+    standing: result.standing, carried: result.carried,
+  });
+}
+
+async function federationDefederate(request, env) {
+  let envelope;
+  try {
+    envelope = await request.json();
+  } catch {
+    return json(400, { ok: false, code: 'invalid-json' });
+  }
+  const result = await defederate(env.DB, env, operatorConfig(env), envelope, Date.now());
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  return json(200, {
+    ok: true, peerBlock: result.peerBlock,
+    revokeCarried: result.revokeCarried, revoked: result.revoked,
+  });
+}
+
+async function federationPeers(url, env) {
+  const peers = await peersView(env.DB, operatorConfig(env));
+  return json(200, { ok: true, blockId: operatorConfig(env).blockId, peers });
+}
+
+async function federationStanding(url, env) {
+  const accountId = url.searchParams.get('account');
+  if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
+  const home = url.searchParams.get('home');
+  const standing = await standingFor(env.DB, accountId, home);
+  if (!standing) return json(404, { ok: false, code: 'no-arrival' });
+  return json(200, { ok: true, ...standing });
+}
+
+async function federationStream(url, env) {
+  const accountId = url.searchParams.get('account');
+  if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
+  const identity = await getIdentity(env.DB, accountId);
+  return json(200, {
+    ok: true, accountId,
+    travelCount: identity ? identity.travelCount : 0,
+  });
+}
+
 // WO-303: a gift is a signed act on the GIVER's store
 // stream (the receiver's ledger grows without their
 // stream moving — entitlement entries are not
@@ -1214,6 +1333,24 @@ export default {
       }
       if (request.method === 'GET' && url.pathname === '/v1/party') {
         return await partyRead(url, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/federation/attest') {
+        return await federationAttest(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/federation/arrive') {
+        return await federationArrive(request, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/federation/defederate') {
+        return await federationDefederate(request, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/federation/peers') {
+        return await federationPeers(url, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/federation/standing') {
+        return await federationStanding(url, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/federation/stream') {
+        return await federationStream(url, env);
       }
       if (request.method === 'GET' && url.pathname === '/v1/party/stream') {
         return await partyStream(url, env);

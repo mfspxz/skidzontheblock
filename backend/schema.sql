@@ -322,3 +322,75 @@ CREATE TABLE IF NOT EXISTS party_entrants (
   entered_at INTEGER NOT NULL,
   PRIMARY KEY (party_id, account_id)
 );
+
+-- WO-402 migration:
+--   ALTER TABLE identities ADD COLUMN travel_count INTEGER NOT NULL DEFAULT 0;
+
+-- WO-402: federation (spec 8.2/8.3) — travel documents
+-- and their landings. An attestation row is the home
+-- block's signed word about one player, stored whole
+-- (the envelope is the document; the row is its filing).
+-- An arrival row is a foreign attestation honoured
+-- here: the weighted standing the receiving block
+-- computed from ITS trust dial, and the locker as
+-- carried (the entitlement entries themselves live in
+-- the entitlements ledger under travel: refs).
+-- A defederation row is the operator's signed runtime
+-- switch (config can defederate too; either suffices) —
+-- appended, never deleted, like everything else here.
+CREATE TABLE IF NOT EXISTS federation_attestations (
+  attestation_id TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  dest_block TEXT NOT NULL,
+  envelope   TEXT NOT NULL,
+  issued_at  INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS federation_arrivals (
+  arrival_id     TEXT PRIMARY KEY,
+  attestation_id TEXT NOT NULL UNIQUE,
+  account_id     TEXT NOT NULL,
+  home_block     TEXT NOT NULL,
+  raw_rep        INTEGER NOT NULL,
+  weighted_rep   INTEGER NOT NULL,
+  weight         REAL NOT NULL,
+  locker         TEXT NOT NULL,
+  arrived_at     INTEGER NOT NULL,
+  created_at     INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS federation_arrivals_by_account
+  ON federation_arrivals (account_id, arrived_at);
+
+CREATE TABLE IF NOT EXISTS federation_defederations (
+  peer_block     TEXT PRIMARY KEY,
+  revoke_carried INTEGER NOT NULL,
+  envelope       TEXT NOT NULL,
+  created_at     INTEGER NOT NULL
+);
+
+-- WO-403: syndication (spec 8.2) — papers carried from a
+-- peer block into this block's boxes. The row stores the
+-- foreign paper's record as republished (its author's
+-- signed envelope intact) and this block's endorsement:
+-- an operator-signed Noter envelope naming the source
+-- block, the paper, its content hash, and the carrier.
+-- One carry per (source block, paper): republication is
+-- idempotent, and the endorsement on file is the one
+-- the box shows.
+CREATE TABLE IF NOT EXISTS press_carries (
+  carry_id     TEXT PRIMARY KEY,
+  source_block TEXT NOT NULL,
+  paper_id     TEXT NOT NULL,
+  author       TEXT NOT NULL,
+  zone         TEXT NOT NULL,
+  carried_by   TEXT NOT NULL,
+  record       TEXT NOT NULL,
+  endorsement  TEXT NOT NULL,
+  created_at   INTEGER NOT NULL,
+  UNIQUE (source_block, paper_id)
+);
+
+CREATE INDEX IF NOT EXISTS press_carries_by_zone ON press_carries (zone, created_at);

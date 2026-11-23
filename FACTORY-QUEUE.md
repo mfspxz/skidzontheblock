@@ -1815,6 +1815,23 @@ U-002 lands and the tree is worth mirroring.
     Both streams commit per chunk, boot-gated;
     the coordinator verifies each flip as it
     lands. DISPATCHED.
+  - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
+    PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
+    Block Party Mode: scheduled event nights
+    (doors 21:00, close 07:00), winner provable
+    from governor receipts alone (windowed fold +
+    third-party verify), close-on-read freezes the
+    standings; harness 42/42, live smoke 9/9.
+    WO-303: gifting shipped (both chains verified
+    before any write; custody nests in the ref;
+    harness 29/29, smoke 7/7) — trade WINDOWS stay
+    gated on the plan's O3 review, named, not
+    built. Coordinator-verified both suites.
+  - Wave 12 Lane B DISPATCHED: Phase 4 federation
+    (WO-401..403) — the plan's final phase.
+  - Wave 17 Lane C DISPATCHED: PARTY_DIALS door
+    wiring (gap → empty again) + the next package
+    units after U-040.
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

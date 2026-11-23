@@ -757,6 +757,30 @@ snapshot is regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v2.5 (Lane D, Wave 16, 2026-11-23): fresh
+census at commit 10370c6 — 115 committed receipts, every
+one accounted for: the 109 of the v2.4 census and six
+more. Lane D's MANUAL-CENSUS11 is embodied in these intro
+notes per the standing precedent. Folded in here:
+CREDITS-DOOR's G4 draft is transcribed as §THE DOOR and
+MERCH-DIALS' as §MERCH DIALS, both re-cut into Law of
+Root shape in this same pass (their drafts carry no Root
+markers), with fact preservation checked programmatically
+(receipts/MANUAL-CENSUS12-laneD.md); DOOR2, which drafted
+no section, rides as a marked consolidation addendum
+under §THE DOOR — the follow-through that wires the
+episodes registry the door fix named; BUNDLE-REFRESH4
+rides as the §BUNDLE addendum its draft directed,
+transcribed verbatim; REGRESSION-REFRESH2 is accounted
+in GAPS — a harness receipt of the WO-X03 class, its
+standing result recorded there. Lane B's WO-301 has
+still not landed as a receipt — it is named in GAPS as
+the tail again, not chased. The WO-108 snapshot is
+regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -798,7 +822,7 @@ Contents of Part V:
 37. §ADAPTER (GAP-FIXES, consolidation draft)
 38. §BUS (U-021, consolidation draft)
 39. §GOVERNOR ONLINE (WO-101, consolidation draft)
-40. §BUNDLE (WO-011-bundle, with the BUNDLE-REFRESH and BUNDLE-REFRESH2 addenda)
+40. §BUNDLE (WO-011-bundle, with the BUNDLE-REFRESH, BUNDLE-REFRESH2, BUNDLE-REFRESH3 and BUNDLE-REFRESH4 addenda)
 41. §ART PASS (WO-X06, consolidation draft)
 42. §SYNC (WO-102)
 43. §HAUNTING SERVICE (WO-103)
@@ -820,7 +844,9 @@ Contents of Part V:
 59. §THE REST OF THE BLOCK (ZONE-DERIVATION, consolidation draft)
 60. §THE CENSUS (POPULATION, consolidation draft)
 61. §THE BRIDGE FARE (WO-203)
-62. GAPS
+62. §THE DOOR (CREDITS-DOOR, with the DOOR2 follow-through addendum)
+63. §MERCH DIALS (MERCH-DIALS)
+64. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -2784,6 +2810,31 @@ lifeboat gets a hull number stamped from its own cargo
 manifest, checked crate by crate, so nobody ever tests
 last week's boat by mistake.
 
+*Addendum (bundle refresh v4,
+receipts/BUNDLE-REFRESH4-laneA.md, Lane A). Transcribed
+verbatim from that receipt's G4 draft in consolidation
+v2.5.*
+
+§BUNDLE (addendum). The offline bundle is current
+again, under a new hull number. How: dist/ is a byte
+copy of the whole client tree, hash-verified against
+it, stamped with a build id derived from its own
+inventory hash under a derivation stated byte-exact
+in the manifest; the bundle test now proves the
+post-population game from inside the bundle — the
+derived map deals its casts by the same row law as
+the corner, the store catalog audits clean, and
+Gastown's gate refuses and opens from bundle modules
+alone, with the network dead. Why: the playtest kit
+judges a stranger's session against the current game,
+and the game a stranger meets now includes the rest
+of the DTES — a bundle from before the population
+pass would judge a city that no longer exists. ELI25:
+the lifeboat got restocked with the whole city and a
+new hull number stamped from its own cargo manifest,
+so the next stranger tests this boat, not last
+month's.
+
 ## §ART PASS — one palette, everywhere
 
 *Source: receipts/WO-X06-laneA.md (WO-X06, Lane A).
@@ -3629,6 +3680,126 @@ He wants to see the receipt that says you already
 paid it, somewhere else, and receipts can be checked
 by anyone.
 
+## §THE DOOR — the posting had a hole in it
+
+*Source: receipts/CREDITS-DOOR-laneC.md (CREDITS-DOOR,
+Lane C). The receipt's G4 draft is transcribed and
+re-cut into Law of Root shape in consolidation v2.5,
+on the v2.0–v2.2 precedent (drafts carrying no Root
+markers are re-cut at fold-in); fact preservation is
+checked programmatically
+(receipts/MANUAL-CENSUS12-laneD.md).*
+
+**How.** The RAG office door (credits.js) posts the
+block's dials, sealed, and re-posts within the hour
+when any dial turns. The door now aggregates every
+registry the audits could find: the thirteen the
+WO-X01/DIALS2 audits found unreachable through
+DIAL_REGISTRIES are wired in under the exact keys
+the dial sheet proposed — the day cycle, the sync
+layer, the press, the walls, the NPC casts (spawn,
+routines, weather), the zone status feed, the map
+renderer and the store. The door imports each
+registry from the module that owns it and holds the
+object itself, not a copy — proven by object
+identity in the test — so the snapshot seals what
+the systems actually run on, all thirteen alongside
+the rest (the door stands at 35 keys: 34 static
+plus the live `systems` getter; credits_test
+55/55). A fourteenth registry (episodes) was
+caught by the checker the same way the earlier ones
+were — named in the receipt, wired when its module
+lands (the follow-through addendum below).
+
+**Why.** For a stretch the posting had a hole in
+it: thirteen systems kept their dials in registries
+the door never aggregated, so the sealed snapshot a
+reader verified was complete-looking and wasn't.
+The fix is aggregation, not origination — the door
+holds the registries themselves, imported from the
+modules that own them, so what the snapshot seals
+is what the systems actually run on, and a reader
+verifying the posting is verifying the game's real
+settings, not a partial copy of them.
+
+**ELI25.** The office door is the corkboard where
+every system's settings are pinned under a seal, so
+anyone can check the settings and tell if a pin
+moved. Thirteen systems had theirs pinned in their
+own drawers instead — the board looked complete and
+wasn't. Now the drawers empty onto the board, and
+the board holds the originals, not photocopies. The
+door's rule stands: if a module grows a registry,
+it joins the door, and the reconciliation test is
+the bell that rings when one hasn't.
+
+*Addendum (door follow-through,
+receipts/DOOR2-laneC.md, Lane C). Marked
+consolidation addendum written by Lane D in v2.5 —
+the receipt drafted no section of its own.*
+
+**How.** The fourteenth registry has landed:
+episodes.js committed with WO-203, and the door
+wires EPISODE_DIALS under the key the Wave 14
+receipt proposed, `episodes` — the door stands at
+37 keys (36 static plus the live `systems` getter),
+identity-proven, the snapshot sealing the episodes
+registry alongside the rest (credits_test 59/59).
+The door's missing list is now exactly one name:
+ZONE_DIALS, in Lane B's client/js/systems/
+zone-net.js — uncommitted WO-301 work at this
+writing, so named, not wired, per the same
+precedent that held episodes back a wave. The
+proposed door key stands ready for its commit:
+`zoneNet`.
+
+## §MERCH DIALS — a stall's manners are numbers
+
+*Source: receipts/MERCH-DIALS-laneC.md (MERCH-DIALS,
+Lane C). The receipt's G4 draft is transcribed and
+re-cut into Law of Root shape in consolidation v2.5,
+on the v2.0–v2.2 precedent; fact preservation is
+checked programmatically
+(receipts/MANUAL-CENSUS12-laneD.md).*
+
+**How.** Six of the merch block's tuning numbers
+now live in a registry on the module, MERCH_DIALS,
+at the values the game shipped with:
+interactRangePx 72 (how close you must stand to
+trade), sidewalkOffsetPx 16 (how far off the road
+edge a stall sets up), maxSalesRecords 120 (how
+many sales the sealed book remembers before its
+window slides), phaseStep 0.73, bobRatePerSec 2 and
+browseNotifySec 2.5 (the small render numbers that
+stagger and bob the stalls' labels). They were
+named constants at the head of v1-merch.js and
+literals in its draw; the module now reads a
+working copy in its own MERCH_ZONE_DIALS pattern
+(hosts override through Merch.setMerchDials), and
+the registry is registered at the credits door
+under the key `merch`, proven by object identity
+(credits_test 57/57).
+
+**Why.** Numbers belong in dials (G3): they were
+named constants at the head of the file and
+literals in the draw — visible, but outside the
+registry system, so the door couldn't post them
+and a host couldn't turn them. The relocation
+changes who can see and turn them, not what they
+do: the move is proven a non-move by the merch,
+pricing, and economy suites passing unedited
+(merch_zones 48/48, blanket_pricing 37/37,
+economy_core 65/65).
+
+**ELI25.** A stall's manners are numbers, and
+numbers belong in dials. Six of the stall's were
+written on the stall itself — readable, but not
+turnable without repainting. They sit on the board
+now, at the same settings they always had. What
+stayed behind is the picture itself — the sprite
+geometry is art, not tuning — and the seal's hash
+constants, which are the algorithm, not a setting.
+
 ## GAPS
 
 Committed receipts whose units drafted no G4 manual section.
@@ -3892,36 +4063,70 @@ above.)
   landed as a receipt: the coordinator's integration
   pass (in flight, no receipt at this census). It is
   carried into the new tail below.
-- **Committed after the v2.4 census** — the v2.4
-  census was taken at commit 533635a: 109 committed
-  receipts, all accounted for. Landed after the census
-  point, in Lane D's own Wave 15 Unit 1:
-  REGRESSION-REFRESH2 (the replay-regression manifest
-  refresh) — a test-harness receipt of the WO-X03
-  class, accounted here without a section per the
-  REGRESSION-REFRESH precedent; its documentation is
-  the receipt and the harness header in
-  tools/replay_regression.mjs. Its standing result is
-  recorded here so the gate's state is on the book:
-  the manifest now enumerates all 68 suites under
-  tools/ (the population pair and Lane A's two
-  integration acceptances listed; the guard passes),
+- **Committed after the v2.4 census** — CLOSED in
+  consolidation v2.5 (Lane D, Wave 16). The v2.4 census
+  was taken at commit 533635a: 109 committed receipts,
+  all accounted for. MANUAL-CENSUS11 joined the embodied
+  consolidation receipts. Everything this entry named
+  has landed and is folded in: Lane C's Wave 14 pair
+  (CREDITS-DOOR as §THE DOOR and MERCH-DIALS as
+  §MERCH DIALS — both transcribed from their G4 drafts
+  and re-cut into Law of Root shape in this pass, fact
+  preservation checked programmatically,
+  receipts/MANUAL-CENSUS12-laneD.md) and Lane D's own
+  Wave 15 Unit 1 (REGRESSION-REFRESH2, accounted in
+  this entry without a section: a test-harness receipt
+  of the WO-X03 class, per the REGRESSION-REFRESH
+  precedent; its documentation is the receipt and the
+  harness header in tools/replay_regression.mjs. Its
+  standing result stands here so the gate's state is
+  on the book: the manifest enumerates all 68 suites
+  under tools/ — the population pair and Lane A's two
+  integration acceptances listed, the guard passing —
   and the full gate stands at 65/68 suites green,
-  3,445/3,456 checks — the reds are entities_update
+  3,445/3,456 checks; the reds are entities_update
   (10/12) and stale_traffic (7/10), both red by design
   until the integration pass lands its wiring, and
-  dial_sheet (108/114), not by design: the dial sheet
-  and the credits door lag two landed registries
-  (EPISODE_DIALS, ZONE_DIALS), named in the receipt
-  for their owning lanes. Also landed after the
-  census point, awaiting the next census: Lane C's
-  Wave 14 pair (CREDITS-DOOR, MERCH-DIALS — the door
-  fix itself among them). In flight at this writing,
-  receipts not yet committed: Lane B's WO-301 (the
-  Phase 3 opener — its code stands uncommitted in the
-  tree) and the coordinator's integration pass.
-  Whatever else lands after this census is named here
-  so the tail stays honest.
+  dial_sheet (108/114), not by design — the dial sheet
+  and the credits door lagged two landed registries
+  (EPISODE_DIALS, ZONE_DIALS); the door half has since
+  closed (§THE DOOR's follow-through addendum), the
+  sheet half is Lane A's reconciliation, in flight).
+  Landed beside them and folded in the same pass:
+  Lane C's Wave 15 Unit 1 (DOOR2, as the marked
+  consolidation addendum under §THE DOOR — the receipt
+  drafted no section) and Lane A's Wave 17 Unit 1
+  (BUNDLE-REFRESH4, as the §BUNDLE addendum its draft
+  directed, transcribed verbatim). One item this entry
+  named has still NOT landed as a receipt: Lane B's
+  WO-301 — its code stands uncommitted in the tree
+  still. It is carried into the new tail below.
+- **Committed after the v2.5 census** — the v2.5
+  census was taken at commit 10370c6: 115 committed
+  receipts, all accounted for. Named here so the tail
+  stays honest: Lane B's WO-301 (the Phase 3 opener —
+  its code and tests stand uncommitted in the tree:
+  backend/src/zone.js, client/js/systems/zone-net.js,
+  tools/wo301_zone_test.mjs and
+  tools/wo301_live_smoke.mjs untracked, backend/src/
+  worker.js and backend/wrangler.toml modified; no
+  receipt yet — when its module commits, ZONE_DIALS
+  joins the credits door as `zoneNet`, per §THE
+  DOOR's addendum); Lane C's Wave 15 Unit 2 (U-039,
+  the street-tax application — in flight, its
+  working-tree changes in client/data/merch-block.json
+  and client/js/v1-economy.js, no receipt yet); Lane
+  A's Wave 17 Unit 2 (the dial-sheet reconciliation
+  the door receipts route to Lane A — not landed at
+  this census); the coordinator's integration pass
+  (in flight, no receipt at this census); and Lane
+  D's own Wave 16 Unit 2 (EXIT-SHEET-REVERIFY — a docs
+  deliverable whose documentation is the re-verified
+  sheet itself, docs/PHASE0-EXIT-STATUS.md, and its
+  receipt, per the PHASE0-EXIT precedent; it lands
+  after this census by construction). Whatever else
+  lands after this census is named here so the tail
+  stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -4041,12 +4246,22 @@ above.)
   (receipts/MANUAL-CENSUS11-laneD.md). The PERF5
   addendum added in v2.4 rides inside a section
   already in the shape. The standing exception list
-  is §DIALS by design, alone.)
-- **Uncommitted receipts** — none at v2.4 either: no
+  is §DIALS by design, alone.) (v2.5 rider: the two
+  sections folded in v2.5 stand in the shape —
+  §THE DOOR and §MERCH DIALS, whose source drafts
+  carried no Root markers, are re-cut at fold-in on
+  the v2.0–v2.2 precedent, fact preservation checked
+  programmatically (receipts/MANUAL-CENSUS12-
+  laneD.md); the DOOR2 follow-through addendum and
+  the BUNDLE-REFRESH4 addendum added in v2.5 ride
+  inside sections already in the shape. The standing
+  exception list is §DIALS by design, alone.)
+- **Uncommitted receipts** — none at v2.5 either: no
   receipt files sit uncommitted in the working tree.
-  The in-flight wave named in the tail entry has
+  The in-flight waves named in the tail entry have
   uncommitted code and tests in the tree (Lane B's
-  WO-301) but has not written its receipt yet.
+  WO-301; Lane C's Wave 15 Unit 2) but have not
+  written their receipts yet.
   (At v1 this entry named
   receipts/GAP-FIXES-laneB.md; it has since been committed
   and its section is §ADAPTER above.)

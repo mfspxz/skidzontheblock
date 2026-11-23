@@ -252,12 +252,16 @@ console.log('\nsuite manifest');
 // lands) and zone_derivation + population (Lane C, Wave 13)
 // listed, 68 suites; and in REGRESSION-REFRESH3 (Lane D,
 // Wave 17): street_tax (Lane C, Wave 15) + vendor_train
-// (Lane C, Wave 16) listed, 71 suites. The manifest tracks
-// COMMITTED suites: Lane B's wo302_party_test.mjs stands
-// on disk uncommitted (WO-302 in flight) and is
-// deliberately NOT listed until it commits — the guard
-// naming it in a working tree that carries it is the
-// guard working as designed. The
+// (Lane C, Wave 16) listed, 71 suites; and in
+// REGRESSION-REFRESH4 (Lane D, Wave 18): locker_dug
+// (Lane C, U-040), wo302_party (Lane B, WO-302) and
+// wo303_gift (Lane B, WO-303) listed, 74 suites — the
+// WO-302/303 suites listed now that their units have
+// committed, per the Refresh 3 rule. The manifest tracks
+// COMMITTED suites: a suite standing on disk
+// uncommitted is deliberately NOT listed until it
+// commits — the guard naming it in a working tree that
+// carries it is the guard working as designed. The
 // guard below derives the on-disk set and fails loudly on
 // any drift, in either direction.
 const SUITES = [
@@ -286,6 +290,7 @@ const SUITES = [
   'gap_fixes_test.mjs',
   'hauntings_curated_test.mjs',
   'jobs_test.mjs',
+  'locker_dug_test.mjs',
   'manuals_test.mjs',
   'map_render_test.mjs',
   'merch_zones_test.mjs',
@@ -327,6 +332,8 @@ const SUITES = [
   'wo202_cosmetics_test.mjs',
   'wo203_episodes_test.mjs',
   'wo301_zone_test.mjs',
+  'wo302_party_test.mjs',
+  'wo303_gift_test.mjs',
   'wo_x04_a11y_test.mjs',
   'zone_derivation_test.mjs',
   'zone_encounters_test.mjs',

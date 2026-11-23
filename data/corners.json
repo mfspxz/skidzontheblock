@@ -1,0 +1,161 @@
+{
+ "meta": {
+  "alley_east_edge_px": 7626,
+  "intersection_px": [
+   7180,
+   2811
+  ],
+  "scale_px_per_m": 8
+ },
+ "zones": [
+  {
+   "poly": [
+    [
+     7180,
+     2915
+    ],
+    [
+     7626,
+     2915
+    ],
+    [
+     7626,
+     3043
+    ],
+    [
+     7180,
+     3043
+    ]
+   ],
+   "rules": [
+    "vendors lay out cardboard/bag/blanket merch setups, purchasable",
+    "dense hanging-out population at all hours"
+   ],
+   "zone": "merch_block_south"
+  },
+  {
+   "poly": [
+    [
+     7268,
+     2811
+    ],
+    [
+     7396,
+     2811
+    ],
+    [
+     7396,
+     3653
+    ],
+    [
+     7268,
+     3653
+    ]
+   ],
+   "rules": [
+    "merch setups continue down the east side of Main to Pender"
+   ],
+   "zone": "merch_block_main_east"
+  },
+  {
+   "poly": [
+    [
+     7180,
+     2579
+    ],
+    [
+     7626,
+     2579
+    ],
+    [
+     7626,
+     2707
+    ],
+    [
+     7180,
+     2707
+    ]
+   ],
+   "rules": [
+    "Indigenous smoke vendors",
+    "no generic hangout crowd"
+   ],
+   "zone": "native_block"
+  },
+  {
+   "poly": [
+    [
+     6700,
+     2915
+    ],
+    [
+     7180,
+     2915
+    ],
+    [
+     7180,
+     2979
+    ],
+    [
+     6700,
+     2979
+    ]
+   ],
+   "rules": [
+    "benches, very busy always",
+    "dealer concentration"
+   ],
+   "zone": "benches_south"
+  },
+  {
+   "poly": [
+    [
+     6372,
+     2915
+    ],
+    [
+     7092,
+     2915
+    ],
+    [
+     7092,
+     3653
+    ],
+    [
+     6372,
+     3653
+    ]
+   ],
+   "rules": [
+    "Carnegie Community Centre quadrant",
+    "steady community population"
+   ],
+   "zone": "carnegie_sw"
+  },
+  {
+   "poly": [
+    [
+     6372,
+     2579
+    ],
+    [
+     7092,
+     2579
+    ],
+    [
+     7092,
+     2707
+    ],
+    [
+     6372,
+     2707
+    ]
+   ],
+   "rules": [
+    "no hanging-out crowd",
+    "smoke vendors + the big pharmacy"
+   ],
+   "zone": "nw_corner"
+  }
+ ]
+}

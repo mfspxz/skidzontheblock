@@ -43,6 +43,12 @@ QUEUED / RUNNING / BLOCKED(missing input named) / DONE(receipt)
   Merch block, Native Block, Carnegie SW, NW pharmacy corner,
   alleys — as data overlays on the compiled world.
   Deps: U-003.
+  Status: DONE 2026-11-22 — tools/build_corners.py →
+  data/corners.json, 6 zones, all anchors found in the
+  compiled world: Main x Hastings at px (7180,2811); the
+  merch block's alley 56 m east of Main (Gore at 158 m);
+  Carnegie POI asserted inside the SW zone; NW pharmacy =
+  Owl Drugs, 26 m from the corner.
 
 - U-005 SRO + NIGHTLIFE IMPORT
   Funky Winker Beans, Metropole, The Local, Lamplighter,

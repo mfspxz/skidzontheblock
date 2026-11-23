@@ -333,3 +333,28 @@ U-002 lands and the tree is worth mirroring.
   - Lane C Wave 4 DISPATCHED: TIP FIX (jobs.js) → U-015
     diegetic exchange (NPC token budgets + scripted
     fallback, new client/js/npc-exchange.js).
+  - WO-004 WIRING DONE 2026-11-23 (Lane B) —
+    v1-entities.js: inline weather object + private fetch
+    DELETED; weather.js client + vancouverNow() clock now
+    drive it (mode verbatim from survivalEffects; baseline
+    rush windows deliberately preserved over weather.js's
+    own rush flag, flagged in receipt).
+    tools/wo004_wiring_test.mjs 8/8 (fetch forced to fail
+    → labelled OFFLINE MODEL). Commit 8ca69dd.
+  - WO-011 READINESS DONE 2026-11-23 (Lane B) — offline
+    audit of all client/js: exactly TWO external URLs
+    (Open-Meteo via weather.js, repeater via transit.js),
+    both with labelled fallbacks; no WebSocket/XHR/
+    sendBeacon anywhere; everything else same-origin with
+    labelled degradations. Verdict: the client degrades
+    honestly with networking disabled. Plus
+    systems/save.js: version-stamped save envelope,
+    legacy v0 saves migrate forward, corrupt/future
+    saves refused not guessed; a real unversioned account
+    save migrates with locker deep-equal.
+    tools/wo011_save_test.mjs 9/9. Commit c71490d.
+  - Coordinator owner-verified 2026-11-23: wiring 8/8,
+    save 9/9, boot OK.
+  - Lane B Wave 3 DISPATCHED: WO-X02 playtest protocol +
+    local-only telemetry shape → WO-011 full-life
+    acceptance harness (the Phase 0 exit gate in code).

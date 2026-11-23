@@ -1,19 +1,35 @@
-// Sleep — sleep spots, placements, scripted diggers, hazard
-// events, and the night simulation. WO-009 (spec §3.6), the full
-// unit: WO-010 built only the dig primitive (digSleeper in
-// stain.js); this module is everything around it.
+// Sleep — sleep spots, placements, the dealt night, digger
+// movement, detection, and the night simulation. WO-009
+// (spec §3.6) + CHANCE DOCTRINE (docs/CHANCE-DOCTRINE.md,
+// 2026-11-23): chance is INPUT, never OUTPUT.
+//
+// THE OLD MODEL IS DELETED: no digChanceByTier, no
+// prowlChancePerHour, no hazardChancePerHour, no flat find roll
+// anywhere. A night is DEALT before the player commits — the
+// digger roster, their routes and active windows, the weather,
+// the sweep — drawn from finite seeded bags without replacement
+// and exposed whole as scoutable street knowledge (dealNight).
+// Resolution is then simulated, deterministically: diggers move
+// along real routes inside real windows; detection accumulates
+// only while a digger is actually near and searching, at a rate
+// set by the sleeper's PHYSICAL exposure — concealment, light,
+// noise, and the barrier time-cost the digger must spend at the
+// spot before searching even counts. A dig fires through
+// digSleeper (stain.js) only when accumulated detection crosses
+// the threshold inside the digger's window. Same dealt night +
+// same spot = same outcome, provable by replaying the seed.
+// Every dig in the report names its cause: digger, route, hour,
+// exposure total.
 //
 // THE RULES (spec §3.6): a character must sleep. Log off — or
 // collapse from exhaustion — and the character sleeps WHERE THEY
 // LIE, or at their chosen sleep spot if one is set. The body
 // stays in the world, visible, for the duration. Sleepers can be
 // DUG for 10–90% of cash on hand (digSleeper, stain.js), never
-// of locker contents, never of rep. Sleep spot quality is the
-// defence stat. A character who sleeps un-dug banks the night's
-// surviving cash toward status (§3.2 consumes the report).
-//
-// Local/offline half: the night is a deterministic simulation
-// over injected rng; Phase 1 serves the same shapes live.
+// of locker contents, never of rep. Spot quality is physics,
+// never a percentage. A character who sleeps un-dug banks the
+// night's surviving cash toward status (§3.2 consumes the
+// report).
 //
 // Dials live in SLEEP_DIALS (G3: config, not constants).
 
@@ -22,32 +38,264 @@ import { defaultStorage } from './replay.js';
 
 export const SLEEP_DIALS = {
   nightHours: 8,           // hourly ticks per night, 22:00 → 06:00
-  // §3.6 ladder, worst → best. Find chance per prowl, by tier.
-  digChanceByTier: {
-    street: 0.80, doorway: 0.60, squat: 0.42,
-    shelter: 0.24, couch: 0.12, lockup: 0.04,
+  ticksPerHour: 6,         // simulation resolution: 10-minute ticks
+  maxDigsPerNight: 2,      // the block is cruel, not infinite
+  // Detection algebra (doctrine rule 2): exposure × time ×
+  // perception, accumulated and capped at the threshold.
+  detectionPerHour: 3.4,   // base rate at visibility 1, perception 1
+  detectionThreshold: 1.0, // accumulated exposure that becomes a dig
+  // The dealt night (doctrine rules 1 + 3): finite bags, drawn
+  // without replacement. Composition is public knowledge.
+  rosterDraws: 3,          // cards drawn from the roster bag
+  rosterBlankCards: 2,     // 'empty street' cards in the roster bag
+  weatherBag: [            // the 7-card weather bag
+    { id: 'clear', count: 3 }, { id: 'rain', count: 2 },
+    { id: 'wind', count: 1 }, { id: 'storm', count: 1 },
+  ],
+  sweepBag: [              // the 4-card sweep bag
+    { id: 'sweep', count: 1 }, { id: 'none', count: 3 },
+  ],
+  sweepSpeedPxPerHour: 420, // the sweep crew moves fast and lit
+  sweepRadiusPx: 110,
+  sweepDetectionPerHour: 3.2,
+  roughTiers: ['street', 'doorway'], // the sweep only moves on rough sleepers
+  // §3.6 ladder as PHYSICS, worst → best tier. concealment and
+  // noise are 0..1 properties of the spot; light is 0..1;
+  // barrierMin is the time a digger must spend at the spot
+  // before any detection counts — a digger whose barrier budget
+  // is smaller walks on, deterministically.
+  spotPhysics: {
+    street: { concealment: 0.05, light: 0.90, noise: 0.70, barrierMin: 0 },
+    doorway: { concealment: 0.30, light: 0.70, noise: 0.60, barrierMin: 3 },
+    squat: { concealment: 0.55, light: 0.40, noise: 0.50, barrierMin: 8 },
+    shelter: { concealment: 0.70, light: 0.50, noise: 0.40, barrierMin: 20 },
+    couch: { concealment: 0.80, light: 0.30, noise: 0.35, barrierMin: 35 },
+    lockup: { concealment: 0.85, light: 0.25, noise: 0.30, barrierMin: 45 },
   },
-  prowlChancePerHour: 0.55,  // a digger is out this hour
-  hazardChancePerHour: 0.10, // a hazard event lands this hour
-  maxDigsPerNight: 2,        // the block is cruel, not infinite
-  sweepFindBonus: 0.25,      // 'sweep' vs rough tiers (street/doorway)
-  roughTiers: ['street', 'doorway'],
 };
 
 // §3.6 quality ladder, worst → best. Rank is the defence order:
 // open street < doorway < squat < shelter bed < couch (faction
-// favour) < locker room / trike cab.
+// favour) < locker room / trike cab. The ladder is now carried
+// by spotPhysics above — better spots are physically harder to
+// search, not luckier.
 export const SPOT_TIERS = ['street', 'doorway', 'squat', 'shelter', 'couch', 'lockup'];
 
 export function tierRank(tier) { return SPOT_TIERS.indexOf(tier); }
 
+// Physical exposure of a spot under dealt weather. The composed
+// visibility the detection rate is built from — a true number,
+// shown as-is (doctrine rule 4).
+export function spotVisibility(physics, weather = NIGHT_WEATHER.clear) {
+  const noise = Math.min(1, physics.noise * (weather ? weather.noiseMult : 1));
+  return (1 - physics.concealment)
+    * (0.35 + 0.65 * physics.light)
+    * (0.4 + 0.6 * noise);
+}
+
+export function physicsForTier(tier, dials = SLEEP_DIALS) {
+  return dials.spotPhysics[tier] || dials.spotPhysics.street;
+}
+
+// --- seeded rng + bags (doctrine rule 3) --------------------------------
+// Deterministic PRNG (mulberry32) so a dealt night replays
+// exactly from its seed. Bags are finite arrays of cards,
+// shuffled once, drawn without replacement — no streaks the
+// composition didn't deal.
+
+export function createSeededRng(seed) {
+  let a = (typeof seed === 'string' ? seedHash(seed) : (seed >>> 0)) || 0x9e3779b9;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function seedHash(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i += 1) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+
+function buildBag(entries) {
+  const bag = [];
+  for (const e of entries) for (let i = 0; i < e.count; i += 1) bag.push(e.value);
+  return bag;
+}
+
+function shuffled(bag, rng) {
+  const b = bag.slice();
+  for (let i = b.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+// --- routes ---------------------------------------------------------------
+// Digger routes are real paths through the twin. A digger starts
+// at the route's first waypoint when their window opens and
+// ping-pongs the path at their speed while the window lasts
+// (travel pauses while they are engaged at a spot).
+
+export const ROUTES = [
+  { id: 'route-hastings', label: 'Hastings crawl', waypoints: [[0, 40], [1000, 40]] },
+  { id: 'route-alleys', label: 'Alley loop', waypoints: [[80, 80], [920, 80], [920, 920], [80, 920], [80, 80]] },
+  { id: 'route-pender', label: 'Pender drift', waypoints: [[1000, 300], [0, 300]] },
+];
+
+export function routeById(id) { return ROUTES.find((r) => r.id === id) || null; }
+
+function routeLength(route) {
+  let L = 0;
+  for (let i = 1; i < route.waypoints.length; i += 1) {
+    L += Math.hypot(
+      route.waypoints[i][0] - route.waypoints[i - 1][0],
+      route.waypoints[i][1] - route.waypoints[i - 1][1],
+    );
+  }
+  return L;
+}
+
+// Position at a travelled distance, ping-ponging at the ends.
+export function routePosition(route, distPx) {
+  const L = routeLength(route);
+  if (L === 0) return { x: route.waypoints[0][0], y: route.waypoints[0][1] };
+  let d = distPx % (2 * L);
+  if (d < 0) d += 2 * L;
+  if (d > L) d = 2 * L - d;
+  for (let i = 1; i < route.waypoints.length; i += 1) {
+    const [x0, y0] = route.waypoints[i - 1];
+    const [x1, y1] = route.waypoints[i];
+    const seg = Math.hypot(x1 - x0, y1 - y0);
+    if (d <= seg) {
+      const t = seg === 0 ? 0 : d / seg;
+      return { x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t };
+    }
+    d -= seg;
+  }
+  const last = route.waypoints[route.waypoints.length - 1];
+  return { x: last[0], y: last[1] };
+}
+
+// --- digger archetypes ------------------------------------------------------
+// Named SP diggers. `hours` is the span their dealt window is
+// trimmed from. perception scales the detection rate;
+// barrierBudgetMin is the most barrier time they will spend at
+// a spot before walking on (the old 'nerve', as a time rule);
+// searchRadiusPx is how near their route must pass.
+
+export const DIGGERS = [
+  { id: 'digger-shovel', name: 'Shovel', hours: [0, 7], perception: 1.3, barrierBudgetMin: 120, searchRadiusPx: 95, speedPxPerHour: 230 },
+  { id: 'digger-marla', name: 'Marla', hours: [2, 6], perception: 1.15, barrierBudgetMin: 45, searchRadiusPx: 85, speedPxPerHour: 260 },
+  { id: 'digger-kidgloves', name: 'Kid Gloves', hours: [0, 3], perception: 0.85, barrierBudgetMin: 10, searchRadiusPx: 80, speedPxPerHour: 240 },
+];
+
+// Window trim cards: drawn one per rostered digger, without
+// replacement, and applied to the digger's span.
+export const WINDOW_TRIMS = [
+  { start: 0, end: 0 }, { start: 1, end: 0 }, { start: 0, end: 1 },
+  { start: 1, end: 1 }, { start: 2, end: 0 }, { start: 0, end: 2 },
+];
+
+// --- dealt weather ------------------------------------------------------------
+
+export const NIGHT_WEATHER = {
+  clear: { id: 'clear', label: 'Clear night', perceptionMult: 1.0, noiseMult: 1.0 },
+  rain: { id: 'rain', label: 'Rain off the harbour', perceptionMult: 0.85, noiseMult: 1.3 },
+  wind: { id: 'wind', label: 'Wind down the alleys', perceptionMult: 1.0, noiseMult: 0.6 },
+  storm: { id: 'storm', label: 'Storm front', perceptionMult: 0.7, noiseMult: 1.4 },
+};
+
+// --- the dealt night ------------------------------------------------------------
+// dealNight(seed) is the WHOLE situation, dealt before anyone
+// sleeps: roster (who is out), routes (where they walk), windows
+// (when), weather, and the sweep. It is scoutable street
+// knowledge — the caller shows it BEFORE a spot is chosen, and
+// the player prices the night from it. Pure in the seed.
+
+export function dealNight(seed = 0, dials = SLEEP_DIALS) {
+  const rng = createSeededRng(seed);
+
+  // Weather: one card from the 7-card bag.
+  const weatherBag = shuffled(buildBag(dials.weatherBag.map((e) => ({ value: e.id, count: e.count }))), rng);
+  const weather = NIGHT_WEATHER[weatherBag.pop()] || NIGHT_WEATHER.clear;
+
+  // Roster: rosterDraws cards from a bag of one card per digger
+  // plus blank 'empty street' cards. Drawn diggers are out.
+  const rosterBag = shuffled(buildBag([
+    ...DIGGERS.map((d) => ({ value: d.id, count: 1 })),
+    { value: null, count: dials.rosterBlankCards },
+  ]), rng);
+  const drawn = [];
+  for (let i = 0; i < dials.rosterDraws && rosterBag.length; i += 1) {
+    const card = rosterBag.pop();
+    if (card) drawn.push(card);
+  }
+
+  // Routes: one card per route, drawn without replacement.
+  let routeBag = shuffled(ROUTES.map((r) => r.id), rng);
+  // Windows: one trim card per digger, without replacement.
+  let trimBag = shuffled(WINDOW_TRIMS.map((_, i) => i), rng);
+
+  const roster = drawn.map((diggerId) => {
+    const d = DIGGERS.find((x) => x.id === diggerId);
+    if (!routeBag.length) routeBag = shuffled(ROUTES.map((r) => r.id), rng);
+    if (!trimBag.length) trimBag = shuffled(WINDOW_TRIMS.map((_, i) => i), rng);
+    const routeId = routeBag.pop();
+    const trim = WINDOW_TRIMS[trimBag.pop()];
+    let windowStart = d.hours[0] + trim.start;
+    let windowEnd = d.hours[1] - trim.end;
+    if (windowStart > windowEnd) { windowStart = d.hours[0]; windowEnd = d.hours[1]; }
+    return {
+      diggerId: d.id, name: d.name, routeId,
+      windowStart, windowEnd,
+      perception: d.perception, barrierBudgetMin: d.barrierBudgetMin,
+      searchRadiusPx: d.searchRadiusPx, speedPxPerHour: d.speedPxPerHour,
+    };
+  });
+
+  // Sweep: one card from the 4-card bag; if dealt, a route and
+  // an hour are drawn from their own bags.
+  const sweepBag = shuffled(buildBag(dials.sweepBag.map((e) => ({ value: e.id, count: e.count }))), rng);
+  let sweep = null;
+  if (sweepBag.pop() === 'sweep') {
+    const sRouteBag = shuffled(ROUTES.map((r) => r.id), rng);
+    const sHourBag = shuffled([1, 2, 3, 4, 5], rng);
+    sweep = { routeId: sRouteBag.pop(), hour: sHourBag.pop() };
+  }
+
+  return {
+    seed,
+    weather,
+    roster,
+    sweep,
+    // The bags' composition is public: the player knows the deck
+    // the night was dealt from, not just the hand.
+    bag: {
+      rosterCards: DIGGERS.length + dials.rosterBlankCards,
+      rosterDraws: dials.rosterDraws,
+      weatherCards: dials.weatherBag.reduce((s, e) => s + e.count, 0),
+      sweepCards: dials.sweepBag.reduce((s, e) => s + e.count, 0),
+    },
+  };
+}
+
 // --- sleep spots -------------------------------------------------------
 // A spot is a world entity: a doorway, a squat, a shelter bed.
 // Spots are content (zones place them); the store is a registry.
+// A spot may override its tier's physics (a couch behind a
+// locked door is not every couch).
 
-export function createSpot({ id, zone, x = 0, y = 0, tier, label = '' }) {
+export function createSpot({ id, zone, x = 0, y = 0, tier, label = '', physics = null }) {
   if (!SPOT_TIERS.includes(tier)) throw new Error(`unknown sleep tier: ${tier}`);
-  return { id, zone, x, y, tier, label };
+  return { id, zone, x, y, tier, label, physics };
 }
 
 export function createSpotRegistry(spots = []) {
@@ -82,12 +330,14 @@ export function placementFor(character, registry) {
       return {
         kind: 'spot', spotId: spot.id, tier: spot.tier,
         zone: spot.zone, x: spot.x, y: spot.y,
+        physics: spot.physics || null,
       };
     }
   }
   return {
     kind: 'in-place', spotId: null, tier: 'street',
     zone: character.zone || 'core', x: character.x || 0, y: character.y || 0,
+    physics: null,
   };
 }
 
@@ -142,89 +392,140 @@ export function beginSleep({ character, placement, at = 0 }) {
   };
 }
 
-// --- scripted diggers ------------------------------------------------------
-// SP diggers are named archetypes with a script: active hours
-// (night ticks 0–7 = 22:00–06:00), a find bonus, and nerve — the
-// best-defended tier they will risk. A digger who lacks the nerve
-// for a sleeper's spot walks on.
-
-export const DIGGERS = [
-  { id: 'digger-shovel', name: 'Shovel', hours: [0, 7], findBonus: 0.05, nerve: 5 },
-  { id: 'digger-marla', name: 'Marla', hours: [2, 6], findBonus: 0.10, nerve: 3 },
-  { id: 'digger-kidgloves', name: 'Kid Gloves', hours: [0, 3], findBonus: 0.0, nerve: 1 },
-];
-
-// --- hazard events -----------------------------------------------------------
-// The night presses in (§3.5): sweeps move on rough sleepers,
-// rain fronts soak the street tier, a rival prowl doubles the
-// hour's danger. Events are data; the sim applies them.
-
-export const HAZARD_EVENTS = [
-  { id: 'sweep', label: 'City sweep on the block' },
-  { id: 'rainfront', label: 'Rain front rolls in off the harbour' },
-  { id: 'rival-prowl', label: 'A rival crew works the same street' },
-];
-
 // --- the night -----------------------------------------------------------------
-// One simulated night over hourly ticks. Every dig goes through
-// digSleeper (stain.js): 10–90% of cash on hand, dream stain on
-// the owner, locker structurally unreachable, rep never read.
+// One simulated night over 10-minute ticks, resolved against a
+// dealt night. Deterministic: the only rng consumed is the dig
+// fraction inside digSleeper (what a dig DOES, per the doctrine
+// — unchanged), and by default even that stream is seeded from
+// the night's seed, so a whole night replays from the seed.
 
 export function simulateNight({
-  account, character, placement, rng = Math.random, at = 0,
-  replayRefFor = null, dials = SLEEP_DIALS,
+  account, character, placement, night = null, seed = 0,
+  rng = null, at = 0, replayRefFor = null, dials = SLEEP_DIALS,
 }) {
+  const dealt = night || dealNight(seed, dials);
+  const digRng = rng || createSeededRng(`dig:${dealt.seed}`);
+  const physics = { ...physicsForTier(placement.tier, dials), ...(placement.physics || {}) };
+  const visibility = spotVisibility(physics, dealt.weather);
   const cashBefore = character.cash;
   const report = {
     tier: placement.tier, spotId: placement.spotId, kind: placement.kind,
-    hours: [], digs: [], hazards: [], totalStolen: 0,
-    cashBefore, cashAfter: cashBefore, dug: false, soaked: false,
+    night: dealt,
+    physics, visibility,
+    hours: [], digs: [], hazards: [], exposures: [], totalStolen: 0,
+    cashBefore, cashAfter: cashBefore, dug: false,
+    soaked: (dealt.weather.id === 'rain' || dealt.weather.id === 'storm') && placement.tier === 'street',
+    movedOn: null,
     cashBankedTowardStatus: 0,
   };
-  const baseFind = dials.digChanceByTier[placement.tier] ?? dials.digChanceByTier.street;
-  const rank = tierRank(placement.tier);
+  if (dealt.sweep) report.hazards.push({ hour: dealt.sweep.hour, id: 'sweep', routeId: dealt.sweep.routeId, dealt: true });
 
-  for (let h = 0; h < dials.nightHours; h += 1) {
-    const tick = { hour: h, prowl: false, hazard: null, dig: null };
-    // Hazard first: it changes the hour's terms.
-    let findBonus = 0;
-    let extraProwl = false;
-    if (rng() < dials.hazardChancePerHour) {
-      const hz = HAZARD_EVENTS[Math.floor(rng() * HAZARD_EVENTS.length)];
-      tick.hazard = hz.id;
-      report.hazards.push({ hour: h, id: hz.id });
-      if (hz.id === 'sweep' && dials.roughTiers.includes(placement.tier)) findBonus += dials.sweepFindBonus;
-      if (hz.id === 'rainfront' && placement.tier === 'street') report.soaked = true;
-      if (hz.id === 'rival-prowl') extraProwl = true;
-    }
-    // Prowl: is a digger out this hour (twice on a rival prowl)?
-    const prowls = (rng() < dials.prowlChancePerHour ? 1 : 0) + (extraProwl ? 1 : 0);
-    for (let p = 0; p < prowls && report.digs.length < dials.maxDigsPerNight; p += 1) {
-      const out = DIGGERS.filter((d) => h >= d.hours[0] && h <= d.hours[1]);
-      if (!out.length) break;
-      const digger = out[Math.floor(rng() * out.length)];
-      tick.prowl = true;
-      if (rank > digger.nerve) continue; // walks on — not worth the risk
-      const findChance = Math.min(0.95, Math.max(0, baseFind + digger.findBonus + findBonus));
-      if (rng() < findChance && character.cash > 0) {
-        const dig = digSleeper(account, character, {
-          rng,
-          diggerId: digger.id,
-          replayRef: replayRefFor ? replayRefFor(digger.id) : null,
-          at: at + h,
-        });
-        tick.dig = { diggerId: digger.id, stolen: dig.stolen, fraction: dig.fraction };
-        report.digs.push({ hour: h, ...tick.dig });
-        report.totalStolen += dig.stolen;
-        report.dug = true;
+  // Per-digger simulation state.
+  const states = dealt.roster.map((entry) => ({
+    entry,
+    route: routeById(entry.routeId),
+    travelH: 0,          // hours of travel banked (pauses while engaged)
+    barrierPaidMin: 0,    // barrier time spent at this spot
+    exposure: 0,          // accumulated detection, capped at threshold
+    gaveUp: false,        // barrier budget spent without entry
+    done: false,          // dug this sleeper (or finished with them)
+    engagedTicks: 0,
+  }));
+  const sweepState = dealt.sweep
+    ? { route: routeById(dealt.sweep.routeId), exposure: 0 }
+    : null;
+
+  const dtH = 1 / dials.ticksPerHour;
+  const totalTicks = dials.nightHours * dials.ticksPerHour;
+  let nightOver = false;
+
+  for (let tick = 0; tick < totalTicks && !nightOver; tick += 1) {
+    const elapsedH = tick * dtH;
+    const hour = Math.floor(elapsedH);
+    if (!report.hours[hour]) report.hours[hour] = { hour, searchers: [], dig: null, hazard: null };
+    const tickRec = report.hours[hour];
+    if (dealt.sweep && hour === dealt.sweep.hour) tickRec.hazard = 'sweep';
+
+    // The sweep works its dealt hour on its dealt route.
+    if (sweepState && hour === dealt.sweep.hour && dials.roughTiers.includes(placement.tier)) {
+      const pos = routePosition(sweepState.route, dials.sweepSpeedPxPerHour * (elapsedH - hour));
+      if (Math.hypot(pos.x - placement.x, pos.y - placement.y) <= dials.sweepRadiusPx) {
+        sweepState.exposure = Math.min(
+          dials.detectionThreshold,
+          sweepState.exposure + dials.sweepDetectionPerHour * visibility * dtH,
+        );
+        if (sweepState.exposure >= dials.detectionThreshold) {
+          report.movedOn = {
+            routeId: dealt.sweep.routeId, hour, exposure: sweepState.exposure,
+            cause: `city sweep on ${dealt.sweep.routeId} reached the sleeper at hour ${hour} (exposure ${sweepState.exposure.toFixed(2)})`,
+          };
+          nightOver = true;
+          break;
+        }
       }
     }
-    report.hours.push(tick);
+
+    for (const st of states) {
+      if (st.done || st.gaveUp) continue;
+      const e = st.entry;
+      if (elapsedH < e.windowStart || elapsedH > e.windowEnd) continue;
+      const pos = routePosition(st.route, e.speedPxPerHour * st.travelH);
+      const dist = Math.hypot(pos.x - placement.x, pos.y - placement.y);
+      if (dist > e.searchRadiusPx || report.digs.length >= dials.maxDigsPerNight) {
+        st.travelH += dtH; // passing by, not engaged
+        continue;
+      }
+      // Engaged: the digger stops at the spot. Travel pauses.
+      if (!tickRec.searchers.includes(e.diggerId)) tickRec.searchers.push(e.diggerId);
+      st.engagedTicks += 1;
+      if (st.barrierPaidMin < physics.barrierMin) {
+        // Paying the barrier: no detection counts yet.
+        st.barrierPaidMin += dtH * 60;
+        if (st.barrierPaidMin >= e.barrierBudgetMin && st.barrierPaidMin < physics.barrierMin) {
+          st.gaveUp = true; // won't spend what this spot costs — walks on
+        }
+        continue;
+      }
+      // Searching: detection accumulates from physical exposure.
+      const rate = dials.detectionPerHour * e.perception * visibility
+        * (dealt.weather ? dealt.weather.perceptionMult : 1);
+      st.exposure = Math.min(dials.detectionThreshold, st.exposure + rate * dtH);
+      if (st.exposure >= dials.detectionThreshold && character.cash > 0) {
+        const dig = digSleeper(account, character, {
+          rng: digRng,
+          diggerId: e.diggerId,
+          replayRef: replayRefFor ? replayRefFor(e.diggerId) : null,
+          at: at + hour,
+        });
+        const entry = {
+          hour,
+          diggerId: e.diggerId, diggerName: e.name, routeId: e.routeId,
+          exposure: st.exposure,
+          stolen: dig.stolen, fraction: dig.fraction,
+          cause: `${e.name} on ${e.routeId} searched from hour ${e.windowStart}–${e.windowEnd}; `
+            + `exposure ${st.exposure.toFixed(2)} crossed ${dials.detectionThreshold} at hour ${hour} `
+            + `(barrier ${physics.barrierMin} min paid, visibility ${visibility.toFixed(2)}, weather ${dealt.weather.id})`,
+        };
+        tickRec.dig = entry;
+        report.digs.push(entry);
+        report.totalStolen += dig.stolen;
+        report.dug = true;
+        st.done = true;
+      }
+    }
   }
 
+  report.exposures = states.map((st) => ({
+    diggerId: st.entry.diggerId, diggerName: st.entry.name, routeId: st.entry.routeId,
+    windowStart: st.entry.windowStart, windowEnd: st.entry.windowEnd,
+    exposure: st.exposure, barrierPaidMin: Math.min(st.barrierPaidMin, physics.barrierMin),
+    gaveUp: st.gaveUp, dug: st.done,
+  }));
   report.cashAfter = character.cash;
   // §3.6: sleep is also the save — what survives the night intact
-  // is what banks toward status (§3.2 consumes this figure).
+  // is what banks toward status (§3.2 consumes this figure). A
+  // moved-on sleeper keeps their cash but banks nothing extra —
+  // the night was cut short, and the report says why.
   report.cashBankedTowardStatus = report.dug ? 0 : report.cashAfter;
   return report;
 }

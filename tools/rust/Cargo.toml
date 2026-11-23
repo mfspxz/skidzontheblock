@@ -63,6 +63,17 @@ path = "src/bin/fetch-sro.rs"
 name = "fetch-osm"
 path = "src/bin/fetch-osm.rs"
 
+# translink-poller is std-only: the GTFS-RT protobuf decoder is
+# hand-rolled to mirror the repeater's gtfsrt.js field-for-field,
+# the JSON writer reproduces JS JSON.stringify byte-for-byte, and
+# HTTP is a curl subprocess (the fetch-osm pattern). It writes
+# repeater snapshots to KV from a residential-IP host if
+# TransLink's gateway refuses Cloudflare egress — see
+# src/bin/translink-poller.rs and receipts/POLLER-laneA.md.
+[[bin]]
+name = "translink-poller"
+path = "src/bin/translink-poller.rs"
+
 # nim-package only: parses the ai-router's JSON responses. serde_json
 # is present in the local cargo cache (1.0.154), so this resolves
 # offline; validate-features remains std-only.

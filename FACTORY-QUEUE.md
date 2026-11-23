@@ -1210,3 +1210,54 @@ U-002 lands and the tree is worth mirroring.
   - Lane C Wave 11 DISPATCHED: U-035 weather +
     routine overrides → U-033 uni kids + bar crowds
     (+ the v1-corners header line fix).
+  - WO-106 WALLS DONE 2026-11-23 (Lane B) — DEPLOYED
+    LIVE. 4,647 spray surfaces registered from
+    world.json (generated registry, drift-checked);
+    pieces are signed stroke-sets whose drips are
+    RECOMPUTED server-side (forged weather rejected);
+    cover requires containing the occupant's box,
+    the covered author's letter fires, buff is
+    crew + dawn-key + per-dawn cap, all server-side.
+    Filing/display UNGATED (RFC-001 free publishing;
+    the plan names no walls tier gate).
+    tools/wo106_walls_test 44/44. Commit 4000857.
+  - WO-107 NPC COGNITION DONE 2026-11-23 (Lane B) —
+    DEPLOYED LIVE. The server folds its OWN chain
+    (claimed state never read); selection runs
+    through a model-call interface whose receipts
+    bind exact model/provider/tokenizer; budgets fold
+    from receipts; exhaustion is a settled fallback
+    verdict. Default provider is deterministic
+    selection, honestly named
+    skidz-local-deterministic-1; the swap point is
+    env config. Degradation labelled (offline /
+    exchange-unreachable / timeout / budget).
+    tools/wo107_cognition_test 23/23; live smoke
+    13/13 shared with WO-106. Commit cd2bcde. THE
+    PHASE 1 SERVICE ARC (WO-101..108) IS COMPLETE —
+    WO-109 (the principal's first RAG issue) is his
+    act; the filing path has existed since WO-105.
+  - MANUAL v1.9 DONE 2026-11-23 (Lane D) — census
+    75/75; §PAPERS folded; §THE TWO MAPS resolution
+    landed (geography sections now claim playable-
+    frame truth on ZONE-FRAME's evidence); snapshot
+    in-commit; manuals_test 247/247. Commit d642e7c.
+  - REGRESSION GATE REFRESHED 2026-11-23 (Lane D) —
+    tools/replay_regression.mjs now runs 54 SUITES /
+    2,795 CHECKS, ALL PASS, with a manifest guard
+    that fails loudly BY NAME on any unlisted test
+    file (proven with a planted probe, then removed).
+    This is the factory's single all-green gate.
+    Commit da4d96c. Findings (reported, not fixed):
+    dial_sheet_test moved mid-flight during the run
+    (in-flight file; green in the standing run);
+    transit_live flaked one check under load ~10
+    (green in both full runs + twice standalone).
+  - Lane B Wave 8 DISPATCHED: governor spend
+    transition (closes the WO-105 print-cost trust
+    gap) → diverged-chain resolution (the WO-102
+    integration-layer piece, built as a sync surface).
+  - Lane D Wave 11 DISPATCHED: manual v2.0 (fold the
+    tail + close the Root re-cut list) → playtest
+    session kit (docs derived strictly from the
+    WO-X02 protocol).

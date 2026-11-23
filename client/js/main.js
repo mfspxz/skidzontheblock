@@ -414,6 +414,95 @@ function stepIntegration(dt) {
   // land on game.npcBodies, else an empty census (the feed's
   // meters + standing-affinity derivation still runs).
   zoneFeed.update(Player.x, Player.y, Array.isArray(game.npcBodies) ? game.npcBodies : []);
+
+  // F3: the job pump — active jobs advance along their
+  // routes; completions land as receipts, collected here.
+  jobs.update(dt);
+  collectJobReceipts();
+}
+
+// --- F3: the earn loops (WO-007 jobs, in the loop) --------------
+// The job system rides a street graph built from the twin's
+// own spawn points. J starts the next loop in rotation
+// (errand -> depot -> trike) when no job is running; the
+// facade's tier getter gates trike at T1 exactly as jobs.js
+// reads it. Every completion receipt's governor transition
+// is normalized (GAP-2: jobs emit nested, the governor reads
+// flat — adapter.js is the bridge) and proposed through the
+// sync client; depot receipts are also counted into the
+// depot ledger, the book dawn settles (DEPOT-SWAP parity:
+// the jobs receipt's transition is the one proposed — the
+// ledger's own transition is never proposed twice).
+const jobNodes = Map.spawnPoints.map((p, i) => ({ id: `sp${i}`, x: p.x, y: p.y }));
+const jobGraph = createStreetGraph(jobNodes, [
+  ['sp0', 'sp1'], ['sp1', 'sp2'], ['sp2', 'sp3'], ['sp1', 'sp4'], ['sp0', 'sp2'],
+]);
+const jobs = createJobSystem({
+  graph: jobGraph,
+  rng: createSeededRng(Date.now()),
+  places: Map.spawnPoints.map((p, i) => ({ node: `sp${i}`, name: p.name })),
+});
+game.jobs = jobs;
+const jobRotation = ['errand', 'depot', 'trike'];
+let receiptsSeen = 0;
+
+function nearestJobNode(x, y) {
+  let best = jobNodes[0].id;
+  let bestD = Infinity;
+  for (const n of jobNodes) {
+    const d = Math.hypot(n.x - x, n.y - y);
+    if (d < bestD) { bestD = d; best = n.id; }
+  }
+  return best;
+}
+
+function cycleJob() {
+  if (jobs.activeJobs().length) {
+    UI.showPrompt('A job is already running — finish it first.');
+    return;
+  }
+  const kind = jobRotation.shift();
+  jobRotation.push(kind);
+  const from = nearestJobNode(Player.x, Player.y);
+  let result;
+  if (kind === 'errand') {
+    const post = jobs.board[0];
+    result = post
+      ? jobs.startErrand(character, post.id, from)
+      : { ok: false, code: 'empty-board' };
+  } else if (kind === 'depot') {
+    result = jobs.startDepotRun(character, from, ['sp0', 'sp4'], 'sp1');
+  } else {
+    result = jobs.startTrikeShift(character, from);
+  }
+  UI.showPrompt(result.ok
+    ? `Job started: ${kind} (${result.job.id}). It runs the route — watch your purse.`
+    : `${kind} unavailable: ${result.code}${result.need ? ` — needs ${result.need}` : ''}`);
+}
+
+function collectJobReceipts() {
+  while (receiptsSeen < jobs.receipts.length) {
+    const receipt = jobs.receipts[receiptsSeen];
+    receiptsSeen += 1;
+    const transition = transitionFromReceipt(receipt);
+    if (transition) proposeViaSync(transition);
+    if (receipt.kind === 'depot') {
+      depotLedger.recordRun({
+        runId: receipt.jobId,
+        containers: receipt.containers,
+        rejects: receipt.rejects,
+        at: Date.now(),
+        characterId: character.name,
+      });
+      UI.showPrompt(receipt.status === 'review'
+        ? `Depot: ${receipt.containers} counted, rejects over the line — ${receipt.heldCents}¢ held for review.`
+        : `Depot paid: driver share ${receipt.paidCents}¢ of ${receipt.grossCents}¢ gross.`);
+    } else if (receipt.kind === 'errand') {
+      UI.showPrompt(`Errand done: ${receipt.item} delivered, +${receipt.paidCents}¢.`);
+    } else if (receipt.kind === 'trike') {
+      UI.showPrompt(`Fare ${receipt.fareNumber}: ${receipt.passenger}, +${receipt.paidCents}¢ (tip ${receipt.tipCents}¢).`);
+    }
+  }
 }
 
 function refreshStainVisuals() {
@@ -478,6 +567,7 @@ function update(dt) {
   if (game.state !== 'play') return;
 
   if (Input.isPressed('pause')) V1.togglePause(game);
+  if (Input.isPressed('journal')) cycleJob();
   if (Input.isPressed('mute')) {
     const muted = AudioSFX.toggleMute();
     UI.showPrompt(muted ? 'Sound muted' : 'Sound enabled');

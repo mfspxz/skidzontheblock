@@ -22,6 +22,17 @@ update; the one element with no factory-side evidence
 to re-prove (7) keeps its original label and says so in
 place.*
 
+*Updated in Lane D, Wave 22, Unit 2 (2026-11-23):
+elements 2, 3 and 11 re-scored on Session One's
+evidence and the integration receipts it composes —
+element 2's unwired list has collapsed (the integration
+pass landed; the acceptance pack reads 10/10), element
+3 stands PROVEN at bundle v6 on the integrated tree,
+element 11's composed play-state run stands taken on
+that tree. The dated Session One note at the end of
+this sheet carries the re-score in full; elements not
+named there keep their Wave 16 labels.*
+
 ## The gate (verbatim)
 
 From docs/DEV-PLAN-WORK-ORDERS-2026-11-22.md, Phase 0:
@@ -42,8 +53,8 @@ And WO-011, the unit that carries the gate:
 | # | Element | State | Owner of the gap |
 |---|---|---|---|
 | 1 | Full life proven at module level | **PROVEN** | — |
-| 2 | Full life wired in the shipped client loop | **BUILT-UNWIRED** | coordinator (integration pass) |
-| 3 | Offline bundle for the current tree | **PROVEN** (v4; re-opens on the integrated tree) | Lane A (refresh on integration) |
+| 2 | Full life wired in the shipped client loop | **WIRED** (two loop findings named in the Session One note) | — (findings: coordinator's queue) |
+| 3 | Offline bundle for the current tree | **PROVEN** (v6, the integrated tree) | — |
 | 4 | Stranger playtest (the gate itself) | **OPEN** | principal + factory |
 | 5 | Playtest kit | **PROVEN** (ready, kit v2) | — |
 | 6 | Press kit | **BUILT** (drafts; technical claims refreshed) | principal publishes |
@@ -51,7 +62,7 @@ And WO-011, the unit that carries the gate:
 | 8 | Repo LICENSE | **PRINCIPAL-GATE** | principal |
 | 9 | TRANSLINK_API_KEY (live transit data) | **PRINCIPAL-GATE**, non-blocking | principal |
 | 10 | WO-109 — the principal's first RAG issue | **PRINCIPAL-GATE** | principal |
-| 11 | Play-state performance run | **OPEN** (composed baseline landed; in-loop run owed) | coordinator (integration pass) |
+| 11 | Play-state performance run | **PROVEN** (composed run on the integrated tree) | — |
 
 ### 1. Full life at module level — PROVEN
 
@@ -174,6 +185,32 @@ in flight at this writing. Until it lands and re-passes
 the gates in §1, the honest statement is: **the life is
 proven in composition and unwired in the shipped loop.**
 
+*Closure addendum (Lane D, Wave 22, 2026-11-23): the
+pass landed. The unwired list above is closed item by
+item by the integration receipts — S1 (survival, sleep,
+the dealt night, dawn at the break), S2 (jobs in the
+loop, the F2 status fold), S3 (the death seam), S4
+(the acceptance pack at **10/10**, the ambulance-fee
+and haunt-pointer closes), S5 (the dialogue box host
+glue) — and Session One then played the wired loop end
+to end (docs/playtest-kit/SESSION-ONE-FINDINGS.md):
+errand paid through the governor, the status line
+equal to the fold, collapse → dealt night → dawn
+settlement, two deaths accounted to 0¢ unexplained,
+the stain touched on arrival. Element 2 stands
+**WIRED**. What remains is not wiring but two loop
+findings Session One carries (the Session One note at
+the end of this sheet states them in full): the night's
+dig half is unreachable in the loop's coordinates, and
+survival is never reset at respawn. Two seams named by
+earlier receipts and not re-checked by this session
+stand as their receipts left them: the reputation/
+vouch effect has no consumer (receipts/
+U-043-HOOKUP-laneC.md §4; receipts/INTEGRATION-S5.md
+§3), and encounter buys settle in the v1 economy
+rather than loop cash (the integration S2 receipt's
+named seam).*
+
 ### 3. Offline bundle for the current tree — PROVEN (v4)
 
 Refresh v4 landed (receipts/BUNDLE-REFRESH4-laneA.md,
@@ -220,6 +257,19 @@ bundle of the integrated tree, so a refresh on that
 tree is owed then. Element 3 is closed for the
 pre-integration tree at v4; it re-opens by construction
 the day integration lands.
+
+*Refresh addendum (Lane D, Wave 22, 2026-11-23):
+integration landed and the refresh followed it —
+bundle v5 on the integrated tree (receipts/
+BUNDLE-REFRESH5-laneA.md, Build-Id
+skidz-bundle-v5-0ef791dc614e, bundle_test 63/63, the
+acceptance pack re-run 10/10 against the bundled
+tree), then v6 (receipts/BUNDLE-REFRESH6-laneA.md,
+Build-Id **skidz-bundle-v6-9c44c8ab9246**, assembled
+from HEAD b0b1594). Session One ran against v6
+(docs/playtest-kit/SESSION-ONE-FINDINGS.md). Element 3
+stands **PROVEN at v6 on the integrated tree** — the
+re-open this section predicted is closed.*
 
 ### 4. The stranger playtest — OPEN
 
@@ -362,6 +412,20 @@ What moves this element is the pass landing; that
 nothing about performance blocks it is PERF5's stated
 reading of its own numbers.
 
+*Run taken (Lane D, Wave 22, 2026-11-23): the
+integration acceptance pack carries the composed
+play-state run as its item (g), executed against the
+integrated tree in three runs — the pass's own
+(receipts/INTEGRATION-S4.md: dry **2.897 ms**, rain
+3.074 ms against the 16.70 ms frame budget), the
+coordinator's re-run, and Lane A's bundled-tree run,
+all PASS. PERF5's named exclusions (input, save
+writes, sync traffic) stand as the run's stated
+boundary. Element 11 stands **PROVEN** on that
+evidence: the composed play-state frame on the
+integrated tree costs under a fifth of the frame
+budget at its measured best.*
+
 ## The ship call, in one place
 
 Between here and the gate, in dependency order:
@@ -372,6 +436,12 @@ Between here and the gate, in dependency order:
    in flight at the Wave 16 re-verification; its entry
    conditions stand measured in element 1's gate (the
    two designed-red acceptances).
+   **DONE (2026-11-23, Lane D Wave 22 note):** the
+   pass landed; the acceptance pack reads 10/10 with
+   items (a)–(e) the §1 harnesses re-passed in the
+   wired loop; the perf run (11) stands taken. Element
+   2 is WIRED; its remainders are the Session One
+   note's two findings, not wiring.
 2. **Bundle refresh on the integrated tree** (Lane A) —
    v4 closed element 3 on the pre-integration tree
    (build skidz-bundle-v4-1df41524bbdc, bundle_test
@@ -379,6 +449,10 @@ Between here and the gate, in dependency order:
    landing moves the tree, so a refresh of that tree,
    bundle_test green on the new manifest, is owed
    before the gate session.
+   **DONE (2026-11-23, Lane D Wave 22 note):** v5 then
+   v6 refreshed on the integrated tree (element 3's
+   addendum carries the build ids); Session One ran
+   against v6.
 3. **Press-kit claims re-audit** (Lane A, by its own
    method) — element 6's drafts match the wired loop.
    The technical-claims half is done (PRESSKIT-TECH,
@@ -466,3 +540,85 @@ BLOCKED is a first-class verdict in it, and element 5's
 citation above is updated to match. The findings
 themselves stand as the session's record; nothing in
 this note is rewritten.*
+
+## Session One note (2026-11-23, Lane D Wave 22)
+
+SESSION ONE — the kit's dry run against the INTEGRATED
+loop, run by the kit's author against bundle v6 (build
+skidz-bundle-v6-9c44c8ab9246; the wave brief named v5,
+superseded by Lane A's Wave 25 refresh before the
+session ran — the findings' build note carries the
+substitution openly), headless, facilitator driving.
+**Not a stranger session and not an exit-gate claim** —
+element 4 stands OPEN above, untouched by this note;
+a dry run issues no gate verdict under the kit's
+rules. The full log is
+docs/playtest-kit/SESSION-ONE-FINDINGS.md
+(receipts/SESSION-ONE-W22-laneD.md, which supersedes
+the Wave 21 skip receipt by reference). What it adds
+to this sheet, element by element, scored on this
+evidence only:
+
+- **Element 2 — WIRED.** The unwired list collapses:
+  every item on it is closed by an integration receipt
+  (S1–S5; the pack at 10/10) and Session One played
+  the result end to end — the errand paid 508¢ through
+  the governor, the drawn status line equalled the
+  fold, collapse dealt a night and dawn settled it
+  (one sleeper counted, 508¢ banked toward status),
+  two deaths accounted to 0¢ unexplained, the stain
+  was pointed at, travelled to and touched. The two
+  ◆ machine verdicts the wave brief ordered: **T2's
+  numbers half HELD** (shown == fold, field for
+  field); **T4's account half HELD** (night report ==
+  dawn settlement to the cent) and **its cause half
+  BROKEN in the shipped loop** (finding F1 below).
+  What remains, neither of them wiring:
+  1. **F1 — the night's dig half is unreachable.** The
+     digger routes live in a 1000×920 design space
+     with 80–95 px search radii; the loop's sleep
+     placements live in world pixels, every spot more
+     than 1,000 px from the nearest route point. The
+     session's dealt night: both rostered diggers at
+     exposure 0. The probe: 0 digs and 0 moved-ons in
+     2,400 dealt nights across all placements. The
+     dig-cause T4's card asks a player to name cannot
+     occur in the shipped game until the routes and
+     the placements share a coordinate world. A
+     product-code unit for the coordinator's queue.
+  2. **F2 — survival is never reset at respawn.** One
+     createSurvival() at boot serves every life; a
+     character who starves deep into debt bequeaths
+     the debt, and Session One's late lives died four
+     times in 600 frames at the spawn. Whether death
+     should reset survival is a design call; that it
+     currently inherits silently is the finding.
+  Two seams named by earlier receipts, not re-checked
+  by this session, stand as their receipts left them
+  (the reputation/vouch consumer; encounter buys
+  settling in the v1 economy — element 2's addendum
+  carries the citations).
+- **Element 3 — PROVEN at v6** on the integrated tree
+  (the addendum in §3 carries v5 and v6). Session One
+  is the gate-shaped session run on that bundle, at
+  dry-run strength.
+- **Element 11 — PROVEN.** The composed play-state
+  run stands taken on the integrated tree as the
+  acceptance pack's item (g), three runs PASS (the
+  addendum in §11 carries the numbers and PERF5's
+  named exclusions).
+- **Elements 1, 5–10 — untouched by this evidence**
+  and keeping their labels. Element 4 stays OPEN:
+  Session One is the dry run the kit wanted before
+  the stranger session, and the stranger is still
+  owed. The ship-call list above now starts at step
+  3 (the press-kit gameplay-claims re-audit); steps 4
+  and 5 are the principal's and the stranger's, as
+  written. One consequence of F1 for step 5, stated
+  plainly: until the dig seam is fixed, a stranger
+  cannot be dug, and T4's non-waivable gate cannot
+  be passed as the protocol writes it — the gate
+  would fail on the game's geometry, not on the
+  stranger's reading. That is a fact for the
+  principal's ship call, carried here rather than
+  discovered at the gate.

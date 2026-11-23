@@ -1419,3 +1419,25 @@ U-002 lands and the tree is worth mirroring.
     / driven-state green) + STALE-traffic widening
     (STALE == LIVE scaling, site named). Tests +
     receipts only; the wiring is the coordinator's.
+  - MANUAL v2.1 DONE 2026-11-23 (Lane D) — census
+    88/88 (§FRIDAY NIGHT KIDS + §THE BOOKS OF THE
+    BLOCK folded and re-cut, 42/42 facts kept;
+    §SPEND inline; §DIALS at DIALS2 final: 33
+    registries, door gap 11); manuals_test 300/300.
+  - PHASE 0 EXIT STATUS DONE 2026-11-23 (Lane D) —
+    docs/PHASE0-EXIT-STATUS.md, the ship-call sheet:
+    11 elements. PROVEN: full life at module level,
+    playtest kit. BUILT-UNWIRED: the shipped loop
+    (owner: the coordinator's integration pass).
+    OPEN: the stranger playtest itself, play-state
+    perf. PRINCIPAL-GATE: itch publish, LICENSE,
+    TRANSLINK_API_KEY (live-checked unset,
+    non-blocking), WO-109. Central finding, its
+    words: "the life is proven in composition and
+    unwired in the shipped loop." Commit 70f0a30.
+  - Lane D Wave 13 DISPATCHED: manual v2.2 close +
+    exit-sheet update to the v3-verified bundle →
+    PLAYTEST SESSION ZERO (the kit's shakedown
+    against bundle v3 — a facilitator dry run,
+    labelled as such everywhere, NOT the exit
+    playtest).

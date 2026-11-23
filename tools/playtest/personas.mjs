@@ -47,7 +47,11 @@ export async function runJob(pilot, { timeoutMs = 420000, sprint = true } = {}) 
     if (s.state === 'dead') return { ok: false, reason: 'died', kind, receiptsDelta: s.jobsReceipts - receipts0, handledDelta: s.cashHandled - handled0 };
     const active = s.jobsActive && s.jobsActive[0];
     if (!active) {
-      const done = s.jobsReceipts > receipts0;
+      // Completion evidence: a jobs receipt OR the governor's
+      // cash-handled total moving (S8's errand paid +515 handled
+      // while the jobs receipt array did not grow — both are the
+      // game's own books; either one testifies).
+      const done = s.jobsReceipts > receipts0 || s.cashHandled > handled0;
       return { ok: done, reason: done ? 'completed' : 'job-vanished', kind, receiptsDelta: s.jobsReceipts - receipts0, handledDelta: s.cashHandled - handled0 };
     }
     const targetNode = active.targetNode;

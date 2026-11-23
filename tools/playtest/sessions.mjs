@@ -295,25 +295,37 @@ export const SESSIONS = [
     id: 'S9-recovery', title: 'RECOVERY', persona: 'stranger', clock: 'REAL', seeds: 1,
     async run(session) {
       const c = ctx(session, 'stranger'); const p = c.pilot; const page = session.page;
-      const readIdentity = () => page.evaluate(() => { try { return JSON.parse(localStorage.getItem('skidz.identity.v1') || 'null'); } catch { return null; } });
+      const readIdentity = () => page.evaluate(() => { try { const v = JSON.parse(localStorage.getItem('skidz.identity.v1') || 'null'); const d = (v && v.data) || v; return d ? { accountId: d.accountId || d.id || null } : null; } catch { return null; } });
       const id0 = await readIdentity();
-      c.metrics.identityBefore = id0 ? { accountId: id0.accountId || id0.id || null, keys: Object.keys(id0) } : null;
-      await c.step('open-account-panel (keyboard only)', async () => {
+      c.metrics.identityBefore = id0;
+      const openPanel = async () => {
         const visible = () => page.evaluate(() => { const el = document.getElementById('account-panel'); return el && !el.hidden; });
+        if (await visible()) return 'already-open';
         await p.key('Escape', 'pause');
-        await page.waitForTimeout(700);
-        if (await visible()) return { ok: true, detail: 'opened by Escape' };
-        await p.choose(4, 'account-via-choice4');
-        if (await visible()) return { ok: true, detail: 'opened by Digit4' };
-        // Bounded pause-menu search: step rows with S + Enter.
-        for (let i = 0; i < 8; i++) {
-          await p.key('KeyS', 'menu-down'); await p.key('Enter', 'menu-pick');
-          await page.waitForTimeout(600);
-          if (await visible()) return { ok: true, detail: 'opened via pause menu row ' + i };
-          const s = await p.snap(); if (s && s.state !== 'play') break;
-        }
-        await session.shot('account-panel-attempt');
-        return { ok: false, reason: 'account panel did not open via Escape / Digit4 / pause-menu row search' };
+        await page.waitForTimeout(900);
+        if (await visible()) return 'escape';
+        await session.shot('pause-menu');
+        // The pause menu's real contract (ui.js): cursor moves on
+        // move-vector EDGES (tap S), rows are
+        // [resume, sound, volume, text, account, manuals,
+        // credits, journal], activation is E or Space — Enter is
+        // 'finish' and does nothing here. Account is index 4.
+        for (let i = 0; i < 4; i++) { await p.hold(['KeyS'], 130); await page.waitForTimeout(160); }
+        await p.key('KeyE', 'activate-account-row');
+        await page.waitForTimeout(900);
+        if (await visible()) return 'cursor-to-account+E';
+        // Fallback: a mouse player clicks the row (fixed geometry
+        // in the 1280x800 lane: ACCOUNT row at ~640,389).
+        await page.mouse.click(640, 389);
+        await session.input('mouse', 'pause-menu ACCOUNT row @640,389');
+        await page.waitForTimeout(900);
+        if (await visible()) return 'mouse-row-click';
+        return null;
+      };
+      await c.step('open-account-panel', async () => {
+        const how = await openPanel();
+        if (!how) await session.shot('account-panel-attempt');
+        return { ok: !!how, reason: how ? '' : 'account panel did not open via Escape / mouse row click / Digit4', detail: 'via=' + how };
       });
       let code = null;
       await c.step('read-recovery-code', async () => {
@@ -327,18 +339,16 @@ export const SESSIONS = [
         await page.reload({ waitUntil: 'domcontentloaded' });
         await page.waitForFunction(() => !!window.__eastVanGame, null, { timeout: 45000 });
         const idWiped = await readIdentity();
+        c.metrics.identityAfterWipe = idWiped;
         // Reopen panel on the fresh boot and restore via the DOM form.
-        await p.key('Escape', 'pause-2'); await page.waitForTimeout(600);
-        await p.choose(4, 'account-2');
-        await page.waitForTimeout(600);
-        const vis = await page.evaluate(() => { const el = document.getElementById('account-panel'); return el && !el.hidden; });
-        if (!vis) return { ok: false, reason: 'panel did not reopen after wipe (wiped identity: ' + JSON.stringify(idWiped && (idWiped.accountId || idWiped.id)) + ')' };
+        const how = await openPanel();
+        if (!how) return { ok: false, reason: 'panel did not reopen after wipe (wiped identity: ' + JSON.stringify(idWiped) + ')' };
         await page.fill('#account-restore', code);
         await page.click('#account-restore-btn');
         await page.waitForTimeout(1500);
         const status = await page.evaluate(() => document.getElementById('account-status')?.textContent || '');
         const idAfter = await readIdentity();
-        const same = id0 && idAfter && (id0.accountId || id0.id) === (idAfter.accountId || idAfter.id);
+        const same = id0 && idAfter && id0.accountId && id0.accountId === idAfter.accountId;
         c.metrics.restoreStatus = status; c.metrics.sameAccount = same;
         return { ok: !!same, detail: 'status="' + status + '" sameAccount=' + same };
       });

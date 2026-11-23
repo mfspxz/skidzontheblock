@@ -3,7 +3,7 @@
 //
 // Proves the in-world manual snapshot is a faithful,
 // deterministic projection of the single source
-// (docs/manual/SKIDZ-MANUAL.md, v2.2 incl. Part V):
+// (docs/manual/SKIDZ-MANUAL.md, v2.3 incl. Part V):
 //
 //  - regenerating the snapshot from the unchanged manual
 //    yields a byte-identical file — twice via the CLI and
@@ -30,6 +30,11 @@
 //    stands at its receipt's final state;
 //  - the v2.2 section (§THE ASK, re-cut at fold-in)
 //    carries the shape;
+//  - the v2.3 sections (§RESOLUTION re-cut at fold-in
+//    and §MAP RENDER carry the root shape; §THE LEDGER
+//    OF THINGS YOU OWN and §DRESSED FOR THE HAUNTING
+//    carry their layers inline, as drafted) carry the
+//    shape;
 //  - the reader surface (client/js/systems/manuals.js)
 //    serves parts/sections/section/search over the
 //    snapshot and refuses unknown ids with null.
@@ -90,7 +95,7 @@ ok(!!partV, 'snapshot carries Part V');
   ok(tocStart !== -1, 'manual carries its Contents of Part V');
   const tocRegion = manualText.slice(tocStart, manualText.indexOf('\n## ', tocStart));
   const entries = [...tocRegion.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => m[1].trim());
-  ok(entries.length >= 55, `TOC lists ${entries.length} entries (55 at v2.2)`);
+  ok(entries.length >= 59, `TOC lists ${entries.length} entries (59 at v2.3)`);
   const titles = partV.sections.map(s => squash(s.title).toUpperCase());
   for (const entry of entries) {
     const name = squash(entry.replace(/\s*\(.*$/, '')).toUpperCase();
@@ -120,6 +125,10 @@ ok(!!partV, 'snapshot carries Part V');
   // v2.2 anchors: the sections the Wave 13 census folded in.
   for (const anchor of ['§THE ASK']) {
     ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v2.2 section present: ${anchor}`);
+  }
+  // v2.3 anchors: the sections the Wave 14 census folded in.
+  for (const anchor of ['§RESOLUTION', '§THE LEDGER OF THINGS YOU OWN', '§MAP RENDER', '§DRESSED FOR THE HAUNTING']) {
+    ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v2.3 section present: ${anchor}`);
   }
 }
 
@@ -158,8 +167,8 @@ console.log('root layers — bold and inline forms, pointer, draft');
         `${sec.id}: no layers in source -> honest nulls in snapshot`);
     }
   }
-  ok(rootCount >= 50 && inlineCount === 13,
-    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (50 + 13 at v2.2)`);
+  ok(rootCount >= 52 && inlineCount === 15,
+    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (52 + 15 at v2.3)`);
 
   const dials = byTitle.get('§DIALS');
   ok(dials.pointer === true && dials.pointerTo === 'docs/DIAL-SHEET.md' && dials.how === null,
@@ -188,6 +197,18 @@ console.log('root layers — bold and inline forms, pointer, draft');
     const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
     ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
       `${name} in Law of Root shape at v2.2`);
+  }
+  // v2.3: the fold-in re-cut and the as-drafted root section carry
+  // the shape; the two store sections carry their layers inline.
+  for (const name of ['§RESOLUTION', '§MAP RENDER']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
+      `${name} in Law of Root shape at v2.3`);
+  }
+  for (const name of ['§THE LEDGER OF THINGS YOU OWN', '§DRESSED FOR THE HAUNTING']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'inline' && sec.how && sec.why && sec.eli25,
+      `${name} carries its layers inline at v2.3, as drafted`);
   }
 }
 

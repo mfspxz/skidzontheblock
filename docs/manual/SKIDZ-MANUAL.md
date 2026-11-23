@@ -704,6 +704,35 @@ snapshot is regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v2.3 (Lane D, Wave 14, 2026-11-23): fresh
+census at commit 65431dd — 102 committed receipts, every
+one accounted for: the 93 of the v2.2 census and nine
+more. Lane D's MANUAL-CENSUS9 is embodied in these intro
+notes per the standing precedent, and its SESSION-ZERO
+receipt is accounted in GAPS (a docs deliverable; its
+documentation is the findings file it filled and the
+exit sheet's Session Zero note). The rest are folded in
+here: DIVERGENCE's G4 draft is transcribed as
+§RESOLUTION and re-cut into the shape in this same pass,
+with fact preservation checked programmatically
+(receipts/MANUAL-CENSUS10-laneD.md) — the tail item the
+v2.1 and v2.2 censuses carried is closed; WO-201's and
+WO-202's drafts are transcribed verbatim as §THE LEDGER
+OF THINGS YOU OWN and §DRESSED FOR THE HAUNTING (both
+carry their Law of Root layers inline, as drafted);
+MAP-RENDER's draft is transcribed verbatim as §MAP
+RENDER (the shape as drafted); PERF4, which drafted no
+section, rides as a marked consolidation addendum under
+§PERFORMANCE; Lane A Wave 14's two acceptance harnesses
+(ENTITIES-UPDATE-ACCEPTANCE, STALE-TRAFFIC-ACCEPTANCE)
+are accounted in GAPS without sections, with their
+standing results recorded there. §SPEND gains pointer
+lines to §RESOLUTION — the settlement pair. The WO-108
+snapshot is regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -741,7 +770,7 @@ Contents of Part V:
 33. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
 34. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM addendum)
 35. §FULL-LIFE (WO-011-harness, consolidation draft, with the FULL-LIFE-LIVE addendum)
-36. §PERFORMANCE (WO-X05, consolidation draft, with the PERF2 addendum)
+36. §PERFORMANCE (WO-X05, consolidation draft, with the PERF2, PERF3 and PERF4 addenda)
 37. §ADAPTER (GAP-FIXES, consolidation draft)
 38. §BUS (U-021, consolidation draft)
 39. §GOVERNOR ONLINE (WO-101, consolidation draft)
@@ -760,7 +789,11 @@ Contents of Part V:
 52. §SPEND (SPEND)
 53. §THE BOOKS OF THE BLOCK (U-036)
 54. §THE ASK (U-038)
-55. GAPS
+55. §RESOLUTION (DIVERGENCE)
+56. §THE LEDGER OF THINGS YOU OWN (WO-201)
+57. §MAP RENDER (MAP-RENDER)
+58. §DRESSED FOR THE HAUNTING (WO-202)
+59. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -2362,6 +2395,44 @@ the game idling at its menu, not playing — the playing
 measurement is still owed by the pass that wires the
 new systems in.
 
+*Addendum (perf baseline v4, receipts/PERF4-laneA.md,
+Lane A; consolidation draft written by Lane D in v2.3 —
+the receipt drafted no section of its own).*
+
+**How.** The probe re-ran after the Wave 15 map render
+cut (§MAP RENDER), same method, three runs tabled on a
+shared box (load ~18–24, stated in the receipt).
+map.draw's best falls from 1.609 ms to 0.109 ms — about
+fifteen times cheaper — and its worst from 4.014 to
+0.371, putting it 16–55× under its 6.00 ms budget. A
+new play-adjacent scenario, map.draw with the camera on
+Main & Hastings over the full place set, runs a best of
+0.118 ms against the 7.291 ms per call the pre-cut
+measurement recorded at that camera (op stream 5,622 →
+396). The whole frame's best is 0.739 ms, 4% of the
+16.7 ms budget, and nothing is over budget in any run.
+
+**Why.** The three-wave finding is closed: map.draw's
+share of the measured system sum falls from 87–99% to
+12–27%, and no system stands within sight of its
+budget. What did not change is stated as plainly: the
+probe still runs in boot/menu state with the map-layer
+scenario beside it — the zone plate is ui.draw fed by
+integration wiring and is not expressible here — and
+ui.draw's standing watch (re-measure when the plate
+reads the live feed) carries to the integration pass
+unchanged. The true play-state run is still that pass's
+debt.
+
+**ELI25.** The game timed itself after the map learned
+to draw only what the camera sees: the map's cost fell
+about fifteen-fold, the whole frame costs a
+twenty-fifth of its allowance on the best run, and
+nothing is over budget. The footnote stands, unchanged:
+this is still the game at its menu with a map scenario
+beside it — the playing measurement is still owed by
+the pass that wires the new systems in.
+
 ## §ADAPTER — one shape for every transition
 
 *Source: receipts/GAP-FIXES-laneB.md (GAP-FIXES, Lane B).
@@ -3046,6 +3117,12 @@ let you cross out a line and write a smaller number —
 you write a new line that says what you spent and
 why, and anyone reading the book can add it up.
 
+*The queue this debit rides is §SYNC's. When two
+devices settle against one account and their books
+fork, the debit is not edited back into line —
+§RESOLUTION is how the two books become one again:
+deliberately, with nothing dropped.*
+
 ## §THE BOOKS OF THE BLOCK
 
 *Source: receipts/U-036-laneC.md (U-036, Lane C).
@@ -3129,6 +3206,136 @@ dealer on the benches and he says twelve — on the
 blanket, nine — and he tells you which ground set the
 price. The number he shows you is the number that
 settles.
+
+## §RESOLUTION — when your two lives disagree
+
+*Source: receipts/DIVERGENCE-laneB.md (DIVERGENCE,
+Lane B). Transcribed from the receipt's G4 draft and
+re-cut into Law of Root shape in consolidation v2.3,
+with fact preservation checked against the draft (see
+receipts/MANUAL-CENSUS10-laneD.md).*
+
+**How.** Play on two devices against one name and the
+books will fork: whatever the second device earned
+alone, the street's ledger (the server) may have
+already spent differently. Sync tells you in the
+open — your fold, the street's fold, and the word
+`diverged`. Resolution is a deliberate act, never a
+silent one: the queue drains first (a death still in
+your outbox rides to the street before anything is
+compared), then your device takes the street's chains
+as canonical and re-reads its whole life from them.
+Run it twice and the second run does nothing — a
+resolved book stays resolved.
+
+**Why.** Nothing of yours vanishes: every refused
+transition stays on your rejected list with the
+governor's reason, and any life you lived that the
+street's books don't hold is kept verbatim on the
+device, named in the resolution record. What changes
+is only whose receipts your meters fold from.
+
+**ELI25.** Two notebooks about the same life disagree.
+The game shows you both totals and says the word —
+diverged — out loud. Settling it is something you do
+on purpose: first, everything still unsent rides to
+the street; then your device copies the street's
+chains as the true book and re-reads its whole life
+from them. Nothing you did is thrown away — the
+refused lines stay on your rejected list with their
+reasons, and a life the street's books don't hold
+stays on your device word for word, named in the
+record of the settlement. Settle it again and nothing
+happens: a resolved book stays resolved.
+
+## §THE LEDGER OF THINGS YOU OWN
+
+*Source: receipts/WO-201-laneB.md (WO-201, Lane B).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v2.3; the draft carries its Law of Root
+layers inline, as drafted.*
+
+§THE LEDGER OF THINGS YOU OWN. What you own in SkidZ
+is not a flag on your account; it is a chain of
+receipts, sealed one to the next, that anyone can add
+up. A grant writes an entry; a refund writes another
+entry that names the first — nothing is ever erased,
+so the book always shows both the buying and the
+giving-back. The governor's books (your rep, your
+cash-handled, your deaths) are a different ledger
+entirely, and the store cannot touch them: refunding a
+coat does not un-earn a single night. Why a chain and
+not a database flag: a flag can be flipped by anything
+that reaches it; a chain has to be forged link by
+link, and the fold is recomputed from the links on
+every read — here, on the server, and in a stranger's
+client before your ghost is allowed to wear the coat.
+ELI25: your stuff is a receipt book, not a sticker —
+tear out a page and the page numbers stop adding up,
+and everyone can see it.
+
+## §MAP RENDER
+
+*Source: receipts/MAP-RENDER-laneA.md (MAP-RENDER,
+Lane A). Transcribed verbatim from the receipt's G4
+draft in consolidation v2.3; the draft carries the
+Law of Root shape as drafted.*
+
+**How.** The map draws only what the camera can see.
+Roads are drawn piece by piece — shoulder, body,
+centre dashes — and each piece is emitted only if its
+own rectangle touches the view (expanded by the
+MAP_RENDER_DIALS cull margin, shipped zero). Dashes
+are still laid on the world's 64-pixel grid, so they
+never shift phase as the camera moves; the loop simply
+starts at the first dash that can be seen and stops at
+the last. Alley bounds, once recomputed from raw
+points on every frame for all 1,794 alleys, are
+computed once when the world loads.
+
+**Why.** The road layer ignored the camera: at Main &
+Hastings a frame emitted 5,622 canvas operations,
+5,160 of them centre dashes for roads up to 21,494
+pixels long — 92% of the work drew pixels nobody could
+see, and a 1×1 view still cost 81% of a full frame.
+After the cut the same scene emits 396 operations, and
+a recording harness proves the surviving stream is the
+old stream minus exactly the off-screen road ops, in
+order — pixel-identical by construction, not by eye.
+
+**ELI25.** Imagine painting every street line in the
+whole city before opening the window blinds. Now the
+painter only paints the block outside your window —
+and a checker with the old painting's full instruction
+list verifies that everything left out was outside the
+window, and everything inside is stroke-for-stroke the
+same.
+
+## §DRESSED FOR THE HAUNTING
+
+*Source: receipts/WO-202-laneB.md (WO-202, Lane B).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v2.3; the draft carries its Law of Root
+layers inline, as drafted.*
+
+§DRESSED FOR THE HAUNTING. The shop window is not a
+screen; it is other people's worlds. What you buy is
+worn by your ghost — the stain you leave, the sleeper
+someone finds — and every client that renders you
+reads your entitlement chain and folds it themselves
+before dressing you, so a coat you refunded comes off
+in strangers' games too, and a coat you never owned
+cannot be drawn on you by a lying server. Slots work
+the same way: your locker's size is arithmetic over
+receipts (base four, plus four per copy, capped by
+dial), not a number stored somewhere. Why render from
+the fold and not a profile field: a profile field says
+what a server claims; the fold is what the receipts
+prove — and in this game the receipts are the only
+witnesses that never blink. ELI25: you don't carry a
+photo of your coat; you carry the receipt book, and
+every world you haunt adds it up before it lets you
+wear anything.
 
 ## GAPS
 
@@ -3307,22 +3514,68 @@ above.)
   tools/divergence_test.mjs) stood in the tree at
   census. It is carried into the new tail below, named
   again, not chased.
-- **Committed after the v2.2 census** — the v2.2
-  census was taken at commit 82f5db1: 93 committed
-  receipts, all accounted for. In flight at this
-  writing, receipts not yet committed: Lane B's Wave 8
-  Unit 2 (diverged-chain resolution — carried from the
-  v2.1 tail; working-tree changes in the governor/sync
-  surfaces and the backend, no receipt yet), Lane C's
-  Wave 13 population pass (the six corner zones
-  generalized over the whole DTES, on the principal's
-  order; uncommitted derivation work —
+- **Committed after the v2.2 census** — CLOSED in
+  consolidation v2.3 (Lane D, Wave 14). The v2.2 census
+  was taken at commit 82f5db1: 93 committed receipts,
+  all accounted for. MANUAL-CENSUS9 joined the embodied
+  consolidation receipts. Everything this entry named
+  has landed and is folded in: Lane B's Wave 8 Unit 2
+  (DIVERGENCE as §RESOLUTION, transcribed from its G4
+  draft and re-cut in the same pass — the tail item
+  carried since v2.1 is closed) and Lane D's own Wave
+  13 Unit 2 (SESSION-ZERO, accounted below without a
+  section). Landed beside them and folded in the same
+  pass: Lane B's Wave 9 (WO-201 as §THE LEDGER OF
+  THINGS YOU OWN and WO-202 as §DRESSED FOR THE
+  HAUNTING, both transcribed verbatim — their drafts
+  carry the Law of Root layers inline) and Lane A's
+  Waves 14–15 (MAP-RENDER as §MAP RENDER, transcribed
+  verbatim — its draft carries the shape; PERF4, which
+  drafted no section, as a marked consolidation
+  addendum under §PERFORMANCE). Three receipts of the
+  nine are accounted without a section: SESSION-ZERO
+  (Lane D, Wave 13, Unit 2) drafted no G4 section — a
+  docs deliverable whose documentation is the findings
+  file it filled (docs/playtest-kit/
+  SESSION-ZERO-FINDINGS.md) and the Session Zero note
+  on the exit sheet (docs/PHASE0-EXIT-STATUS.md); the
+  kit's state rides the exit sheet, per the
+  PLAYTEST-KIT precedent. ENTITIES-UPDATE-ACCEPTANCE
+  and STALE-TRAFFIC-ACCEPTANCE (Lane A, Wave 14)
+  drafted no G4 sections and need none — failing-first
+  acceptance harnesses for the coordinator's
+  integration pass, of the WIRING-DETERMINISM class;
+  their documentation is the receipts and the suites.
+  Their standing results are recorded here so the
+  pass's entry conditions are on the book:
+  entities_update_test stands at 10/12 with 2
+  expected-red (the shipped loop's frozen clock and
+  weather view) and exit 1 by design until
+  Entities.update is wired into V1.update;
+  stale_traffic_test stands at 7/10 with 3 expected-red
+  and exit 1 by design until the weatherView predicate
+  in v1-entities.js widens to LIVE || STALE. One item
+  this entry named has still NOT landed as a receipt:
+  Lane C's Wave 13 population pass — its derivation
+  work stood uncommitted in the tree at the v2.2 census
+  and stands uncommitted still (client/data/
+  corners.json, client/js/v1-corners.js and the
+  build-corners compiler modified;
   data/derived-anchors.json,
-  tools/measure-derived-frame.mjs — stood in the tree
-  at census), Lane A's Wave 14, the coordinator's
-  integration pass, and Lane D's own Wave 13 Unit 2
-  (the playtest kit's Session Zero shakedown — a
-  facilitator dry run, not the exit playtest).
+  tools/measure-derived-frame.mjs and
+  tools/zone_derivation_test.mjs untracked). It is
+  carried into the new tail below, named again, not
+  chased.
+- **Committed after the v2.3 census** — the v2.3
+  census was taken at commit 65431dd: 102 committed
+  receipts, all accounted for. In flight at this
+  writing, receipts not yet committed: Lane C's Wave 13
+  population pass (the six corner zones generalized
+  over the whole DTES, on the principal's order;
+  derivation work uncommitted in the tree — carried
+  from the v2.2 tail), the coordinator's integration
+  pass, and Lane D's own Wave 14 Unit 2 (the playtest
+  kit's v2 revision, answering Session Zero's K1–K9).
   Whatever else lands after this census is named here
   so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
@@ -3422,13 +3675,23 @@ above.)
   (receipts/MANUAL-CENSUS9-laneD.md). The §BUNDLE and
   §PERFORMANCE addenda added in v2.2 ride inside
   sections already in the shape. The standing exception
-  list is §DIALS by design, alone.)
-- **Uncommitted receipts** — none at v2.2 either: no
+  list is §DIALS by design, alone.) (v2.3 rider: of the
+  sections folded in v2.3, §MAP RENDER carries the
+  shape as drafted and §RESOLUTION — whose source draft
+  carried no Root markers — is re-cut at fold-in on the
+  v2.0–v2.2 precedent, fact preservation checked
+  programmatically (receipts/MANUAL-CENSUS10-laneD.md);
+  §THE LEDGER OF THINGS YOU OWN and §DRESSED FOR THE
+  HAUNTING carry their layers inline, as drafted; the
+  PERF4 addendum added in v2.3 rides inside a section
+  already in the shape. The standing exception list is
+  §DIALS by design, alone.)
+- **Uncommitted receipts** — none at v2.3 either: no
   receipt files sit uncommitted in the working tree.
   The in-flight waves named in the tail entry have
   uncommitted code, tests and data in the tree (Lane
-  B's divergence surfaces, Lane C's population
-  derivation) but have not written their receipts yet.
+  C's population derivation) but have not written
+  their receipts yet.
   (At v1 this entry named
   receipts/GAP-FIXES-laneB.md; it has since been committed
   and its section is §ADAPTER above.)

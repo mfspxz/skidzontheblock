@@ -109,3 +109,20 @@ U-002 lands and the tree is worth mirroring.
   pickups) per the header comment in juice.js. Acceptance:
   boot_test still green + shake visible in a captured
   frame description. Deps: U-008. Status: QUEUED.
+
+- U-010..U-017 BRAINSTORM UNITS (renumbered from the
+  brainstorm doc's U-008..U-015, which collided with the
+  visual wave) — full text in docs/BRAINSTORM-2026-11-22.md:
+  U-010 live vehicle layer (real GTFS-RT off the repeater,
+  labelled sim fallback), U-011 dawn settlement rite,
+  U-012 THE BOOKS (governor receipts printed in the RAG),
+  U-013 buff crew pass, U-014 stain cinema, U-015 diegetic
+  exchange (NPC token budgets), U-016 depot sim on the real
+  VanCan payout function (locked 69/21/10 vectors),
+  U-017 credits alley + dials door. All QUEUED.
+
+- RFC-002 ADOPTED 2026-11-23: docs/RFC-002-THE-ESTATE-IS-
+  THE-ENGINE.md — the dogfood map (proof-ledger papers,
+  Noter federation, exchange NPC brains, SupDox manuals,
+  repeater transit, governor receipts). Its deliverables
+  ride the queue above; SP core still gates (RFC-001 F1).

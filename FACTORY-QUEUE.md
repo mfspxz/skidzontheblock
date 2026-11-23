@@ -1591,6 +1591,26 @@ U-002 lands and the tree is worth mirroring.
     credits.js — Lane A's audit finding) + the
     v1-merch buried constants move into dials
     (G3 relocation, values unchanged).
+  - MANUAL v2.3 DONE 2026-11-23 (Lane D): census
+    102 receipts, all accounted; §RESOLUTION
+    folded — the divergence tail carried since
+    v2.1 is CLOSED (fact preservation 24/24);
+    snapshot 84 sections; manuals_test 330/330
+    (coordinator-verified). Commit 59fd380.
+  - PLAYTEST KIT v2 DONE 2026-11-23 (Lane D): all
+    nine Session Zero friction items fixed, one
+    per item — BLOCKED is now a first-class
+    verdict, the launch path and "it plays"
+    criterion are written down, the dry-run
+    procedure is sanctioned in the kit (subordinate
+    to the protocol for real sessions). Protocol
+    itself untouched; seven proposed amendments
+    sit in the run sheet's appendix for the
+    principal. The kit is ready for a real
+    stranger once integration lands.
+  - Lane D Wave 15 DISPATCHED: regression manifest
+    refresh (the population pair listed; full gate
+    re-run and reported) + manual v2.4 fold-in.
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

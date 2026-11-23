@@ -56,6 +56,7 @@ const { MERCH_DIALS } = await import('../client/js/v1-merch.js');
 const { EPISODE_DIALS } = await import('../client/js/systems/episodes.js');
 const { ZONE_DIALS } = await import('../client/js/systems/zone-net.js');
 const { PARTY_DIALS } = await import('../client/js/systems/party.js');
+const { FEDERATION_DIALS } = await import('../client/js/systems/federation.js');
 const { DIALOGUE_UI_DIALS } = await import('../client/js/ui.js');
 
 let checks = 0;
@@ -106,8 +107,8 @@ console.log('credits alley');
 console.log('dials door');
 {
   ok(Object.keys(DIAL_REGISTRIES).sort().join(',')
-    === 'a11y,barCrowd,books,buff,bus,cognition,config,credits,dawn,day,depot,dialogueUi,encounters,episodes,input,jobs,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,press,replay,skytrain,sleep,stain,store,survival,sync,systems,transit,walls,weather,zoneNet,zoneStatus,zoneUi',
-    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi — the door missing list is empty)');
+    === 'a11y,barCrowd,books,buff,bus,cognition,config,credits,dawn,day,depot,dialogueUi,encounters,episodes,federation,input,jobs,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,press,replay,skytrain,sleep,stain,store,survival,sync,systems,transit,walls,weather,zoneNet,zoneStatus,zoneUi',
+    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation — the door missing list is empty)');
   // The door holds the registries themselves, not copies — the
   // Wave 14 closure, proven by object identity per registry.
   const gapClosure = {
@@ -133,6 +134,11 @@ console.log('dials door');
   ok(snapshotDials().dialogueUi && snapshotDials().dialogueUi.maxWidthPx === 640
     && snapshotDials().dialogueUi.dripMax === 7,
     'the snapshot seals the dialogueUi registry at its shipped values alongside the rest');
+  ok(DIAL_REGISTRIES.federation === FEDERATION_DIALS, "door key 'federation' is the registry itself (Wave 20 follow-through — the door's missing list is empty again)");
+  ok(snapshotDials().federation && snapshotDials().federation.attestationTtlS === 86400
+    && snapshotDials().federation.carrySource === 'federation-carry'
+    && snapshotDials().federation.defederatedSource === 'federation-defederated',
+    'the snapshot seals the federation registry at its shipped values alongside the rest');
   ok(snapshotDials().party && snapshotDials().party.startHour === 21
     && snapshotDials().party.endHour === 7 && snapshotDials().party.maxEntrants === 100,
     'the snapshot seals the party registry at its shipped values alongside the rest');

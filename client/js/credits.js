@@ -64,6 +64,7 @@ import { STORE_DIALS } from './systems/store-catalog.js';
 import { EPISODE_DIALS } from './systems/episodes.js';
 import { ZONE_DIALS } from './systems/zone-net.js';
 import { PARTY_DIALS } from './systems/party.js';
+import { FEDERATION_DIALS } from './systems/federation.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -214,6 +215,14 @@ export const DIAL_REGISTRIES = {
   // wires it under the proposed key and the missing list is
   // EMPTY again.
   party: PARTY_DIALS,
+  // Wave 20 door follow-through: FEDERATION_DIALS
+  // (systems/federation.js, WO-402) was named the
+  // door's one missing registry in Lane A's DIALS5
+  // receipt while the module was uncommitted Lane B
+  // work; federation.js has since committed
+  // (0d1daad), so the door wires it under the
+  // proposed key and the missing list is EMPTY again.
+  federation: FEDERATION_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   skytrain: SKYTRAIN_TUNING,

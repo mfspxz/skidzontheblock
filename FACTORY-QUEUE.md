@@ -159,3 +159,33 @@ U-002 lands and the tree is worth mirroring.
   RESOLVED): NIM was never down; the router ignored
   body.model. Pins + loud substitution headers live;
   pinned 550B probe served by the 550B in ~4 s.
+
+- FOUR-LANE WAVE 1 (dispatched 2026-11-23 04:54 PST on Zack's
+  order; RFC-003 governs; lanes keep their file ownership):
+  Lane A U-010→WO-004 RUNNING. Lane B WO-005→WO-006 RUNNING.
+  Lane D U-016→U-012→U-011 BLOCKED before starting —
+  execution-risk flag on the repo; missing input = Zack's
+  explicit go to execute repo content (decision asked in the
+  SkidZ side chat 2026-11-23 05:00 PST).
+  Lane C DONE + INTEGRATED:
+  - WO-010 DONE 2026-11-23 (Lane C) — client/js/stain.js +
+    client/js/replay.js: permadeath, account persistence
+    (rep −10% tithe dial, locker 4 slots structurally
+    undiggable), hash-sealed input logs, stain write/playback
+    of the last 30.00 s, ghost sampler. Receipt:
+    receipts/WO-010-laneC.md. Commits 4408052. tools/
+    stain_test.mjs: 38 checks ALL PASS.
+  - U-014 STAIN CINEMA DONE 2026-11-23 (Lane C) — programme
+    builder (Pigeon Park, view-count order), ghost skins,
+    dream-stain full-log playback. Receipt:
+    receipts/U-014-laneC.md. Commit 00e8b88.
+  - INTEGRATION DONE 2026-11-23 (coordinator) — main.js wires
+    the recorder (per fixed update), game.onDeath →
+    applyDeath at the v1.js respawn point (stain + tithe
+    before respawn), stain markers + ghost playback rendered
+    between V1.draw and Player.draw, proximity touch counts
+    a view. Commit 3569b65, main.js + v1.js signed. Boot
+    test green (180 frames, 0 throws); stain test 38/38.
+  - Lane C Wave 2 DISPATCHED: WO-009 remainder (sleep spots
+    + quality ladder, digger NPCs, 100-night sim) → U-013
+    buff crew pass.

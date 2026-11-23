@@ -695,3 +695,24 @@ U-002 lands and the tree is worth mirroring.
     v1.js / jobs.js wiring next (GAP rulings, SW
     registration, zone feed + spawner, depot rebind,
     sleep/buff/survival/governor into the live loop).
+  - MANUAL GAPS CLOSURE DONE 2026-11-23 (Lane D) —
+    six sections drafted from receipts (§SLEEP-CHANCE,
+    §SAVES, §FULL-LIFE, §PERFORMANCE, §WEATHER + CLOCK
+    addendum, §CREDITS addendum), silences named not
+    filled. Commit 9e4419b. FINDING: the tree outgrew
+    the v1 census (37 receipts, not 30) — the manual's
+    GAPS tail now names the post-census owes
+    (§CORNERS / §ZONE STATUS / §WHO STANDS WHERE
+    drafts untranscribed; GAP-FIXES / WO-101 /
+    WO-011-bundle / DIAL-SHEET-ADDENDUM with no G4
+    section found).
+  - LAW-OF-ROOT RE-CUT (exemplar) DONE 2026-11-23
+    (Lane D) — §SLEEP re-cut How/Why/ELI25 with a
+    programmatic fact-preservation check (all facts
+    KEPT, original ELI25 line verbatim); the six new
+    sections were already in Root shape; 16 sections
+    named as awaiting the re-cut. Commit 2113be6.
+    Coordinator spot-verified Part V structure.
+  - Lane D Wave 5 DISPATCHED: post-census completion
+    (fresh census, transcribe + draft everything
+    named) → Law-of-Root re-cut of the remaining 16.

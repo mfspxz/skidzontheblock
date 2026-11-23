@@ -914,3 +914,55 @@ U-002 lands and the tree is worth mirroring.
     DOCTRINE supersedes wherever they are worked —
     same treatment as U-081; briefs must re-express
     them as dealt/composed state.
+  - MANUAL v1.7 DONE 2026-11-23 (Lane D) — census
+    54/54; §SYNC, §HAUNTING SERVICE, §ZONE UI,
+    §PRESS KIT folded verbatim + §BUNDLE addendum;
+    TOC 36=36. §ZONE UI stands in draft shape (no
+    why/ELI25 in its source draft) — named in GAPS
+    for the next re-cut. Commit cfb132c.
+  - DEPOT LIVE-SETTLEMENT PARITY DONE 2026-11-23
+    (Lane D) — tools/depot_live_test.mjs 56/56
+    (coordinator re-ran): depot transitions settle
+    through the real WO-102 sync path; harness fold
+    == local fold cent-for-cent (2505¢; release of
+    the held 147 → 2652¢); held runs settle NOTHING;
+    live smoke on production agrees (210 → 357 after
+    release). No divergences, no fix spec owed.
+    Commit 8f6c98e. THE MONEY PATH IS PROVEN END TO
+    END AGAINST THE LIVE SERVICE.
+  - U-019 TIME-WEATHER SYNCHRONIZATION DONE
+    2026-11-23 (Lane A) — systems/day.js is the real
+    day-cycle module: Vancouver clock + weather state,
+    game day 07:00→07:00 (dial asserted equal to
+    dawn.js's settleHour), crossing the break returns
+    exactly one day-rollover event — the event dawn
+    settlement consumes; offline walk produces a
+    byte-identical event array. tools/day_cycle_test
+    18/18. Commit 2f85467.
+  - U-020 OFFLINE WEATHER FALLBACK DONE 2026-11-23
+    (Lane A) — weather.js consumes the SW stale
+    contract: mode STALE with the TRUE age (ages round
+    UP — staleness never understated); STALE is a
+    measured reading for survivalEffects; sw.js gained
+    one minimal branch (non-ok HTTP falls back to the
+    stale envelope too). tools/u020_fallback_test
+    19/19. Commit ffda71b. OWES: (1) credits wall
+    weather panel re-cut — Lane C, added to Wave 9;
+    coordinator verified credits red is weather-only.
+    (2) INTEGRATION CALL: v1-entities traffic rain
+    normalization keys on mode==='LIVE' only — under
+    STALE it uses the offline prior for traffic
+    scaling (display already reads STALE verbatim).
+    Coordinator's inclination at the pass: widen to
+    LIVE||STALE (STALE is measured, survivalEffects
+    already treats it so). (3) wo004_wiring_test
+    flaked once at load ~19 (50 ms settle window) —
+    noted, not chased.
+  - Lane A Wave 9 DISPATCHED: U-021 event bus core
+    (systems/bus.js module; main.js wiring = the
+    integration pass) → U-022 player save contract
+    schema (canonical signable JSON riding Lane B's
+    save.js envelope).
+  - Lane D Wave 8 DISPATCHED: WO-108 manuals
+    in-world (systems/manuals.js + generated snapshot
+    of the manual) → dawn live-settlement parity.

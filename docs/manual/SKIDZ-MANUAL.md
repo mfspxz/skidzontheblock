@@ -535,6 +535,25 @@ coordinator receipt's draft, already in Law of Root shape)
 ride as addenda under §TRANSIT. Work still in flight when
 this census was taken is named in GAPS as the new tail.*
 
+*Consolidation v1.6 (Lane D, Wave 6, 2026-11-23): the
+final Law of Root re-cut has landed. The four v1.3
+verbatim transcriptions (§CORNERS, §ZONE STATUS, §WHO
+STANDS WHERE, §ENCOUNTERS), the v1.5 transcription of the
+same class (§THE SHIPPED HAUNTS), and the three addenda
+still standing in draft shape (the §JOBS TIP-FIX addendum,
+the §TRANSIT U-010-integration addendum, the
+§ACCESSIBILITY follow-through addendum) are re-cut into
+how-to + why + ELI25, with fact preservation checked
+programmatically against the drafts. The §TRANSIT addenda
+added in v1.5 were written in the shape. Part V now stands
+entirely in Law of Root shape, with one exception: §DIALS,
+excepted by design with its reason recorded in the section
+and in GAPS (§OFFLINE WEATHER was shaped inline in its v1
+draft). The GAPS Structure entry is closed; what remains
+in GAPS is WO-X03 (no section by design), the two pointers
+(DEPOT-SWAP, U-014), and the live tail of receipts newer
+than the v1.5 census.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -656,14 +675,22 @@ lies and never rounds in your favour.
 
 ### §JOBS addendum — why your tip is what it is (TIP-FIX)
 
-Nobody rolls dice on your passenger. Your tip is your
-driving: get there on the routed time, don't hit anything,
-don't wander. The fare receipt shows the three parts —
-fast, clean, direct — in cents, and the ride numbers behind
+**How.** Your tip is your driving, in three parts — fast
+(get there on the routed time), clean (don't hit
+anything), direct (don't wander). The fare receipt shows
+the three parts in cents, and the ride numbers behind
 them. Drive a clean, quick, straight fare and the tip is
-the full 30%. Bang the trike up and dawdle, and you'll watch
-each part shrink for the reason it shrank. Same ride, same
-tip, every time.
+the full 30%.
+
+**Why.** Nobody rolls dice on your passenger: the tip is
+composed from the ride itself, so the same ride pays the
+same tip, every time — and if you bang the trike up and
+dawdle, you'll watch each part shrink for the reason it
+shrank.
+
+**ELI25.** Your tip is a grade on the ride you just drove:
+quick, clean, and straight pays in full, and the receipt
+shows which part of the driving cost you when it doesn't.
 
 ## §THE DEPOT
 
@@ -835,16 +862,20 @@ remembers what the block watches."*
 (HAUNTINGS-CURATED, Lane C). Transcribed verbatim from the
 receipt's G4 draft in consolidation v1.5.*
 
-A fresh copy of the game is already
-haunted. Six deaths ship with it — the hero the bus got,
-the sleeper who was dug, the old-timer whose stain turned
-gold — each one a real fixture from the game's own
-testing, each one labelled with where it came from. They
-are not yours: they never fade, they never prune, and
-the game never counts them as your dead. They're the
-block's memory before you arrived. Your own stains join
-the same ground the first time you die — and yours are
-the ones the block can forget.
+**How.** A fresh copy of the game is already haunted. Six
+deaths ship with it — the hero the bus got, the sleeper
+who was dug, the old-timer whose stain turned gold — each
+one a real fixture from the game's own testing, each one
+labelled with where it came from. Your own stains join
+the same ground the first time you die.
+
+**Why.** They're the block's memory before you arrived —
+and they are not yours: they never fade, they never
+prune, and the game never counts them as your dead.
+
+**ELI25.** The game arrives already haunted by six
+strangers' deaths that stay forever. Yours join them when
+you die — and yours are the ones the block can forget.
 
 ## §SAVES — your save carries a version stamp
 
@@ -1030,10 +1061,18 @@ the repeater answers, and on a printed timetable when it
 doesn't — and the screen tells you which one you're looking
 at.
 
-*Addendum (U-010 integration):* Buses no longer teleport
-you. Stand at a stop, wait, board, ride, get off at the
-next stop — and a moving bus in the street will still ruin
-your day if you cross in front of it.
+*Addendum (U-010 integration):*
+
+**How.** Buses no longer teleport you. Stand at a stop,
+wait, board, ride, get off at the next stop.
+
+**Why.** The ride happens in the street, not in a menu —
+and a moving bus in the street will still ruin your day
+if you cross in front of it.
+
+**ELI25.** You ride the bus the way you ride a bus: wait
+for it, get on, get off. Step in front of one that's
+moving and it hits you like one.
 
 ### §TRANSIT addendum — the flip is proven (TRANSIT-LIVE)
 
@@ -1113,65 +1152,92 @@ frame).
 
 *Source: receipts/U-026-laneC.md (U-026, Lane C).*
 
-The twin's corners are zones, not vibes. Six zones were
-compiled from the real block (U-004): two merch-blanket
-stretches, the Native Block, the benches, the Carnegie
-quadrant, and the NW pharmacy corner. Standing somewhere is
-a geometric fact: the smallest zone containing you is your
-zone, and the crossing at Main & Hastings belongs to none
-of them. Each zone carries its compiled rules (who sets up,
-who hangs out, who never does) and renders in its own style
-— checker for the blankets, stripes for the Native Block,
-planks for the benches — so the ground itself tells you
-where you are before anyone says a word.
+**How.** The twin's corners are zones, not vibes. Six
+zones were compiled from the real block (U-004): two
+merch-blanket stretches, the Native Block, the benches,
+the Carnegie quadrant, and the NW pharmacy corner.
+Standing somewhere is a geometric fact: the smallest zone
+containing you is your zone, and the crossing at Main &
+Hastings belongs to none of them. Each zone carries its
+compiled rules (who sets up, who hangs out, who never
+does).
+
+**Why.** The zones are compiled from the real block rather
+than invented, and each renders in its own style — checker
+for the blankets, stripes for the Native Block, planks for
+the benches — so the ground itself tells you where you are
+before anyone says a word.
+
+**ELI25.** The corner is cut into six named patches, each
+with its own rules and its own look. The smallest patch
+you're standing in is where you are — and the big crossing
+in the middle belongs to none of them.
 
 ## §ZONE STATUS
 
 *Source: receipts/U-027-laneC.md (U-027, Lane C).*
 
-A corner announces itself before anyone talks. Every zone
-carries a standing cast — dealers heavy on the benches,
-outreach holding the Native Block — and your reputation
-walks in ahead of you: run your dealer meter up and dealer
-presence thickens everywhere; let the heat climb and the
-law's presence climbs with it, patrol by patrol. Bodies
-count too — a zone full of outreach workers reads outreach,
-whatever the meters say. The status feed shows the levels
-and, underneath, the reasons: nothing on the block is
-atmosphere, everything is accounted for.
+**How.** Every zone carries a standing cast — dealers
+heavy on the benches, outreach holding the Native Block —
+and your reputation walks in ahead of you: run your dealer
+meter up and dealer presence thickens everywhere; let the
+heat climb and the law's presence climbs with it, patrol
+by patrol. Bodies count too — a zone full of outreach
+workers reads outreach, whatever the meters say. The
+status feed shows the levels and, underneath, the reasons.
+
+**Why.** A corner announces itself before anyone talks —
+and it can, because nothing on the block is atmosphere,
+everything is accounted for.
+
+**ELI25.** Before anyone says a word, the corner tells you
+who's strong there — and the feed shows its working: your
+meters, the heat, and the bodies standing in it.
 
 ## §WHO STANDS WHERE
 
 *Source: receipts/U-028-laneC.md (U-028, Lane C).*
 
-Nobody on the block is decoration. The blankets have their
-vendors, the benches have their dealers, the Native Block
-has its outreach workers and smoke sellers and no hangout
-crowd at all — because that's how the corner actually runs,
-and the game deals it that way. The cast changes when the
+**How.** Nobody on the block is decoration. The blankets
+have their vendors, the benches have their dealers, the
+Native Block has its outreach workers and smoke sellers
+and no hangout crowd at all. The cast changes when the
 inputs change: night closes the vendors' windows, a strong
 dealer reputation packs the benches deeper, and when the
-heat climbs the dealers thin out and Sergeant Park appears
-— not because a die said so, but because the pressure did.
-Read the corner before you work it; the corner is readable.
+heat climbs the dealers thin out and Sergeant Park appears.
+
+**Why.** That's how the corner actually runs, and the game
+deals it that way: Sergeant Park appears not because a die
+said so, but because the pressure did. Read the corner
+before you work it; the corner is readable.
+
+**ELI25.** Who stands where is dealt from the time, your
+reputation, and the heat — every body on the block is there
+for a reason the game can name.
 
 ## §ENCOUNTERS
 
 *Source: receipts/U-029-laneC.md (U-029, Lane C).*
 
-Walk up to somebody and the corner decides what kind of
-conversation it is. A vendor sells — what's on the blanket,
-at the price on the blanket, first thing your cash covers.
-Outreach talks, and what Ana can offer you depends on the
-doors your reputation has opened: earn the block's trust
-and the couch appears. A dealer negotiates, and the
+**How.** Walk up to somebody and the corner decides what
+kind of conversation it is. A vendor sells — what's on the
+blanket, at the price on the blanket, first thing your cash
+covers. Outreach talks, and what Ana can offer you depends
+on the doors your reputation has opened: earn the block's
+trust and the couch appears. A dealer negotiates, and the
 negotiation is the bag check — you look at what's on offer,
 and the price is the street price bent by your standing:
 run the dealer meter up and the bands soften, fifty buys
-you the audience rate. None of it is chance. The cast was
-dealt by the corner, the price was composed by your record,
-and every outcome will tell you exactly which inputs made
-it so.
+you the audience rate.
+
+**Why.** None of it is chance. The cast was dealt by the
+corner, the price was composed by your record, and every
+outcome will tell you exactly which inputs made it so.
+
+**ELI25.** Talk to someone and you get the conversation
+their corner deals: buy from vendors, talk with outreach,
+haggle with dealers — and the price always shows the record
+that bent it.
 
 ## §THE EXCHANGE — why people say what they say
 
@@ -1384,12 +1450,22 @@ Nothing is told by colour alone — every faction also has a
 symbol and a name. Every button is big enough to hit with a
 thumb.
 
-*Addendum (WO-X04 follow-through):* At large text sizes the
-HUD wraps onto extra rows and menu panels grow to fit their
-titles — text never runs off the screen. Prompts drawn on
+*Addendum (WO-X04 follow-through):*
+
+**How.** At large text sizes the HUD wraps onto extra rows
+and menu panels grow to fit their titles. Prompts drawn on
 the canvas are buttons too: any prompt that names an action
 can be tapped, and its tap area is at least 44 px even when
 the drawn box is smaller.
+
+**Why.** Text never runs off the screen, and the 44 px
+promise holds for every target the game draws — a prompt's
+drawn box may be small, but the target it makes is
+thumb-sized, like every other button's.
+
+**ELI25.** Big text wraps instead of falling off the
+screen, and even the little prompts drawn on the world are
+big enough to tap.
 
 ## §DIALS
 
@@ -1773,8 +1849,8 @@ above.)
   MANUAL-ROOT2 join the embodied consolidation receipts.
 - **Committed after the v1.5 census** — the v1.5 census
   was taken at commit e68c528: 47 committed receipts, all
-  accounted for. This wave's own MANUAL-CENSUS3 joins the
-  embodied consolidation receipts. Still in flight at
+  accounted for. This wave's own MANUAL-CENSUS3 and
+  MANUAL-ROOT3 join the embodied consolidation receipts. Still in flight at
   this writing, receipts not yet committed: Lane B's
   WO-102/WO-103 wave (its code is visible in the working
   tree — backend/src/noter.js, backend/src/haunting.js,
@@ -1793,37 +1869,38 @@ above.)
 - **U-014** (receipts/U-014-laneC.md, Lane C) — NOT a gap:
   covered by §HAUNTING per its own receipt (see the note
   under §HAUNTING above).
-- **Structure** — CLOSED in consolidation v1.4 (Lane D,
-  Wave 5), with one exception and one named remainder. The
-  Law of Root re-cut (how-to + why + ELI25 per system) has
-  landed for every Part V section that arrived as a single
-  prose block: the seven of v1.2 (§SLEEP, §SLEEP-CHANCE,
+- **Structure** — CLOSED in full in consolidation v1.6
+  (Lane D, Wave 6); the v1.4 version of this entry closed
+  it with one exception and one named remainder, and the
+  remainder has now landed. The Law of Root re-cut
+  (how-to + why + ELI25 per system) stands for every Part
+  V section: the seven of v1.2 (§SLEEP, §SLEEP-CHANCE,
   §SAVES, §FULL-LIFE, §PERFORMANCE, and the §WEATHER +
   CLOCK and §CREDITS addenda), §OFFLINE WEATHER (already
   shaped inline in its v1 draft), the v1.3 consolidation
-  drafts (written in the shape: §ADAPTER, §GOVERNOR ONLINE,
-  §BUNDLE, §ART PASS, the §DIALS addendum), and the fifteen
-  re-cut in v1.4 (§STATUS, §RESPECT, §JOBS, §THE DEPOT,
-  §HAUNTING, §SURVIVAL, §WEATHER + CLOCK, §TRANSIT,
-  §THE EXCHANGE, §THE BUFF, §DAWN SETTLEMENT, §THE BOOKS,
-  §CREDITS, §TELEMETRY, §ACCESSIBILITY — main sections
-  where a section carries addenda). Fact preservation for
-  the v1.4 set was checked programmatically (shape markers
-  + fact tokens per section, whitespace-normalized): all
-  kept; the §JOBS re-cut absorbed its v1 consolidation note
-  into the Why (the TIP-FIX supersession itself is kept).
-  THE EXCEPTION: §DIALS stands as WO-X01's verbatim
-  pointer, excepted with the reason recorded in the
-  section — the sheet it points at is the single source,
-  and re-cutting the pointer would duplicate or replace
-  it. THE REMAINDER, named rather than skipped: the four
-  sections transcribed verbatim in v1.3 (§CORNERS,
-  §ZONE STATUS, §WHO STANDS WHERE, §ENCOUNTERS) and the
-  §JOBS, §TRANSIT and §ACCESSIBILITY addenda still stand
-  in their units' draft shape; re-cutting a verbatim
-  transcription follows the §SLEEP pattern (facts
-  preserved, ELI25 carried) and is the next Structure
-  pass.
+  drafts (written in the shape: §ADAPTER, §GOVERNOR
+  ONLINE, §BUNDLE, §ART PASS, the §DIALS addendum), the
+  fifteen re-cut in v1.4 (§STATUS, §RESPECT, §JOBS,
+  §THE DEPOT, §HAUNTING, §SURVIVAL, §WEATHER + CLOCK,
+  §TRANSIT, §THE EXCHANGE, §THE BUFF, §DAWN SETTLEMENT,
+  §THE BOOKS, §CREDITS, §TELEMETRY, §ACCESSIBILITY — main
+  sections where a section carries addenda), the §TRANSIT
+  addenda added in v1.5 (written in the shape), and the
+  final set re-cut in v1.6: the four v1.3 verbatim
+  transcriptions (§CORNERS, §ZONE STATUS, §WHO STANDS
+  WHERE, §ENCOUNTERS), the v1.5 transcription (§THE
+  SHIPPED HAUNTS), and the §JOBS, §TRANSIT and
+  §ACCESSIBILITY addenda. Fact preservation was checked
+  programmatically at each pass (shape markers + fact
+  tokens per section, whitespace-normalized): all kept.
+  THE ONE EXCEPTION, standing by design: §DIALS is
+  WO-X01's verbatim pointer, excepted with the reason
+  recorded in the section — the sheet it points at is the
+  single source, and re-cutting the pointer would
+  duplicate or replace it. What remains in GAPS is not
+  structure: WO-X03 (no section by design), the two
+  pointers (DEPOT-SWAP, U-014), and the live tail of
+  receipts newer than the latest census.
 - **Uncommitted receipts** — none at v1.5 either: no
   receipt files sit uncommitted in the working tree (the
   in-flight waves named above have not written theirs

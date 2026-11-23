@@ -78,7 +78,7 @@ export const CREDITS_WALL = [
   { kind: 'organelle', artifact: 'client/js/sleep.js', name: 'sleep', role: 'sleep spots, scripted diggers, the night sim (WO-009)', sha256: 'd5de5bcd53de6dc6770a355689a861a2c9be2b149d98cdd2866df4dc65d55a55' },
   { kind: 'organelle', artifact: 'client/js/buff.js', name: 'buff', role: 'the dawn buff crew and the life of pieces (U-013)', sha256: 'a840631951b4f2ba93116703b91a13d46b4031f6ccee777bbf0ad5d4eaa5be9e' },
   { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010)', sha256: 'e7d8afbff56ee3d9743b3dac4614a31c9c8d3a687638584d24b63564779c8264' },
-  { kind: 'organelle', artifact: 'client/js/weather.js', name: 'weather', role: 'real Vancouver weather and the world clock (WO-004)', sha256: '4c48250f77f9251f7e68c18aa11451e63da34faa2ea19e19300b80a1cb84647d' },
+  { kind: 'organelle', artifact: 'client/js/weather.js', name: 'weather', role: 'real Vancouver weather and the world clock (WO-004)', sha256: '7da87729e48543b4f2c885b4f727dab11dbcbb5d5e18e323d312d9cf90ea4fbb' },
   { kind: 'organelle', artifact: 'client/js/jobs.js', name: 'jobs', role: 'trike shifts, depot runs, the errand board (WO-007)', sha256: '2511b759621a5f2c1ae54cfee4f885301b0482c33ec85b4078f7b622a3319ab7' },
   // data sources, with their licences
   { kind: 'data', name: 'OpenStreetMap — DTES core extract', role: 'the twin itself: 2,157 buildings, 2,490 roads (U-001)', licence: 'ODbL — © OpenStreetMap contributors; provenance in data/PROVENANCE.md' },

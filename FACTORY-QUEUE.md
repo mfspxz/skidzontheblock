@@ -1674,6 +1674,72 @@ U-002 lands and the tree is worth mirroring.
     exit-sheet FULL re-verification (all 11
     elements re-proven against the current tree,
     or tagged not-re-checked).
+  - WO-203 DONE 2026-11-23 (Lane B) — the Gastown
+    SKU has its effect: episodes.js gates the
+    district on the store fold. The content was
+    NOT invented — the manifest resolves against
+    four derived-zone records the corner pipeline
+    already compiled (Powell St, Cambie→Carrall,
+    105 real places, the Steam Clock among them).
+    Closed before grant (the Bridge Keeper refuses
+    diegetically, the store named as the reason),
+    loads after, closes on revoke; a corrupted
+    chain WITHHOLDS the district. 25/25, coordina-
+    tor-verified. Commit cc2b1b1. PHASE 2 CLOSED.
+  - WO-301 DONE 2026-11-23 (Lane B) — DEPLOYED
+    LIVE: ZoneRoom Durable Objects, one per zone,
+    Hibernation API, 10 Hz broadcast on the DO's
+    own alarm (G2-clean: no D1 polling, no
+    timers), resume tokens that rebind a player at
+    their last anchor. Load acceptance: 100
+    concurrent, 410 events/s processed against the
+    plan's ≤500 budget. Live smoke 6/6 (two real
+    WebSocket clients, live resume at the anchor).
+    The estate deploy helper carries no DO
+    bindings — the binding + migration went up via
+    a one-off through the same credential helper;
+    making that path first-class is named debt.
+    Harness 26/26, coordinator-verified. Commit
+    6d198a7. PHASE 3 OPEN.
+  - U-039 STREET TAX DONE 2026-11-23 (Lane C) —
+    built to the PACKAGE's design, which the
+    coordinator's brief had misread as a resale
+    skim (the lane followed the package and named
+    the divergence): sales on merch_block_south
+    settle in FULL and accrue tax owed at the
+    registry's 10%, sealed into the entry; owed
+    crossing $15 schedules the City white trucks
+    at +10 min; the next sale under the trucks is
+    confiscated at 20% ($20 → $4 City / $16 dealer
+    / $0 player, split named in the entry);
+    confiscation discharges and dismisses the
+    trucks. street_tax_test 35/35, coordinator-
+    verified. Commit e067ce2.
+  - BUNDLE v4 DONE 2026-11-23 (Lane A): build id
+    skidz-bundle-v4-1df41524bbdc, 1,528 files,
+    113,673,749 B — population, store, episodes,
+    zone-net, and map culling all ship in it;
+    bundle_test 63/63 incl. a derived-zone smoke
+    run from the bundle's own modules (74/74
+    centroids resolve to their own zone).
+    Coordinator-verified.
+  - DIAL GAP AT ONE (2026-11-23): the checker
+    reads 119/119 with EXPECTED_MISSING exactly
+    ['ZONE_DIALS'] — Lane C wires `zoneNet` in
+    Wave 16, Lane A flips the checker to the pure
+    closure assertion after. Every other registry
+    in the tree (37) is sheeted and doored.
+  - Wave 11 Lane B DISPATCHED: WO-302 → WO-303
+    (Phase 3, per the plan).
+  - Wave 16 Lane C DISPATCHED: zoneNet door wiring
+    (door gap → empty) + U-037 disposition (close
+    on evidence or build the remainder) + U-040
+    (chance doctrine governs its shape).
+  - Wave 18 Lane A DISPATCHED: the TransLink
+    fallback poller (Rust; the M75q residential-IP
+    path, proven against MBTA's keyless feed —
+    leaves the key as the only transit unknown) +
+    the conditional final dial flip.
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

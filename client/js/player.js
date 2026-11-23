@@ -5,6 +5,7 @@ import { Input } from './input.js';
 import { Map } from './map.js';
 import { saveSlot, loadSlot } from './systems/save.js';
 import { contentHash } from './systems/sync.js';
+import { simulateNight } from './sleep.js';
 
 const HALF_WIDTH = 6;
 const HALF_HEIGHT = 8;
@@ -412,4 +413,101 @@ export async function verifyPlayerState(envelope, publicKeyX) {
     return { ok: false, code: 'player-state-signature-mismatch' };
   }
   return valid ? { ok: true, state: clone(envelope.content) } : { ok: false, code: 'player-state-signature-mismatch' };
+}
+
+// --- log off, dug, safe cash (U-040) -------------------
+// The package's logoff event, re-expressed under the
+// chance doctrine (docs/CHANCE-DOCTRINE.md). The
+// package rolled it: log off carrying $50, return to
+// find a randomized 70% gone and the surviving 30% in
+// the locker. A flat percentage deciding what the
+// street took while you were gone is exactly the
+// banned output roll, so as built the away night is
+// DEALT and SIMULATED by the same machinery that
+// resolves any sleeper (sleep.js simulateNight): the
+// diggers dealt onto their routes search the spot the
+// character was left in, detection accumulates from
+// exposure over time, and a dig fires only when the
+// simulation crosses — every loss names its digger,
+// route, hour and exposure, and the same dealt night
+// at the same spot replays to the same partition.
+// What a dig DOES once it lands is unchanged
+// (stain.js digSleeper: 10–90% of the cash on hand,
+// doctrine §2's named remainder).
+// What survives on hand is then swept into the
+// account's SAFE-CASH VAULT — the locker principle
+// (§3.7) applied to cash. The package put the locker
+// in player.js; the standing GAP-1 ruling puts it on
+// the ACCOUNT (stain.js's model), and the vault
+// follows it: safeCash lives on the account record,
+// digs and death only ever receive the character, so
+// vaulted cash cannot be dug and does not die with
+// the character. The partition always conserves:
+// cashBefore = stolen + swept, and the character
+// returns with empty pockets — what they kept is in
+// the vault, what they lost has names. A quiet dealt
+// night (nobody reaches the spot) loses nothing; a
+// street collapse on a bad night can lose most of
+// it. The 70/30 in the package text is one outcome
+// its banned roll could produce, not a rate.
+// The economy book, when handed in, logs every dig
+// and the sweep as sealed dug events (v1-economy.js
+// recordDugEvent) — the package's bloodstain log,
+// hash-sealed in the transactions array.
+export function sleepAndDug({
+  account, character, placement, night = null, seed = 0,
+  at = 0, replayRefFor = null, dials, economy = null,
+} = {}) {
+  if (!account || !character || !placement) {
+    throw new Error('sleepAndDug needs an account, a character, and a placement');
+  }
+  const cashBefore = character.cash;
+  const report = simulateNight({
+    account, character, placement, night, seed, at, replayRefFor, dials,
+  });
+  const stolen = report.totalStolen;
+  const swept = character.cash;
+  if (swept > 0) {
+    account.safeCash = (Number.isFinite(account.safeCash) ? account.safeCash : 0) + swept;
+    character.cash = 0;
+  }
+  const partition = {
+    cashBefore,
+    stolen,
+    swept,
+    safeCash: Number.isFinite(account.safeCash) ? account.safeCash : 0,
+    dug: report.dug,
+    digs: report.digs,
+    movedOn: report.movedOn,
+    report,
+  };
+  if (economy) {
+    const source = `sleep:${placement.spotId || placement.kind}`;
+    let purse = cashBefore;
+    for (const dig of report.digs) {
+      const purseBefore = purse;
+      purse -= dig.stolen;
+      economy.recordDugEvent({
+        at: at + dig.hour,
+        source,
+        dug: {
+          kind: 'dig', diggerId: dig.diggerId, diggerName: dig.diggerName,
+          routeId: dig.routeId, hour: dig.hour, exposure: dig.exposure,
+          stolen: dig.stolen, fraction: dig.fraction,
+          purseBefore, purseAfter: purse, cause: dig.cause,
+        },
+      });
+    }
+    if (swept > 0) {
+      economy.recordDugEvent({
+        at,
+        source,
+        dug: {
+          kind: 'sweep', swept, safeCashAfter: partition.safeCash,
+          spotId: placement.spotId || null, tier: placement.tier,
+        },
+      });
+    }
+  }
+  return partition;
 }

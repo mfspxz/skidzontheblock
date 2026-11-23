@@ -91,6 +91,14 @@ function entryCore(entry) {
   // (and every untaxed entry since) computes exactly as it
   // did under U-036.
   if (entry.tax) core.tax = entry.tax;
+  // U-040: an entry that carries a dug record seals over
+  // it — the logoff partition's figures (who dug, how
+  // much, what was swept to safe cash) are part of the
+  // book, tamper-evident like every other field. The
+  // key joins the core ONLY when the entry carries dug,
+  // so every seal written before U-040 computes exactly
+  // as it did under U-036/U-039.
+  if (entry.dug) core.dug = entry.dug;
   return core;
 }
 
@@ -425,6 +433,50 @@ function recordTaxNotice(notice = {}) {
   return success(entry);
 }
 
+// U-040: the logoff partition speaks in the book. A dug
+// event is a ledger entry that moves nothing in the
+// pool — the cash it describes was the character's
+// purse, worked on by the dealt night (player.js
+// sleepAndDug composes sleep.js's simulateNight over
+// the time away) — and its sealed dug record carries
+// the partition's figures: for a dig, the digger,
+// route, hour, exposure and haul with the purse
+// before/after; for the sweep, what moved into the
+// account's safe-cash vault and the vault after. This
+// is the package's "bloodstains log the event in the
+// transactions array", kept hash-sealed: tamper with a
+// figure and verifyHistory names the entry. Like the
+// tax notice, it appends directly — a log line is not
+// a transaction, and buildPlan rightly refuses empty
+// ones.
+function recordDugEvent(event = {}) {
+  if (!isObject(event.dug)) return failure('invalid-dug-event', 'A dug event needs a dug record object.');
+  const kind = event.dug.kind === 'sweep' ? 'sweep' : 'dig';
+  const generatedTime = clock();
+  const at = Number.isFinite(event.at) ? event.at : (Number.isFinite(generatedTime) ? generatedTime : nextTransactionId);
+  const entry = {
+    id: nextTransactionId,
+    at,
+    reason: kind === 'sweep' ? 'safe-cash' : 'dug',
+    source: event.source === undefined ? null : String(event.source),
+    cashDelta: 0,
+    itemChanges: {},
+    upgradeChanges: {},
+    cashBefore: state.cash,
+    cashAfter: state.cash,
+    inventoryBefore: { ...state.inventory },
+    inventoryAfter: { ...state.inventory },
+    upgradesBefore: { ...state.upgrades },
+    upgradesAfter: { ...state.upgrades },
+    dug: { ...clone(event.dug), kind },
+  };
+  entry.seal = sealEntry(lastSeal, entry);
+  lastSeal = entry.seal;
+  history.push(entry);
+  nextTransactionId += 1;
+  return success(entry);
+}
+
 function purchaseUpgrade(upgradeId, options = {}) {
   const upgrade = UPGRADES[upgradeId];
   if (!upgrade) return failure('unknown-upgrade', `Unknown upgrade: ${upgradeId}.`);
@@ -505,6 +557,7 @@ export const Economy = {
   purchase: buy,
   sell,
   recordTaxNotice,
+  recordDugEvent,
   purchaseUpgrade,
   buyUpgrade: purchaseUpgrade,
   changeCash,

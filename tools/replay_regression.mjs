@@ -328,6 +328,14 @@ console.log('\nsuite manifest');
 // the goof's tribe rung fires, held only by a grandmother
 // in earshot) listed as it lands: 108 suites. Receipt:
 // receipts/WAVE4-CAST.md.
+// SPAWN & TRAFFIC (2026-11-23): spawn_traffic_test (the
+// sidewalk spawn geometry against the road network; R5
+// arrivals at the published 9/12-minute headways, zero
+// buses at 03:30, minutes-long empty road between buses;
+// the loop proofs — 600 still frames at spawn with zero
+// damage, a dealt car connecting at run-over weight, a
+// car kill staining 'traffic') listed as it lands: 109
+// suites. Receipt: receipts/SPAWN-TRAFFIC.md.
 const SUITES = [
   'boot_test.mjs',
   'appearance_test.mjs',
@@ -411,6 +419,7 @@ const SUITES = [
   'weed_supply_test.mjs',
   'last_remainders_test.mjs',
   'wave4_cast_test.mjs',
+  'spawn_traffic_test.mjs',
   'wo004_wiring_test.mjs',
   'wo005_status_test.mjs',
   'wo006_factions_test.mjs',

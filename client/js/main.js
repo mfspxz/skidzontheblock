@@ -545,6 +545,55 @@ function stepIntegration(dt) {
   // observation of the jam soup run (see both functions).
   checkPromotion();
   observeJamMissions();
+
+  // --- S6a per-step wiring ----------------------------------
+  // The census the zone feed and the witness system both
+  // read: Stream 2's spawner bodies, refreshed here (the
+  // feed above read last step's census; one step of lag in
+  // a derived plate is the shipped behaviour).
+  game.npcBodies = Entities.populationBodies();
+  // The street-tax registry rides the merch data; when it
+  // lands, taxed ground starts accruing on the next sale.
+  const taxRegistry = Merch.registry ? Merch.registry() : null;
+  if (taxRegistry?.streetTax?.byZone) streetTaxLive.byZone = taxRegistry.streetTax.byZone;
+  // The dealing queue spawns and ages (Lane B Unit 5.1:
+  // input stubbed inside — serving is the player's act).
+  dealing.tick(dt, game.day);
+  tickEffects(fx, dt);
+  // Lane C: survival.downed is the flag the ambulance
+  // dispatches on — mirror it onto the jam state the
+  // entities module reads, every step.
+  const jamNow = V1.getDebugState().state;
+  if (jamNow) jamNow.downed = survival.downed;
+  // A recovered body sheds its last named wound: the death
+  // cause is the killing system's name, not an old scar's.
+  if (Player.stats.health > 50) game.lastDeathCause = null;
+  // Witnesses: the player's exposure is computed from the
+  // dealt light + this step's motion; live acts observe
+  // against the census; travelling reports land on the
+  // governor by themselves (Lane G hookup 2).
+  game.exposure = computeExposure(dt);
+  for (let i = liveActs.length - 1; i >= 0; i -= 1) {
+    const act = liveActs[i];
+    witnesses.observe(
+      { id: act.id, kind: act.kind, x: act.x, y: act.y, visibility: game.exposure.visibility },
+      game.npcBodies,
+      { dtS: dt },
+    );
+    act.left -= dt;
+    if (act.left <= 0) liveActs.splice(i, 1);
+  }
+  for (const landed of witnesses.update(dt)) {
+    UI.showPrompt(`${landed.cause} — the LAW meter moves.`);
+  }
+  watchPainting();
+  waveTick(dt);
+  // The closure prompt stands over the jam prompt when one
+  // of its surfaces is live (stepIntegration runs after
+  // V1.update's own showPrompt — the last word is the
+  // closure's, exactly while its condition holds).
+  const prompt = loopPrompt();
+  if (prompt) UI.showPrompt(prompt);
 }
 
 // --- F3: the earn loops (WO-007 jobs, in the loop) --------------
@@ -1238,6 +1287,11 @@ function collectJobReceipts() {
     if (receipt.factionAction) {
       proposeViaSync({ type: 'faction-action', action: receipt.factionAction });
     }
+    // S6a Unit 6: an outreach-giver commission is the
+    // outreach shift the closed court waits for (with a dawn).
+    if (waves.courtClosed && receipt.kind === 'commission' && receipt.factionAction === 'outreach-work') {
+      waves.closureOutreach = true;
+    }
     // The quest log closes the run's entry with its pay.
     const offerId = jobOfferIds.get(receipt.jobId);
     if (offerId) {
@@ -1480,7 +1534,19 @@ function update(dt) {
 
   V1.beforeUpdate(dt, game);
   Player.update(dt);
+  const healthBeforeMap = Player.stats.health;
   Map.update?.(dt, Player, game.hour);
+  // S6a / Lane C Unit 3: the bus names its own cause. Map's
+  // stepTransit lands the hit inside Map.update and its hit
+  // event is discarded by that call, so the host reads the
+  // one honest proxy the seam leaves: health fell this step,
+  // no applier named a cause, and a bus stands at the body.
+  if (Player.stats.health < healthBeforeMap && !game.lastDeathCause) {
+    const busNear = (Map.buses || []).some(
+      (b) => Math.hypot(b.x - Player.x, b.y - Player.y) <= 40,
+    );
+    if (busNear) game.lastDeathCause = 'bus';
+  }
   game.transitLabel = Map.transitLabel(); // U-010: statusLine() verbatim, never hardcoded
   const mv = Input.getMoveVector();
   recorder.record({
@@ -1526,6 +1592,34 @@ function draw() {
   Juice.applyShake(ctx);
   Map.draw(ctx, camera);
   V1.draw(ctx, camera);
+  // S6a: the dealing stall and its queue stand in the world
+  // (the jam engine draws them; nobody called its draw).
+  JamEconomy.draw(ctx, camera);
+  // S6a Unit 6: the night's dealt threats are visible —
+  // the searchlight is a light, the grey car is a shape in
+  // the dark. Both drawn plainly, in world space.
+  if (waves.cps) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(245, 232, 74, 0.20)';
+    ctx.beginPath();
+    ctx.ellipse(waves.cps.x - camera.x, waves.cps.y - camera.y, 110, 110, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(245, 232, 74, 0.85)';
+    ctx.fillRect(waves.cps.x - camera.x - 3, waves.cps.y - camera.y - 3, 6, 6);
+    ctx.restore();
+  }
+  if (waves.greyCar) {
+    ctx.save();
+    ctx.fillStyle = '#23252b';
+    ctx.fillRect(waves.greyCar.x - camera.x - 26, waves.greyCar.y - camera.y - 11, 52, 22);
+    ctx.fillStyle = '#3a3d45';
+    ctx.fillRect(waves.greyCar.x - camera.x - 16, waves.greyCar.y - camera.y - 16, 30, 8);
+    ctx.fillStyle = '#e8e4c8';
+    ctx.font = 'bold 9px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('GREY CAR · ENGINE OFF', waves.greyCar.x - camera.x, waves.greyCar.y - camera.y - 22);
+    ctx.restore();
+  }
   for (const visual of stainVisuals) {
     ctx.save();
     ctx.fillStyle = 'rgba(120, 10, 10, 0.55)';

@@ -282,6 +282,15 @@ export function createGovernor() {
     archivedLife(index) {
       return clone(archivedLives[index] || []);
     },
+    // GAP-5 (WO-011 harness): the archived-lives count and a
+    // bulk read, so callers no longer have to keep the count
+    // from startLife()'s return value to walk the archive.
+    archivedLivesCount() {
+      return archivedLives.length;
+    },
+    archivedLives() {
+      return clone(archivedLives);
+    },
     // Internal: the live arrays, exposed so tests can prove
     // tamper detection. Game code must use receipts().
     liveChain(scope) {

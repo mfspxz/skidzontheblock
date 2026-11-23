@@ -3,14 +3,15 @@
 // The block's rides as data: every ride the player can
 // be on, with the two numbers that define how it moves —
 // top speed and acceleration, in metres per second and
-// metres per second squared. This unit is definitions
-// only: the roster, instantiation, and the Player seam
-// (player.js mount/dismount). The physics that move the
-// body by these numbers — acceleration curves, input —
-// are U-047's unit, and its package numbers are pinned
-// HERE, at the definition: a wheelchair tops out at
-// 0.5 m/s, a BMX at 12 m/s. U-047 will prove movement
-// against this table, not against a second one.
+// metres per second squared. The roster, instantiation,
+// and the Player seam (player.js mount/dismount) landed
+// with U-046; the physics that move the body by these
+// numbers landed with U-047 (Closure Lane D): player.js's
+// update() consumes the mounted instance's stats, and its
+// package numbers are pinned HERE, at the definition: a
+// wheelchair tops out at 0.5 m/s, a BMX at 12 m/s.
+// tools/rides_physics_test.mjs proves movement against
+// this table, not against a second one.
 //
 // Speeds are stated in m/s because the world is
 // measured in metres: the twin compiles at
@@ -72,13 +73,17 @@ export function rideById(id) {
 // Instantiate a ride from the roster: a fresh instance
 // carrying the roster's stats plus their px conversions
 // at the world's scale. Unknown ids instantiate
-// nothing — null, never an invented ride.
+// nothing — null, never an invented ride. `wheeled`
+// says whether the weather factor (U-050) applies:
+// everything on the roster rolls except crutches,
+// which are feet with furniture.
 export function createRide(id) {
   const def = rideById(id);
   if (!def) return null;
   return {
     id: def.id,
     name: def.name,
+    wheeled: def.id !== 'crutches',
     stats: {
       topSpeedMps: def.topSpeedMps,
       accelMps2: def.accelMps2,
@@ -86,4 +91,24 @@ export function createRide(id) {
       accelPxS2: def.accelMps2 * PIXELS_PER_METER,
     },
   };
+}
+
+// U-050 WEATHER ON RIDES (Closure Lane D): rain slows
+// wheeled rides. The factor is DERIVED from the weather
+// client's measured rain (the same 0..1 rain the traffic
+// scaling reads in v1-entities' weatherView) — never
+// rolled, never a second weather model: dry street 1.0,
+// the wettest measured rain costs rainSlowMax of top
+// speed. (Named RIDE_PHYSICS, not a *_DIALS/*_CONFIG
+// export: the dial-sheet census is closed at 40
+// registries and reopens by name when a unit owns the
+// re-cut — see receipts/DIALS6-laneA.md.)
+export const RIDE_PHYSICS = Object.freeze({
+  rainSlowMax: 0.35,
+});
+
+export function weatherFactorFor(ride, rain01) {
+  if (!ride || ride.wheeled === false) return 1;
+  const rain = Number.isFinite(rain01) ? Math.min(1, Math.max(0, rain01)) : 0;
+  return 1 - rain * RIDE_PHYSICS.rainSlowMax;
 }

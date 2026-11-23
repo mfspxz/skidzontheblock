@@ -8,6 +8,7 @@ import { createRide } from './v1-rides.js';
 import { contentHash } from './systems/sync.js';
 import { gameBus, BUS_EVENTS } from './systems/bus.js';
 import { simulateNight } from './sleep.js';
+import { currentAppearance } from './systems/appearance.js';
 
 const HALF_WIDTH = 6;
 const HALF_HEIGHT = 8;
@@ -51,6 +52,19 @@ export const Player = {
   // publishes, the flag stays false and movement is exactly
   // the shipped behaviour: the gate fails open, never shut.
   sleeping: false,
+  // CLOSURE LANE D seams, same fail-open shape as
+  // `sleeping`: `frozen` is the host-published scene gate
+  // (the Night Depot's scene, an SRO interior, a SkyTrain
+  // ride) — while it stands, input does not move the body.
+  // The host (v1.js) publishes it per frame; until it does,
+  // movement is exactly the shipped behaviour.
+  frozen: false,
+  // U-050: the weather factor the host derives from the
+  // weather client's measured rain (v1-rides.js
+  // weatherFactorFor — derived from the same state the
+  // traffic scaling reads, never rolled). Applied to
+  // wheeled rides' top speed only; 1 = dry street.
+  rideWeatherFactor: 1,
   stats: {
     health: CONFIG.PLAYER.health,
     sanity: CONFIG.PLAYER.sanity,
@@ -58,10 +72,9 @@ export const Player = {
     battery: CONFIG.PLAYER.battery,
   },
   // U-046: the ride the player is on — an instance from
-  // the v1-rides.js roster, or null on foot. This seam is
-  // instantiation only: the physics that move the body
-  // by the ride's stats are U-047's unit, and update()
-  // below is untouched by this one. The ride is not part
+  // the v1-rides.js roster, or null on foot. U-047 (Closure
+  // Lane D) landed the physics: update() below moves the
+  // body by the mounted ride's stats. The ride is not part
   // of the U-022 state contract (the contract is closed;
   // what you ride is a scene fact, not a saved status).
   ride: null,
@@ -78,6 +91,12 @@ export const Player = {
   dismount() {
     const ride = this.ride;
     this.ride = null;
+    // Stepping off stops the body: ride momentum does not
+    // carry onto foot (the foot branch snaps velocity to
+    // input anyway; zeroing here keeps the dismount frame
+    // itself honest for downstream readers).
+    this.vx = 0;
+    this.vy = 0;
     return ride;
   },
 
@@ -86,10 +105,11 @@ export const Player = {
   },
 
   update(dt) {
-    // Asleep: the body does not walk. Velocity is zeroed so
-    // nothing downstream (draw, recorder, encounters) sees a
-    // sleeper in motion; position and facing stay as dealt.
-    if (this.sleeping) {
+    // Asleep or scene-frozen: the body does not walk.
+    // Velocity is zeroed so nothing downstream (draw,
+    // recorder, encounters) sees a held body in motion;
+    // position and facing stay as dealt.
+    if (this.sleeping || this.frozen) {
       this.vx = 0;
       this.vy = 0;
       return;
@@ -105,8 +125,37 @@ export const Player = {
       moveY /= magnitude;
     }
 
-    this.vx = moveX * CONFIG.PLAYER.speed;
-    this.vy = moveY * CONFIG.PLAYER.speed;
+    if (this.ride) {
+      // U-047 RIDES PHYSICS: the mounted ride's own numbers
+      // move the body — velocity APPROACHES the desired
+      // velocity (input direction x the ride's top speed,
+      // in the world's pixels-per-metre scale, weather-
+      // factored for wheeled rides per U-050) at the ride's
+      // acceleration, in both directions: speeding up and
+      // braking cost the same rate, so a BMX takes its
+      // topSpeed/accel seconds to reach full speed and a
+      // wheelchair creeps at its own 0.5 m/s. No roll
+      // anywhere: same ride, same street, same weather,
+      // same motion (chance doctrine — physics is input).
+      const stats = this.ride.stats;
+      const weather = this.ride.wheeled === false ? 1 : this.rideWeatherFactor;
+      const wantX = moveX * stats.topSpeedPxS * weather;
+      const wantY = moveY * stats.topSpeedPxS * weather;
+      const gapX = wantX - this.vx;
+      const gapY = wantY - this.vy;
+      const gap = Math.hypot(gapX, gapY);
+      const step = stats.accelPxS2 * Math.max(0, dt);
+      if (gap <= step || gap === 0) {
+        this.vx = wantX;
+        this.vy = wantY;
+      } else {
+        this.vx += (gapX / gap) * step;
+        this.vy += (gapY / gap) * step;
+      }
+    } else {
+      this.vx = moveX * CONFIG.PLAYER.speed;
+      this.vy = moveY * CONFIG.PLAYER.speed;
+    }
 
     if (moveX !== 0 || moveY !== 0) {
       if (Math.abs(moveX) > Math.abs(moveY)) {
@@ -149,32 +198,45 @@ export const Player = {
     ctx.translate(Math.round(this.x), Math.round(this.y));
     ctx.imageSmoothingEnabled = false;
 
+    // Closure Lane F, Unit 4: the figure paints from the
+    // appearance module — the chosen look's six slots, and
+    // the store outfit (if owned) re-trims the torso. Look #1
+    // is this figure's original literals, so an uncustomised
+    // runner renders exactly as before. The backing rects and
+    // the face ink stay literal: they are the silhouette.
+    const appearance = currentAppearance();
+    const look = appearance.look;
+    const outfit = appearance.cosmetics.outfit;
+    const outfitBody = outfit && outfit.render ? outfit.render.body : null;
+    const outfitTrim = outfit && outfit.render ? outfit.render.trim : null;
+    const outfitTitle = outfit && outfit.render ? outfit.render.title : null;
+
     ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
     ctx.fillRect(-8, 10, 16, 3);
 
-    ctx.fillStyle = '#17151f';
+    ctx.fillStyle = look.boots;
     ctx.fillRect(-7, 6, 6, 5);
     ctx.fillRect(1, 6, 6, 5);
 
-    ctx.fillStyle = '#29324a';
+    ctx.fillStyle = look.pants;
     ctx.fillRect(-6, 1, 5, 7);
     ctx.fillRect(1, 1, 5, 7);
 
     ctx.fillStyle = '#17151f';
     ctx.fillRect(-8, -5, 16, 9);
-    ctx.fillStyle = '#b44b3e';
+    ctx.fillStyle = outfitBody || look.torso;
     ctx.fillRect(-6, -5, 12, 8);
-    ctx.fillStyle = '#d4684f';
+    ctx.fillStyle = outfitTrim || look.trim;
     ctx.fillRect(-5, -4, 3, 6);
-    ctx.fillStyle = '#d9a066';
+    ctx.fillStyle = look.skin;
     ctx.fillRect(-8, 2, 3, 3);
     ctx.fillRect(5, 2, 3, 3);
 
     ctx.fillStyle = '#17151f';
     ctx.fillRect(-6, -13, 12, 9);
-    ctx.fillStyle = '#d9a066';
+    ctx.fillStyle = look.skin;
     ctx.fillRect(-5, -10, 10, 6);
-    ctx.fillStyle = '#3a2528';
+    ctx.fillStyle = look.hair;
     ctx.fillRect(-6, -13, 12, 4);
     ctx.fillRect(-6, -10, 2, 3);
     ctx.fillRect(4, -10, 2, 3);
@@ -194,6 +256,29 @@ export const Player = {
       ctx.fillRect(-3, -8, 2, 2);
       ctx.fillRect(1, -8, 2, 2);
       ctx.fillRect(-1, -5, 3, 1);
+    }
+
+    // The store fold, worn: an owned title rides over the
+    // head (the outfit's own lettering beats the title SKU's),
+    // and the pigeon — if the fold says you keep one — rides
+    // the shoulder. Same fold that dresses ghosts; the living
+    // finally get what the dead already had.
+    const wornTitle = outfitTitle
+      || (appearance.cosmetics.title && appearance.cosmetics.title.render
+        ? appearance.cosmetics.title.render.title : null);
+    if (wornTitle) {
+      ctx.font = 'bold 7px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f5d76e';
+      ctx.fillText(wornTitle, 0, -19);
+    }
+    if (appearance.cosmetics.companion) {
+      ctx.fillStyle = '#8d9299';
+      ctx.fillRect(8, -10, 6, 4);
+      ctx.fillStyle = '#c0c6cc';
+      ctx.fillRect(12, -12, 3, 3);
+      ctx.fillStyle = '#e8871e';
+      ctx.fillRect(15, -11, 2, 1);
     }
 
     ctx.restore();

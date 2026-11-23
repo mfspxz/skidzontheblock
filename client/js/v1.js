@@ -6,6 +6,7 @@ import { UI } from './ui.js';
 import { AudioSFX } from './audio.js';
 import { Entities } from './v1-entities.js';
 import { Spray } from './v1-spray.js';
+import { rideById, weatherFactorFor } from './v1-rides.js';
 
 const INTERACT_RANGE = 78;
 const images = {};
@@ -43,6 +44,7 @@ function init(game) {
     inventory: { soup: 0, phone: 0, ditch_share: 0 },
     mounted: false,
     ride: null,
+    rideEntity: null,
     downed: false,
     downedTimer: 0,
     merchCooldown: 0,
@@ -107,8 +109,37 @@ function loadArt() {
 
 function beforeUpdate(_dt, game) {
   if (!state) return;
-  CONFIG.PLAYER.speed = state.mounted ? 310 : (Input.isDown('sprint') ? 255 : (state.slow > 0 ? 85 : 180));
+  // U-047 (Closure Lane D): mounted speed no longer comes
+  // from a flat CONFIG number — player.js's ride branch
+  // consumes the mounted ride's own stats (top speed,
+  // acceleration, the world's scale). CONFIG.PLAYER.speed
+  // drives the FOOT branch only, so it is set from foot
+  // state exactly as before.
+  CONFIG.PLAYER.speed = Input.isDown('sprint') ? 255 : (state.slow > 0 ? 85 : 180);
   if (game.paused) CONFIG.PLAYER.speed = 0;
+  // U-050: the weather factor rides in from the weather
+  // view the entities module already derives (measured
+  // rain, 0..1 — the same state traffic scaling reads);
+  // player.js applies it to wheeled rides only.
+  const rain = Entities.getDebug().weather?.rain ?? 0;
+  Player.rideWeatherFactor = weatherFactorFor(Player.ride, rain);
+  // Scene gates: the body freezes while a scene owns the
+  // screen (a SkyTrain ride, an SRO interior, the Night
+  // Depot). Published here because beforeUpdate is the
+  // host call that runs before Player.update each frame.
+  Player.frozen = sceneFrozen();
+}
+
+// The scenes that hold the body still. Each flag is a
+// module fact owned by its unit below (SkyTrain ride —
+// Unit 2; SRO interior — Unit 3a; the Night Depot —
+// Unit 4); the gate fails open (all null/false) exactly
+// like Player.sleeping does.
+let trainRide = null;
+let sroInteriorHeld = false;
+let secretSceneHeld = false;
+function sceneFrozen() {
+  return Boolean(trainRide) || sroInteriorHeld || secretSceneHeld;
 }
 
 function update(dt, game) {
@@ -165,16 +196,31 @@ function currentPrompt() {
   if (target.type === 'population') return Entities.populationPrompt(target.ref);
   if (target.type === 'ball') return 'E pick up orange ball · Space throw';
   if (target.type === 'dog') return `E greet Brisket · trust ${state.dogTrust}`;
-  if (target.type === 'bike') return state.mounted ? 'E dismount bicycle' : 'E mount bicycle · faster travel';
+  if (target.type === 'mount') {
+    if (state.mounted) return `E dismount ${target.ref.name || 'ride'}`;
+    const def = rideById(rosterIdFor(target.ref));
+    return def ? `E mount ${def.name} · ${def.topSpeedMps} m/s` : 'E mount';
+  }
   if (target.type === 'dig') return target.ref.dug ? 'Nothing left but suspicious dirt' : 'Space dig for something questionable';
   if (target.type === 'station') return `E SkyTrain to ${target.ref.shortName}`;
   if (target.type === 'rival') return 'E talk · Space start an extremely avoidable argument';
   return '';
 }
 
+// The roster id a world ride entity mounts as. The
+// parked row west of spawn carries the roster's own ids;
+// a vendor-sold bicycle is the roster's bicycle whatever
+// its instance id says. Anything else mounts nothing —
+// Player.mount refuses it by name.
+function rosterIdFor(entity) {
+  if (!entity || typeof entity.id !== 'string') return null;
+  if (entity.id.startsWith('vendor-bike')) return 'bicycle';
+  return rideById(entity.id) ? entity.id : null;
+}
+
 function nearestTarget() {
   if (!state) return null;
-  if (state.mounted) return { type: 'bike', ref: bike, distance: 0 };
+  if (state.mounted) return { type: 'mount', ref: state.rideEntity, distance: 0 };
   const targets = [];
   for (const npc of npcs) targets.push({ type: 'npc', ref: npc, distance: distance(Player, npc) });
   // INTEGRATION (Stream 2, U-028/U-033): the dealt population
@@ -184,7 +230,10 @@ function nearestTarget() {
   for (const body of Entities.populationBodies()) targets.push({ type: 'population', ref: body, distance: distance(Player, body) });
   if (ball.mode === 'ground') targets.push({ type: 'ball', ref: ball, distance: distance(Player, ball) });
   targets.push({ type: 'dog', ref: dog, distance: distance(Player, dog) });
-  targets.push({ type: 'bike', ref: bike, distance: distance(Player, bike) });
+  // U-047: the whole parked roster is mountable, not just
+  // the bicycle — every ambient ride entity is a target,
+  // and mounting routes through Player.mount (the roster).
+  for (const ride of rides) targets.push({ type: 'mount', ref: ride, distance: distance(Player, ride) });
   targets.push({ type: 'rival', ref: rival, distance: distance(Player, rival) });
   for (const dig of digs) targets.push({ type: 'dig', ref: dig, distance: distance(Player, dig) });
   for (const station of Map.skyTrainStations || []) targets.push({ type: 'station', ref: station, distance: distance(Player, station) });
@@ -211,13 +260,32 @@ function interact(game) {
     showDialogue('BRISKET', 'Woof. Orange ball. Now. The city council can wait.', null, 1);
     return;
   }
-  if (target.type === 'bike') {
-    state.mounted = !state.mounted;
-    if (!state.mounted) {
-      bike.x = Player.x;
-      bike.y = Player.y + 18;
+  if (target.type === 'mount') {
+    if (state.mounted) {
+      const entity = state.rideEntity;
+      if (entity) {
+        entity.x = Player.x;
+        entity.y = Player.y + 18;
+      }
+      Player.dismount();
+      state.mounted = false;
+      state.rideEntity = null;
+      state.ride = null;
+      notify('Dismounted. The ride stays where you left it.');
+    } else {
+      const result = Player.mount(rosterIdFor(target.ref));
+      if (!result.ok) {
+        notify(`That one won't carry you (${result.reason}).`);
+        return;
+      }
+      state.mounted = true;
+      state.rideEntity = target.ref;
+      // v1-entities' draw() skips the mounted entity on
+      // this field; the loop's own draw does the same via
+      // rideEntity.
+      state.ride = target.ref;
+      notify(`${result.ride.name} mounted · ${result.ride.stats.topSpeedMps} m/s on a good street. E dismounts.`);
     }
-    notify(state.mounted ? 'Bicycle mounted. E dismounts.' : 'Bicycle parked with questionable confidence.');
     AudioSFX.play('click');
     return;
   }
@@ -457,6 +525,10 @@ function respawn() {
   }
   state.downed = false;
   state.mounted = false;
+  state.rideEntity = null;
+  state.ride = null;
+  Player.dismount();
+  trainRide = null;
   state.suspicion = 0;
   state.slow = 0;
   state.hasBall = false;
@@ -524,7 +596,7 @@ function draw(ctx, camera) {
   for (const npc of npcs) drawPerson(ctx, npc);
   Entities.drawPopulation(ctx);
   drawRival(ctx);
-  drawBike(ctx);
+  drawRides(ctx);
   drawDog(ctx);
   if (ball.mode !== 'held') drawBall(ctx, ball.x, ball.y);
   if (state.hasBall) drawBall(ctx, Player.x + 10, Player.y - 16);
@@ -556,19 +628,58 @@ function drawRival(ctx) {
   label(ctx, 'RIVAL', rival.x, rival.y - 26, '#df6b5f');
 }
 
-function drawBike(ctx) {
-  const at = state.mounted ? Player : bike;
-  ctx.strokeStyle = '#28d6dc';
+// U-047: the parked roster is VISIBLE — until now only
+// the bicycle was ever drawn (Entities.draw has no caller
+// in the shipped loop), so thirteen rideable rides stood
+// west of spawn as pure data. Every parked ride draws
+// with its name when the player is near; the mounted ride
+// draws at the player's feet.
+function drawRides(ctx) {
+  for (const ride of rides) {
+    if (state.mounted && state.rideEntity === ride) continue;
+    drawRideGlyph(ctx, ride, ride.x, ride.y);
+    if (distance(Player, ride) <= 140) label(ctx, String(ride.name).toUpperCase(), ride.x, ride.y - 14, '#aeb6b3');
+  }
+  if (state.mounted && state.rideEntity) {
+    drawRideGlyph(ctx, state.rideEntity, Player.x, Player.y);
+  }
+}
+
+function drawRideGlyph(ctx, ride, x, y) {
   ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.arc(at.x - 10, at.y + 8, 7, 0, Math.PI * 2);
-  ctx.arc(at.x + 10, at.y + 8, 7, 0, Math.PI * 2);
-  ctx.moveTo(at.x - 10, at.y + 8);
-  ctx.lineTo(at.x, at.y - 3);
-  ctx.lineTo(at.x + 10, at.y + 8);
-  ctx.lineTo(at.x - 10, at.y + 8);
-  ctx.stroke();
-  if (!state.mounted) label(ctx, 'BICYCLE', at.x, at.y - 12, '#28d6dc');
+  if (ride.id === 'bicycle' || ride.id.startsWith('vendor-bike')) {
+    ctx.strokeStyle = '#28d6dc';
+    ctx.beginPath();
+    ctx.arc(x - 10, y + 8, 7, 0, Math.PI * 2);
+    ctx.arc(x + 10, y + 8, 7, 0, Math.PI * 2);
+    ctx.moveTo(x - 10, y + 8);
+    ctx.lineTo(x, y - 3);
+    ctx.lineTo(x + 10, y + 8);
+    ctx.lineTo(x - 10, y + 8);
+    ctx.stroke();
+    return;
+  }
+  ctx.strokeStyle = ride.color || '#aeb6b3';
+  if (ride.id.includes('wheelchair') || ride.id.includes('scooter')) {
+    ctx.strokeRect(x - 12, y - 2, 24, 12);
+    ctx.beginPath();
+    ctx.arc(x - 8, y + 11, 5, 0, Math.PI * 2);
+    ctx.arc(x + 8, y + 11, 5, 0, Math.PI * 2);
+    ctx.stroke();
+  } else if (ride.id.includes('skate') || ride.id === 'rollerblades' || ride.id === 'crutches') {
+    ctx.beginPath();
+    ctx.moveTo(x - 14, y + 8);
+    ctx.lineTo(x + 14, y + 3);
+    ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.arc(x - 10, y + 8, 6, 0, Math.PI * 2);
+    ctx.arc(x + 10, y + 8, 6, 0, Math.PI * 2);
+    ctx.moveTo(x - 10, y + 8);
+    ctx.lineTo(x, y - 2);
+    ctx.lineTo(x + 10, y + 8);
+    ctx.stroke();
+  }
 }
 
 function drawDog(ctx) {

@@ -1,0 +1,300 @@
+// WO-X03 REPLAY + REGRESSION HARNESS — the factory's standing
+// regression gate.
+//
+// Two halves, one command:
+//
+//   A. REPLAY SCENARIOS (seeded, deterministic — CHANCE
+//      DOCTRINE: zero dice in settlement or replay paths).
+//      Seeded scenario scripts are driven through
+//      client/js/replay.js + client/js/stain.js (+ sleep.js
+//      for the dug night): record a scripted life, seal the
+//      log, store it, replay it, and assert the outcome is
+//      frame-identical. Tampered logs refuse at every door.
+//      A dug night replays through its dream stain and the
+//      night report names the cause — digger, route, hour,
+//      exposure — never an anonymous roll.
+//
+//   B. SUITE MANIFEST. Every existing unit suite runs as a
+//      subprocess and the harness reports per-suite pass/fail
+//      counts in one table. A red suite anywhere turns the
+//      gate red.
+//
+// Run: node tools/replay_regression.mjs
+// Exit code 0 = gate green. This file edits nothing.
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import {
+  createRecorder, createReplayStore, createPlayer, verifyLog, createMemoryStorage, REPLAY_DIALS,
+} from '../client/js/replay.js';
+import {
+  createAccount, createCharacter, createStainStore, applyDeath, stainPlayback, dreamStainPlayback,
+} from '../client/js/stain.js';
+import { simulateNight, NIGHT_WEATHER } from '../client/js/sleep.js';
+
+let checks = 0;
+let failures = 0;
+function ok(cond, label) {
+  checks += 1;
+  if (!cond) { failures += 1; console.error('FAIL:', label); }
+  else console.log('  ok', label);
+}
+function lcg(seed) {
+  let s = seed >>> 0;
+  return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+}
+
+// ============================================================
+// A1. A scripted life: record → seal → store → replay, identical
+// ============================================================
+console.log('replay scenario: scripted life, frame-identical playback');
+const LIFE_SEED = 4242;
+function scriptLife() {
+  const rec = createRecorder({ seed: LIFE_SEED, charId: 'reg-hero' });
+  const rng = lcg(97);
+  let x = 200; let y = 500;
+  const total = 45 * REPLAY_DIALS.tickHz; // 45 s life
+  for (let i = 0; i < total; i += 1) {
+    // Deterministic script: east 15 s, north 15 s, jitter-walk 15 s, die.
+    let mx = 0; let my = 0;
+    if (i < 15 * 60) mx = 1;
+    else if (i < 30 * 60) my = -1;
+    else { mx = rng() > 0.5 ? 1 : -1; my = rng() > 0.5 ? 1 : -1; }
+    x += mx * 2; y += my * 2;
+    rec.record({
+      mx, my, x, y,
+      f: mx === 1 ? 'right' : mx === -1 ? 'left' : my === -1 ? 'up' : 'down',
+      ev: i === total - 1 ? 'death' : '',
+    });
+  }
+  return rec.log({ startedAt: 12000 });
+}
+const lifeLog = scriptLife();
+ok(verifyLog(lifeLog), 'scripted life log seals and verifies');
+ok(lifeLog.seed === LIFE_SEED && lifeLog.frames.length === 45 * 60, 'log carries its seed and full frame count');
+
+const replayStore = createReplayStore(createMemoryStorage());
+const lifeRef = replayStore.save(lifeLog);
+const loaded = replayStore.load(lifeRef);
+ok(!!loaded && JSON.stringify(loaded.frames) === JSON.stringify(lifeLog.frames),
+  'store round-trip returns the identical frames');
+
+const player = createPlayer(loaded);
+ok(player.valid && player.frameCount === lifeLog.frames.length, 'player opens the sealed log');
+{
+  let identical = true;
+  for (let i = 0; i < lifeLog.frames.length; i += 1) {
+    const s = player.stateAt((i + 0.5) / REPLAY_DIALS.tickHz); // mid-frame: floor(t*Hz) is float-safe
+    const f = lifeLog.frames[i];
+    if (!s || s.x !== f.x || s.y !== f.y || s.facing !== f.f || s.mx !== f.mx || s.my !== f.my || s.ev !== f.ev) {
+      identical = false; break;
+    }
+  }
+  ok(identical, `playback is frame-identical across all ${lifeLog.frames.length} frames`);
+  const end = player.stateAt(player.durationSec);
+  const last = lifeLog.frames[lifeLog.frames.length - 1];
+  ok(end.x === last.x && end.y === last.y && end.ev === 'death',
+    'replay outcome is the recorded outcome: the death frame, at the death position');
+  // Stepping (the live playback path) lands on the same end state.
+  const stepper = createPlayer(loaded);
+  let st = null;
+  while (!stepper.ended) st = stepper.step(1 / REPLAY_DIALS.tickHz);
+  ok(st && st.x === last.x && st.y === last.y, 'stepped playback ends on the same frame');
+}
+
+// Death through stain.js: the stain playback is the last-30 s window.
+{
+  const account = createAccount(0);
+  account.rep = 200;
+  const hero = createCharacter('reg-hero');
+  hero.cash = 500; hero.tier = 'T2';
+  const stainStore = createStainStore(createMemoryStorage());
+  const deathFrame = lifeLog.frames[lifeLog.frames.length - 1];
+  const stain = applyDeath({
+    account, character: hero, stainStore, replayStore,
+    replayLog: lifeLog, zone: 'core', x: deathFrame.x, y: deathFrame.y, at: 20000, cause: 'exhaustion',
+  });
+  ok(stain.replayRef === lifeRef, 'death writes its stain against the sealed life log');
+  const pb = stainPlayback(stain, replayStore);
+  ok(pb && pb.valid && pb.frameCount === REPLAY_DIALS.windowSec * REPLAY_DIALS.tickHz,
+    'stain playback trims to the 30 s bloodstain window, still sealed');
+  const tail = lifeLog.frames.slice(lifeLog.frames.length - pb.frameCount);
+  let tailIdentical = true;
+  for (let i = 0; i < tail.length; i += 1) {
+    const s = pb.stateAt((i + 0.5) / REPLAY_DIALS.tickHz);
+    if (!s || s.x !== tail[i].x || s.y !== tail[i].y || s.ev !== tail[i].ev) { tailIdentical = false; break; }
+  }
+  ok(tailIdentical, 'stain playback is frame-identical to the life\'s last 30 s');
+}
+
+// ============================================================
+// A2. Tampered logs refuse — at the seal, the store, the player
+// ============================================================
+console.log('replay scenario: tamper refusal');
+{
+  const tampered = JSON.parse(JSON.stringify(lifeLog));
+  tampered.frames[100].x += 1;
+  ok(!verifyLog(tampered), 'a single moved frame breaks the seal');
+  let refused = false;
+  try { replayStore.save(tampered); } catch { refused = true; }
+  ok(refused, 'replay store refuses the tampered log');
+  const tp = createPlayer(tampered);
+  ok(tp.valid === false && tp.frameCount === 0 && tp.stateAt(0) === null,
+    'player refuses the tampered log: no frames, no playback');
+  const resealed = JSON.parse(JSON.stringify(lifeLog));
+  resealed.frames[5].ev = 'death';
+  ok(!verifyLog(resealed), 'a forged event marker breaks the seal too');
+}
+
+// ============================================================
+// A3. A dug night: replay shows the named cause (chance-fix)
+// ============================================================
+console.log('replay scenario: dug night — dream stain replay, named cause');
+{
+  // The digger's lap, recorded and sealed BEFORE the night: the
+  // dream stain will replay exactly this log (§U-014/#15).
+  const digRec = createRecorder({ seed: 99, charId: 'digger-shovel', kind: 'dream' });
+  const lapFrames = 20 * REPLAY_DIALS.tickHz;
+  for (let i = 0; i < lapFrames; i += 1) {
+    const t = i / REPLAY_DIALS.tickHz;
+    digRec.record({
+      mx: 1, my: 0, x: Math.round(t * 50), y: 40, f: 'right',
+      ev: i === 10 * REPLAY_DIALS.tickHz ? 'dig' : '',
+    });
+  }
+  const digLog = digRec.log({ startedAt: 30000 });
+  ok(verifyLog(digLog), 'digger lap log seals');
+  const digRef = replayStore.save(digLog);
+
+  // The hand-dealt night from the chance-fix: Shovel, Hastings
+  // crawl, full window, clear weather — dealt input, no dice.
+  const shovelNight = {
+    seed: 1, weather: NIGHT_WEATHER.clear, sweep: null,
+    roster: [{
+      diggerId: 'digger-shovel', name: 'Shovel', routeId: 'route-hastings',
+      windowStart: 0, windowEnd: 7, perception: 1.3, barrierBudgetMin: 120,
+      searchRadiusPx: 95, speedPxPerHour: 230,
+    }],
+    bag: { rosterCards: 5, rosterDraws: 3, weatherCards: 7, sweepCards: 4 },
+  };
+  const placement = {
+    kind: 'in-place', spotId: null, tier: 'street', zone: 'core', x: 33, y: 44, physics: null,
+  };
+  const runNight = () => {
+    const account = createAccount(0);
+    const character = createCharacter('reg-sleeper');
+    character.cash = 1000; character.zone = 'core'; character.x = 33; character.y = 44;
+    const report = simulateNight({
+      account, character, placement, night: shovelNight,
+      replayRefFor: () => digRef,
+    });
+    return { account, character, report };
+  };
+  const a = runNight();
+  ok(a.report.dug && a.report.digs.length >= 1, 'the dealt night digs the street sleeper');
+  const dig = a.report.digs[0];
+  ok(dig.diggerId === 'digger-shovel' && dig.routeId === 'route-hastings'
+    && typeof dig.hour === 'number' && dig.exposure >= 1.0,
+    'the night report names the cause: digger, route, hour, exposure at threshold');
+  ok(dig.cause.includes('Shovel') && dig.cause.includes('route-hastings') && dig.cause.includes('exposure'),
+    'the cause string is the receipt for the loss (doctrine rule 5)');
+  ok(dig.stolen >= 100 && dig.stolen <= 900 && a.character.cash === 1000 - dig.stolen,
+    'what the dig took is the stain.js 10–90% of cash on hand — arithmetic, not a roll');
+
+  // Replay the night: same dealt night + same spot = same report.
+  const b = runNight();
+  ok(JSON.stringify(a.report) === JSON.stringify(b.report),
+    'replaying the dealt night reproduces the report byte-for-byte (zero dice in the replay path)');
+
+  // The dream stain on the owner replays the digger's whole lap.
+  ok(a.account.dreamStains.length === 1 && a.account.dreamStains[0].replayRef === digRef,
+    'dream stain recorded on the owner against the digger\'s sealed log');
+  const dream = dreamStainPlayback(a.account.dreamStains[0], replayStore);
+  ok(!!dream && dream.fullLog === true && dream.player.valid,
+    'dream stain playback opens the digger\'s full untrimmed log');
+  let lapIdentical = true;
+  for (let i = 0; i < digLog.frames.length; i += 1) {
+    const s = dream.player.stateAt((i + 0.5) / REPLAY_DIALS.tickHz);
+    const f = digLog.frames[i];
+    if (!s || s.x !== f.x || s.y !== f.y || s.ev !== f.ev) { lapIdentical = false; break; }
+  }
+  ok(lapIdentical, 'dream stain replay is frame-identical to the digger\'s recorded lap');
+  const digFrame = dream.player.stateAt(10);
+  ok(digFrame && digFrame.ev === 'dig',
+    'the replay shows the dig itself — the moment the named cause happened');
+}
+
+// ============================================================
+// B. Suite manifest — every unit suite, one table
+// ============================================================
+console.log('\nsuite manifest');
+const SUITES = [
+  'boot_test.mjs',
+  'stain_test.mjs',
+  'sleep_test.mjs',
+  'buff_test.mjs',
+  'transit_test.mjs',
+  'transit_integration_test.mjs',
+  'weather_test.mjs',
+  'survival_test.mjs',
+  'jobs_test.mjs',
+  'depot_test.mjs',
+  'depot_swap_test.mjs',
+  'books_test.mjs',
+  'dawn_test.mjs',
+  'credits_test.mjs',
+  'tip_test.mjs',
+  'npc_exchange_test.mjs',
+  'wo005_status_test.mjs',
+  'wo006_factions_test.mjs',
+  'wo004_wiring_test.mjs',
+  'wo011_save_test.mjs',
+  'wo_x04_a11y_test.mjs',
+];
+const toolsDir = path.dirname(fileURLToPath(import.meta.url));
+
+function parseCounts(out, exitOk) {
+  let m = out.match(/(\d+)\s+checks,\s+ALL PASS/);
+  if (m) return { passed: Number(m[1]), total: Number(m[1]) };
+  m = out.match(/(\d+)\/(\d+)\s+checks pass/);
+  if (m) return { passed: Number(m[1]), total: Number(m[2]) };
+  m = out.match(/(\d+)\s+checks/);
+  if (m && exitOk) return { passed: Number(m[1]), total: Number(m[1]) };
+  const passLines = (out.match(/^PASS\b/gm) || []).length;
+  const failLines = (out.match(/^FAIL\b/gm) || []).length;
+  if (passLines + failLines > 0) return { passed: passLines, total: passLines + failLines };
+  if (/BOOT OK/.test(out)) return { passed: 1, total: 1 };
+  return { passed: exitOk ? 1 : 0, total: 1 };
+}
+
+const rows = [];
+let suitesFailed = 0;
+let manifestPassed = 0;
+let manifestTotal = 0;
+for (const suite of SUITES) {
+  const res = spawnSync(process.execPath, [path.join(toolsDir, suite)], {
+    cwd: path.join(toolsDir, '..'),
+    encoding: 'utf8',
+    timeout: 300000,
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  const out = `${res.stdout || ''}\n${res.stderr || ''}`;
+  const exitOk = res.status === 0 && !res.error;
+  const counts = parseCounts(out, exitOk);
+  const passed = exitOk && counts.passed === counts.total;
+  if (!passed) suitesFailed += 1;
+  manifestPassed += counts.passed;
+  manifestTotal += counts.total;
+  rows.push({ suite, result: passed ? 'PASS' : 'FAIL', counts: `${counts.passed}/${counts.total}` });
+}
+const nameWidth = Math.max(...rows.map((r) => r.suite.length));
+console.log(`  ${'suite'.padEnd(nameWidth)}  result  checks`);
+for (const r of rows) {
+  console.log(`  ${r.suite.padEnd(nameWidth)}  ${r.result.padEnd(6)}  ${r.counts}`);
+}
+ok(suitesFailed === 0, `suite manifest: ${SUITES.length - suitesFailed}/${SUITES.length} suites green`);
+
+console.log(`\nREPLAY REGRESSION DONE: ${checks - failures}/${checks} scenario checks, `
+  + `${SUITES.length - suitesFailed}/${SUITES.length} suites (${manifestPassed}/${manifestTotal} checks), `
+  + `${failures === 0 && suitesFailed === 0 ? 'ALL PASS' : 'FAILURES PRESENT'}`);
+if (failures > 0 || suitesFailed > 0) process.exitCode = 1;

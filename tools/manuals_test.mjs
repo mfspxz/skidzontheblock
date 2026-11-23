@@ -3,7 +3,7 @@
 //
 // Proves the in-world manual snapshot is a faithful,
 // deterministic projection of the single source
-// (docs/manual/SKIDZ-MANUAL.md, v2.7 incl. Part V):
+// (docs/manual/SKIDZ-MANUAL.md, v2.8 incl. Part V):
 //
 //  - regenerating the snapshot from the unchanged manual
 //    yields a byte-identical file — twice via the CLI and
@@ -53,6 +53,14 @@
 //    drafted; §BLOCK PARTY NIGHTS and §GIVING THINGS
 //    AWAY, re-cut at fold-in from drafts carrying no
 //    markers) carry the root shape;
+//  - the v2.8 sections (§INTEGRATION and its
+//    INTEGRATION-S2 addendum, §TALKING ON THE BLOCK
+//    and §REGISTERS, transcribed verbatim, carry
+//    their layers inline as drafted; §THE OPERATOR,
+//    re-cut at fold-in from a draft carrying no Root
+//    markers, and §INTEGRATION VERIFICATION, a
+//    consolidation section written in the shape at
+//    fold-in, carry the root shape) carry the shape;
 //  - the reader surface (client/js/systems/manuals.js)
 //    serves parts/sections/section/search over the
 //    snapshot and refuses unknown ids with null.
@@ -113,7 +121,7 @@ ok(!!partV, 'snapshot carries Part V');
   ok(tocStart !== -1, 'manual carries its Contents of Part V');
   const tocRegion = manualText.slice(tocStart, manualText.indexOf('\n## ', tocStart));
   const entries = [...tocRegion.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => m[1].trim());
-  ok(entries.length >= 71, `TOC lists ${entries.length} entries (71 at v2.7)`);
+  ok(entries.length >= 76, `TOC lists ${entries.length} entries (76 at v2.8)`);
   const titles = partV.sections.map(s => squash(s.title).toUpperCase());
   for (const entry of entries) {
     const name = squash(entry.replace(/\s*\(.*$/, '')).toUpperCase();
@@ -164,6 +172,10 @@ ok(!!partV, 'snapshot carries Part V');
   for (const anchor of ['§DUG WHILE YOU WERE GONE', '§BLOCK PARTY NIGHTS', '§GIVING THINGS AWAY']) {
     ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v2.7 section present: ${anchor}`);
   }
+  // v2.8 anchors: the sections the Wave 19 census folded in.
+  for (const anchor of ['§INTEGRATION', '§INTEGRATION VERIFICATION', '§TALKING ON THE BLOCK', '§REGISTERS', '§THE OPERATOR']) {
+    ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v2.8 section present: ${anchor}`);
+  }
 }
 
 // ----------------------------------------------------------------
@@ -201,8 +213,8 @@ console.log('root layers — bold and inline forms, pointer, draft');
         `${sec.id}: no layers in source -> honest nulls in snapshot`);
     }
   }
-  ok(rootCount >= 62 && inlineCount === 18,
-    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (62 + 18 at v2.7)`);
+  ok(rootCount >= 65 && inlineCount === 22,
+    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (65 + 22 at v2.8)`);
 
   const dials = byTitle.get('§DIALS');
   ok(dials.pointer === true && dials.pointerTo === 'docs/DIAL-SHEET.md' && dials.how === null,
@@ -281,6 +293,19 @@ console.log('root layers — bold and inline forms, pointer, draft');
     const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
     ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
       `${name} in Law of Root shape at v2.7`);
+  }
+  // v2.8: the verbatim integration/conversation sections carry
+  // their layers inline, as drafted; the fold-in re-cut and the
+  // consolidation section carry the root shape.
+  for (const name of ['§INTEGRATION', '§TALKING ON THE BLOCK', '§REGISTERS']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'inline' && sec.how && sec.why && sec.eli25,
+      `${name} carries its layers inline at v2.8, as drafted`);
+  }
+  for (const name of ['§INTEGRATION VERIFICATION', '§THE OPERATOR']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
+      `${name} in Law of Root shape at v2.8`);
   }
 }
 

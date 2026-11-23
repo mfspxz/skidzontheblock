@@ -835,6 +835,38 @@ WO-108 snapshot is regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v2.8 (Lane D, Wave 19, 2026-11-23): fresh
+census at commit d36dc8d — 138 committed receipts, every
+one accounted for: the 129 of the v2.7 census and nine
+more. Lane D's MANUAL-CENSUS14 is embodied in these
+intro notes per the standing precedent. Folded in here:
+the coordinator's integration pass, landed at last —
+INTEGRATION-S1's G4 draft is transcribed verbatim as
+§INTEGRATION and INTEGRATION-S2's as its addendum, both
+carrying their Law of Root layers inline, as drafted;
+this wave's acceptance pack is written in the Law of
+Root shape at fold-in as §INTEGRATION VERIFICATION, a
+consolidation draft on the v2.4 precedent, its standing
+result 8/10 with the two reds named in the section
+itself. Lane C's U-041 and U-042 drafts are transcribed
+verbatim as §TALKING ON THE BLOCK and §REGISTERS,
+carrying their layers inline, as drafted, and
+Lane B's WO-401 draft as §THE OPERATOR, transcribed
+and re-cut into Law of Root shape in this pass — the
+draft carries no Root markers. DOOR4's draft
+rides as the third addendum under §THE DOOR, transcribed
+verbatim, and DIALS5 rides as a marked consolidation
+addendum under §DIALS, written in the shape — the door
+at 38, the DOOR3+PARTY set closed, the checker at
+125/125, and FEDERATION_DIALS the one name in pencil.
+REGRESSION-REFRESH4 is accounted in GAPS — a
+test-harness receipt of the WO-X03 class; its standing
+result is recorded there. The WO-108 snapshot is
+regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -870,7 +902,7 @@ Contents of Part V:
 31. §CREDITS (U-017, with the CREDITS-REPOST addendum)
 32. §TELEMETRY (WO-X02)
 33. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
-34. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM addendum)
+34. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM, DIALS2, DIALS4 and DIALS5 addenda)
 35. §FULL-LIFE (WO-011-harness, consolidation draft, with the FULL-LIFE-LIVE addendum)
 36. §PERFORMANCE (WO-X05, consolidation draft, with the PERF2, PERF3, PERF4 and PERF5 addenda)
 37. §ADAPTER (GAP-FIXES, consolidation draft)
@@ -898,7 +930,7 @@ Contents of Part V:
 59. §THE REST OF THE BLOCK (ZONE-DERIVATION, consolidation draft)
 60. §THE CENSUS (POPULATION, consolidation draft)
 61. §THE BRIDGE FARE (WO-203)
-62. §THE DOOR (CREDITS-DOOR, with the DOOR2, DOOR3, DIALS3 and DIALS4 addenda)
+62. §THE DOOR (CREDITS-DOOR, with the DOOR2, DOOR3, DIALS3, DIALS4 and DOOR4 addenda)
 63. §MERCH DIALS (MERCH-DIALS)
 64. §THE ZONE, OCCUPIED (WO-301)
 65. §THE TAX (U-039)
@@ -907,7 +939,12 @@ Contents of Part V:
 68. §DUG WHILE YOU WERE GONE (U-040)
 69. §BLOCK PARTY NIGHTS (WO-302)
 70. §GIVING THINGS AWAY (WO-303)
-71. GAPS
+71. §INTEGRATION (INTEGRATION-S1, with the INTEGRATION-S2 addendum)
+72. §INTEGRATION VERIFICATION (INT-ACCEPTANCE-PACK, consolidation draft)
+73. §TALKING ON THE BLOCK (U-041)
+74. §REGISTERS (U-042)
+75. §THE OPERATOR (WO-401)
+76. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -2324,6 +2361,55 @@ sheet, and every set on the sheet can be reached
 from the credits door. The roster is complete —
 and the next name to join it is already written
 down, in pencil, with its reason.
+
+### §DIALS addendum — the party closure, and the tree grew again (DIALS5)
+
+*Addendum source: receipts/DIALS5-laneA.md (DIALS5,
+Lane A, Wave 19). Marked consolidation addendum
+written by Lane D in v2.8, in the §DIALS manner —
+the sheet remains the chapter; this addendum is its
+current state.*
+
+**How.** The pencil name the DIALS4 addendum left
+has turned to ink: DOOR4 wired PARTY_DIALS into the
+door as `party`, and the sheet's owner flipped the
+checker to close the whole DOOR3+PARTY set outright
+— the door stands at 38 static entries plus the
+live `systems` getter, its missing list empty for
+the entire set, and the checker stands at 125/125
+with credits_test 63/63 agreeing. The flip's
+snapshot was re-captured live and diffed against
+the sheet: zero existing values changed, and
+PARTY_DIALS' committed values equal Addendum v5's
+mid-flight capture exactly — the flag that capture
+carried is resolved, verified not assumed. In the
+same wave the tree grew again, to 39 registries:
+FEDERATION_DIALS, from Lane B's WO-402 module,
+stands in the tree uncommitted and is sheeted in
+the sheet's Addendum v6 with its values captured
+from the on-disk module (attestationTtlS 86400,
+carrySource 'federation-carry', defederatedSource
+'federation-defederated'); the checker's
+EXPECTED_MISSING names it alone, with proposed door
+key `federation` — if Lane B's values move before
+the module commits, the snapshot check is the bell.
+
+**Why.** The closure that is true is asserted in
+full, and the closure that is not true yet is not
+asserted at all. Forcing the missing list to empty
+against a tree carrying an uncommitted registry
+would have shipped a red checker and a false claim;
+instead the new name rides the same designed bell
+PARTY_DIALS rode the wave before — a gap named is
+a gap owned, with its reason and its key written
+down in advance.
+
+**ELI25.** The roster is complete for everything
+that has landed — and the moment the block grew a
+new system, its name was already on the sheet, in
+pencil, with the reason next to it. The bell does
+not promise the list stops growing. It promises
+nothing joins it silently.
 
 ## §FULL-LIFE — one whole life, proven end to end
 
@@ -3908,6 +3994,33 @@ is a living list because the block is alive; what
 the reconciliation promises is not that the list
 stops changing, but that it never changes silently.
 
+*Addendum (the roster completes again,
+receipts/DOOR4-laneC.md, Lane C). Transcribed
+verbatim from the receipt's G4 draft (§THE DOOR
+(third addendum)) in consolidation v2.8.*
+
+The roster is complete
+again, and the way it completed is the lesson the
+door keeps teaching. How: the block-party night's
+dials — doors at 21:00, scoring closed at the 07:00
+dawn, a hundred entrants at most — took their place
+on the RAG office door under their proposed key,
+proven the registry itself and sealed into the
+snapshot with the rest; the door's missing list,
+which named exactly one registry when this wave
+opened, is empty. Why the wait, once more: the
+module was another crew's uncommitted work, and a
+door that points at a moving file verifies a
+fiction. The same run caught a second truth the
+door exists to tell: a module changed by the
+integration stream had outrun its signature, and
+the wall said so in one red line until the re-sign
+and the re-cut landed. ELI25: the bell over the
+door rings for two things — a name missing from
+the roster, and a face that no longer matches its
+photograph — and this week it rang for both, and
+both were answered in the open.
+
 ## §MERCH DIALS — a stall's manners are numbers
 
 *Source: receipts/MERCH-DIALS-laneC.md (MERCH-DIALS,
@@ -4237,6 +4350,227 @@ something you don't have and the book just says no —
 nothing written, nothing moved. Trade — two-way,
 simultaneous exchange — is not in this build. It
 waits on the O3 review, by design.
+
+## §INTEGRATION — the loop and the ledger are the same game
+
+*Source: receipts/INTEGRATION-S1.md (Integration
+Stream 1, the coordinator's integration pass).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v2.8; the draft carries its Law of
+Root layers inline, as drafted.*
+
+The loop and the ledger are the same game
+now. How: at boot the governor's receipt chains are
+restored from the save envelope, the sync client resolves
+any divergence against the server's canonical chains, and
+the day cycle is seeded with the save's timestamp so
+dawns that passed while the game was closed are settled,
+in order, before play resumes. Every value-bearing act in
+the loop — a job's pay, a death's tithe, dawn's longevity
+grant — is a governor transition, proposed through the
+sync client, applied locally at once and queued for the
+wire. The HUD's standing is the governor's fold read at
+the same step: the rep on screen is the rep in the
+receipts, and the status line prints tier, rep, and
+cash-handled beside the purse so the two quantities are
+never confused. Sleep is physical: exhaustion collapses
+the character where they lie (or at the spot they chose),
+the night is dealt face-up from its seed, diggers pay
+barriers and accumulate exposure, and every dig's cause
+is printed with the loss. Dawn settles the night once —
+stains, digs, the depot book, the buff crew's rep — and
+refuses a second settling of the same night before
+anything moves. Why: Session Zero showed a jam loop whose
+numbers answered to nothing, a night that could not
+occur, and a death that silently took $10; integration is
+the pass that makes the shipped loop be the game the
+modules already proved — one set of books, one night,
+one death, all receipted. ELI25: before, the game kept
+its diary in pencil in a drawer nobody opened; now the
+diary is the game — what the screen says happened is
+what the receipts say happened, and the morning clerk
+stamps each night exactly once.
+
+### §INTEGRATION addendum — Stream 2: the loop drives what it used to only init (INTEGRATION-S2)
+
+*Addendum source: receipts/INTEGRATION-S2.md
+(Integration Stream 2, the coordinator's integration
+pass). Transcribed verbatim from the receipt's G4
+draft in consolidation v2.8; the draft carries its
+Law of Root layers inline, as drafted.*
+
+How: the loop now drives what it used to only init.
+V1.update calls Entities.update with v1's own state, so
+the entities clock follows Vancouver time on its
+one-second cadence and the weather view re-syncs every
+frame; STALE weather counts as the measurement it is.
+The dealt population stands in the loop: each update,
+the spawner syncs the cast and identities for the zone
+under your feet — set pieces and derived ground alike —
+with rain overrides applied, bar crowds dealt from the
+same clock, and walking up to any of them runs the
+zone encounter the corner dealt. Police read the law
+band: the governor's patrol pressure sets a suspicion
+floor, a patrol speed and an aggro radius that blend
+with the moment.
+
+Why: every one of these modules was proven in
+isolation and inert in the shipped game — the clock
+froze at boot, STALE rain fell back to a guess, and the
+block's dealt population stood in test harnesses
+instead of on the corner. Integration is the pass
+where proven parts become the game.
+
+ELI25: the parts all worked on the bench. Now they're
+bolted into the car: the dashboard clock runs, the
+rain gauge reads real rain even when the reading is
+old, the corner is populated by the people the rules
+deal, and the cops patrol at the pressure your record
+earns.
+
+## §INTEGRATION VERIFICATION — one run, the whole landing
+
+*Source: receipts/INT-ACCEPTANCE-PACK-laneD.md
+(Lane D, Wave 19). Consolidation draft written by
+Lane D in v2.8 from that receipt; the receipt
+drafted no section of its own.*
+
+**How.** One runner — tools/integration_acceptance.mjs —
+executes the integration landing's whole verification
+in a single pass: the two acceptances the pass was
+built to flip (entities_update 12/12, stale_traffic
+10/10), the full-life pair (46/46 composed, 119/119
+against the live server), the boot test, and then the
+Session Zero findings as scripted probes against the
+shipped loop itself. The probes drive the real loop
+headlessly: a day-rollover walked across the real
+Vancouver 07:00 break until dawn settles the ended
+night exactly once; a scripted errand (the J key
+through the loop's own input handlers) whose drawn
+status line must equal the governor's fold to the
+cent; a scripted death whose every cent of cash delta
+must be explained by applyDeath or by a governor
+receipt across all chains, archived lives included;
+and a search of every frame drawn after the death for
+the pointer to the player's stain. The composed
+play-state frame closes the run, measured against the
+PERF5 baseline (1.241 ms dry) with the delta printed —
+the gate is the 16.70 ms frame budget, not the delta,
+because composed cost moves with machine load.
+
+**Why.** The integration pass touched every surface
+at once, and a gate per suite would let each stream
+grade its own homework. One run and one table means
+the landing is a single fact, not five claims — and
+the pack was built to run red: its first full run
+against the integrated tree stands at 8/10, and the
+two reds are the pass's own remaining defects, named
+with their mechanisms. A death still loses an
+unexplained −500¢ to the jam respawn's min(10, cash)
+skim at v1.js's respawn() — Session Zero's F4,
+unreceipted by the governor and untouched by
+applyDeath — and the F5 pointer a returning player
+should see is set in handleDeath and overwritten in
+the same step by v1.js's per-step prompt, so it never
+reaches the glass across 13,780 drawn texts sampled.
+A verification that only passes later is useless; this
+one is the single run that turns 10/10 when the two
+fixes land.
+
+**ELI25.** One inspector with one checklist walks the
+whole house the morning after the builders leave. He
+does not grade room by room on five different days —
+he walks it once, writes one table, and where a room
+fails he names the exact wall and the exact reason,
+in writing, where the builders can find it. Eight
+rooms pass. The two that fail are failed in ink, not
+in pencil.
+
+## §TALKING ON THE BLOCK
+
+*Source: receipts/U-041-U-042-laneC.md (U-041,
+Lane C). Transcribed verbatim from the receipt's
+G4 draft in consolidation v2.8; the draft carries
+its Law of Root layers inline, as drafted.*
+
+How: a conversation
+is a walk over an authored tree, and every step of
+the walk is announced on the block's event bus —
+started, node, chose, ended — so the renderer, the
+telemetry, and any future system all hear the same
+conversation the player is having. The tree for a
+dealer approach opens with the oldest question on
+the sidewalk and offers exactly three ways to
+answer it; where an answer has a consequence, the
+consequence rides the record as data and the
+encounter runner — not the dialogue — carries it
+out. Why a bus and not a function call: because on
+this block, talking is an event other systems have
+a legitimate interest in — the governor, the
+haunting, the dawn settlement — and a conversation
+nobody can hear is a conversation the world can't
+answer. ELI25: the dialogue system is a stage with
+the house lights wired to the same switchboard as
+everything else: the actors speak their authored
+lines, the audience hears every word through the
+bus, and nothing that happens in a conversation
+happens in secret.
+
+## §REGISTERS
+
+*Source: receipts/U-041-U-042-laneC.md (U-042,
+Lane C). Transcribed verbatim from the receipt's
+G4 draft in consolidation v2.8; the draft carries
+its Law of Root layers inline, as drafted.*
+
+How: every line the block
+speaks resolves through one chain — the variant
+authored for your exact standing if there is one,
+the nearest warmer-down variant below it if not,
+the line as written if there is nothing else — and
+the forms of address are dealt by a stable hash, so
+the block greets you the same way every day at the
+same standing. Why: because status on this block is
+not a number in a menu, it is how people talk to
+you — a stranger gets sized up, a regular gets
+their name, a boss gets the good stuff held back
+off the blanket — and if that difference were left
+to each writer's habit it would drift into noise;
+as a chain, it is one rule every line obeys.
+ELI25: the block has five ways of talking to you
+and which one you hear is your reputation, worn on
+other people's tongues; the chain guarantees nobody
+speaks above your standing and every line you hear
+was actually written by somebody.
+
+## §THE OPERATOR
+
+*Source: receipts/WO-401-laneB.md (WO-401,
+Lane B). Transcribed from the receipt's G4 draft
+and re-cut into Law of Root shape in consolidation
+v2.8 — the draft carries no Root markers.*
+
+**How.** Every block has a human behind it, and
+the human has a key. The key is the block's voice:
+when a block says "this player earned this much, and
+here is their locker," the saying is a signed envelope
+any stranger can check and nobody can forge. Running a
+block is five unglamorous steps — make a key, compile
+your streets, create a database, deploy the server,
+prove it answers.
+
+**Why.** And then one interesting decision
+repeated forever: whom do you trust, and how much is
+their word worth on your corner? The kit's answer is
+that the question is yours. The protocol brings the
+till, the ledger, and the press; the dials, the peers,
+and the door are the operator's, set with their key,
+in public, forever.
+
+**ELI25.** A block is a corner store,
+not a franchise. Head office ships the cash register.
+What you stock, whom you credit, and when you lock up
+are your calls — and your name is on the sign.
 
 ## GAPS
 
@@ -4623,24 +4957,74 @@ above.)
   WO-302 (d4d6ab0), but the credits door does not
   carry the registry yet — proposed key `party`,
   per the sheet; it is named in the new tail.
-- **Committed after the v2.7 census** — the v2.7
+- **Committed after the v2.7 census** — CLOSED in
+  consolidation v2.8 (Lane D, Wave 19). The v2.7
   census was taken at commit 6ea2c35: 129 committed
+  receipts, all accounted for. MANUAL-CENSUS14
+  joined the embodied consolidation receipts.
+  Everything this entry named has landed and is
+  folded in: PARTY_DIALS' door wiring (DOOR4, as
+  the third addendum under §THE DOOR — the door's
+  missing list empty again, credits 63/63) and the
+  coordinator's integration pass, the tail item
+  carried since v2.2 (INTEGRATION-S1 as
+  §INTEGRATION and INTEGRATION-S2 as its addendum,
+  both transcribed verbatim, their layers inline as
+  drafted). Landed beside them and folded in the
+  same pass: Lane A's DIALS5 (as the marked
+  consolidation addendum under §DIALS — the flip
+  that closed the DOOR3+PARTY set: door 38, checker
+  125/125, snapshot re-captured with zero existing
+  values changed), Lane C's Wave 17 Unit 2
+  (U-041-U-042 as §TALKING ON THE BLOCK and
+  §REGISTERS, transcribed verbatim, their layers
+  inline as drafted), Lane B's Wave 12 Unit 1
+  (WO-401 as §THE OPERATOR, transcribed and re-cut
+  in the same pass — the draft carries no Root
+  markers), and Lane D's own
+  Wave 19 Unit 1 (INT-ACCEPTANCE-PACK as
+  §INTEGRATION VERIFICATION, a consolidation
+  section written in the Law of Root shape at
+  fold-in — the pack's standing result, 8/10 with
+  the F-SKIM and F-HAUNT reds named with their
+  mechanisms, stands in that section). One receipt
+  of the nine is accounted without a section:
+  REGRESSION-REFRESH4 (Lane D, Wave 18, Unit 2) is
+  a test-harness receipt of the WO-X03 class, per
+  the REGRESSION-REFRESH precedent; its
+  documentation is the receipt and the harness
+  header in tools/replay_regression.mjs. Its
+  standing result stands here so the gate's state
+  is on the book: the manifest enumerates all 74
+  suites under tools/ (locker_dug, wo302_party and
+  wo303_gift listed, the guard passing clean) and
+  the full gate stands at 72/74 suites green,
+  3,783/3,788 checks — the only reds the two
+  red-by-design integration acceptances, which have
+  since flipped green with the integration pass
+  (§INTEGRATION VERIFICATION records the flip:
+  entities_update 12/12, stale_traffic 10/10).
+- **Committed after the v2.8 census** — the v2.8
+  census was taken at commit d36dc8d: 138 committed
   receipts, all accounted for. Named here so the
-  tail stays honest: this wave's Unit 2
-  (REGRESSION-REFRESH4 — a test-harness receipt of
-  the WO-X03 class; it lands after this census by
-  construction, listing the suites that committed
-  with U-040, WO-302 and WO-303 — locker_dug,
-  wo302_party and wo303_gift; its standing result
-  is recorded in the next pass); PARTY_DIALS' door
-  wiring (sheeted in docs/DIAL-SHEET.md as the one
-  named gap, its module committed with WO-302 —
-  the credits door does not carry it yet; proposed
-  key `party`; the wiring is Lane C's follow-through
-  by the DOOR precedent); the coordinator's
-  integration pass (in flight, no receipt at this
-  census); and this census's own receipt
-  (MANUAL-CENSUS14), embodied by construction.
+  tail stays honest: Lane B's Wave 12 continues —
+  WO-402 (federation) stands in the tree
+  UNCOMMITTED at this census (client/js/systems/
+  federation.js, systems/travel.js, backend/src/
+  federation.js, tools/wo402_federation_test.mjs),
+  no receipt yet; its FEDERATION_DIALS are sheeted
+  as the one named gap with proposed door key
+  `federation` (§DIALS, DIALS5 addendum) — the
+  wiring follows the module's commit, by the DOOR
+  precedent; the two defects the acceptance pack
+  named (the respawn skim at v1.js's respawn(),
+  Session Zero's F4; the death pointer overwritten
+  by v1.js's per-step prompt, Session Zero's F5) —
+  fixes are the integration pass's to land, no
+  receipts at this census, and §INTEGRATION
+  VERIFICATION is the run that proves them when
+  they do; and this census's own receipt
+  (MANUAL-CENSUS15), embodied by construction.
   Whatever else lands after this census is named
   here so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
@@ -4794,13 +5178,30 @@ above.)
   preservation checked programmatically
   (receipts/MANUAL-CENSUS14-laneD.md). The standing
   exception list is §DIALS by design, alone.)
-- **Uncommitted receipts** — none at v2.7 either: no
+  (v2.8 rider: of the five sections folded in v2.8,
+  §INTEGRATION and its INTEGRATION-S2 addendum,
+  §TALKING ON THE BLOCK and §REGISTERS carry their
+  layers inline, as drafted; §THE OPERATOR — whose
+  source draft carried no Root markers — is re-cut
+  at fold-in on the v2.0–v2.2 precedent;
+  §INTEGRATION VERIFICATION is a consolidation
+  section written in the shape at fold-in, on the
+  v2.4 precedent, fact preservation checked
+  programmatically against its receipt
+  (receipts/MANUAL-CENSUS15-laneD.md). The DOOR4
+  addendum added in v2.8 rides inside §THE DOOR,
+  already in the shape; the DIALS5 addendum under
+  §DIALS is a marked consolidation addendum written
+  in the shape. The standing exception list is
+  §DIALS by design, alone.)
+- **Uncommitted receipts** — none at v2.8 either: no
   receipt files sit uncommitted in the working tree.
-  The in-flight work named in the tail entry (the
-  coordinator's integration pass) has not written
-  its receipt yet; the other uncommitted files in
-  the tree (the coordinator's queue and Rust
-  tooling edits) are not receipts.
+  The in-flight work named in the tail entry (Lane
+  B's WO-402 federation) has not written its receipt
+  yet — its uncommitted files are code and a test,
+  not receipts; the other uncommitted files in the
+  tree (the coordinator's queue and Rust tooling
+  edits) are not receipts.
   (At v1 this entry named
   receipts/GAP-FIXES-laneB.md; it has since been committed
   and its section is §ADAPTER above.)

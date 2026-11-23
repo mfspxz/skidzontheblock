@@ -1974,6 +1974,19 @@ U-002 lands and the tree is worth mirroring.
     closure flip + conditional itch zip v5 (the
     principal's upload artifact, packaged from the
     v5 bundle the moment it exists).
+  - W22 CLOSED 2026-11-23: both conditionals
+    checked, neither met, no waiting — DIALS7
+    waits on Lane C's federation door commit;
+    the itch zip waits on bundle v5 (which waits
+    on S4). Both are pure re-dispatches; Lane A
+    fires the specific unit the moment its
+    trigger lands. NOTED: the stale jam-era zip
+    still sits in ~/workspace/skidz-upload/ — it
+    must NOT be uploaded as the current build.
+  - U-043 HOOKUP COMMITTED (57993d6, Lane C W20
+    Unit 1 — formal handoff pending): dealer
+    bodies now open conversations in the loop
+    with tier + faction meters live.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

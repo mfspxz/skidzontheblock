@@ -1005,3 +1005,50 @@ U-002 lands and the tree is worth mirroring.
     rotating casts) depends on the SRO data layer —
     U-005 sits in the U-006 merge gate (principal's
     approval); U-032 waits behind that gate.
+  - U-021 EVENT BUS CORE DONE 2026-11-23 (Lane A) —
+    systems/bus.js: emissions are frozen sequenced
+    records {seq, type, payload}, payload snapshotted
+    on emit, delivery in registration order, a
+    throwing subscriber is isolated onto errors() and
+    never breaks the loop; zero timer/network surface
+    (grep-proven). BUS_EVENTS vocabulary in config.js.
+    tools/bus_test.mjs 40/40. Commit b9b8695. Wiring
+    notes in the receipt (TIME_TICK in frame()'s
+    accumulator; MOVEMENT beside recorder.record();
+    COLLISION inside Player.update where the axis is
+    known) — integration pass.
+  - U-022 SAVE CONTRACT SCHEMA DONE 2026-11-23
+    (Lane A) — player state serializes to canonical
+    Ed25519-signable JSON (byte-identical across key
+    insertion order) riding Lane B's save.js envelope
+    (no second envelope); legacy plain states migrate
+    in both shapes; signing via the WO-102 Noter
+    surface by import. tools/save_schema_test.mjs
+    27/27. Commit 61d0cde. (Found en route: player.js's
+    Map import shadows the global Map constructor —
+    recorded in the receipt.)
+  - WO-108 MANUALS IN-WORLD DONE 2026-11-23 (Lane D) —
+    systems/manuals.js reader over a GENERATED
+    snapshot (client/data/manual-index.json, 57
+    sections, regenerates byte-identical — asserted);
+    the manual's two Root forms carried faithfully,
+    §DIALS as the pointer it is, §ZONE UI as honest
+    nulls (draft). tools/manuals_test.mjs 186/186.
+    Commit 23b53e3. DRIFT RULE: manual fold-in waves
+    re-run the generator in the same commit.
+  - DAWN LIVE-SETTLEMENT PARITY DONE 2026-11-23
+    (Lane D) — tools/dawn_live_test.mjs 44/44:
+    settleDawn's governor move routes through the
+    sync client BY COMPOSITION ALONE (propose = the
+    sync client's propose; no edits to dawn.js or
+    sync.js) — exactly-once both sides, server fold
+    == local fold. THIS COMPOSITION IS WHAT THE
+    INTEGRATION PASS WIRES. Commit 19b3cf7.
+  - Lane A Wave 10 DISPATCHED: U-023 persistent
+    clock continuity (harness) → U-025 offline
+    fallback chain + U-024 cache-layer acceptance on
+    evidence (U-018/U-020 are its build).
+  - Lane D Wave 9 DISPATCHED: manual v1.8 fold-in
+    (+ snapshot regeneration, same commit) →
+    full-life live harness (the whole life settled
+    through sync; server fold == local fold).

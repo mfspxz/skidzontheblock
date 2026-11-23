@@ -483,6 +483,14 @@ something a section needs, the section says so. GAPS now
 names only what is still owed, including the receipts
 committed after the v1 census.*
 
+*Consolidation v1.2 (Lane D, Wave 4, 2026-11-23): the Law
+of Root re-cut (how-to + why + ELI25) has landed for seven
+sections — §SLEEP, §SLEEP-CHANCE, §SAVES, §FULL-LIFE,
+§PERFORMANCE, and the §WEATHER + CLOCK and §CREDITS
+addenda. The sections still awaiting the same re-cut are
+named in GAPS under Structure; that list is the follow-on
+unit.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -614,26 +622,43 @@ machine.
 
 ## §SLEEP
 
-*Source: receipts/WO-009-laneC.md (WO-009, Lane C).*
+*Source: receipts/WO-009-laneC.md (WO-009, Lane C). Re-cut
+into Law of Root shape by Lane D (Wave 4, consolidation
+v1.2); every fact from the original draft and its v1
+consolidation note is preserved. How a dig is decided was
+reworked after the original draft — the full model is
+§SLEEP-CHANCE.*
 
-You sleep where you drop. Log off or collapse and your body
-stays on the block, visible, holding whatever cash you
-carried — and the block has diggers. A doorway is better
-than open street, a squat better than a doorway, a shelter
-bed better still; a couch someone owes you and the trike
-cab are the safest beds in the game. Diggers take 10–90% of
-cash on hand, never the locker, never your name. Wake up
-dug and a dream stain shows you who did it. Sleep clean and
-the night's cash banks toward status. ELI25: bed quality is
-armour, the box by your bed is forever, and the street
-charges rent in blood.
+**How.** You sleep where you drop. Log off or collapse and
+your body stays on the block, visible, holding whatever
+cash you carried — and the block has diggers. A doorway is
+better than open street, a squat better than a doorway, a
+shelter bed better still; a couch someone owes you and the
+trike cab are the safest beds in the game. Diggers take
+10–90% of cash on hand, never the locker, never your name.
+Wake up dug and a dream stain shows you who did it. Sleep
+clean and the night's cash banks toward status. Whether a
+digger reaches you is not a chance roll: the night is dealt
+before you choose — roster, routes, windows, weather, sweep
+(§SLEEP-CHANCE) — and your spot's physical properties
+(concealment, light, noise, the barrier minutes a digger
+must pay) decide what finding you costs.
 
-*Consolidation note: how a dig is decided was reworked
-after this draft — flat chance rolls were deleted and
-nights are now dealt input resolved by simulated detection
-(docs/CHANCE-DOCTRINE.md; receipts/CHANCE-FIX-laneC.md,
-which drafted no manual section of its own — see GAPS).
-The spot ladder and the stakes above stand as written.*
+**Why.** The body stays so logging off is not an escape
+hatch: the night happens to you whether you are watching or
+not, and the spot ladder is the nightly decision that prices
+it. The locker and your name are exempt so exactly one thing
+is forever; the risk lands on what you are carrying. The
+original draft decided digs by flat chance rolls
+(digChanceByTier and its kin); those were deleted under
+docs/CHANCE-DOCTRINE.md because a loss no one can trace
+reads as the game cheating — nights are now dealt input
+resolved by simulated detection, and every dig names its
+cause. The spot ladder and the stakes stand as written in
+the original draft.
+
+**ELI25.** Bed quality is armour, the box by your bed is
+forever, and the street charges rent in blood.
 
 ## §SLEEP-CHANCE — the night is dealt, not rolled
 
@@ -1201,9 +1226,18 @@ above.)
 - **Structure** — the drafts arrived as single prose blocks,
   several with an explicit ELI25 line. The SupDox Law of
   Root target shape is how-to + why + ELI25 per system; v1
-  preserves the drafts verbatim rather than rewriting them,
-  so the re-cut into that shape is open editorial work,
-  named here instead of silently done.
+  preserved the drafts verbatim rather than rewriting them.
+  The re-cut has landed (consolidation v1.2, Lane D Wave 4)
+  for seven sections: §SLEEP, §SLEEP-CHANCE, §SAVES,
+  §FULL-LIFE, §PERFORMANCE, and the §WEATHER + CLOCK and
+  §CREDITS addenda. §OFFLINE WEATHER already carried the
+  shape inline in its v1 draft (How / Why / ELI25 in the
+  text). Still awaiting the same re-cut, as drafted:
+  §STATUS, §RESPECT, §JOBS (with its addendum), §THE DEPOT,
+  §HAUNTING, §SURVIVAL, §WEATHER + CLOCK (the main section),
+  §TRANSIT, §THE EXCHANGE, §THE BUFF, §DAWN SETTLEMENT,
+  §THE BOOKS, §CREDITS (the main section), §TELEMETRY,
+  §ACCESSIBILITY, §DIALS. That list is the follow-on unit.
 - **Uncommitted receipts** — none at v1.1. (At v1 this
   entry named receipts/GAP-FIXES-laneB.md; it has since
   been committed and is counted in the post-census entry

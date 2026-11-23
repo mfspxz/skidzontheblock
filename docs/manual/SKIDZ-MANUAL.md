@@ -896,6 +896,40 @@ regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v3.0 (Lane D, Wave 21, 2026-11-23): fresh
+census at commit a7c779d — 150 committed receipts, every
+one accounted for: the 143 of the v2.9 census and seven
+more. Lane D's MANUAL-CENSUS16 is embodied in these
+intro notes per the standing precedent. Folded in here:
+Lane B's WO-403 draft is transcribed as §SYNDICATION
+and re-cut into Law of Root shape in this pass — the
+draft carries no Root markers, and Phase 4
+(WO-401..403) stands complete with it; Lane C's
+U-043-HOOKUP addendum draft is transcribed verbatim
+under §THE WORD ON YOU (its layers inline, as
+drafted) — the conversation now opens in the loop,
+its condition met and its wiring landed; DIALS6 rides
+as a marked consolidation addendum under §DIALS,
+written in the shape — DIALOGUE_UI_DIALS sheeted, the
+tree at 40 registries, the door at 39, the checker at
+128/128, and FEDERATION_DIALS alone in pencil, its
+door wiring still in flight (DIALS7's combined
+conditional receipt confirms the key has not landed).
+PRESSKIT2, SESSION-ONE and DIALS7-ITCHZIP5 are
+accounted in GAPS — docs and conditional receipts
+whose documentation is the deliverable and the
+receipt. §INTEGRATION VERIFICATION gains a rider, not
+its final shape: the S4 micro-stream's code has
+landed in five commits, but no INTEGRATION-S4
+receipt and no pack re-run is committed at this
+census, so the section's standing verified table
+remains the 8/10 of v2.9, f3 and f4 open — the final
+shape waits on the receipt, and GAPS names it. The
+WO-108 snapshot is regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -931,7 +965,7 @@ Contents of Part V:
 31. §CREDITS (U-017, with the CREDITS-REPOST addendum)
 32. §TELEMETRY (WO-X02)
 33. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
-34. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM, DIALS2, DIALS4 and DIALS5 addenda)
+34. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM, DIALS2, DIALS4, DIALS5 and DIALS6 addenda)
 35. §FULL-LIFE (WO-011-harness, consolidation draft, with the FULL-LIFE-LIVE addendum)
 36. §PERFORMANCE (WO-X05, consolidation draft, with the PERF2, PERF3, PERF4 and PERF5 addenda)
 37. §ADAPTER (GAP-FIXES, consolidation draft)
@@ -972,12 +1006,13 @@ Contents of Part V:
 72. §INTEGRATION VERIFICATION (INT-ACCEPTANCE-PACK, consolidation draft)
 73. §TALKING ON THE BLOCK (U-041)
 74. §REGISTERS (U-042)
-75. §THE WORD ON YOU (U-043)
+75. §THE WORD ON YOU (U-043, with the U-043-HOOKUP addendum)
 76. §WHERE YOU'RE STANDING (U-044)
 77. §THE BOX (U-045)
 78. §THE OPERATOR (WO-401)
 79. §TRAVELLING (WO-402)
-80. GAPS
+80. §SYNDICATION (WO-403)
+81. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -2443,6 +2478,62 @@ new system, its name was already on the sheet, in
 pencil, with the reason next to it. The bell does
 not promise the list stops growing. It promises
 nothing joins it silently.
+
+### §DIALS addendum — the lag closes; one name left in pencil (DIALS6)
+
+*Addendum source: receipts/DIALS6-laneA.md (DIALS6,
+Lane A, Wave 21). Marked consolidation addendum
+written by Lane D in v3.0, in the §DIALS manner —
+the sheet remains the chapter; this addendum is its
+current state.*
+
+**How.** The sheet's one-registry lag is closed:
+DIALOGUE_UI_DIALS — the dialogue box's numbers,
+created and doored as `dialogueUi` by U-045 in its
+own unit, so no door gap ever opened for it — is
+now sheeted from a live capture printed through
+the door's own canonical form (attributionPx 9,
+bottomPx 24, dripLenMaxPx 14, dripMax 7,
+maxTextLines 3, maxWidthPx 640, namePx 13,
+optionPx 12, padPx 12, rowGapPx 6, tagPx 9,
+textPx 13), equal to its receipt's table and its
+module's inline comments. The snapshot gained
+exactly one entry; zero existing values moved —
+the checker's per-registry comparisons verify it,
+and the sheet stands at 128/128 with credits_test
+65/65 agreeing. The counts: the tree stands at 40
+named registries (41 sheeted names with the
+systems `Dials`), the door at 39 static entries
+plus the live `systems` getter. And the pencil
+name held through its landing: FEDERATION_DIALS'
+committed values (attestationTtlS 86400,
+carrySource 'federation-carry', defederatedSource
+'federation-defederated') are identical to the
+mid-flight capture the DIALS5 addendum recorded —
+the bell stayed silent because there was nothing
+to ring about; no snapshot change was needed or
+made for it.
+
+**Why.** A sheet that lags the tree by one
+registry is a roster with a stranger on it: every
+number the game runs on is supposed to be
+captured, named, and checkable in one place, and
+the lag is exactly the kind of small silence the
+bell exists to prevent. The flip is kept narrow
+on purpose — one entry added, nothing re-valued —
+so the proof that nothing else moved is the run
+itself, not a claim about it.
+
+**ELI25.** The new kid's name is on the roster,
+taken from his own papers, and nobody else's line
+changed. One name is still in pencil —
+FEDERATION_DIALS, whose numbers are already
+sheeted and verified; what it waits on is its
+door key, `federation`, and the flip that closes
+the whole book is already specified for the
+moment that key lands: EXPECTED_MISSING empties,
+the door goes to 40, and the checker asserts
+closure outright.
 
 ## §FULL-LIFE — one whole life, proven end to end
 
@@ -4638,6 +4729,25 @@ doesn't reach is written down as an open question,
 not settled by a shrug. Both failures stay in ink,
 with a named owner, until the walk comes back 10/10.
 
+*Rider (consolidation v3.0): the owner's code has
+landed — S4's five commits stand in the tree
+(6b74cea, the Player.sleeping publisher the S3
+gate was built against; abc063a, death owning its
+window so the ambulance fee can no longer land
+across a death — f3's mechanism, addressed at its
+site; 77aebdb, the haunt pointer as a canvas
+record drawn every frame and cleared on arrival —
+f4's mechanism, addressed at its site; 9e4ac3c,
+the arrival-clear correction; 6ef9f08, the comment
+reference). But no INTEGRATION-S4 receipt is
+committed at the v3.0 census, and the pack has not
+been re-run on the record since: the standing
+verified table for this section remains the 8/10
+above, with f3 and f4 FAIL, open. The final shape
+of this section is taken from S4's reported pack
+table when that receipt lands — verbatim numbers,
+not before.*
+
 ## §TALKING ON THE BLOCK
 
 *Source: receipts/U-041-U-042-laneC.md (U-041,
@@ -4723,6 +4833,36 @@ the word has four temperatures; what a dealer says
 when you walk up is the temperature read out loud,
 and you can check the thermometer — it's your own
 receipt chain, folded.
+
+### §THE WORD ON YOU addendum — the conversation in the loop (U-043-HOOKUP)
+
+*Addendum source: receipts/U-043-HOOKUP-laneC.md
+(U-043 hookup, Lane C, Wave 20). Transcribed
+verbatim from the receipt's G4 addendum draft in
+consolidation v3.0; the draft carries its Law of
+Root layers inline, as drafted.*
+
+How: the word is now spoken in the game, not just
+resolved in the engine. Walk up to a dealer on the
+blanket and press E: instead of a priced quote, the
+conversation opens, and its first line is the one
+authored for your standing — the boss's greeting if
+the dealers' meter says solid, the rookie warning
+if it says burned, the plain blanket line if it
+says nothing yet. The price negotiation still
+exists, one choice inside the talk ("Yeah — what
+are you holding?" → "I'll take it"), and taking it
+closes the same deal the old quote priced, through
+the same runner, in the same ledger. Why a
+conversation in front of the price: because the
+package's order is the block's order — who you are
+to them is read before what's in the bag, and a
+dealer who quoted a stranger and a solid the same
+flat line would be lying about the only currency
+that matters here. ELI25: the dealer sizes you up
+out loud now. What he says first is your reputation
+read back to you; the deal comes after, inside the
+talk, at the price your standing already earned.
 
 ## §WHERE YOU'RE STANDING
 
@@ -4897,6 +5037,135 @@ behind. A cut between blocks is signed, public and
 written in new lines, never erasures. What you
 earned at home stays earned at home. The road is
 what closes.
+
+## §SYNDICATION
+
+*Source: receipts/WO-403-laneB.md (WO-403,
+Lane B). Transcribed from the receipt's G4 draft
+and re-cut into Law of Root shape in consolidation
+v3.0 — the draft carries no Root markers. With
+this section, Phase 4 (WO-401..403) stands
+complete.*
+
+**How.** A paper does not have to stay on the
+block that printed it — but it only travels by a
+signed act. Carrying is a Noter envelope of kind
+paper-carry on the carrier's own papers stream
+(POST /v1/papers/carry), naming the paper, the
+block it was born on, and the zone it is carried
+into. Whether a block's papers may be carried at
+all is that block's operator's choice: the source
+peer's carry flag in the carrying block's own
+FEDERATION_PEERS dials. A block that has not
+opened the road refuses carry-not-enabled; an
+unknown peer refuses peer-unknown; carrying your
+own block's paper refuses carry-of-own-block. The
+carrying block then goes and looks for itself —
+once, at carry time, server-side; readers never
+go fetching (G2). It takes the paper record from
+the home block's own shelf (GET /v1/papers?paper=)
+and the author's key pin from the home block's
+own registry (GET /v1/identity?account=), because
+a key is only worth what its home block says it
+is. A submitted envelope may stand in for the
+paper read, never for the key pin; if neither
+path yields record and pin, the answer is 502
+source-unreachable. Before it endorses anything,
+the block checks the paper the way a careful
+reader does: the content hash (a mismatch refuses
+content-hash-mismatch), the manifest naming the
+source-pinned key (paper-publisher-mismatch), the
+id being the id its contents compute
+(paper-id-mismatch), and the author's Ed25519
+signature against the source pin
+(identity-signature-mismatch). A paper doctored
+on its home shelf after publication does not
+travel — it refuses on its hash, proven in the
+harness. Then this block puts its own name under
+it: the endorsement is an envelope of kind
+paper-endorsement signed by the block's operator
+key, naming the source block, the paper, its
+content hash, its author, its masthead and issue,
+who carried it, into which zone, and when; a
+block with no operator key refuses
+operator-key-unavailable rather than carrying
+unendorsed. The record stands in press_carries,
+unique on (source block, paper) — a re-carry
+returns the standing record (already: true) — and
+the carry's id is car_<seal(sourceBlock|paperId)>.
+Boxes stock carried papers whole, under the
+author's key, after the natives: in their carry
+zone, and in flagship boxes regardless of zone,
+newest carry first, each entry labelled with its
+carried record — where it was born and who
+vouches for the road it took; a carried record's
+key pin is never overwritten by the local
+registry's answer. And a reader checks a carried
+paper on two signatures before it is shown
+(verifyCarriedRecord): the author's, against the
+source pin — hash, manifest-key match,
+record↔manifest consistency, signature — and the
+carrying block's endorsement, bound to this
+paper, this source, and this envelope's hash (a
+failure refuses endorsement-binding-mismatch).
+Either failure withholds the paper, counted,
+never shown — the WO-105 discipline, extended;
+if the block's own introduction cannot be
+fetched, carried papers are withheld, because
+there is no one whose endorsement could be
+checked. Both live blocks run it (production
+smoke 6/6): SMOKE GAZETTE #1 (p_740e7915c0cb54a5),
+published on gastown by a test identity, stands
+carried in the flagship's main-hastings box as
+car_0f7e7df039ddc2eb, labelled
+carried.fromBlock = 'gastown', verified and
+displayed by the flagship's own papers client —
+and the road there runs over gastown's own
+domain (https://gastown.cutecity.cc), because a
+Worker's subrequest to another script's
+workers.dev host does not complete, proven live.
+Two press_carries SQL defects survived the
+harness and only real D1 caught them — the
+WO-106 lesson, second verse; both are fixed and
+the harness re-run stands at 12/12. The named
+boundaries stand: ratings on a carried paper are
+not a federation act in this unit, and
+syndication is pull, not push — a source block
+learns its paper travelled only when a traveller
+or reader shows it the endorsement; no callback
+exists (G2).
+
+**Why.** Because republication is not editing,
+and trust is not transferable by assertion. The
+author's words travel untouched, under the
+author's key, because the words are theirs; the
+carrying block's endorsement travels beside them,
+under the block's key, because the road is the
+block's to vouch for. Splitting the two signatures
+is the whole design: a reader never has to take
+one party's word for both the writing and the
+journey, and a block that wants no part of the
+road closes its gate with the gatekeeper's name
+on it — the refusal is the answer, not a wall.
+Resolution happens once, at carry time, for the
+same reason the attestation does (§TRAVELLING):
+a shelf that fetched on every read would be a
+polling loop wearing a newspaper's clothes, and
+G2 forbids it.
+
+**ELI25.** Somebody picks up a paper on one block
+and carries it to another. The new block checks
+the paper is exactly the paper its author signed
+— it fetches the author's key from the author's
+own block, not from the carrier's say-so — then
+signs its own name underneath: we vouch for the
+road, not the words. The paper stocks whole,
+wearing a label that says where it was born and
+who carried it, and anyone can check both
+signatures. If the home block never opened the
+road, the gate stays shut and the refusal says
+whose gate it is. News travels the way the RAG
+always said it travels: by hand, with names on it.
 
 ## GAPS
 
@@ -5364,35 +5633,100 @@ above.)
   its condition); the addendum the v2.8 pass folded
   stands, and the amendment is accounted here — a
   unit disposition, no section owed.
-- **Committed after the v2.9 census** — the v2.9
+- **Committed after the v2.9 census** — CLOSED in
+  consolidation v3.0 (Lane D, Wave 21). The v2.9
   census was taken at commit 2b9f7a8: 143 committed
+  receipts, all accounted for. MANUAL-CENSUS16
+  joined the embodied consolidation receipts.
+  Everything this entry named has landed and is
+  folded in or accounted here: Lane B's WO-403
+  (committed with its receipt, as §SYNDICATION,
+  transcribed from its G4 draft and re-cut in this
+  pass — Phase 4 stands complete); Lane C's U-043
+  v1-entities hookup (U-043-HOOKUP, committed with
+  its receipt — the §3 wiring executed as spec'd,
+  the conversation opening in the loop on the
+  shared gameBus; its G4 addendum draft rides
+  under §THE WORD ON YOU, transcribed verbatim);
+  and Lane A's DIALS6 (DIALOGUE_UI_DIALS sheeted —
+  the bell this entry rung — as the marked
+  consolidation addendum under §DIALS). Three
+  receipts of the seven are accounted without a
+  section: PRESSKIT2 (Lane A, Wave 20, Unit 2)
+  drafted no G4 section — a docs deliverable whose
+  documentation is the refreshed fact sheet
+  (docs/press-kit/FACT-SHEET.md) and its receipt,
+  per the PRESSKIT-TECH precedent; its standing
+  numbers stand here so the kit's state is on the
+  book: client code 27,379 lines with backend
+  service code 9,570; the twin at six authored +
+  74 derived = 80 zones covering 711 of 895
+  places; the bundle line at the on-disk v4 truth
+  (1,528 files, 113,673,749 B, build id
+  skidz-bundle-v4-1df41524bbdc), explicitly
+  awaiting the v5 refresh; the composed frame at
+  1.546 ms best rain-pinned / 1.808 ms offline;
+  the gate at 72/74 suites, 3,828/3,833 checks,
+  replay scenarios 24/26, its two reds named
+  (transit_live, the documented load flake;
+  dial_sheet, the lag DIALS6 has since closed);
+  and its "In fix now" line naming S4's two
+  death-path defects, which §INTEGRATION
+  VERIFICATION carries. SESSION-ONE (Lane D, Wave
+  20, Unit 2) drafted no G4 section — a docs
+  deliverable of the SESSION-ZERO class; its
+  documentation is its skip receipt: bundle v5
+  had not landed, so Session One was not run and
+  the exit sheet was not touched. DIALS7-ITCHZIP5
+  (Lane A, Wave 22) drafted no G4 section — a
+  combined conditional receipt of the same class;
+  its record stands here: both its conditions
+  unmet at its wave (the `federation` door key not
+  in HEAD; the bundle still v4), both units
+  skipped without waiting, the stale jam-era itch
+  zip named as not the current build and not to
+  be uploaded as it. Two items this entry named
+  have NOT landed as receipts: the S4
+  micro-stream's receipt (its code has landed —
+  §INTEGRATION VERIFICATION carries the rider) and
+  the federation door wiring (FEDERATION_DIALS
+  still waits at the credits door under `federation`;
+  DIALS7 confirms the key has not landed). Both
+  are carried into the new tail below, named
+  again, not chased.
+- **Committed after the v3.0 census** — the v3.0
+  census was taken at commit a7c779d: 150 committed
   receipts, all accounted for. Named here so the
-  tail stays honest: the S4 micro-stream (the two
-  acceptance-pack FAILs, f3 and f4 — §INTEGRATION
-  VERIFICATION names them and their owner) is in
-  flight, no receipt at this census; Lane C's
-  U-043 v1-entities hookup — its condition is now
-  MET (INTEGRATION-S3 has committed, the file is
-  free) but the hookup itself has no receipt yet,
-  its wiring order standing at §3 of
-  receipts/U-043-U-044-laneC.md; the federation door
-  wiring — its condition is likewise met
-  (federation.js has committed with WO-402) but
-  FEDERATION_DIALS still waits at the credits door
-  under the proposed key `federation`, and
-  DIALOGUE_UI_DIALS (U-045) waits sheeting at
-  Lane A's next dial flip — both bells rung, neither
-  landed as a receipt; Lane B's WO-403 stands in
-  the tree UNCOMMITTED (backend press surfaces and
-  tools/wo403_* test files), no receipt yet; Bundle
-  v5 has not landed — receipts/BUNDLE-REFRESH5-
-  laneA.md does not exist at this census, so this
-  wave's conditional Session One was not run (its
-  skip is recorded in receipts/MANUAL-CENSUS16-
-  laneD.md); and this census's own receipt
-  (MANUAL-CENSUS16), embodied by construction.
-  Whatever else lands after this census is named
-  here so the tail stays honest.
+  tail stays honest: the S4 micro-stream's receipt
+  (INTEGRATION-S4) has not landed — its five code
+  commits stand in the tree (6b74cea, abc063a,
+  77aebdb, 9e4ac3c, 6ef9f08) and address f3's and
+  f4's mechanisms at their sites, but until the
+  receipt and its pack re-run are committed, the
+  verified standing of §INTEGRATION VERIFICATION
+  remains 8/10 with f3 and f4 FAIL, open — the
+  section's final shape is taken from that receipt
+  when it lands, verbatim numbers, not before; the
+  federation door wiring (Lane C) has not landed —
+  FEDERATION_DIALS waits at the credits door under
+  the proposed key `federation`, and the closure
+  flip specified in DIALS6 (EXPECTED_MISSING → [],
+  door 40, an Addendum v8 stating full closure)
+  waits on it; Bundle v5 has not landed —
+  receipts/BUNDLE-REFRESH5-laneA.md does not exist
+  at this census, so this wave's conditional
+  Session One was not run (its skip receipt,
+  receipts/SESSION-ONE-W21-laneD.md, supersedes
+  the Wave 20 skip by reference); the U-045 box's
+  host glue in main.js (named in U-043-HOOKUP §4 —
+  UI.setDialogueView subscribed to the dialogue-
+  node records, the box's choice handler routed to
+  Entities.dialogueChoose) and the reputation/vouch
+  effect's consumer (a governor-transition unit)
+  are named there, unbuilt, not chased; and this
+  census's own receipt (MANUAL-CENSUS17), embodied
+  by construction. Whatever else lands after this
+  census is named here so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -5571,16 +5905,31 @@ above.)
   to its final shape in this pass, fact preservation
   checked programmatically (receipts/MANUAL-
   CENSUS16-laneD.md). The standing exception list
-  is §DIALS by design, alone.)
-- **Uncommitted receipts** — none at v2.9 either: no
+  is §DIALS by design, alone.) (v3.0 rider: of the
+  sections folded in v3.0, §SYNDICATION — whose
+  source draft carried no Root markers — is re-cut
+  at fold-in on the v2.0–v2.2 precedent, as
+  §TRAVELLING was in v2.9; the U-043-HOOKUP
+  addendum under §THE WORD ON YOU carries its
+  layers inline, as drafted; the DIALS6 addendum
+  under §DIALS is a marked consolidation addendum
+  written in the shape. §INTEGRATION VERIFICATION
+  gains a rider only — its final shape is expressly
+  NOT taken in this pass, because the S4 receipt it
+  must be taken from has not landed; the section's
+  standing 8/10 shape is unchanged. Fact
+  preservation checked programmatically
+  (receipts/MANUAL-CENSUS17-laneD.md). The standing
+  exception list is §DIALS by design, alone.)
+- **Uncommitted receipts** — none at v3.0 either: no
   receipt files sit uncommitted in the working tree.
-  The in-flight work named in the tail entry (Lane
-  B's WO-403, the S4 micro-stream) has not written
-  its receipts yet — WO-403's uncommitted files are
-  code and tests, not receipts; the other
-  uncommitted files in the tree (backend press
-  surfaces, Rust tooling edits, an operator-kit
-  cache directory) are not receipts.
+  The in-flight work named in the tail entry (the
+  S4 micro-stream's receipt, the federation door
+  wiring) has not written its receipts yet; the
+  uncommitted files in the tree (Lane C's dialogue
+  data/test edits and its new loop suite, Rust
+  tooling edits, an operator-kit cache directory)
+  are code, data and tests, not receipts.
   (At v1 this entry named
   receipts/GAP-FIXES-laneB.md; it has since been committed
   and its section is §ADAPTER above.)

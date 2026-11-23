@@ -3,7 +3,7 @@
 //
 // Proves the in-world manual snapshot is a faithful,
 // deterministic projection of the single source
-// (docs/manual/SKIDZ-MANUAL.md, v2.9 incl. Part V):
+// (docs/manual/SKIDZ-MANUAL.md, v3.0 incl. Part V):
 //
 //  - regenerating the snapshot from the unchanged manual
 //    yields a byte-identical file — twice via the CLI and
@@ -69,6 +69,17 @@
 //    §INTEGRATION VERIFICATION stands at its final
 //    shape — 8/10, the f3/f4 FAILs named as open
 //    items owned by S4) carry the shape;
+//  - the v3.0 sections (§SYNDICATION, re-cut at
+//    fold-in from a draft carrying no markers,
+//    carries the root shape; the U-043-HOOKUP
+//    addendum under §THE WORD ON YOU carries its
+//    layers inline, as drafted; the DIALS6 addendum
+//    under §DIALS is a marked consolidation addendum
+//    in the root shape; §INTEGRATION VERIFICATION
+//    gains a rider only — its final shape is NOT
+//    taken, the S4 receipt it must be taken from
+//    having not landed, and its standing 8/10 shape
+//    is unchanged) carry the shape;
 //  - the reader surface (client/js/systems/manuals.js)
 //    serves parts/sections/section/search over the
 //    snapshot and refuses unknown ids with null.
@@ -129,7 +140,7 @@ ok(!!partV, 'snapshot carries Part V');
   ok(tocStart !== -1, 'manual carries its Contents of Part V');
   const tocRegion = manualText.slice(tocStart, manualText.indexOf('\n## ', tocStart));
   const entries = [...tocRegion.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => m[1].trim());
-  ok(entries.length >= 80, `TOC lists ${entries.length} entries (80 at v2.9)`);
+  ok(entries.length >= 81, `TOC lists ${entries.length} entries (81 at v3.0)`);
   const titles = partV.sections.map(s => squash(s.title).toUpperCase());
   for (const entry of entries) {
     const name = squash(entry.replace(/\s*\(.*$/, '')).toUpperCase();
@@ -188,6 +199,10 @@ ok(!!partV, 'snapshot carries Part V');
   for (const anchor of ['§THE WORD ON YOU', '§WHERE YOU\'RE STANDING', '§THE BOX', '§TRAVELLING']) {
     ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v2.9 section present: ${anchor}`);
   }
+  // v3.0 anchors: the sections the Wave 21 census folded in.
+  for (const anchor of ['§SYNDICATION']) {
+    ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v3.0 section present: ${anchor}`);
+  }
 }
 
 // ----------------------------------------------------------------
@@ -225,8 +240,8 @@ console.log('root layers — bold and inline forms, pointer, draft');
         `${sec.id}: no layers in source -> honest nulls in snapshot`);
     }
   }
-  ok(rootCount >= 67 && inlineCount === 25,
-    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (67 + 25 at v2.9)`);
+  ok(rootCount >= 69 && inlineCount === 26,
+    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (69 + 26 at v3.0)`);
 
   const dials = byTitle.get('§DIALS');
   ok(dials.pointer === true && dials.pointerTo === 'docs/DIAL-SHEET.md' && dials.how === null,
@@ -340,6 +355,25 @@ console.log('root layers — bold and inline forms, pointer, draft');
   ok(!!verif && squash(verif.body).includes('8/10') && squash(verif.body).includes('FAIL, open, S4')
     && squash(verif.body).includes('13,780') && squash(verif.body).includes('v1-entities.js:471'),
     '§INTEGRATION VERIFICATION final shape: 8/10 with f3/f4 FAILs named open, S4-owned');
+  // v3.0: the fold-in re-cut carries the root shape; the hookup
+  // addendum carries its layers inline, as drafted; the DIALS6
+  // addendum is a marked consolidation addendum in the shape;
+  // §INTEGRATION VERIFICATION's rider names S4's landed commits
+  // while its standing shape stays the v2.9 8/10.
+  for (const name of ['§SYNDICATION']) {
+    const sec = partV.sections.find(s => s.title === name || s.title.startsWith(`${name} — `));
+    ok(!!sec && sec.shape === 'root' && sec.how && sec.why && sec.eli25,
+      `${name} in Law of Root shape at v3.0`);
+  }
+  const wordAdd = partV.sections.find(s => s.title.startsWith('§THE WORD ON YOU addendum'));
+  ok(!!wordAdd && wordAdd.shape === 'inline' && wordAdd.how && wordAdd.why && wordAdd.eli25,
+    'U-043-HOOKUP addendum carries its layers inline at v3.0, as drafted');
+  const dials6 = partV.sections.find(s => s.title.startsWith('§DIALS addendum — the lag closes'));
+  ok(!!dials6 && dials6.shape === 'root' && dials6.how && dials6.why && dials6.eli25,
+    'DIALS6 addendum in Law of Root shape at v3.0');
+  ok(!!verif && squash(verif.body).includes('77aebdb') && squash(verif.body).includes('9e4ac3c')
+    && squash(verif.body).includes('no INTEGRATION-S4 receipt is'),
+    '§INTEGRATION VERIFICATION v3.0 rider: S4 code landed, receipt outstanding, shape untaken');
 }
 
 // ----------------------------------------------------------------

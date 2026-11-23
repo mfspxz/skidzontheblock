@@ -1832,6 +1832,23 @@ U-002 lands and the tree is worth mirroring.
   - Wave 17 Lane C DISPATCHED: PARTY_DIALS door
     wiring (gap → empty again) + the next package
     units after U-040.
+  - MANUAL v2.7 + MANIFEST REFRESH 4 DONE
+    2026-11-23 (Lane D): census 129 receipts, all
+    accounted; snapshot 97 sections; manuals_test
+    405/405 (coordinator-verified). Manifest 74
+    suites; FULL GATE: 72/74 green, 3,783/3,788 —
+    the ONLY reds in the entire gate are the two
+    red-by-design integration acceptances
+    (entities_update, stale_traffic). dial_sheet
+    green; transit flake silent. The gate cannot
+    get greener until the integration streams land
+    their two flips.
+  - Lane D Wave 19 DISPATCHED: the integration
+    acceptance pack (one runner: both flips,
+    full-life pair, Session Zero F-probes incl.
+    the silent-$10 check, perf vs the PERF5
+    baseline — run honestly against today's tree)
+    + manual v2.8.
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

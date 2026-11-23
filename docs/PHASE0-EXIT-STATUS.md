@@ -33,6 +33,16 @@ that tree. The dated Session One note at the end of
 this sheet carries the re-score in full; elements not
 named there keep their Wave 16 labels.*
 
+*Updated by the Finish Lane, Unit 4 (2026-11-23):
+Session Two ran against bundle v7 on the closure tree
+— element 3 re-scored PROVEN at v7, element 2's two
+Session One findings (the unreachable dig, the
+inherited survival) closed on Session Two's evidence,
+element 11's run re-taken inside the v7 acceptance
+pack. The dated Session Two note at the end of this
+sheet carries the re-score in full; element 4 stands
+OPEN, untouched.*
+
 ## The gate (verbatim)
 
 From docs/DEV-PLAN-WORK-ORDERS-2026-11-22.md, Phase 0:
@@ -54,7 +64,7 @@ And WO-011, the unit that carries the gate:
 |---|---|---|---|
 | 1 | Full life proven at module level | **PROVEN** | — |
 | 2 | Full life wired in the shipped client loop | **WIRED** (two loop findings named in the Session One note) | — (findings: coordinator's queue) |
-| 3 | Offline bundle for the current tree | **PROVEN** (v6, the integrated tree) | — |
+| 3 | Offline bundle for the current tree | **PROVEN** (v7, the closure tree) | — |
 | 4 | Stranger playtest (the gate itself) | **OPEN** | principal + factory |
 | 5 | Playtest kit | **PROVEN** (ready, kit v2) | — |
 | 6 | Press kit | **BUILT** (drafts; technical claims refreshed) | principal publishes |
@@ -622,3 +632,97 @@ evidence only:
   stranger's reading. That is a fact for the
   principal's ship call, carried here rather than
   discovered at the gate.
+
+## Session Two note (2026-11-23, Finish Lane)
+
+SESSION TWO — the kit's dry run against the CLOSURE
+build, run by the Finish Lane against bundle v7
+(build skidz-bundle-v7-65f7235c6f9e, assembled from
+HEAD 27442ef; receipts/BUNDLE-REFRESH7.md), headless,
+facilitator driving. **Not a stranger session and not
+an exit-gate claim** — element 4 stands OPEN above,
+untouched by this note; a dry run issues no gate
+verdict under the kit's rules. The full log is
+docs/playtest-kit/SESSION-TWO-FINDINGS.md
+(receipts/SESSION-TWO.md). What it adds to this
+sheet, element by element, scored on this evidence
+only:
+
+- **Element 2 — WIRED, and its two Session One
+  findings are now closed.** Session Two played the
+  closure life in the shipped loop — promotion to T2
+  through the governor's own door, a dealer buy with
+  the bag checked first (98 g, clean-read), a $40
+  stall serve with purse and fold exact to the cent
+  and the pool bridge receipted, a meal eaten
+  (fullness 40 → 99.88), roster rides at their
+  roster speeds, the night-darkness overlay drawn
+  at full strength — and the Session One note's two
+  remainders both close on this evidence:
+  1. **F1 (the unreachable dig) — FIXED and
+     re-proven in-session.** S6b U1's projection
+     (receipts/S6B-FIXES.md) put the placements and
+     the routes in one coordinate world; this
+     session's probe, Session One's own instrument
+     with the loop's seam applied as main.js
+     applies it, dealt **607 digs in 3,600 nights**
+     at Session One's six placements, every dig's
+     cause printed in full. T4's cause half HELD
+     at the distribution level; the session's own
+     two nights dealt no dig, at the shelter's
+     measured 43/600 rate the ordinary deal.
+  2. **F2 (survival never reset) — FIXED as a
+     mechanism.** S6b U2's reset reads in-session:
+     the respawned body's survival at the first
+     play frame stood within live-tick distance of
+     a fresh createSurvival, downed clear; the
+     death-loop signature (Session One's four
+     deaths in T6's window) is gone (this session:
+     one extra death, the spawn's ambient
+     lethality — Session One's F3, which Session
+     Two re-measures and leaves open as its own
+     finding).
+  The two ◆ machine verdicts the brief ordered:
+  **T2's numbers half HELD** (shown == fold after
+  the errand and after the dealt sale, tier
+  included); **T4's account half HELD** (report ==
+  dawn settlement to the cent, the banked 0¢ traced
+  to the stand death's receipted purse-taking) and
+  **its cause half HELD** (above). The witness →
+  LAW spot-check passed on run 1 (a LAW −10 receipt
+  sourced 'witness-report') and was not reproduced
+  on run 2 (an empty census at the staged hour) —
+  the findings carry the divergence as F2, and
+  Session Two's F1 (move-ons undealt in 7,200+
+  nights) as an open question for the queue.
+- **Element 3 — PROVEN at v7** on the closure tree
+  (receipts/BUNDLE-REFRESH7.md: 238 content files,
+  inventory-verified against client/, bundle_test
+  63/63, the acceptance pack 10/10 and the closure
+  proof 21/21 run against this tree; the same build
+  swapped onto play.cutecity.cc and packaged as the
+  itch zip in the same lane). Session Two is the
+  gate-shaped session run on that bundle, at
+  dry-run strength.
+- **Element 11 — PROVEN, re-taken.** The composed
+  play-state run stands inside the v7 acceptance
+  pack's item (g): dry 1.187 ms against the
+  16.70 ms frame budget, PASS. PERF5's named
+  exclusions stand as the run's stated boundary.
+- **Elements 1, 5–10 — untouched by this evidence**
+  and keeping their labels. Element 4 stays OPEN:
+  Session Two is the second dry run, now on the
+  closure build, and the stranger is still owed.
+  The ship-call list above now stands with steps 1
+  and 2 done twice over (integration, then closure;
+  v5/v6, then v7); step 3 (the press-kit
+  gameplay-claims re-audit) is the next factory
+  step, and steps 4 and 5 are the principal's and
+  the stranger's, as written. One consequence of
+  Session One's F1 is now retired: a stranger CAN
+  be dug in the shipped game, and T4's
+  non-waivable gate can be passed as the protocol
+  writes it — on a night the deal gives them a dig
+  (at the shelter's measured rate, one night in
+  fourteen; the stranger session's facilitator
+  should know the rate, and the findings state it).

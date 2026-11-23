@@ -781,6 +781,37 @@ regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v2.6 (Lane D, Wave 17, 2026-11-23): fresh
+census at commit 5f7f07f — 124 committed receipts, every
+one accounted for: the 115 of the v2.5 census and nine
+more. Lane D's MANUAL-CENSUS12 is embodied in these
+intro notes per the standing precedent. Folded in here:
+WO-301's G4 draft is transcribed verbatim as §THE ZONE,
+OCCUPIED and U-037's as §THE TRAIN VENDOR (both carry
+their Law of Root layers inline, as drafted); U-039's
+draft, which carries no Root markers, is re-cut into
+Law of Root shape in this same pass as §THE TAX, and
+POLLER's single-paragraph statement is re-cut the same
+way as §TWO FEEDERS — both on the v2.0–v2.2 precedent,
+with fact preservation checked programmatically
+(receipts/MANUAL-CENSUS13-laneD.md). DOOR3's closure
+draft and Lane A's two reconciliation drafts (DIALS3,
+DIALS4) are transcribed verbatim as addenda under
+§THE DOOR — the door's missing list now stands EMPTY,
+and the manual says so in the section itself; DIALS4
+also rides as a marked addendum under §DIALS, bringing
+the pointer's state current (the checker at 122/122
+against the closed door). EXIT-SHEET-REVERIFY is
+accounted in GAPS — a docs deliverable of the
+PHASE0-EXIT class. REGRESSION-REFRESH3 (this wave's
+Unit 1) lands after this census by construction and
+is named in GAPS as the tail, its standing result
+recorded there. The WO-108 snapshot is regenerated in
+this same commit (client/data/manual-index.json), per
+the drift rule in receipts/WO-108-laneD.md. Receipts
+landing after this census are named in GAPS as the
+new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -844,9 +875,13 @@ Contents of Part V:
 59. §THE REST OF THE BLOCK (ZONE-DERIVATION, consolidation draft)
 60. §THE CENSUS (POPULATION, consolidation draft)
 61. §THE BRIDGE FARE (WO-203)
-62. §THE DOOR (CREDITS-DOOR, with the DOOR2 follow-through addendum)
+62. §THE DOOR (CREDITS-DOOR, with the DOOR2, DOOR3, DIALS3 and DIALS4 addenda)
 63. §MERCH DIALS (MERCH-DIALS)
-64. GAPS
+64. §THE ZONE, OCCUPIED (WO-301)
+65. §THE TAX (U-039)
+66. §THE TRAIN VENDOR (U-037)
+67. §TWO FEEDERS (POLLER)
+68. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -2228,6 +2263,41 @@ dial door yet — that is written down as the wall
 owner's fix, with the key names proposed, not hidden.
 A few numbers still live as named constants in two
 files; those are on the open list too.
+
+### §DIALS addendum — the door closes (DIALS4)
+
+*Addendum source: receipts/DIALS4-laneA.md (DIALS4,
+Lane A, Wave 18). Marked consolidation addendum
+written by Lane D in v2.6, in the §DIALS manner —
+the sheet remains the chapter; this addendum is its
+current state.*
+
+**How.** The reconciliation the DIALS2 addendum
+promised has run to its end: Lane C closed the
+door's gap (DOOR3 — ZONE_DIALS wired as `zoneNet`,
+the missing list empty), and the sheet's owner
+flipped the checker to say so (DIALS3, then the
+final flip in DIALS4). The sheet's snapshot covers
+the whole tree again — 38 registry names captured
+live — and the checker stands at 122/122 against
+the closed door (door: 37 static entries plus the
+live `systems` getter). One name stands in pencil
+at the bottom of the sheet: PARTY_DIALS, Lane B's
+WO-302 registry, sheeted by DIALS4 as the one named
+gap until its module commits and joins the door.
+
+**Why.** The pointer's state is recorded here
+because the sheet is the single source and this
+book does not re-derive it: the gap the DIALS2
+addendum recorded at eleven is zero, and the bell
+that guarded the roster now guards a living list —
+it rings on change, never on silence.
+
+**ELI25.** Every knob the game has is on the one
+sheet, and every set on the sheet can be reached
+from the credits door. The roster is complete —
+and the next name to join it is already written
+down, in pencil, with its reason.
 
 ## §FULL-LIFE — one whole life, proven end to end
 
@@ -3753,6 +3823,65 @@ precedent that held episodes back a wave. The
 proposed door key stands ready for its commit:
 `zoneNet`.
 
+*Addendum (door closure, receipts/DOOR3-laneC.md,
+Lane C). Transcribed verbatim from the receipt's G4
+draft (§THE DOOR (closure)) in consolidation v2.6.*
+
+The roster is complete. How: the last name outside
+the RAG office door — the zone netcode's dials, tick
+rate, event budget, resume lifetime — is wired in
+under its proposed key, proven the registry itself
+and not a copy, and sealed into the snapshot with
+the rest. Why the door waited: the module was
+another crew's uncommitted work, and a door that
+points at a moving file verifies a fiction; so the
+gap stood named, alone, with its reason, until the
+module landed — then the wiring was one import, one
+entry, one proof pair. The door's missing list is
+now empty, and the checker that guarded it goes red
+on exactly the two lines its owner flips to say so.
+ELI25: the bell over the door rings true and names
+nobody missing — everyone the block employs is on
+the posted roster, in ink.
+
+*Addendum (the sheet reconciles,
+receipts/DIALS3-laneA.md, Lane A). Transcribed
+verbatim from the receipt's G4 draft (§THE DOOR
+(addendum)) in consolidation v2.6.*
+
+The door is whole. How: the reconciliation test now
+reads the way the block actually stands — every
+registry the audits ever found unreachable is wired
+into the RAG office door under the key the sheet
+proposed for it, the sheet's sealed snapshot covers
+the whole tree again, and the one name still
+outside the door is outside for a stated reason:
+its module hasn't landed yet, and the test names it
+alone instead of a crowd. Why: a snapshot that
+silently omits systems is worse than no snapshot —
+it verifies a fiction — so the checker was built to
+go red the moment the door and the tree disagreed,
+and it stayed red, on the record, until the door's
+owner closed the gap and the sheet caught up in the
+same motion. ELI25: the bell over the door finally
+rings true — everyone the block employs is on the
+posted roster, except one name written in pencil
+with the reason next to it, and the bell will say
+so until the pencil turns to ink.
+
+*Addendum (the bell rings twice,
+receipts/DIALS4-laneA.md, Lane A). Transcribed
+verbatim from the receipt's G4 draft (§THE DOOR
+(second addendum)) in consolidation v2.6.*
+
+The bell rang twice in one motion: once for the
+last name of the old roster taking its place in
+ink, and once for a new name appearing in pencil at
+the bottom. Both are the bell working. The roster
+is a living list because the block is alive; what
+the reconciliation promises is not that the list
+stops changing, but that it never changes silently.
+
 ## §MERCH DIALS — a stall's manners are numbers
 
 *Source: receipts/MERCH-DIALS-laneC.md (MERCH-DIALS,
@@ -3799,6 +3928,144 @@ now, at the same settings they always had. What
 stayed behind is the picture itself — the sprite
 geometry is art, not tuning — and the seal's hash
 constants, which are the algorithm, not a setting.
+
+## §THE ZONE, OCCUPIED
+
+*Source: receipts/WO-301-laneB.md (WO-301, Lane B).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v2.6; the draft carries its Law of
+Root layers inline, as drafted.*
+
+A zone is a room with one keeper: a Durable Object
+that holds who is standing in it right now, and
+nothing else. Ten times a second it speaks the room
+aloud — everyone in it, where they stand, how fast
+they are moving — and between speakings your client
+walks the other players forward by arithmetic, the
+way you track a man crossing a street with your own
+eyes: part memory, part momentum. The keeper is a
+miser by doctrine: it counts every message it
+handles against a budget written in the dials, it
+writes one line of memory per speaking and no more,
+and when the room empties it turns its own clock
+off and sleeps — an empty zone costs the estate
+nothing, which is the only kind of city the estate
+can afford to run forever. Leave mid-stride and
+come back inside the token's life and the keeper
+sets you down where the room last saw you: not
+where you pretended to be, where you were
+witnessed. Why a keeper per zone and not one for
+the city: a crowd is a local fact. Fifty strangers
+digging a sleeper together is a thing that happens
+on ONE corner, and the corner's own book is the
+only one that has to agree about it. ELI25: every
+corner has a man with a notebook. He writes down
+who is there, ten times a second, and he does not
+care about any other corner. If you leave and come
+back quick, he puts you back where he last wrote
+your name.
+
+## §THE TAX
+
+*Source: receipts/U-039-laneC.md (U-039, Lane C).
+Transcribed from the receipt's G4 draft and re-cut
+into Law of Root shape in consolidation v2.6, on
+the v2.0–v2.2 precedent (drafts carrying no Root
+markers are re-cut at fold-in); fact preservation
+is checked programmatically
+(receipts/MANUAL-CENSUS13-laneD.md).*
+
+**How.** Sell on taxed ground — the south side of
+Hastings is the rated ground, ten percent, written
+in the registry — and the sale settles in full:
+every dollar of the price lands in your pocket, and
+the ledger writes the tax you now owe beside the
+sale, sealed, with the rate and the ground named.
+Debts fold, they don't hide: owe more than fifteen
+dollars and the City white trucks are ten minutes
+out, and the next deal you close under them isn't
+yours — a fifth of it goes to the City, the rest
+stays with the dealer, and you get the learning
+experience and a tax notice in the book, itemized.
+What the trucks took discharges that much of the
+debt and sends them away; the rest of the debt
+still stands, and a fresh accrual over the trigger
+calls them again.
+
+**Why.** The block's street tax is a debt, not a
+deduction — nothing is skimmed or rounded behind
+your back. The rate is data, the trigger is
+arithmetic over your own receipts, and every figure
+the City ever takes from you is written in your
+ledger with its reason: the one honest institution
+on the block is the book that taxes you.
+
+**ELI25.** You sell something, you get all the
+money — and a note in the book saying what you owe.
+Owe too much and the City trucks roll up ten
+minutes later and take their cut of your next sale,
+in writing, with the split named. The taxman on
+this block shows his math.
+
+## §THE TRAIN VENDOR
+
+*Source: receipts/U-037-laneC.md (U-037, Lane C).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v2.6; the draft carries its Law of
+Root layers inline, as drafted.*
+
+Eli works the benches, and the train keeps his
+books. How: he starts the day with an empty slot;
+when a SkyTrain dwells at Main Street-Science World
+and he is short, his slot fills to par — five Black
+Market at the twelve-dollar ask, three Snacks at
+three — and at each selling stop one unit comes off
+the top. His state is read off the ledger: empty is
+hungry, and the state carries the blinking stomach
+to prove it; stocked is supplied, and the state
+names the train that filled him. Why no dice: the
+package once rolled for his hunger — thirty percent
+hungry, eighty percent supplied — and a vendor whose
+stomach is decided by a number in a table is a slot
+machine wearing a simulation's clothes. As built,
+you can scout him: read his slot, read the
+timetable the transit layer deals, and know before
+he does when he eats. Every movement in his ledger
+names its cause, and the same dealt day deals the
+same Eli, every run. ELI25: Eli doesn't roll to be
+hungry. He's hungry because his box is empty, and
+he's supplied because the train came — and both
+facts are written in his book for anyone to check.
+
+## §TWO FEEDERS
+
+*Source: receipts/POLLER-laneA.md (POLLER, Lane A).
+The receipt's G4 draft is a single prose statement;
+it is re-cut into Law of Root shape in
+consolidation v2.6, on the v2.0–v2.2 precedent,
+from the draft's own facts alone; fact
+preservation is checked programmatically
+(receipts/MANUAL-CENSUS13-laneD.md).*
+
+**How.** Transit has two feeders and one voice. The
+repeater Worker polls TransLink itself when the
+gateway lets it; if the gateway refuses
+Cloudflare's addresses, a small Rust poller on a
+residential connection polls instead and writes the
+same snapshots to the same store — byte for byte
+the same, proven against the Worker's own decoder
+on a live feed.
+
+**Why.** The feed cannot hang on one network path:
+the gateway may refuse Cloudflare's addresses, and
+the buses still have to arrive. So the fallback
+feeder was built before it was needed, speaking the
+repeater's exact snapshot format — whichever path
+is open, the store fills the same way.
+
+**ELI25.** The game cannot tell which feeder wrote
+its buses, and neither can anyone reading the
+snapshots. Two mailmen, same letters.
 
 ## GAPS
 
@@ -4101,32 +4368,81 @@ above.)
   named has still NOT landed as a receipt: Lane B's
   WO-301 — its code stands uncommitted in the tree
   still. It is carried into the new tail below.
-- **Committed after the v2.5 census** — the v2.5
+- **Committed after the v2.5 census** — CLOSED in
+  consolidation v2.6 (Lane D, Wave 17). The v2.5
   census was taken at commit 10370c6: 115 committed
-  receipts, all accounted for. Named here so the tail
-  stays honest: Lane B's WO-301 (the Phase 3 opener —
-  its code and tests stand uncommitted in the tree:
-  backend/src/zone.js, client/js/systems/zone-net.js,
-  tools/wo301_zone_test.mjs and
-  tools/wo301_live_smoke.mjs untracked, backend/src/
-  worker.js and backend/wrangler.toml modified; no
-  receipt yet — when its module commits, ZONE_DIALS
-  joins the credits door as `zoneNet`, per §THE
-  DOOR's addendum); Lane C's Wave 15 Unit 2 (U-039,
-  the street-tax application — in flight, its
-  working-tree changes in client/data/merch-block.json
-  and client/js/v1-economy.js, no receipt yet); Lane
-  A's Wave 17 Unit 2 (the dial-sheet reconciliation
-  the door receipts route to Lane A — not landed at
-  this census); the coordinator's integration pass
-  (in flight, no receipt at this census); and Lane
-  D's own Wave 16 Unit 2 (EXIT-SHEET-REVERIFY — a docs
+  receipts, all accounted for. MANUAL-CENSUS12 joined
+  the embodied consolidation receipts. Everything
+  this entry named has landed and is folded in: Lane
+  B's WO-301 (as §THE ZONE, OCCUPIED, transcribed
+  verbatim — its draft carries the Law of Root
+  layers inline; its module's commit also landed
+  ZONE_DIALS, which joined the credits door as
+  `zoneNet` exactly as §THE DOOR's addendum
+  promised), Lane C's Wave 15 Unit 2 (U-039 as §THE
+  TAX, transcribed from its G4 draft and re-cut in
+  the same pass — the draft carries no Root
+  markers), and Lane A's Wave 17 Unit 2 (DIALS3, as
+  an addendum under §THE DOOR, transcribed verbatim
+  from its G4 draft). Landed beside them and folded
+  in the same pass: Lane C's Wave 16 (DOOR3 as the
+  closure addendum under §THE DOOR, transcribed
+  verbatim — the door's missing list now stands
+  EMPTY, and the section says so; U-037 as §THE
+  TRAIN VENDOR, transcribed verbatim, its layers
+  inline as drafted), Lane A's Wave 18 (POLLER as
+  §TWO FEEDERS, re-cut in the same pass from the
+  receipt statement's own facts; DIALS4 as an
+  addendum under §THE DOOR and a marked addendum
+  under §DIALS, the pointer's state brought
+  current). One receipt of the nine is accounted
+  without a section: EXIT-SHEET-REVERIFY (Lane D,
+  Wave 16, Unit 2) drafted no G4 section — a docs
   deliverable whose documentation is the re-verified
-  sheet itself, docs/PHASE0-EXIT-STATUS.md, and its
-  receipt, per the PHASE0-EXIT precedent; it lands
-  after this census by construction). Whatever else
-  lands after this census is named here so the tail
-  stays honest.
+  sheet itself (docs/PHASE0-EXIT-STATUS.md) and its
+  receipt, per the PHASE0-EXIT precedent. Its
+  headline results stand here so the sheet's state
+  is on the book: all 11 elements re-checked with
+  fresh evidence at settled HEAD e1af06b (full gate
+  re-run 65/69 suites, 3,527/3,535 checks; bundle v4
+  PROVEN on a 63/63 re-run; element 7, itch publish,
+  tagged not-re-checked — no factory-side evidence
+  exists). One item this entry named has still NOT
+  landed as a receipt: the coordinator's integration
+  pass. It is carried into the new tail below.
+- **Committed after the v2.6 census** — the v2.6
+  census was taken at commit 5f7f07f: 124 committed
+  receipts, all accounted for. Named here so the
+  tail stays honest: Lane D's own Wave 17 Unit 1
+  (REGRESSION-REFRESH3 — a test-harness receipt of
+  the WO-X03 class, per the REGRESSION-REFRESH
+  precedent; it lands after this census by
+  construction. Its standing result stands here so
+  the gate's state is on the book: the manifest
+  enumerates 71 committed suites (street_tax and
+  vendor_train listed); the full gate stands at
+  69/71 suites green, 3,666/3,671 checks — the reds
+  are entities_update (10/12) and stale_traffic
+  (7/10), both red by design until the integration
+  pass lands its wiring, and the manifest guard
+  naming Lane B's uncommitted wo302_party_test.mjs,
+  the guard working as designed; dial_sheet stands
+  green in the gate at 122/122, the reconciliation
+  the v2.4/v2.5 entries carried now closed on both
+  sides, door and sheet); Lane B's WO-302 (in
+  flight — its party surfaces and suite stand
+  uncommitted in the tree: backend/src/party.js and
+  client/js/systems/party.js untracked,
+  tools/wo302_party_test.mjs untracked, the backend
+  modified; no receipt yet; its PARTY_DIALS registry
+  is sheeted by DIALS4 as the one named door gap and
+  joins the door when the module commits); Lane C's
+  U-040 (not landed at this census — no receipt, no
+  commit); the coordinator's integration pass (in
+  flight, no receipt at this census); and this
+  census's own receipt (MANUAL-CENSUS13), embodied
+  by construction. Whatever else lands after this
+  census is named here so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -4256,12 +4572,26 @@ above.)
   the BUNDLE-REFRESH4 addendum added in v2.5 ride
   inside sections already in the shape. The standing
   exception list is §DIALS by design, alone.)
-- **Uncommitted receipts** — none at v2.5 either: no
+  (v2.6 rider: of the four sections folded in v2.6,
+  §THE ZONE, OCCUPIED and §THE TRAIN VENDOR carry
+  their layers inline, as drafted; §THE TAX and
+  §TWO FEEDERS — whose source drafts carried no Root
+  markers (a markerless draft; a single prose
+  statement) — are re-cut at fold-in on the
+  v2.0–v2.2 precedent, fact preservation checked
+  programmatically (receipts/MANUAL-CENSUS13-
+  laneD.md). The DOOR3, DIALS3 and DIALS4 addenda
+  added in v2.6 ride inside §THE DOOR, already in
+  the shape, and the DIALS4 addendum under §DIALS
+  is a consolidation draft written in the shape.
+  The standing exception list is §DIALS by design,
+  alone.)
+- **Uncommitted receipts** — none at v2.6 either: no
   receipt files sit uncommitted in the working tree.
-  The in-flight waves named in the tail entry have
+  The in-flight work named in the tail entry has
   uncommitted code and tests in the tree (Lane B's
-  WO-301; Lane C's Wave 15 Unit 2) but have not
-  written their receipts yet.
+  WO-302 party surfaces and its suite) but has not
+  written its receipt yet.
   (At v1 this entry named
   receipts/GAP-FIXES-laneB.md; it has since been committed
   and its section is §ADAPTER above.)

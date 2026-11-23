@@ -141,6 +141,35 @@ export function createSurvival(options = {}) {
   };
 }
 
+// A new life gets a fresh body (S6b F2 — Session One finding
+// F2): survival is a boot singleton in the loop, and before this
+// reset nothing restored it at respawn, so a body that died
+// starving, soaked, frozen and spent woke the next character
+// with the same loads and death-looped at the spawn. The reset
+// is IN PLACE (the loop holds the state by reference) and
+// restores exactly createSurvival's spawn values from the
+// state's own dials: loads cleared, hunger at start, sanity
+// whole, no OD, not downed, not collapsed, damage ledger zeroed.
+// The ACCOUNT is untouched — stains, rep and the governor's
+// chain persist across lives; only the body is new.
+export function resetSurvival(state) {
+  const d = state.dials;
+  state.hunger = d.hungerStart;
+  state.wet = d.wetStart;
+  state.cold = d.coldStart;
+  state.exhaustion = d.exhaustionStart;
+  state.hazard = hazardPressure(12, d);
+  state.servicesOpen = isServiceHour(12, d);
+  state.collapsed = false;
+  state.damageByCause = { starvation: 0, exposure: 0, exhaustion: 0, od: 0 };
+  state.events = [];
+  state.sanity = 100;
+  state.downed = false;
+  state.od = null;
+  state.lastHarmCause = null;
+  return state;
+}
+
 // Sanity moves by named events only — every change carries its
 // cause, and the clamped delta actually applied is returned.
 export function applySanity(state, delta, cause) {

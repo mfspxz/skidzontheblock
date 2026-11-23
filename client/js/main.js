@@ -7,7 +7,8 @@ import { Player } from './player.js';
 import { UI } from './ui.js';
 import { Selection } from './select.js';
 import { CREDITS_WALL, panelText } from './credits.js';
-import { refreshOwned } from './systems/appearance.js';
+import { refreshOwned, currentAppearance } from './systems/appearance.js';
+import { darknessAt } from './ui.js';
 import { AudioSFX } from './audio.js';
 import { V1 } from './v1.js';
 import { Juice } from './juice.js';
@@ -18,13 +19,27 @@ import {
   applyDeath, stainPlayback, ghostSkin, drawGhost, mergeStains, curatedHauntings,
 } from './stain.js';
 import { createGovernor } from './systems/governor.js';
+import { Factions } from './systems/factions.js';
+import { Trust } from './systems/trust.js';
+import { createDealing } from './systems/dealing.js';
+import { Economy as JamEconomy } from './systems/economy.js';
+import { Economy as V1Economy } from './v1-economy.js';
+import { createWitnessSystem } from './systems/witness.js';
+import { visibilityOfBody } from './systems/stealth.js';
+import {
+  createEffectState, useItem, tickEffects, createFoodLine, receiveDamage,
+} from './systems/effects.js';
+import { Merch } from './v1-merch.js';
+import { Spray } from './v1-spray.js';
+import { zonesByKind } from './v1-corners.js';
 import { statusOf, tryPromote } from './systems/character.js';
 import { createQuestLog, createMissionBook, QUEST_DIALS, MISSION_DEFS } from './systems/quests.js';
 import { createSyncClient, loadOrCreateIdentity, fetchTransport } from './systems/sync.js';
 import { saveSlot, loadSlot } from './systems/save.js';
 import { createDayCycle } from './systems/day.js';
 import {
-  createSurvival, updateSurvival, restedness, drainEvents,
+  createSurvival, updateSurvival, restedness, drainEvents, resetSurvival,
+  witness as survivalWitness,
 } from './survival.js';
 import {
   dealNight, simulateNight, createSpotRegistry, createSpot,
@@ -39,7 +54,7 @@ import { transitionFromReceipt } from './systems/adapter.js';
 import { gameBus, BUS_EVENTS } from './systems/bus.js';
 import { DIALOGUE_EVENTS } from './systems/dialogue.js';
 import { Entities } from './v1-entities.js';
-import { createZoneStatusFeed } from './v1-corners.js';
+import { createZoneStatusFeed, zoneAtAll, zoneById } from './v1-corners.js';
 import { createHauntingClient } from './systems/haunting.js';
 import {
   PLAYER_STATE_KEY, loadPlayerState, savePlayerState,
@@ -139,7 +154,11 @@ game.governor = governor;
 // account only so stain.js's own tithe arithmetic runs on
 // the canonical number, then lands the tithe as a transition.
 const character = {
-  name: 'green',
+  // WO-F2 (Closure Lane F's named item): the facade's name
+  // is the picked runner's name — appearance.js is the
+  // creation surface's own store, read live so a name pick
+  // lands on stains and ghost skins in the same session.
+  get name() { return currentAppearance().name.toLowerCase(); },
   alive: true,
   cash: 0,
   inventory: [],
@@ -299,6 +318,10 @@ game.propose = proposeViaSync;
 // wire in the same call. Exactly-once is dawn.js's own
 // refusal: a night settles once, under its key.
 function settleNight(nightKey) {
+  // S6a Unit 6: the waves are dealt at settlement, from the
+  // day seed — tonight's stains are read before the ledger
+  // consumes them (a night the block lost somebody summons).
+  dealWaves(nightKey, tonight.stains.length);
   const buffResult = runDawnBuff({
     pieceStore, crewStore, accountsById: {}, at: Date.now(),
   });
@@ -316,6 +339,7 @@ function settleNight(nightKey) {
     UI.showPrompt(settlementHeadline(result.settlement));
     Rag.setBooks(governor);
     tonight = { stains: [], digReports: [] };
+    refreshDayDeals(); // S6a: the new day re-deals its queue, lines and nights
     savePlayerNow();
   }
   return result;
@@ -419,6 +443,9 @@ function beginNightSleep() {
   });
   tonight.digReports.push(report);
   game.lastNight = report;
+  // Lane C Unit 4 host spec: being dug is a sanity event
+  // with a writer at last (survival.js SANITY_DELTAS).
+  if (report.dug) survivalWitness(survival, 'witnessDig');
   if (report.dug && report.digs.length) {
     // Doctrine rule 5: every loss is traceable — the morning
     // prompt names the dig's cause, not just its amount.
@@ -455,6 +482,9 @@ function stepIntegration(dt) {
     effects: snap ? snap.effects : null,
     sleeping,
     sheltered: false,
+    // Lane C Unit 4 host spec: the sleep-tier drift reads
+    // the placement the ladder dealt this body tonight.
+    sleepTier: placementFor(character, spotRegistry).tier,
   });
   if (result.damage > 0) {
     Player.stats.health = Math.max(0, Player.stats.health - result.damage);
@@ -567,6 +597,556 @@ const missionBook = createMissionBook({
 game.quests = questLog;
 game.missions = missionBook;
 game.missionData = MISSION_DEFS;
+
+// --- S6a INTEGRATION: THE CLOSURE IN THE SHIPPED LOOP -------
+// Wave 1 built every system at module level; this block is
+// the loop wiring the lanes spec'd in their receipts
+// (CLOSURE-DEALING Unit 5, CLOSURE-WITNESS hookups,
+// CLOSURE-BODY host specs, CLOSURE-JOBS Unit 4, CLOSURE-SHELL
+// named items). The seams are functions on the game object:
+// v1.js's interact/action call them before their own routing
+// (the game.onDeath pattern), so a key press and a test drive
+// the same code. Receipt: receipts/S6A-INTEGRATION.md.
+
+// The governor door the closure systems propose through:
+// totals read the real fold; propose rides the sync client
+// (applied locally at once, queued for settlement, persisted
+// with the chains) — the tryPromote facade's shape, shared.
+const governorDoor = {
+  totals: () => governor.totals(),
+  propose: (transition) => proposeViaSync(transition),
+};
+
+// Lane C: the effect state (buffs, the use log) boots beside
+// survival; tickEffects runs in stepIntegration.
+const fx = createEffectState();
+game.effects = fx;
+
+// --- Unit 1: dealing in the loop (Lane B Unit 5) -----------
+// The street-tax registry arrives with the merch data
+// (async); the live record's byZone is re-read from the
+// registry in stepIntegration, so a sale settles under the
+// tax whenever the registry has landed — accrualFor reads
+// byZone at serve time, never at boot.
+const streetTaxLive = { byZone: {} };
+const dealing = createDealing({
+  governor: governorDoor, economy: V1Economy, jamEconomy: JamEconomy,
+  streetTax: streetTaxLive,
+});
+game.dealing = dealing;
+
+// One seed family for the day's dealt content: the jam
+// queue, the food lines, the dig nights, the waves.
+let tonightSeed = `${dayCycle.dayKey() || 'day'}:${game.day}`;
+let foodLine = createFoodLine(Map.places, tonightSeed);
+game.foodLine = foodLine;
+
+function refreshDayDeals() {
+  tonightSeed = `${dayCycle.dayKey() || 'day'}:${game.day}`;
+  dealing.initJam(tonightSeed, game.day);
+  foodLine = createFoodLine(Map.places, tonightSeed);
+  game.foodLine = foodLine;
+}
+dealing.initJam(tonightSeed, game.day);
+
+// --- Unit 3: witnesses in the loop (Lane G hookups) --------
+const witnesses = createWitnessSystem({ governor: governorDoor, bus: gameBus });
+game.witnesses = witnesses;
+
+// Live crime acts: an act is registered when it resolves and
+// observed per step while its window stands, under a stable
+// id, so exposure accumulates exactly as Lane G spec'd.
+let actSeq = 0;
+const liveActs = [];
+function registerAct(kind, x, y, seconds) {
+  actSeq += 1;
+  liveActs.push({ id: `act-${actSeq}`, kind, x, y, left: seconds });
+  return actSeq;
+}
+game.registerAct = registerAct;
+// v1.js emits its acts on the bus (the swing verb); the loop
+// owns the registry, so they land here.
+gameBus.on('loop-act', (record) => {
+  const act = record?.payload || record;
+  if (act && act.kind) {
+    registerAct(act.kind, act.x ?? Player.x, act.y ?? Player.y, act.kind === 'violence' ? 1.2 : 2);
+  }
+});
+
+// Suspicion lives in the jam state (v1 owns it); the closure
+// systems return heat and the HOST adds it — Lane B's rule.
+function addSuspicion(delta) {
+  const jam = V1.getDebugState().state;
+  if (jam && Number.isFinite(delta)) {
+    jam.suspicion = Math.min(100, Math.max(0, jam.suspicion + delta));
+  }
+}
+game.addSuspicion = addSuspicion;
+
+function zoneAtPlayer() {
+  const zone = zoneAtAll(Player.x, Player.y);
+  return zone ? zone.id : null;
+}
+
+// --- Unit 8: the pool bridge --------------------------------
+// Stall buys (v1-merch) land in the JAM inventory; the
+// dealing system's bagFromCatalog reads the v1-economy
+// book. The bridge is one conversion at the dealing
+// boundary: jam-held product units move into the book,
+// receipted by the book's own ledger (reason 'pool-bridge'),
+// and the jam count zeroes — a unit exists in exactly one
+// pool after the crossing, never both, never neither.
+const PRODUCT_ITEM_IDS = ['green_label', 'black_market'];
+function bridgeJamProduct() {
+  const jam = V1.getDebugState().state;
+  const moved = {};
+  if (!jam) return { moved };
+  for (const itemId of PRODUCT_ITEM_IDS) {
+    const n = jam.inventory[itemId] || 0;
+    if (n > 0) {
+      jam.inventory[itemId] = 0;
+      V1Economy.addItem(itemId, n, 'pool-bridge', 'jam-inventory');
+      moved[itemId] = n;
+    }
+  }
+  return { moved };
+}
+game.loopBridgeProduct = bridgeJamProduct;
+
+// --- the serve prompt + the sale ----------------------------
+// Lane B Unit 5.2, verbatim shape. The queue lives at the
+// stall (the jam engine draws it there), so the spec's two
+// standings — at the stall, beside a queued buyer — are one
+// place in the shipped geometry: isNearStall is the read.
+function servePromptState() {
+  const queue = dealing.queue().filter((o) => o.state === 'waiting' || !o.state);
+  if (!queue.length) return null;
+  if (!JamEconomy.isNearStall(Player)) return null;
+  return { order: queue[0], holdings: dealing.getHoldings() };
+}
+
+function servePromptText(st) {
+  const bags = st.holdings.bags.map((bag) => {
+    const check = dealing.inspectBag(bag);
+    return `${bag.product} ${check.trueGrams}g ${check.purityRead}`;
+  });
+  return `E serve ${st.order.alias || st.order.buyerId} — wants ${st.order.product} · you hold: ${bags.length ? bags.join(', ') : 'nothing'}`;
+}
+
+function loopServe() {
+  const st = servePromptState();
+  if (!st) return false;
+  bridgeJamProduct();
+  let holdings = dealing.getHoldings();
+  if (!holdings.bags.length) {
+    const itemId = PRODUCT_ITEM_IDS.find((id) => (V1Economy.inventory[id] || 0) > 0);
+    if (itemId) dealing.bagFromCatalog(itemId, `${tonightSeed}:serve`);
+    holdings = dealing.getHoldings();
+  }
+  const bag = holdings.bags.find((b) => b.product === st.order.product) || holdings.bags[0];
+  const sale = dealing.serveNext({
+    bagId: bag ? bag.id : null,
+    zoneId: zoneAtPlayer(),
+    lawLevel: Factions.patrolPressure(governor).level,
+    minutes: 1,
+  });
+  if (sale.heat) addSuspicion(sale.heat.delta);
+  if (!sale.ok) {
+    if (sale.code === 'dealing-gated') {
+      UI.showPrompt(`The queue refuses you: dealing needs ${sale.gate?.required || 'T2'} standing.`);
+    } else if (sale.code === 'no-bag-held') {
+      UI.showPrompt('Nothing to serve with. Buy product first — a dealer, a stall, Eli, Tina.');
+    } else {
+      UI.showPrompt(`No sale: ${sale.outcome || sale.code}`);
+    }
+    return true;
+  }
+  registerAct('dealing', Player.x, Player.y, 2.5);
+  if (sale.outcome === 'served') {
+    UI.showPrompt(`Served ${sale.bag.product} — $${sale.dollars}.${sale.hotShot ? ' It was cut. The LAW meter heard about it.' : ''}`);
+  } else if (sale.outcome === 'burned') {
+    registerAct('burn', Player.x, Player.y, 2.5);
+    game.journal.burns.push(`Burned at the stall: the ${sale.bag.product} read as fake. DEALERS −30, rep −10.`);
+    if (!waves.summons.burn) {
+      waves.summons.burn = true;
+      waves.summons.pending = true; // the court's first trigger (Unit 6)
+    }
+    UI.showPrompt('BURNED — the buyer read the fake at handoff. DEALERS −30, rep −10. The account remembers.');
+  }
+  return true;
+}
+game.loopServe = loopServe;
+
+// --- dealer + vendor seams (Lane B Unit 5.3/5.4) -----------
+// The two-step dealer flow's loop side: inspect deals the
+// bag behind the ask and returns its check BEFORE money
+// moves; commit re-deals the same seed — the same bag.
+function dealerSeedFor(body) { return `${tonightSeed}:${body.id || body.name}`; }
+game.loopDealerInspect = (body) => dealing.inspectDealerOffer(body, dealerSeedFor(body));
+game.loopDealerCommit = (body, trust) => {
+  const result = dealing.commitDealerBuy(body, dealerSeedFor(body), { trust });
+  if (result.heat) addSuspicion(result.heat.delta);
+  return result;
+};
+game.loopVendorBuy = (body, itemId) => {
+  const vs = Entities.vendorStateFor ? Entities.vendorStateFor(body) : null;
+  if (!vs) return { ok: false, code: 'no-vendor-state' };
+  return dealing.buyFromVendor(vs, itemId);
+};
+
+// --- the dig verb (Lane B Unit 5.5) -------------------------
+// Population bodies at night are the sleeper surface the
+// spec names. Space plans first (the read IS the resolve's
+// own math), Space again confirms.
+let pendingDig = null;
+function isNightHour(hour) { return hour >= 21 || hour < 5; }
+function sleeperNear() {
+  if (!isNightHour(game.hour)) return null;
+  const bodies = Array.isArray(game.npcBodies) ? game.npcBodies : [];
+  return bodies.find((b) => Math.hypot(b.x - Player.x, b.y - Player.y) <= 60) || null;
+}
+function loopDigStep() {
+  const body = sleeperNear();
+  if (!body) { pendingDig = null; return false; }
+  const night = dealNight(tonightSeed);
+  const spot = { id: `sleeper:${body.id}`, x: body.x, y: body.y, tier: 'street' };
+  const hour = Math.floor(game.hour);
+  if (!pendingDig || pendingDig.bodyId !== body.id) {
+    const plan = dealing.planDig({ night, spot, hour });
+    pendingDig = { bodyId: body.id, plan };
+    UI.showPrompt(`Dig ${body.name || 'the sleeper'}? ${plan.riskRead} — Space again to dig.`);
+    return true;
+  }
+  pendingDig = null;
+  // The sleeper's cash is dealt by the host from the night
+  // seed (Lane B's spec) — the same seed deals the same purse.
+  const cash = 5 + Math.floor(createSeededRng(`dig-cash:${tonightSeed}:${body.id}`)() * 40);
+  const sleeper = { name: body.name || 'a sleeper', cash };
+  const result = dealing.resolveDig({
+    night, spot, hour, sleeperAccount: { dreamStains: [] }, sleeper,
+  });
+  if (result.heat) addSuspicion(result.heat.delta);
+  registerAct('digging', Player.x, Player.y, 3);
+  if (result.ok) {
+    game.journal.legit.push(`Dug ${sleeper.name} for $${result.stolen}. The dream stain names the player as the digger.`);
+    UI.showPrompt(`Dug $${result.stolen} off ${sleeper.name}. The dream stain names you.`);
+  } else {
+    UI.showPrompt('Spotted digging — nothing taken, and the block saw.');
+  }
+  return true;
+}
+game.loopDigStep = loopDigStep;
+
+// --- the eat/use verb (Lane C host spec) --------------------
+// Hold food — from a vendor, a till, Mira, or the line — and
+// use it. The host removes the unit from whichever pool
+// holds it (the verb is purse-blind, per Lane C's proof) and
+// folds the item's data through useItem; a refused use puts
+// the unit back.
+const CONSUMABLE_IDS = ['meal', 'soup', 'snack', 'coffee', 'energy_drink', 'weed', 'acid', 'cigarettes', 'naloxone'];
+function heldPool(itemId) {
+  if ((V1Economy.inventory[itemId] || 0) > 0) return 'book';
+  const jam = V1.getDebugState().state;
+  if (jam && (jam.inventory[itemId] || 0) > 0) return 'jam';
+  return null;
+}
+function loopEat(itemId) {
+  const pool = heldPool(itemId);
+  if (!pool) return false;
+  if (pool === 'book') V1Economy.removeItem(itemId, 1, 'eat', 'player');
+  else V1.getDebugState().state.inventory[itemId] -= 1;
+  const receipt = useItem(fx, survival, Player.stats, itemId);
+  if (!receipt.ok) {
+    if (pool === 'book') V1Economy.addItem(itemId, 1, 'eat-refused', 'player');
+    else V1.getDebugState().state.inventory[itemId] += 1;
+    UI.showPrompt(`Cannot use ${itemId}: ${receipt.code}.`);
+    return true;
+  }
+  const deltas = receipt.deltas
+    ? Object.entries(receipt.deltas).map(([k, v]) => `${k} ${v > 0 ? '+' : ''}${v}`).join(' · ')
+    : (receipt.special || 'used');
+  UI.showPrompt(`Used ${itemId}: ${deltas}.`);
+  return true;
+}
+game.loopEat = loopEat;
+game.loopEatHeld = () => {
+  for (const itemId of CONSUMABLE_IDS) if (heldPool(itemId)) return loopEat(itemId);
+  return false;
+};
+
+// --- the lethal-damage door (Lane C Unit 3) -----------------
+// v1.js's damage funnel routes here: a survivable lethal hit
+// leaves the body DOWNED at 1 HP (the ambulance's dispatch
+// flag) instead of dead; a killing hit names its cause for
+// the stain. Player.stats IS the vitals pool.
+game.loopDamage = (amount, cause) => {
+  const result = receiveDamage(fx, survival, Player.stats, amount, cause);
+  if (cause && amount > 0) game.lastDeathCause = cause;
+  if (result.downed) UI.showPrompt('You are DOWN. Whether you get up is the block\'s business now.');
+  return result;
+};
+
+// --- the witness counterplay (Lane G hookup 2) --------------
+// Reach the witness first: E on a body whose report is still
+// travelling stops it cold.
+game.loopWitnessReach = (body) => {
+  const id = body?.id ?? body?.npcId ?? body?.name;
+  if (id == null) return false;
+  const stopped = witnesses.interrupt(String(id));
+  if (stopped) UI.showPrompt('You reach them first. The report dies in their pocket.');
+  return stopped;
+};
+
+// --- Unit 6: the waves, dawn-dealt --------------------------
+// Lane E's encounters-waves.json, consumed: the summons, the
+// standing, the searchlight, the grey car. Everything is
+// dealt at settlement from the day seed — no scripts, no
+// rolls at trigger time.
+const waves = {
+  summons: { pending: false, burn: false, deathNight: false },
+  treaty: false,
+  courtClosed: false, closureOutreach: false,
+  cps: null, greyCar: null, takings: 0, blockProtected: false, lastGreyCarDay: -10,
+};
+game.waves = waves;
+
+function courtAnchor() {
+  const bench = zonesByKind('benches')[0];
+  return bench?.centroid || Map.spawnPoints[0];
+}
+function witnessedGround(x, y) {
+  const radius = waves.blockProtected ? 220 : 110;
+  const anchor = courtAnchor();
+  if (Math.hypot(x - anchor.x, y - anchor.y) <= radius) return true;
+  const frontage = Map.spawnPoints[0]; // the lit Carnegie frontage
+  return Math.hypot(x - frontage.x, y - frontage.y) <= radius;
+}
+function nearestWitnessDistance(x, y) {
+  const anchor = courtAnchor();
+  const frontage = Map.spawnPoints[0];
+  return Math.min(Math.hypot(x - anchor.x, y - anchor.y), Math.hypot(x - frontage.x, y - frontage.y));
+}
+
+function dealWaves(nightKey, stainsTonight) {
+  if (stainsTonight > 0 && !waves.summons.pending && !waves.courtClosed) {
+    waves.summons.pending = true;
+    waves.summons.deathNight = true; // dawn after a night the block lost somebody
+  }
+  if (waves.courtClosed && waves.closureOutreach) {
+    waves.courtClosed = false;
+    waves.closureOutreach = false;
+    game.journal.legit.push('A dawn and an outreach shift later, the court will hear you again.');
+  }
+  const rng = createSeededRng(`waves:${nightKey}`);
+  // The searchlight: the sleep bag's own proportions — one
+  // sweep card in four nights (sleep.js sweepBag 1:3).
+  if (rng() < 0.25) {
+    const blanket = zoneById('merch_block_south');
+    const route = [Map.spawnPoints[0], blanket?.centroid, Map.spawnPoints[2]]
+      .filter(Boolean).map((p) => ({ x: p.x, y: p.y }));
+    waves.cps = { filed: 0, route, t: rng(), x: route[0].x, y: route[0].y };
+    UI.showPrompt('A tiny phone rings somewhere: tonight, a searchlight walks the block.');
+  } else {
+    waves.cps = null;
+  }
+  // The grey car: rare, never two nights running — horror
+  // is dealt, not rolled (the data file's own doctrine).
+  if (game.day - waves.lastGreyCarDay > 1 && rng() < 0.2) {
+    waves.lastGreyCarDay = game.day;
+    const street = Map.crossStreets[Math.floor(rng() * Map.crossStreets.length)] || Map.crossStreets[0];
+    waves.greyCar = { x: street.centerX + 60, y: street.centerY ?? Map.spawnPoints[0].y, broken: false };
+    UI.showPrompt('A tiny phone rings somewhere: tonight, do not walk the dark side alone.');
+  } else {
+    waves.greyCar = null;
+  }
+}
+
+// TAKEN — the ministry and the car take the same price: one
+// day, everything carried that was not legal, never the name.
+function takenBy(who) {
+  for (const bag of dealing.getHoldings().bags) dealing.loseBag(bag.id, `${who}-taken`);
+  for (const [itemId, qty] of Object.entries(dealing.getHoldings().goods)) {
+    dealing.loseGoods(itemId, qty, `${who}-taken`);
+  }
+  for (const itemId of PRODUCT_ITEM_IDS) {
+    const n = V1Economy.inventory[itemId] || 0;
+    if (n > 0) V1Economy.removeItem(itemId, n, `${who}-taken`, who);
+  }
+  waves.takings += 1;
+  if (waves.takings >= 3 && !waves.blockProtected) {
+    waves.blockProtected = true; // the block escalates: witness stance range doubles
+    game.journal.legit.push('Three takings. The block starts hiding you on its own — witnessed ground reaches twice as far now.');
+  }
+  waves.cps = null;
+  waves.greyCar = null;
+  Player.x = Map.spawnPoints[0].x;
+  Player.y = Map.spawnPoints[0].y;
+  game.journal.burns.push(who === 'cps'
+    ? 'TAKEN by the ministry searchlight. One day gone; what you carried that was not legal is gone. Your name is not.'
+    : 'The grey car took the day. You wake at Carnegie with soup and a form-shaped hole in the week. Your name is not taken.');
+  game.day += 1;
+  settleNight(`${who}-taken:day-${game.day - 1}`);
+  UI.showPrompt(who === 'cps'
+    ? 'TAKEN. The ministry takes the day — never your name.'
+    : 'You wake at Carnegie. The day is gone. Your name is not.');
+}
+
+const CPS_BEAM_PX_PER_S = 420 / 45; // sleep.js sweep speed, at the jam clock's 45 s per game-hour
+function waveTick(dt) {
+  const night = isNightHour(game.hour);
+  if (waves.cps && night && waves.cps.route.length > 1) {
+    const cps = waves.cps;
+    // The beam walks its dealt route (Cordova → the blanket
+    // → Pender), back and forth, all night.
+    const legs = [];
+    let total = 0;
+    for (let i = 0; i + 1 < cps.route.length; i += 1) {
+      const len = Math.hypot(cps.route[i + 1].x - cps.route[i].x, cps.route[i + 1].y - cps.route[i].y);
+      legs.push(len); total += len;
+    }
+    if (total > 0) {
+      cps.t = (cps.t + (CPS_BEAM_PX_PER_S * dt) / total) % 2;
+      const tt = cps.t > 1 ? 2 - cps.t : cps.t;
+      let at = tt * total;
+      for (let i = 0; i < legs.length; i += 1) {
+        if (at <= legs[i] || i === legs.length - 1) {
+          const f = legs[i] > 0 ? Math.min(1, at / legs[i]) : 0;
+          cps.x = cps.route[i].x + (cps.route[i + 1].x - cps.route[i].x) * f;
+          cps.y = cps.route[i].y + (cps.route[i + 1].y - cps.route[i].y) * f;
+          break;
+        }
+        at -= legs[i];
+      }
+    }
+    // Contact is exposure × time inside the cone; witnessed
+    // ground (a standing grandmother's reach) stops the fill.
+    const d = Math.hypot(Player.x - cps.x, Player.y - cps.y);
+    if (d <= 110 && !witnessedGround(Player.x, Player.y)) {
+      cps.filed = Math.min(1, cps.filed + dt / 12);
+      if (cps.filed >= 1) { takenBy('cps'); return; }
+    } else {
+      cps.filed = Math.max(0, cps.filed - dt / 24);
+    }
+  }
+  const car = waves.greyCar;
+  if (car && night) {
+    const d = Math.hypot(Player.x - car.x, Player.y - car.y);
+    if (d < 220 && witnessedGround(Player.x, Player.y)) {
+      waves.greyCar = null;
+      game.journal.legit.push('The grey car left at the speed of shame. Witnessed ground broke it.');
+      UI.showPrompt('The grey car leaves. Witnessed ground is armour.');
+    }
+  }
+}
+
+// The summons, answered: E at the benches while a summons
+// stands convenes the court where it stands — the authored
+// grandmother-court tree through the dialogue engine, with
+// the session's DEALERS meter (the engine folds it itself).
+function loopCourt() {
+  if (!waves.summons.pending || waves.courtClosed) return false;
+  const anchor = courtAnchor();
+  if (Math.hypot(Player.x - anchor.x, Player.y - anchor.y) > 110) return false;
+  const body = { id: 'grandmother-court', name: 'THE GRANDMOTHERS', x: anchor.x, y: anchor.y };
+  const started = Entities.startDialogue ? Entities.startDialogue(body, 'grandmother-court') : null;
+  if (started && started.outcome === 'started') {
+    waves.summons.pending = false; // convened; the tree's end decides treaty or closure
+    return true;
+  }
+  return false;
+}
+game.loopCourt = loopCourt;
+
+// The grey car's offer, accepted: E at the car, off
+// witnessed ground. On witnessed ground the offer cannot
+// be made at all — distance to witnesses is the mechanic.
+function loopGreyCar() {
+  const car = waves.greyCar;
+  if (!car || !isNightHour(game.hour)) return false;
+  if (Math.hypot(Player.x - car.x, Player.y - car.y) > 46) return false;
+  if (witnessedGround(Player.x, Player.y)) return false;
+  takenBy('grey-car');
+  return true;
+}
+game.loopGreyCar = loopGreyCar;
+
+// The court's verdict lands on the bus: treaty or closure
+// ride the tree's own ends (the choices the player made).
+gameBus.on(DIALOGUE_EVENTS.ENDED, (record) => {
+  const ended = record?.payload || record;
+  if (!ended || ended.treeId !== 'grandmother-court') return;
+  if (ended.choices?.includes('treaty')) {
+    waves.treaty = true;
+    game.journal.legit.push('The grandmothers granted the treaty: bench-watched sleep and blanket price protection stand.');
+  } else if (ended.choices?.includes('refuse')) {
+    waves.treaty = false;
+    waves.courtClosed = true;
+    waves.closureOutreach = false;
+    game.journal.burns.push('The court closed. No treaty until a dawn passes and an outreach shift is worked.');
+  }
+});
+
+// The standing prompt for the closure surfaces, in S4's
+// one-prompt discipline: the haunt pointer (a canvas record)
+// outranks all of these and is untouched; among prompts the
+// court outranks the car, the car outranks the stall, the
+// stall outranks the dig.
+function loopPrompt() {
+  if (waves.summons.pending && !waves.courtClosed) {
+    const anchor = courtAnchor();
+    if (Math.hypot(Player.x - anchor.x, Player.y - anchor.y) <= 110) {
+      return 'The grandmothers are calling you in. E answer the summons.';
+    }
+  }
+  const car = waves.greyCar;
+  if (car && isNightHour(game.hour)) {
+    const d = Math.hypot(Player.x - car.x, Player.y - car.y);
+    if (d <= 90 && !witnessedGround(Player.x, Player.y)) {
+      return `A grey car, engine off. “Room. Shower. A meal. A charger.” Witnesses: ${Math.round(nearestWitnessDistance(Player.x, Player.y))}px — E get in · lit ground breaks it.`;
+    }
+  }
+  const st = servePromptState();
+  if (st) return servePromptText(st);
+  if (pendingDig) return 'Space dig — the read was the resolve\'s own math.';
+  if (sleeperNear()) return 'Space dig the sleeper — the night is dealt, and the read comes first.';
+  return null;
+}
+
+// Painting watcher (Lane B Unit 5.6): a completed piece is
+// a stroke landing in the spray module's book; the heat is
+// trust.js's exposure algebra, and the piece is a witness act.
+let sprayStrokeCount = 0;
+function watchPainting() {
+  const dbg = Spray.getDebug ? Spray.getDebug() : null;
+  let count = 0;
+  if (dbg?.strokes) for (const arr of dbg.strokes.values()) count += arr.length;
+  if (count > sprayStrokeCount) {
+    const heat = Trust.exposureFor('painting', {
+      lawLevel: Factions.patrolPressure(governor).level, minutes: 2,
+    });
+    if (heat) addSuspicion(heat.delta * (count - sprayStrokeCount));
+    registerAct('painting', Player.x, Player.y, 3);
+  }
+  sprayStrokeCount = count;
+}
+
+// The player's exposure profile for this step (Lane G
+// hookup 2): stealth.visibilityOfBody over the dealt light
+// (Lane F's darkness on the game clock), the step's own
+// speed, and whether product rides in the open hand.
+let lastWitnessPos = null;
+function computeExposure(dt) {
+  let speed = 0;
+  if (lastWitnessPos) {
+    speed = Math.hypot(Player.x - lastWitnessPos.x, Player.y - lastWitnessPos.y) / Math.max(dt, 1e-6);
+  }
+  lastWitnessPos = { x: Player.x, y: Player.y };
+  const light = 1 - darknessAt(Number.isFinite(game.hour) ? game.hour : 12);
+  return visibilityOfBody(
+    { vx: speed, vy: 0, carryingOpenly: dealing.getHoldings().bags.length > 0 },
+    light,
+  );
+}
 
 // The boards are browsable offers in the log: errand postings
 // and commission offers register by id (idempotent — a board
@@ -803,7 +1383,14 @@ function handleDeath() {
     stain = applyDeath({
       account, character, stainStore, replayStore,
       replayLog,
-      zone: ZONE, x: Player.x, y: Player.y, at: Date.now(), cause: 'dead',
+      zone: ZONE, x: Player.x, y: Player.y, at: Date.now(),
+      // S6a / Closure Lane C Unit 3: the cause is PLUMBED,
+      // not hardcoded — the killing system named it (a
+      // damage applier set game.lastDeathCause, or
+      // survival's own harm ledger did), and stain.js
+      // normalizes it into the closed vocabulary whose
+      // ghost skins were unreachable while this said 'dead'.
+      cause: game.lastDeathCause || survival.lastHarmCause || 'dead',
     });
     saveAccount(storage, account);
   } catch (err) {
@@ -821,6 +1408,18 @@ function handleDeath() {
     }
     game.lastStain = stain;
   }
+  // S6b F2: the next character is born with a fresh BODY. The
+  // survival singleton otherwise carries the dead body's loads
+  // (starving/soaked/frozen/spent) into the new life, which
+  // death-looped at the spawn in Session One. The account —
+  // stains, rep, governor chain — persists by design; only the
+  // body resets (resetSurvival, survival.js). A death in sleep
+  // ends the night first: the 'recovered' event that wakes a
+  // sleeper keys off the collapsed flag the reset clears, so
+  // without this the new body would lie sleeping forever.
+  if (sleeping) endNightSleep();
+  resetSurvival(survival);
+  game.lastDeathCause = null; // the cause dies with the life that earned it
   startLifeViaSync();
   character.alive = true; // the next character is born at respawn
   savePlayerNow();

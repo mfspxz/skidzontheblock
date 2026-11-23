@@ -2180,6 +2180,22 @@ U-002 lands and the tree is worth mirroring.
     faction reaction table, reports that travel
     into the existing heat path, stealth as a
     real derived state replacing the stub.
+  - CLOSURE PROGRESS 2026-11-23: STORY done
+    (dialogue 158 lines/8 trees, bible, waves
+    data, RAG drawer — coordinator-verified
+    76/76). Lane C done + coordinator-verified
+    (food_effects/death_causes/survival green):
+    food going (useItem verb, food-bank lines),
+    powerups as data (acid = 240s hazard
+    immunity, dealt rarity), the Night Presses
+    In consumed as exposure, death with causes
+    (OD + naloxone, downed real), sanity with
+    real writers. Lane G's witness suite 50/50
+    landed mid-wave. In flight: A (jobs/
+    promotion), B (dealing), D (rides/world),
+    F (front door), W22 (manual/Session One).
+    S6 integration stream wires the lanes'
+    hookup specs when the wave closes.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

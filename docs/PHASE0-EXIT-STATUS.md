@@ -302,3 +302,64 @@ Between here and the gate, in dependency order:
 Nothing on this list is a factory invention: every step
 is a receipt's named owe, a plan acceptance line, or a
 protocol rule.
+
+## Session Zero note (2026-11-23, Lane D Wave 13)
+
+SESSION ZERO — the playtest kit's shakedown, run by the
+kit's author against bundle v3 (build
+skidz-bundle-v3-8ae4ec15a878), headless, facilitator
+driving. **Not a stranger session and not an exit-gate
+claim** — element 4 stands OPEN above, untouched by
+this note. The full log is
+docs/playtest-kit/SESSION-ZERO-FINDINGS.md
+(receipts/SESSION-ZERO-laneD.md). What it adds to this
+sheet: element 2's unwired list now has a measured
+player-side cost, ranked by what a real stranger would
+hit first, worst first:
+
+1. **The night does not exist in the shipped loop.**
+   No sleep trigger, no dealt night, no dawn — T3
+   blocked outright, T4's non-waivable gate
+   unattemptable. The game's signature system is the
+   first thing a stranger reaches for and the first
+   thing that isn't there. (Element 2: sleep trigger +
+   sleep spots + dawn settlement at the break.)
+2. **Standing is displayed but unverifiable.** The HUD
+   shows CASH / GLOBAL REP / stat bars — the jam loop's
+   own numbers. No governor is booted in the loop, so
+   no receipts exist for T2's non-waivable comparison,
+   and the tier ladder is on no surface a player can
+   read. (Element 2: governor boot + HUD status view.)
+3. **Earning teaches the wrong game.** T1 is reachable
+   — dig a phone, sell it to Mira, +$10, clearly
+   narrated — but it is the jam loop's economy. The
+   Phase 0 earn loops (errands, trike, depot) and
+   receipt-backed pay are absent. (Element 2: jobs
+   wiring + the depot rebind.)
+4. **Death works; its cost is untraceable.** Death
+   writes a real stain and respawns the character —
+   and silently takes $10 (the jam respawn penalty),
+   no receipt, no notice, no governor transition. An
+   unexplained loss inside the death system is a
+   chance-doctrine defect in its own right, separate
+   from the wiring gap. (Element 2, plus the jam
+   respawn penalty itself.)
+5. **The haunt is filed, not pointed at.** The stain
+   sits in the loop's own store at the death spot and
+   its playback constructs — but nothing tells a
+   returning player it exists or where, and the
+   curated sampler is not called by the loop.
+   (Element 2.)
+6. **What holds, holds.** The bundle boots offline and
+   plays the loop it has: ≈12,400 frames, zero throws,
+   zero 404s, every network fallback labelled
+   (OFFLINE MODEL; "SIMULATED TRANSIT — repeater:
+   unreachable"). A stranger would not hit a network
+   wall or a crash — they would hit the missing life.
+   (Element 3, PROVEN at v3.)
+
+The kit itself took nine findings in the shakedown
+(K1–K9 in the findings log — no launch path, no
+"it plays" criterion, no BLOCKED verdict state, no
+dry-run conventions among them); none is fatal, all
+are the kit owner's to fix before a stranger sits down.

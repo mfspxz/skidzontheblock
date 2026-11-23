@@ -1312,3 +1312,23 @@ U-002 lands and the tree is worth mirroring.
     map-wide; acceptance = coverage assertions
     (every place zoned or named open street) +
     map-wide wrong-kind sweeps in the U-028 style.
+  - MANUAL v2.0 DONE 2026-11-23 (Lane D) — census
+    82/82; §WALLS + §COGNITION folded; the RE-CUT
+    LIST IS CLOSED: every Part V section stands in
+    Law of Root shape except §DIALS (pointer, by
+    design) and the GAPS register itself. Fact
+    preservation 110/110 first run. Snapshot
+    in-commit (76 sections); manuals_test 282/282;
+    TOC 51 = 51. Commit f0df48b.
+  - PLAYTEST SESSION KIT DONE 2026-11-23 (Lane D) —
+    docs/playtest-kit/: facilitator run sheet, task
+    cards T1–T7 (non-waivable gates T4/T2 marked),
+    findings log, session verdict — every element
+    cited to the WO-X02 protocol, nothing invented.
+    The kit names its dependency: bundle refresh v3
+    (Lane A) for the post-Wave-10 tree. Commit
+    fa94d94.
+  - Lane D Wave 12 DISPATCHED: manual v2.1 tail
+    fold-in → PHASE0-EXIT-STATUS.md (the principal's
+    ship-call sheet: every exit-gate element with
+    its evidence pointer or its named owner/gate).

@@ -1395,3 +1395,27 @@ U-002 lands and the tree is worth mirroring.
     map-wide (density from place counts, hours by
     kind, map-wide wrong-kind sweeps, census at four
     dealt hours).
+  - BUNDLE REFRESH v3 DONE 2026-11-23 (Lane A) —
+    dist/ = 1,524 files / 113,397,024 B; BUILD ID
+    skidz-bundle-v3-8ae4ec15a878 (the identifier the
+    playtest facilitator records). bundle_test
+    51/51 incl. a population smoke composed from the
+    bundle (Friday Lamplighter pair, Tuesday nobody;
+    rain huddles Dusty, covers Tina, vacates the
+    alley; population conserved). Commit b2f5501.
+    PERF v3: best whole frame 1.820 ms = 11% of
+    budget at load ~22 (spread load-dominated,
+    printed not buried); play-state run still owed
+    by integration. Commit c7c1950.
+  - ITCH UPLOAD IN FLIGHT (principal's order
+    2026-11-23): the current build packaged from the
+    live tree (31.7 MB zip, sha 163bf77a…) and being
+    uploaded to the existing SkidZ itch page as the
+    browser-playable build; the principal gets the
+    word when the page is verified playing.
+  - Lane A Wave 14 DISPATCHED: failing-first
+    acceptance harnesses for the integration pass —
+    Entities.update loop behaviour (shipped-state red
+    / driven-state green) + STALE-traffic widening
+    (STALE == LIVE scaling, site named). Tests +
+    receipts only; the wiring is the coordinator's.

@@ -7,6 +7,18 @@
 // money moves. Every encounter on the block runs through
 // here.
 //
+// Closure wave: the REAL bag check now exists —
+// systems/dealing.js deals the bag (purity card, true
+// weight, tells), inspects it, and settles sales through
+// it. This runner's negotiation keeps its phone quote (the
+// label below is the jam name for it, kept), and gains the
+// supply path the audit found missing: a dealer's dealt
+// ask (npc.js askItem/askPrice) is consumable here via
+// ctx.buyProduct — the player BUYS the product good at the
+// ask, through the economy book. Dealing.js's offer flow
+// (inspect the dealt bag, then trust or walk) is the
+// check-first surface on top of the same ask.
+//
 // An encounter is not rolled (CHANCE-DOCTRINE: chance is
 // input, never output). Interacting with a zone-spawned NPC
 // (U-028's dealt cast) triggers the encounter THAT NPC's
@@ -130,7 +142,10 @@ export function createEncounterRunner(options = {}) {
 
     if (kind === 'buy') return buyEncounter(npc, { ...base, kind, spawnTrace });
     if (kind === 'talk') return talkEncounter(npc, { ...base, kind, spawnTrace, hour });
-    return negotiateEncounter(npc, { ...base, kind, spawnTrace, hour, take: ctx.take === true });
+    return negotiateEncounter(npc, {
+      ...base, kind, spawnTrace, hour,
+      take: ctx.take === true, buyProduct: ctx.buyProduct === true,
+    });
   }
 
   function buyEncounter(npc, ctx) {
@@ -178,6 +193,31 @@ export function createEncounterRunner(options = {}) {
 
   function negotiateEncounter(npc, ctx) {
     const because = [...ctx.spawnTrace];
+    // Supply (closure wave): the dealer's dealt ask is a
+    // product offer, consumable at the ask price through
+    // the economy book. Without an ask on the body there is
+    // nothing to buy — named, not fallen through silently.
+    if (ctx.buyProduct) {
+      if (!npc.askItem || !Number.isFinite(npc.askPrice)) {
+        because.push('buy-product asked, but this dealer carries no ask (npc.js deals the ask per zone) → no product sale');
+        const entry = record({ ...ctx, outcome: 'no-ask', itemId: null, price: null });
+        return { ...entry, because, line: null, purchase: null };
+      }
+      const askItem = ITEMS[npc.askItem];
+      because.push(
+        `dealer ask: ${npc.askItem} (${askItem ? askItem.name : npc.askItem}) at $${npc.askPrice}`
+        + `${npc.askBlanket ? ` — blanket terms off the $${npc.askCatalog} catalog` : ` — the catalog ask $${npc.askCatalog}`}`,
+      );
+      const purchase = economy.buy(npc.askItem, 1, {
+        price: npc.askPrice, reason: 'dealer-ask-buy', source: npc.id || npc.npcId || npc.name,
+      });
+      if (!purchase.ok) because.push(`economy refused the buy: ${purchase.code}`);
+      const entry = record({
+        ...ctx, outcome: purchase.ok ? 'product-bought' : 'product-buy-failed',
+        itemId: npc.askItem, price: npc.askPrice, priceMultiplier: null,
+      });
+      return { ...entry, because, line: null, purchase };
+    }
     const item = ITEMS[dials.dealItem];
     const multiplier = governor ? Factions.priceMultiplier(governor) : 1;
     const meter = ctx.meters ? ctx.meters.DEALERS : null;

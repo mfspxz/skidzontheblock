@@ -190,6 +190,29 @@ function validateRegistry(data) {
   return registry;
 }
 
+// --- product stock (closure wave) ---------------------------------
+// The audit's §3.6: eleven stalls, zero product. Two stalls
+// now stock the registry's catalog product goods for real —
+// Green Label and Black Market at their catalog prices
+// (v1-economy.js owns the prices; the entries below carry
+// them as stall data in the file's existing shape, and both
+// itemIds carry registry lines, so validateItem's terms
+// hold). Keyed by stall id: supplied/synthetic data sets
+// (the test worlds) carry no such ids and install untouched,
+// and the prompt-pinned stalls keep their exact strings.
+// The goods land in the player's jam inventory through the
+// ordinary buy path; systems/dealing.js converts a held
+// catalog unit into a dealt bag (bagFromCatalog).
+export const PRODUCT_STOCK = {
+  'bag-main-03': [
+    { itemId: 'green_label', label: 'Green Label', stock: 6, buyPrice: 5, sellPrice: 7 },
+  ],
+  'bag-main-pender-09': [
+    { itemId: 'green_label', label: 'Green Label', stock: 4, buyPrice: 5, sellPrice: 7 },
+    { itemId: 'black_market', label: 'Black Market', stock: 3, buyPrice: 12, sellPrice: 8 },
+  ],
+};
+
 function install(data) {
   if (!data || data.schemaVersion !== 1 || !Array.isArray(data.stalls) || data.stalls.length === 0) {
     throw new Error('Unsupported merch-block data');
@@ -210,11 +233,19 @@ function install(data) {
     // U-029b: every stall knows the corner zone it stands in
     // (null on open street — the legacy path, untouched).
     const zone = zoneAt(pos.x, pos.y);
+    const inventory = spec.inventory.map(item => ({ ...item, initialStock: item.stock }));
+    // Product stock (closure wave, above): appended after
+    // the stall's own lines, so browse order and the
+    // default selection are the legacy ones.
+    for (const line of PRODUCT_STOCK[spec.id] || []) {
+      validateItem(spec.id, line);
+      inventory.push({ ...line, initialStock: line.stock });
+    }
     return {
       ...spec,
       ...pos,
       zoneId: zone ? zone.id : null,
-      inventory: spec.inventory.map(item => ({ ...item, initialStock: item.stock })),
+      inventory,
       selected: 0,
       unitsSold: 0,
       grossSales: 0,

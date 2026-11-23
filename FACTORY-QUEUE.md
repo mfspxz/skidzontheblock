@@ -476,3 +476,64 @@ U-002 lands and the tree is worth mirroring.
   - Lane C Wave 5 DISPATCHED: credits wall repost +
     fixture fix + DIAL_REGISTRIES completion + stain/
     buff G3 leftovers → U-026 corner zones runtime.
+  - DEPOT SWAP PROOF DONE 2026-11-23 (Lane D) — the
+    jobs.js placeholder → depot.js core rebind is
+    proven: identical payouts (4 vectors + 500 grosses),
+    governor parity through a REAL governor, review
+    boundary both sides, both flagged placeholder
+    decisions preserved. The rebind is ONE call + the
+    import in jobs.js. tools/depot_swap_test.mjs 36/36.
+    Commits e2fd37f, 381e5e6.
+  - WO-X03 REPLAY + REGRESSION HARNESS DONE 2026-11-23
+    (Lane D) — tools/replay_regression.mjs: scripted
+    life replays frame-identical; the dealt dug night
+    reproduces byte-for-byte with its named cause; all
+    21 suites run as a manifest — 432/443 checks green,
+    the only red being credits_test (Lane C Wave 5
+    Unit 1 is on it). Commits 04a7f07, 96ae2e6.
+  - WO-X02 PLAYTEST PROTOCOL + TELEMETRY DONE
+    2026-11-23 (Lane B) — docs/PLAYTEST-PROTOCOL.md:
+    stranger test T1–T7 = one full life; two non-
+    waivable gates (T4: the player names the cause of
+    their night; T2: shown status == governor receipts).
+    systems/telemetry.js: local-only, zero network
+    surface grep-proven, claimed totals provably never
+    leak. tools/telemetry_test.mjs 29/29. (Unit 1 files
+    swept into commit 57741e6 by a git crossing —
+    content intact.)
+  - NUMBERING: the dev plan's WO-X02 was the ART PASS;
+    the directive brief built playtest+telemetry under
+    that number. RULING: playtest+telemetry keeps
+    WO-X02; the ART PASS is renumbered WO-X06.
+  - WO-011 FULL-LIFE HARNESS DONE 2026-11-23 (Lane B) —
+    tools/full_life_test.mjs 46/46: one scripted life
+    through the REAL modules closes the loop — errands
+    pay 488¢ through the governor, promotion T0→T1 from
+    receipts, storm survival, the dealt night reproduces
+    exactly (Kid Gloves, route-alleys, hour 0), collapse
+    at the 3 AM peak, death → stain, locker byte-
+    identical, rep persists, new character replays the
+    stain to the death frame. Telemetry accounts for
+    every governor receipt across both lives, 5/5 seals.
+    Coordinator owner-verified: FULL LIFE 46/46,
+    TELEMETRY 29/29, BOOT OK.
+  - INTEGRATION RULINGS (coordinator, from the harness
+    receipt's GAP-1..5): GAP-1 locker lives on the
+    ACCOUNT (spec §3.7, stain.js is right); GAP-2 the
+    flat shape is canonical — adapter.js normalizes
+    jobs.js's nested emissions; GAP-3 tier truth is the
+    GOVERNOR's fold — callers mirror from it, never the
+    reverse; GAP-4 the governor account chain is the
+    canonical rep ledger — the death tithe becomes a
+    governor transition at integration, stain.js reads
+    rep from the governor; health pool is owned by the
+    CHARACTER (survival returns damage, integration
+    applies it).
+  - Lane B Wave 4 DISPATCHED: GAP fixes (governor
+    archived-lives accessor + systems/adapter.js) →
+    WO-101 GOVERNOR ONLINE (backend/ Worker + D1,
+    §6.3 over the wire).
+  - Lane D Wave 3 DISPATCHED: U-018 service worker +
+    weather cache → MANUAL CONSOLIDATION v1
+    (docs/manual/SKIDZ-MANUAL.md from the receipts' G4
+    sections).

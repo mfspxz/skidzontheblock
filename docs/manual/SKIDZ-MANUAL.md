@@ -658,6 +658,30 @@ The WO-108 snapshot is regenerated in this same commit
 receipts/WO-108-laneD.md. Receipts landing after this
 census are named in GAPS as the new tail.*
 
+*Consolidation v2.1 (Lane D, Wave 12, 2026-11-23): fresh
+census at commit 924ea59 — 88 committed receipts, every
+one accounted for: the 82 of the v2.0 census and six
+more. Lane D's MANUAL-CENSUS7 is embodied in these intro
+notes per the standing precedent. The rest are folded in
+here: U-033's draft is transcribed as §FRIDAY NIGHT
+KIDS, SPEND's as §SPEND (its draft carries the Law of
+Root layers inline, as drafted), and U-036's as §THE
+BOOKS OF THE BLOCK; the two drafts that carry no Root
+markers (§FRIDAY NIGHT KIDS, §THE BOOKS OF THE BLOCK)
+are re-cut into the shape in this same pass, on the
+v2.0 precedent, with fact preservation checked
+programmatically (receipts/MANUAL-CENSUS8-laneD.md).
+DIALS2's receipt was updated in place after the v2.0
+census (the addendum's final state: 33 registries
+sheeted, the door gap at 11, the checker at 104/104)
+and the addendum under §DIALS is brought to that final
+state here. WIRING-DETERMINISM and PLAYTEST-KIT drafted
+no section and are accounted in GAPS. The WO-108
+snapshot is regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -710,7 +734,10 @@ Contents of Part V:
 48. §WALLS (WO-106)
 49. §COGNITION (WO-107)
 50. §RAIN ON THE BLOCK (U-035)
-51. GAPS
+51. §FRIDAY NIGHT KIDS (U-033)
+52. §SPEND (SPEND)
+53. §THE BOOKS OF THE BLOCK (U-036)
+54. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -2028,20 +2055,24 @@ to the stopwatch, not the game.
 
 *Addendum source: receipts/DIALS2-laneA.md (DIALS2,
 Lane A, Wave 12). Consolidation draft written by Lane D
-(Wave 11) from that receipt; the receipt's G4 note is a
-pointer in the §DIALS manner — the sheet remains the
-chapter, this addendum is its current state.*
+(Wave 11) from that receipt and brought to the
+receipt's final state in consolidation v2.1 (the
+receipt was updated in place after the v2.0 census);
+the receipt's G4 note is a pointer in the §DIALS
+manner — the sheet remains the chapter, this addendum
+is its current state.*
 
 **How.** The re-audit worked WO-X01's method — import
 the modules, read the live objects, never hand-
 transcribe — and made itself re-runnable as
-tools/dial_sheet_test.mjs (98/98). The tree now carries
-31 registries, and the 16 the sheet had never covered
-are sheeted with meaning and live value: BOOKS_DIALS,
-DEPOT_DIALS, DAWN_DIALS, DAY_DIALS, SYNC_DIALS,
-NOTE_DIALS, PRESS_DIALS, WALL_DIALS, COGNITION_DIALS,
-NPC_EXCHANGE_DIALS, ENCOUNTER_DIALS, NPC_SPAWN_DIALS,
-NPC_ROUTINE_DIALS, ZONE_STATUS_DIALS, ZONE_UI_DIALS,
+tools/dial_sheet_test.mjs (104/104). The tree now
+carries 33 registries, and the 18 the sheet had never
+covered are sheeted with meaning and live value:
+BOOKS_DIALS, DEPOT_DIALS, DAWN_DIALS, DAY_DIALS,
+SYNC_DIALS, NOTE_DIALS, PRESS_DIALS, WALL_DIALS,
+COGNITION_DIALS, NPC_EXCHANGE_DIALS, ENCOUNTER_DIALS,
+NPC_SPAWN_DIALS, NPC_ROUTINE_DIALS, NPC_WEATHER_DIALS,
+BAR_CROWD_DIALS, ZONE_STATUS_DIALS, ZONE_UI_DIALS,
 MERCH_ZONE_DIALS. Drift was corrected where the tree
 had moved: JOBS_DIALS lost fareTipChance and
 fareTipFrac to the TIP FIX (tips are computeTipCents
@@ -2051,17 +2082,21 @@ tipCollisionPenalty 0.34, tipHitPenalty 0.50);
 BUFF_DIALS gained dripJitterBase 0.7, dripJitterSpan
 0.6, dripMinPx 2, and STAIN_DIALS its seven ghost
 render dials (Lane C's Wave 5 dialling of the WO-X01
-findings). The audit caught WALL_DIALS and
-COGNITION_DIALS landing mid-run — Lane B's Wave 7
-clients arrived while it ran — and sheeted both in the
-same pass.
+findings). The audit caught registries landing
+mid-run, twice — Lane B's Wave 7 clients (WALL_DIALS,
+COGNITION_DIALS) arrived while it ran, and before the
+unit closed, Lane C's Wave 11 landing brought
+NPC_WEATHER_DIALS and BAR_CROWD_DIALS and the checker
+went red again; all four were captured, sheeted and
+scanned in the same pass.
 
 **Why.** The sheet is the single source, so the audit
 reconciles three lists — tree, sheet, and the credits
 door — and reports what does not reconcile instead of
-papering over it. Nine tree registries are not
-reachable through the door (COGNITION_DIALS, DAY_DIALS,
-NOTE_DIALS, NPC_ROUTINE_DIALS, NPC_SPAWN_DIALS,
+papering over it. Eleven tree registries are not
+reachable through the door (BAR_CROWD_DIALS,
+COGNITION_DIALS, DAY_DIALS, NOTE_DIALS,
+NPC_ROUTINE_DIALS, NPC_SPAWN_DIALS, NPC_WEATHER_DIALS,
 PRESS_DIALS, SYNC_DIALS, WALL_DIALS, ZONE_STATUS_DIALS;
 the door carries 22 entries) — a finding for the door's
 owner, Lane C, with proposed door keys named in the
@@ -2077,9 +2112,9 @@ its gap, the checker goes red until the sheet and its
 expectation update — by design.
 
 **ELI25.** Somebody plugged into the game and read
-every knob it actually has: 31 sets, all written on the
+every knob it actually has: 33 sets, all written on the
 one sheet with what they mean and what they are set to.
-Nine sets cannot be reached from the credits wall's
+Eleven sets cannot be reached from the credits wall's
 dial door yet — that is written down as the wall
 owner's fix, with the key names proposed, not hidden.
 A few numbers still live as named constants in two
@@ -2861,6 +2896,116 @@ read the sky and known all of it before it happened;
 when the rain stops, everyone is back where their
 round put them.
 
+## §FRIDAY NIGHT KIDS
+
+*Source: receipts/U-033-laneC.md (U-033, Lane C).
+Transcribed from the receipt's G4 draft and re-cut
+into Law of Root shape in consolidation v2.1, with
+fact preservation checked against the draft (see
+receipts/MANUAL-CENSUS8-laneD.md).*
+
+**How.** Every Friday at eleven, two uni kids appear
+at the Lamplighter's door, down from the university to
+drink somewhere authentic. They stay together, and
+they finish each other's sentences — they share one
+set of lines between them, the way a pair that came
+together talks. By one they're gone, back up the hill
+before the night gets honest.
+
+**Why.** They're not rolled and they're not random:
+it's Friday, it's eleven, they're at the door — the
+day and the hour deal them, the way the dealt rounds
+deal everyone on this block. Tuesday there is nobody,
+and the door is just a door.
+
+**ELI25.** On Friday nights at eleven, two university
+kids show up at the Lamplighter's door to drink
+somewhere authentic. They stick together and share
+one set of lines, finishing each other's sentences
+like a pair that came together, and at one they head
+back up the hill before the night gets honest. It
+happens because it's Friday at eleven — nothing is
+rolled to decide it — and on Tuesday the door is just
+a door, with nobody at it.
+
+## §SPEND
+
+*Source: receipts/SPEND-laneB.md (SPEND, Lane B).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v2.1; the draft carries its Law of Root
+layers inline, as drafted.*
+
+§SPEND — Law of Root: earning is only half the books;
+the other half is spending, and spending is a governor
+transition like any other. A spend names its purpose
+('print' is the first) and debits the same life-chain
+fold your earnings credited — the governor refuses a
+spend the fold cannot cover ('insufficient-cash'), so
+the books can never go negative, and a refused spend
+leaves no receipt: it didn't happen. Rep and tier are
+not money and are never touched by a spend. The
+press's print bill is the first customer: publishing
+proposes the spend through your sync queue, so the
+debit settles on the server's fold in the open — the
+WO-105 arrangement, where the registry recorded the
+charge and trusted the client to pay it, is closed.
+Why a transition and not a balance edit: a balance can
+be edited by anything that can reach it; a transition
+is proposed, verified against the receipts, sealed
+into the chain, and folded — the debit is history,
+not a number someone set. ELI25: your notebook doesn't
+let you cross out a line and write a smaller number —
+you write a new line that says what you spent and
+why, and anyone reading the book can add it up.
+
+## §THE BOOKS OF THE BLOCK
+
+*Source: receipts/U-036-laneC.md (U-036, Lane C).
+Transcribed from the receipt's G4 draft and re-cut
+into Law of Root shape in consolidation v2.1, with
+fact preservation checked against the draft (see
+receipts/MANUAL-CENSUS8-laneD.md).*
+
+**How.** The block keeps two books and both are
+sealed. The economy's history — every buy, sell,
+grant and upgrade that moves through the economy
+itself — is hash-chained: change a number in an old
+entry and the chain breaks at that entry and says
+which one. The stalls keep their own book the same
+way, every sale signed with the cash it moved. The
+two books are built to be read together: a trade
+settles in exactly one of them, and the two together
+account for every dollar in your pocket. Over both
+books sits the registry, the block's table of what
+everything is: which goods the economy itself
+carries, which live only on the blankets, what the
+blanket discount is, and the street tax rate.
+
+**Why.** Two books, one truth. Because a trade
+settles in exactly one of them, nothing is counted
+twice and nothing slips between them — the pair
+together account for every dollar. And because both
+chains are sealed, a doctored entry announces itself:
+the chain breaks at that entry and says which one.
+The registry sits over both so what everything is —
+the goods, the discount, the tax rate — is read from
+one table, not remembered stall by stall.
+
+**ELI25.** Your money moves through two notebooks and
+both are sealed shut. The economy writes down every
+buy, sell, grant and upgrade in a chain that breaks
+and names the entry if anyone changes an old number,
+and the stalls keep their own book the same way,
+every sale signed with the cash it moved. A trade
+lands in exactly one book, and together they account
+for every dollar in your pocket. Above both sits the
+registry — the block's table of what everything is:
+which goods the economy itself carries, which live
+only on the blankets, what the blanket discount is,
+and the street tax rate, written down at ten percent.
+In this chapter the tax is only written down. Nobody
+collects it yet.
+
 ## GAPS
 
 Committed receipts whose units drafted no G4 manual section.
@@ -2975,17 +3120,57 @@ above.)
   but unlisted (proven with a planted probe); the full
   gate stands at 54/54 suites green, 2,795/2,795
   checks, ALL PASS.
-- **Committed after the v2.0 census** — the v2.0
-  census was taken at commit da4d96c: 82 committed
-  receipts, all accounted for. Still in flight at this
-  writing, receipts not yet committed: Lane C's Wave
-  11 Unit 2 (U-033 bar crowds — working-tree changes
-  in client/js/npc.js and the client data files, test
-  untracked) and Lane A Wave 12 Unit 2 (the WO-004
-  wiring-test determinism pass — tools/
-  wo004_wiring_test.mjs modified in the tree). Whatever
-  else lands after this census is named here so the
-  tail stays honest.
+- **Committed after the v2.0 census** — CLOSED in
+  consolidation v2.1 (Lane D, Wave 12). The v2.0 census
+  was taken at commit da4d96c: 82 committed receipts,
+  all accounted for. MANUAL-CENSUS7 joined the embodied
+  consolidation receipts. Everything this entry named
+  has landed and is folded in: Lane C's Wave 11 Unit 2
+  (U-033 as §FRIDAY NIGHT KIDS, transcribed and re-cut
+  in the same pass) and Lane A Wave 12 Unit 2
+  (WIRING-DETERMINISM, accounted below without a
+  section). Landed beside them and folded in the same
+  pass: Lane B's Wave 8 Unit 1 (SPEND as §SPEND,
+  transcribed verbatim — its draft carries the Law of
+  Root layers inline), Lane C's Wave 12 Unit 1 (U-036
+  as §THE BOOKS OF THE BLOCK, transcribed and re-cut),
+  and Lane A's DIALS2 receipt, updated in place after
+  the census (the §DIALS addendum is brought to its
+  final state: 33 registries sheeted, the door gap at
+  11, the checker at 104/104). Two receipts of the six
+  are accounted without a section:
+  WIRING-DETERMINISM (Lane A, Wave 12, Unit 2) drafted
+  no G4 section and needs none — a test-determinism
+  receipt; its documentation is the receipt and the
+  test it fixed. Its standing result is recorded here:
+  the WO-004 wiring flake's mechanism is PROVEN, and
+  it is not the suspected one — nothing in the client
+  calls Entities.update, so the entities clock is
+  frozen at init, and the old test's sample raced real
+  minute boundaries (the one-minute-stale signature
+  reproduced 3 times in 30 runs of the preserved
+  original); the test now brackets the clock at init
+  and condition-waits the settle, deterministic
+  without a weakened assertion. PLAYTEST-KIT (Lane D,
+  Wave 11, Unit 2) drafted no G4 section — a docs
+  deliverable whose documentation is the kit itself
+  (docs/playtest-kit/, derived strictly from the
+  WO-X02 protocol) and its receipt; the kit's state
+  rides the Phase 0 exit sheet
+  (docs/PHASE0-EXIT-STATUS.md), not a system section.
+- **Committed after the v2.1 census** — the v2.1
+  census was taken at commit 924ea59: 88 committed
+  receipts, all accounted for. In flight at this
+  writing, receipts not yet committed: Lane B's Wave
+  8 Unit 2 (diverged-chain resolution — working-tree
+  changes in the governor/sync surfaces and the
+  backend), Lane C's Wave 12 Unit 2 (U-038 blanket
+  dynamic pricing closure) and its Wave 13 population
+  pass (queued on the principal's order — the six
+  corner zones generalized over the whole DTES), and
+  the coordinator's integration pass. Whatever else
+  lands after this census is named here so the tail
+  stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -3067,8 +3252,17 @@ above.)
   token sets and counts in receipts/MANUAL-CENSUS7-
   laneD.md. Every Part V system section now stands in
   Law of Root shape; the standing exception list is
-  §DIALS by design, alone.)
-- **Uncommitted receipts** — none at v2.0 either: no
+  §DIALS by design, alone.) (v2.1 rider: the three
+  sections folded in v2.1 stand in the shape — §SPEND
+  carries its layers inline, as drafted; §FRIDAY NIGHT
+  KIDS and §THE BOOKS OF THE BLOCK, whose drafts
+  carried no markers, are re-cut at fold-in on the
+  v2.0 precedent, fact preservation checked
+  programmatically (receipts/MANUAL-CENSUS8-laneD.md).
+  The §DIALS addendum under the pointer is brought to
+  its receipt's final state (33 registries, door gap
+  11) — the pointer itself is untouched, as designed.)
+- **Uncommitted receipts** — none at v2.1 either: no
   receipt files sit uncommitted in the working tree (the
   in-flight waves named in the tail entry have not
   written theirs yet). (At v1 this entry named

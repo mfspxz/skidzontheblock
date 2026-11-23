@@ -1363,3 +1363,35 @@ U-002 lands and the tree is worth mirroring.
     (discharges the playtest kit's named dependency;
     bundle_test gains a population smoke) → perf
     baseline v3.
+  - U-036 ECONOMY CORE DONE 2026-11-23 (Lane C) —
+    Green Label / Black Market in the catalog at the
+    package's exact arithmetic ($40→35→42, $2 profit
+    realized); the economy history is now HASH-SEALED
+    (it had no seal — tamper is named at the entry);
+    the merch book seals in the same idiom; the two
+    books are a PROVEN-CONSISTENT PAIR (cross-footed
+    over one shared pool). Street tax rides the
+    registry as DATA (merch_block_south 0.10,
+    applied: false, appliedBy: U-039 — proven not
+    applied: the resale kept its full $7).
+    tools/economy_core_test 65/65. Commit e640b3a.
+  - U-038 BLANKET PRICING CLOSED 2026-11-23
+    (Lane C) — Black Market $9 on the blanket vs $12
+    on open Pender (the package's "(50% discount)"
+    contradicts its own numbers — the numbers won,
+    0.25 in the registry, scoped to the named good);
+    dealt dealers now carry an ask price + its
+    because (Dusty $9 selling, none loitering); one
+    pricing core in v1-economy.js serves both merch
+    and npc surfaces (npc.js cannot import v1-merch
+    headless — measured, routed around, no fork).
+    tools/blanket_pricing_test 37/37. Commit 461ebe2.
+  - POPULATION PASS DISPATCHED (Lane C Wave 13, the
+    principal's order): Unit 1 derived zones (the
+    corner compiler generalizes the set pieces over
+    all 895 places; coverage acceptance — every
+    place zoned or named open street with its
+    reason; set pieces override) → Unit 2 casts
+    map-wide (density from place counts, hours by
+    kind, map-wide wrong-kind sweeps, census at four
+    dealt hours).

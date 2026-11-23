@@ -152,6 +152,38 @@ export const ROUTES = [
 
 export function routeById(id) { return ROUTES.find((r) => r.id === id) || null; }
 
+// --- route space (S6b F1 fix) ---------------------------------------------
+// The routes above live in this module's own design frame — the
+// block model every dial is tuned to (digger speeds 230–260 px/h,
+// search radii 80–95 px, sweep 420 px/h). The shipped loop's
+// world is a GIS projection 21,494 × 13,804 px (map.js); its
+// placements sat >1,000 px from every route point, so no dealt
+// night in the loop could ever dig or move on a sleeper
+// (Session One F1: 0 digs in 2,400 dealt nights). The seam is a
+// projection at the loop's one simulateNight call site: the
+// placement is scaled UNIFORMLY (route-frame width / world
+// width) and letterboxed vertically, so distances in the frame
+// stay true — a search radius remains a radius and the dig math
+// is untouched. The sleeper's world record (beginSleep) keeps
+// world coordinates for rendering; only the simulation sees the
+// projected placement. Determinism is preserved: the projection
+// is a pure function of the placement and the world's extents.
+export const ROUTE_SPACE = {
+  width: Math.max(...ROUTES.flatMap((r) => r.waypoints.map((w) => w[0]))),
+  height: Math.max(...ROUTES.flatMap((r) => r.waypoints.map((w) => w[1]))),
+};
+
+export function projectPlacementToRouteSpace(placement, world) {
+  if (!placement || !world || !(world.width > 0) || !(world.height > 0)) return placement;
+  const scale = ROUTE_SPACE.width / world.width;
+  const offsetY = (ROUTE_SPACE.height - world.height * scale) / 2;
+  return {
+    ...placement,
+    x: (placement.x || 0) * scale,
+    y: (placement.y || 0) * scale + offsetY,
+  };
+}
+
 function routeLength(route) {
   let L = 0;
   for (let i = 1; i < route.waypoints.length; i += 1) {

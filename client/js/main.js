@@ -29,6 +29,7 @@ import {
 import {
   dealNight, simulateNight, createSpotRegistry, createSpot,
   placementFor, createSleeperStore, beginSleep, drawSleeper, createSeededRng,
+  projectPlacementToRouteSpace,
 } from './sleep.js';
 import { createDawnLedger, settlementHeadline } from './dawn.js';
 import { createPieceStore, createBuffCrewStore, runDawnBuff } from './buff.js';
@@ -404,8 +405,17 @@ function beginNightSleep() {
   const sleeper = beginSleep({ character, placement, at: Date.now() });
   sleeperStore.put(sleeper);
   currentSleeper = sleeper;
+  // S6b F1: the loop's placements live in map.js's world pixels;
+  // the night simulation runs in sleep.js's route frame. Project
+  // at this seam (uniform scale, letterboxed) — the sleeper
+  // record above keeps world coordinates for rendering, and the
+  // report's tier/spotId/kind ride through the projection
+  // unchanged. Without this, no dealt night could ever reach a
+  // loop sleeper (Session One F1).
   const report = simulateNight({
-    account, character, placement, night: dealt, at: Date.now(),
+    account, character,
+    placement: projectPlacementToRouteSpace(placement, Map),
+    night: dealt, at: Date.now(),
   });
   tonight.digReports.push(report);
   game.lastNight = report;

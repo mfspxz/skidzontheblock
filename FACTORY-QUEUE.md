@@ -1934,6 +1934,20 @@ U-002 lands and the tree is worth mirroring.
     door wiring is unblocked — Lane C W20 Unit 3
     carries it; Lane A's next flip sheets
     FEDERATION_DIALS + DIALOGUE_UI_DIALS together.
+  - PRESS KIT FINAL NUMBERS DONE 2026-11-23
+    (Lane A W20): FACT-SHEET refreshed to measured
+    truth — client 27,379 lines, backend 9,570;
+    80 zones / 711 of 895 places; gate standing
+    72/74 with both reds named (transit flake;
+    dial_sheet lagging the two new registries);
+    an "In fix now" line names S4's two defects.
+    Bundle v5 skipped on its condition (S4 not yet
+    landed) — it stays a clean standalone dispatch
+    behind S4's 10/10.
+  - Wave 21 Lane A DISPATCHED: DIALS6 — sheet
+    DIALOGUE_UI_DIALS (Addendum v7) + conditional
+    full-closure flip behind Lane C's federation
+    door wiring.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

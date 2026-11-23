@@ -2,6 +2,7 @@ import { Map } from './map.js';
 import { Player } from './player.js';
 import { AudioSFX } from './audio.js';
 import { zoneAt, zoneById, deriveStandingStatus } from './v1-corners.js';
+import { ITEMS, blanketPriceFor } from './v1-economy.js';
 
 const DATA_URL = new URL('../data/merch-block.json', import.meta.url);
 const INTERACT_RANGE = 72;
@@ -34,6 +35,63 @@ export const MERCH_ZONE_DIALS = {
 
 let zoneDials = { ...MERCH_ZONE_DIALS };
 let zoneFeed = null;
+
+// --- sealed sales book (U-036) ------------------------------------
+// The merch book and the v1-economy history were parallel books
+// with no seals and no cross-check. The economy history is now
+// hash-sealed (v1-economy.js, U-036); the sales book seals the
+// same way — the estate's FNV-1a chain over a canonical
+// rendering (local copy, the swap-together idiom) — and every
+// entry carries its signed cashDelta, so the two books cross-
+// foot against the one pool they both settle: disjoint by
+// settlement path (stall trades seal here, Economy-API trades
+// seal there), jointly complete, each entry tamper-evident.
+// The book keeps a bounded window (MAX_SALES_RECORDS); when the
+// window slides, the dropped entry's seal becomes the window's
+// base anchor, so the retained entries still verify against a
+// named head instead of a forgotten one.
+const SALES_GENESIS = 'GENESIS';
+let salesBaseSeal = SALES_GENESIS;
+let salesHeadSeal = SALES_GENESIS;
+
+function canonicalValue(value) {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(canonicalValue).join(',')}]`;
+  const keys = Object.keys(value).sort();
+  return `{${keys.map(key => `${JSON.stringify(key)}:${canonicalValue(value[key])}`).join(',')}}`;
+}
+
+function sealText(text) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i += 1) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
+}
+
+function salesEntryCore(entry) {
+  return {
+    id: entry.id,
+    type: entry.type,
+    stallId: entry.stallId,
+    itemId: entry.itemId,
+    unitPrice: entry.unitPrice,
+    cashDelta: entry.cashDelta,
+    at: entry.at,
+  };
+}
+
+function verifySalesBook(entries = sales, baseSeal = salesBaseSeal) {
+  let prev = baseSeal;
+  for (const entry of entries) {
+    if (typeof entry.seal !== 'string' || sealText(`${prev}:${canonicalValue(salesEntryCore(entry))}`) !== entry.seal) {
+      return { ok: false, code: 'seal-mismatch', failId: entry.id, baseSeal };
+    }
+    prev = entry.seal;
+  }
+  return { ok: true, checked: entries.length, baseSeal, head: prev };
+}
 
 let context = null;
 let source = null;
@@ -89,10 +147,40 @@ function validateItem(stallId, item) {
   }
 }
 
+// The U-036 registry is the data home for commerce terms:
+// every itemId the block trades — stall inventory and vendor
+// lines alike — must carry exactly one registry line, and a
+// line's catalog claim is data the economy test verifies
+// against the real catalog. Inconsistent data fails loud at
+// install, like invalid inventory does.
+function validateRegistry(data) {
+  const registry = data.registry;
+  if (!registry || !Array.isArray(registry.lines)) {
+    throw new Error('Merch data has no registry (U-036)');
+  }
+  const seen = new Set();
+  for (const line of registry.lines) {
+    if (!line.itemId || seen.has(line.itemId) || !['catalog', 'registry-only'].includes(line.resolvesTo)) {
+      throw new Error(`Invalid or duplicate registry line: ${line.itemId || '(unnamed)'}`);
+    }
+    seen.add(line.itemId);
+  }
+  for (const stall of data.stalls) {
+    for (const item of stall.inventory) {
+      if (!seen.has(item.itemId)) throw new Error(`No registry line for stall item: ${item.itemId}`);
+    }
+  }
+  for (const cycle of data.vendorCycles || []) {
+    if (!seen.has(cycle.merch)) throw new Error(`No registry line for vendor merch: ${cycle.merch}`);
+  }
+  return registry;
+}
+
 function install(data) {
   if (!data || data.schemaVersion !== 1 || !Array.isArray(data.stalls) || data.stalls.length === 0) {
     throw new Error('Unsupported merch-block data');
   }
+  validateRegistry(data);
   source = data;
   const ids = new Set();
   stalls = data.stalls.map(spec => {
@@ -121,6 +209,8 @@ function install(data) {
     };
   });
   sales = [];
+  salesBaseSeal = SALES_GENESIS;
+  salesHeadSeal = SALES_GENESIS;
   loadError = null;
   return true;
 }
@@ -264,6 +354,35 @@ function withZone(res, fx) {
   return res;
 }
 
+// The U-038 zone check for registry goods: what a catalog good
+// costs standing in a zone. The blanket terms ride in the
+// registry (merch-block.json): on merch-blanket ground — the
+// corners record's merch-blanket zones, the package's
+// 'merch_blanket' flag — the benchmark good prices under the
+// blanket discount ($12 Black Market → $9); anywhere else,
+// including open street (zoneId null — Pender's east side), it
+// prices at catalog. The arithmetic is v1-economy's one
+// pricing core (blanketPriceFor), shared with the dealer ask
+// in npc.js. Presence pricing (U-029b) governs stall trades;
+// this surface prices the registry good by ground alone.
+function zoneGoodPrice(itemId, zoneId = null) {
+  const item = ITEMS[itemId];
+  if (!item) return null;
+  const zone = zoneId ? zoneById(zoneId) : null;
+  const terms = source?.registry?.blanketTerms || null;
+  const priced = blanketPriceFor(item, terms, zone ? zone.kind : null);
+  if (!priced) return null;
+  return {
+    itemId,
+    zoneId: zone ? zone.id : null,
+    kind: zone ? zone.kind : null,
+    catalog: item.buyPrice,
+    price: priced.price,
+    blanket: priced.blanket,
+    discount: priced.discount,
+  };
+}
+
 function setZoneStatusFeed(feed) {
   zoneFeed = feed || null;
   return zoneFeed;
@@ -296,10 +415,19 @@ function record(type, stall, item, amount) {
     stallId: stall.id,
     itemId: item.itemId,
     unitPrice: amount,
+    // The player-side cash movement, signed: a stall 'sale' is
+    // the player paying out, a 'buyback' is the player paid.
+    cashDelta: type === 'sale' ? -amount : amount,
     at: elapsed,
   };
+  entry.seal = sealText(`${salesHeadSeal}:${canonicalValue(salesEntryCore(entry))}`);
+  salesHeadSeal = entry.seal;
   sales.push(entry);
-  if (sales.length > MAX_SALES_RECORDS) sales.shift();
+  if (sales.length > MAX_SALES_RECORDS) {
+    // The window slides: the dropped entry's seal anchors the
+    // retained window (see the sealed-book note above).
+    salesBaseSeal = sales.shift().seal;
+  }
   return entry;
 }
 
@@ -453,6 +581,15 @@ function getDebug() {
     zoneDials: { ...zoneDials },
     zoneEffects: target => zoneEffects(resolveStall(target)),
     statusFor: target => statusForStall(resolveStall(target)),
+    registry: source?.registry || null,
+    salesBook: () => ({
+      baseSeal: salesBaseSeal,
+      head: salesHeadSeal,
+      entries: JSON.parse(JSON.stringify(sales)),
+      verify: verifySalesBook(),
+    }),
+    verifySalesBook,
+    zoneGoodPrice,
   };
 }
 
@@ -472,4 +609,7 @@ export const Merch = {
   setZoneStatusFeed,
   setZoneDials,
   getZoneDials: () => ({ ...zoneDials }),
+  zoneGoodPrice,
+  verifySalesBook,
+  registry: () => source?.registry || null,
 };

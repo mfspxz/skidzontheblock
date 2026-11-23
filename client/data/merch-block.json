@@ -155,6 +155,35 @@
       ]
     }
   ],
+  "registry": {
+    "source": "U-036 merch registry: the data home for the block's commerce terms. Every itemId traded on the block — stall inventory, vendor lines, the package's named economy goods — carries exactly one line here. A line either resolves to the v1-economy.js catalog (resolvesTo 'catalog': the good lives in the player's economy, priced by the catalog, sealed in the economy's history) or is named 'registry-only' (a stall or vendor good the player economy does not carry; its trades seal in the merch book, and vendor stock stays in the vendor's own ledger per the U-034 ruling). Prices are data and state, never rolls (chance doctrine).",
+    "benchmarkGood": "black_market",
+    "blanketTerms": {
+      "goods": ["black_market"],
+      "zoneKinds": ["merch-blanket"],
+      "buyDiscount": 0.25,
+      "note": "The blanket discount (production package U-038): on merch-blanket ground (the corners record's merch-blanket zones — the package's 'merch_blanket' flag), the benchmark good prices at catalog x (1 - 0.25): Black Market $12 -> $9. Off blanket ground the same good prices at catalog. One pricing core (v1-economy.js blanketPriceFor) serves the merch zone check and the dealer ask in npc.js."
+    },
+    "streetTax": {
+      "byZone": { "merch_block_south": 0.1 },
+      "applied": false,
+      "appliedBy": "U-039",
+      "note": "Zone street-tax rates as DATA (production package U-036: the 10% rate stored in merch-block.json zone tax rates). U-036 stores the rate and applies NOTHING — every trade in this wave settles at its full price, tax-free, and the economy test proves the full amount moved. The tax application (accrual, trucks, confiscation) is U-039's unit, against systems/trust.js."
+    },
+    "lines": [
+      { "itemId": "blanket", "resolvesTo": "registry-only", "label": "blankets", "note": "Stall good (Mira, Eileen, Rita, Uncle Len). Not a player-catalog item; stall trades seal in the merch book." },
+      { "itemId": "wool_socks", "resolvesTo": "registry-only", "label": "wool socks", "note": "Stall good. Registry-only, as above." },
+      { "itemId": "cardboard", "resolvesTo": "registry-only", "label": "cardboard", "note": "Stall good (Roland, Breeki, Marty). Registry-only, as above." },
+      { "itemId": "bag", "resolvesTo": "registry-only", "label": "bags", "note": "Stall good (Jo, Devon, Uncle Len). Registry-only, as above." },
+      { "itemId": "soup", "resolvesTo": "catalog", "label": "emergency soup", "note": "Catalog item (v1-economy.js 'soup'). Stall prices are stall data and may differ from the catalog's; the item is one item in both books." },
+      { "itemId": "phone", "resolvesTo": "catalog", "label": "fictional used phone", "note": "Catalog item ('phone'). As above." },
+      { "itemId": "collectible", "resolvesTo": "catalog", "label": "municipal bottle cap", "note": "Catalog item ('collectible'). As above." },
+      { "itemId": "ditch_share", "resolvesTo": "catalog", "label": "ditch share", "note": "Catalog item ('ditch_share'). As above." },
+      { "itemId": "green_label", "resolvesTo": "catalog", "label": "Green Label", "note": "The package's named economy good (U-036 test): a $5 bag bought from a vendor, resold to a dealer at $7 — catalog buyPrice 5 / sellPrice 7 in v1-economy.js, hash-sealed in the economy's history." },
+      { "itemId": "black_market", "resolvesTo": "catalog", "label": "Black Market", "note": "The registry's benchmark good: catalog buyPrice $12 (the U-037 fixed price), priced at $9 on merch-blanket ground under blanketTerms. Catalog sellPrice $8 is the standing dealer buyback under the $12 ask." },
+      { "itemId": "syringes", "resolvesTo": "registry-only", "label": "syringes", "note": "Tina's vendor line (U-034). NOT admitted to the player catalog (coordinator ruling (c)): her stock is tracked in her vendor ledger, in the economy's history shape, and Economy.addItem('syringes') keeps refusing 'unknown-item'." }
+    ]
+  },
   "vendorCycles": [
     {
       "identityId": "tina_2010",

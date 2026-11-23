@@ -7,6 +7,8 @@ const ITEM_LIST = [
   { id: 'collectible', name: 'Municipal Bottle Cap', description: 'A rare municipal artifact of entirely invented value.', category: 'collectible', buyPrice: 9, sellPrice: 5, maxStack: 99 },
   { id: 'spray_can', name: 'Spray Can', description: 'A fictional art supply for the game’s canvas, with no real-world instructions.', category: 'art', buyPrice: 8, sellPrice: 4, maxStack: 99 },
   { id: 'coffee', name: 'Rainy-Day Coffee', description: 'A fictional warm drink with no simulated health claims.', category: 'consumable', buyPrice: 4, sellPrice: 2, maxStack: 99 },
+  { id: 'green_label', name: 'Green Label', description: 'A fictional sealed bag of the block’s benchmark product — bought at $5 from a vendor, resold at $7 to a dealer (production package U-036). Entirely invented merchandise.', category: 'handoff', buyPrice: 5, sellPrice: 7, maxStack: 99 },
+  { id: 'black_market', name: 'Black Market', description: 'A fictional bundle traded under that name on the blanket; the $12 ask everyone on the block quotes (production package U-037/U-038).', category: 'resale', buyPrice: 12, sellPrice: 8, maxStack: 99 },
 ];
 
 const UPGRADE_LIST = [
@@ -34,6 +36,90 @@ let clock = () => Date.now();
 let state = createState();
 let history = [];
 let nextTransactionId = 1;
+
+// --- hash-sealed history (U-036) -----------------------------------
+// The package's economy test names the ledger "(hash-sealed in
+// v1-economy.js)"; until this unit the history carried no seal.
+// Every entry now carries `seal`: the estate's FNV-1a 32-bit
+// chain (the replay.js / credits.js pattern — local copy, the
+// established swap-together idiom) over the previous seal and a
+// canonical (sorted-key) rendering of the entry's core fields.
+// Tampering with any recorded field breaks every seal from that
+// entry on; verifyHistory() walks the chain and names the first
+// entry that fails. Entries written before this unit carry no
+// seal — verification reports them as unsealed, never passes
+// them silently.
+export const HISTORY_GENESIS = 'GENESIS';
+let lastSeal = HISTORY_GENESIS;
+
+function canonical(value) {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  const keys = Object.keys(value).sort();
+  return `{${keys.map(key => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`;
+}
+
+function sealText(text) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i += 1) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
+}
+
+function entryCore(entry) {
+  return {
+    id: entry.id,
+    at: entry.at,
+    reason: entry.reason,
+    source: entry.source,
+    cashDelta: entry.cashDelta,
+    itemChanges: entry.itemChanges,
+    upgradeChanges: entry.upgradeChanges,
+    cashBefore: entry.cashBefore,
+    cashAfter: entry.cashAfter,
+    inventoryBefore: entry.inventoryBefore,
+    inventoryAfter: entry.inventoryAfter,
+    upgradesBefore: entry.upgradesBefore,
+    upgradesAfter: entry.upgradesAfter,
+  };
+}
+
+function sealEntry(prevSeal, entry) {
+  return sealText(`${prevSeal}:${canonical(entryCore(entry))}`);
+}
+
+function verifyHistory(entries = history) {
+  let prev = HISTORY_GENESIS;
+  for (const entry of entries) {
+    if (typeof entry.seal !== 'string') {
+      return { ok: false, code: 'unsealed-entry', failId: entry.id, checked: entries.indexOf(entry) };
+    }
+    if (sealEntry(prev, entry) !== entry.seal) {
+      return { ok: false, code: 'seal-mismatch', failId: entry.id, checked: entries.indexOf(entry) };
+    }
+    prev = entry.seal;
+  }
+  return { ok: true, checked: entries.length, head: prev };
+}
+
+// The one zone-terms pricing core (U-036/U-038): a good's price
+// under a registry terms record (merch-block.json registry).
+// Pure price arithmetic over data — the catalog owns prices, so
+// the core lives here; v1-merch.js's zone check and npc.js's
+// dealer ask both call it, so the blanket price can never drift
+// between the stall and the street. Prices are data and state,
+// never rolls (chance doctrine).
+export function blanketPriceFor(item, terms, zoneKind) {
+  if (!item || item.buyPrice === null || item.buyPrice === undefined) return null;
+  const base = { price: item.buyPrice, blanket: false, discount: 0 };
+  if (!terms || !(terms.goods || []).includes(item.id)) return base;
+  if (!(terms.zoneKinds || []).includes(zoneKind)) return base;
+  const discount = Number.isFinite(terms.buyDiscount) ? terms.buyDiscount : 0;
+  if (discount <= 0) return base;
+  return { price: Math.max(0, Math.round(item.buyPrice * (1 - discount))), blanket: true, discount };
+}
 
 function createState() {
   return {
@@ -198,6 +284,7 @@ function init(target = null, options = {}) {
   clock = typeof options.now === 'function' ? options.now : () => Date.now();
   history = [];
   nextTransactionId = 1;
+  lastSeal = HISTORY_GENESIS;
   return Economy;
 }
 
@@ -211,6 +298,7 @@ function reset(target = null) {
   state.cash = fresh.cash;
   history = [];
   nextTransactionId = 1;
+  lastSeal = HISTORY_GENESIS;
   return Economy;
 }
 
@@ -240,6 +328,8 @@ function transact(transaction = {}) {
     upgradesBefore: before.upgrades,
     upgradesAfter: { ...plan.upgradesAfter },
   };
+  entry.seal = sealEntry(lastSeal, entry);
+  lastSeal = entry.seal;
 
   state.cash = plan.cashAfter;
   Object.assign(state.inventory, plan.inventoryAfter);
@@ -332,12 +422,24 @@ function restore(saved) {
   }
   const restoredHistory = clone(saved.history);
   const inventory = { ...saved.inventory };
+  // A snapshot written before a catalog addition restores with
+  // the newer goods at zero rather than undefined (U-036 added
+  // green_label / black_market to the catalog).
+  for (const item of ITEM_CATALOG) {
+    if (inventory[item.id] === undefined) inventory[item.id] = 0;
+  }
   const upgrades = { ...saved.upgrades };
   state.cash = saved.cash;
   replaceContents(state.inventory, inventory);
   replaceContents(state.upgrades, upgrades);
   history = restoredHistory;
   nextTransactionId = saved.nextTransactionId;
+  // The seal chain resumes from the restored head (GENESIS when
+  // the restored book is empty); verifyHistory() judges the
+  // restored entries themselves.
+  lastSeal = restoredHistory.length && typeof restoredHistory[restoredHistory.length - 1].seal === 'string'
+    ? restoredHistory[restoredHistory.length - 1].seal
+    : HISTORY_GENESIS;
   return { ok: true, snapshot: snapshot() };
 }
 
@@ -358,6 +460,7 @@ export const Economy = {
   grantItem: addItem,
   removeItem,
   getHistory,
+  verifyHistory: (entries) => verifyHistory(entries === undefined ? history : entries),
   getItem: itemId => ITEMS[itemId] || null,
   getUpgrade: upgradeId => UPGRADES[upgradeId] || null,
   getUpgradeLevel: upgradeId => state.upgrades[upgradeId] || 0,

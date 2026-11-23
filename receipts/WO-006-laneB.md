@@ -128,3 +128,15 @@ CLI binary is not present on this VM (PATH, ~/workspace/bin,
 ~/workspace/proof-ledger holds docs only, no built binary).
 Sign this receipt and the unit files the moment the tool is
 restored: `pl wsign op=sign file=receipts/WO-006-laneB.md`.
+
+## Signing status — CORRECTED 2026-11-23
+
+The BLOCKED note above was wrong. The `pl` binary exists at
+~/workspace/proof-ledger/pl (and rs/target/release/pl); it is
+simply not on PATH, and the first filesystem search was still
+running when the note was written. Signing is DONE: this
+receipt, the WO-005 receipt, dials.js, governor.js,
+character.js, trust.js, factions.js, and both acceptance
+tests are signed (key_id d452a6b7bdefd1ac, manifest
+~/workspace/proof-ledger/signatures/manifest.jsonl) and
+verify OK with `pl wsign op=verify`.

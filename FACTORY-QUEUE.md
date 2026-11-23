@@ -1531,6 +1531,32 @@ U-002 lands and the tree is worth mirroring.
     entitlement effect — the Gastown SKU learns to
     open its gate) → WO-301 (Phase 3 opener, zone
     netcode per the plan).
+  - MAP RENDER DONE 2026-11-23 (Lane A) — the
+    three-wave perf finding is CLOSED. Measured
+    first: one frame at Main & Hastings emitted
+    5,622 canvas ops, 92% of them road centre-
+    dashes — drawRoad had NO viewport culling
+    (dashes drawn across the full world width and
+    height; 81% of the cost persisted at a 1×1
+    view). The cut: per-op culling on a dialled
+    margin + alley bounds precomputed once; the
+    cached static layer was considered and NOT
+    taken (reasoning receipted; stays the named
+    next cut). PIXEL-IDENTICAL proven against a
+    golden fixture captured from the pre-change
+    draw (18/18): Main & Hastings 5,622 → 396 ops.
+    Perf v4: map.draw best 1.609 → 0.109 ms (~15×),
+    share 87–99% → 12–27%; whole frame best
+    1.820 → 0.739 ms. Coordinator-verified.
+    Commits 6891fc6 + c080c5f. Dial census now 34
+    registries; the credits-door gap is 13 keys
+    (mapRender + store proposed — Lane C's fix).
+  - Lane A Wave 16 DISPATCHED: play-state perf
+    baseline, COMPOSED headlessly from the real
+    modules (the integration pass's before-number,
+    exclusions named) + press-kit technical-claims
+    refresh only (gameplay claims untouched — the
+    loop is still unwired).
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

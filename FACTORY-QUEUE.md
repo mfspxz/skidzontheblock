@@ -1164,3 +1164,49 @@ U-002 lands and the tree is worth mirroring.
     credits-door gaps are findings for Lane C) →
     WO-004 wiring test determinism (the twice-seen
     load flake, mechanism named).
+  - ZONE FRAME RECONCILIATION DONE 2026-11-23
+    (Lane C) — FIXED AT THE SOURCE: build-corners now
+    compiles the six zones from measured playable
+    anchors (data/playable-anchors.json +
+    tools/measure-playable-frame.mjs; the old record
+    first reproduced byte-identically as baseline).
+    Playable Main×Hastings is (6983,2663), not
+    (7180,2811). Build-time assertions: Carnegie
+    inside carnegie_sw, the intersection in NO zone,
+    all five blanket stalls inside merch_block_south.
+    THE BLANKET ROW NOW TRADES UNDER ZONE RULES, and
+    U-027 presences are re-proven on real geography
+    (player standing on the actual bench band / the
+    actual Native Block). Suites: corners 45/45,
+    merch_zones 48/48, zone_status 61/61, zone_ui
+    27/27; npc_spawn/encounters/routines passed
+    UNEDITED (they derive from the polys). Commit
+    4a05176. Honest wrinkles (receipt): the compiled
+    alley edge never contained the row in EITHER
+    frame (the south zone's east edge now derives
+    from merch-block.json's own maximumAlong); no
+    pharmacy stands inside nw_corner in the playable
+    frame (Owl Drugs is on Main's east sidewalk; the
+    zone rules text is the principal's verbatim and
+    unchanged). §THE TWO MAPS' caution is RESOLVED.
+  - OPEN ITEM (world data): the playable BUILDING
+    layer is a third misalignment — it crosses street
+    lines (stalls 01/02 stand inside building
+    polygons). Zones anchor on the street grid +
+    snapped places; the building layer itself
+    (map.js / generated geometry) needs its own
+    alignment audit — unscheduled, named here.
+  - U-034 VENDOR ROUTINES DONE 2026-11-23 (Lane C) —
+    Tina (tina_2010, syringes) runs the 15-minute
+    selling → restocking → idle circuit through the
+    U-031 machinery (not a fork); her stock is a dealt
+    ledger, conservation asserted across the day.
+    tools/vendor_cycles_test 47/47. Commit e4de72b.
+    ECONOMY GAP RULING (coordinator): option (c) —
+    the vendor ledger in Economy history shape IS the
+    record for now; per-source stock accounts are
+    Phase 2 economy deepening; admitting 'syringes'
+    to ITEM_CATALOG is the principal's design call.
+  - Lane C Wave 11 DISPATCHED: U-035 weather +
+    routine overrides → U-033 uni kids + bar crowds
+    (+ the v1-corners header line fix).

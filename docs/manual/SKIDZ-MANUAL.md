@@ -472,6 +472,17 @@ drafted no section are named in GAPS at the end. Census: 30
 committed receipts — 21 with their own section below, 2 covered
 by an explicit pointer to another unit's section, 7 in GAPS.*
 
+*Consolidation v1.1 (Lane D, Wave 4, 2026-11-23): the six
+receipts that sat in GAPS at v1 — CHANCE-FIX, CREDITS-REPOST,
+WO-004-wiring, WO-011-harness, WO-011-readiness, WO-X05 —
+now have sections (§SLEEP-CHANCE, the §CREDITS addendum, the
+§WEATHER + CLOCK addendum, §FULL-LIFE, §SAVES, §PERFORMANCE),
+written as marked consolidation drafts from their receipts
+and the module sources; where a receipt is silent on
+something a section needs, the section says so. GAPS now
+names only what is still owed, including the receipts
+committed after the v1 census.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -479,20 +490,24 @@ Contents of Part V:
 3. §JOBS (WO-007, with the TIP-FIX addendum)
 4. §THE DEPOT (U-016)
 5. §SLEEP (WO-009)
-6. §HAUNTING (WO-010, covering U-014)
-7. §SURVIVAL (WO-008)
-8. §WEATHER + CLOCK (WO-004)
-9. §OFFLINE WEATHER (U-018)
-10. §TRANSIT (U-010 + U-010 integration)
-11. §THE EXCHANGE (U-015)
-12. §THE BUFF (U-013)
-13. §DAWN SETTLEMENT (U-011)
-14. §THE BOOKS (U-012)
-15. §CREDITS (U-017)
-16. §TELEMETRY (WO-X02)
-17. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
-18. §DIALS (WO-X01)
-19. GAPS
+6. §SLEEP-CHANCE (CHANCE-FIX, consolidation draft)
+7. §HAUNTING (WO-010, covering U-014)
+8. §SAVES (WO-011-readiness, consolidation draft)
+9. §SURVIVAL (WO-008)
+10. §WEATHER + CLOCK (WO-004, with the WO-004-wiring addendum)
+11. §OFFLINE WEATHER (U-018)
+12. §TRANSIT (U-010 + U-010 integration)
+13. §THE EXCHANGE (U-015)
+14. §THE BUFF (U-013)
+15. §DAWN SETTLEMENT (U-011)
+16. §THE BOOKS (U-012)
+17. §CREDITS (U-017, with the CREDITS-REPOST addendum)
+18. §TELEMETRY (WO-X02)
+19. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
+20. §DIALS (WO-X01)
+21. §FULL-LIFE (WO-011-harness, consolidation draft)
+22. §PERFORMANCE (WO-X05, consolidation draft)
+23. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -620,6 +635,78 @@ nights are now dealt input resolved by simulated detection
 which drafted no manual section of its own — see GAPS).
 The spot ladder and the stakes above stand as written.*
 
+## §SLEEP-CHANCE — the night is dealt, not rolled
+
+*Source: receipts/CHANCE-FIX-laneC.md (CHANCE-FIX, Lane C).
+Consolidation draft written by Lane D (Wave 4) from that
+receipt and docs/CHANCE-DOCTRINE.md; the receipt drafted no
+section of its own.*
+
+**How.** Before you pick a spot, the night is dealt from
+seeded bags and the whole deal is returned as scoutable
+street knowledge: the weather (one card from a 7-card bag —
+clear ×3, rain ×2, wind ×1, storm ×1), the digger roster
+(3 draws from a 5-card bag — one card per digger plus 2
+'empty street' blanks, without replacement), one route card
+per route, one window-trim card per digger, and the sweep
+(one card from a 4-card bag; if dealt, a route and an hour
+between 1 and 5). The night then resolves in 10-minute
+ticks. Diggers walk their routes at their speeds, only
+inside their dealt windows. Reaching you is not a roll: a
+spot is physical properties — concealment / light / noise /
+barrier minutes (street .05/.90/.70/0, doorway .30/.70/.60/3,
+squat .55/.40/.50/8, shelter .70/.50/.40/20, couch
+.80/.30/.35/35, lockup .85/.25/.30/45) — and a digger at
+your spot first pays the barrier minutes out of their nerve
+budget (Shovel 120, Marla 45, Kid Gloves 10). If the budget
+runs out first, they give up and walk on: Kid Gloves spends
+exactly his 10 minutes against a shelter bed's 20-minute
+barrier and never digs it — 0 Kid Gloves digs on shelter
+across 200 dealt nights. Only then does detection
+accumulate — rate × the digger's perception (Shovel 1.3,
+Marla 1.15, Kid Gloves 0.85) × your spot's composed
+visibility × the weather's multipliers — and visibility is
+a true number the game exports, not a hidden percentage.
+The sweep works its dealt route and hour and can move a
+street or doorway sleeper on, cash untouched, with the
+route, hour and exposure named. Every dig in the report
+names its cause: digger, route, hour, exposure. Measured
+across 100 dealt nights, average cash loss runs street
+51.2% (dug 88 of 100) > shelter 28.9% (58) > couch 7.2%
+(16) > lockup 4.1% (9) — the rough spot loses about 12×
+the best, from physics alone; the locker was deep-equal
+after every one of 400 nights and rep was never touched.
+The dawn crew is dealt the same way: 3 draws from a 5-card
+bag (the crew plus one 'short-handed' blank). Mik paints
+his secret piece if and only if he is rostered — the roll
+is never consulted — on the best piece on his route, and
+Doreen's foreman notes arrive only when Doreen is rostered.
+Across 60 dealt dawns Mik was on 41, off 19. The only
+randomness left in a night is the dig's fraction itself
+(10–90% of cash on hand, §SLEEP), and even that stream is
+seeded from the night's seed by default: same dealt night,
+same spot, byte-identical report. Deleted outright:
+digChanceByTier, prowlChancePerHour, hazardChancePerHour,
+sweepFindBonus, the diggers' findBonus, HAZARD_EVENTS, and
+buff's secretPaintChance.
+
+**Why.** The deleted dials were output randomness: a number
+in a table deciding an outcome after you had already
+committed, invisible, unpriceable, unplayable-against — a
+slot machine wearing a simulation's clothes. The doctrine
+moves chance to the input side: the deal happens before you
+commit, resolution is earned by simulation, numbers shown
+are true numbers, and every loss is traceable — an
+unexplained loss at good odds reads as the game cheating,
+and the fix is a cause you can see, not a fudged number.
+
+**ELI25.** The night is a hand of cards dealt face-up:
+who's out, where they walk, when, and what the sky is doing.
+Your bed is physics, not a percentage — a shelter door
+costs a digger twenty minutes he may not have. Lose your
+cash and the report names exactly who took it, where, and
+when. Nobody rolled anything.
+
 ## §HAUNTING
 
 *Source: receipts/WO-010-laneC.md (WO-010, Lane C).*
@@ -640,6 +727,63 @@ forever.
 receipts/U-014-laneC.md) drafted no separate section; its
 receipt states this section covers the cinema: "the block
 remembers what the block watches."*
+
+## §SAVES — your save carries a version stamp
+
+*Source: receipts/WO-011-readiness-laneB.md (WO-011-readiness,
+Lane B). Consolidation draft written by Lane D (Wave 4) from
+that receipt; the receipt drafted no section of its own. The
+receipt carries two halves — the save hygiene and the WO-011
+offline audit — and both are here.*
+
+**How.** Every save is now stamped: systems/save.js wraps
+the game's storage adapter and writes an envelope —
+{ saveVersion: 1, savedAt, data }. An old unversioned save
+(a legacy version-0) loads by being wrapped: the payload
+becomes `data` unchanged and the stamped envelope is written
+back, so the next load is clean. A save that is corrupt, from
+a future version, or missing a migration step is refused —
+the loader returns null — never guessed at. The acceptance
+test ran the game's real account key ('skidz.account.v1')
+with the locker populated: the payload came through
+deep-equal, locker included, 9/9. The same receipt audited
+every network dependency in client/js: exactly two external
+URLs exist — Open-Meteo (weather.js) and the TransLink
+repeater (transit.js) — and both degrade to labelled
+fallbacks (OFFLINE MODEL; SIMULATED TRANSIT). The
+same-origin data files degrade labelled too: merch-block and
+SRO data empty out with the player notified, and the RAG
+falls back to its bundled issue. Media is bundle-relative;
+a missing audio or image file is a silent no-op — stated
+plainly in the receipt: its absence is not surfaced to the
+player, and it is not a data dependency. Replay storage is
+local (localStorage, memory fallback), not network. Audit
+verdict: no unlabelled network dependency anywhere in the
+client.
+
+**Why.** The WO-011 bundle freezes the save format at the
+Phase 0 exit, so the version stamp landed first: old saves
+migrate forward instead of breaking, and future format steps
+slot into the migration table without touching the loader.
+Refused-not-guessed means a save the game cannot read can
+never eat your locker. The audit exists because the exit
+gate is a full life played with networking disabled — every
+dependency had to prove its offline behaviour and its label
+before the bundle froze.
+
+**ELI25.** Your save wears a name tag with its version on
+it. Old saves get the tag without changing a single thing
+inside. A save too new or too broken is handed back unread —
+the game would rather say "I can't read this" than guess at
+your locker. And the whole client was searched for secret
+phone-home calls: there are exactly two, both labelled, both
+with an offline answer.
+
+*Consolidation note: the source receipt does not say what
+the player sees on screen when a save is refused — only
+that the loader returns null and never guesses. That
+surface is not specified in the receipt and is not invented
+here.*
 
 ## §SURVIVAL
 
@@ -665,6 +809,48 @@ is down the game says OFFLINE MODEL and runs a fixed rain
 prior — it never invents a forecast. Rain and cold are
 survival pressures, exposed as numbers to the survival
 model; every threshold is an operator dial.
+
+### §WEATHER + CLOCK addendum — one sky, one clock (WO-004-wiring)
+
+*Addendum source: receipts/WO-004-wiring-laneB.md
+(WO-004-wiring, Lane B). Consolidation draft written by
+Lane D (Wave 4) from that receipt; the receipt drafted no
+section of its own.*
+
+**How.** The entities module no longer keeps its own
+weather. Its inline weather object, its private Open-Meteo
+fetch and its own 'LIVE OPEN-METEO' label are deleted; in
+their place is one weather.js client, and the HUD's weather
+view is refreshed from that client on every update — the
+mode string ('LIVE' / 'OFFLINE MODEL'), temperature and wind
+read straight from survivalEffects(), with the full effects
+object riding along for the survival model. The rain figure
+keeps its 0..1 traffic normalization (live mm/5 clamped to
+[0.08, 1]; offline, the client's offlineRain prior) — still
+a deterministic function of the fetched weather, now
+computed off the shared client instead of a private fetch.
+The clock changed the same way: the local time derivation
+is deleted and the HUD clock is vancouverNow()'s text,
+verbatim, with hourFloat driving the game hour and the rush
+logic. The baseline rush windows (07:00–09:30, 15:00–18:30)
+are preserved and fed by hourFloat; weather.js's own rush
+flag is not used here. weather.js throttles itself by its
+refreshMs dial — the 10-minute floor — and the entities'
+debug surface exposes the client itself next to the view.
+The wiring test boots the real game with fetch forced to
+fail: the mode comes out 'OFFLINE MODEL', verbatim, 8/8.
+
+**Why.** Two fetches meant two skies that could disagree —
+the HUD, the traffic and the survival model each reading a
+different weather. One client means they cannot disagree,
+and the mode label you see is the client's own word for its
+state. The WO-011 readiness audit (§SAVES) records that this
+wiring removed the one duplicate external fetch the audit
+would otherwise have flagged.
+
+**ELI25.** There used to be two weather reports in the game
+and they could argue. Now there is one report, one clock,
+and everything on the block reads the same sky.
 
 ## §OFFLINE WEATHER
 
@@ -787,6 +973,52 @@ receipts/CHANCE-FIX-laneC.md — see GAPS). The dials-door
 claim itself stands: the door posts dials, whatever the
 dials currently govern.*
 
+### §CREDITS addendum — the wall, re-cut (CREDITS-REPOST)
+
+*Addendum source: receipts/CREDITS-REPOST-laneC.md
+(CREDITS-REPOST, Lane C). Consolidation draft written by
+Lane D (Wave 4) from that receipt; the receipt drafted no
+section of its own.*
+
+**How.** The wall has been re-cut against the proof-ledger
+manifest: all seven organelle panels now carry the latest
+signed sha256 for their file, each verified equal to the
+file on disk before cutting — stain 7dcdbf58…, sleep
+d5de5bcd…, buff a8406319…, transit e7d8afbf…, weather
+4c48250f…, jobs 2511b759…; replay's 1c35d06e… was already
+current and is unchanged. The dials door on the RAG office
+now aggregates ALL 19 exported client registries — the dial
+sheet's 13, the WO-X04 pair (a11y, input), and books, depot,
+dawn and npcExchange — up from the 5 it launched with; the
+systems dial sheet enters through a live getter, so a
+posting always carries the live sheet, resets included. The
+credits test is repaired where it had gone stale: its
+nested-dial fixture now turns sleep's
+spotPhysics.street.concealment — a live dial — instead of
+the deleted digChanceByTier, and its hash check derives
+from the wall entry itself, so future re-cuts do not stale
+it again. The suite stands at 41 checks, all pass; it had
+been crashing at the stale fixture before any wall check
+could complete. Two audit leftovers moved into dials with
+their arithmetic identical: stain's ghost alphas and flat
+ghost scale (STAIN_DIALS) and buff's drip jitter factors
+and minimum drip length (BUFF_DIALS).
+
+**Why.** This section claims the wall is the receipt: if a
+hash on the wall ever stops matching the ledger, the wall
+is lying and the test suite will say so. Files changed
+after the wall was sealed — the chance fix, the tip fix,
+the dial fixes — so the wall had stopped telling the truth
+and the suite was red. The repost restores the property the
+claim depends on, and the door now posts every dial the
+game actually has, not five registries' worth.
+
+**ELI25.** The alley wall lists the game's parts with
+their fingerprints. The parts changed, so the fingerprints
+were re-taken and re-posted — check one today and it
+matches. The dial board beside it now shows all nineteen
+sets of dials, not five.
+
 ## §TELEMETRY
 
 *Source: receipts/WO-X02-laneB.md (WO-X02, Lane B).*
@@ -832,36 +1064,132 @@ top). Fold into docs/manual/SKIDZ-MANUAL.md at integration.
 the dial chapter itself lives at docs/DIAL-SHEET.md and is
 not duplicated here, so the sheet stays the single source.*
 
+## §FULL-LIFE — one whole life, proven end to end
+
+*Source: receipts/WO-011-harness-laneB.md (WO-011-harness,
+Lane B). Consolidation draft written by Lane D (Wave 4) from
+that receipt; the receipt drafted no section of its own.*
+
+**How.** tools/full_life_test.mjs plays one scripted life
+composed from the REAL modules — no module edited, the
+composition happens in the harness — birth → earn → climb →
+eat → the dealt night → collapse → death → the haunt →
+closure, 46 checks, all pass. Earn: two errands pay 238¢ +
+250¢, every governor transition proposed and accepted, and
+the facade cash equals the governor's cashHandled cent for
+cent (488). Climb: the promotion to T1 verifies from
+receipts alone (rep 30 ≥ 25, cashHandled 488 ≥ 250) and
+appears in the telemetry log, derived from its receipt.
+Body: a live storm reading (weatherCode 95, −12 °C) drives
+survival through survivalEffects() — wetRate 1, coldRate
+1.5 — and eating restores hunger as a named event. Night:
+seed 1 deals rain, and Kid Gloves digs on route-alleys at
+hour 0; the same dealt night re-run on the real character
+reproduces the dig exactly (digger, route, hour, fraction),
+and the lockup control at the same coordinates loses 0
+against the street's 203. Collapse: awake, unsheltered, in
+the storm at the 3 AM hazard peak — collapse at tick 40,
+damageByCause exposure 41.6 / exhaustion 1.6, death cause
+'collapse'. Death: the stain is written before the character
+clears, the locker is byte-identical across death, the
+archived life chain audits clean, and the new life opens at
+T0/0 with rep 30 persisting. Haunt: the new character walks
+the 113 px to the stain, and the sealed replay ends on the
+death frame at the exact fall position. Closure: telemetry,
+derived from receipts alone, accounts for every governor
+receipt issued across both lives — 5/5, seal for seal.
+
+**Why.** Each module had passed its own suite alone; the
+harness is the Phase 0 exit gate in code — proof the parts
+compose into a life, not just into a parts list. It did the
+other job too: it named five composition gaps exactly —
+there is no single character object; jobs.js and depot.js
+emit two different governor-transition shapes; tier truth is
+split between the governor's fold and plain fields; two rep
+ledgers (the governor's chain and stain's bare number)
+diverge at the first death; the governor has no
+archived-life count — plus one seam: no module owns a health
+pool. Those are written in the receipt for the coordinator's
+integration pass. At harness time they were named, not
+fixed; the harness bridges them explicitly and asserts
+around them rather than hiding them.
+
+**ELI25.** Somebody played a whole life using only the real
+parts of the game, no stand-ins: worked, got promoted, ate,
+slept, got dug, collapsed, died, and haunted — and every
+step left a receipt the next step could check. Where the
+parts didn't quite fit together, the test wrote down the
+exact gap instead of forcing it.
+
+## §PERFORMANCE — the frame has a budget
+
+*Source: receipts/WO-X05-laneA.md (WO-X05, Lane A).
+Consolidation draft written by Lane D (Wave 4) from that
+receipt; the receipt drafted no section of its own. The
+receipt's naming note stands: the dev plan's WO-X05 slot
+said "press kit"; this unit is the performance slice as
+briefed.*
+
+**How.** tools/perf_probe.mjs boots the real client through
+the boot-test harness and times whole frames through the
+real rAF loop, then times each system's update/draw directly
+against the budget table in its exported PERF_DIALS (frame
+budget 16.7 ms). Measured over two runs: whole frame 4.237 /
+3.878 ms — roughly a quarter of the frame budget; map.draw
+3.123 / 3.358 ms against its 6.00 ms budget; everything else
+at or under 0.277 ms. v1.update cannot be called directly,
+so it is reported as a labelled residual (whole frame minus
+the directly measured systems): 0.754 / 0.464 ms. Nothing
+was over budget, and no client files were changed — the
+probe is measurement only.
+
+**Why.** A ship decision needs measured cost against a
+budget written down in advance, not a vibe. The numbers name
+their own warning: map.draw is ~85–98% of the measured
+system cost — the only system within sight of its budget,
+and the obvious first target if a real-browser profile ever
+pushes the frame over. The receipt states its limits
+plainly: the headless canvas is a no-op stub, so these are
+JS-side costs with no raster or GPU time; whole-frame timing
+runs in boot/menu state; the probe ranks systems — it does
+not certify 60 fps in a real browser.
+
+**ELI25.** The game timed itself drawing a frame and
+compared every part against a budget written down in
+advance. The whole frame costs about a quarter of what it
+is allowed. One part — drawing the map — does almost all of
+that work, so if the game ever feels slow in a real browser,
+that is the first place anyone looks.
+
 ## GAPS
 
 Committed receipts whose units drafted no G4 manual section.
-Each is named here instead of being silently absent:
+Each is named here instead of being silently absent. (The
+six gaps named at v1 — CHANCE-FIX, CREDITS-REPOST,
+WO-004-wiring, WO-011-harness, WO-011-readiness, WO-X05 —
+closed in consolidation v1.1; their sections are in Part V
+above.)
 
-- **CHANCE-FIX** (receipts/CHANCE-FIX-laneC.md, Lane C) —
-  no manual section drafted. The unit deleted the flat
-  chance rolls from sleep and buff under
-  docs/CHANCE-DOCTRINE.md; its player-facing consequences
-  are carried by the consolidation notes on §SLEEP and
-  §CREDITS above, but no §CHANCE section exists.
-- **CREDITS-REPOST** (receipts/CREDITS-REPOST-laneC.md,
-  Lane C) — no manual section drafted; credits-wall data
-  maintenance for §CREDITS (U-017's section, above).
-- **WO-004-wiring** (receipts/WO-004-wiring-laneB.md,
-  Lane B) — no manual section drafted; a wiring unit, and
-  §WEATHER + CLOCK (WO-004, Lane A) stands for the system.
-- **WO-011-harness** (receipts/WO-011-harness-laneB.md,
-  Lane B) — no manual section drafted; the full-life
-  acceptance harness has no player-facing surface.
-- **WO-011-readiness** (receipts/WO-011-readiness-laneB.md,
-  Lane B) — no manual section drafted; offline audit + save
-  hygiene for the WO-011 exit gate.
 - **WO-X03** (receipts/WO-X03-laneD.md, Lane D) — no manual
   section by design, per its own receipt: a test harness
   has no player-facing surface; its documentation is the
   receipt and the header comment in the file.
-- **WO-X05** (receipts/WO-X05-laneA.md, Lane A) — no manual
-  section drafted; a frame-budget performance probe that
-  changed no client files.
+- **Committed after the v1 census** — the v1 census counted
+  30 receipts; the tree now holds more, and their fold-in is
+  the next consolidation pass, named here so this list stays
+  complete. U-026 (§CORNERS), U-027 (§ZONE STATUS) and U-028
+  (§WHO STANDS WHERE) drafted G4 sections in their receipts
+  (receipts/U-026-laneC.md, receipts/U-027-laneC.md,
+  receipts/U-028-laneC.md, Lane C) that are not yet
+  transcribed into Part V. GAP-FIXES
+  (receipts/GAP-FIXES-laneB.md, Lane B — the receipt v1
+  named as uncommitted; it has since landed), WO-101
+  (receipts/WO-101-laneB.md, Lane B), WO-011-bundle
+  (receipts/WO-011-bundle-laneA.md, Lane A) and
+  DIAL-SHEET-ADDENDUM (receipts/DIAL-SHEET-ADDENDUM-laneA.md,
+  Lane A) are committed with no G4 manual section found in
+  the receipt. MANUAL-V1's own note is embodied in Part V
+  itself.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -876,10 +1204,10 @@ Each is named here instead of being silently absent:
   preserves the drafts verbatim rather than rewriting them,
   so the re-cut into that shape is open editorial work,
   named here instead of silently done.
-- **Uncommitted receipts** — receipts/GAP-FIXES-laneB.md
-  exists in the working tree but is not committed; it is
-  outside this consolidation's committed-receipt census and
-  folds in when it lands.
+- **Uncommitted receipts** — none at v1.1. (At v1 this
+  entry named receipts/GAP-FIXES-laneB.md; it has since
+  been committed and is counted in the post-census entry
+  above.)
 
 ---
 

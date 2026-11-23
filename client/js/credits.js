@@ -61,6 +61,7 @@ import { NPC_SPAWN_DIALS, NPC_ROUTINE_DIALS, NPC_WEATHER_DIALS, BAR_CROWD_DIALS 
 import { ZONE_STATUS_DIALS } from './v1-corners.js';
 import { MAP_RENDER_DIALS } from './map.js';
 import { STORE_DIALS } from './systems/store-catalog.js';
+import { EPISODE_DIALS } from './systems/episodes.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -190,6 +191,14 @@ export const DIAL_REGISTRIES = {
   zoneStatus: ZONE_STATUS_DIALS,
   mapRender: MAP_RENDER_DIALS,
   store: STORE_DIALS,
+  // Wave 15 door follow-through: EPISODE_DIALS was named as
+  // the door's last gap registry in Wave 14 (its module was
+  // then Lane B's uncommitted WO-203 work); episodes.js has
+  // since committed (cc2b1b1), so the door wires it under
+  // the proposed key. ZONE_DIALS (systems/zone-net.js,
+  // WO-301) is still uncommitted Lane B work — named in
+  // receipts/DOOR2-laneC.md, not wired.
+  episodes: EPISODE_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   skytrain: SKYTRAIN_TUNING,

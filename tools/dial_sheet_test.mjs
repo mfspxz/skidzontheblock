@@ -144,7 +144,7 @@ for (const full of walk(jsRoot)) {
   if (names.length) treeByFile.set(path.relative(repoRoot, full), names);
 }
 const treeNames = [...treeByFile.values()].flat().sort();
-check('tree enumeration finds the 46 named registries', treeNames.length === 46, `${treeNames.length} found`);
+check('tree enumeration finds the 47 named registries', treeNames.length === 47, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -191,7 +191,7 @@ check("door carries the live 'systems' getter", 'systems' in DIAL_REGISTRIES);
 const doorValues = new Set(
   Object.entries(DIAL_REGISTRIES).filter(([k]) => k !== 'systems').map(([, v]) => v),
 );
-check('door has 46 static entries + systems', doorValues.size === 46, `${doorValues.size} static`);
+check('door has 47 static entries + systems', doorValues.size === 47, `${doorValues.size} static`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
 // The DOOR3+PARTY gap is CLOSED (Lane A Wave 19,
 // receipts/DIALS5-laneA.md): the 13 Addendum v2/v3

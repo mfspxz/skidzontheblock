@@ -786,6 +786,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "BOOKS_DIALS": {"maxLines":40},
   "BUFF_DIALS": {"buffsPerDawn":3,"dripEveryNthPoint":3,"dripJitterBase":0.7,"dripJitterSpan":0.6,"dripMaxPx":42,"dripMinPx":2,"dripPxPerMm":1.2,"grievanceThreshold":3,"longevityRepCap":10,"longevityRepPerHour":0.25,"rosterBlankCards":1,"rosterDraws":3},
   "BUS_TUNING": {"articulatedInset":5,"busHeight":24,"hitCooldown":1.25,"hitDamage":24,"labelSize":13,"laneGap":4,"nightEndHour":5,"nightStartHour":1,"offscreenMargin":160,"playerHalfHeight":8,"playerHalfWidth":6,"retrySeconds":1,"spawnGap":2,"spawnSeconds":{"hastings":{"max":10,"min":6},"main":{"max":20,"min":15},"pender":{"max":18,"min":12}},"verticalLabelSize":12,"wheelSize":5,"windowGap":5,"windowHeight":6,"windowInset":9,"windowWidth":12},
+  "CAR_TUNING": {"clipDamage":5,"hitCooldownS":2,"hitDamage":20,"playerHalfHeight":8,"playerHalfWidth":6},
   "COGNITION_DIALS": {"model":"skidz-local-deterministic-1","provider":"local-deterministic","timeoutMs":1500},
   "CONFIG": {"AGGRO":{"moneyThreshold":500},"DAY":{"lengthSec":300,"startHour":7},"ECONOMY":{"downPrice":30,"productCap":100,"rockPrice":40,"sidePrice":20,"startCash":40,"startProduct":10,"weedPrice":100},"PLAYER":{"battery":100,"health":100,"sanity":100,"sleep":100,"speed":180},"TILE":32,"TRUST":{"burnFaction":-30,"burnGlobal":-10,"cleanSale":2,"kingCash":5000,"kingRep":100},"WORLD":{"blocks":14,"streets":3}},
   "CREDITS_DIALS": {"creditsWalkMinutes":4,"dialRepostWindowMin":60,"walkMetersPerSec":1.389},
@@ -1289,7 +1290,11 @@ receipted in receipts/CLOSURE-WITNESS-laneG.md;
 Addendum v10 (S6b DIALS8: the four closure registries
 doored, snapshot re-captured over all 47 names,
 JOBS/SURVIVAL moves recorded, full closure re-asserted)
-is receipted in receipts/S6B-FIXES.md. G4
+is receipted in receipts/S6B-FIXES.md. Addendum v11
+(CAR_TUNING arrived doored by its creating unit — the
+spawn & traffic rulings: cars run you over — snapshot
+re-captured over all 48 names, tree 47 / door 47) is
+receipted in receipts/SPAWN-TRAFFIC.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at
 integration.*

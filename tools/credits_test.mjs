@@ -58,6 +58,7 @@ const { ZONE_DIALS } = await import('../client/js/systems/zone-net.js');
 const { PARTY_DIALS } = await import('../client/js/systems/party.js');
 const { FEDERATION_DIALS } = await import('../client/js/systems/federation.js');
 const { WITNESS_DIALS } = await import('../client/js/systems/witness.js');
+const { CAR_TUNING } = await import('../client/js/v1-entities.js');
 const { DEALING_DIALS } = await import('../client/js/systems/dealing.js');
 const { HEAT_DIALS } = await import('../client/js/systems/trust.js');
 const { LIGHTING_DIALS } = await import('../client/js/ui.js');
@@ -121,9 +122,13 @@ console.log('dials door');
   // four undoored registries, doored in credits.js with
   // identity assertions below (docs/DIAL-SHEET.md
   // Addendum v10).
+  // SUPERSEDED in place (Spawn & Traffic, 2026-11-23): the
+  // key list gains car — CAR_TUNING arrived doored by its
+  // creating unit (docs/DIAL-SHEET.md Addendum v11).
   ok(Object.keys(DIAL_REGISTRIES).sort().join(',')
-    === 'a11y,barCrowd,books,buff,bus,cognition,config,credits,dawn,day,dealing,depot,dialogueUi,encounters,episodes,federation,heat,input,jobs,lighting,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,press,quests,replay,skytrain,sleep,stain,stealth,store,survival,sync,systems,transit,walls,weather,witness,zoneNet,zoneStatus,zoneUi',
-    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation + Closure Lane G witness/stealth + S6b DIALS8 dealing/heat/lighting/quests — the door missing list is empty)');
+    === 'a11y,barCrowd,books,buff,bus,car,cognition,config,credits,dawn,day,dealing,depot,dialogueUi,encounters,episodes,federation,heat,input,jobs,lighting,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,press,quests,replay,skytrain,sleep,stain,stealth,store,survival,sync,systems,transit,walls,weather,witness,zoneNet,zoneStatus,zoneUi',
+    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation + Closure Lane G witness/stealth + S6b DIALS8 dealing/heat/lighting/quests + Spawn & Traffic car — the door missing list is empty)');
+  ok(DIAL_REGISTRIES.car === CAR_TUNING, "door key 'car' is the registry itself (Spawn & Traffic)");
   ok(DIAL_REGISTRIES.witness === WITNESS_DIALS, "door key 'witness' is the registry itself (Closure Lane G)");
   ok(DIAL_REGISTRIES.stealth === STEALTH_DIALS, "door key 'stealth' is the registry itself (Closure Lane G)");
   ok(DIAL_REGISTRIES.dealing === DEALING_DIALS, "door key 'dealing' is the registry itself (S6b DIALS8)");

@@ -27,6 +27,25 @@ const VEHICLE_TYPES = [
   ['pedicab', 8], ['amazon', 7], ['canada-post', 7], ['transport', 7],
   ['creepy-van', 6], ['spray-box', 7],
 ];
+// Car traffic's hit tuning (Zack's ruling, 2026-11-23: cars run
+// you over too). A moving vehicle whose body reaches the
+// player's body connects at hitDamage through the damage funnel
+// with the 'traffic' cause — the same machinery that names bus
+// deaths; the old centre-distance clip survives as the
+// near-miss tier at clipDamage.
+export const CAR_TUNING = {
+  hitDamage: 20,
+  clipDamage: 5,
+  hitCooldownS: 2, // per vehicle, shared by both tiers
+  playerHalfWidth: 6, // the bus hazard's body box (BUS_TUNING)
+  playerHalfHeight: 8,
+};
+// Drawn size is hit size: one table for drawTraffic and the
+// collision rect, so what you see is what runs you over.
+function vehicleSize(type) {
+  const long = ['transport', 'amazon', 'canada-post', 'ups', 'fedex', 'spray-box'].includes(type);
+  return { lengthPx: long ? 52 : (type === 'cybertruck' ? 38 : 30), widthPx: long ? 22 : 18 };
+}
 const PEOPLE_ROLES = ['neighbor', 'neighbor', 'neighbor', 'vendor', 'courier', 'punk', 'student', 'musician', 'sex-worker', 'pig-cop', 'shopkeeper', 'pharmacist'];
 const COLORS = ['#e927a9', '#28d6dc', '#ff941f', '#f5e84a', '#77717b', '#52634b', '#d9a066'];
 const AMBIENT = [
@@ -597,6 +616,7 @@ function init(entityContext) {
       y: horizontal ? road.centerY + (index % 2 ? -18 : 18) : random(index * 37 + 9) * Map.height,
       direction: index % 2 ? 1 : -1,
       baseSpeed: 60 + random(index * 43 + 11) * 75,
+      ...vehicleSize(type),
       active: true,
       state: 'cruise',
       timer: 0,
@@ -684,11 +704,22 @@ function updateTraffic(dt, state) {
       if (vehicle.y < -150) vehicle.y = Map.height + 150;
       if (vehicle.y > Map.height + 150) vehicle.y = -150;
     }
-    if (distance(vehicle, Player) < 22 && vehicle.cooldown <= 0) {
-      vehicle.cooldown = 2;
-      // S6a / Lane C Unit 3: the damage funnel carries its
-      // cause — traffic names this one for the stain.
-      context.damage(5, `${vehicleName(vehicle.type)} clipped your personal space. Health -5.`, 'traffic');
+    if (vehicle.cooldown <= 0) {
+      // The run-over (Zack's ruling, 2026-11-23): a moving car
+      // whose body reaches the player's body connects at full
+      // weight. S6a / Lane C Unit 3: the damage funnel carries
+      // its cause — traffic names this one for the stain.
+      const along = vehicle.horizontal ? Player.x - vehicle.x : Player.y - vehicle.y;
+      const cross = vehicle.horizontal ? Player.y - vehicle.y : Player.x - vehicle.x;
+      const overlap = Math.abs(along) < vehicle.lengthPx / 2 + CAR_TUNING.playerHalfWidth
+        && Math.abs(cross) < vehicle.widthPx / 2 + CAR_TUNING.playerHalfHeight;
+      if (overlap) {
+        vehicle.cooldown = CAR_TUNING.hitCooldownS;
+        context.damage(CAR_TUNING.hitDamage, `${vehicleName(vehicle.type)} ran you over. Health -${CAR_TUNING.hitDamage}.`, 'traffic');
+      } else if (distance(vehicle, Player) < 22) {
+        vehicle.cooldown = CAR_TUNING.hitCooldownS;
+        context.damage(CAR_TUNING.clipDamage, `${vehicleName(vehicle.type)} clipped your personal space. Health -${CAR_TUNING.clipDamage}.`, 'traffic');
+      }
     }
   }
 }
@@ -1095,8 +1126,7 @@ function drawTraffic(ctx, vehicle) {
   const y = vehicle.y;
   const type = vehicle.type;
   const long = ['transport', 'amazon', 'canada-post', 'ups', 'fedex', 'spray-box'].includes(type);
-  const width = long ? 52 : (type === 'cybertruck' ? 38 : 30);
-  const height = long ? 22 : 18;
+  const { lengthPx: width, widthPx: height } = vehicleSize(type);
   const colors = { car: '#596773', taxi: '#ff941f', cybertruck: '#aeb6b3', ups: '#5c3a24', fedex: '#35145d', pedicab: '#f5e84a', amazon: '#23364a', 'canada-post': '#df3b35', transport: '#77717b', 'creepy-van': '#f1f0d8', 'spray-box': '#e927a9' };
   ctx.fillStyle = colors[type] || '#596773';
   if (type === 'cybertruck') {

@@ -127,7 +127,7 @@ function update(dt, game) {
   updateMusic();
   if (state.notice && state.time >= state.notice.until) state.notice = null;
   if (state.dialogue && state.time >= state.dialogue.until) state.dialogue = null;
-  if (Player.stats.health <= 0) respawn();
+  if (Player.stats.health <= 0) { game.onDeath?.(); respawn(); }
   game.cash = state.cash;
   game.hour = (7 + Math.floor(state.time / 45)) % 24;
   UI.showPrompt(currentPrompt());

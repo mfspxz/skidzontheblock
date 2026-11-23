@@ -9,6 +9,11 @@ import { AudioSFX } from './audio.js';
 import { V1 } from './v1.js';
 import { Juice } from './juice.js';
 import { Rag } from './rag.js';
+import { createRecorder, createReplayStore, defaultStorage } from './replay.js';
+import {
+  createAccount, loadAccount, saveAccount, createStainStore,
+  applyDeath, stainPlayback, ghostSkin, drawGhost,
+} from './stain.js';
 
 const FIXED_DT = 1 / 60;
 const MAX_FRAME_DELTA = 0.05;
@@ -33,6 +38,63 @@ let previousTime = null;
 let accumulator = 0;
 let actionHeld = false;
 let prevHealth = null;
+
+// --- WO-010 haunting integration (Lane C modules, coordinator wiring) ---
+// The baseline has one map; stains live in a single zone until zones land.
+const ZONE = 'core';
+const storage = defaultStorage();
+let account = loadAccount(storage);
+if (!account) {
+  account = createAccount(Date.now());
+  saveAccount(storage, account);
+}
+const stainStore = createStainStore(storage);
+const replayStore = createReplayStore(storage);
+let recorder = createRecorder({ charId: 'v1' });
+let stainVisuals = [];
+
+game.account = account;
+game.stainStore = stainStore;
+game.onDeath = handleDeath;
+
+function refreshStainVisuals() {
+  stainVisuals = stainStore.list(ZONE)
+    .map((stain) => ({
+      stain,
+      player: stainPlayback(stain, replayStore),
+      skin: ghostSkin(stain.cause, stain.tier),
+      touched: false,
+    }))
+    .filter((visual) => visual.player);
+}
+
+// Runs at the v1.js respawn point: the stain is written and the tithe
+// taken BEFORE the respawn wakes the next character at spawn.
+function handleDeath() {
+  recorder.record({
+    mx: 0, my: 0, act: 0, x: Player.x, y: Player.y, f: Player.facing, ev: 'death',
+  });
+  const character = {
+    name: 'green',
+    tier: 'T0',
+    cash: game.cash || 0,
+    inventory: [],
+    respect: { DEALERS: 0, OUTREACH: 0, SECURITY: 0, LAW: 0 },
+    alive: true,
+  };
+  try {
+    applyDeath({
+      account, character, stainStore, replayStore,
+      replayLog: recorder.lastSeconds(600),
+      zone: ZONE, x: Player.x, y: Player.y, at: Date.now(), cause: 'dead',
+    });
+    saveAccount(storage, account);
+  } catch (err) {
+    console.warn('WO-010 death recording failed:', err);
+  }
+  recorder = createRecorder({ charId: 'v1' });
+  refreshStainVisuals();
+}
 
 function setState(state) {
   game.state = state;
@@ -67,7 +129,23 @@ function update(dt) {
   V1.beforeUpdate(dt, game);
   Player.update(dt);
   Map.update?.(dt, Player, game.hour);
+  const mv = Input.getMoveVector();
+  recorder.record({
+    mx: mv.x, my: mv.y, act: Input.isDown('action') ? 1 : 0,
+    x: Player.x, y: Player.y, f: Player.facing,
+  });
   V1.update(dt, game);
+  for (const visual of stainVisuals) {
+    if (visual.player.ended) visual.player.restart();
+    visual.player.step(dt);
+    const dist = Math.hypot(Player.x - visual.stain.x, Player.y - visual.stain.y);
+    if (dist < 28 && !visual.touched) {
+      stainStore.touch(visual.stain.id);
+      visual.touched = true;
+    } else if (dist > 44) {
+      visual.touched = false;
+    }
+  }
   Juice.update(dt);
   if (prevHealth !== null && Player.stats.health < prevHealth) {
     Juice.hurt();
@@ -85,6 +163,15 @@ function draw() {
   Juice.applyShake(ctx);
   Map.draw(ctx, camera);
   V1.draw(ctx, camera);
+  for (const visual of stainVisuals) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(120, 10, 10, 0.55)';
+    ctx.beginPath();
+    ctx.ellipse(visual.stain.x - camera.x, visual.stain.y - camera.y, 10, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    drawGhost(ctx, visual.player.stateAt(visual.player.timeSec), visual.skin, camera);
+  }
   Player.draw(ctx, camera);
   Juice.drawWorld(ctx, camera);
   Juice.restoreShake(ctx);
@@ -117,6 +204,7 @@ function boot() {
 
   V1.init(game);
   Rag.init(game);
+  refreshStainVisuals();
   UI.showMenu(game.state);
   UI.setHUD(game);
   document.body.dataset.gameReady = 'true';

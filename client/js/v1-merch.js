@@ -1,11 +1,39 @@
 import { Map } from './map.js';
 import { Player } from './player.js';
 import { AudioSFX } from './audio.js';
+import { zoneAt, zoneById, deriveStandingStatus } from './v1-corners.js';
 
 const DATA_URL = new URL('../data/merch-block.json', import.meta.url);
 const INTERACT_RANGE = 72;
 const SIDEWALK_OFFSET = 16;
 const MAX_SALES_RECORDS = 120;
+
+// --- zone merch rules (U-029b) ------------------------------------
+// A stall standing in a corner zone trades under that zone's
+// rules: prices compose from the zone's U-027 presence record
+// (the wired feed's live status when one is set, else the
+// standing derivation — the same record the zone UI reads).
+// Every adjustment is a named part in the result's zone trace.
+// A stall on open street has no zone record and trades at
+// catalog prices through the exact legacy code path —
+// byte-identical to before this unit. No dice (chance
+// doctrine): same zone state in, same prices out.
+export const MERCH_ZONE_DIALS = {
+  // sell-price adjustments (fraction of the catalog sell price)
+  sellBonusDealersPresent: 0.05, // dealers around → they bid
+  sellBonusDealersHeavy: 0.15,   // dealer ground → they bid hard
+  // buy-price adjustments (fraction of the catalog buy price,
+  // applied as discounts)
+  buyDiscountLawPresent: 0.05,   // heat nearby → vendors soften
+  buyDiscountLawHeavy: 0.10,     // real heat → vendors dump stock
+  buyDiscountOutreachHeavy: 0.05, // the block looks after its own
+  // LAW presence at this level in the stall's zone: the stall
+  // will not buy back — too much heat to be seen taking goods.
+  heatBuybackRefusalLevel: 'heavy',
+};
+
+let zoneDials = { ...MERCH_ZONE_DIALS };
+let zoneFeed = null;
 
 let context = null;
 let source = null;
@@ -76,9 +104,14 @@ function install(data) {
     }
     ids.add(spec.id);
     for (const item of spec.inventory) validateItem(spec.id, item);
+    const pos = positionFor(spec);
+    // U-029b: every stall knows the corner zone it stands in
+    // (null on open street — the legacy path, untouched).
+    const zone = zoneAt(pos.x, pos.y);
     return {
       ...spec,
-      ...positionFor(spec),
+      ...pos,
+      zoneId: zone ? zone.id : null,
       inventory: spec.inventory.map(item => ({ ...item, initialStock: item.stock })),
       selected: 0,
       unitsSold: 0,
@@ -147,12 +180,113 @@ function selectedItem(stall) {
   return stall?.inventory[stall.selected] || null;
 }
 
+// The zone status record governing a stall: the wired feed's
+// live record when a feed is set, else the standing derivation
+// (flagged on the record). Null when the stall stands on open
+// street — no zone, no zone rules.
+function statusForStall(stall) {
+  if (!stall?.zoneId) return null;
+  if (zoneFeed) return zoneFeed.statusFor(stall.zoneId);
+  const zone = zoneById(stall.zoneId);
+  return zone ? deriveStandingStatus(zone) : null;
+}
+
+// Compose a stall's zone effects from its status record. Each
+// rule that bites names itself; the returned trace is what a
+// transaction result carries as its `zone` field.
+function zoneEffects(stall) {
+  const status = statusForStall(stall);
+  if (!status) return null;
+  const level = faction => status.presence[faction]?.level || 'absent';
+  const effects = [];
+  let buyAdj = 0;
+  let sellAdj = 0;
+  const pct = frac => `${Math.round(frac * 100)}%`;
+  const dealers = level('DEALERS');
+  if (dealers === 'heavy') {
+    sellAdj += zoneDials.sellBonusDealersHeavy;
+    effects.push(`DEALERS heavy on ${status.label} → sell +${pct(zoneDials.sellBonusDealersHeavy)}`);
+  } else if (dealers === 'present') {
+    sellAdj += zoneDials.sellBonusDealersPresent;
+    effects.push(`DEALERS present on ${status.label} → sell +${pct(zoneDials.sellBonusDealersPresent)}`);
+  }
+  const law = level('LAW');
+  if (law === 'heavy') {
+    buyAdj -= zoneDials.buyDiscountLawHeavy;
+    effects.push(`LAW heavy on ${status.label} → buy −${pct(zoneDials.buyDiscountLawHeavy)} (heat discount)`);
+  } else if (law === 'present') {
+    buyAdj -= zoneDials.buyDiscountLawPresent;
+    effects.push(`LAW present on ${status.label} → buy −${pct(zoneDials.buyDiscountLawPresent)}`);
+  }
+  if (level('OUTREACH') === 'heavy') {
+    buyAdj -= zoneDials.buyDiscountOutreachHeavy;
+    effects.push(`OUTREACH heavy on ${status.label} → buy −${pct(zoneDials.buyDiscountOutreachHeavy)} (community price)`);
+  }
+  const heat = law === zoneDials.heatBuybackRefusalLevel;
+  if (heat) effects.push(`LAW ${law} on ${status.label} → no buybacks (heat)`);
+  if (effects.length === 0) {
+    effects.push(`no zone price rule bites on ${status.label} at current presence`);
+  }
+  return {
+    zone: { id: status.zoneId, label: status.label, kind: status.kind },
+    buyAdj,
+    sellAdj,
+    heat,
+    effects,
+    standing: status.standing === true,
+  };
+}
+
+// Effective prices under the stall's zone effects. Out of
+// zone (fx null) the catalog price returns untouched — the
+// legacy numbers, byte-identical.
+function effectiveBuy(stall, item) {
+  const fx = zoneEffects(stall);
+  if (!fx) return { price: item.buyPrice, fx: null };
+  return { price: Math.max(0, Math.round(item.buyPrice * (1 + fx.buyAdj))), fx };
+}
+
+function effectiveSell(stall, item) {
+  const fx = zoneEffects(stall);
+  if (!fx) return { price: item.sellPrice, fx: null };
+  return { price: Math.max(0, Math.round(item.sellPrice * (1 + fx.sellAdj))), fx };
+}
+
+// Attach the zone trace to a transaction result (in-zone
+// only; out-of-zone results keep the exact legacy shape).
+function withZone(res, fx) {
+  if (!fx) return res;
+  res.zone = {
+    id: fx.zone.id, label: fx.zone.label, kind: fx.zone.kind,
+    buyAdj: fx.buyAdj, sellAdj: fx.sellAdj, effects: fx.effects,
+    standing: fx.standing,
+  };
+  return res;
+}
+
+function setZoneStatusFeed(feed) {
+  zoneFeed = feed || null;
+  return zoneFeed;
+}
+
+function setZoneDials(overrides = {}) {
+  zoneDials = { ...MERCH_ZONE_DIALS, ...overrides };
+  return { ...zoneDials };
+}
+
 function prompt(target) {
   const stall = resolveStall(target);
   const item = selectedItem(stall);
   if (!stall || !item) return '';
-  const stock = item.stock > 0 ? `$${item.buyPrice}` : 'SOLD OUT';
-  return `E ${item.label} ${stock} · Space sell $${item.sellPrice} · C browse (${stall.selected + 1}/${stall.inventory.length})`;
+  // Shown numbers are the true numbers (chance doctrine rule
+  // 4): in a zone the prompt quotes the zone-effective prices
+  // and names the zone; on open street the string is the
+  // legacy one, byte-identical.
+  const { price: buyPrice, fx } = effectiveBuy(stall, item);
+  const { price: sellPrice } = effectiveSell(stall, item);
+  const stock = item.stock > 0 ? `$${buyPrice}` : 'SOLD OUT';
+  const base = `E ${item.label} ${stock} · Space sell $${sellPrice} · C browse (${stall.selected + 1}/${stall.inventory.length})`;
+  return fx ? `${base} · @ ${fx.zone.label}` : base;
 }
 
 function record(type, stall, item, amount) {
@@ -177,46 +311,55 @@ function buy(target, itemId = null) {
   const stall = resolveStall(target);
   const item = itemId ? stall?.inventory.find(candidate => candidate.itemId === itemId) : selectedItem(stall);
   if (!stall || !item) return result(false, 'no-stall', stall, item);
+  const { price, fx } = effectiveBuy(stall, item);
   if (item.stock <= 0) {
     context?.notify?.(`${stall.vendor}: ${item.label} is sold out. C browses the rest.`);
-    return result(false, 'sold-out', stall, item);
+    return withZone(result(false, 'sold-out', stall, item), fx);
   }
   const state = context?.getState?.();
-  if (!state || !Number.isFinite(state.cash)) return result(false, 'no-game-state', stall, item);
-  if (state.cash < item.buyPrice) {
-    context?.notify?.(`${stall.vendor}: You need $${item.buyPrice} for ${item.label}.`);
+  if (!state || !Number.isFinite(state.cash)) return withZone(result(false, 'no-game-state', stall, item), fx);
+  if (state.cash < price) {
+    context?.notify?.(`${stall.vendor}: You need $${price} for ${item.label}.`);
     AudioSFX.play('warning');
-    return result(false, 'insufficient-cash', stall, item);
+    return withZone(result(false, 'insufficient-cash', stall, item), fx);
   }
-  context.changeCash(-item.buyPrice);
+  context.changeCash(-price);
   item.stock -= 1;
   state.inventory[item.itemId] = (state.inventory[item.itemId] || 0) + 1;
   stall.unitsSold += 1;
-  stall.grossSales += item.buyPrice;
-  const sale = record('sale', stall, item, item.buyPrice);
+  stall.grossSales += price;
+  const sale = record('sale', stall, item, price);
   AudioSFX.play('cash');
-  context?.notify?.(`${stall.vendor}: ${item.label} sold for $${item.buyPrice}. ${item.stock} left.`);
-  return result(true, 'sold', stall, item, { amount: item.buyPrice, sale });
+  context?.notify?.(`${stall.vendor}: ${item.label} sold for $${price}. ${item.stock} left.`);
+  return withZone(result(true, 'sold', stall, item, { amount: price, sale }), fx);
 }
 
 function sell(target, itemId = null) {
   const stall = resolveStall(target);
   const item = itemId ? stall?.inventory.find(candidate => candidate.itemId === itemId) : selectedItem(stall);
   if (!stall || !item) return result(false, 'no-stall', stall, item);
+  const { price, fx } = effectiveSell(stall, item);
+  // Zone heat rule: under heavy LAW presence the stall will
+  // not be seen taking goods — the refusal names its zone.
+  if (fx?.heat) {
+    context?.notify?.(`${stall.vendor}: Too much heat on ${fx.zone.label} — not buying today.`);
+    AudioSFX.play('warning');
+    return withZone(result(false, 'heat-buyback-refused', stall, item), fx);
+  }
   const state = context?.getState?.();
-  if (!state || !Number.isFinite(state.cash)) return result(false, 'no-game-state', stall, item);
+  if (!state || !Number.isFinite(state.cash)) return withZone(result(false, 'no-game-state', stall, item), fx);
   if ((state.inventory[item.itemId] || 0) <= 0) {
     context?.notify?.(`${stall.vendor}: You have no ${item.label} to sell.`);
-    return result(false, 'not-owned', stall, item);
+    return withZone(result(false, 'not-owned', stall, item), fx);
   }
   state.inventory[item.itemId] -= 1;
   item.stock += 1;
-  context.changeCash(item.sellPrice);
+  context.changeCash(price);
   stall.buybacks += 1;
-  const sale = record('buyback', stall, item, item.sellPrice);
+  const sale = record('buyback', stall, item, price);
   AudioSFX.play('cash');
-  context?.notify?.(`${stall.vendor}: Bought your ${item.label} for $${item.sellPrice}.`);
-  return result(true, 'bought-back', stall, item, { amount: item.sellPrice, sale });
+  context?.notify?.(`${stall.vendor}: Bought your ${item.label} for $${price}.`);
+  return withZone(result(true, 'bought-back', stall, item, { amount: price, sale }), fx);
 }
 
 function interact(target) {
@@ -232,9 +375,11 @@ function cycle(target) {
   if (!stall) return result(false, 'no-stall', null, null);
   stall.selected = (stall.selected + 1) % stall.inventory.length;
   const item = selectedItem(stall);
-  context?.notify?.(`${stall.name}: ${item.label} · buy $${item.buyPrice} · sell $${item.sellPrice} · ${item.stock} in stock`, 2.5);
+  const { price: buyPrice, fx } = effectiveBuy(stall, item);
+  const { price: sellPrice } = effectiveSell(stall, item);
+  context?.notify?.(`${stall.name}: ${item.label} · buy $${buyPrice} · sell $${sellPrice} · ${item.stock} in stock`, 2.5);
   AudioSFX.play('click');
-  return result(true, 'selected', stall, item);
+  return withZone(result(true, 'selected', stall, item), fx);
 }
 
 function drawBlanket(ctx, stall) {
@@ -295,14 +440,20 @@ function draw(ctx, camera = null) {
     ctx.fillStyle = '#f5e84a';
     ctx.fillText(stall.name.toUpperCase(), 0, -49);
     ctx.fillStyle = '#f1f0d8';
-    ctx.fillText(`${item.label.toUpperCase()} $${item.buyPrice} ×${item.stock}`, 0, 34 + Math.sin(elapsed * 2 + stall.phase));
+    ctx.fillText(`${item.label.toUpperCase()} $${effectiveBuy(stall, item).price} ×${item.stock}`, 0, 34 + Math.sin(elapsed * 2 + stall.phase));
     ctx.restore();
   }
   ctx.restore();
 }
 
 function getDebug() {
-  return { stalls, sales, source, loadError, ready, buy, sell, cycle, selectedItem };
+  return {
+    stalls, sales, source, loadError, ready, buy, sell, cycle, selectedItem,
+    zoneFeedSet: Boolean(zoneFeed),
+    zoneDials: { ...zoneDials },
+    zoneEffects: target => zoneEffects(resolveStall(target)),
+    statusFor: target => statusForStall(resolveStall(target)),
+  };
 }
 
 export const Merch = {
@@ -318,4 +469,7 @@ export const Merch = {
   cycle,
   draw,
   getDebug,
+  setZoneStatusFeed,
+  setZoneDials,
+  getZoneDials: () => ({ ...zoneDials }),
 };

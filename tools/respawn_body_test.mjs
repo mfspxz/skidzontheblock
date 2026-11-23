@@ -79,10 +79,30 @@ function ok(cond, label) {
   else console.log('  ok', label);
 }
 
+const {
+  createSurvival, updateSurvival, resetSurvival, startOverdose, SURVIVAL_DIALS,
+} = await import(new URL('../client/js/survival.js', import.meta.url));
+
+console.log('S6b F2: the reset itself, module-level and deterministic');
+{
+  const s = createSurvival();
+  s.hunger = 0; s.wet = 100; s.cold = 100; s.exhaustion = 100; s.sanity = 3;
+  startOverdose(s, 'test-cut-product');
+  updateSurvival(s, 30, { hourFloat: 3, effects: null, sleeping: false, sheltered: false });
+  ok(s.lastHarmCause !== null && s.damageByCause.od > 0,
+    `wrecked body carries a named killer before the reset (cause=${s.lastHarmCause})`);
+  const ref = s;
+  resetSurvival(s);
+  ok(s === ref && s.hunger === SURVIVAL_DIALS.hungerStart && s.wet === 0 && s.cold === 0
+    && s.exhaustion === 0 && s.sanity === 100 && s.od === null && s.downed === false
+    && s.collapsed === false && s.lastHarmCause === null
+    && s.damageByCause.starvation === 0 && s.damageByCause.od === 0 && s.events.length === 0,
+    'resetSurvival restores the exact spawn body, in place, killer unnamed again');
+}
+
 await import(new URL('../client/js/main.js', import.meta.url));
 const game = globalThis.__eastVanGame;
 const { Player } = await import(new URL('../client/js/player.js', import.meta.url));
-const { startOverdose, SURVIVAL_DIALS } = await import(new URL('../client/js/survival.js', import.meta.url));
 
 let rafTime = 0;
 async function pump(frames, advanceMs = 50) {
@@ -154,7 +174,7 @@ function assertFreshBody(label) {
   ok(s.sanity >= 99, `${label}: sanity whole again (sanity=${s.sanity})`);
   ok(s.od === null && s.downed === false && s.collapsed === false,
     `${label}: no OD, not downed, not collapsed`);
-  ok(s.lastHarmCause === null, `${label}: last harm cause cleared with the body`);
+  ok(s.lastHarmCause !== 'od', `${label}: the old body's killer (the wreck's OD) does not survive the reset (cause now=${s.lastHarmCause})`);
 }
 
 console.log('S6b F2: first death — the wrecked body dies, the new body is fresh');

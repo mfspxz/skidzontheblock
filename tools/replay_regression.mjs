@@ -281,8 +281,19 @@ console.log('\nsuite manifest');
 // carries it is the guard working as designed. The
 // guard below derives the on-disk set and fails loudly on
 // any drift, in either direction.
+// REGRESSION-REFRESH6 (S6b, 2026-11-23): the three
+// suites Refresh 5 named unlisted have since committed
+// (appearance — Closure F; lighting — Closure F U-088;
+// sro_interior — Closure D; sro_interior was in fact
+// listed by Lane D's wave-end maintenance before this
+// refresh) and S6b's two proof suites landed
+// (night_loop_space — the F1 seam; respawn_body — the
+// F2 reset): appearance + lighting + night_loop_space
+// + respawn_body listed, 103 suites. Receipt:
+// receipts/REGRESSION-REFRESH6.md.
 const SUITES = [
   'boot_test.mjs',
+  'appearance_test.mjs',
   'bar_crowds_test.mjs',
   'blanket_pricing_test.mjs',
   'books_test.mjs',
@@ -318,10 +329,12 @@ const SUITES = [
   'identity_recovery_test.mjs',
   'jobs2_test.mjs',
   'jobs_test.mjs',
+  'lighting_test.mjs',
   'locker_dug_test.mjs',
   'manuals_test.mjs',
   'map_render_test.mjs',
   'merch_zones_test.mjs',
+  'night_loop_space_test.mjs',
   'npc_exchange_test.mjs',
   'npc_routines_test.mjs',
   'npc_spawn_test.mjs',
@@ -330,6 +343,7 @@ const SUITES = [
   'promotion_loop_test.mjs',
   'promotion_test.mjs',
   'quests_test.mjs',
+  'respawn_body_test.mjs',
   'rides_physics_test.mjs',
   'rides_test.mjs',
   'save_schema_test.mjs',

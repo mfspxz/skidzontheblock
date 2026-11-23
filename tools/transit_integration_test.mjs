@@ -90,6 +90,18 @@ check('rect view is fed by transit vehicles (draw shapes have route labels)',
   Map.buses.length > 0 && Map.buses.every((b) => typeof b.route === 'string' && b.route.length > 0));
 
 // --- the cycle: wait → board → ride → alight through Map.rideBus ---
+// U-065 (Closure Lane D): boarding now settles a fare
+// through the loop's purse gate (v1.js wires the character
+// purse + governor spend). The rider is funded the way
+// main.js's own job wiring funds it — a cash-handled
+// proposal on the books and the same cents in the purse —
+// and the fare assertions ride at the end of the cycle.
+const FUNDING = 1000;
+const fundResult = game.propose({ type: 'cash-handled', amount: FUNDING, source: 'transit-integration-funding' });
+game.character.cash += FUNDING;
+check('rider funded through the governor + purse', fundResult?.ok === true && game.character.cash >= FUNDING,
+  `propose=${JSON.stringify(fundResult)} purse=${game.character.cash}`);
+const purseAtWait = game.character.cash;
 const origin = Map.busStops[0];
 Player.x = origin.x;
 Player.y = origin.y;
@@ -130,6 +142,15 @@ check('alighted at a DIFFERENT stop than the origin', Boolean(alightStop) && ali
 check('no bus hit while waiting/riding (health unchanged)', Player.stats.health === healthAtWait);
 check('label still verbatim after the ride', game.transitLabel === statusLine(Map.transit)
   || statusLine(Map.transit).startsWith('SIMULATED TRANSIT'));
+// U-065: the fare settled exactly once, at the dial price,
+// out of the purse the loop's gate guards.
+const farePaid = Map.transit.boarding.events.filter((e) => e.type === 'fare-paid');
+check('the ride emitted exactly one fare-paid event at the 310¢ dial',
+  farePaid.length === 1 && farePaid[0].fareCents === Map.transit.cfg.fareCents,
+  `events=${JSON.stringify(farePaid)}`);
+check('the purse paid the fare (and nothing else)',
+  game.character.cash === purseAtWait - Map.transit.cfg.fareCents,
+  `purse=${game.character.cash} expected=${purseAtWait - Map.transit.cfg.fareCents}`);
 
 console.log(failures === 0
   ? `TRANSIT INTEGRATION OK: wait ${boardedAt}s → ride → alight at ${alightStop?.id} (${steps} steps)`

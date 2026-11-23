@@ -21,6 +21,8 @@ export const TRANSIT_CONFIG = {
   maxExtrapolateS: 120,    // dial: dead-reckoning horizon past the last fix
   staleAfterS: 90,         // dial: feed age past which live data is flagged stale
   boardRadiusPx: 56,       // dial: how close a vehicle must be to a stop to board
+  fareCents: 310,          // dial (U-065): the bus fare, charged from the purse at the boarding moment
+  evasionHeat: 25,         // dial (U-065): the fixed, named heat a dealt evasion adds — never rolled
   dwellS: 4,               // dial: sim vehicles pause this long at each stop
   dwellSpeedMaxMps: 0.5,   // dial: at/below this speed (m/s) a vehicle counts as dwelling
   simDefaultSpeedPxS: 140, // dial: sim route speed when a route omits speedPxS
@@ -302,6 +304,65 @@ export function createBoarding(cfg) {
     routeId: null,
     targetStopId: null,       // optional: stay on until this stop
     events: [],
+    // U-065 THE FARE: how this rider meets the fare, and
+    // who settles it. fareMode is the rider's standing
+    // choice ('pay' | 'evade'), set by the host before the
+    // bus comes — an input, dealt face-up (chance
+    // doctrine). fareGate is the host's purse:
+    // (fareCents, ride) -> { ok } | { ok: false, reason }.
+    // No gate attached = unmetered (module composition in
+    // tests and offline rigs); the shipped loop attaches
+    // the character purse (v1.js).
+    fareMode: 'pay',
+    fareGate: null,
+    fareRefusedVehicleId: null, // a refused bus is not re-asked while it dwells
+  };
+}
+
+export function attachFareGate(boarding, gate) {
+  boarding.fareGate = typeof gate === 'function' ? gate : null;
+  return boarding;
+}
+
+export function setFareMode(boarding, mode) {
+  if (mode !== 'pay' && mode !== 'evade') return { ok: false, reason: 'unknown-fare-mode', mode };
+  boarding.fareMode = mode;
+  return { ok: true, mode };
+}
+
+// The fare, settled at the boarding moment and nowhere
+// else. Doctrine-clean by construction: the price is the
+// fareCents dial, printed at the stop before the bus
+// comes; paying is the purse's own arithmetic through
+// the host's gate; evading is a DEALT choice whose cost
+// is the fixed evasionHeat dial, named on the fare-evaded
+// event — no roll decides whether you ride, what you
+// pay, or what it costs you. Alighting is free.
+function settleFare(boarding, vehicle, cfg) {
+  const fareCents = Math.max(0, Math.floor(cfg.fareCents || 0));
+  const base = {
+    vehicleId: vehicle.id, routeId: vehicle.routeId,
+    stopId: boarding.stop?.id ?? null, simulated: !!vehicle.simulated,
+  };
+  if (!fareCents || typeof boarding.fareGate !== 'function') {
+    return { board: true, fareCents: 0, fareMode: 'unmetered', events: [] };
+  }
+  if (boarding.fareMode === 'evade') {
+    return {
+      board: true, fareCents: 0, fareMode: 'evade',
+      events: [{ type: 'fare-evaded', ...base, fareCents, heat: cfg.evasionHeat }],
+    };
+  }
+  const verdict = boarding.fareGate(fareCents, { vehicleId: vehicle.id, routeId: vehicle.routeId, stopId: base.stopId });
+  if (verdict && verdict.ok) {
+    return {
+      board: true, fareCents, fareMode: 'paid',
+      events: [{ type: 'fare-paid', ...base, fareCents }],
+    };
+  }
+  return {
+    board: false, fareCents, fareMode: 'pay',
+    events: [{ type: 'fare-refused', ...base, fareCents, reason: verdict?.reason || 'no-fare' }],
   };
 }
 
@@ -310,6 +371,7 @@ export function beginWait(boarding, stop) {
   boarding.stop = stop;
   boarding.vehicleId = null;
   boarding.routeId = null;
+  boarding.fareRefusedVehicleId = null;
   return boarding;
 }
 
@@ -334,10 +396,23 @@ export function updateBoarding(boarding, vehicles, stops, cfg = TRANSIT_CONFIG) 
       const near = Math.hypot(v.x - boarding.stop.x, v.y - boarding.stop.y) <= cfg.boardRadiusPx;
       const dwelling = v.dwelling === true || (v.speed !== null && v.speed !== undefined && v.speed < cfg.dwellSpeedMaxMps);
       if (near && dwelling) {
+        // U-065: the fare settles BEFORE the body boards.
+        // A refused fare means this bus leaves without the
+        // rider (phase stays 'waiting'; the refusal is
+        // remembered per vehicle so a dwelling bus is not
+        // re-asked every tick).
+        if (boarding.fareRefusedVehicleId === v.id) break;
+        const fare = settleFare(boarding, v, cfg);
+        events.push(...fare.events);
+        if (!fare.board) {
+          boarding.fareRefusedVehicleId = v.id;
+          break;
+        }
+        boarding.fareRefusedVehicleId = null;
         boarding.phase = 'riding';
         boarding.vehicleId = v.id;
         boarding.routeId = v.routeId;
-        events.push({ type: 'boarded', vehicleId: v.id, routeId: v.routeId, kind: v.kind, stopId: boarding.stop.id, simulated: !!v.simulated });
+        events.push({ type: 'boarded', vehicleId: v.id, routeId: v.routeId, kind: v.kind, stopId: boarding.stop.id, simulated: !!v.simulated, fareCents: fare.fareCents, fareMode: fare.fareMode });
         break;
       }
     }

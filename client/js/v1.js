@@ -7,6 +7,7 @@ import { AudioSFX } from './audio.js';
 import { Entities } from './v1-entities.js';
 import { Spray } from './v1-spray.js';
 import { rideById, weatherFactorFor } from './v1-rides.js';
+import { attachFareGate, setFareMode } from './transit.js';
 
 const INTERACT_RANGE = 78;
 const images = {};
@@ -31,7 +32,14 @@ function distance(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
+// The last game object the host handed in — the fare
+// gate (Unit 2) reads the purse through it at the
+// boarding moment, which happens inside Map.update, far
+// from any v1 call that receives game.
+let lastGame = null;
+
 function init(game) {
+  lastGame = game;
   spawn = Map.spawnPoints[0];
   const hastings = Map.spawnPoints[1] || spawn;
   const park = Map.spawnPoints[4] || hastings;
@@ -144,6 +152,8 @@ function sceneFrozen() {
 
 function update(dt, game) {
   if (!state || game.paused) return;
+  lastGame = game;
+  wireTransitFare();
   state.time += dt;
   state.slow = Math.max(0, state.slow - dt);
   state.hazardCooldown = Math.max(0, state.hazardCooldown - dt);
@@ -164,11 +174,15 @@ function update(dt, game) {
   // traffic, services and people. v1 owns the exact state
   // object it consumes (suspicion, merchCooldown, downed).
   Entities.update(dt, state);
-  if (Input.isPressed('interact')) interact(game);
-  if (Input.isPressed('action')) action(game);
+  drainTransitEvents();
+  advanceTrainRide(dt);
+  if (Input.isPressed('interact') && !trainRide) interact(game);
+  if (Input.isPressed('action') && !trainRide) action(game);
   updateDog(dt);
-  updateRival(dt);
-  updatePuddles();
+  if (!trainRide) {
+    updateRival(dt);
+    updatePuddles();
+  }
   updateIpo();
   updateMusic();
   if (state.notice && state.time >= state.notice.until) state.notice = null;
@@ -184,6 +198,83 @@ function update(dt, game) {
   game.cash = state.cash;
   game.hour = (7 + Math.floor(state.time / 45)) % 24;
   UI.showPrompt(currentPrompt());
+}
+
+// --- U-065 THE FARE, IN THE LOOP (Closure Lane D) --------
+// The boarding model lived in transit.js and ran inside
+// Map.update, but nothing in the shipped loop ever called
+// Map.rideBus — buses were boardable only in the
+// integration suite. The loop side is here: bus stops are
+// targets, E starts the wait, Space while waiting flips
+// the dealt fare mode (pay the dial, or evade and take
+// the fixed heat), and the fare gate below is the
+// character purse, settled through the governor's spend
+// transition on the papers.js pattern (pre-flight the
+// fold, propose, then mirror the purse — the books and
+// the pocket never diverge). Boarding events drain into
+// notices; an evasion lands its heat on the suspicion
+// pool the loop already runs.
+let transitFareWired = false;
+let transitEventsSeen = 0;
+
+function wireTransitFare() {
+  if (transitFareWired) return;
+  const boarding = Map.transit?.boarding;
+  if (!boarding) return;
+  transitFareWired = true;
+  attachFareGate(boarding, (cents) => {
+    const g = lastGame;
+    if (!g?.character) return { ok: false, reason: 'no-purse' };
+    if (g.character.cash < cents) return { ok: false, reason: 'insufficient-fare' };
+    if (g.propose) {
+      const fold = g.syncClient?.localTotals?.();
+      if (fold && fold.cashHandled < cents) return { ok: false, reason: 'insufficient-fare' };
+      const r = g.propose({ type: 'spend', amount: cents, purpose: 'transit-fare' });
+      if (r && r.ok === false) return { ok: false, reason: r.code || 'spend-refused' };
+    }
+    g.character.cash -= cents;
+    return { ok: true };
+  });
+}
+
+function drainTransitEvents() {
+  const boarding = Map.transit?.boarding;
+  if (!boarding) return;
+  while (transitEventsSeen < boarding.events.length) {
+    const ev = boarding.events[transitEventsSeen];
+    transitEventsSeen += 1;
+    if (ev.type === 'fare-paid') notify(`Fare paid: ${ev.fareCents}¢.`);
+    else if (ev.type === 'fare-refused') notify('No fare, no ride — the bus leaves without you.');
+    else if (ev.type === 'fare-evaded') {
+      state.suspicion = Math.min(100, state.suspicion + (ev.heat || 0));
+      notify(`Rode free. The driver writes something down. Heat +${ev.heat}.`);
+    }
+  }
+}
+
+// --- THE SKYTRAIN RIDE (Closure Lane D) -------------------
+// Map.trySkyTrain was an instant hop: teleport, cooldown,
+// done. The hop's own shape allows the ride cheaply — two
+// stations on one straight line — so the loop makes it
+// continuous: trySkyTrain still runs (it owns the
+// cooldown and the event), the body is put back at the
+// origin, and this ride carries it along the line at the
+// loop's ride speed to exactly where the hop would have
+// landed, easing out and in like a train does.
+const SKYTRAIN_SPEED_PX_S = 420;
+
+function advanceTrainRide(dt) {
+  if (!trainRide) return;
+  trainRide.t += dt;
+  const k = Math.min(1, trainRide.t / trainRide.dur);
+  const e = k * k * (3 - 2 * k);
+  Player.x = trainRide.x0 + (trainRide.x1 - trainRide.x0) * e;
+  Player.y = trainRide.y0 + (trainRide.y1 - trainRide.y0) * e;
+  if (k >= 1) {
+    const name = trainRide.toName;
+    trainRide = null;
+    notify(`Now approaching ${name}.`);
+  }
 }
 
 function currentPrompt() {
@@ -202,6 +293,16 @@ function currentPrompt() {
     return def ? `E mount ${def.name} · ${def.topSpeedMps} m/s` : 'E mount';
   }
   if (target.type === 'dig') return target.ref.dug ? 'Nothing left but suspicious dirt' : 'Space dig for something questionable';
+  if (target.type === 'bus-stop') {
+    const boarding = Map.transit?.boarding;
+    if (boarding?.phase === 'waiting' && boarding.stop?.id === target.ref.id) {
+      return boarding.fareMode === 'evade'
+        ? `Waiting · riding free when it comes (heat +${Map.transit.cfg.evasionHeat}) · Space pay instead`
+        : `Waiting · fare ${Map.transit.cfg.fareCents}¢ when it comes · Space ride free instead`;
+    }
+    if (boarding?.phase === 'riding') return 'Riding · you get off at the next stop it dwells at';
+    return `E wait for the bus · ${target.ref.route} · fare ${Map.transit.cfg.fareCents}¢`;
+  }
   if (target.type === 'station') return `E SkyTrain to ${target.ref.shortName}`;
   if (target.type === 'rival') return 'E talk · Space start an extremely avoidable argument';
   return '';
@@ -237,6 +338,10 @@ function nearestTarget() {
   targets.push({ type: 'rival', ref: rival, distance: distance(Player, rival) });
   for (const dig of digs) targets.push({ type: 'dig', ref: dig, distance: distance(Player, dig) });
   for (const station of Map.skyTrainStations || []) targets.push({ type: 'station', ref: station, distance: distance(Player, station) });
+  // U-065: the five Hastings stops are targets — E starts
+  // the wait Map.rideBus owns (nothing in the loop called
+  // it before this unit).
+  for (const stop of Map.busStops || []) targets.push({ type: 'bus-stop', ref: stop, distance: distance(Player, stop) });
   return targets.filter(target => target.distance <= INTERACT_RANGE).sort((a, b) => a.distance - b.distance)[0] || null;
 }
 
@@ -289,13 +394,40 @@ function interact(game) {
     AudioSFX.play('click');
     return;
   }
-  if (target.type === 'station') {
-    const event = Map.trySkyTrain(Player);
-    if (event) {
-      showDialogue('SKYTRAIN', `Now approaching ${event.to.replaceAll('-', ' ')}. Delay temporarily relocated.`, 'voice/the_last_train_to_thursday_000.wav', 1.04);
-    } else {
-      notify('SkyTrain cooldown. The delay is being artisanal.');
+  if (target.type === 'bus-stop') {
+    const boarding = Map.transit?.boarding;
+    if (boarding?.phase === 'waiting') {
+      notify('Already waiting. Buses run on their own theology.');
+      return;
     }
+    const result = Map.rideBus(Player);
+    if (result?.type === 'wait') {
+      notify(`Waiting at ${target.ref.name}. Fare ${Map.transit.cfg.fareCents}¢ when it comes — Space rides free and takes the heat.`);
+    } else {
+      notify('The stop is not taking riders right now.');
+    }
+    return;
+  }
+  if (target.type === 'station') {
+    const origin = { x: Player.x, y: Player.y };
+    const event = Map.trySkyTrain(Player);
+    if (!event) {
+      notify('SkyTrain cooldown. The delay is being artisanal.');
+      return;
+    }
+    const dest = (Map.skyTrainStations || []).find((s) => s.id === event.to);
+    if (!dest) return;
+    // The ride replaces the cut: the body goes back to the
+    // platform and advanceTrainRide carries it to exactly
+    // where the hop landed it (see the ride's own note).
+    trainRide = {
+      x0: origin.x, y0: origin.y, x1: dest.x, y1: dest.y, t: 0,
+      dur: Math.max(0.5, Math.hypot(dest.x - origin.x, dest.y - origin.y) / SKYTRAIN_SPEED_PX_S),
+      toName: dest.name || event.to.replaceAll('-', ' '),
+    };
+    Player.x = origin.x;
+    Player.y = origin.y;
+    showDialogue('SKYTRAIN', `Now boarding. Next stop ${trainRide.toName}. Mind the gap between income and rent.`, 'voice/the_last_train_to_thursday_000.wav', 1.04);
     return;
   }
   if (target.type === 'rival') {
@@ -306,6 +438,19 @@ function interact(game) {
 }
 
 function action(_game) {
+  // U-065: while waiting, Space is the fare decision —
+  // the dealt flip between paying the dial and evading
+  // for the fixed heat. It is made at the stop, before
+  // the bus comes, and never rolled (chance doctrine).
+  const boarding = Map.transit?.boarding;
+  if (boarding?.phase === 'waiting' && !state.hasBall) {
+    const next = boarding.fareMode === 'evade' ? 'pay' : 'evade';
+    setFareMode(boarding, next);
+    notify(next === 'evade'
+      ? `Riding free when it comes: no fare, +${Map.transit.cfg.evasionHeat} heat.`
+      : `Paying the ${Map.transit.cfg.fareCents}¢ fare like a citizen.`);
+    return;
+  }
   if (state.hasBall) return throwBall();
   const target = nearestTarget();
   if (target?.type === 'npc' && target.ref.id === 'mira') {
@@ -598,6 +743,15 @@ function draw(ctx, camera) {
   drawRival(ctx);
   drawRides(ctx);
   drawDog(ctx);
+  if (trainRide) {
+    ctx.fillStyle = '#2764a5';
+    ctx.fillRect(Player.x - 32, Player.y - 16, 64, 26);
+    ctx.fillStyle = '#e0f780';
+    ctx.fillRect(Player.x - 27, Player.y - 5, 54, 5);
+    ctx.fillStyle = '#11151c';
+    ctx.fillRect(Player.x - 32, Player.y + 10, 64, 4);
+    label(ctx, 'EXPO LINE', Player.x, Player.y - 24, '#7ec3ea');
+  }
   if (ball.mode !== 'held') drawBall(ctx, ball.x, ball.y);
   if (state.hasBall) drawBall(ctx, Player.x + 10, Player.y - 16);
   ctx.restore();
@@ -799,7 +953,7 @@ function demo(game, npcId = 'mira') {
 }
 
 function getDebugState() {
-  return { state, npcs, dog, ball, bike, rival, digs, puddles };
+  return { state, npcs, dog, ball, bike, rival, digs, puddles, trainRide };
 }
 
 export const V1 = { init, beforeUpdate, update, interact, action, draw, drawOverlay, togglePause, demo, getDebugState };

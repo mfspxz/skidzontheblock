@@ -1103,6 +1103,58 @@ and every gap before them.
 
 ---
 
+## Addendum v9 — Closure Lane G (witness + stealth)
+
+Two registries arrive with the witness organelle, doored
+by their creating unit (credits.js keys `witness` /
+`stealth`, identity-proven in tools/credits_test.mjs).
+Values live-captured through credits.js `canonical()` at
+landing; the machine-readable snapshot block above is NOT
+edited by this addendum — the tree is mid-flight across
+the closure lanes (DEALING_DIALS / HEAT_DIALS / QUEST_DIALS
+also landing), so the snapshot re-capture + checker count
+flip is the coordinator's closure pass, per the DIALS5
+mid-flight precedent. This addendum is the sheet record
+for the two registries until that pass.
+
+### WITNESS_DIALS (client/js/systems/witness.js)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| visionRangePx | 260 | cone reach at visibility 1 |
+| visionMinRangeScale | 0.35 | reach scale at visibility 0 |
+| visionHalfAngleDeg | 55 | cone half-angle on facing |
+| perceptionPerS | 1.6 | attention/s at point blank, vis 1 |
+| noticeThreshold | 1 | attention that becomes 'saw' |
+| hearAttention | 0.5 | attention a heard act grants |
+| suspiciousAbove | 0.25 | attention band: 'suspicious' |
+| noiseRadiusPx | quiet 40 / street 90 / loud 180 / crash 320 | dealt noise radii by class |
+| actSeverity | digging 1, painting 1, dealing 2, burn 3, violence 3 | reaction-table ordering |
+| actNoise | digging quiet, painting street, dealing street, burn loud, violence loud | default noise class per act |
+| reportToPhoneS | 12 | report travel delay, phone |
+| reportToLawS | 4 | report travel delay, LAW body present |
+| reportLawDelta | 10 | LAW meter cost of a landed report |
+| heardCapsReaction | watch | heard-only witnesses never confront/report |
+| defaultReaction | ignore | table fallthrough |
+| reactions | 16 rows (role → faction) | the table itself; canonical capture below |
+
+Canonical: `{"actNoise":{"burn":"loud","dealing":"street","digging":"quiet","painting":"street","violence":"loud"},"actSeverity":{"burn":3,"dealing":2,"digging":1,"painting":1,"violence":3},"defaultReaction":"ignore","hearAttention":0.5,"heardCapsReaction":"watch","noiseRadiusPx":{"crash":320,"loud":180,"quiet":40,"street":90},"noticeThreshold":1,"perceptionPerS":1.6,"reactions":[{"act":"*","minSeverity":1,"reaction":"confront","role":"grandmother"},{"act":"*","minSeverity":1,"reaction":"report","role":"law"},{"act":"violence","minSeverity":1,"reaction":"confront","role":"security"},{"act":"burn","minSeverity":1,"reaction":"confront","role":"security"},{"act":"*","faction":"LAW","minSeverity":1,"reaction":"report"},{"act":"dealing","faction":"SECURITY","minSeverity":1,"reaction":"report"},{"act":"*","faction":"SECURITY","minSeverity":1,"reaction":"watch"},{"act":"burn","faction":"DEALERS","minSeverity":1,"reaction":"confront"},{"act":"violence","faction":"DEALERS","minSeverity":1,"reaction":"watch"},{"act":"digging","faction":"DEALERS","minSeverity":1,"reaction":"watch"},{"act":"*","faction":"DEALERS","minSeverity":1,"reaction":"ignore"},{"act":"violence","faction":"OUTREACH","minSeverity":1,"reaction":"flee"},{"act":"*","faction":"OUTREACH","minSeverity":1,"reaction":"watch"},{"act":"violence","faction":"CIVILIAN","minSeverity":1,"reaction":"report"},{"act":"burn","faction":"CIVILIAN","minSeverity":1,"reaction":"report"},{"act":"*","faction":"CIVILIAN","minSeverity":1,"reaction":"watch"}],"reportLawDelta":10,"reportToLawS":4,"reportToPhoneS":12,"suspiciousAbove":0.25,"visionHalfAngleDeg":55,"visionMinRangeScale":0.35,"visionRangePx":260}`
+
+### STEALTH_DIALS (client/js/systems/stealth.js)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| minLightFactor | 0.25 | visibility multiplier at light 0 |
+| stillFactor | 0.55 | motion multiplier at speed 0 |
+| walkSpeedPxS | 90 | at/below: motion factor 1.0 |
+| runFactor | 1.3 | motion multiplier above walk speed |
+| carryOpenFactor | 1.25 | product carried openly |
+| hiddenBelow | 0.34 | band: 'hidden' |
+| exposedAbove | 0.67 | band: 'exposed' |
+| minVisibility | 0.05 | floor: nobody is a ghost |
+
+Canonical: `{"carryOpenFactor":1.25,"exposedAbove":0.67,"hiddenBelow":0.34,"minLightFactor":0.25,"minVisibility":0.05,"runFactor":1.3,"stillFactor":0.55,"walkSpeedPxS":90}`
+
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in
 receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
@@ -1128,7 +1180,11 @@ receipts/DIALS6-laneA.md; Addendum v8 (FULL
 CLOSURE — FEDERATION_DIALS doored, door 40, the
 missing list empty, the checker asserting closure
 outright) is receipted in
-receipts/DIALS7-laneA.md. G4
+receipts/DIALS7-laneA.md; Addendum v9
+(WITNESS_DIALS + STEALTH_DIALS sheeted + doored by
+their creating unit, snapshot re-capture deferred to
+the closure pass — the tree is mid-flight) is
+receipted in receipts/CLOSURE-WITNESS-laneG.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at
 integration.*

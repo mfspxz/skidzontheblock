@@ -57,6 +57,8 @@ const { EPISODE_DIALS } = await import('../client/js/systems/episodes.js');
 const { ZONE_DIALS } = await import('../client/js/systems/zone-net.js');
 const { PARTY_DIALS } = await import('../client/js/systems/party.js');
 const { FEDERATION_DIALS } = await import('../client/js/systems/federation.js');
+const { WITNESS_DIALS } = await import('../client/js/systems/witness.js');
+const { STEALTH_DIALS } = await import('../client/js/systems/stealth.js');
 const { DIALOGUE_UI_DIALS } = await import('../client/js/ui.js');
 
 let checks = 0;
@@ -106,9 +108,15 @@ console.log('credits alley');
 // ---------- the dials door ----------
 console.log('dials door');
 {
+  // SUPERSEDED in place (Closure Lane G): the key list gains
+  // stealth + witness — WITNESS_DIALS / STEALTH_DIALS arrive
+  // doored by their creating unit (the U-045 precedent), so
+  // the door's missing list stays empty.
   ok(Object.keys(DIAL_REGISTRIES).sort().join(',')
-    === 'a11y,barCrowd,books,buff,bus,cognition,config,credits,dawn,day,depot,dialogueUi,encounters,episodes,federation,input,jobs,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,press,replay,skytrain,sleep,stain,store,survival,sync,systems,transit,walls,weather,zoneNet,zoneStatus,zoneUi',
-    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation — the door missing list is empty)');
+    === 'a11y,barCrowd,books,buff,bus,cognition,config,credits,dawn,day,depot,dialogueUi,encounters,episodes,federation,input,jobs,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,press,replay,skytrain,sleep,stain,stealth,store,survival,sync,systems,transit,walls,weather,witness,zoneNet,zoneStatus,zoneUi',
+    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation + Closure Lane G witness/stealth — the door missing list is empty)');
+  ok(DIAL_REGISTRIES.witness === WITNESS_DIALS, "door key 'witness' is the registry itself (Closure Lane G)");
+  ok(DIAL_REGISTRIES.stealth === STEALTH_DIALS, "door key 'stealth' is the registry itself (Closure Lane G)");
   // The door holds the registries themselves, not copies — the
   // Wave 14 closure, proven by object identity per registry.
   const gapClosure = {

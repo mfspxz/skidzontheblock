@@ -65,6 +65,8 @@ import { EPISODE_DIALS } from './systems/episodes.js';
 import { ZONE_DIALS } from './systems/zone-net.js';
 import { PARTY_DIALS } from './systems/party.js';
 import { FEDERATION_DIALS } from './systems/federation.js';
+import { WITNESS_DIALS } from './systems/witness.js';
+import { STEALTH_DIALS } from './systems/stealth.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -223,6 +225,13 @@ export const DIAL_REGISTRIES = {
   // (0d1daad), so the door wires it under the
   // proposed key and the missing list is EMPTY again.
   federation: FEDERATION_DIALS,
+  // Closure Lane G door wiring: WITNESS_DIALS +
+  // STEALTH_DIALS (systems/witness.js, systems/stealth.js)
+  // arrive doored by their creating unit under the keys
+  // witness / stealth, the U-045 precedent — the missing
+  // list stays EMPTY.
+  witness: WITNESS_DIALS,
+  stealth: STEALTH_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   skytrain: SKYTRAIN_TUNING,

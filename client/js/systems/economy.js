@@ -164,9 +164,12 @@ function settleHandoff(result) {
     wrongBagHandler?.(details);
     emit('wrong-bag', details);
   } else if (clean) {
-    emit('served', { order: { ...order }, bag: handoff.bag, fill: result.fill });
+    // The checker's verdict rides the event (closure wave):
+    // systems/dealing.js's bag check flags a hot shot here —
+    // the engine reports it, the dealing layer receipts it.
+    emit('served', { order: { ...order }, bag: handoff.bag, fill: result.fill, verdict: result.verdict || null, hotShot: Boolean(result.hotShot) });
   } else {
-    emit('missed-bag', { order: { ...order }, bag: handoff.bag, fill: result?.fill || 0 });
+    emit('missed-bag', { order: { ...order }, bag: handoff.bag, fill: result?.fill || 0, verdict: result?.verdict || null });
   }
   removeOrder(order, wrongBag ? 'wrong-bag' : clean ? 'served' : 'missed-bag');
 }
@@ -315,5 +318,10 @@ export const Economy = {
   getQueue,
   consumeEvents,
 };
+
+// The dealing layer (systems/dealing.js) deals in these
+// vocabularies; they are this module's data, exported so
+// the bag check and the queue can never drift apart.
+export { PRODUCT_TYPES, BAG_TYPES };
 
 Economy.reset();

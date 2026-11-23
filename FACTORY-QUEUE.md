@@ -1987,6 +1987,35 @@ U-002 lands and the tree is worth mirroring.
     Unit 1 — formal handoff pending): dealer
     bodies now open conversations in the loop
     with tier + faction meters live.
+  - S4 DONE 2026-11-23 — INTEGRATION ACCEPTANCE
+    10/10, COORDINATOR-RE-RUN: F3 closed from
+    v1.js (the death check stands at the top of
+    V1.update too — a dying body is not treated,
+    billed, or revived by the ambulance in the
+    same step; respawn stands service vehicles
+    down; probe: unexplained 0¢); F4 closed (the
+    pointer is a canvas record drawn every frame
+    for a named 20s — "You died. Your stain waits
+    at (1255, 2663) — go and meet yourself.");
+    S3's sleep publisher lines landed (Unit 0).
+    Boundary stays TEST-VERIFIED — the human
+    playtest is the operational proof.
+  - PHASE 4 DONE 2026-11-23 (Lane B W12) — THE
+    DEV PLAN'S FINAL PHASE: WO-401 operator kit,
+    WO-402 travel + attestation LIVE on two real
+    blocks (flagship + gastown.cutecity.cc; rep
+    weights by trust, 30→15 at 0.5; carried
+    outfit dresses the ghost abroad; coordinator
+    re-ran the harness 24/24), WO-403 syndication
+    LIVE (a Gastown-born paper sits verified in a
+    Main & Hastings box). Every phase of the dev
+    plan is now built; Phase 0's exit rests on
+    the playtest + publish gates.
+  - Wave 23 Lane A DISPATCHED: BUNDLE v5 + ITCH
+    ZIP v5 (the tonight build). Wave 13 Lane B
+    DISPATCHED: deploy path first-class (DO
+    bindings in the estate helper, proof by
+    redeploy).
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

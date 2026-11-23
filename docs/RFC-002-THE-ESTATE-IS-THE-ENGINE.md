@@ -70,6 +70,15 @@ dials; no presets, no named groupings, no defaults baked in
 - D5. The RAG publishes THE BOOKS: real governor receipt
   aggregates from the live game economy. The press prints the
   proof (RFC-001 × RFC-002 crossover).
+- D6. Prove-or-break (Zack, 2026-11-22): the game is the
+  estate's proving ground — it exists to prove the other
+  suites, or break them trying. A suite the game breaks is a
+  finding, not an obstacle: the suite gets fixed until it is
+  itself 10/10. The game never ships a workaround whose job
+  is hiding a broken organelle. The bar for the game is the
+  same sentence as the bar for the estate: cute, shitty,
+  and fucking working — Game of the Year is the stated aim,
+  and "working" is the part with receipts.
 
 ## Sequencing
 

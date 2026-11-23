@@ -99,3 +99,10 @@ first.
 
 Selective adds only; Lane B's in-flight federation
 work and every other lane's files untouched.
+
+## 5. Unit 2 (Bundle v5) — SKIPPED on its condition
+
+receipts/INTEGRATION-S3.md is not committed at the
+time Unit 1 finished (no such file in git or on
+disk), so Bundle v5 was not assembled — per the
+brief, not waited on.

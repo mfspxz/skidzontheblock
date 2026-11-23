@@ -2016,6 +2016,70 @@ U-002 lands and the tree is worth mirroring.
     DISPATCHED: deploy path first-class (DO
     bindings in the estate helper, proof by
     redeploy).
+  - PLAY HOST LIVE 2026-11-23: https://play.
+    cutecity.cc/ serves the game on the estate's
+    own infra (Worker skidz-play, Workers Static
+    Assets, $0) — coordinator-verified 200s + the
+    profile-path 404. Payload = bundle v4 this
+    minute; the v5 swap is one command
+    (~/workspace/skidz-play-host/deploy.py) when
+    W23 lands. SECURITY CATCH BY THE LANE: the
+    bundle inputs carried ~1,303 files / ~66.8 MB
+    of `.edge-v1-*` Edge BROWSER PROFILE dirs
+    (History, Login Data, caches). Excluded by
+    rule in the host deploy (live-proven 404) and
+    now in W23's bundle + zip by urgent steering;
+    never published anywhere (the stale zip was
+    never uploaded). Their path in the tree is
+    named in W23's receipt — removal from the
+    bundle path is a separate routed step.
+  - Lane C W20 DONE 2026-11-23 (coordinator-
+    verified dialogue_loop 25/25, credits 67/67):
+    U-043 hookup live (dealer bodies open real
+    conversations in the loop; effects execute
+    through the runner), U-046 rides roster (14
+    rides; wheelchair 0.5 m/s, BMX 12 m/s pinned
+    for U-047), DOOR5 — FEDERATION_DIALS doored
+    as `federation`, the door's missing list
+    EMPTY. DIALS7 flip dispatched (Lane A W24);
+    S5 dispatched (the U-045 box glue in main.js —
+    conversations render through the box).
+  - BUNDLE v5 + ITCH ZIP v5 DONE 2026-11-23
+    (Lane A W23): Build-Id skidz-bundle-v5-
+    0ef791dc614e from HEAD 40a86e2; 229 files /
+    47.2 MB CLEAN (profiles excluded by rule);
+    acceptance 10/10 quoted against the bundled
+    tree. Zip REPLACED: 27,383,006 B, sha256
+    090ca002…, index.html at root, zero profiles,
+    zero sigs — ready for the principal's click.
+  - PLAY HOST SWAPPED TO v5 2026-11-23
+    (coordinator-run deploy + verify): live
+    BUNDLE-MANIFEST reads the v5 build id and
+    /js/main.js is byte-identical to the v5 dist
+    (12a712f5…). The first verify's MISMATCH was
+    this VM's egress proxy serving a cached v4
+    copy — cache-busted fetch proved the swap;
+    players off this proxy get v5 directly.
+  - EDGE PROFILES QUARANTINED 2026-11-23: the
+    five client/.edge-v1-* dirs (1,238 files were
+    GIT-TRACKED — committed at some earlier
+    point) moved to ~/workspace/quarantine/
+    edge-profiles-2026-11-23/ (67 MB, NOT
+    deleted), removed from HEAD + .gitignore'd.
+    They remain in git HISTORY (no-rewrite
+    doctrine) — if this repo ever goes public,
+    a history scrub is a scheduled prerequisite.
+    A second copy sits in incoming/v1-extract/
+    east-van-web/ (not a bundle input).
+  - GAP AUDIT DISPATCHED 2026-11-23 (principal's
+    order): four parallel auditors — economy &
+    crime; body, rides & games; story, missions
+    & world; shell & senses — every system
+    classified WIRED / BUILT-UNWIRED / PARTIAL /
+    DESIGN-ONLY / ABSENT against the design
+    docs + the code, incl. systems the order
+    didn't name. Register consolidates in docs/
+    GAP-AUDIT-2026-11-23.md.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

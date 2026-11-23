@@ -19,6 +19,16 @@
 // (clock readings + weather state) in = same snapshot out — there is
 // no randomness here to deal (CHANCE-DOCTRINE: the clock and the sky
 // are inputs, read before anything commits).
+//
+// Cross-session continuity (U-023): a cycle created WITHOUT a resume
+// point baselines silently on its first update (U-019). A cycle
+// created with `resumeFromMs` — the previous session's save instant
+// (the save.js envelope's savedAt the host read back) — starts from
+// THAT instant's game day instead, so the first update() after a
+// reload emits exactly the 07:00 rollovers the gap crossed: one per
+// missed break, in order, never compressed into one and never
+// skipped. Real Vancouver time is the only clock; nothing about the
+// gap is simulated or caught up — the rollovers are the accounting.
 
 import {
   createWeatherClient, updateWeather, survivalEffects, vancouverNow,
@@ -58,34 +68,71 @@ export function phaseFor(now, dials = DAY_DIALS) {
   return 'day';
 }
 
+// The day key one day after `key` (YYYY-MM-DD), via UTC date math
+// (day keys are calendar dates; UTC keeps the increment DST-free).
+function nextDayKey(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  const next = new Date(Date.UTC(y, m - 1, d + 1));
+  return `${next.getUTCFullYear()}-${pad2(next.getUTCMonth() + 1)}-${pad2(next.getUTCDate())}`;
+}
+
+// The rollover events between two game-day keys, oldest first: one
+// per 07:00 break crossed, each naming the day that ended and the
+// day that began. A backwards clock (fromKey after toKey) cannot be
+// un-crossed; it reports the single step back, as before U-023.
+function rolloverEvents(fromKey, toKey, now, nowMs) {
+  const events = [];
+  const make = (day, previousDay) => ({
+    type: 'day-rollover', day, previousDay, at: nowMs, hourFloat: now.hourFloat, text: now.text,
+  });
+  if (fromKey === toKey) return events;
+  if (fromKey > toKey) {
+    events.push(make(toKey, fromKey));
+    return events;
+  }
+  let cursor = fromKey;
+  // The guard only trips on a corrupt key: real gaps are days, not
+  // centuries, and a runaway loop must never hang the frame.
+  for (let guard = 0; guard < 4000 && cursor !== toKey; guard += 1) {
+    const next = nextDayKey(cursor);
+    events.push(make(next, cursor));
+    cursor = next;
+  }
+  if (cursor !== toKey) {
+    events.length = 0;
+    events.push(make(toKey, fromKey));
+  }
+  return events;
+}
+
 export function createDayCycle(options = {}) {
   const dials = { ...DAY_DIALS, ...(options.dials || {}) };
   const weather = options.weatherClient || createWeatherClient(options.weatherOptions);
   const clock = options.clock || vancouverNow;
-  let lastDayKey = null;
   let snap = null;
+  // The baseline: null for a fresh cycle (first update baselines
+  // silently), or the game day of the resume instant when the host
+  // passes resumeFromMs (U-023) — then the first update emits the
+  // gap's missed rollovers instead of swallowing them.
+  let lastDayKey = null;
+  let resumeDayKey = null;
+  if (Number.isFinite(options.resumeFromMs)) {
+    resumeDayKey = dayKeyFor(clock(options.resumeFromMs, weather.cfg), dials);
+    lastDayKey = resumeDayKey;
+  }
 
   // Advance the cycle to nowMs. Returns the events this call fired
   // (usually []): one { type: 'day-rollover', day, previousDay, at,
-  // hourFloat, text } per 07:00 crossing since the previous call.
-  // The first call only establishes the baseline — it fires nothing,
-  // so a fresh cycle never invents a settlement for a day it did
-  // not watch end.
+  // hourFloat, text } per 07:00 crossing since the previous call —
+  // or, on the first call of a resumed cycle, per crossing the
+  // offline gap contained. A fresh cycle's first call only
+  // establishes the baseline — it fires nothing, so it never
+  // invents a settlement for a day it did not watch end.
   function update(nowMs = Date.now()) {
     updateWeather(weather, nowMs);
     const now = clock(nowMs, weather.cfg);
     const key = dayKeyFor(now, dials);
-    const events = [];
-    if (lastDayKey !== null && key !== lastDayKey) {
-      events.push({
-        type: 'day-rollover',
-        day: key,
-        previousDay: lastDayKey,
-        at: nowMs,
-        hourFloat: now.hourFloat,
-        text: now.text,
-      });
-    }
+    const events = lastDayKey === null ? [] : rolloverEvents(lastDayKey, key, now, nowMs);
     lastDayKey = key;
     snap = {
       now,
@@ -114,6 +161,8 @@ export function createDayCycle(options = {}) {
     now: () => (snap ? snap.now : null),
     hourFloat: () => (snap ? snap.hourFloat : null),
     dayKey: () => lastDayKey,
+    // The game day this cycle resumed from (null when fresh).
+    resumeDayKey: () => resumeDayKey,
     phase: () => (snap ? snap.phase : null),
     // Survival surface, recomputed from the live weather state on
     // every read (survivalEffects is a pure function of the client).

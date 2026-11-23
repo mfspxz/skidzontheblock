@@ -185,5 +185,85 @@ setTextScale(1.5);
 }
 setTextScale(1);
 
+// --- layout reflow probe (WO-X04 follow-through) ------------------
+console.log('layout reflow');
+const { getLayoutBoxes } = await import(new URL('../client/js/ui.js', import.meta.url));
+function boxesWithin(boxes, w, h) {
+  return boxes.length > 0 && boxes.every((b) => b.x >= 0 && b.y >= 0
+    && b.x + b.w <= w && b.y + b.h <= h && b.w > 0 && b.h > 0);
+}
+setTextScale(1);
+{
+  const { ctx } = makeCtx();
+  UI.showMenu(null);
+  UI.draw(ctx, state);
+  check('layout boxes recorded at 1x', getLayoutBoxes().length >= 12);
+  check('all boxes inside the canvas at 1x', boxesWithin(getLayoutBoxes(), 960, 540));
+}
+setTextScale(1.6);
+{
+  const { ctx } = makeCtx();
+  UI.showMenu('menu');
+  UI.draw(ctx, state);
+  const boxes = getLayoutBoxes();
+  check('layout boxes recorded at 1.6x (HUD + panel + prompt)', boxes.length >= 14);
+  check('no HUD/panel element box exceeds the canvas at 1.6x', boxesWithin(boxes, 960, 540));
+  const panel = boxes.find((b) => b.id === 'panel');
+  const title = boxes.find((b) => b.id === 'panel-title');
+  check('panel exists at 1.6x and the scaled title fits inside it',
+    Boolean(panel && title) && title.x >= panel.x && title.x + title.w <= panel.x + panel.w);
+  const hud = boxes.find((b) => b.id === 'hud');
+  check('HUD grew past the shipped 66px at 1.6x (reflow, not overflow)',
+    Boolean(hud) && hud.h > 66);
+  UI.showMenu(null);
+}
+setTextScale(1);
+
+// --- canvas hit targets (WO-X04 follow-through) -------------------
+console.log('canvas hit targets');
+const {
+  Input, registerHitTarget, unregisterHitTarget, clearHitTargets,
+  getHitTargets, hitTestTargets, activateHitTarget,
+} = await import(new URL('../client/js/input.js', import.meta.url));
+clearHitTargets();
+{
+  const grown = registerHitTarget({ id: 't1', action: 'interact', x: 100, y: 100, width: 20, height: 12 });
+  check('small canvas rect grows to the touch minimum',
+    grown.width >= INPUT_DIALS.touchTargetMinPx && grown.height >= INPUT_DIALS.touchTargetMinPx);
+  check('grown target still covers its source rect centre',
+    hitTestTargets(110, 106)?.id === 't1');
+  check('miss returns null', activateHitTarget(900, 500) === null);
+  const hit = activateHitTarget(110, 106);
+  check('activation returns the target', hit?.id === 't1');
+  check('activation fires the action through the press pipeline',
+    Input.isPressed('interact') === true);
+  check('a tap is one press, not a hold', Input.isPressed('interact') === false
+    && Input.isDown('interact') === false);
+  check('unregister removes the target', unregisterHitTarget('t1') === true
+    && hitTestTargets(110, 106) === null);
+}
+{
+  // Wired path: ui.js registers its drawn prompt; a tap on the
+  // prompt's stored target fires the prompt's action.
+  clearHitTargets();
+  UI.showPrompt('E — talk to the lookout', 'interact');
+  const { ctx } = makeCtx();
+  UI.draw(ctx, state);
+  const prompt = getHitTargets().find((t) => t.id === 'prompt');
+  check('drawn prompt registers a hit target', Boolean(prompt));
+  check('prompt hit target meets the touch minimum',
+    Boolean(prompt) && prompt.width >= INPUT_DIALS.touchTargetMinPx
+    && prompt.height >= INPUT_DIALS.touchTargetMinPx);
+  const cx = prompt.x + prompt.width / 2;
+  const cy = prompt.y + prompt.height / 2;
+  check('tapping the prompt activates its action',
+    activateHitTarget(cx, cy)?.id === 'prompt' && Input.isPressed('interact') === true);
+  UI.showPrompt('');
+  UI.draw(ctx, state);
+  check('clearing the prompt removes its hit target',
+    getHitTargets().find((t) => t.id === 'prompt') === undefined);
+  clearHitTargets();
+}
+
 console.log(failures === 0 ? 'WO-X04 A11Y OK' : `WO-X04 A11Y: ${failures} FAILURES`);
 process.exit(failures === 0 ? 0 : 1);

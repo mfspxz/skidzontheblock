@@ -1,7 +1,7 @@
 // Owns HUD updates, prompts, and menus.
 
 import { CONFIG } from './config.js';
-import { Input, INPUT_DIALS } from './input.js';
+import { Input, INPUT_DIALS, registerHitTarget, unregisterHitTarget } from './input.js';
 import { Map } from './map.js';
 
 const DEFAULT_WIDTH = 960;
@@ -90,6 +90,14 @@ export const A11Y_DIALS = {
   textScaleMax: 1.6,  // dial: clamp ceiling for the scale
   // One touch-target dial for the client, owned by input.js.
   touchTargetMinPx: INPUT_DIALS.touchTargetMinPx,
+  // Layout reflow (WO-X04 follow-through): the HUD is a flow
+  // layout driven by these dials, so bigger text wraps to more
+  // rows instead of overflowing the canvas.
+  charWidthRatio: 0.62, // dial: est. monospace char width / font px (conservative)
+  layoutGapPx: 14,      // dial: horizontal gap between flowed HUD items
+  layoutRowGapPx: 6,    // dial: vertical gap between flowed HUD rows
+  panelMarginPx: 16,    // dial: min gap between a panel and the canvas edge
+  promptMaxLines: 2,    // dial: prompt text wraps to at most this many lines
 };
 
 const a11y = { ...A11Y_DIALS };
@@ -200,7 +208,28 @@ let daySystem = null;
 let latestState = {};
 let activeMenu = null;
 let promptText = '';
+let promptAction = null;
 let lastHUD = null;
+// Layout probe surface (WO-X04 follow-through): every box the
+// last draw placed, { id, x, y, w, h } in canvas px. Tests and
+// tooling read this to prove nothing overflows at any scale.
+let layoutBoxes = [];
+let lastHudHeight = HUD_HEIGHT;
+
+export function getLayoutBoxes() {
+  return layoutBoxes.map((b) => ({ ...b }));
+}
+
+function recordBox(id, x, y, w, h) {
+  layoutBoxes.push({ id, x, y, w, h });
+}
+
+// Conservative text-width estimate for layout: monospace glyphs
+// run ~0.6em; the dial pads that so flowed rows wrap early
+// rather than late. Used for layout only — drawn text is real.
+function estTextWidth(text, px) {
+  return String(text).length * scaledFontPx(px) * a11y.charWidthRatio;
+}
 
 function finite(value, fallback = 0) {
   return Number.isFinite(value) ? value : fallback;
@@ -263,14 +292,14 @@ function drawText(ctx, text, x, y, color = COLORS.text, align = 'left') {
   ctx.fillText(String(text), x, y);
 }
 
-function drawStat(ctx, label, value, x, y) {
+function drawStat(ctx, label, value, x, y, barWidth = STAT_BAR_WIDTH) {
   const normalized = clamp(finite(value, 0), 0, 100);
   drawText(ctx, label, x, y, COLORS.muted);
   ctx.fillStyle = '#303a40';
-  ctx.fillRect(x, y + 5, STAT_BAR_WIDTH, STAT_BAR_HEIGHT);
+  ctx.fillRect(x, y + 5, barWidth, STAT_BAR_HEIGHT);
   ctx.fillStyle = normalized <= 25 ? COLORS.bad : normalized <= 50 ? COLORS.warn : COLORS.good;
-  ctx.fillRect(x, y + 5, STAT_BAR_WIDTH * normalized / 100, STAT_BAR_HEIGHT);
-  drawText(ctx, Math.ceil(normalized), x + STAT_BAR_WIDTH - 2, y, COLORS.text, 'right');
+  ctx.fillRect(x, y + 5, barWidth * normalized / 100, STAT_BAR_HEIGHT);
+  drawText(ctx, Math.ceil(normalized), x + barWidth - 2, y, COLORS.text, 'right');
 }
 
 function buildHUD(state) {
@@ -294,38 +323,83 @@ function buildHUD(state) {
 function drawHUD(ctx, state, width) {
   const hud = buildHUD(state);
   lastHUD = hud;
+  const px13 = scaledFontPx(13);
+  const px10 = scaledFontPx(10);
+  const barWidth = Math.round(STAT_BAR_WIDTH * a11y.textScale);
+  const statH = px10 + 5 + STAT_BAR_HEIGHT;
+
+  // Flow items: each knows its content box and how to draw
+  // itself at a placed (x, top). The layout pass below wraps
+  // items onto fresh rows when they would pass the right edge,
+  // so at high text scale the HUD grows rows instead of
+  // overflowing (WO-X04 follow-through).
+  const textItem = (id, text, px, bold, color) => ({
+    id, w: estTextWidth(text, px), h: px,
+    draw(x, top) {
+      ctx.font = font(px, bold);
+      drawText(ctx, text, x, top + px, color);
+    },
+  });
+  const statItem = (id, label, value) => ({
+    id, w: barWidth, h: statH,
+    draw(x, top) {
+      ctx.font = font(10);
+      drawStat(ctx, label, value, x, top + px10, barWidth);
+    },
+  });
+  const items = [
+    textItem('cash', `${CASH_LABEL} $${Math.floor(hud.cash)}`, 13, true, COLORS.cash),
+    textItem('product', `${PRODUCT_LABEL} ${Math.floor(hud.product)}/${CONFIG.ECONOMY.productCap}`, 13, true, COLORS.product),
+    textItem('clock', `${DAY_LABEL} ${hud.day}  ${hud.clock}`, 13, true, COLORS.text),
+    textItem('globalRep', `${GLOBAL_REP_LABEL} ${Math.floor(hud.globalRep)}`, 13, true, COLORS.good),
+    statItem('health', HEALTH_LABEL, hud.health),
+    statItem('sanity', SANITY_LABEL, hud.sanity),
+    statItem('sleep', SLEEP_LABEL, hud.sleep),
+    statItem('battery', BATTERY_LABEL, hud.battery),
+    // Faction rep is glyph + colour + label, never colour-only (WO-X04).
+    textItem('rep-rock', `${factionTag('rock')} ${Math.floor(hud.rock)}`, 10, false, FACTION_CODING.rock.color),
+    textItem('rep-down', `${factionTag('down')} ${Math.floor(hud.down)}`, 10, false, FACTION_CODING.down.color),
+    textItem('rep-side', `${factionTag('side')} ${Math.floor(hud.side)}`, 10, false, FACTION_CODING.side.color),
+  ];
+
+  // Layout pass: place left→right, wrap at the right edge.
+  let cursorX = HUD_PADDING;
+  let rowTop = HUD_PADDING;
+  let rowH = 0;
+  for (const item of items) {
+    if (cursorX > HUD_PADDING && cursorX + item.w > width - HUD_PADDING) {
+      rowTop += rowH + a11y.layoutRowGapPx;
+      cursorX = HUD_PADDING;
+      rowH = 0;
+    }
+    item.x = cursorX;
+    item.y = rowTop;
+    cursorX += item.w + a11y.layoutGapPx;
+    rowH = Math.max(rowH, item.h);
+  }
+  const hudHeight = rowTop + rowH + HUD_PADDING;
+  lastHudHeight = hudHeight;
+
   ctx.fillStyle = COLORS.shade;
-  ctx.fillRect(0, 0, width, HUD_HEIGHT);
+  ctx.fillRect(0, 0, width, hudHeight);
   ctx.fillStyle = COLORS.panelEdge;
-  ctx.fillRect(0, HUD_HEIGHT - 2, width, 2);
-
-  ctx.font = font(13, true);
-  drawText(ctx, `${CASH_LABEL} $${Math.floor(hud.cash)}`, HUD_PADDING, 18, COLORS.cash);
-  drawText(ctx, `${PRODUCT_LABEL} ${Math.floor(hud.product)}/${CONFIG.ECONOMY.productCap}`, 133, 18, COLORS.product);
-  drawText(ctx, `${DAY_LABEL} ${hud.day}  ${hud.clock}`, 300, 18);
-  drawText(ctx, `${GLOBAL_REP_LABEL} ${Math.floor(hud.globalRep)}`, width - HUD_PADDING, 18, COLORS.good, 'right');
-
-  ctx.font = font(10);
-  const statGap = Math.max(79, (width - 360) / 4);
-  drawStat(ctx, HEALTH_LABEL, hud.health, HUD_PADDING, 39);
-  drawStat(ctx, SANITY_LABEL, hud.sanity, HUD_PADDING + statGap, 39);
-  drawStat(ctx, SLEEP_LABEL, hud.sleep, HUD_PADDING + statGap * 2, 39);
-  drawStat(ctx, BATTERY_LABEL, hud.battery, HUD_PADDING + statGap * 3, 39);
-
-  // Faction rep is glyph + colour + label, never colour-only (WO-X04).
-  const repX = width - 222;
-  drawText(ctx, `${factionTag('rock')} ${Math.floor(hud.rock)}`, repX, 42, FACTION_CODING.rock.color);
-  drawText(ctx, `${factionTag('down')} ${Math.floor(hud.down)}`, repX + 73, 42, FACTION_CODING.down.color);
-  drawText(ctx, `${factionTag('side')} ${Math.floor(hud.side)}`, repX + 146, 42, FACTION_CODING.side.color);
+  ctx.fillRect(0, hudHeight - 2, width, 2);
+  recordBox('hud', 0, 0, width, hudHeight);
+  for (const item of items) {
+    item.draw(item.x, item.y);
+    recordBox(item.id, item.x, item.y, item.w, item.h);
+  }
+  return hudHeight;
 }
 
-function drawMinimap(ctx, state, width) {
+function drawMinimap(ctx, state, width, hudHeight = lastHudHeight) {
   if (!cityMap) return;
   const player = playerFrom(state);
   const mapWidth = finite(cityMap.width, DEFAULT_WIDTH);
   const mapHeight = finite(cityMap.height, DEFAULT_HEIGHT);
   const x = width - MINIMAP_WIDTH - MINIMAP_MARGIN;
-  const y = HUD_HEIGHT + MINIMAP_MARGIN;
+  const y = hudHeight + MINIMAP_MARGIN;
+  recordBox('minimap', x, y, MINIMAP_WIDTH, MINIMAP_HEIGHT);
   const innerX = x + 7;
   const innerY = y + 18;
   const innerWidth = MINIMAP_WIDTH - 14;
@@ -379,68 +453,157 @@ function drawMinimap(ctx, state, width) {
   drawText(ctx, zone, x + MINIMAP_WIDTH / 2, y + MINIMAP_HEIGHT - 9, COLORS.text, 'center');
 }
 
+// Greedy word wrap against the real measurer when the ctx has
+// one, else the layout estimator. Returns at most maxLines
+// lines (the last line absorbs the overflow with an ellipsis).
+function wrapText(ctx, text, px, bold, maxWidth, maxLines) {
+  const measure = (t) => (typeof ctx.measureText === 'function'
+    ? ctx.measureText(t).width
+    : estTextWidth(t, px));
+  ctx.font = font(px, bold);
+  const words = String(text).split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && measure(next) > maxWidth) {
+      lines.push(line);
+      line = word;
+      if (lines.length === maxLines) break;
+    } else {
+      line = next;
+    }
+  }
+  if (lines.length < maxLines && line) lines.push(line);
+  if (lines.length === maxLines) {
+    const joined = lines.join(' ');
+    if (joined.length < String(text).length && !lines[maxLines - 1].endsWith('…')) {
+      lines[maxLines - 1] = `${lines[maxLines - 1]}…`;
+    }
+  }
+  return { lines, measure };
+}
+
 function drawPrompt(ctx, width, height) {
   const text = promptText || DEFAULT_PROMPT;
-  if (!text) return;
-  ctx.font = font(12, true);
-  const measured = typeof ctx.measureText === 'function' ? ctx.measureText(text).width : text.length * 8;
-  const boxWidth = Math.min(width - 24, measured + 30);
+  if (!text) {
+    unregisterHitTarget('prompt');
+    return;
+  }
+  const px = scaledFontPx(12);
+  const lineH = px + 4;
+  const { lines, measure } = wrapText(ctx, text, 12, true, width - 24 - 30, a11y.promptMaxLines);
+  const widest = Math.max(...lines.map((l) => measure(l)));
+  const boxWidth = Math.min(width - 24, widest + 30);
+  const boxHeight = lines.length * lineH + 12;
   const x = (width - boxWidth) / 2;
-  const y = height - PROMPT_BOTTOM - 28;
+  const y = height - PROMPT_BOTTOM - boxHeight;
   ctx.fillStyle = COLORS.shade;
-  ctx.fillRect(x, y, boxWidth, 30);
+  ctx.fillRect(x, y, boxWidth, boxHeight);
   ctx.strokeStyle = COLORS.panelEdge;
-  ctx.strokeRect(x + 0.5, y + 0.5, boxWidth - 1, 29);
-  drawText(ctx, text, width / 2, y + 20, COLORS.text, 'center');
+  ctx.strokeRect(x + 0.5, y + 0.5, boxWidth - 1, boxHeight - 1);
+  ctx.font = font(12, true);
+  lines.forEach((line, i) => {
+    drawText(ctx, line, width / 2, y + 6 + px + i * lineH, COLORS.text, 'center');
+  });
+  recordBox('prompt', x, y, boxWidth, boxHeight);
+  // Interactive prompts are canvas hit targets (WO-X04
+  // follow-through): input.js grows the stored rect to the
+  // touch-target dial, so a drawn prompt is always tappable.
+  if (promptAction) {
+    registerHitTarget({
+      id: 'prompt', action: promptAction, x, y, width: boxWidth, height: boxHeight,
+      bounds: { width, height },
+    });
+  } else {
+    unregisterHitTarget('prompt');
+  }
+}
+
+// Draw one menu line centred, wrapped to the panel width, and
+// record each line's box. Returns the y just past the text.
+function drawMenuLine(ctx, id, text, cx, y, panelW, px, bold, color) {
+  const { lines, measure } = wrapText(ctx, text, px, bold, panelW - 32, 3);
+  const lineH = scaledFontPx(px) + 4;
+  ctx.font = font(px, bold);
+  lines.forEach((line, i) => {
+    const w = measure(line);
+    drawText(ctx, line, cx, y + i * lineH, color, 'center');
+    recordBox(id, cx - w / 2, y + i * lineH - scaledFontPx(px), w, scaledFontPx(px));
+  });
+  return y + lines.length * lineH;
 }
 
 function drawPanel(ctx, width, height, title) {
-  const x = (width - PANEL_WIDTH) / 2;
-  const y = (height - PANEL_HEIGHT) / 2;
+  // Panel reflows with the text scale (WO-X04 follow-through):
+  // it widens until the scaled title fits and grows taller as
+  // the title font grows, always inside the canvas margins.
+  const titlePx = scaledFontPx(24);
+  const titleW = estTextWidth(title, 24);
+  const panelW = Math.min(
+    width - a11y.panelMarginPx * 2,
+    Math.max(PANEL_WIDTH, titleW + 64),
+  );
+  const panelH = Math.min(
+    height - a11y.panelMarginPx * 2,
+    PANEL_HEIGHT + (titlePx - 24) * 2,
+  );
+  const x = (width - panelW) / 2;
+  const y = (height - panelH) / 2;
   ctx.fillStyle = 'rgba(0, 0, 0, 0.68)';
   ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = COLORS.panel;
-  ctx.fillRect(x, y, PANEL_WIDTH, PANEL_HEIGHT);
+  ctx.fillRect(x, y, panelW, panelH);
   ctx.strokeStyle = COLORS.panelEdge;
   ctx.lineWidth = 2;
-  ctx.strokeRect(x + 1, y + 1, PANEL_WIDTH - 2, PANEL_HEIGHT - 2);
+  ctx.strokeRect(x + 1, y + 1, panelW - 2, panelH - 2);
   ctx.font = font(24, true);
   drawText(ctx, title, width / 2, y + 52, COLORS.text, 'center');
-  return { x, y };
+  recordBox('panel', x, y, panelW, panelH);
+  recordBox('panel-title', width / 2 - titleW / 2, y + 52 - titlePx, titleW, titlePx);
+  return { x, y, w: panelW, h: panelH };
+}
+
+// The menu's primary action line is a canvas hit target: at
+// touch scale the whole line is tappable, not just readable.
+function registerMenuAction(ctx, text, cx, baselineY, px, panelW) {
+  const w = Math.min(panelW - 32, estTextWidth(text, px));
+  registerHitTarget({
+    id: 'menu-action', action: 'action',
+    x: cx - w / 2, y: baselineY - scaledFontPx(px), width: w, height: scaledFontPx(px),
+  });
 }
 
 function drawMenu(ctx, state, width, height) {
   if (!activeMenu) return;
   if (activeMenu === 'menu') {
     const panel = drawPanel(ctx, width, height, GAME_TITLE);
-    ctx.font = font(13);
-    drawText(ctx, GAME_SUBTITLE, width / 2, panel.y + 115, COLORS.muted, 'center');
-    ctx.font = font(15, true);
-    drawText(ctx, START_PROMPT, width / 2, panel.y + 230, COLORS.cash, 'center');
+    drawMenuLine(ctx, 'menu-subtitle', GAME_SUBTITLE, width / 2, panel.y + 115, panel.w, 13, false, COLORS.muted);
+    drawMenuLine(ctx, 'menu-start', START_PROMPT, width / 2, panel.y + 230, panel.w, 15, true, COLORS.cash);
+    registerMenuAction(ctx, START_PROMPT, width / 2, panel.y + 230, 15, panel.w);
     return;
   }
   if (activeMenu === 'select') {
     const panel = drawPanel(ctx, width, height, SELECT_TITLE);
-    ctx.font = font(13);
-    drawText(ctx, SELECT_BODY, width / 2, panel.y + 115, COLORS.muted, 'center');
-    ctx.font = font(15, true);
-    drawText(ctx, SELECT_ACTION, width / 2, panel.y + 230, COLORS.cash, 'center');
+    drawMenuLine(ctx, 'select-body', SELECT_BODY, width / 2, panel.y + 115, panel.w, 13, false, COLORS.muted);
+    drawMenuLine(ctx, 'select-action', SELECT_ACTION, width / 2, panel.y + 230, panel.w, 15, true, COLORS.cash);
+    registerMenuAction(ctx, SELECT_ACTION, width / 2, panel.y + 230, 15, panel.w);
     return;
   }
   if (activeMenu === 'pause') {
     const panel = drawPanel(ctx, width, height, 'PAUSED — EVEN THE PIGEONS ARE WAITING');
-    ctx.font = font(15, true);
-    drawText(ctx, 'Esc resume · M sound · J journal', width / 2, panel.y + 145, COLORS.cash, 'center');
-    drawText(ctx, 'Your poor decisions will be preserved exactly as you left them.', width / 2, panel.y + 185, COLORS.muted, 'center');
+    drawMenuLine(ctx, 'pause-keys', 'Esc resume · M sound · J journal', width / 2, panel.y + 145, panel.w, 15, true, COLORS.cash);
+    drawMenuLine(ctx, 'pause-note', 'Your poor decisions will be preserved exactly as you left them.', width / 2, panel.y + 185, panel.w, 13, false, COLORS.muted);
     return;
   }
   if (activeMenu === 'journal') {
     const panel = drawPanel(ctx, width, height, JOURNAL_TITLE);
     const journal = state.journal || {};
     const total = (journal.legit?.length || 0) + (journal.burns?.length || 0);
-    ctx.font = font(13);
-    if (total === 0) drawText(ctx, JOURNAL_EMPTY, width / 2, panel.y + 120, COLORS.muted, 'center');
-    drawText(ctx, CLOSE_PROMPT, width / 2, panel.y + PANEL_HEIGHT - 32, COLORS.muted, 'center');
+    if (total === 0) {
+      drawMenuLine(ctx, 'journal-empty', JOURNAL_EMPTY, width / 2, panel.y + 120, panel.w, 13, false, COLORS.muted);
+    }
+    drawMenuLine(ctx, 'journal-close', CLOSE_PROMPT, width / 2, panel.y + panel.h - 32, panel.w, 13, false, COLORS.muted);
   }
 }
 
@@ -476,8 +639,10 @@ function draw(ctx, state = latestState) {
   const height = finite(ctx.canvas?.height, finite(canvas?.height, DEFAULT_HEIGHT));
   ctx.save();
   ctx.textBaseline = 'alphabetic';
-  drawHUD(ctx, latestState, width);
-  drawMinimap(ctx, latestState, width);
+  layoutBoxes = [];
+  unregisterHitTarget('menu-action');
+  const hudHeight = drawHUD(ctx, latestState, width);
+  drawMinimap(ctx, latestState, width, hudHeight);
   drawPrompt(ctx, width, height);
   drawMenu(ctx, latestState, width, height);
   ctx.restore();
@@ -489,8 +654,11 @@ function setHUD(state) {
   return lastHUD;
 }
 
-function showPrompt(text) {
+function showPrompt(text, action = null) {
   promptText = typeof text === 'string' ? text : '';
+  // Optional: when the prompt asks for a tap, name the input
+  // action it fires; drawPrompt registers it as a hit target.
+  promptAction = typeof action === 'string' ? action : null;
 }
 
 function showMenu(name) {
@@ -515,4 +683,5 @@ export const UI = {
   factionCoding,
   drawFactionMarker,
   getA11yDials: () => ({ ...a11y }),
+  getLayoutBoxes,
 };

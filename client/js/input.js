@@ -71,6 +71,69 @@ export function applyTouchTargets(elements, dials = INPUT_DIALS) {
   }
   return grown;
 }
+// --- canvas hit targets (WO-X04 follow-through) -------------------
+// Canvas-drawn prompts (ui.js) have no DOM node, so their tap
+// targets live here: a registry of rects, each grown to the
+// touch-target dial on registration and hit-tested on canvas
+// pointerdown. Activation feeds the same press pipeline as the
+// keyboard and the DOM buttons — one input contract.
+const hitTargets = new Map();
+
+// Register (or replace) a canvas hit target. The stored rect is
+// the source rect grown symmetrically to at least the dial in
+// both dimensions, clamped inside `bounds` when given. Returns
+// the stored target, or null for a malformed rect.
+export function registerHitTarget({ id, action, x, y, width, height, bounds } = {}) {
+  if (!id || ![x, y, width, height].every(Number.isFinite)) return null;
+  const min = INPUT_DIALS.touchTargetMinPx;
+  const w = Math.max(width, min);
+  const h = Math.max(height, min);
+  let nx = x - (w - width) / 2;
+  let ny = y - (h - height) / 2;
+  if (bounds && Number.isFinite(bounds.width) && Number.isFinite(bounds.height)) {
+    nx = Math.max(0, Math.min(nx, Math.max(0, bounds.width - w)));
+    ny = Math.max(0, Math.min(ny, Math.max(0, bounds.height - h)));
+  }
+  const target = { id, action: action || null, x: nx, y: ny, width: w, height: h };
+  hitTargets.set(id, target);
+  return target;
+}
+
+export function unregisterHitTarget(id) {
+  return hitTargets.delete(id);
+}
+
+export function clearHitTargets() {
+  hitTargets.clear();
+}
+
+export function getHitTargets() {
+  return [...hitTargets.values()].map((t) => ({ ...t }));
+}
+
+// Topmost (most recently registered) target containing the point.
+export function hitTestTargets(x, y) {
+  let hit = null;
+  for (const t of hitTargets.values()) {
+    if (x >= t.x && x <= t.x + t.width && y >= t.y && y <= t.y + t.height) hit = t;
+  }
+  return hit;
+}
+
+// A canvas tap is a press, not a hold: press + release through
+// the shared pipeline leaves exactly one pending press for
+// isPressed() consumers. Returns the activated target or null.
+export function activateHitTarget(x, y) {
+  const target = hitTestTargets(x, y);
+  if (!target) return null;
+  if (target.action && actionSources.has(target.action)) {
+    const source = `canvas:${target.id}`;
+    pressAction(target.action, source);
+    releaseAction(target.action, source);
+  }
+  return target;
+}
+
 const movementKeys = new Set();
 const actionSources = new Map(ACTION_NAMES.map(name => [name, new Set()]));
 const pendingPresses = new Map(ACTION_NAMES.map(name => [name, 0]));
@@ -259,6 +322,19 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) resetAll();
 });
 
+// Canvas taps route to the hit-target registry (WO-X04
+// follow-through): ui.js registers its drawn prompts, a tap on
+// one fires its action through the shared press pipeline.
+const gameCanvas = document.getElementById('game');
+if (gameCanvas && typeof gameCanvas.addEventListener === 'function') {
+  gameCanvas.addEventListener('pointerdown', (event) => {
+    const rect = typeof gameCanvas.getBoundingClientRect === 'function'
+      ? gameCanvas.getBoundingClientRect()
+      : { left: 0, top: 0 };
+    activateHitTarget(event.clientX - rect.left, event.clientY - rect.top);
+  });
+}
+
 if (joystickZone && joystick && joystickKnob) {
   joystickZone.addEventListener('pointerdown', event => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -305,6 +381,10 @@ for (const button of actionButtons) {
   });
 }
 
-const Input = { getMoveVector, isPressed, isDown, getHoldTime };
+const Input = {
+  getMoveVector, isPressed, isDown, getHoldTime,
+  registerHitTarget, unregisterHitTarget, clearHitTargets, getHitTargets,
+  hitTestTargets, activateHitTarget,
+};
 
 export { Input };

@@ -41,6 +41,15 @@ export const Player = {
   vx: 0,
   vy: 0,
   facing: 'down',
+  // INTEGRATION S3 seam (Stream 1's named cross-call): while
+  // a dealt night is simulating, movement input must not move
+  // the body. The host (main.js) owns the sleep state — its
+  // `sleeping` local in beginNightSleep/endNightSleep — and
+  // publishes it onto this flag (the exact two lines are
+  // spec'd in receipts/INTEGRATION-S3.md). Until the host
+  // publishes, the flag stays false and movement is exactly
+  // the shipped behaviour: the gate fails open, never shut.
+  sleeping: false,
   stats: {
     health: CONFIG.PLAYER.health,
     sanity: CONFIG.PLAYER.sanity,
@@ -49,6 +58,15 @@ export const Player = {
   },
 
   update(dt) {
+    // Asleep: the body does not walk. Velocity is zeroed so
+    // nothing downstream (draw, recorder, encounters) sees a
+    // sleeper in motion; position and facing stay as dealt.
+    if (this.sleeping) {
+      this.vx = 0;
+      this.vy = 0;
+      return;
+    }
+
     const move = Input.getMoveVector();
     let moveX = move.x;
     let moveY = move.y;

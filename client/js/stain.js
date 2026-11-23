@@ -25,6 +25,14 @@ export const STAIN_DIALS = {
   ghostSampleMax: 6,     // ambient ghosts sampled per zone (§4.2)
   cinemaProgrammeLimit: 5, // stains screened per cinema night (U-014)
   cinemaZone: 'pigeon-park',
+  // Ghost render tuning (WO-X01 audit): what the player sees.
+  ghostAlphaGolden: 0.85,  // T4 ghost
+  ghostAlphaFlat: 0.6,     // bus ghost
+  ghostAlphaDrip: 0.6,     // rain/cold/wet ghost
+  ghostAlphaClutch: 0.6,   // dug ghost
+  ghostAlphaPale: 0.5,     // every other ghost
+  ghostScaleYFlat: 0.25,   // bus ghosts render pancaked
+  ghostDripAlphaFactor: 0.7, // drip pass at this fraction of skin alpha
 };
 
 const ACCOUNT_KEY = 'skidz.account.v1';
@@ -237,15 +245,15 @@ export function dreamStainPlayback(dreamStain, replayStore) {
 // playing on loop offsets. A ghost cannot touch you — it is pure
 // playback state plus a skin.
 
-export function ghostSkin(cause, tier) {
-  if (tier === 'T4') return { style: 'golden', alpha: 0.85, scaleY: 1, drip: false, clutch: false };
+export function ghostSkin(cause, tier, dials = STAIN_DIALS) {
+  if (tier === 'T4') return { style: 'golden', alpha: dials.ghostAlphaGolden, scaleY: 1, drip: false, clutch: false };
   switch (cause) {
-    case 'bus': return { style: 'flat', alpha: 0.6, scaleY: 0.25, drip: false, clutch: false };
+    case 'bus': return { style: 'flat', alpha: dials.ghostAlphaFlat, scaleY: dials.ghostScaleYFlat, drip: false, clutch: false };
     case 'rain':
     case 'cold':
-    case 'wet': return { style: 'drip', alpha: 0.6, scaleY: 1, drip: true, clutch: false };
-    case 'dug': return { style: 'clutch', alpha: 0.6, scaleY: 1, drip: false, clutch: true };
-    default: return { style: 'pale', alpha: 0.5, scaleY: 1, drip: false, clutch: false };
+    case 'wet': return { style: 'drip', alpha: dials.ghostAlphaDrip, scaleY: 1, drip: true, clutch: false };
+    case 'dug': return { style: 'clutch', alpha: dials.ghostAlphaClutch, scaleY: 1, drip: false, clutch: true };
+    default: return { style: 'pale', alpha: dials.ghostAlphaPale, scaleY: 1, drip: false, clutch: false };
   }
 }
 
@@ -315,7 +323,7 @@ export function drawGhost(ctx, state, skin, camera = { x: 0, y: 0 }) {
   if (skin.drip) {
     ctx.save();
     ctx.translate(-camera.x, -camera.y);
-    ctx.globalAlpha = skin.alpha * 0.7;
+    ctx.globalAlpha = skin.alpha * STAIN_DIALS.ghostDripAlphaFactor;
     ctx.fillStyle = '#9fd0ff';
     ctx.fillRect(Math.round(state.x) - 4, Math.round(state.y) + 14, 1, 3);
     ctx.fillRect(Math.round(state.x) + 3, Math.round(state.y) + 15, 1, 2);

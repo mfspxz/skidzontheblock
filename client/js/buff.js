@@ -40,6 +40,9 @@ export const BUFF_DIALS = {
   dripPxPerMm: 1.2,          // drip length per mm of precipitation at signing
   dripMaxPx: 42,             // a storm can only streak so far
   dripEveryNthPoint: 3,      // drip sources along a stroke
+  dripJitterBase: 0.7,       // per-point drip length = base × (jitterBase + jitterSpan × frac)
+  dripJitterSpan: 0.6,       // frac is stable per-point geometry hash — deterministic, signable
+  dripMinPx: 2,              // shortest drip that still reads on the wall
 };
 
 // --- the crew (§9.2, #7) -----------------------------------------------------
@@ -146,7 +149,7 @@ export function dripStrokes(strokes, precipMm = 0, dials = BUFF_DIALS) {
       const [x, y] = stroke.points[i];
       // Stable per-point variation from the geometry itself.
       const frac = ((Math.imul(x | 0, 73856093) ^ Math.imul(y | 0, 19349663)) >>> 0) / 4294967296;
-      const len = Math.max(2, Math.round(base * (0.7 + 0.6 * frac)));
+      const len = Math.max(dials.dripMinPx, Math.round(base * (dials.dripJitterBase + dials.dripJitterSpan * frac)));
       drips.push({ color: stroke.color, drip: true, points: [[x, y], [x, y + len]] });
     }
   }

@@ -5,11 +5,40 @@
 // one in-game hour. Run: node tools/credits_test.mjs
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import {
+
+// credits.js now aggregates EVERY client registry — including
+// ui.js / input.js, which touch the DOM at import time. Install
+// the same headless stubs tools/boot_test.mjs uses, then import
+// dynamically (static imports would hoist above the stubs).
+const elStub = () => ({
+  style: {}, dataset: {}, children: [], textContent: '', innerHTML: '',
+  width: 0, height: 0,
+  addEventListener() {}, removeEventListener() {},
+  appendChild() {}, remove() {}, focus() {},
+  querySelector: () => elStub(), querySelectorAll: () => [],
+  getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
+  setPointerCapture() {},
+  getContext: () => new Proxy({}, { get: (t, p) => (p === 'canvas' ? elStub() : () => {}), set: () => true }),
+});
+globalThis.document = {
+  getElementById: () => elStub(),
+  querySelector: () => elStub(),
+  querySelectorAll: () => [],
+  createElement: () => elStub(),
+  addEventListener() {}, body: elStub(), documentElement: elStub(),
+  hidden: false,
+};
+globalThis.window = globalThis;
+globalThis.addEventListener = () => {};
+globalThis.removeEventListener = () => {};
+globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'credits-test', maxTouchPoints: 0 }, configurable: true });
+
+const {
   CREDITS_WALL, CREDITS_DIALS, DIAL_REGISTRIES,
   verifyCreditsWall, buildCreditsAlley, panelText,
   snapshotDials, createDialsDoor, verifyPosting, canonical,
-} from '../client/js/credits.js';
+} = await import('../client/js/credits.js');
 
 let checks = 0;
 function ok(cond, label) {
@@ -50,18 +79,23 @@ console.log('credits alley');
   const door = alley.panels.at(-1);
   ok(door.entry.kind === 'door' && door.entry.name === 'Main & Hastings', 'the last panel is the door back to Main & Hastings');
   ok(/pigeon/.test(door.entry.fixture), 'the pigeon waits at the door');
-  const stainPanel = panelText(CREDITS_WALL.find((e) => e.name === 'stain'));
-  ok(stainPanel.some((l) => l.startsWith('sha256 6ec1ff16')), 'an organelle panel shows its hash');
+  const stainEntry = CREDITS_WALL.find((e) => e.name === 'stain');
+  const stainPanel = panelText(stainEntry);
+  ok(stainPanel.some((l) => l.startsWith(`sha256 ${stainEntry.sha256.slice(0, 8)}`)), 'an organelle panel shows its hash');
 }
 
 // ---------- the dials door ----------
 console.log('dials door');
 {
-  ok(Object.keys(DIAL_REGISTRIES).sort().join(',') === 'buff,sleep,stain,transit,weather',
-    'the door aggregates the five estate registries');
+  ok(Object.keys(DIAL_REGISTRIES).sort().join(',')
+    === 'a11y,books,buff,bus,config,credits,dawn,depot,input,jobs,npcExchange,replay,skytrain,sleep,stain,survival,systems,transit,weather',
+    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit)');
   const snap = snapshotDials();
   ok(snap.stain.deathTithe === 0.10 && snap.weather.timezone === 'America/Vancouver'
     && /translink-repeater/.test(snap.transit.baseUrl), 'the snapshot carries the real dials');
+  ok(snap.systems.status.tiers.T2.rep === 75 && snap.survival
+    && snap.a11y && snap.input && snap.depot.splitCustomerBp === 6900,
+    'the snapshot reaches the systems sheet, survival, a11y/input, and the locked depot split');
   snap.buff.buffsPerDawn = 999;
   ok(DIAL_REGISTRIES.buff.buffsPerDawn !== 999, 'the snapshot is a copy, not a reference');
 
@@ -83,9 +117,9 @@ console.log('dials door');
   ok(second.dials.buff.buffsPerDawn === 5, 'the repost carries the new dial value');
   ok(verifyPosting(second), 'the repost seal verifies');
 
-  clones.sleep.digChanceByTier.street = 0.77; // a nested dial turns
+  clones.sleep.spotPhysics.street.concealment = 0.42; // a nested dial turns (spot physics, post-doctrine)
   const third = door.tick(200);
-  ok(third && third.seq === 3 && third.dials.sleep.digChanceByTier.street === 0.77,
+  ok(third && third.seq === 3 && third.dials.sleep.spotPhysics.street.concealment === 0.42,
     'a nested dial change is caught and reposted');
   ok(door.history().length === 3, 'the door keeps its posting history');
 

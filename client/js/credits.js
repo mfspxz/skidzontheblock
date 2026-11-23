@@ -12,11 +12,13 @@
 //
 // #47 BLOCK ZERO PRINTS ITS DIALS: the flagship's operator dials
 // are posted, signed, on the RAG office door, re-signed on every
-// change. The door here aggregates the dial registries the estate
-// modules already export — STAIN_DIALS, SLEEP_DIALS, BUFF_DIALS,
-// TRANSIT_CONFIG, WEATHER_CONFIG — snapshots them, seals the
-// posting, and re-posts on the first tick after any dial changes
-// (acceptance: a new signed posting within one in-game hour).
+// change. The door here aggregates EVERY dial registry the client
+// exports (docs/DIAL-SHEET.md is the index: the 13 sheet
+// registries + the WO-X04 addendum's A11Y_DIALS / INPUT_DIALS +
+// the post-audit BOOKS / DEPOT / DAWN / NPC_EXCHANGE dials),
+// snapshots them, seals the posting, and re-posts on the first
+// tick after any dial changes (acceptance: a new signed posting
+// within one in-game hour).
 //
 // The posting seal is the estate's FNV-1a chain (the replay.js
 // pattern). PRODUCTION SWAP POINT: when the RAG office door is
@@ -34,6 +36,18 @@ import { SLEEP_DIALS } from './sleep.js';
 import { BUFF_DIALS } from './buff.js';
 import { TRANSIT_CONFIG } from './transit.js';
 import { WEATHER_CONFIG } from './weather.js';
+import { SURVIVAL_DIALS } from './survival.js';
+import { REPLAY_DIALS } from './replay.js';
+import { JOBS_DIALS } from './jobs.js';
+import { BOOKS_DIALS } from './rag.js';
+import { DEPOT_DIALS } from './depot.js';
+import { DAWN_DIALS } from './dawn.js';
+import { NPC_EXCHANGE_DIALS } from './npc-exchange.js';
+import { CONFIG } from './config.js';
+import { BUS_TUNING, SKYTRAIN_TUNING } from './minigames-extra.js';
+import { A11Y_DIALS } from './ui.js';
+import { INPUT_DIALS } from './input.js';
+import { Dials } from './systems/dials.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -57,13 +71,13 @@ export const CREDITS_WALL = [
   { kind: 'contributor', name: 'Kimi', role: 'the jam build and the east-van production baseline' },
   { kind: 'contributor', name: 'The factory lanes (A · B · C · D)', role: 'builders of record, one receipt per unit' },
   // organelles — the estate, running the game (RFC-002)
-  { kind: 'organelle', artifact: 'client/js/stain.js', name: 'stain', role: 'death, the locker, first hauntings (WO-010, U-014)', sha256: '6ec1ff161c88eb33ff04cab33bba5ac9362639e5a5f1c516eff31444740d4cd7' },
+  { kind: 'organelle', artifact: 'client/js/stain.js', name: 'stain', role: 'death, the locker, first hauntings (WO-010, U-014)', sha256: '7dcdbf58546fd7c826f1db45a2179edf2148a02929797ec6128038f0d93224f2' },
   { kind: 'organelle', artifact: 'client/js/replay.js', name: 'replay', role: 'hash-sealed input logs; your last 30 seconds (WO-010)', sha256: '1c35d06e6ddc9cc49aaa7cd63ddbb37c6a940e51c9c17c1ae02723d5a4a98ab7' },
-  { kind: 'organelle', artifact: 'client/js/sleep.js', name: 'sleep', role: 'sleep spots, scripted diggers, the night sim (WO-009)', sha256: '90e947a41fe1125acabd0957d4b24f3b4b6e4572fb4186902f6b45d116dfdeb4' },
-  { kind: 'organelle', artifact: 'client/js/buff.js', name: 'buff', role: 'the dawn buff crew and the life of pieces (U-013)', sha256: 'aa20426491341ffece70b172559f8909994d830d1c2f2ecc2f72fd0d6a0e31fc' },
-  { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010)', sha256: '35baf27b887b42a4e0a499b67d6c0ab48512bf5ecb8f6475454c5aa940998f5d' },
-  { kind: 'organelle', artifact: 'client/js/weather.js', name: 'weather', role: 'real Vancouver weather and the world clock (WO-004)', sha256: 'ae384ae4bb91ab039f246c0ad42dc3419b048224588d99a4624c2a6f4ab15e57' },
-  { kind: 'organelle', artifact: 'client/js/jobs.js', name: 'jobs', role: 'trike shifts, depot runs, the errand board (WO-007)', sha256: 'c6db5d8d2146027fd8fd30a097ae69822156087b0ec47e6fedfd989d5f430a11' },
+  { kind: 'organelle', artifact: 'client/js/sleep.js', name: 'sleep', role: 'sleep spots, scripted diggers, the night sim (WO-009)', sha256: 'd5de5bcd53de6dc6770a355689a861a2c9be2b149d98cdd2866df4dc65d55a55' },
+  { kind: 'organelle', artifact: 'client/js/buff.js', name: 'buff', role: 'the dawn buff crew and the life of pieces (U-013)', sha256: 'a840631951b4f2ba93116703b91a13d46b4031f6ccee777bbf0ad5d4eaa5be9e' },
+  { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010)', sha256: 'e7d8afbff56ee3d9743b3dac4614a31c9c8d3a687638584d24b63564779c8264' },
+  { kind: 'organelle', artifact: 'client/js/weather.js', name: 'weather', role: 'real Vancouver weather and the world clock (WO-004)', sha256: '4c48250f77f9251f7e68c18aa11451e63da34faa2ea19e19300b80a1cb84647d' },
+  { kind: 'organelle', artifact: 'client/js/jobs.js', name: 'jobs', role: 'trike shifts, depot runs, the errand board (WO-007)', sha256: '2511b759621a5f2c1ae54cfee4f885301b0482c33ec85b4078f7b622a3319ab7' },
   // data sources, with their licences
   { kind: 'data', name: 'OpenStreetMap — DTES core extract', role: 'the twin itself: 2,157 buildings, 2,490 roads (U-001)', licence: 'ODbL — © OpenStreetMap contributors; provenance in data/PROVENANCE.md' },
   { kind: 'data', name: 'TransLink GTFS-RT', role: 'the buses and trains, live (via the estate translink-repeater)', licence: 'Open data — served through the estate repeater' },
@@ -125,15 +139,33 @@ export function panelText(entry) {
 
 // ---------------------------------------------------------- dials door
 
-// The registries the estate modules already export — the door
-// aggregates, it does not originate (doctrine: no presets, the
-// dials live with their systems).
+// Every registry the client exports — the door aggregates, it
+// does not originate (doctrine: no presets, the dials live with
+// their systems). docs/DIAL-SHEET.md is the human index of the
+// same set; if a module grows a registry, it joins the door.
 export const DIAL_REGISTRIES = {
   stain: STAIN_DIALS,
   sleep: SLEEP_DIALS,
   buff: BUFF_DIALS,
   transit: TRANSIT_CONFIG,
   weather: WEATHER_CONFIG,
+  survival: SURVIVAL_DIALS,
+  replay: REPLAY_DIALS,
+  jobs: JOBS_DIALS,
+  credits: CREDITS_DIALS,
+  books: BOOKS_DIALS,
+  depot: DEPOT_DIALS,
+  dawn: DAWN_DIALS,
+  npcExchange: NPC_EXCHANGE_DIALS,
+  config: CONFIG,
+  bus: BUS_TUNING,
+  skytrain: SKYTRAIN_TUNING,
+  a11y: A11Y_DIALS,
+  input: INPUT_DIALS,
+  // systems/dials.js exports an accessor (get/set/reset over a
+  // live sheet), not a plain object — the getter keeps the door
+  // reading the live sheet at snapshot time, resets included.
+  get systems() { return Dials.get(); },
 };
 
 // Canonical JSON: object keys sorted recursively, so two snapshots

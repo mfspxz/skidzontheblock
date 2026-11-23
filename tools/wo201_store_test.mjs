@@ -215,6 +215,31 @@ console.log('refund -> revoke: entitlement revoked, earned world untouched');
 }
 
 // ----------------------------------------------------------------
+console.log('store-only account: grant -> refused purchase -> revoke (the live-smoke shape)');
+{
+  // This account never sends a governor envelope, so
+  // /v1/totals 404s for it — the store stream must still
+  // chain correctly across a purchase refusal (which
+  // settles a stream position without writing an entry).
+  const idS = (await generateIdentity()).identity;
+  await register(idS);
+  const storeS = createStoreClient({
+    identity: idS, transport: workerTransport(), storage: createMemoryStorage(),
+  });
+  const totals = await raw('GET', `/v1/totals?account=${idS.accountId}`);
+  ok(totals.status === 404, 'the account has no governor row (totals 404s by design)');
+  ok((await storeS.grant({ skuId: 'the-pigeon', ref: 'promo-solo' })).ok, 'grant lands');
+  const attempt = await storeS.purchase('skin-static');
+  ok(!attempt.ok && attempt.code === 'payment-not-configured', 'purchase refused');
+  const revoked = await storeS.revoke({ skuId: 'the-pigeon', ref: 'promo-solo' });
+  ok(revoked.ok && revoked.already === false,
+    'revoke after the refusal still chains (the refusal count was adopted, not resynced to zero)');
+  const view = await storeS.entitlements();
+  ok(view.entries.length === 2 && view.owned.length === 0,
+    'grant + revoke on the chain, fold empty');
+}
+
+// ----------------------------------------------------------------
 console.log('forgery battery: distinct codes, fold unmoved');
 {
   const idB = (await generateIdentity()).identity;

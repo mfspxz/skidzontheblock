@@ -832,8 +832,10 @@ async function storeEntitlements(url, env) {
   if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
   const view = await entitlementsFor(env.DB, accountId);
   if (!view.ok) return json(view.status, { ok: false, code: view.code, detail: view.detail });
+  const identity = await getIdentity(env.DB, accountId);
   return json(200, {
     ok: true, accountId, entries: view.entries, owned: view.owned, bonuses: view.bonuses,
+    storeCount: identity ? identity.storeCount : 0,
   });
 }
 

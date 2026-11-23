@@ -189,3 +189,31 @@ U-002 lands and the tree is worth mirroring.
   - Lane C Wave 2 DISPATCHED: WO-009 remainder (sleep spots
     + quality ladder, digger NPCs, 100-night sim) → U-013
     buff crew pass.
+  - U-010 LIVE VEHICLE LAYER DONE 2026-11-23 (Lane A) —
+    client/js/transit.js: repeater GTFS-RT client (contract
+    verified against the Worker's source), interpolation +
+    dead-reckoning, boarding model (wait→board→ride→alight),
+    bundled schedule sim honestly labelled (statusLine:
+    "SIMULATED TRANSIT — repeater: key_not_configured");
+    flips live automatically when the feed answers.
+    tools/transit_test.mjs 23/23. Commit e08128a.
+    Receipt: receipts/U-010-laneA.md.
+  - WO-004 WEATHER + CLOCK DONE 2026-11-23 (Lane A) —
+    client/js/weather.js: America/Vancouver clock re-derived
+    per call (zero drift by construction), Open-Meteo client,
+    labelled OFFLINE MODEL fallback, survivalEffects() for
+    WO-008. Live smoke: LIVE 5.8 °C at check time.
+    tools/weather_test.mjs 16/16. Commit 8ba08df.
+    Receipt: receipts/WO-004-laneA.md. NOTE: its wiring
+    targets v1-entities.js (Lane B's file) — DEFERRED until
+    Lane B Wave 1 lands; do not edit mid-flight.
+    Caveat in receipt: sandbox tz database reports
+    America/Vancouver as UTC−7 on 2026-11-23 (real: UTC−8);
+    module renders via the platform tz database, which is
+    authoritative in a real browser.
+  - Coordinator owner-verified 2026-11-23: boot_test,
+    transit_test, weather_test, stain_test all re-run green.
+  - Lane A Wave 2 DISPATCHED: U-010 INTEGRATION (transit
+    wired into map.js/main.js, boarding replaces the instant
+    hop, HUD honesty label) → WO-008 survival + night curve
+    (new client/js/survival.js).

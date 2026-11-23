@@ -2245,6 +2245,23 @@ U-002 lands and the tree is worth mirroring.
     cause half re-run vs the F1 fix; closure
     surfaces spot-checked in-session) +
     regression refresh 7.
+  - CAMPAIGN CLOSED 2026-11-23: BUNDLE v7 LIVE
+    at play.cutecity.cc (Build-Id
+    skidz-bundle-v7-65f7235c6f9e, coordinator-
+    verified off the live manifest); itch zip v7
+    packaged (27,528,835 B, sha256 b47bb937…) —
+    upload remains the principal's Turnstile
+    click. SESSION TWO: T2 ◆ HELD incl. the
+    in-session dealt sale; T4 ◆ HELD BOTH HALVES
+    (F1 reversed: 607 digs / 3,600 nights at
+    Session One's placements); T5 death by named
+    cause 'traffic', 0¢ unexplained; eat/ride/
+    light spot-checks PASS; witness→LAW passed
+    run 1, cast-fragile run 2 (finding F2).
+    REGRESSION REFRESH 7: 104/104 suites,
+    4,804/4,804 checks, 26/26 scenarios, exit 0
+    — first fully clean gate in the series.
+    E4 (the stranger playtest) stays OPEN.
   - WAVE-3 NAMED (not blocking the ship): a
     witnessed SERVE is geometrically impossible
     today (stall on open street, census zone-

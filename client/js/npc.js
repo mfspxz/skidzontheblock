@@ -71,12 +71,24 @@
 // destination and its because. Clear the weather and the
 // dealt routines return exactly — the override is a layer
 // on the deal, never a re-deal.
+//
+// U-033 UNI KIDS + BAR CROWDS: some population belongs to
+// a place and a night, not a zone. The barCrowds table in
+// npc-routines.json deals a crowd at a bar's entrance on
+// its nights — the package's pair: two uni kids (role
+// student, routine bar-hop) at the Lamplighter on Friday
+// from 23:00, lingering at the entrance, gone by 01:00,
+// and sharing ONE dialogue group (dialogue-street.json#
+// uni-group) so their lines overlap by construction. The
+// weekday comes from the day cycle's Vancouver reading
+// (weekdayOf, over the reading's own date fields).
 
 import { SHIPPED_NPCS } from './npc-exchange.js';
 import { Factions } from './systems/factions.js';
 import { zoneById, pointInPolygon } from './v1-corners.js';
 import ROUTINE_DATA from '../data/npc-routines.json' with { type: 'json' };
 import MERCH_DATA from '../data/merch-block.json' with { type: 'json' };
+import STREET_DIALOGUE from '../data/dialogue-street.json' with { type: 'json' };
 
 // ---------------------------------------------------------------- dials
 
@@ -669,6 +681,115 @@ export function populationInZone(zoneId, minuteOfDay, options = {}) {
   return populationStatesAt(minuteOfDay, options)
     .filter((state) => state.zoneId === zoneId)
     .slice(0, dials.maxIdentitiesPerZone);
+}
+
+// ------------------------------------------- bar crowds (U-033)
+//
+// A bar crowd record (npc-routines.json `barCrowds`) deals
+// its bodies at a place's entrance on its days inside its
+// minute window. The window may run past midnight
+// (endMinute 1500 = 01:00): the tail after midnight belongs
+// to the start day's crowd — Friday's kids are still at the
+// door at 00:30 Saturday, and gone by 01:00. Every body in
+// a crowd shares one movement record (they linger together)
+// and one dialogue group tag (their lines overlap). The
+// crowd is place-anchored population, dealt alongside the
+// zone population — the host merges the bodies into the
+// world (integration note in receipts/U-033-laneC.md).
+
+export const BAR_CROWDS = ROUTINE_DATA.barCrowds || [];
+
+export const BAR_CROWD_DIALS = {
+  lingerSpreadPx: 16, // each kid stands this far either side of the door
+  lingerDropPx: 14,   // and this far street-side of it
+};
+
+// The weekday (0 = Sunday … 5 = Friday) of a vancouverNow()
+// reading, from its own date fields — the day cycle's clock
+// is the only calendar the game keeps.
+export function weekdayOf(now) {
+  return new Date(Date.UTC(now.year, now.month - 1, now.day)).getUTCDay();
+}
+
+function barCrowdActive(rec, weekday, minute) {
+  if (rec.days.includes(weekday) && minute >= rec.startMinute
+    && minute < Math.min(rec.endMinute, 1440)) return true;
+  if (rec.endMinute > 1440 && rec.days.includes((weekday + 6) % 7)
+    && minute < rec.endMinute - 1440) return true;
+  return false;
+}
+
+// Deal every bar crowd standing at a weekday + minute.
+// Input: { weekday, minuteOfDay } or { now } with a
+// vancouverNow()-shaped reading (weekday and minute are
+// derived from it). Pure: same night in → same crowd out.
+export function dealBarCrowds(input = {}, dialOverrides = {}, data = ROUTINE_DATA) {
+  const dials = { ...BAR_CROWD_DIALS, ...dialOverrides };
+  const weekday = input.weekday !== undefined
+    ? input.weekday
+    : (input.now ? weekdayOf(input.now) : null);
+  const minute = input.minuteOfDay !== undefined
+    ? Math.floor(input.minuteOfDay)
+    : (input.now ? input.now.hour * 60 + input.now.minute : null);
+  if (weekday === null || minute === null) return [];
+  const bodies = [];
+  for (const rec of data.barCrowds || []) {
+    if (!barCrowdActive(rec, weekday, minute)) continue;
+    for (let k = 0; k < rec.count; k += 1) {
+      bodies.push({
+        id: `${rec.id}:${rec.role}:${k + 1}`,
+        crowdId: rec.id,
+        place: rec.place,
+        role: rec.role,
+        routine: rec.routine,
+        name: `${rec.role}-${k + 1}`,
+        named: false,
+        dialogueTag: `${rec.anchor}#${rec.group}`,
+        anchor: rec.anchor,
+        group: rec.group,
+        x: rec.entrance.x + (k - (rec.count - 1) / 2) * 2 * dials.lingerSpreadPx,
+        y: rec.entrance.y + dials.lingerDropPx,
+        entrance: { ...rec.entrance },
+        movement: {
+          pattern: 'linger',
+          anchor: 'entrance',
+          leavesAtMinute: rec.endMinute % 1440,
+          sharedWith: rec.count,
+        },
+        because: [
+          `bar crowd ${rec.id}: ${rec.place} deals ${rec.count} ${rec.role}s on day(s) ${rec.days.join('/')} from minute ${rec.startMinute} to ${rec.endMinute}`,
+          `weekday ${weekday}, minute ${minute}: inside the window — lingering at the entrance, gone by minute ${rec.endMinute % 1440}`,
+        ],
+      });
+    }
+  }
+  return bodies;
+}
+
+// Resolve a dialogue tag (anchor#slug) against the street
+// dialogue sheet: a group tag like dialogue-street.json#
+// uni-group returns the group with its lines resolved —
+// the referenced sheet lines (lineIds) plus the group's
+// own shared pool. Anything else returns null.
+export function dialogueGroupFor(tag, data = STREET_DIALOGUE) {
+  if (typeof tag !== 'string') return null;
+  const hash = tag.lastIndexOf('#');
+  if (hash < 0 || tag.slice(0, hash) !== 'dialogue-street.json') return null;
+  const slug = tag.slice(hash + 1);
+  const group = (data.groups || {})[slug];
+  if (!group) return null;
+  const byId = new Map((data.lines || []).map((line) => [line.id, line]));
+  return {
+    slug,
+    roles: group.roles || [],
+    shared: group.shared === true,
+    lineIds: group.lineIds || [],
+    lines: group.lines || [],
+    resolvedLines: [
+      ...(group.lineIds || []).map((id) => byId.get(id)).filter(Boolean),
+      ...(group.lines || []),
+    ],
+  };
 }
 
 // -------------------------------------------------------------- spawner

@@ -1,4 +1,27 @@
 {
+ "groups": {
+  "uni-group": {
+   "lineIds": [
+    "dlg-025",
+    "dlg-026"
+   ],
+   "lines": [
+    {
+     "line": "We only came down for one drink and a story we can tell at brunch.",
+     "speaker": "both, overlapping"
+    },
+    {
+     "line": "— and the story is the bench guy. It was always going to be the bench guy.",
+     "speaker": "the other one, finishing it"
+    }
+   ],
+   "note": "U-033: the uni kids share one dialogue group — their lines overlap by construction (dialogue-street.json#uni-group). lineIds point at the uni_kid lines already on the sheet; lines are the pair's shared pool.",
+   "roles": [
+    "student"
+   ],
+   "shared": true
+  }
+ },
  "lines": [
   {
    "id": "dlg-001",

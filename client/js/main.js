@@ -161,6 +161,153 @@ game.integration = {
   haunting: 'booting',
 };
 
+// --- F1/F2: the clock, the sync client, the dawn rite ------------
+// U-023: the day cycle is seeded with the save envelope's
+// savedAt, read raw (loadSlot does not surface it — the
+// receipt's named one-liner). Missed 07:00 breaks then fire
+// as rollovers on the first update, one per day, in order.
+function readSavedAt() {
+  try {
+    const raw = storage.get(PLAYER_STATE_KEY);
+    const envelope = raw ? JSON.parse(raw) : null;
+    return envelope && Number.isFinite(envelope.savedAt) ? envelope.savedAt : undefined;
+  } catch { return undefined; }
+}
+const dayCycle = createDayCycle({ resumeFromMs: readSavedAt() });
+game.dayCycle = dayCycle;
+
+function savePlayerNow() {
+  savePlayerState(storage, snapshotPlayerState(Player, {
+    inventory: { cash: character.cash, items: [] },
+  }));
+}
+
+// The night the loop is currently living, folded at dawn:
+// stains laid and dig reports since the last settlement.
+let tonight = { stains: [], digReports: [] };
+const dawnLedger = createDawnLedger();
+const depotLedger = createDepotLedger();
+const pieceStore = createPieceStore(storage);
+const crewStore = createBuffCrewStore(storage);
+game.dawnLedger = dawnLedger;
+game.depotLedger = depotLedger;
+
+// WO-102 sync: identity is WebCrypto Ed25519, device-local.
+// The client applies proposals to the local governor at once
+// (provisional, §6.7) and queues them for settlement. Until
+// the client exists, proposals go straight to the governor
+// (local-only) and are flagged, so the boot continuation
+// knows not to rehydrate over them.
+let syncClient = null;
+let hauntingClient = null;
+let syncReady = false;
+let localActivityBeforeSync = false;
+const pendingRollovers = [];
+
+function proposeViaSync(transition) {
+  if (syncClient) {
+    const result = syncClient.propose(transition);
+    if (result.ok) persistGovernor();
+    return result;
+  }
+  localActivityBeforeSync = true;
+  const result = governor.propose(transition);
+  if (result.ok) persistGovernor();
+  return result;
+}
+
+function startLifeViaSync() {
+  if (syncClient) {
+    const result = syncClient.startLife();
+    persistGovernor();
+    return result;
+  }
+  localActivityBeforeSync = true;
+  const result = governor.startLife();
+  persistGovernor();
+  return result;
+}
+game.propose = proposeViaSync;
+
+// The dawn rite (U-011 + DAWN-LIVE composition): settleDawn
+// is handed a governor whose propose() IS the sync client's
+// propose, so settlement's one governor move — the buff
+// longevity rep-grant — applies locally and queues for the
+// wire in the same call. Exactly-once is dawn.js's own
+// refusal: a night settles once, under its key.
+function settleNight(nightKey) {
+  const buffResult = runDawnBuff({
+    pieceStore, crewStore, accountsById: {}, at: Date.now(),
+  });
+  const result = dawnLedger.settleDawn({
+    night: nightKey,
+    at: Date.now(),
+    stains: tonight.stains,
+    digReports: tonight.digReports,
+    buffResult,
+    depotLedger,
+    governor: { propose: (t) => proposeViaSync(t) },
+  });
+  if (result.ok) {
+    game.lastSettlement = result.settlement;
+    UI.showPrompt(settlementHeadline(result.settlement));
+    Rag.setBooks(governor);
+    tonight = { stains: [], digReports: [] };
+    savePlayerNow();
+  }
+  return result;
+}
+game.settleNight = settleNight;
+
+// Consume one day-cycle rollover: the night that ended is
+// previousDay. Before sync is ready the event queues — the
+// boot continuation settles the backlog in order.
+function consumeRollover(ev) {
+  if (!syncReady) { pendingRollovers.push(ev); return; }
+  settleNight(ev.previousDay);
+}
+
+async function bootSync() {
+  try {
+    const made = await loadOrCreateIdentity(storage);
+    if (!made.ok) {
+      game.integration.sync = `unavailable: ${made.code}`;
+      syncReady = true; // local-only from here; rollovers settle locally
+      for (const ev of pendingRollovers.splice(0)) settleNight(ev.previousDay);
+      return;
+    }
+    syncClient = createSyncClient({
+      identity: made.identity, governor, transport: fetchTransport(), storage,
+    });
+    game.syncClient = syncClient;
+    hauntingClient = createHauntingClient({
+      identity: made.identity, transport: fetchTransport(), storage,
+    });
+    game.hauntingClient = hauntingClient;
+    if (!localActivityBeforeSync) {
+      // The contract: drain, pull canonical chains, preserve
+      // local archives, rehydrate. Offline it refuses at the
+      // sync stage and touches nothing.
+      const res = await syncClient.resolveDivergence();
+      game.integration.divergence = res.ok
+        ? (res.noop ? 'canonical' : 'resolved')
+        : `refused: ${res.code} @ ${res.stage || '?'}`;
+      if (res.ok && !res.noop) persistGovernor();
+    } else {
+      game.integration.divergence = 'deferred: local activity preceded sync';
+      await syncClient.sync();
+    }
+    game.integration.sync = syncClient.status().registered ? 'registered' : 'local (offline-first)';
+    syncReady = true;
+    for (const ev of pendingRollovers.splice(0)) settleNight(ev.previousDay);
+    if (typeof refreshHauntings === 'function') refreshHauntings();
+  } catch (err) {
+    game.integration.sync = `error: ${err && err.message}`;
+    syncReady = true;
+    for (const ev of pendingRollovers.splice(0)) settleNight(ev.previousDay);
+  }
+}
+
 function refreshStainVisuals() {
   stainVisuals = stainStore.list(ZONE)
     .map((stain) => ({
@@ -309,6 +456,12 @@ function draw() {
 function frame(time) {
   if (previousTime === null) previousTime = time;
 
+  // U-019/U-023: the real Vancouver day cycle advances once
+  // per frame; every 07:00 rollover it reports — including
+  // the offline gap's backlog on the first frame — is
+  // consumed in order by the dawn rite.
+  for (const ev of dayCycle.update(Date.now())) consumeRollover(ev);
+
   const frameDelta = Math.min((time - previousTime) / 1000, MAX_FRAME_DELTA);
   previousTime = time;
   accumulator += frameDelta * Juice.timeScale();
@@ -343,6 +496,7 @@ function boot() {
       .catch((err) => console.warn('Service worker registration failed:', err));
   }
   refreshStainVisuals();
+  bootSync();
   UI.showMenu(game.state);
   UI.setHUD(game);
   document.body.dataset.gameReady = 'true';

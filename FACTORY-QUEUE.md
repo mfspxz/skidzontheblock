@@ -131,3 +131,13 @@ U-002 lands and the tree is worth mirroring.
   Noter federation, exchange NPC brains, SupDox manuals,
   repeater transit, governor receipts). Its deliverables
   ride the queue above; SP core still gates (RFC-001 F1).
+
+- PRODUCTION PACKAGE CANON 2026-11-23:
+  docs/production-package/PRODUCTION-PACKAGE.md — 150
+  units verified (U-001..U-150, 5 per WO, no dups).
+  The 85-unit draft is superseded (provenance only).
+  Factory works package units in dependency order after
+  the U-0xx queue above.
+- RAG IN-GAME DONE 2026-11-23: client/js/rag.js renders
+  issue #1 into the #menu overlay; R reads/closes;
+  labelled fallback when the issue file can't load.

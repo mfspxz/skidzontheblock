@@ -1,3 +1,5 @@
+> SUPERSEDED 2026-11-23 by PRODUCTION-PACKAGE.md (verified 150-unit assembly). This draft (85 units, uneven waves) is provenance only.
+
 # SKIDZ PRODUCTION PACKAGE — DRAFT (model-generated, UNVERIFIED)
 
 Generated 2026-11-23 via the ai-router in 6 wave chunks, grounded on

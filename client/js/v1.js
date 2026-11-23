@@ -17,6 +17,8 @@ import { createTravelClient } from './systems/travel.js';
 import { fetchTransport, SYNC_DIALS } from './systems/sync.js';
 import { defaultStorage } from './replay.js';
 import { Secret } from './v1-secret.js';
+import { gameBus } from './systems/bus.js';
+import { Merch } from './v1-merch.js';
 
 const INTERACT_RANGE = 78;
 const images = {};
@@ -32,6 +34,7 @@ let rival = null;
 let digs = [];
 let puddles = [];
 let spawn = null;
+let fairyPhone = null;
 
 function pointOffset(point, x, y) {
   return { x: point.x + x, y: point.y + y };
@@ -95,6 +98,17 @@ function init(game) {
   const entityContext = { game, notify, showDialogue, damage, changeCash, gameJournal, getState: () => state };
   Entities.init(entityContext);
   Spray.init(entityContext);
+  // S6a Unit 8: the merch stalls join the loop — init is
+  // fire-and-forget like the SRO stoop's (the module fetches
+  // its own data and notifies if it cannot be read); buys
+  // land in the jam inventory, and main.js's pool bridge
+  // carries product from there into the dealing book.
+  Merch.init(entityContext);
+  // S6a Unit 5: the FAIRY PHONE stands in the world — a
+  // tiny phone beside the curb near spawn, ringing. The
+  // mission data carries no coordinates; the curb is the
+  // world owner's choice (Lane A Unit 4's named seam).
+  fairyPhone = pointOffset(spawn, -70, 55);
   // U-005's stoop module, imported at last (Closure Lane
   // D, Unit 3a): load is fire-and-forget — it validates
   // the bundled data, derives entrances from the map's
@@ -241,6 +255,17 @@ function update(dt, game) {
   stepEpisodeGate();
   drainTransitEvents();
   advanceTrainRide(dt);
+  // S6a: the spray can wakes (it was init'd and never
+  // stepped — G starts/finishes a piece, the pointer
+  // paints; a finished piece is main.js's painting heat).
+  Spray.update();
+  // C browses a stall's stock — unless the spray can is
+  // live, where C is its colour key (the spray module
+  // reads the same press itself).
+  if (Input.isPressed('color') && !Spray.getDebug().active) {
+    const t = nearestTarget();
+    if (t?.type === 'merch') Merch.cycle(t.ref);
+  }
   if (Input.isPressed('interact') && !trainRide) interact(game);
   if (Input.isPressed('action') && !trainRide) action(game);
   updateDog(dt);
@@ -549,6 +574,13 @@ function currentPrompt() {
     return `E talk to ${target.ref.name}${extra}`;
   }
   if (target.type === 'population') return Entities.populationPrompt(target.ref);
+  if (target.type === 'merch') return Merch.prompt(target.ref);
+  if (target.type === 'fairy-phone') {
+    const cur = lastGame?.missions?.current('fairy_phone');
+    if (cur) return `E answer the fairy phone · ${cur.objective.prompt}`;
+    const done = lastGame?.missions?.completions().some((c) => c.id === 'fairy_phone');
+    return done ? 'The tiny phone is quiet now' : 'E answer the tiny ringing phone';
+  }
   if (target.type === 'sro-exit') return 'E step back out to the street';
   if (target.type === 'sro') return `E step inside ${target.ref.name}`;
   if (target.type === 'sro-resident') return SROS.prompt(target);
@@ -599,6 +631,13 @@ function nearestTarget() {
   // stands in the same target space; interact routes them
   // through the encounter runner.
   for (const body of Entities.populationBodies()) targets.push({ type: 'population', ref: body, distance: distance(Player, body) });
+  // S6a Unit 8: the merch stalls stand in the same target
+  // space (Merch.nearestTarget returns its own target
+  // record: { type:'merch', ref: stall, distance }).
+  const merchTarget = Merch.nearestTarget(Player);
+  if (merchTarget) targets.push(merchTarget);
+  // S6a Unit 5: the fairy phone, ringing beside the curb.
+  if (fairyPhone) targets.push({ type: 'fairy-phone', ref: fairyPhone, distance: distance(Player, fairyPhone) });
   if (ball.mode === 'ground') targets.push({ type: 'ball', ref: ball, distance: distance(Player, ball) });
   targets.push({ type: 'dog', ref: dog, distance: distance(Player, dog) });
   // U-047: the whole parked roster is mountable, not just
@@ -635,13 +674,30 @@ function nearestTarget() {
 }
 
 function interact(game) {
+  // S6a host seams (main.js owns them; the game.onDeath
+  // pattern): the closure surfaces whose conditions are
+  // state, not targets — serving at the stall, answering
+  // the grandmothers' summons, the grey car's offer. Each
+  // returns true only when its own condition held, so an
+  // E press the closure does not claim falls through to
+  // the jam's targets untouched.
+  if (lastGame?.loopServe?.()) return;
+  if (lastGame?.loopCourt?.()) return;
+  if (lastGame?.loopGreyCar?.()) return;
   const target = nearestTarget();
   if (!target) {
     notify('Nothing here but wet pavement and poor impulse control.');
     return;
   }
   if (target.type === 'npc') return talk(target.ref);
-  if (target.type === 'population') return Entities.encounterInteract(target.ref);
+  if (target.type === 'population') {
+    // Lane G's counterplay: reaching a witness whose
+    // report is still travelling stops the report.
+    lastGame?.loopWitnessReach?.(target.ref);
+    return Entities.encounterInteract(target.ref);
+  }
+  if (target.type === 'merch') { Merch.interact(target.ref); return; }
+  if (target.type === 'fairy-phone') return fairyPhoneInteract();
   if (target.type === 'sro-exit') {
     SROS.exitInterior();
     sroInteriorHeld = false;
@@ -821,7 +877,82 @@ function action(_game) {
     showDialogue('BRISKET', 'BORK. Translation: ball, or I become a neighborhood event.', null, 1);
     return;
   }
+  // S6a Unit 8: Space at a stall is the sell side of the
+  // blanket (Merch.action), as its prompt has always said.
+  if (target?.type === 'merch') { Merch.action(target.ref); return; }
+  // S6a host seams, in the fallthrough's own order: the
+  // dig verb claims Space beside a sleeper at night; the
+  // eat verb claims it while food is held. Only a press
+  // neither claims becomes the swing — and the swing is
+  // a crime act now (Lane G): the loop hears it on the bus
+  // and the witnesses decide what it was worth.
+  if (lastGame?.loopDigStep?.()) return;
+  if (lastGame?.loopEatHeld?.()) return;
+  gameBus.emit('loop-act', { kind: 'violence', x: Player.x, y: Player.y });
   notify('You swing at the atmosphere. The atmosphere wins on points.');
+}
+
+// --- S6a Unit 5: THE FAIRY PHONE, ANSWERABLE -------------
+// Lane A Unit 4's spec, verbatim shape: the first press
+// starts the mission from its data; each press after
+// advances the current objective; the returned events
+// render through the loop's own dialogue surface. Lane C's
+// battery writer rides along: a call costs 4 from the
+// phone dial's suggestion, charged on USE, never on time —
+// at 0 the phone verbs refuse, named 'phone-dead'.
+const PHONE_BATTERY_PER_CALL = 4;
+function renderMissionEvent(ev) {
+  if (ev.type === 'briefing') {
+    showDialogue(ev.speaker || 'FAIRY PHONE', ev.text, null, 1);
+  } else if (ev.type === 'dialogue') {
+    const m = /^([A-Z][A-Z ']*):\s*(.*)$/.exec(ev.text);
+    if (m) showDialogue(m[1], m[2], null, 1);
+    else showDialogue('FAIRY PHONE', ev.text, null, 1);
+  } else if (ev.type === 'objective-complete') {
+    notify(ev.text);
+  } else if (ev.type === 'quest-complete') {
+    showDialogue('FAIRY PHONE', ev.text, null, 1);
+    AudioSFX.play('success');
+  }
+}
+
+function fairyPhoneInteract() {
+  const book = lastGame?.missions;
+  if (!book) { notify('A tiny phone. It is not ringing for you.'); return; }
+  if (book.completions().some((c) => c.id === 'fairy_phone')) {
+    showDialogue('FAIRY PHONE', book.def('fairy_phone')?.after_text || 'The tiny phone is quiet.', null, 1);
+    return;
+  }
+  if (Player.stats.battery <= 0) {
+    notify('phone-dead — the fairy phone refuses. Charge it at a pharmacy or a till.');
+    AudioSFX.play('warning');
+    return;
+  }
+  const cur = book.current('fairy_phone');
+  const result = cur
+    ? book.advance('fairy_phone', cur.objective.id, {})
+    : book.start('fairy_phone');
+  if (!result.ok) {
+    notify(`The fairy phone fumbles: ${result.code}.`);
+    return;
+  }
+  Player.stats.battery = Math.max(0, Player.stats.battery - PHONE_BATTERY_PER_CALL);
+  for (const ev of result.events || []) renderMissionEvent(ev);
+}
+
+// S6a Unit 5 (delegation swap): the jam's Mira/Eileen
+// literals ARE the mission data's lines — read them from
+// the data (game.missionData, the defs quests.js loaded),
+// so the data is the text now and the two can never drift.
+// The data's lines carry their speaker prefix; showDialogue
+// takes the speaker separately, so the prefix comes off.
+function missionLine(missionId, objectiveId, index, fallback) {
+  const defs = lastGame?.missionData;
+  const def = Array.isArray(defs) ? defs.find((m) => m.id === missionId) : null;
+  const objective = def?.objectives?.find((o) => o.id === objectiveId);
+  const line = objective?.dialogue?.[index];
+  if (!line) return fallback;
+  return line.replace(/^[A-Z][A-Z ']*:\s*/, '');
 }
 
 // Unit 4: per-NPC talk counters — every conversation is
@@ -851,7 +982,8 @@ function talk(npc) {
       state.mission = 'deliver_soup';
       state.inventory.soup += 1;
       gameJournal('Mira asked you to deliver soup to Eileen near Hastings and Main.');
-      showDialogue('MIRA', 'Take this soup to Eileen near Hastings and Main. She pays twenty. Do not eat the merchandise.', npc.voice, npc.pitch);
+      showDialogue('MIRA', missionLine('soup_courier', 'collect_soup', 0,
+        'Take this soup to Eileen near Hastings and Main. She pays twenty. Do not eat the merchandise.'), npc.voice, npc.pitch);
     } else {
       showDialogue('MIRA', state.mission === 'deliver_soup' ? 'Eileen. Hastings and Main. Soup is not a long-term investment.' : npc.lines[0], npc.voice, npc.pitch);
     }
@@ -865,7 +997,8 @@ function talk(npc) {
       Secret.recordFavor('eileen-basement');
       changeCash(20);
       gameJournal('Delivered Mira’s soup to Eileen. Earned $20 and disturbing church-basement credibility.');
-      showDialogue('EILEEN', 'Hot soup and no excuses. You are learning, dear. Twenty dollars.', npc.voice, npc.pitch);
+      showDialogue('EILEEN', missionLine('soup_courier', 'deliver_soup', 0,
+        'Hot soup and no excuses. You are learning, dear. Twenty dollars.'), npc.voice, npc.pitch);
       AudioSFX.play('success');
     } else {
       showDialogue('EILEEN', 'Mira has the soup, dear. I have the twenty dollars and the gossip.', npc.voice, npc.pitch);
@@ -980,7 +1113,7 @@ function updateRival(dt) {
     moveToward(rival, Player, 100, dt);
     if (distance(rival, Player) < 22 && state.hitCooldown <= 0) {
       state.hitCooldown = 1.2;
-      damage(10, 'Rival argument connected. Health -10.');
+      damage(10, 'Rival argument connected. Health -10.', 'rival');
     }
   } else if (distance(rival, { x: rival.homeX, y: rival.homeY }) > 4) {
     moveToward(rival, { x: rival.homeX, y: rival.homeY }, 45, dt);
@@ -993,7 +1126,7 @@ function updatePuddles() {
     if (distance(Player, puddle) < 20) {
       state.hazardCooldown = 8;
       state.slow = 3;
-      damage(4, 'Suspicious puddle. Health -4 and three seconds of regret.');
+      damage(4, 'Suspicious puddle. Health -4 and three seconds of regret.', 'puddle');
       return;
     }
   }
@@ -1018,10 +1151,23 @@ function updateMusic() {
   }
 }
 
-function damage(amount, text) {
+function damage(amount, text, cause) {
+  // S6a / Lane C Unit 3: the funnel routes through the
+  // host's lethal-damage door when the loop provides one —
+  // a survivable lethal hit downs the body (the ambulance
+  // answers downed bodies) instead of killing it, and a
+  // killing hit's cause is plumbed for the stain. Without
+  // the door, the shipped subtraction stands.
+  if (lastGame?.loopDamage) {
+    const result = lastGame.loopDamage(amount, cause);
+    notify(result.downed ? `DOWN. ${text}` : text);
+    AudioSFX.play('warning');
+    return result;
+  }
   Player.stats.health = Math.max(0, Player.stats.health - amount);
   notify(text);
   AudioSFX.play('warning');
+  return null;
 }
 
 function respawn() {
@@ -1149,6 +1295,10 @@ function draw(ctx, camera) {
   if (ball.mode !== 'held') drawBall(ctx, ball.x, ball.y);
   if (state.hasBall) drawBall(ctx, Player.x + 10, Player.y - 16);
   ctx.restore();
+  // S6a Unit 8: the merch stalls stand in the world (the
+  // module translates by the camera itself, like the
+  // office below).
+  Merch.draw(ctx, camera);
   // Unit 4: the office stands in the world (the module
   // translates by the camera itself, and only draws in
   // free-roam — inside the scene its overlay is the view).

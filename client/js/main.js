@@ -792,6 +792,13 @@ function loopServe() {
     if (itemId) dealing.bagFromCatalog(itemId, `${tonightSeed}:serve`);
     holdings = dealing.getHoldings();
   }
+  // The press is claimed only when a serve can actually be
+  // attempted — a bag in hand (the gate's refusal and the
+  // wrong-bag return are then the press's real outcomes).
+  // Empty-handed at the stall, E belongs to the jam's own
+  // targets (the ball, the dog, the dirt) — a refusal
+  // prompt must never eat somebody else's interaction.
+  if (!holdings.bags.length) return false;
   const bag = holdings.bags.find((b) => b.product === st.order.product) || holdings.bags[0];
   const sale = dealing.serveNext({
     bagId: bag ? bag.id : null,

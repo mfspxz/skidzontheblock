@@ -1845,6 +1845,28 @@ U-002 lands and the tree is worth mirroring.
     S2's file), the bus COLLISION emission inside
     Player.update, and the sleep-arrests-movement
     seam (wire or spec precisely).
+  - DOOR4 + U-041/U-042 DONE 2026-11-23 (Lane C):
+    PARTY_DIALS wired as `party` — the door's
+    missing list is EMPTY again (credits 63/63,
+    coordinator-verified). Drive-by repair per the
+    U-017 wall rule: the integration rebind commit
+    changed jobs.js after its last signature; the
+    lane re-signed jobs.js as it stands and re-cut
+    its wall panel. U-041/U-042: the dialogue
+    engine (systems/dialogue.js) — registers T0–T4
+    resolving exact → floor → base (42 lines × 5
+    tiers, no line ever invented), conversations
+    as walks over authored trees emitting on the
+    real bus, effects as data for the encounter
+    runner; zero randomness, grep-pinned;
+    dialogue_test 46/46.
+  - Wave 19 Lane A DISPATCHED: DIALS5 (the closure
+    flip — EXPECTED_MISSING → [], the checker
+    asserts closure outright) + conditional bundle
+    v5 (only once S3's skim removal has committed).
+  - Wave 18 Lane C DISPATCHED: U-043 (conditional
+    on S3 freeing v1-entities.js) + the next
+    package unit.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

@@ -19,6 +19,11 @@
 //          account's '<account>:store' stream; purchases
 //          route through the payment swap point, which
 //          refuses honestly until a provider is wired.
+// WO-301 — zone realtime: one Durable Object per zone
+//          (src/zone.js, class ZoneRoom), WebSocket with
+//          the Hibernation API, 10 Hz state, resume
+//          tokens across drains. Routes:
+//          /v1/zones/<zone>/connect | /state.
 //
 // Routes (reads/writes happen only while answering a request
 // — G2, no polling anywhere):
@@ -158,6 +163,11 @@ import {
 } from './store.js';
 import { catalogView, skuById } from '../../client/js/systems/store-catalog.js';
 import { verifyLog } from '../../client/js/replay.js';
+import { ZoneRoom } from './zone.js';
+
+// WO-301: the zone Durable Object class must be a named
+// export of the Worker's entry module.
+export { ZoneRoom };
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
@@ -937,6 +947,17 @@ export default {
     try {
       if (request.method === 'GET' && url.pathname === '/health') {
         return json(200, { ok: true, service: 'skidz-governor' });
+      }
+      // WO-301: zone realtime — the connect (WebSocket
+      // upgrade) and state (snapshot read) routes forward
+      // to the zone's Durable Object. Reads happen only
+      // while answering a request (G2). Without the ZONE
+      // binding the routes refuse honestly.
+      const zoneMatch = url.pathname.match(/^\/v1\/zones\/([a-z0-9_][a-z0-9_-]*)\/(connect|state)$/);
+      if (zoneMatch && (request.method === 'GET')) {
+        if (!env.ZONE) return json(503, { ok: false, code: 'zone-net-unavailable' });
+        const stub = env.ZONE.get(env.ZONE.idFromName(zoneMatch[1]));
+        return await stub.fetch(request);
       }
       if (request.method === 'POST' && url.pathname === '/v1/propose') {
         return await propose(request, env);

@@ -2080,6 +2080,19 @@ U-002 lands and the tree is worth mirroring.
     docs + the code, incl. systems the order
     didn't name. Register consolidates in docs/
     GAP-AUDIT-2026-11-23.md.
+  - MANUAL v3.0 DONE 2026-11-23 (Lane D W21,
+    coordinator-verified 485/485): census 150
+    receipts, all accounted; §SYNDICATION folded
+    (Phase 4 complete in the book); §THE WORD ON
+    YOU addendum; §DIALS DIALS6 addendum. Its two
+    conditionals skipped on a stale tree state —
+    both landings (INTEGRATION-S4 receipt, bundle
+    v5) have since committed.
+  - Wave 22 Lane D DISPATCHED: §INTEGRATION
+    VERIFICATION final shape (S4's 10/10 table
+    verbatim) + SESSION ONE against bundle v5
+    (the ◆ gates get real verdicts) + manifest
+    refresh 5 + the full gate.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

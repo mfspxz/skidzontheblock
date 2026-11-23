@@ -295,6 +295,13 @@
   {
    "id": "dlg-039",
    "line": "Hey, you need a fix?",
+   "factions": {
+    "DEALERS": {
+     "solid": "Boss says you been solid lately",
+     "known": "Dealers' word on you is good. Keep it that way.",
+     "rookie": "Watch yourself, rookie"
+    }
+   },
    "registers": {
     "T0": "Hey, you need a fix?",
     "T1": "Back again. You need a fix?",
@@ -438,6 +445,7 @@
    "nodes": {
     "approach": {
      "line": "dlg-039",
+     "faction": "DEALERS",
      "options": [
       {
        "id": "holding",

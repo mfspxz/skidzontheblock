@@ -7,6 +7,8 @@ import { zoneAtAll } from './v1-corners.js';
 import { createEncounterRunner } from './minigames.js';
 import { createNpcExchange } from './npc-exchange.js';
 import { Factions } from './systems/factions.js';
+import { createDialogueEngine } from './systems/dialogue.js';
+import { gameBus } from './systems/bus.js';
 
 const RIDE_SPECS = [
   ['wheelchair', 'Wheelchair', 32], ['electric-wheelchair', 'Electric wheelchair', 64],
@@ -59,6 +61,16 @@ let clockTimer = 0;
 let spawner = null;
 let spawnerGovernor = undefined;
 let encounterRunner = null;
+// U-043 HOOKUP (Lane C, Wave 20): the dialogue engine,
+// built beside the encounter runner on the shared
+// gameBus (the instance main.js owns). Dealer bodies
+// open the authored 'dealer-approach' conversation
+// instead of taking a bare quote from the runner; the
+// body a session belongs to is held here so the host's
+// choice keys can advance it (Entities.dialogueChoose)
+// and a walk-away can be named.
+let dialogue = null;
+let dialogueBody = null;
 let population = [];
 let barCrowdBodies = [];
 // WO-006 patrol pressure, blended into updatePolice. The
@@ -119,16 +131,19 @@ function populationPrompt(body) {
   ensurePopulationSurfaces();
   const kind = encounterRunner.encounterKindFor(body);
   if (kind === 'buy') return `E buy from ${body.name}`;
-  if (kind === 'negotiate') return `E negotiate with ${body.name}`;
+  if (kind === 'negotiate') return `E talk to ${body.name}`;
   return `E talk to ${body.name}`;
 }
 
 // The interact path for spawner bodies (U-029): the
 // encounter runner decides the scene from the cast row;
 // outcomes surface through the jam context. take:true
-// closes a negotiated deal — the confirm surface that
-// passes it is the host's (Stream 1 / UI); the default
-// interact quotes only, per the runner's own law.
+// closes a deal on the direct path — the confirm surface
+// that passes it is the host's (Stream 1 / UI); the
+// default interact quotes only, per the runner's own
+// law. Dealer bodies leave this path for the dialogue
+// engine (U-043 hookup, below): their deal closes
+// through the conversation's buy effect instead.
 function encounterInteract(body, opts = {}) {
   if (body.populationSource === 'bar-crowd') {
     const group = dialogueGroupFor(body.dialogueTag);
@@ -142,7 +157,25 @@ function encounterInteract(body, opts = {}) {
     return { kind: 'talk', outcome: 'bar-crowd', npcName: body.name || null, line: null };
   }
   ensurePopulationSurfaces();
+  // U-043 HOOKUP: a dealer's cast row routes to the
+  // conversation, not a bare quote — the negotiation the
+  // runner prices is reached through the tree's buy
+  // effect (routeDialogueEffect, below). opts.take no
+  // longer applies to dealers: the conversation IS the
+  // confirm surface now.
+  if (encounterRunner.encounterKindFor(body) === 'negotiate') {
+    return dialogueInteract(body);
+  }
   const result = encounterRunner.interact(body, { hour: clock.hour, take: opts.take === true });
+  return surfaceEncounterResult(body, result);
+}
+
+// Surface a runner result through the jam context — the
+// one rendering shape every encounter outcome uses,
+// whether the runner was reached directly (vendors,
+// outreach, the bar crowd's neighbours) or through a
+// conversation effect (a dealer's buy).
+function surfaceEncounterResult(body, result) {
   if (result.line && result.line.text) {
     context.showDialogue(body.name, result.line.text, null, 1);
   } else if (result.outcome === 'bought' || result.outcome === 'deal-closed') {
@@ -155,6 +188,90 @@ function encounterInteract(body, opts = {}) {
     context.notify(result.because[result.because.length - 1]);
   }
   return result;
+}
+
+function ensureDialogue() {
+  if (!dialogue) dialogue = createDialogueEngine({ bus: gameBus });
+  return dialogue;
+}
+
+// U-043 HOOKUP: open (or re-show) the dealer conversation
+// for a spawner body. The session context is folded from
+// live state at start: the zone the BODY stands in
+// (zoneAtAll over both compiled layers), the governor's
+// tier, and the faction meters as plain numbers
+// (Factions.meters — the engine reads numbers, never the
+// governor). No governor → T0 and empty meters, which the
+// engine reads as neutral standing: warmth is never
+// granted by omission, and the shipped behaviour holds.
+function dialogueInteract(body) {
+  const engine = ensureDialogue();
+  if (engine.activeSession) {
+    if (dialogueBody === body) {
+      const view = engine.current();
+      if (view) context.showDialogue(body.name, view.text, null, 1);
+      return { kind: 'dialogue', outcome: 'session-active', npcName: body.name || null, view };
+    }
+    // Talking to someone else: the host ends the open
+    // conversation first (the engine's session law),
+    // and the ending is named on the bus.
+    engine.end('walked-away');
+    dialogueBody = null;
+  }
+  const gov = liveGovernor();
+  const zone = zoneAtAll(body.x, body.y);
+  const started = engine.start('dealer-approach', {
+    npcId: body.id || body.name,
+    zoneId: zone ? zone.id : null,
+    tier: gov ? gov.totals().tier : 'T0',
+    factionMeters: gov ? Factions.meters(gov) : {},
+  });
+  if (!started.ok) {
+    return { kind: 'dialogue', outcome: started.reason, npcName: body.name || null };
+  }
+  dialogueBody = body;
+  context.showDialogue(body.name, started.session.text, null, 1);
+  return { kind: 'dialogue', outcome: 'started', npcName: body.name || null, view: started.session };
+}
+
+// Advance the open conversation — the seam the host's
+// choice keys call (main.js routes the U-045 box's
+// choice handler here). Each new node view renders
+// through the same showDialogue shape; when the session
+// ends, its effect routes to its consumer.
+function dialogueChoose(optionId) {
+  const engine = ensureDialogue();
+  const body = dialogueBody;
+  if (!body || !engine.activeSession) return { ok: false, reason: 'no-session' };
+  const result = engine.choose(optionId);
+  if (!result.ok) return result;
+  if (result.session) {
+    context.showDialogue(body.name, result.session.text, null, 1);
+  }
+  if (result.ended) {
+    dialogueBody = null;
+    routeDialogueEffect(body, result.ended.effect);
+  }
+  return result;
+}
+
+// Effects are data (U-041): the conversation reports
+// them, this path executes the ones with a consumer.
+// { kind: 'encounter', verb: 'buy' } is the runner's —
+// the negotiated deal closes through the same interact
+// the bare quote used, take and all, and surfaces the
+// same way. A reputation/vouch effect has no consumer
+// built yet: it stays on the chose/ended bus records,
+// named in the U-043 hookup receipt, and is never
+// silently treated as done.
+function routeDialogueEffect(body, effect) {
+  if (!effect) return null;
+  if (effect.kind === 'encounter' && effect.verb === 'buy') {
+    ensurePopulationSurfaces();
+    const result = encounterRunner.interact(body, { hour: clock.hour, take: true });
+    return surfaceEncounterResult(body, result);
+  }
+  return null;
 }
 
 const POPULATION_COLORS = {
@@ -808,7 +925,11 @@ function getDebug() {
     population, barCrowds: barCrowdBodies, patrol: patrolPressureNow,
     zoneNow: zoneAtAll(Player.x, Player.y)?.id ?? null,
     encounterLedger: encounterRunner ? encounterRunner.ledger : [],
+    dialogue: {
+      active: dialogue ? dialogue.activeSession : null,
+      bodyName: dialogueBody ? dialogueBody.name : null,
+    },
   };
 }
 
-export const Entities = { init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug, populationBodies, populationPrompt, encounterInteract, drawPopulation };
+export const Entities = { init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug, populationBodies, populationPrompt, encounterInteract, dialogueChoose, drawPopulation };

@@ -228,8 +228,11 @@ console.log('faction tags (U-043)');
   ok(style.factionStyled('dlg-999', 'DEALERS', 90) === null, 'an unknown line id resolves to null');
 
   const fa = style.factionAudit();
-  ok(fa.ok && fa.rows.length === 4,
-    'faction audit: the tagged line resolves non-empty at all 4 bands, and every meter −100..+100 lands in a band');
+  // Superseded by the U-043 hookup (Wave 20): dlg-039
+  // (the approach line) is faction-tagged too, so the
+  // audit walks two tagged lines × 4 bands = 8 rows.
+  ok(fa.ok && fa.rows.length === 8,
+    'faction audit: both tagged lines resolve non-empty at all 4 bands, and every meter −100..+100 lands in a band');
 
   // Engine level: a tree node declaring faction:'DEALERS'
   // renders the tag line coloured by the session's meter.
@@ -253,6 +256,37 @@ console.log('faction tags (U-043)');
   ok(none.session.factionBand === 'neutral'
     && none.session.text === bank.lines.find((l) => l.id === 'dlg-043').line,
     'with no meters supplied the tag renders neutral base — the session grants nothing');
+
+  // The shipped tree itself (Wave 20, the U-043 hookup):
+  // the approach node declares faction:'DEALERS' and
+  // dlg-039 carries the standing variants (the package's
+  // test lines, mirrored from dlg-043), so a session
+  // folded with real meters opens in the player's
+  // standing — faction outranks the blanket variant the
+  // same session renders without meters (U-041 section).
+  const shipHot = createDialogueEngine({ bus: createEventBus() })
+    .start('dealer-approach', {
+      npcId: 'dusty_2023', zoneId: 'merch_block_south', tier: 'T0',
+      factionMeters: { DEALERS: 80 },
+    });
+  ok(shipHot.session.text === 'Boss says you been solid lately'
+    && shipHot.session.via === 'faction:solid' && shipHot.session.nodeId === 'approach',
+    'the shipped dealer-approach opens with the solid line at DEALERS +80');
+  const shipCold = createDialogueEngine({ bus: createEventBus() })
+    .start('dealer-approach', {
+      npcId: 'dusty_2023', zoneId: 'merch_block_south', tier: 'T0',
+      factionMeters: { DEALERS: -60 },
+    });
+  ok(shipCold.session.text === 'Watch yourself, rookie'
+    && shipCold.session.factionBand === 'rookie',
+    'the shipped dealer-approach opens with the rookie warning at DEALERS −60');
+  const shipKnown = createDialogueEngine({ bus: createEventBus() })
+    .start('dealer-approach', {
+      npcId: 'dusty_2023', zoneId: 'merch_block_south', tier: 'T0',
+      factionMeters: { DEALERS: 25 },
+    });
+  ok(shipKnown.session.via === 'faction:known' && /word on you is good/.test(shipKnown.session.text),
+    'at known standing the shipped tree opens with the known variant');
 }
 
 // ---------- U-044: zone-based dialogue context ----------

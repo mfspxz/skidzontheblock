@@ -1917,6 +1917,23 @@ U-002 lands and the tree is worth mirroring.
     DOM-prompt surface + overwrite — S4 steered
     with both; F3's guard may route back through
     Lane C (v1-entities is C20's file this wave).
+  - ACCEPTANCE PACK + MANUAL v2.8 DONE 2026-11-23
+    (Lane D W19): the pack stands at 8/10 on the
+    shipped loop (its table is the coordinator's
+    own run too). F4's mechanism is now precise:
+    handleDeath sets the pointer at main.js:595–
+    598, then v1.js:139's UI.showPrompt overwrites
+    it in the same step before the first draw —
+    one prompt discipline is S4's fix. Manual
+    v2.8: census 138 receipts all accounted, 104
+    sections, manuals_test 441/441 (coordinator-
+    verified); §INTEGRATION + §INTEGRATION
+    VERIFICATION folded with both reds named.
+  - WO-402 FEDERATION COMMITTED (0d1daad, Lane B
+    W12 still running WO-403): FEDERATION_DIALS
+    door wiring is unblocked — Lane C W20 Unit 3
+    carries it; Lane A's next flip sheets
+    FEDERATION_DIALS + DIALOGUE_UI_DIALS together.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

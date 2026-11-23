@@ -301,6 +301,14 @@ console.log('\nsuite manifest');
 // stock & move-on remainders' proof) listed as it
 // lands: 105 suites. Receipt:
 // receipts/WAVE3-CAST-STOCK.md.
+// REGRESSION-REFRESH8 (Finish-2 Lane, 2026-11-23):
+// wave3_cast_stock_test confirmed in the committed set
+// (the Wave-3 listing above stands — verified against
+// the directory by the manifest guard below), and
+// integration_closure_test's §4b re-staged against the
+// dealt stall cast at a dealt hour (§4b hardening):
+// still 105 suites. Receipt:
+// receipts/BUNDLE-REFRESH8.md.
 const SUITES = [
   'boot_test.mjs',
   'appearance_test.mjs',

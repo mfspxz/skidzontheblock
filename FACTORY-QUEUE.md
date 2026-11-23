@@ -2140,6 +2140,46 @@ U-002 lands and the tree is worth mirroring.
     (promotion wire → dealing verb → eat → death
     causes → front door → rides/ending) awaits
     the principal's go.
+  - CLOSURE CAMPAIGN ORDERED 2026-11-23 09:29
+    PST (principal, verbatim in substance): full
+    job system, all vehicles work, all powerups
+    work, all missions work, food going, the
+    crime-sim canon researched + built, FUN, and
+    a really twisted 18+ story — no quitting.
+    SEVEN parallel dispatches: RESEARCH (crime-
+    sim canon → Wave-2 list); Lane A jobs +
+    promotion wire; Lane B dealing verb + bag
+    check + supply + heat; Lane C food +
+    powerups/effects + death causes + OD/
+    naloxone; Lane D rides physics (U-047) +
+    fare + SROs/party/episodes/travel wired +
+    the Night Depot import; Lane E STORY (bible,
+    waves as content, dialogue 43→150+, mission
+    writing, RAG drawer) — data + docs only;
+    Lane F front door (account recovery, death/
+    win screens, night darkness U-088, real
+    character creation, shell honesty).
+    Coordinator integration stream (S6) wires
+    the lanes' named hookup specs; Wave 2 scopes
+    from the research + Wave-1 receipts.
+  - CRIME-SIM CANON DONE 2026-11-23 (research
+    lane): docs/CRIME-SIM-SYSTEMS.md — ~46
+    canonical systems in 9 groups cross-tabbed
+    against the audit; its Wave-2 ranking
+    independently confirms the Wave-1 scopes.
+    Two genre staples REFUSED on the record with
+    reasons (synchronous co-op — the pitch chose
+    haunting; letter-grade scoring — the dawn
+    reckoning is this game's form). SkidZ exceeds
+    canon in three places (nightly-rented safety,
+    player-authored press economy, service-layer
+    haunting).
+  - Lane G DISPATCHED (from the canon's #3):
+    WITNESSES & THE REACTION TABLE — perception
+    (cones/noise/exposure, derived never rolled),
+    faction reaction table, reports that travel
+    into the existing heat path, stealth as a
+    real derived state replacing the stub.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

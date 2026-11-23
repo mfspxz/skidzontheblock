@@ -32,6 +32,8 @@ import { createDepotLedger } from './depot.js';
 import { createJobSystem, createStreetGraph } from './jobs.js';
 import { transitionFromReceipt } from './systems/adapter.js';
 import { gameBus, BUS_EVENTS } from './systems/bus.js';
+import { DIALOGUE_EVENTS } from './systems/dialogue.js';
+import { Entities } from './v1-entities.js';
 import { createZoneStatusFeed } from './v1-corners.js';
 import { createHauntingClient } from './systems/haunting.js';
 import {
@@ -154,6 +156,31 @@ game.character = character;
 const zoneFeed = createZoneStatusFeed({ governor });
 UI.setZoneFeed(zoneFeed);
 game.zoneFeed = zoneFeed;
+
+// --- U-045: the dialogue box glue (Integration S5) ---------------
+// Lane C's hookup (receipts/U-043-HOOKUP-laneC.md) runs the
+// conversations: v1-entities' dialogue engine stands beside the
+// encounter runner and emits its node records on this same
+// gameBus, while rendering each line through the jam prompt.
+// The U-045 box (ui.js) is the conversation surface proper —
+// a pure renderer of host-set state, wired here on the
+// zone-feed pattern: the host subscribes, the host sets.
+//   NODE  -> the box shows the node view as emitted (speaker
+//            role, the line resolved through faction -> zone
+//            -> register, the authored options). The box
+//            supplies the bank's OSM attribution itself.
+//   ENDED -> the box clears. A terminal node's line still
+//            reaches the player: the engine emits NODE before
+//            ENDED and v1-entities renders every node through
+//            the jam prompt — the box's contract is the live
+//            conversation, and a cleared box is how the loop
+//            says it is over.
+gameBus.on(DIALOGUE_EVENTS.NODE, (record) => {
+  UI.setDialogueView(record.payload);
+});
+gameBus.on(DIALOGUE_EVENTS.ENDED, () => {
+  UI.setDialogueView(null);
+});
 
 // The manuals shelf (WO-108): the in-world reader surface,
 // exposed beside the RAG's THE BOOKS (Rag.setBooks is fed the
@@ -424,6 +451,17 @@ function stepIntegration(dt) {
   // land on game.npcBodies, else an empty census (the feed's
   // meters + standing-affinity derivation still runs).
   zoneFeed.update(Player.x, Player.y, Array.isArray(game.npcBodies) ? game.npcBodies : []);
+
+  // U-045: the dialogue box's offline flag rides the loop's
+  // actual connectivity truth — the weather client's mode off
+  // the same day-cycle snapshot survival reads, the state the
+  // weather/transit honesty labels are driven from. LIVE is
+  // the only online mode; STALE and OFFLINE MODEL set the
+  // flag, and the box LABELS it while rendering the identical
+  // local words (RFC-001 C3: fallbacks are named, never
+  // silent). No snapshot yet reads as offline — the client
+  // has not spoken, so the loop claims no connection.
+  UI.setDialogueOffline(!snap || snap.weatherMode !== 'LIVE');
 
   // F3: the job pump — active jobs advance along their
   // routes; completions land as receipts, collected here.

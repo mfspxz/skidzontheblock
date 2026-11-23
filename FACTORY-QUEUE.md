@@ -633,3 +633,32 @@ U-002 lands and the tree is worth mirroring.
   - Lane A Wave 6 DISPATCHED: WO-X06 art pass (ui.js +
     juice.js) → transit live-flip proof (fixture
     repeater, everything but the network hop).
+  - U-027 ZONE STATUS TRACKING DONE 2026-11-23
+    (Lane C) — createZoneStatusFeed on the corner
+    tracker: per-zone faction presence derived from
+    named parts (zone affinity + governor band + LAW
+    patrol pressure + occupant census), every
+    component in the record's sources; loop-driven,
+    no polling. tools/zone_status_test.mjs 61/61.
+    Commit 0547b13. Integration hookup in the receipt
+    (one feed update per step; UI reads
+    current().presence).
+  - U-028 ZONE-SPECIFIC NPC SPAWNING DONE 2026-11-23
+    (Lane C) — npc.js is the real spawner: dealCast
+    pure from zone + hour + faction state, per-kind
+    cast tables in dials, every spawn carries a
+    because-trace; compiled rules honoured (no regular
+    row on the Native Block). tools/npc_spawn_test.mjs
+    674/674 incl. a 144-cast sweep (wrong-zone types
+    never appear; sole exception the law under heat,
+    cause named). Commit c50cffa.
+  - FACTORY STATE 2026-11-23 ~05:44 PST: full suite
+    30/30 test files green (Lane C sweep; coordinator
+    spot-verified zone status + npc spawn ALL PASS,
+    boot OK).
+  - Lane C Wave 7 DISPATCHED: U-029 zone encounters →
+    curated hauntings slot (the remaining WO-011
+    scope: client/data/hauntings-curated.json + the
+    stain.js loader). U-030 zone UI waits — its ui.js
+    surface is Lane A's live art pass; it folds into
+    the integration pass instead.

@@ -3,6 +3,10 @@
 //          offline queues settling in order (spec 6.7).
 // WO-103 — the haunting service: stains/ghosts per zone
 //          (spec 4.1/4.2).
+// WO-104 — the notes service: template-phrase notes per
+//          zone, reader ratings, the rep trickle (spec 4.3).
+// WO-105 — the press service: the paper registry + the
+//          newspaper-box read view (spec 5.1/5.3).
 //
 // Routes (reads/writes happen only while answering a request
 // — G2, no polling anywhere):
@@ -36,6 +40,33 @@
 //                           the sealed replay log a stain
 //                           names (touch/playback is the
 //                           player event)
+//   POST /v1/notes          one Noter envelope, kind
+//                           'note-submit': a template-
+//                           phrase note (grammar-validated)
+//   POST /v1/notes/rate     kind 'note-rate': rate a note;
+//                           a fresh rating under the cap
+//                           mints a rep grant for its author
+//   GET  /v1/notes?zone=<zone>
+//   GET  /v1/notes/grants?account=<id>
+//                           the author's unclaimed grants
+//   POST /v1/notes/grants/claim
+//                           kind 'note-grant-claim': claim
+//                           grants exactly once, then the
+//                           author's client proposes the
+//                           rep through its governor chain
+//   GET  /v1/identity?account=<id>
+//                           the pinned public key (readers
+//                           verify signed publications)
+//   POST /v1/papers         one Noter envelope, kind
+//                           'paper-publish': a signed paper
+//                           manifest (spec 5.1); stocking
+//                           is automatic on publish
+//   GET  /v1/boxes?zone=<zone>
+//                           the box row: latest issue of
+//                           every paper stocked in the zone
+//   GET  /v1/papers?paper=<id> | ?zone=<zone>
+//                           one issue (the notebook take)
+//                           or a zone's distributed issues
 
 import {
   GENESIS, verifyEnvelope, loadAccount, hydrateGovernor,
@@ -52,6 +83,9 @@ import {
 import {
   noteDials, submitNote, listNotes, rateNote, grantsFor, claimGrants,
 } from './notes.js';
+import {
+  pressDials, publishPaper, getPaper, listPapers, boxFor,
+} from './press.js';
 import { verifyLog } from '../../client/js/replay.js';
 
 function json(status, body) {
@@ -416,6 +450,80 @@ async function noteGrantClaim(request, env) {
   });
 }
 
+// --- WO-105: the press service ---------------------------------
+// Publishing is a Noter envelope on the author's
+// '<accountId>:papers' stream (kind 'paper-publish');
+// boxes and paper fetches are plain reads on player
+// events. Every paper record served carries its publisher's
+// pinned public key, so the reader verifies the issue's
+// signature before displaying it (spec 5.1).
+
+async function withPublisherKeys(env, papers) {
+  const keys = new Map();
+  for (const paper of papers) {
+    if (!keys.has(paper.accountId)) {
+      const key = await getIdentityKey(env.DB, paper.accountId);
+      keys.set(paper.accountId, key ? key.publicKey : null);
+    }
+    paper.publisherKey = keys.get(paper.accountId);
+  }
+  return papers;
+}
+
+async function paperPublish(request, env) {
+  let envelope;
+  try {
+    envelope = await request.json();
+  } catch {
+    return json(400, { ok: false, code: 'invalid-json' });
+  }
+  const shape = checkNoterShape(envelope);
+  if (!shape.ok) return json(400, { ok: false, code: shape.code });
+  const accountId = envelope.author;
+  const identity = await getIdentity(env.DB, accountId);
+  const idCheck = await verifyNoterIdentity(envelope, identity);
+  if (!idCheck.ok) return json(idCheck.status, { ok: false, code: idCheck.code });
+  if (envelope.kind !== 'paper-publish') return json(400, { ok: false, code: 'invalid-noter-envelope' });
+  const streamKey = `${accountId}:papers`;
+  const vv = checkVersionVector(envelope, streamKey, identity.paperCount + 1);
+  if (!vv.ok) return json(vv.status, { ok: false, code: vv.code });
+  const nowS = Math.floor(Date.now() / 1000);
+  const rate = await checkRateLimit(env.DB, accountId, rateConfig(env), nowS);
+  if (rate.limited) return json(429, { ok: false, code: 'rate-limited' });
+  const result = await publishPaper(env.DB, accountId, identity, envelope, pressDials(env), nowS);
+  if (!result.ok) return json(result.status, { ok: false, code: result.code });
+  await bumpPaperCount(env.DB, accountId);
+  const [paper] = await withPublisherKeys(env, [result.paper]);
+  return json(200, {
+    ok: true, paper, already: result.already,
+    tier: result.tier, effectiveZones: result.effectiveZones,
+    printCost: result.printCost, paperCount: identity.paperCount + 1,
+  });
+}
+
+async function boxForZone(url, env) {
+  const zone = url.searchParams.get('zone');
+  if (!zone) return json(400, { ok: false, code: 'invalid-request' });
+  const box = await boxFor(env.DB, zone, pressDials(env));
+  const papers = await withPublisherKeys(env, box.papers);
+  return json(200, { ok: true, zone: box.zone, flagship: box.flagship, papers });
+}
+
+async function papersRead(url, env) {
+  const paperId = url.searchParams.get('paper');
+  if (paperId) {
+    const paper = await getPaper(env.DB, paperId);
+    if (!paper) return json(404, { ok: false, code: 'unknown-paper' });
+    const [withKey] = await withPublisherKeys(env, [paper]);
+    return json(200, { ok: true, paper: withKey });
+  }
+  const zone = url.searchParams.get('zone');
+  if (!zone) return json(400, { ok: false, code: 'invalid-request' });
+  const all = await listPapers(env.DB);
+  const papers = all.filter(p => p.effectiveZones.includes(zone));
+  return json(200, { ok: true, zone, papers: await withPublisherKeys(env, papers) });
+}
+
 async function identityKey(url, env) {
   const accountId = url.searchParams.get('account');
   if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
@@ -488,6 +596,15 @@ export default {
       }
       if (request.method === 'GET' && url.pathname === '/v1/identity') {
         return await identityKey(url, env);
+      }
+      if (request.method === 'POST' && url.pathname === '/v1/papers') {
+        return await paperPublish(request, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/boxes') {
+        return await boxForZone(url, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/papers') {
+        return await papersRead(url, env);
       }
       return json(404, { ok: false, code: 'no-route' });
     } catch (err) {

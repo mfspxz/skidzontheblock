@@ -156,3 +156,19 @@ an advertisement with them.
   papers tables; identity stream columns)
 - backend/test/fake-d1.mjs (note/paper statements)
 - tools/wo104_notes_test.mjs (new)
+
+## Addendum — deployed (Wave 6, with WO-105)
+
+Status updated: DEPLOYED + LIVE-SMOKED. The Wave 6 backend
+deploy (schema + Worker, shared with WO-105) is live at
+https://skidz-governor.cutecity.workers.dev. Live smoke
+(tools/wo104_wo105_live_smoke.mjs, 14/14 incl. the WO-105
+half): A leaves 'Beware digger at-night' in smoke-test-zone
+(note n_2a47043d, account acct-395766ddc1137e01), B reads
+it flagged server, rates it (grant minted), A collects
+exactly +1 rep and syncs; the server fold agrees (rep 1,
+noteCount 2). One deploy incident, recorded in the WO-105
+receipt: the live notes/rep_grants tables were first
+created with a stale column list and recreated verbatim
+from backend/schema.sql before the smoke passed — the
+tables were empty, no data existed to lose.

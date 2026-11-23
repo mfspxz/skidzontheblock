@@ -3,8 +3,11 @@
 # build the bundle, then ONE cf-worker-deploy.py run declaring
 # the Worker's whole settings surface — D1, the ZoneRoom
 # Durable Object binding, the v1-zones migration, every var,
-# and the operator secret BY NAME (its value stays server-side;
-# set/rotate it only through set-secret.py).
+# and the operator secret BY NAME: the helper verifies it
+# exists live, then omits it from the upload, which the API
+# preserves (a secret entry without its value is refused,
+# error 10021; the value itself never passes through a
+# deploy — set/rotate it only through set-secret.py).
 #
 # The migration is declared permanently: the helper sees
 # ZoneRoom already namespaced under this script and skips the

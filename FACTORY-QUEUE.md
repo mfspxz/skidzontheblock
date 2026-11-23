@@ -564,3 +564,31 @@ U-002 lands and the tree is worth mirroring.
     WO-011 offline bundle assembly (dist/ + bundle
     test; itch publish is the principal's gate, not
     part of the unit).
+  - CREDITS REPOST + G3 LEFTOVERS DONE 2026-11-23
+    (Lane C) — DIAL_REGISTRIES completed 5 → ALL 19
+    exported registries (systems/dials.js enters via a
+    live getter); the stale digChanceByTier fixture now
+    turns sleep.spotPhysics.street.concealment; all 7
+    organelle wall panels re-cut to the current
+    manifest hashes; stain ghost alphas + buff drip
+    jitter moved into dials (arithmetic identical).
+    tools/credits_test.mjs 41/41. Commit fbcb718.
+  - U-026 CORNER ZONES RUNTIME DONE 2026-11-23
+    (Lane C) — client/data/corners.json (U-004 record +
+    presentation layer) + client/js/v1-corners.js:
+    zoneAt/zonesAt with a deterministic overlap rule
+    (smallest containing zone wins; the intersection
+    point itself belongs to no zone), corner tracker
+    (entered/exited), distinct render styles per kind
+    (checker weave / stripes / planks / crosses /
+    solid), all render numbers in the JSON (G3).
+    v1-native-block.js annotates places with zoneId.
+    tools/corners_test.mjs 43/43. Commit ad4cb9a.
+  - FACTORY STATE 2026-11-23 ~05:37 PST: the full
+    suite is 26/26 test files green (Lane C's final
+    regression sweep, coordinator spot-verified:
+    credits 41/41, corners 43/43, boot OK).
+  - Lane C Wave 6 DISPATCHED: U-027 zone status
+    tracking → U-028 zone-specific NPC spawning (both
+    on the corner runtime, main.js wiring left to the
+    integration pass).

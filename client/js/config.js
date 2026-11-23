@@ -51,3 +51,28 @@ export const SW_CACHE = {
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',
 };
+
+// Event-bus vocabulary (U-021, WO-05). The canonical names of
+// the events the game loop emits through systems/bus.js. The
+// bus is transport only; these strings are the contract
+// subscribers register against, so they live here with the
+// other shared contracts. Payload shapes are the emitting
+// call site's business (wiring notes in
+// receipts/U-021-laneA.md); the names are not.
+export const BUS_EVENTS = {
+  MOVEMENT: 'movement',
+  COLLISION: 'collision',
+  TIME_TICK: 'time-tick',
+};
+
+// Player-state save contract (U-022, WO-05). The schema name
+// and version stamped inside every player-state save: the
+// payload rides in systems/save.js's versioned envelope,
+// versioned under this schema's own name. Bump the version
+// when the state shape changes — player.js refuses newer
+// versions rather than guessing at them, and migrates older
+// ones step by step.
+export const PLAYER_STATE_SCHEMA = {
+  name: 'skidz.player-state',
+  version: 1,
+};

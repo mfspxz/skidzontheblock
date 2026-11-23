@@ -2,7 +2,9 @@
 
 Status: DRAFT ONLY. Not published; the ship is the
 principal's gate. Facts verified against the current build
-(refreshed WO-011 offline bundle, 2026-11-23).
+(technical numbers refreshed 2026-11-23, Lane A Wave 20,
+at HEAD 2b9f7a8; the bundle line awaits the v5 refresh —
+see below).
 
 ## What it is
 
@@ -22,25 +24,34 @@ night escalates to a pre-dawn peak).
 ## The build, in numbers
 
 - Vanilla JavaScript, no framework, no build step:
-  24,026 lines of client code.
+  27,379 lines of client code, plus 9,570 lines of
+  backend service code behind it.
 - The twin: OpenStreetMap compiled offline — a
   21,537 × 7,563 px world at 8 px per metre, 2,157
-  building footprints, 895 real places, the six corners
-  of Main & Hastings modelled as zones.
-- The offline bundle: 1,524 files, 113,397,024 bytes
-  (~113 MB, mostly audio and art), inventory-verified
-  byte-for-byte against the source tree. Build id:
-  skidz-bundle-v3-8ae4ec15a878.
+  building footprints, 895 real places, six authored
+  corner zones at Main & Hastings plus 74 zones the
+  compiler derived from the real place data — 80 zones
+  covering 711 of the 895 places.
+- The offline bundle on disk: 1,528 files, 113,673,749
+  bytes (~114 MB, mostly audio and art), inventory-
+  verified byte-for-byte against the source tree.
+  Build id: skidz-bundle-v4-1df41524bbdc. The v5
+  bundle, assembled from the integrated tree, is in
+  production; this line updates when it lands.
 - Frame cost, measured headless (JavaScript-side, no
   raster): a composed play frame — population, transit,
   weather, survival, the zone plate, all live — runs
-  1.241 ms best (1.770 ms in rain) against a 16.7 ms
-  frame budget. The map layer at Main & Hastings draws
-  in 396 canvas operations, down from 5,622.
+  1.546 ms best in rain (1.808 ms on the offline model)
+  against a 16.7 ms frame budget. The map layer at
+  Main & Hastings draws in 396 canvas operations, down
+  from 5,622.
 - Every system ships with a headless test suite; a
-  regression harness runs all 63 suites as one gate.
-  Every deliverable is Ed25519-signed into the estate's
-  proof-ledger manifest.
+  regression harness runs all 74 suites as one gate —
+  latest full run 72 of 74 green (3,828 of 3,833
+  checks), the two reds a documented load flake and
+  the dial sheet lagging two registries landed the
+  same day. Every deliverable is Ed25519-signed into
+  the estate's proof-ledger manifest.
 
 ## The offline guarantee
 
@@ -76,18 +87,26 @@ principal sets the live key, proven to flip to LIVE
 against the repeater's real contract. The governor
 service that keeps the game's books online is live;
 its client sync is deployed and settling real
-transitions against it. Further tie-ins (the VanCan
-depot economics, Noter envelopes) exist as built, tested
-modules awaiting the integration pass — they are not
-claimed as in-game until they are wired.
+transitions against it. The VanCan depot economics and
+the Noter-envelope sync are wired into the shipped
+loop: work settles through the real depot ledger, and
+every standing change rides a signed envelope to the
+live service.
 
 ## State of the build
 
-Playable now: the block, the hustle, the dialogue, the
-buses, the paint, the paper, death and haunting, offline.
-Built and tested, entering integration: the governor and
-status ladder, errands/trike/depot work, the dealt-night
-sleep system, survival, dawn settlement, zone encounters.
+Playable now, in the shipped loop: the block, the
+hustle, the dialogue, the buses, the paint, the paper,
+death and haunting, offline — and, wired in by the
+integration pass, the governor and status ladder behind
+the HUD, errands/trike/depot work, the dealt-night
+sleep system, survival, dawn settlement, zone
+encounters, and a standing population across all 80
+zones. In fix now: two death-path defects the
+integration acceptance pack caught after wiring (a
+silent purse zeroing on one death path; the haunt
+pointer not drawn) — a dedicated micro-stream owns
+them, and the pack re-runs when it lands.
 Gates held for the principal: publication, and the live
 TransLink key.
 

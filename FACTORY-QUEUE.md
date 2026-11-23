@@ -1407,12 +1407,47 @@ U-002 lands and the tree is worth mirroring.
     budget at load ~22 (spread load-dominated,
     printed not buried); play-state run still owed
     by integration. Commit c7c1950.
-  - ITCH UPLOAD IN FLIGHT (principal's order
-    2026-11-23): the current build packaged from the
-    live tree (31.7 MB zip, sha 163bf77a…) and being
-    uploaded to the existing SkidZ itch page as the
-    browser-playable build; the principal gets the
-    word when the page is verified playing.
+  - ITCH UPLOAD BLOCKED ON THE PRINCIPAL'S CLICK
+    (2026-11-23): the current build is packaged
+    (31.7 MB zip, sha 163bf77a…) but itch.io's login
+    sits behind a Cloudflare Turnstile checkbox the
+    browser could not clear in six attempts — sign-in
+    never happened, NOTHING was uploaded or changed.
+    The browser tab is left open on the checkbox;
+    the principal takes it over, clicks "Verify you
+    are human", and the upload resumes from there.
+  - SPEND DONE 2026-11-23 (Lane B) — DEPLOYED LIVE:
+    the governor has a spend transition (fold =
+    earnings − spends, never negative, refused spends
+    leave no receipt); papers pre-flight the print
+    quote and refuse at the desk, the debit settles
+    through sync on publish, re-publish is free; the
+    WO-105 trust gap is CLOSED. tools/spend_test
+    65/65; live print debit proven (488−9=479).
+    Commit f8d2513. Owned incident: first deploy
+    shipped a stale bundle (build.sh not executable,
+    pipe masked it) — caught by grepping the bundle
+    before claiming, rebuilt, redeployed, verified.
+  - DIVERGENCE RESOLUTION DONE 2026-11-23 (Lane B) —
+    DEPLOYED LIVE: sync.resolveDivergence() — server
+    chain canonical, outbox drained first, local
+    archives the server lacks are PRESERVED verbatim
+    and reported (never dropped), the rejected list
+    is retained with its codes, second resolve is a
+    no-op. Backend gained GET /v1/chains. Find:
+    archived_lives has no scope column — archived
+    seals were computed over life scope; the loader
+    restores it (this unit's own test caught it
+    pre-ship). tools/divergence_test 35/35; live
+    smoke 12/12. Commit 5389aba. THE REGRESSION GATE
+    NOW STANDS AT 60 SUITES / 3,184 CHECKS, ALL PASS.
+  - Lane B Wave 9 DISPATCHED: Phase 2 store
+    foundation — WO-201 catalog + entitlements on
+    the governor service → WO-202 client store
+    surface. No real payment processing, no
+    publishing: the purchase step is a named swap
+    point that refuses honestly until the principal
+    wires a provider.
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

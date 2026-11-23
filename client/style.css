@@ -1,16 +1,32 @@
+/* SKIDZ ON THE BLOCK — visual identity.
+   CRT phosphor + graffiti halftone + newsprint, Cute City pink/green
+   on near-black. Pure CSS overlays: scanlines and vignette live on
+   #game-shell pseudo-elements, pointer-events none, no JS cost. */
+
 :root {
-  --background: #1a1a2e;
-  --panel: #252540;
-  --ink: #0f0f1d;
-  --text: #f1f0d8;
-  --accent: #e0f780;
-  --danger: #ef476f;
+  --background: #0b0a10;
+  --ink: #07060b;
+  --panel: #12101c;
+  --paper: #f3ecd9;
+  --paper-dim: #cfc5a5;
+  --text: #f3ecd9;
+  --pink: #ff2e9a;
+  --pink-hot: #ff5fb4;
+  --green: #46ff7d;
+  --green-dim: #1fae52;
+  --accent: #46ff7d;
+  --danger: #ef1e50;
+  --halftone: radial-gradient(circle, rgba(255, 46, 154, 0.16) 1.1px, transparent 1.6px);
+  --halftone-green: radial-gradient(circle, rgba(70, 255, 125, 0.13) 1.1px, transparent 1.6px);
 }
 
 * { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 body {
-  background: var(--background);
+  background:
+    var(--halftone) 0 0 / 9px 9px,
+    var(--halftone-green) 4px 5px / 11px 11px,
+    var(--ink);
   color: var(--text);
   font-family: "Courier New", ui-monospace, monospace;
   font-weight: 700;
@@ -19,16 +35,69 @@ body {
   user-select: none;
   -webkit-user-select: none;
 }
+::selection { background: var(--pink); color: var(--ink); }
 button { font: inherit; }
-#game-shell { position: fixed; inset: 0; display: grid; place-items: center; background: var(--ink); }
+
+/* --- shell + CRT frame ---------------------------------------------------- */
+
+#game-shell {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 42%, #17141f 0%, var(--ink) 68%);
+}
+/* Scanlines + rolling phosphor band. */
+#game-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(70, 255, 125, 0.05), rgba(255, 46, 154, 0.04) 55%, rgba(0, 0, 0, 0.10));
+  background-size: 100% 180px;
+  mix-blend-mode: screen;
+  animation: phosphor-drift 9s linear infinite;
+}
+/* Halftone dots + CRT vignette above the glass. */
+#game-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.20) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 108% 96% at 50% 50%, transparent 58%, rgba(2, 2, 5, 0.42) 100%);
+}
+@keyframes phosphor-drift {
+  from { background-position: 0 -180px; }
+  to { background-position: 0 180px; }
+}
+
 #game {
+  position: relative;
+  z-index: 1;
   width: min(100vw, calc(100vh * 16 / 9));
   height: min(100vh, calc(100vw * 9 / 16));
   background: var(--background);
   image-rendering: pixelated;
-  border: 2px solid var(--accent);
+  border: 3px solid var(--pink);
+  outline: 2px solid rgba(70, 255, 125, 0.75);
+  outline-offset: 5px;
+  box-shadow:
+    0 0 0 7px var(--ink),
+    0 0 26px rgba(255, 46, 154, 0.38),
+    0 0 64px rgba(70, 255, 125, 0.20),
+    10px 12px 0 rgba(255, 46, 154, 0.30),
+    -8px -6px 0 rgba(70, 255, 125, 0.18);
 }
-#hud { position: absolute; inset: 0; pointer-events: none; padding: 10px; }
+
+/* --- HUD: a newsprint clipping taped over the glass ----------------------- */
+
+#hud { position: absolute; inset: 0; z-index: 2; pointer-events: none; padding: 10px; }
 #hud-bar {
   display: flex;
   justify-content: space-between;
@@ -36,35 +105,85 @@ button { font: inherit; }
   width: min(960px, 100%);
   margin: 0 auto;
   padding: 8px 12px;
-  border: 2px solid var(--accent);
-  background: rgba(26, 26, 46, 0.92);
-  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  background:
+    var(--halftone) 0 0 / 7px 7px,
+    linear-gradient(180deg, var(--paper) 0%, var(--paper-dim) 130%);
+  border: 2px solid var(--ink);
+  border-top: 6px solid var(--pink);
+  box-shadow:
+    4px 4px 0 var(--ink),
+    7px 7px 0 rgba(255, 46, 154, 0.55),
+    10px 10px 0 rgba(70, 255, 125, 0.35);
   font-variant-numeric: tabular-nums;
   font-family: ui-monospace, monospace;
   font-size: clamp(10px, 2vw, 16px);
+  letter-spacing: 0.02em;
 }
 #hud-resources { display: flex; flex-wrap: wrap; gap: 5px 12px; }
+#hud-day { color: #8a103f; text-transform: uppercase; }
+#hud-rep { color: #0d6e33; }
+
+/* --- prompt: a spray-tag sticker ------------------------------------------ */
+
 #prompt {
   position: absolute;
   left: 50%;
   bottom: 18px;
-  transform: translateX(-50%);
+  transform: translateX(-50%) rotate(-1.1deg);
   max-width: 80%;
-  padding: 7px 12px;
-  border: 2px solid var(--accent);
-  background: rgba(26, 26, 46, 0.94);
-  color: var(--accent);
+  padding: 7px 14px;
+  border: 2px solid var(--pink);
+  background: rgba(7, 6, 11, 0.94);
+  color: var(--green);
   text-align: center;
+  text-shadow: 0 0 7px rgba(70, 255, 125, 0.65);
+  box-shadow:
+    3px 3px 0 rgba(255, 46, 154, 0.8),
+    0 0 18px rgba(70, 255, 125, 0.22);
 }
+
+/* --- menu: the front page -------------------------------------------------- */
+
 #menu {
   position: absolute;
   inset: 0;
+  z-index: 5;
   display: grid;
   place-items: center;
-  background: rgba(15, 15, 29, 0.88);
+  background:
+    var(--halftone) 0 0 / 10px 10px,
+    var(--halftone-green) 5px 6px / 13px 13px,
+    rgba(7, 6, 11, 0.90);
   pointer-events: auto;
+  color: var(--paper);
+  text-shadow: 0 0 9px rgba(70, 255, 125, 0.35);
 }
-#touch-controls { display: none; position: absolute; inset: 0; pointer-events: none; }
+#menu h1, #menu h2 {
+  color: var(--pink-hot);
+  text-shadow:
+    2px 2px 0 var(--ink),
+    4px 4px 0 rgba(70, 255, 125, 0.75),
+    0 0 22px rgba(255, 46, 154, 0.5);
+  letter-spacing: 0.04em;
+}
+#menu button {
+  border: 2px solid var(--green);
+  background: var(--panel);
+  color: var(--green);
+  padding: 8px 18px;
+  box-shadow: 3px 3px 0 var(--pink);
+  cursor: pointer;
+}
+#menu button:hover, #menu button:focus-visible {
+  background: var(--green);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--pink-hot);
+}
+
+/* --- touch controls --------------------------------------------------------- */
+
+#touch-controls { display: none; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 #joystick-zone { position: absolute; left: 0; bottom: 0; width: 50%; height: 75%; pointer-events: auto; }
 #joystick {
   position: absolute;
@@ -72,9 +191,12 @@ button { font: inherit; }
   bottom: max(38px, env(safe-area-inset-bottom));
   width: 112px;
   height: 112px;
-  border: 3px solid rgba(224, 247, 128, 0.65);
+  border: 3px solid rgba(70, 255, 125, 0.65);
   border-radius: 50%;
-  background: rgba(26, 26, 46, 0.5);
+  background:
+    var(--halftone) 0 0 / 8px 8px,
+    rgba(11, 10, 16, 0.5);
+  box-shadow: 0 0 16px rgba(70, 255, 125, 0.25), inset 0 0 18px rgba(0, 0, 0, 0.6);
 }
 #joystick-knob {
   position: absolute;
@@ -83,7 +205,8 @@ button { font: inherit; }
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: rgba(224, 247, 128, 0.75);
+  background: rgba(255, 46, 154, 0.8);
+  box-shadow: 0 0 14px rgba(255, 46, 154, 0.55);
 }
 #touch-buttons {
   position: absolute;
@@ -97,13 +220,13 @@ button { font: inherit; }
   position: absolute;
   width: 58px;
   height: 58px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--green);
   border-radius: 50%;
-  background: rgba(37, 37, 64, 0.85);
+  background: rgba(18, 16, 28, 0.85);
   color: var(--text);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--pink);
 }
-#touch-buttons .primary { right: 0; bottom: 0; width: 76px; height: 76px; color: var(--accent); }
+#touch-buttons .primary { right: 0; bottom: 0; width: 76px; height: 76px; color: var(--pink-hot); border-color: var(--pink); box-shadow: 3px 3px 0 var(--green); }
 #action-interact { right: 78px; bottom: 10px; }
 #action-journal { right: 0; top: 0; }
 #action-mute { right: 65px; top: 0; }
@@ -112,4 +235,8 @@ button { font: inherit; }
 @media (pointer: coarse), (max-width: 800px) {
   #touch-controls { display: block; }
   #prompt { bottom: 190px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #game-shell::before { animation: none; }
 }

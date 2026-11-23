@@ -4,7 +4,7 @@ import { Player } from './player.js';
 
 const PALETTE = ['#e927a9', '#28d6dc', '#ff941f', '#f5e84a', '#f1f0d8', '#171426'];
 const PANEL = { x: 160, y: 88, width: 640, height: 360 };
-const strokes = new Map();
+const strokes = new globalThis.Map(); // built-in Map — the imported game Map shadows the global (U-007 repair)
 let context = null;
 let active = null;
 let pointer = { x: 0, y: 0, down: false };

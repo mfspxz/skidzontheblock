@@ -532,8 +532,8 @@ const Map = {
     draw(ctx, view);
     ctx.save();
     ctx.translate(-view.x, -view.y);
-    drawBusSimulation(busSimulation, ctx, view);
-    drawSkyTrain(skyTrainSystem, ctx, view);
+    drawBusSimulation(ctx, busSimulation, view); // arg order fixed U-007: callee is (ctx, state, view)
+    drawSkyTrain(ctx, skyTrainSystem, view);
     ctx.restore();
   },
 };

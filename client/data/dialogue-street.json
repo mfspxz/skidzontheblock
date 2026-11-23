@@ -1,0 +1,280 @@
+{
+ "lines": [
+  {
+   "id": "dlg-001",
+   "line": "Everything on the blanket is a dollar except the stuff that isn't, and you'll know by the look I give you.",
+   "role": "blanket_vendor",
+   "time": "any",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-002",
+   "line": "That bike's got no wheels because wheels are a luxury trim. You want luxury, pay luxury.",
+   "role": "blanket_vendor",
+   "time": "day",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-003",
+   "line": "City truck took my coats Tuesday. Took 'em again Thursday. At this point we're in a relationship.",
+   "role": "blanket_vendor",
+   "time": "day",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-004",
+   "line": "I don't haggle before coffee. Nobody on this block is legally awake before coffee.",
+   "role": "blanket_vendor",
+   "time": "day",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-005",
+   "line": "Sit down, the bench is free. Everything else on this corner will cost you, but the bench has integrity.",
+   "role": "bench_regular",
+   "time": "any",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-006",
+   "line": "I've sat here eleven years. The pigeons report to me now. It's a whole chain of command.",
+   "role": "bench_regular",
+   "time": "day",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-007",
+   "line": "You sleep out here, sleep ugly. Pretty camps get shopped. That's not cruelty, that's weather.",
+   "role": "bench_regular",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-008",
+   "line": "Somebody dug me in my sleep and left a NOTE. A note! 'Light sleeper tax.' The penmanship was beautiful. I'm furious and impressed.",
+   "role": "bench_regular",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-009",
+   "line": "I'm not selling you anything at 3 a.m. that you'd thank me for at 9. Come back in the daylight like a citizen.",
+   "role": "dealer",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-010",
+   "line": "Prices are prices. The corner doesn't do credit, coupons, or your cousin's crypto. ESPECIALLY not your cousin's crypto.",
+   "role": "dealer",
+   "time": "any",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-011",
+   "line": "You look like a cop. No offence to cops — the ones here dress better than you and they'd still get made in that jacket.",
+   "role": "dealer",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-012",
+   "line": "Smokes, north side, fair price. You want a lecture on your life choices, that's extra and I don't stock it.",
+   "role": "smoke_vendor",
+   "time": "any",
+   "zone": "native_block"
+  },
+  {
+   "id": "dlg-013",
+   "line": "Exact change gets you a smile. Big bills get you a story about why we don't break big bills. Your choice.",
+   "role": "smoke_vendor",
+   "time": "day",
+   "zone": "native_block"
+  },
+  {
+   "id": "dlg-014",
+   "line": "This spot's spoken for, friend. The whole block knows whose corner this is. Paint somewhere else and we'll be neighbours.",
+   "role": "smoke_vendor",
+   "time": "any",
+   "zone": "native_block"
+  },
+  {
+   "id": "dlg-015",
+   "line": "Pharmacy's right there, open late, seen everything twice. Whatever you need that's legal, start there. Whatever isn't, I never saw you.",
+   "role": "corner_local",
+   "time": "any",
+   "zone": "nw_corner"
+  },
+  {
+   "id": "dlg-016",
+   "line": "Nobody hangs out on this corner. It's the quiet corner. The drama is one block south and it has a waiting list.",
+   "role": "corner_local",
+   "time": "day",
+   "zone": "nw_corner"
+  },
+  {
+   "id": "dlg-017",
+   "line": "Goop Badger, Goop Badger, Breeki by the alley, 6up on the store. 7 up yo check yo sprite.",
+   "role": "cop_pig_radio",
+   "time": "any",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-018",
+   "line": "SODA! SODA! …False alarm, it's a raccoon. A glamorous raccoon. We salute her and we move on.",
+   "role": "cop_pig_radio",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-019",
+   "line": "Evening, darling. You're under arrest, and before you ask — yes, the lashes are standard issue, and no, you may not touch the boa.",
+   "role": "cop_pig",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-020",
+   "line": "I have chased a man three blocks in these heels and caught him with my contour intact. Imagine what I do on a full night's sleep.",
+   "role": "cop_pig",
+   "time": "any",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-021",
+   "line": "Carnegie's warm, the library's open, and there's soup at six. Anyone tells you different is selling something.",
+   "role": "outreach_worker",
+   "time": "day",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-022",
+   "line": "You don't owe me your story. You owe yourself a dry pair of socks. Both can happen in the same visit.",
+   "role": "outreach_worker",
+   "time": "any",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-023",
+   "line": "Third floor, window sticks, heater's got one setting and it's 'August.' I pay rent for a sauna with a door. Still mine. Still home.",
+   "role": "sro_resident",
+   "time": "any",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-024",
+   "line": "The Metropole's got the good jukebox and the bad stairs. The Lamplighter's got the good stairs and worse opinions. Choose your fighter.",
+   "role": "sro_resident",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-025",
+   "line": "We came down here because the bars are, like, authentic? And then a man on a bench rated my outfit out loud. Out of ten. I got a six. I've thought about it every day since.",
+   "role": "uni_kid",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-026",
+   "line": "GRETA's arcade ate my laundry money and I have zero regrets. The laundry was also my money. Everything is the arcade now.",
+   "role": "uni_kid",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-027",
+   "line": "Trike shift pays on the depot count and the count is honest, which makes it the only honest payroll in this postal code.",
+   "role": "trike_rider",
+   "time": "day",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-028",
+   "line": "A Cybertruck swerved at me so hard the driver waved an apology. I score them like diving now. That one was a 4.2 — deducted for cowardice.",
+   "role": "trike_rider",
+   "time": "any",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-029",
+   "line": "Excuse me. EXCUSE me. Do you people know this sidewalk is a — is that officer wearing FISHNETS? I pay taxes in a city with sidewalks AND fishnets?!",
+   "response": "Bench, in unison: 'And she looks better than you, Point Grey.'",
+   "role": "suburban_bigot",
+   "time": "day",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-030",
+   "line": "I demand to speak to whoever is in charge of this corner.",
+   "response": "The corner, as one: 'She's busy. She's the pigeon.'",
+   "role": "suburban_bigot",
+   "time": "day",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-031",
+   "line": "Back in MY day, this neighbourhood had standards.",
+   "response": "Vendor, not looking up: 'Back in your day you had hair, Gerald. Both gone. Move along.'",
+   "role": "suburban_bigot",
+   "time": "day",
+   "zone": "nw_corner"
+  },
+  {
+   "id": "dlg-032",
+   "line": "Ambulance stops for anybody down, no questions, no paperwork sermon. That's the whole policy and it's better than parliament's.",
+   "role": "corner_local",
+   "time": "night",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-033",
+   "line": "Fire truck jackknifed across Cordova again. Whole street just… watched it like television. Somebody sold popcorn. The block provides.",
+   "role": "busker",
+   "time": "day",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-034",
+   "line": "I busk, the benches judge, the pigs patrol, the vendors sell. It's an economy. The mayor just hasn't taxed it because he can't find the paperwork under a blanket.",
+   "role": "busker",
+   "time": "any",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-035",
+   "line": "Piss alley's through there. Mind the art. Some of that art has a signature and the artist has a memory like a courthouse.",
+   "role": "corner_local",
+   "time": "any",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-036",
+   "line": "You want the secret of the block? There is no secret. There's a locker with your name on it and everybody else pretending not to know the combination. Get the locker.",
+   "role": "bench_regular",
+   "time": "night",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-037",
+   "line": "Funky Winker Beans is a living room that sells beer. Mind the regulars' stools — the stools have seniority, pensions, and grudges.",
+   "role": "sro_resident",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-038",
+   "line": "Read the Rag, it's free. Somebody tries to charge you for it, that's a landlord or a cop, and you have the paper's written permission to laugh.",
+   "role": "paper_hawker",
+   "time": "day",
+   "zone": "merch_block_main_east"
+  }
+ ],
+ "schemaVersion": 1,
+ "source": {
+  "label": "Street dialogue for the modeled Main & Hastings map. All speakers are fictional archetypes of the corner; the suburban bigot exists to be laughed at by the entire block, per the design rule that bigots are the butt of the joke. No real person is depicted or quoted.",
+  "offline": true,
+  "status": "original-fiction-on-modeled-map"
+ },
+ "title": "Street Dialogue — Main & Hastings"
+}

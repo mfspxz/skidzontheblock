@@ -79,12 +79,15 @@ Every unit lands as a git commit in this repo. Repo mirrors
 to R2 cold storage on the estate's existing discipline once
 U-002 lands and the tree is worth mirroring.
 
-- U-007 DTES-PLACES REPAIR
-  Regenerate js/dtes-places.js from the dtes-*.json data
-  (or rewire map.js to data/world.json) so the V1 module
-  graph parses end to end. Acceptance: node --check clean
-  on every client JS file + the game boots headless.
-  Deps: U-002b. Status: QUEUED.
+- U-007 DTES-PLACES REPAIR — DONE 2026-11-23
+  tools/build_dtes_places.py regenerated dtes-places.js:
+  895 real places from the repo's three OSM extracts.
+  Two more load-time bugs found + fixed on the way:
+  v1-spray.js shadowed the built-in Map (new Map() hit the
+  game-Map import); map.js called drawBusSimulation /
+  drawSkyTrain with rotated arguments. Acceptance MET:
+  tools/boot_test.mjs imports main.js and pumps 180 frames
+  headless with zero throws — BOOT OK.
 
 - U-002c GODOT PROJECT IMPORT — DONE 2026-11-23
   skidz-on-the-block.zip from Drive (138,851,261 B, 1,196
@@ -92,3 +95,17 @@ U-002 lands and the tree is worth mirroring.
   files, 33 scenes imported as godot/; shared art/audio assets
   as godot-assets/. The browser build stays the V1 shipping
   target; Godot is the supported desktop foundation.
+
+- U-008 VISUAL IDENTITY — DONE 2026-11-23 (agent wave)
+  js/juice.js implemented for real (trauma screen shake,
+  hit flashes, particle bursts, spray splatter, floaters,
+  hitstop; reduced-motion aware) + style.css reskinned
+  (CRT phosphor, newsprint HUD, graffiti halftone).
+  NOTE: nothing imports Juice yet — wiring into main.js
+  is U-009.
+- U-009 JUICE WIRING
+  Wire Juice into main.js draw loop (applyShake/restore
+  around world draw, hurt() on player damage, burst() on
+  pickups) per the header comment in juice.js. Acceptance:
+  boot_test still green + shake visible in a captured
+  frame description. Deps: U-008. Status: QUEUED.

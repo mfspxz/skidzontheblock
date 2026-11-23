@@ -1,0 +1,1896 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-23T02:26:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1502585720,
+  "lat": 49.2811232,
+  "lon": -123.1000524,
+  "tags": {
+    "addr:housenumber": "401",
+    "addr:street": "Main Street",
+    "amenity": "community_centre",
+    "name": "Carnegie Community Centre",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "website": "https://vancouver.ca/parks-recreation-culture/carnegie-community-centre.aspx",
+    "wikidata": "Q5043884"
+  }
+},
+{
+  "type": "node",
+  "id": 3594983734,
+  "lat": 49.2831072,
+  "lon": -123.1091290,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "310",
+    "addr:postcode": "V6B 2N3",
+    "addr:province": "BC",
+    "addr:street": "Cambie Street",
+    "addr:suburb": "Gastown",
+    "alt_name": "The Cambie - Gastown",
+    "email": "gastown@thecambie.com",
+    "name": "Gastown Hostel",
+    "operator": "Cambie",
+    "payment:coins": "yes",
+    "payment:mastercard": "yes",
+    "payment:notes": "yes",
+    "payment:visa": "yes",
+    "phone": "+1-604-684-6466",
+    "tourism": "hostel",
+    "website": "https://cambiehostels.com"
+  }
+},
+{
+  "type": "node",
+  "id": 3897533448,
+  "lat": 49.2832450,
+  "lon": -123.1094244,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "317",
+    "addr:province": "BC",
+    "addr:street": "Cambie Street",
+    "check_date": "2026-03-26",
+    "name": "Danny's Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3940619794,
+  "lat": 49.2825107,
+  "lon": -123.1068062,
+  "tags": {
+    "addr:housenumber": "320",
+    "addr:street": "Abbott Street",
+    "amenity": "pub",
+    "name": "The Metropole Community Pub",
+    "phone": "+1-604-408-5822",
+    "website": "https://www.themetpub.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 3957622069,
+  "lat": 49.2809327,
+  "lon": -123.1060010,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "27",
+    "addr:province": "BC",
+    "addr:street": "West Pender Street",
+    "amenity": "social_facility",
+    "name": "Elizabeth Fry Society"
+  }
+},
+{
+  "type": "node",
+  "id": 4401350107,
+  "lat": 49.2763227,
+  "lon": -123.1002364,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "927",
+    "addr:postcode": "V6A 2V8",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "social_facility",
+    "was:name": "C&N Backpackers Hostel Vancouver",
+    "website": "https://connective.ca/services/927-main-transitional-housing/"
+  }
+},
+{
+  "type": "node",
+  "id": 5120582599,
+  "lat": 49.2837445,
+  "lon": -123.1062465,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "92",
+    "addr:postcode": "V6B 1A4",
+    "addr:street": "Water Street",
+    "amenity": "pub",
+    "name": "The Lamplighter Public House",
+    "opening_hours": "We 16:00-24:00; Th 16:00-25:00; Fr 16:00-17:00; Sa 12:00-27:00; Su 12:00-24:00",
+    "operator": "Donnelly Group",
+    "phone": "+1-604-687-4424",
+    "website": "https://www.freehouse.co/locations/lamplighter"
+  }
+},
+{
+  "type": "node",
+  "id": 5848006754,
+  "lat": 49.2810560,
+  "lon": -123.1000060,
+  "tags": {
+    "addr:housenumber": "401",
+    "addr:postcode": "V6A 2T7",
+    "addr:street": "Main Street",
+    "amenity": "library",
+    "email": "info@vpl.ca",
+    "internet_access": "wlan",
+    "name": "VPL: Carnegie Branch",
+    "opening_hours": "Mo-Th 09:30-20:00; Fr 09:30-18:00; Sa-Su 09:30-17:00",
+    "operator": "Vancouver Public Library",
+    "operator:short": "VPL",
+    "operator:type": "public",
+    "operator:wikidata": "Q1376408",
+    "operator:wikipedia": "en:Vancouver Public Library",
+    "phone": "+1-604-665-3010",
+    "website": "https://www.vpl.ca/location/carnegie-branch",
+    "wikidata": "Q85704532"
+  }
+},
+{
+  "type": "node",
+  "id": 6218083141,
+  "lat": 49.2811451,
+  "lon": -123.0998970,
+  "tags": {
+    "board_type": "history",
+    "name": "Carnegie Library",
+    "tourism": "information",
+    "website": "https://www.waymarking.com/waymarks/WM91VP_Carnegie_Library_Vancouver_BC"
+  }
+},
+{
+  "type": "node",
+  "id": 6437608536,
+  "lat": 49.2826091,
+  "lon": -123.1057990,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "50",
+    "addr:street": "West Cordova Street",
+    "amenity": "bar",
+    "name": "Greta YVR",
+    "opening_hours": "Fr, Sa 15:00-03:00; Mo-Th, Su 15:00-02:00",
+    "phone": "+1-604-423-3081",
+    "website": "https://www.gretabar.com/locations/vancouver"
+  }
+},
+{
+  "type": "node",
+  "id": 7132498090,
+  "lat": 49.2815579,
+  "lon": -123.1018441,
+  "tags": {
+    "addr:housenumber": "103",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "name": "The Lark",
+    "old_name": "Academy House Gastown",
+    "operator": "Portland Hotel Society Community Services Society",
+    "operator:type": "private_non_profit",
+    "operator:wikidata": "Q17092512",
+    "phone": "+1-604-558-2070",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless",
+    "website": "https://www.phs.ca/locations/the-lark/"
+  }
+},
+{
+  "type": "node",
+  "id": 7141210836,
+  "lat": 49.2809751,
+  "lon": -123.1061430,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "31",
+    "addr:province": "BC",
+    "addr:street": "West Pender Street",
+    "alt_name": "Skwachays Lodge",
+    "check_date": "2026-11-05",
+    "email": "info@skwachays.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Skwachàys Lodge",
+    "phone": "+1-604-687-3589",
+    "tourism": "hotel",
+    "website": "https://skwachays.com/",
+    "wikidata": "Q133258463"
+  }
+},
+{
+  "type": "node",
+  "id": 7141325848,
+  "lat": 49.2814701,
+  "lon": -123.0951511,
+  "tags": {
+    "addr:housenumber": "403",
+    "addr:street": "East Hastings Street",
+    "check_date": "2024-06-02",
+    "email": "info@patriciahotel.ca",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Patricia Hotel",
+    "phone": "+1-604-255-4301",
+    "tourism": "hotel",
+    "website": "https://www.patriciahotel.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 8648824642,
+  "lat": 49.2818283,
+  "lon": -123.1055110,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "27",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "amenity": "social_facility",
+    "beds": "80",
+    "name": "The Osborn",
+    "operator": "PHS Community Services Society",
+    "operator:type": "ngo",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless",
+    "website": "https://www.phs.ca/locations/the-osborn/"
+  }
+},
+{
+  "type": "node",
+  "id": 8942435116,
+  "lat": 49.2814938,
+  "lon": -123.0985243,
+  "tags": {
+    "addr:housenumber": "245",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "name": "Guru Nanak's Free Kitchen",
+    "short_name": "GNFK",
+    "social_facility": "soup_kitchen",
+    "social_facility:for": "homeless"
+  }
+},
+{
+  "type": "node",
+  "id": 8986936785,
+  "lat": 49.2815070,
+  "lon": -123.0979268,
+  "tags": {
+    "addr:housenumber": "265",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "name": "Respite Space",
+    "opening_hours": "24/7",
+    "operator": "Downtown Eastside Women's Centre",
+    "operator:type": "private_non_profit",
+    "phone": "+1-604-564-9331",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless;women",
+    "website": "https://dewc.ca/location/265-east-hastings-st/"
+  }
+},
+{
+  "type": "node",
+  "id": 9032723545,
+  "lat": 49.2812351,
+  "lon": -123.1020834,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "100",
+    "addr:province": "BC",
+    "addr:street": "East Hastings Street",
+    "amenity": "fast_food",
+    "atm": "yes",
+    "indoor_seating": "yes",
+    "name": "New Brandiz Fast Food",
+    "opening_hours": "Mo-Fr 10:00-01:00",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 11514535412,
+  "lat": 49.2819011,
+  "lon": -123.1058933,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "37",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "amenity": "bar",
+    "check_date": "2026-01-28",
+    "name": "Funky Winker Beans",
+    "opening_hours": "Su-Th 18:00-26:00; Fr-Sa 18:00-27:00",
+    "website": "https://www.funkywinkerbeans.ca"
+  }
+},
+{
+  "type": "node",
+  "id": 11566576118,
+  "lat": 49.2801723,
+  "lon": -123.0982820,
+  "tags": {
+    "addr:housenumber": "258",
+    "addr:street": "East Pender Street",
+    "amenity": "social_facility",
+    "check_date": "2026-11-09",
+    "name": "May Wah Hotel",
+    "operator": "Vancouver Chinatown Foundation",
+    "social_facility": "assisted_living",
+    "social_facility:for": "senior"
+  }
+},
+{
+  "type": "node",
+  "id": 12104693488,
+  "lat": 49.2830078,
+  "lon": -123.1041262,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "204",
+    "addr:province": "BC",
+    "addr:street": "Carrall Street",
+    "amenity": "social_facility",
+    "name": "Maple Square Lofts"
+  }
+},
+{
+  "type": "node",
+  "id": 12414092639,
+  "lat": 49.2829175,
+  "lon": -123.0955939,
+  "tags": {
+    "addr:housenumber": "396",
+    "addr:street": "Powell Street",
+    "amenity": "social_facility",
+    "name": "Tamura House",
+    "operator": "Lookout Housing and Health Society",
+    "operator:type": "private_non_profit",
+    "social_facility": "assisted_living"
+  }
+},
+{
+  "type": "node",
+  "id": 12418036640,
+  "lat": 49.2837771,
+  "lon": -123.0962669,
+  "tags": {
+    "addr:housenumber": "346",
+    "addr:street": "Alexander Street",
+    "amenity": "social_facility",
+    "name": "Al Mitchell Shelter",
+    "operator": "Lookout Housing and Health Society",
+    "phone": "+1-604-681-9126",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless",
+    "website": "https://lookoutsociety.ca/contact-us/#1496943361546-12fe8e71-a13a0a43-800a"
+  }
+},
+{
+  "type": "node",
+  "id": 12532259821,
+  "lat": 49.2839110,
+  "lon": -123.0967046,
+  "tags": {
+    "addr:housenumber": "330",
+    "addr:street": "Alexander Street",
+    "amenity": "social_facility",
+    "description": "Centre providing meals, showers, and safe space for people who self-identify as women who are current or former sex workers",
+    "name": "WISH Drop-In Centre",
+    "opening_hours": "18:00-12:00",
+    "operator": "WISH Drop-In Centre Society",
+    "phone": "+1-604-681-9244",
+    "social_facility:for": "woman"
+  }
+},
+{
+  "type": "node",
+  "id": 12533323534,
+  "lat": 49.2819818,
+  "lon": -123.0946636,
+  "tags": {
+    "addr:housenumber": "412",
+    "addr:street": "East Cordova Street",
+    "amenity": "social_facility",
+    "name": "Emergency Shelter",
+    "opening_hours": "24/7",
+    "operator": "Down Eastside Women's Centre",
+    "phone": "+1-604-423-4807",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless;women",
+    "website": "https://dewc.ca/location/emergency-shelter-412-east-cordova-st/"
+  }
+},
+{
+  "type": "node",
+  "id": 12533335025,
+  "lat": 49.2828160,
+  "lon": -123.0956031,
+  "tags": {
+    "addr:housenumber": "398",
+    "addr:street": "Powell Street",
+    "amenity": "social_facility",
+    "name": "Warming & Respite Space",
+    "opening_hours": "14:30-09:00",
+    "operator": "Downtown Eastside Women's Centre",
+    "operator:type": "private_non_profit",
+    "phone": "+1-604-423-4216 x322",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless;women",
+    "website": "https://dewc.ca/location/warming-and-respite-space-398-powell-st/"
+  }
+},
+{
+  "type": "node",
+  "id": 12535051456,
+  "lat": 49.2821751,
+  "lon": -123.1020308,
+  "tags": {
+    "addr:housenumber": "302",
+    "addr:street": "Columbia Street",
+    "amenity": "social_facility",
+    "name": "Drop-In Centre",
+    "opening_hours": "Th-Tu,PH 10:00-17:00; We 11:00-17:00; PH We 11:00-17:00; We[4] off",
+    "operator": "Downtown Eastside Women's Centre",
+    "phone": "+1-604-681-8480",
+    "social_facility:for": "woman",
+    "website": "https://dewc.ca/location/302-columbia-street/"
+  }
+},
+{
+  "type": "node",
+  "id": 12535067755,
+  "lat": 49.2816343,
+  "lon": -123.1036112,
+  "tags": {
+    "addr:housenumber": "25",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "name": "Drop-In Centre",
+    "opening_hours": "Tu-Sa,PH 14:30-20:00; Mo off; We[4] off",
+    "operator": "Downtown Eastside Women's Centre",
+    "phone": "+1-604-638-0316",
+    "social_facility:for": "women;homeless",
+    "website": "https://dewc.ca/location/25-east-hastings-street/"
+  }
+},
+{
+  "type": "node",
+  "id": 12535076649,
+  "lat": 49.2832275,
+  "lon": -123.0891635,
+  "tags": {
+    "addr:housenumber": "707",
+    "addr:street": "Powell Street",
+    "amenity": "social_facility",
+    "beds": "28",
+    "name": "Triage",
+    "opening_hours": "24/7",
+    "operator": "Raincity Housing and Support Society",
+    "phone": "+1-604-254-3700",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless"
+  }
+},
+{
+  "type": "node",
+  "id": 12535270362,
+  "lat": 49.2832801,
+  "lon": -123.0971132,
+  "tags": {
+    "addr:housenumber": "329",
+    "addr:street": "Powell Street",
+    "amenity": "social_facility",
+    "beds": "52",
+    "name": "Powell Place Emergency Shelter",
+    "operator": "The Bloom Group",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless;women",
+    "website": "https://www.thebloomgroup.org/powellplace/"
+  }
+},
+{
+  "type": "node",
+  "id": 12535303417,
+  "lat": 49.2812215,
+  "lon": -123.1018382,
+  "tags": {
+    "addr:housenumber": "108",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "name": "The Haven",
+    "opening_hours": "24/7",
+    "operator": "The Salvation Army",
+    "operator:type": "charitable",
+    "operator:wikidata": "Q188307",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless",
+    "website": "https://vancouverharbourlightsa.ca/shelters/"
+  }
+},
+{
+  "type": "node",
+  "id": 12535470301,
+  "lat": 49.2841524,
+  "lon": -123.0942326,
+  "tags": {
+    "addr:housenumber": "467",
+    "addr:street": "Alexander Street",
+    "amenity": "social_facility",
+    "beds": "51",
+    "name": "Safe Shelter",
+    "note": "Facility is planned to moved back to 320 East Hastings once construction there is completed",
+    "operator": "First United Church Community Ministry Society",
+    "operator:type": "religious",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless",
+    "website": "https://firstunited.ca/how-we-help/safe-shelter"
+  }
+},
+{
+  "type": "node",
+  "id": 12536612070,
+  "lat": 49.2810760,
+  "lon": -123.0961458,
+  "tags": {
+    "addr:housenumber": "356",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "beds": "60",
+    "check_date": "2026-10-15",
+    "name": "New Fountain Shelter",
+    "opening_hours": "19:00-07:00",
+    "operator": "Portland Hotel Society Community Services Society",
+    "operator:type": "private_non_profit",
+    "phone": "+1-604-669-3306",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless"
+  }
+},
+{
+  "type": "node",
+  "id": 12536645072,
+  "lat": 49.2818753,
+  "lon": -123.0910028,
+  "tags": {
+    "addr:housenumber": "616",
+    "addr:street": "East Cordova Street",
+    "amenity": "social_facility",
+    "beds": "20",
+    "check_date": "2026-11-09",
+    "name": "Women's Emergency Shelter",
+    "opening_hours": "Nov-Mar 20:00-06:00",
+    "operator": "Union Gospel Mission",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless",
+    "website": "https://ugm.ca/get-help/programs/womens-emergency-shelter"
+  }
+},
+{
+  "type": "node",
+  "id": 12536690773,
+  "lat": 49.2815304,
+  "lon": -123.1011293,
+  "tags": {
+    "addr:housenumber": "141",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "name": "Overdose Prevention Society",
+    "opening_hours": "02:00-07:00; 08:00-22:00",
+    "operator": "Overdose Prevention Society",
+    "website": "https://www.vancityops.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12549861452,
+  "lat": 49.2814812,
+  "lon": -123.0969241,
+  "tags": {
+    "addr:housenumber": "317",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "name": "Adult Guardianship",
+    "operator": "The Bloom Group",
+    "social_facility": "financial_services",
+    "website": "https://www.thebloomgroup.org/our-work/adult-guardianship/"
+  }
+},
+{
+  "type": "node",
+  "id": 12557765862,
+  "lat": 49.2810598,
+  "lon": -123.0942693,
+  "tags": {
+    "addr:housenumber": "450",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "name": "The Ashtrey Resource Recovery Centre",
+    "name:etymology": "Trey Helten",
+    "operator": "Overdose Prevention Society",
+    "operator:short": "OPS",
+    "social_facility:for": "drug_addicted;homeless",
+    "website": "https://www.vancityops.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12557765866,
+  "lat": 49.2810037,
+  "lon": -123.0904910,
+  "tags": {
+    "addr:housenumber": "648",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "name": "Mission Possible",
+    "opening_hours": "Mo-Fr 09:00-15:00",
+    "social_facility": "employment_agency",
+    "social_facility:for": "homeless",
+    "website": "https://www.mission-possible.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 12557765867,
+  "lat": 49.2813332,
+  "lon": -123.0906736,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:country": "CA",
+    "addr:housenumber": "637",
+    "addr:postcode": "V6A 1R3",
+    "addr:province": "BC",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "name": "Quest Non-Profit Grocery Market",
+    "opening_hours": "Mo-Fr 09:00-18:00; Sa 10:00-17:00; Su,PH off",
+    "operator": "Quest Outreach Society",
+    "phone": "+1 604 253 2078",
+    "social_facility": "food_bank",
+    "website": "https://www.questoutreach.org/"
+  }
+},
+{
+  "type": "node",
+  "id": 12621255864,
+  "lat": 49.2822171,
+  "lon": -123.1115353,
+  "tags": {
+    "addr:housenumber": "326",
+    "addr:street": "West Pender Street",
+    "amenity": "social_facility",
+    "name": "Rights of Passage",
+    "operator": "Covenant House",
+    "social_facility": "assisted_living",
+    "social_facility:for": "youth",
+    "website": "https://www.covenanthousebc.org/programs-services/housing/rights-of-passage/"
+  }
+},
+{
+  "type": "node",
+  "id": 12639455854,
+  "lat": 49.2811565,
+  "lon": -123.1041712,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "412",
+    "addr:province": "BC",
+    "addr:street": "Carrall Street",
+    "amenity": "social_facility",
+    "name": "Pennsylvania Supported Suites",
+    "operator": "Portland Hotel Society Community Services Society;Vancouver Coastl Health",
+    "social_facility": "assisted_living",
+    "social_facility:for": "addiction",
+    "website": "https://www.phs.ca/locations/pennsylvania-hotel-and-supportive-suites/"
+  }
+},
+{
+  "type": "node",
+  "id": 12646675490,
+  "lat": 49.2825888,
+  "lon": -123.0955752,
+  "tags": {
+    "addr:housenumber": "255",
+    "addr:street": "Dunlevy Avenue",
+    "amenity": "social_facility",
+    "description": "Community service providing free lunches, groceries, clothing, and shelter",
+    "name": "The Door is Open",
+    "operator": "Catholic Archdiocese of Vancouver",
+    "operator:type": "religious",
+    "social_facility": "food_bank",
+    "social_facility:for": "homeless",
+    "website": "https://thedoorisopen.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 12648963075,
+  "lat": 49.2807418,
+  "lon": -123.0999783,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "475",
+    "addr:postcode": "V6A 2T7",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "social_facility",
+    "name": "Working Gear",
+    "website": "https://workinggear.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 12657220937,
+  "lat": 49.2832373,
+  "lon": -123.0923132,
+  "tags": {
+    "addr:housenumber": "543",
+    "addr:street": "Powell Street",
+    "amenity": "social_facility",
+    "name": "Charlie's Pet Food Bank",
+    "opening_hours": "Th 10:00-12:00",
+    "operator": "British Columbia Society for the Prevention of Cruelty to Animals",
+    "operator:short": "BCSPCA",
+    "social_facility": "pet_food_bank",
+    "website": "https://spca.bc.ca/programs-services/community-work/charlies/"
+  }
+},
+{
+  "type": "node",
+  "id": 12657220938,
+  "lat": 49.2831949,
+  "lon": -123.0923190,
+  "tags": {
+    "addr:housenumber": "543",
+    "addr:street": "Powell Street",
+    "amenity": "social_facility",
+    "name": "Jacob's Well",
+    "operator:type": "religious",
+    "website": "https://www.jacobswell.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 13140141878,
+  "lat": 49.2808294,
+  "lon": -123.0869945,
+  "tags": {
+    "addr:housenumber": "404",
+    "addr:street": "Hawks Avenue",
+    "amenity": "social_facility",
+    "name": "Atira"
+  }
+},
+{
+  "type": "node",
+  "id": 13305188086,
+  "lat": 49.2808655,
+  "lon": -123.1042030,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "488",
+    "addr:province": "BC",
+    "addr:street": "Carrall Street",
+    "amenity": "pub",
+    "name": "The West Pub",
+    "phone": "+1-778-379-2606"
+  }
+},
+{
+  "type": "node",
+  "id": 13638630730,
+  "lat": 49.2815958,
+  "lon": -123.0977900,
+  "tags": {
+    "addr:housenumber": "341",
+    "addr:street": "Gore Avenue",
+    "amenity": "social_facility",
+    "name": "Orange Hall",
+    "operator": "United Chinese Community Enrichment Services Society",
+    "operator:short": "S.U.C.C.E.S.S.",
+    "operator:wikidata": "Q10871751",
+    "operator:zh-Hans": "中侨互助会",
+    "operator:zh-Hant": "中僑互助會",
+    "social_facility": "assisted_living",
+    "social_facility:for": "homeless",
+    "website": "https://successbc.ca/affordable-housing/services/orange-hall/"
+  }
+},
+{
+  "type": "way",
+  "id": 136251320,
+  "center": {
+    "lat": 49.2826989,
+    "lon": -123.1045913
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "9",
+    "addr:province": "BC",
+    "addr:street": "West Cordova Street",
+    "architect": "Robert Mackay Fripp",
+    "architect:wikidata": "Q52385226",
+    "building": "hotel",
+    "building:levels": "3",
+    "building:material": "stone",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=2530",
+    "name": "Boulder Hotel",
+    "roof:colour": "#897a75",
+    "smoking": "no",
+    "start_date": "1890"
+  }
+},
+{
+  "type": "way",
+  "id": 136251328,
+  "center": {
+    "lat": 49.2834307,
+    "lon": -123.1030602
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "43",
+    "addr:province": "BC",
+    "addr:street": "Powell Street",
+    "building": "hotel",
+    "building:levels": "4",
+    "height": "14",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7961",
+    "name": "Europe Hotel Annex",
+    "start_date": "1886"
+  }
+},
+{
+  "type": "way",
+  "id": 136251337,
+  "center": {
+    "lat": 49.2828943,
+    "lon": -123.1054666
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Stanley Hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 136258922,
+  "center": {
+    "lat": 49.2835610,
+    "lon": -123.1062266
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "210",
+    "addr:province": "BC",
+    "addr:street": "Abbott Street",
+    "alt_name": "Sherdahl Block",
+    "architect": "Emil Guenther",
+    "building": "yes",
+    "building:levels": "3",
+    "heritage": "yes",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=2502&pid=0",
+    "name": "Dominion Hotel",
+    "roof:colour": "#b3b2b0",
+    "start_date": "1900",
+    "wikidata": "Q117738676"
+  }
+},
+{
+  "type": "way",
+  "id": 136570540,
+  "center": {
+    "lat": 49.2836938,
+    "lon": -123.1069767
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "112",
+    "addr:postcode": "V6B 1B2",
+    "addr:province": "BC",
+    "addr:street": "Water Street",
+    "building": "hotel",
+    "building:flats": "95",
+    "building:levels": "8",
+    "name": "Gastown Hotel",
+    "operator": "Community Builders",
+    "roof:colour": "#b5b3b4",
+    "website": "https://www.communitybuilders.ca/our-sites/gastown-hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 136962412,
+  "center": {
+    "lat": 49.2783969,
+    "lon": -123.0993431
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "208",
+    "addr:province": "BC",
+    "addr:street": "East Georgia Street",
+    "building": "hotel",
+    "building:levels": "4",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7889",
+    "name": "London Hotel",
+    "roof:colour": "#857e78",
+    "start_date": "1903"
+  }
+},
+{
+  "type": "way",
+  "id": 153486312,
+  "center": {
+    "lat": 49.2797779,
+    "lon": -123.1048605
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "555",
+    "addr:province": "BC",
+    "addr:street": "Carrall Street",
+    "amenity": "social_facility",
+    "building": "residential",
+    "building:flats": "109",
+    "building:levels": "3",
+    "name": "Simon K.Y. Lee Seniors Care Home",
+    "name:etymology": "Simon K Y Lee",
+    "operator": "United Chinese Community Enrichment Services Society",
+    "operator:short": "S.U.C.C.E.S.S.",
+    "operator:wikidata": "Q10871751",
+    "operator:zh-Hans": "中侨互助会",
+    "operator:zh-Hant": "中僑互助會",
+    "roof:colour": "#7b817d",
+    "social_facility": "nursing_home",
+    "social_facility:for": "senior",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 224056913,
+  "center": {
+    "lat": 49.2814171,
+    "lon": -123.1055042
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "20",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "amenity": "social_facility",
+    "building": "hotel",
+    "building:flats": "88",
+    "building:levels": "10",
+    "name": "Portland Hotel",
+    "operator": "Portland Hotel Society Community Services Society",
+    "operator:wikidata": "Q17092512",
+    "roof:colour": "#A9A19E",
+    "social_facility": "assisted_living",
+    "social_facility:for": "homeless;mental_health"
+  }
+},
+{
+  "type": "way",
+  "id": 295874910,
+  "center": {
+    "lat": 49.2811135,
+    "lon": -123.1001352
+  },
+  "tags": {
+    "addr:housenumber": "401",
+    "addr:street": "Main Street",
+    "architect": "George William Grant",
+    "building": "library",
+    "building:levels": "3",
+    "building:material": "masonry",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=2749",
+    "name": "Carnegie Library",
+    "start_date": "1903"
+  }
+},
+{
+  "type": "way",
+  "id": 297417367,
+  "center": {
+    "lat": 49.2816401,
+    "lon": -123.0987903
+  },
+  "tags": {
+    "addr:housenumber": "235",
+    "addr:street": "East Hastings Street",
+    "architect": "F.N. Bender",
+    "building": "hotel",
+    "building:architecture": "Edwardian",
+    "building:levels": "8",
+    "check_date": "2024-01-24",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=8465&lang=en",
+    "name": "Hotel Empress",
+    "start_date": "1913",
+    "wikidata": "Q130384164"
+  }
+},
+{
+  "type": "way",
+  "id": 297417368,
+  "center": {
+    "lat": 49.2816325,
+    "lon": -123.0986841
+  },
+  "tags": {
+    "addr:housenumber": "237",
+    "addr:street": "East Hastings Street",
+    "architect": "Henry B. Watson",
+    "building": "hotel",
+    "building:levels": "5",
+    "building:material": "masonry",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=8501",
+    "name": "Phoenix Hotel",
+    "old_name": "Empress Hotel",
+    "start_date": "1908"
+  }
+},
+{
+  "type": "way",
+  "id": 297417371,
+  "center": {
+    "lat": 49.2816256,
+    "lon": -123.0983745
+  },
+  "tags": {
+    "addr:housenumber": "249",
+    "addr:street": "East Hastings Street",
+    "building": "hotel",
+    "building:levels": "4",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=8507&pid=0",
+    "name": "Afton Hotel",
+    "start_date": "1912"
+  }
+},
+{
+  "type": "way",
+  "id": 297426488,
+  "center": {
+    "lat": 49.2809823,
+    "lon": -123.0963513
+  },
+  "tags": {
+    "building": "hotel",
+    "building:levels": "5",
+    "heritage:website": "https://www.heritagesitefinder.ca/location/342-e-hastings-st-vancouver-bc",
+    "name": "Hazelwood Hotel",
+    "start_date": "1911"
+  }
+},
+{
+  "type": "way",
+  "id": 297428368,
+  "center": {
+    "lat": 49.2809372,
+    "lon": -123.0941703
+  },
+  "tags": {
+    "addr:housenumber": "456",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "building": "hotel",
+    "building:flats": "54",
+    "name": "The Orwell Hotel",
+    "operator": "British Columbia Indigenous Housing Society",
+    "social_facility": "assisted_living",
+    "social_facility:for": "homeless"
+  }
+},
+{
+  "type": "way",
+  "id": 297428922,
+  "center": {
+    "lat": 49.2808944,
+    "lon": -123.0919094
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "596",
+    "addr:province": "BC",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "building": "apartments",
+    "building:flats": "84",
+    "building:levels": "4",
+    "name": "Grace Mansion",
+    "operator": "The Salvation Army",
+    "operator:short": "TSA",
+    "operator:type": "charitable",
+    "operator:wikidata": "Q188307",
+    "roof:shape": "flat",
+    "social_facility": "assisted_living",
+    "social_facility:for": "homeless",
+    "website": "https://gracemansionsa.ca/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 297468436,
+  "center": {
+    "lat": 49.2786993,
+    "lon": -123.0973829
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "291",
+    "addr:province": "BC",
+    "addr:street": "East Georgia Street",
+    "building": "apartments",
+    "building:levels": "4",
+    "name": "Arno Hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 297618716,
+  "center": {
+    "lat": 49.2800996,
+    "lon": -123.0982586
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:province": "BC",
+    "addr:street": "East Pender Street",
+    "architect": "William Frederick Gardiner",
+    "building": "hotel",
+    "building:levels": "4",
+    "building:material": "brick",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7861",
+    "historic": "building",
+    "name": "May Wah Hotel",
+    "start_date": "1913",
+    "wikidata": "Q130321690",
+    "wikimedia_commons": "Category:May_Wah_Hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 297624272,
+  "center": {
+    "lat": 49.2815104,
+    "lon": -123.0924135
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "533",
+    "addr:province": "BC",
+    "addr:street": "East Hastings Street",
+    "amenity": "social_facility",
+    "building": "yes",
+    "building:levels": "5",
+    "check_date": "2026-10-15",
+    "name": "YWCA Crabtree Corner",
+    "operator": "YWCA",
+    "phone": "+1-604-216-1650",
+    "social_facility:for": "women;child",
+    "website": "https://ywcavan.org/programs/crabtree-corner"
+  }
+},
+{
+  "type": "way",
+  "id": 297630903,
+  "center": {
+    "lat": 49.2814806,
+    "lon": -123.0906645
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "635",
+    "addr:postcode": "V6A 1R2",
+    "addr:street": "East Hastings Street",
+    "architect": "W. A. Urquhart",
+    "building": "hotel",
+    "building:architecture": "Edwardian",
+    "building:levels": "3",
+    "building:material": "brick",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=8513",
+    "name": "Shamrock Hotel",
+    "start_date": "1912"
+  }
+},
+{
+  "type": "way",
+  "id": 297638010,
+  "center": {
+    "lat": 49.2814331,
+    "lon": -123.0879462
+  },
+  "tags": {
+    "addr:housenumber": "769",
+    "addr:street": "East Hastings Street",
+    "building": "hotel",
+    "name": "Astoria Hotel",
+    "start_date": "1913",
+    "wikidata": "Q126264505",
+    "wikipedia": "en:Astoria Hotel (Vancouver)"
+  }
+},
+{
+  "type": "way",
+  "id": 297639653,
+  "center": {
+    "lat": 49.2808768,
+    "lon": -123.0876694
+  },
+  "tags": {
+    "addr:housenumber": "786",
+    "addr:street": "East Hastings Street",
+    "building": "hotel",
+    "name": "Woodbine Hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 297829057,
+  "center": {
+    "lat": 49.2824972,
+    "lon": -123.0963777
+  },
+  "tags": {
+    "addr:housenumber": "353",
+    "addr:street": "East Cordova Street",
+    "amenity": "social_facility",
+    "building": "residential",
+    "building:flats": "47",
+    "check_date": "2026-11-02",
+    "name": "Victory House",
+    "operator": "The Bloom Group",
+    "social_facility": "assisted_living",
+    "social_facility:for": "mental_health",
+    "website": "https://www.thebloomgroup.org/our-work/mental-health/"
+  }
+},
+{
+  "type": "way",
+  "id": 297829598,
+  "center": {
+    "lat": 49.2819750,
+    "lon": -123.0961628
+  },
+  "tags": {
+    "addr:housenumber": "368",
+    "addr:street": "East Cordova Street",
+    "amenity": "social_facility",
+    "building": "apartments",
+    "building:flats": "66",
+    "check_date": "2026-11-09",
+    "name": "The Cordova",
+    "operator": "The Bloom Group",
+    "social_facility": "assisted_living",
+    "website": "https://www.thebloomgroup.org/our-work/supportive-housing/"
+  }
+},
+{
+  "type": "way",
+  "id": 297829599,
+  "center": {
+    "lat": 49.2819720,
+    "lon": -123.0972067
+  },
+  "tags": {
+    "addr:housenumber": "306",
+    "addr:street": "East Cordova Street",
+    "amenity": "social_facility",
+    "building": "apartments",
+    "building:flats": "69",
+    "building:levels": "5",
+    "name": "Cooper Place",
+    "operator": "Providence Living",
+    "operator:type": "religious",
+    "social_facility": "assisted_living",
+    "website": "https://providenceliving.ca/our-homes/cooper-place/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 297829602,
+  "center": {
+    "lat": 49.2829037,
+    "lon": -123.0971225
+  },
+  "tags": {
+    "addr:housenumber": "324",
+    "addr:street": "Powell Street",
+    "building": "hotel",
+    "building:levels": "4",
+    "name": "Lion Hotel",
+    "operator": "Lookout Housing and Health Society",
+    "website": "https://lookoutsociety.ca/contact-us/#1496948659043-b6c205ce-475f"
+  }
+},
+{
+  "type": "way",
+  "id": 297829611,
+  "center": {
+    "lat": 49.2828695,
+    "lon": -123.0956029
+  },
+  "tags": {
+    "addr:housenumber": "396",
+    "addr:street": "Powell Street",
+    "architect": "Joseph Townsend;Alfred Townsend",
+    "building": "hotel",
+    "building:levels": "4",
+    "heritage:website": "https://www.heritagesitefinder.ca/location/300-396-powell-st-vancouver-bc",
+    "name": "New World Hotel;Tamura House",
+    "start_date": "1914"
+  }
+},
+{
+  "type": "way",
+  "id": 297830100,
+  "center": {
+    "lat": 49.2833682,
+    "lon": -123.0972694
+  },
+  "tags": {
+    "addr:housenumber": "315",
+    "addr:street": "Powell Street",
+    "amenity": "social_facility",
+    "building": "apartments",
+    "building:levels": "3",
+    "name": "Cecilia House",
+    "operator": "The Bloom Group",
+    "social_facility": "assisted_living",
+    "social_facility:for": "mental_health",
+    "website": "https://www.thebloomgroup.org/our-work/mental-health/"
+  }
+},
+{
+  "type": "way",
+  "id": 297830102,
+  "center": {
+    "lat": 49.2833923,
+    "lon": -123.0968478
+  },
+  "tags": {
+    "addr:housenumber": "333",
+    "addr:street": "Powell Street",
+    "amenity": "social_facility",
+    "building": "apartments",
+    "building:levels": "3",
+    "name": "Santiago Lodge",
+    "operator": "The Bloom Group",
+    "social_facility": "assisted_living",
+    "social_facility:for": "mental_health",
+    "website": "https://www.thebloomgroup.org/location/santiago-lodge/"
+  }
+},
+{
+  "type": "way",
+  "id": 297977057,
+  "center": {
+    "lat": 49.2828009,
+    "lon": -123.0925222
+  },
+  "tags": {
+    "addr:housenumber": "528",
+    "addr:street": "Powell Street",
+    "amenity": "social_facility",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Powell Street Getaway Resource Centre",
+    "note": "Planned to be rebuilt into larger social housing development",
+    "operator": "Lookout Society",
+    "roof:shape": "flat",
+    "social_facility": "shelter",
+    "social_facility:for": "homeless",
+    "source": "https://www.shapeyourcity.ca/524-528-powell-st",
+    "website": "https://lookoutsociety.ca/lookout_projects/powell-street-getaway-resource-centre/"
+  }
+},
+{
+  "type": "way",
+  "id": 298465046,
+  "center": {
+    "lat": 49.2810681,
+    "lon": -123.1004930
+  },
+  "tags": {
+    "addr:housenumber": "166",
+    "addr:street": "East Hastings Street",
+    "building": "hotel",
+    "building:flats": "42",
+    "building:levels": "6",
+    "name": "Molson Hotel",
+    "operator": "Portland Hotel Society Community Services Society",
+    "website": "https://www.phs.ca/locations/molson-hotel/"
+  }
+},
+{
+  "type": "way",
+  "id": 298465051,
+  "center": {
+    "lat": 49.2810732,
+    "lon": -123.1007594
+  },
+  "tags": {
+    "addr:housenumber": "160",
+    "addr:street": "East Hastings Street",
+    "architect": "Emil G. Guenther",
+    "building": "hotel",
+    "building:architecture": "Chicago-style",
+    "building:levels": "8",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=8286",
+    "name": "Regent Hotel",
+    "source": "https://globalnews.ca/news/10939446/questions-vancouver-sro-hotel-sitting-empty-june-2018/",
+    "start_date": "1913"
+  }
+},
+{
+  "type": "way",
+  "id": 298845666,
+  "center": {
+    "lat": 49.2801709,
+    "lon": -123.1021497
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "100",
+    "addr:province": "BC",
+    "addr:street": "East Pender Street",
+    "building": "hotel",
+    "building:levels": "5",
+    "building:material": "brick",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7761",
+    "name": "Sun Ah Hotel",
+    "roof:colour": "#b6b6b6",
+    "start_date": "1912",
+    "wikidata": "Q117708260"
+  }
+},
+{
+  "type": "way",
+  "id": 299338913,
+  "center": {
+    "lat": 49.2816609,
+    "lon": -123.1004930
+  },
+  "tags": {
+    "addr:housenumber": "177",
+    "addr:street": "East Hastings Street",
+    "building": "hotel",
+    "building:flats": "81",
+    "building:levels": "8",
+    "name": "Maple Hotel",
+    "operator": "Portland Hotel Society Community Services Society",
+    "website": "https://www.phs.ca/locations/maple-hotel/"
+  }
+},
+{
+  "type": "way",
+  "id": 299348074,
+  "center": {
+    "lat": 49.2829702,
+    "lon": -123.1013331
+  },
+  "tags": {
+    "addr:housenumber": "124",
+    "addr:street": "Powell Street",
+    "architect": "Edgar Baynes",
+    "building": "hotel",
+    "building:levels": "3",
+    "building:material": "brick",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7883",
+    "name": "Hampton Hotel",
+    "old_name": "Hampton Rooms",
+    "start_date": "1912"
+  }
+},
+{
+  "type": "way",
+  "id": 299568574,
+  "center": {
+    "lat": 49.2808278,
+    "lon": -123.1040876
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "488",
+    "addr:province": "BC",
+    "addr:street": "Carrall Street",
+    "building": "yes",
+    "building:levels": "8",
+    "height": "29.8",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=2810",
+    "historic": "building",
+    "name": "West Hotel",
+    "roof:colour": "#64636B",
+    "start_date": "1915"
+  }
+},
+{
+  "type": "way",
+  "id": 299582431,
+  "center": {
+    "lat": 49.2811303,
+    "lon": -123.1041828
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "412",
+    "addr:province": "BC",
+    "addr:street": "Carrall Street",
+    "architect": "William Tuff Whiteway",
+    "architect:wikidata": "Q8019557",
+    "building": "hotel",
+    "building:flats": "44",
+    "building:levels": "5",
+    "building:material": "masonry",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=5095",
+    "name": "Pennsylvania Hotel",
+    "old_name": "Woods Hotel",
+    "roof:colour": "#3b3b3b",
+    "start_date": "1906"
+  }
+},
+{
+  "type": "way",
+  "id": 299585390,
+  "center": {
+    "lat": 49.2820964,
+    "lon": -123.1024825
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "303",
+    "addr:province": "BC",
+    "addr:street": "Columbia Street",
+    "building": "yes",
+    "name": "Columbia Hotel",
+    "start_date": "1900",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 299753767,
+  "center": {
+    "lat": 49.2811081,
+    "lon": -123.1060559
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "31",
+    "addr:province": "BC",
+    "addr:street": "West Pender Street",
+    "architect": "William Tuff Whiteway",
+    "architect:wikidata": "Q8019557",
+    "building": "hotel",
+    "building:levels": "3",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7742",
+    "name": "Pender Hotel",
+    "roof:colour": "#B6B9BE",
+    "start_date": "1913"
+  }
+},
+{
+  "type": "way",
+  "id": 299753771,
+  "center": {
+    "lat": 49.2818115,
+    "lon": -123.1049209
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "5",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "building": "hotel",
+    "building:architecture": "Victorian Italianate",
+    "building:architecture:wikidata": "Q615196",
+    "building:colour": "red",
+    "building:levels": "4",
+    "building:material": "brick",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=8616",
+    "name": "North Star Hotel",
+    "roof:colour": "#696A6F",
+    "wikidata": "Q17017015",
+    "wikipedia": "en:North Star Hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 299753772,
+  "center": {
+    "lat": 49.2819052,
+    "lon": -123.1050241
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "7",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "amenity": "social_facility",
+    "building": "hotel",
+    "building:architecture": "Victorian Italianate",
+    "building:architecture:wikidata": "Q615196",
+    "building:colour": "red",
+    "building:levels": "4",
+    "building:material": "brick",
+    "building:start_date": "1900",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=8617",
+    "name": "Beacon Hotel",
+    "operator": "Portland Hotel Society Community Services Society",
+    "roof:colour": "#B6B4B5",
+    "social_facility": "assisted_living",
+    "social_facility:for": "mental_health",
+    "website": "https://www.phs.ca/locations/beacon-hotel/"
+  }
+},
+{
+  "type": "way",
+  "id": 299756769,
+  "center": {
+    "lat": 49.2812580,
+    "lon": -123.1068945
+  },
+  "tags": {
+    "addr:housenumber": "81,83",
+    "addr:street": "West Pender Street",
+    "architect": "Hugh Braunton;John Leibert",
+    "building": "hotel",
+    "building:architecture": "Edwardian",
+    "building:levels": "6",
+    "building:material": "brick",
+    "height": "19.9",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7743",
+    "name": "Arco Hotel",
+    "old_name": "Patricia Lodge",
+    "roof:colour": "#A09A9A",
+    "start_date": "1912"
+  }
+},
+{
+  "type": "way",
+  "id": 299783926,
+  "center": {
+    "lat": 49.2814077,
+    "lon": -123.1077176
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "455",
+    "addr:province": "BC",
+    "addr:street": "Abbott Street",
+    "alt_name": "ALMA at Gastown",
+    "building": "hotel",
+    "building:flats": "109",
+    "building:levels": "6",
+    "building:material": "brick",
+    "name": "Lotus Hotel",
+    "operator": "ALMA",
+    "roof:colour": "#A6A2A1",
+    "website": "https://thisismyalma.ca/"
+  }
+},
+{
+  "type": "way",
+  "id": 300337707,
+  "center": {
+    "lat": 49.2803794,
+    "lon": -123.0866517
+  },
+  "tags": {
+    "addr:housenumber": "827",
+    "addr:street": "East Pender Street",
+    "amenity": "social_facility",
+    "building": "yes",
+    "name": "Lesya Ukrainka Manor",
+    "operator": "Lesya Ukrainka Housing Society",
+    "social_facility:for": "senior",
+    "website": "https://lesyamanor.ca/"
+  }
+},
+{
+  "type": "way",
+  "id": 301874115,
+  "center": {
+    "lat": 49.2831408,
+    "lon": -123.1119488
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "415",
+    "addr:postcode": "V6B 1V2",
+    "addr:province": "BC",
+    "addr:street": "West Pender Street",
+    "amenity": "social_facility",
+    "building": "residential",
+    "building:levels": "8",
+    "check_date": "2026-10-15",
+    "description": "Facility offering both long term care and addiction recovery services",
+    "fax": "+1 604 681 5546",
+    "name": "Central City Lodge",
+    "operator": "Providence Living",
+    "operator:type": "religious",
+    "phone": "+1 604 681 9111",
+    "roof:colour": "#9f9a97",
+    "roof:shape": "flat",
+    "social_facility": "nursing_home",
+    "social_facility:for": "senior;drug_addicted",
+    "website": "https://providenceliving.ca/our-homes/central-city-lodge/"
+  }
+},
+{
+  "type": "way",
+  "id": 363651940,
+  "center": {
+    "lat": 49.2834160,
+    "lon": -123.1034620
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "43",
+    "addr:province": "BC",
+    "addr:street": "Powell Street",
+    "architect": "John Edmeston Parr;Thomas Arthur Fee",
+    "architect:wikidata": "Q17111731",
+    "building": "hotel",
+    "building:levels": "6",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7960",
+    "name": "Hotel Europe",
+    "start_date": "1909",
+    "wikidata": "Q5911472",
+    "wikipedia": "en:Hotel Europe (Vancouver)"
+  }
+},
+{
+  "type": "way",
+  "id": 372781912,
+  "center": {
+    "lat": 49.2824064,
+    "lon": -123.1121366
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "514",
+    "addr:province": "BC",
+    "addr:street": "Homer Street",
+    "building": "hotel",
+    "building:levels": "4",
+    "building:material": "brick",
+    "building:start_date": "1897",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7933",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Victorian Hotel",
+    "phone": "+1-604-681-6369",
+    "roof:colour": "#b4b2b3",
+    "tourism": "hotel",
+    "website": "https://victorianhotel.ca/",
+    "wikidata": "Q111231424"
+  }
+},
+{
+  "type": "way",
+  "id": 390908516,
+  "center": {
+    "lat": 49.2816502,
+    "lon": -123.1068463
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "74",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "building": "yes",
+    "building:levels": "3",
+    "name": "Grand Union Hotel",
+    "roof:colour": "#7B7A7F",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 512160936,
+  "center": {
+    "lat": 49.2825388,
+    "lon": -123.1067053
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "320",
+    "addr:postcode": "V6B 2K9",
+    "addr:province": "BC",
+    "addr:street": "Abbott Street",
+    "architect": "William Tuff Whiteway",
+    "architect:wikidata": "Q8019557",
+    "building": "hotel",
+    "building:levels": "5",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=2801",
+    "name": "Hotel Metropole",
+    "old_name": "Travellers Hotel",
+    "roof:colour": "#8E817B",
+    "start_date": "1910"
+  }
+},
+{
+  "type": "way",
+  "id": 761596487,
+  "center": {
+    "lat": 49.2770336,
+    "lon": -123.0833247
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "970",
+    "addr:province": "BC",
+    "addr:street": "Union Street",
+    "amenity": "social_facility",
+    "building": "yes",
+    "name": "Villa Cathay Care Home",
+    "social_facility": "assisted_living",
+    "social_facility:for": "senior",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1031493990,
+  "center": {
+    "lat": 49.2796885,
+    "lon": -123.0965512
+  },
+  "tags": {
+    "addr:housenumber": "325",
+    "addr:street": "Keefer Street",
+    "amenity": "social_facility",
+    "name": "Chau Luen Tower",
+    "operator": "Chau Luen Kol Sol Society",
+    "social_facility": "assisted_living",
+    "social_facility:for": "senior"
+  }
+},
+{
+  "type": "way",
+  "id": 1031493991,
+  "center": {
+    "lat": 49.2801068,
+    "lon": -123.0963634
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "300",
+    "addr:province": "BC",
+    "addr:street": "East Pender Street",
+    "amenity": "social_facility",
+    "building": "apartments",
+    "name": "China Villa",
+    "roof:shape": "gabled",
+    "social_facility": "assisted_living",
+    "social_facility:for": "senior"
+  }
+}
+
+  ]
+}

@@ -27,12 +27,17 @@ QUEUED / RUNNING / BLOCKED(missing input named) / DONE(receipt)
   test suite runnable.
   BLOCKED: source is on Zack's E14 (C:\Users\user\east-van-web,
   Desktop\east-van-itch.zip). Missing input = the upload
-  (Drive or chat). Nothing else blocks on it except U-003+.
+  (Drive or chat). Blocks only the client-baseline units;
+  data units (U-003/U-004/U-005) proceed without it.
 
 - U-003 WORLD COMPILER (spec WO-001 second half)
   Project the U-001 extract to the 8 px/m grid; emit tiles,
   1 m collision cells, surface registry, business entities.
   Deps: U-001. (Can run before U-002 against data/.)
+  Status: DONE 2026-11-22 — tools/compile_world.py; world
+  21,537x7,563 px (2,692x945 m); 2,157 buildings, 2,490
+  roads, 1,489 POIs, 4,647 surfaces; collision 34.2% built;
+  reruns byte-identical (sha256-verified). Commit e01aaa5.
 
 - U-004 CORNER LAYOUTS (Kimi scope §corners)
   Merch block, Native Block, Carnegie SW, NW pharmacy corner,
@@ -44,6 +49,15 @@ QUEUED / RUNNING / BLOCKED(missing input named) / DONE(receipt)
   GRETA + ≥6 verified SROs from OSM/public data.
   Deps: U-001 (second Overpass pull) — review before merge
   (Kimi flagged this import unreviewed).
+  Status: PULLED + REVIEWED 2026-11-22, NOT MERGED —
+  data/SRO-NIGHTLIFE-REVIEW.md. Verified in OSM: Funky,
+  Metropole, Lamplighter, Greta YVR, West Pub, Carnegie +
+  8 SRO sites (Patricia, Columbia, Grand Union, Danny's
+  Inn, Skwachays, Victorian, Portland, Beacon). Not in
+  OSM: Brandiz Pub, The Local, Dugout, The 44.
+  Merge = U-006, on Zack's approval of the review.
+
+- U-006 SRO/NIGHTLIFE MERGE (from the review, Zack's word)
 
 - U-006+ Phase 0 work orders WO-002..WO-011 re-point at the
   imported Kimi baseline when U-002 lands; several are partly

@@ -217,3 +217,32 @@ U-002 lands and the tree is worth mirroring.
     wired into map.js/main.js, boarding replaces the instant
     hop, HUD honesty label) → WO-008 survival + night curve
     (new client/js/survival.js).
+  - WO-009 SLEEP + DUG DONE 2026-11-23 (Lane C) —
+    client/js/sleep.js: §3.6 quality ladder (street→lockup),
+    dig chance 0.80→0.04 as the defence stat, sleep spots,
+    sleeper bodies persist, scripted diggers (Shovel, Marla,
+    Kid Gloves) + hazard events, simulateNight routing all
+    digs through digSleeper. Acceptance: 100 nights/arm —
+    rough avg loss 72.9% (dug 99/100), best spot avg loss
+    8.0% (dug 16/100); locker deep-equal after all 200
+    nights. tools/sleep_test.mjs 21/21. Commit a681371.
+    Receipt: receipts/WO-009-laneC.md.
+  - U-013 BUFF CREW PASS DONE 2026-11-23 (Lane C) —
+    client/js/buff.js: signed stroke-set piece registry
+    (drips computed from precipitation at signing — the
+    streaked version is what's signed), named dawn crew
+    (Doreen, Pete, Alba, Mik the secret painter), dawn route
+    to the operator buff-rate dial, §5.4 longevity rep,
+    grammar-closed foreman notes past the grievance dial.
+    tools/buff_test.mjs 25/25. Commit ad15765.
+    Receipt: receipts/U-013-laneC.md.
+  - Coordinator owner-verified 2026-11-23: sleep 21/21,
+    buff 25/25, stain 38/38, boot OK — all re-run green.
+  - Sleep/buff main.js wiring DEFERRED to the combined
+    integration pass after Lane A Wave 2 lands (Lane A is
+    editing main.js this wave; one integration hand at a
+    time). Wiring specs are in the Lane C receipts.
+  - Lane C Wave 3 DISPATCHED: WO-007 jobs v1 (trike +
+    errands full; depot loop on the locked vectors as the
+    marked placeholder binding for Lane D's U-016) →
+    U-017 credits alley + dials door.

@@ -1,8 +1,50 @@
-// WO-004 wiring test (Lane B, Wave 2): v1-entities.js must run on
-// weather.js — the entities surface exposes the weather client's
-// mode string verbatim ('LIVE' / 'OFFLINE MODEL') and a clock text
-// equal to vancouverNow()'s. Boots the real game through main.js
-// (same DOM harness as boot_test) and inspects Entities.getDebug().
+// WO-004 wiring test (Lane B, Wave 2; determinism pass Lane A,
+// Wave 12): v1-entities.js must run on weather.js — the entities
+// surface exposes the weather client's mode string verbatim
+// ('LIVE' / 'OFFLINE MODEL') and a clock text equal to
+// vancouverNow()'s. Boots the real game through main.js (same
+// DOM harness as boot_test) and inspects Entities.getDebug().
+//
+// Determinism (receipts/WIRING-DETERMINISM-laneA.md). The old
+// version flaked 7/8 under load, always the same check: clock
+// text exactly one minute behind vancouverNow(). Root cause,
+// proven by reproduction (3 failures in 30 runs of the
+// preserved original, identical signature): NOTHING in the
+// client calls Entities.update — v1.js calls Entities.init()
+// once, and init runs updateClock() + syncWeather() exactly
+// once. The entities clock/weather view is therefore frozen
+// at init, which happens inside the main.js import. The old
+// test sampled vancouverNow() after importing AND pumping
+// 210 frames; any real minute boundary between init and that
+// sample failed the strict text check, and an hour boundary
+// also broke its ±1-minute check by wrap (59 → 0). Load
+// widens the import+pump window, hence the load correlation.
+// (A fixed `setTimeout(50)` "settle" sleep was the second
+// suspect; in this harness the settled client state equals
+// the initial state, so that race was latent, not the flake —
+// it is hardened anyway, below.)
+//
+// The fix asserts what the wiring actually guarantees, with
+// no clock sleeps and no sampling races:
+//   - vancouverNow() is sampled immediately BEFORE and AFTER
+//     the main.js import. Entities.init() runs inside that
+//     window, so the frozen clock must equal one of the two
+//     bracketing samples — an exact (hour, minute) pair
+//     comparison, wrap-safe. When no boundary crosses the
+//     import (the common case) the two samples are identical
+//     and the checks are exact equalities.
+//   - The weather refresh is awaited on a condition — the
+//     client's own settle state (an attempt made, lastError
+//     set; this harness's fetch always fails) — never a
+//     fixed sleep, so the client state is final before the
+//     display-field assertions read it.
+//   - Pump timestamps are monotonic across calls (a real rAF
+//     stream never goes backward; the old pump restarted at
+//     Date.now() per call, regressing behind its own
+//     synthetic end and starving main.js's fixed-step
+//     accumulator — a harness artifact, removed).
+// Every original check is preserved; the clock checks are
+// stricter than the originals wherever the wiring allows it.
 const rafQueue = [];
 const gradStub = { addColorStop() {} };
 const ctxStub = new Proxy({}, {
@@ -64,28 +106,53 @@ function check(name, ok, detail = '') {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`);
 }
 
+// The init bracket: weather.js first (a pure module — importing
+// it does not init the entities), sample, then main.js, whose
+// boot runs Entities.init() before the import resolves.
+const { vancouverNow, survivalEffects } = await import(new URL('../client/js/weather.js', import.meta.url));
+const before = vancouverNow();
 await import(new URL('../client/js/main.js', import.meta.url));
 const { Entities } = await import(new URL('../client/js/v1-entities.js', import.meta.url));
-const { vancouverNow, survivalEffects } = await import(new URL('../client/js/weather.js', import.meta.url));
+const after = vancouverNow();
 
+// Monotonic synthetic rAF clock (see header): timestamps never
+// go backward across pump calls.
+let pumpTs = null;
 function pump(frames) {
-  const t0 = Date.now();
+  if (pumpTs === null) pumpTs = Date.now();
   for (let i = 0; i < frames; i += 1) {
     const q = rafQueue.splice(0);
     if (!q.length) break;
-    for (const cb of q) cb(t0 + i * 16.7);
+    pumpTs += 16.7;
+    for (const cb of q) cb(pumpTs);
+  }
+}
+
+const tick = () => new Promise((resolve) => setTimeout(resolve, 5));
+
+// Condition wait (replaces the fixed 50 ms sleep): yield to the
+// event loop until the weather client's own state says the
+// fire-and-forget refreshWeather() from init has landed.
+// updateWeather throttles by refreshMs off lastAttemptAt, so
+// exactly one attempt is in flight; with this harness's failing
+// fetch, settlement is observable as lastError going non-null.
+// Bounded generously — expiry is a real failure, reported by
+// the check below.
+async function waitForWeatherSettled(boundMs = 10000) {
+  const start = Date.now();
+  for (;;) {
+    await tick();
+    const client = Entities.getDebug().weatherClient;
+    if (client && client.lastAttemptAt > 0 && client.lastError !== null) return true;
+    if (Date.now() - start > boundMs) return false;
   }
 }
 
 pump(180);
-// Let the fire-and-forget weather refresh settle, then pump again so
-// syncWeather() refreshes the entities view off the settled client.
-await new Promise((resolve) => setTimeout(resolve, 50));
-pump(30);
+const settled = await waitForWeatherSettled();
+check('weather refresh settles (condition wait on the client state, no fixed sleep)', settled);
 
 const debug = Entities.getDebug();
-const before = vancouverNow();
-const after = vancouverNow();
 
 check('entities surface exposes the weather client', !!debug.weatherClient);
 check(
@@ -112,19 +179,22 @@ check(
   `temp=${debug.weather.temperature} wind=${debug.weather.wind}`,
 );
 check(
-  "clock text equals vancouverNow()'s text",
-  debug.clock.text === before.text || debug.clock.text === after.text,
-  `clock=${debug.clock.text} vancouverNow=${after.text}`,
-);
-check(
-  'clock hour/minute match vancouverNow()',
-  (debug.clock.hour === before.hour || debug.clock.hour === after.hour)
-    && Math.abs(debug.clock.minute - after.minute) <= 1,
-  `clock=${debug.clock.hour}:${String(debug.clock.minute).padStart(2, '0')}`,
-);
-check(
   'no stale inline-weather label survives (LIVE OPEN-METEO is gone)',
   debug.weather.mode !== 'LIVE OPEN-METEO',
+);
+// The frozen init clock must equal one of the two bracketing
+// samples — exact text, and the (hour, minute) pair compared
+// as a unit (no wrap-prone minute arithmetic).
+check(
+  "clock text equals vancouverNow()'s text at init",
+  debug.clock.text === before.text || debug.clock.text === after.text,
+  `clock=${debug.clock.text} bracket=${before.text}..${after.text}`,
+);
+check(
+  'clock hour/minute match vancouverNow() at init',
+  (debug.clock.hour === before.hour && debug.clock.minute === before.minute)
+    || (debug.clock.hour === after.hour && debug.clock.minute === after.minute),
+  `clock=${debug.clock.hour}:${String(debug.clock.minute).padStart(2, '0')} bracket=${before.hour}:${String(before.minute).padStart(2, '0')}..${after.hour}:${String(after.minute).padStart(2, '0')}`,
 );
 
 console.log(`\nWO-004 WIRING ${failures === 0 ? 'OK' : 'FAILED'}: ${checks - failures}/${checks} checks pass`);

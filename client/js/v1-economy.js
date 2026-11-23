@@ -1,5 +1,12 @@
 const ITEM_LIST = [
-  { id: 'soup', name: 'Emergency Soup', description: 'A hot fictional handoff. Do not eat the merchandise.', category: 'handoff', buyPrice: 3, sellPrice: 1, maxStack: 99 },
+  { id: 'soup', name: 'Emergency Soup', description: 'A hot fictional soup. Eat it: hunger, warmth, a little health (effects in systems/effects.js).', category: 'consumable', buyPrice: 3, sellPrice: 1, maxStack: 99 },
+  { id: 'meal', name: 'Real Meal', description: 'A full fictional meal — the food-bank line and the kitchens serve these. Eat it: serious hunger, some health, a steadier head.', category: 'consumable', buyPrice: 8, sellPrice: 3, maxStack: 99 },
+  { id: 'snack', name: 'Corner Snack', description: 'A fictional corner-store snack. Eat it: a little hunger, a little steadiness.', category: 'consumable', buyPrice: 2, sellPrice: 1, maxStack: 99 },
+  { id: 'energy_drink', name: 'Energy Drink', description: 'A fictional energy drink. Drink it: restedness now, a wired window, a small cost to the head.', category: 'consumable', buyPrice: 5, sellPrice: 2, maxStack: 99 },
+  { id: 'weed', name: 'Weed', description: 'A fictional rare luxury. Use it: calm — sanity up, faces and prices soften for a while.', category: 'consumable', buyPrice: 10, sellPrice: 6, maxStack: 99 },
+  { id: 'acid', name: 'Acid', description: 'A fictional rare tab. Use it: the invincibility window — the night cannot see you. Dealt by stock, never rolled.', category: 'consumable', buyPrice: 15, sellPrice: 8, maxStack: 99 },
+  { id: 'cigarettes', name: 'Cigarettes', description: 'A fictional pack. Smoke: appetite traded for a steadier hand.', category: 'consumable', buyPrice: 7, sellPrice: 3, maxStack: 99 },
+  { id: 'naloxone', name: 'Naloxone Kit', description: 'A fictional overdose-reversal kit — free at the pharmacy and the OPS, because it is. Use it on an overdose: yours, or the body next to you.', category: 'aid', buyPrice: 0, sellPrice: null, maxStack: 99 },
   { id: 'phone', name: 'Phone With Twelve Cousins', description: 'A fictional used phone with no warranty and an extended family.', category: 'resale', buyPrice: 6, sellPrice: 10, maxStack: 99 },
   { id: 'ditch_share', name: 'Ditch Share', description: 'One extremely hypothetical stake in Marty’s damp convenience sector.', category: 'investment', buyPrice: 5, sellPrice: null, maxStack: 1 },
   { id: 'bicycle', name: 'Theoretical Bicycle', description: 'A fictional ride token; entity creation remains the caller’s responsibility.', category: 'ride', buyPrice: 20, sellPrice: 10, maxStack: 99 },

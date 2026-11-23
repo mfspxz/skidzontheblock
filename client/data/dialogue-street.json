@@ -365,6 +365,860 @@
    "role": "dealer",
    "time": "any",
    "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-044",
+   "line": "Sit down. Dusty vouches, the blanket vouches, so I listen. Listening is the most expensive thing I own.",
+   "factions": {
+    "DEALERS": {
+     "solid": "You sit at my table now. That is not a metaphor, that is furniture I paid for.",
+     "known": "Dusty says your name without spitting. That buys you the chair. Not the table — the chair.",
+     "rookie": "You walk into my court smelling like a question. Ask it fast."
+    }
+   },
+   "role": "the_connection",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-045",
+   "line": "Everybody on this block sells something. I sell the permission. It costs more than the product ever will.",
+   "role": "the_connection",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-046",
+   "line": "A commission is not a job, it is a loan of my name. You default on my name, I collect in yours.",
+   "role": "the_connection",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-047",
+   "line": "Then it is done. The blanket hears it from me before it hears it from the wind. Go be worth my furniture.",
+   "role": "the_connection",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-048",
+   "line": "No. And the fact that you asked in my court means Dusty explains to you, tonight, why the answer was no.",
+   "role": "the_connection",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-049",
+   "line": "The tribes think they are three. Rock, down, side — three flags, one blanket, one tax. I am the tax.",
+   "role": "the_connection",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-050",
+   "line": "I am not asking what you are on. I am asking when you last ate. One of those questions keeps you alive.",
+   "factions": {
+    "OUTREACH": {
+     "solid": "You hand out more sandwiches than I do now. The crew has a name for you and it is not an insult.",
+     "known": "You again. Sit. The soup is real and so is the list I keep, and you are on the good page of it.",
+     "rookie": "New face. I do outreach, which means I watch you until I know which kind of trouble you are."
+    }
+   },
+   "role": "outreach_worker",
+   "time": "day",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-051",
+   "line": "A shift is four hours of carrying soup to people who will lie to your face about eating yesterday. You will love it. Liars are company.",
+   "role": "outreach_worker",
+   "time": "day",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-052",
+   "line": "Good. Gloves are in the tote, naloxone is in the tote, and your dignity stays in your pocket where it belongs. Walk with me.",
+   "role": "outreach_worker",
+   "time": "day",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-053",
+   "line": "Then walk your own route, dealer. Mine has soup on it and yours has a body count you are pretending is weather.",
+   "role": "outreach_worker",
+   "time": "any",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-054",
+   "line": "The kit works if somebody carries it. The block is full of somebodies who carry everything except the kit.",
+   "role": "outreach_worker",
+   "time": "night",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-055",
+   "line": "I have buried more of this block than the city has housed. Eat first. Argue with me after — I will still be here, that is the whole job.",
+   "role": "outreach_worker",
+   "time": "any",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-056",
+   "line": "State your business like the door cares. The door does not care. I care a little, and it is rationed.",
+   "factions": {
+    "SECURITY": {
+     "solid": "You hold doors for people now. Security remembers that longer than it remembers faces.",
+     "known": "Known face. You get the nod and the short version of the rules.",
+     "rookie": "New face at my door. New faces get the long version and the long version is me watching."
+    }
+   },
+   "role": "security",
+   "time": "any",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-057",
+   "line": "A crew job is simple: stand where I point, look like a wall that pays taxes, and nothing walks past you that I did not bless.",
+   "role": "security",
+   "time": "night",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-058",
+   "line": "Done. You are on the roster. The roster is a clipboard and my memory, and my memory does not take bribes or days off.",
+   "role": "security",
+   "time": "any",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-059",
+   "line": "Then the door stays a rumour to you. Come back when your face has a reputation attached to it.",
+   "role": "security",
+   "time": "any",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-060",
+   "line": "People think security is the muscle. Security is the LIST. The muscle is just the list with arms.",
+   "role": "security",
+   "time": "day",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-061",
+   "line": "I have thrown out kings and carried grandmothers to the elevator in the same hour. The door decides nothing. I decide, politely, at volume.",
+   "role": "security",
+   "time": "night",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-062",
+   "line": "Evening. Hands where the streetlight can see them. This is a conversation the city makes me have with your pockets.",
+   "factions": {
+    "LAW": {
+     "solid": "You are a known quantity, which in my paperwork means boring. Stay boring. Boring is armour out here.",
+     "known": "I know your face and your face has not been paperwork lately. Keep it that way.",
+     "rookie": "New face, full pockets, bad hour. Pick better hobbies or better hours, kid."
+    }
+   },
+   "role": "law",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-063",
+   "line": "I am not the storm, I am the weather report. What I write tonight decides who gets rained on tomorrow.",
+   "role": "law",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-064",
+   "line": "Walk. And kid — the corner forgives slower than I do, but it forgives longer. Spend accordingly.",
+   "role": "law",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-065",
+   "line": "That word. In my cruiser it is a word. On this block it is a death sentence with the paperwork already filled in. I am taking you in before the corner takes you apart.",
+   "role": "law",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-066",
+   "line": "Confiscated: cash, food, and that look on your face. The weapons stay with you. I am not stupid — an armed block polices itself, and my report writes itself either way.",
+   "role": "law",
+   "time": "any",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-067",
+   "line": "Twenty years I have worked this corner. The dealers change, the grandmothers do not. Pray you never learn why that is the scary part.",
+   "role": "law",
+   "time": "night",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-068",
+   "line": "Somebody is going to offer you a shortcut tonight that ends in a searchlight or a ditch. I am the friendly version of that offer. Remember it.",
+   "role": "law",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-069",
+   "line": "Come here. No — closer. Grandmother does not shout across a blanket like a common dealer. Grandmother summons.",
+   "factions": {
+    "DEALERS": {
+     "solid": "The dealers say your name like a prayer they are not sure works. I say it like a bill coming due. Sit.",
+     "known": "I know your face from the blanket. Faces I know get tea. Faces I do not get questions.",
+     "rookie": "A new child on my block, with new shoes and old ideas. Sit down before the block sits you."
+    }
+   },
+   "zones": {
+    "carnegie_sw": "You come to Carnegie to hide from the street. Child, I AM the street. I have a library card here.",
+    "benches_south": "The benches report to me. The pigeons report to the benches. You are at the bottom of a chain of command and it is all grandmothers."
+   },
+   "role": "grandmother",
+   "time": "any",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-070",
+   "line": "Tea first. Business after. A child who does business before tea becomes the kind of adult I cross the street to avoid becoming.",
+   "role": "grandmother",
+   "time": "day",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-071",
+   "line": "Then hear the law of the block, since the city law is a rumour: you do not sell to the desperate at desperate prices, you do not let a hot one ride, and you NEVER use that word where my ears can invoice it.",
+   "role": "grandmother",
+   "time": "any",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-072",
+   "line": "Good. You may sell on my grandson's corner, you may sleep where the benches can see you, and when the trucks come you will warn the blanket before you warn your own feet. That is the whole treaty.",
+   "role": "grandmother",
+   "time": "any",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-073",
+   "line": "Refused. Then the block is closed to you in the ways that matter: no bench will watch your sleep, no blanket will hold your price, and every door you knock on will have my voice behind it saying no.",
+   "role": "grandmother",
+   "time": "any",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-074",
+   "line": "I have buried four husbands, two sons, and every dealer who thought he was the block. The block is grandmothers, child. It was always grandmothers.",
+   "role": "grandmother",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-075",
+   "line": "You called WHO a goof? Say it again in front of me. No? Then your mouth already knows what your pride is still negotiating.",
+   "role": "grandmother",
+   "time": "any",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-076",
+   "line": "Eat. You are too skinny to be this dangerous. A fed dealer is a patient dealer and a patient dealer buries fewer customers.",
+   "role": "grandmother",
+   "time": "day",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-077",
+   "line": "Stay out of the light, stay out of the van. The beam does not chase adults. The beam is looking for a kid selling on a corner, and tonight the corner is full of one.",
+   "zones": {
+    "merch-blanket": "On the blanket ground the beam sweeps slow — the vendors pack in rhythm with it, like a tide they have memorized.",
+    "native_block": "The beam does not sweep the Native Block. Even the ministry knows whose ground that is. Even the ministry knocks first."
+   },
+   "role": "corner_local",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-078",
+   "line": "Good evening. I am with the ministry. I am not a police officer, which is worse for you: police need a reason. I need a form.",
+   "role": "cps_worker",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-079",
+   "line": "You are doing so well out here. That is what the form says I write before the van part. Nobody reads the first page, sweetheart. The van is the second page.",
+   "role": "cps_worker",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-080",
+   "line": "Run, then. They always budget for the running. What they never budget for is a block that closes ranks — so pray your block loves you more than it fears the paperwork.",
+   "role": "cps_worker",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-081",
+   "line": "The beam took him Tuesday. Not arrested — TAKEN. Different building, different paperwork, same kid-shaped hole on the corner. The blanket kept his spot warm for a week out of spite.",
+   "role": "bench_regular",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-082",
+   "line": "A day in their building costs you a day of your life and everything you were carrying that was not legal, which on you is a shorter list than you think.",
+   "role": "cps_worker",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-083",
+   "line": "If the light touches you, do not freeze like the new kids. Freeze is what the form calls \"compliant.\" Move like water. Grandmother is watching and even she cannot argue with a filled form.",
+   "role": "dealer",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-084",
+   "line": "If the city forgets you, knock twice. That is the whole password. The city forgets everybody here eventually — the Depot is what forgetting built.",
+   "zones": {
+    "native_block": "On the Native Block the phrase is older than the ministry's forms. Knock twice. Somebody's grandmother is always awake to hear it."
+   },
+   "role": "lost_property_clerk",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-085",
+   "line": "We return umbrellas, remember prescriptions, and notice when somebody stops showing up. That is the whole empire. It has outlasted three mayors.",
+   "role": "night_depot_host",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-086",
+   "line": "No boss, no cabal, and absolutely no adequately labelled stationery. You climbed the whole ladder, kid — the top rung is a soup kitchen with a stamp collection.",
+   "role": "night_depot_host",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-087",
+   "line": "Then take the pin and the title, Keeper. The door is yours on the nights you choose to hold it. Hold it kind. The block can tell the difference in one night.",
+   "role": "night_depot_host",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-088",
+   "line": "Then leave the light on and go back to your corner. No title, no pin — and the door will still know your knock. That is the other kind of power, and it does not come with paperwork.",
+   "role": "night_depot_host",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-089",
+   "line": "Woof. (Translation: the cushion is mine, the ticket is mine, the stamp was inspected personally, and you may stay.)",
+   "role": "brisket",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-090",
+   "line": "I counted the stock, I carried the messages, I fed the basement. If there is a throne in this place it is a milk crate and I have seniority.",
+   "role": "night_depot_host",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-091",
+   "line": "Come back when you have returned more than you have taken. The Depot keeps its own books and they do not balance the way the governor's do.",
+   "role": "lost_property_clerk",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-092",
+   "line": "I do not steal, I harvest. You planted yourself in the good dirt with your pockets out. A garden cannot complain about the shovel.",
+   "role": "digger",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-093",
+   "line": "Marla counts your breathing. Slow breathing, deep pockets. It is not personal, it is agriculture.",
+   "role": "digger",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-094",
+   "line": "Kid Gloves, they call me, because I leave the man his dignity and one sock. The other two take the sock too. Standards are all that separate us from the city.",
+   "role": "digger",
+   "time": "night",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-095",
+   "line": "Sleep pretty, get dug heavy. Sleep ugly, sleep watched, sleep near Grandmother's bench if you have the treaty. That is the whole insurance market out here.",
+   "role": "digger",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-096",
+   "line": "The locker is church and I am not a church robber. Everything outside the locker is weather, and I am just the rain you were warned about.",
+   "role": "digger",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-097",
+   "line": "Dig gentle, take the toll, leave the note. The note matters. A man who wakes up robbed blames the world. A man who wakes up TAXED blames himself and sleeps smarter.",
+   "role": "digger",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-098",
+   "line": "Doreen, foreman of the dawn. What the night paints, my crew prices. What my crew buffs, the city pretends it imagined.",
+   "role": "buff_crew",
+   "time": "day",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-099",
+   "line": "Pete rolls, Alba buckets, Mik climbs. I point. Pointing is a skilled trade when the wall is three storeys of somebody's feelings.",
+   "role": "buff_crew",
+   "time": "day",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-100",
+   "line": "A piece lives exactly as long as the block loves it or fears the painter. Longevity is not paint, it is politics with a ladder.",
+   "role": "buff_crew",
+   "time": "day",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-101",
+   "line": "Mik paints at night what Mik buffs at dawn, and the crew pretends not to know, and the pretending is the most honest contract on this block.",
+   "role": "buff_crew",
+   "time": "day",
+   "zone": "nw_corner"
+  },
+  {
+   "id": "dlg-102",
+   "line": "You want your name to stay up? Feed the crew, respect the old pieces, and never, ever paint over a memorial. The block forgives theft before it forgives that.",
+   "role": "buff_crew",
+   "time": "day",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-103",
+   "line": "The dawn roster is dealt, not chosen. Some mornings the crew is three, some mornings it is whoever the night did not take. We buff whoever shows up in the book.",
+   "role": "buff_crew",
+   "time": "day",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-104",
+   "line": "Syringes, clean ones, no sermon attached. Tina's round is a circuit and the circuit is a promise: same corners, same hour, same price. Break the circuit and people bleed.",
+   "role": "vendor",
+   "time": "day",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-105",
+   "line": "Restocking is the job. Selling is just the part with witnesses.",
+   "role": "vendor",
+   "time": "any",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-106",
+   "line": "Eli eats when the train eats. No train, no stock, no snacks — the man runs on a timetable the city publishes and his stomach obeys like a union shop.",
+   "role": "corner_local",
+   "time": "day",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-107",
+   "line": "A hungry vendor is a warning light. When Eli's stomach icon is blinking, the whole corner knows the trains are lying again.",
+   "role": "vendor",
+   "time": "any",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-108",
+   "line": "Rock tribe holds the east blanket. We sell weight and we weigh honest, because a short rock is a short life.",
+   "role": "tribe_rock",
+   "time": "any",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-109",
+   "line": "Down is not a product, it is a promise you will stop hurting for one hour. The tribe that breaks that promise sells a funeral and calls it business.",
+   "role": "tribe_down",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-110",
+   "line": "Side tribe, north corners. Meth is a work drug and we are working men. Judge us at 4 a.m. when your shift ends and ours is why yours was possible.",
+   "role": "tribe_side",
+   "time": "night",
+   "zone": "nw_corner"
+  },
+  {
+   "id": "dlg-111",
+   "line": "A hot shot is a murder wearing a baggie. On down and rock it happens — old stock, bad cut, a cook with a grudge. On side it does not, because side is chemistry, not roulette. Anyone tells you different is selling you the funeral.",
+   "role": "tribe_down",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-112",
+   "line": "The parmesan test is older than the ministry: real weight sits heavy and smells like the street; the fake sits light and smells like an Italian restaurant's lies. Your hand learns before your head does.",
+   "role": "tribe_rock",
+   "time": "any",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-113",
+   "line": "Three tribes, one rule above the tax: nobody sells to a kid who is buying for a man in a car. That pipeline ends at our blanket, every time, and the ending is not a conversation.",
+   "role": "tribe_side",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-114",
+   "line": "You want to know who runs the tribes? Ask who collects when a sale goes wrong. It is not the man holding the bag. It is never the man holding the bag.",
+   "role": "tribe_rock",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-115",
+   "line": "Burn a buyer and your tribe pays the tax in blood or blanket space, whichever the wronged flag collects first. That is why honest weight is a religion here.",
+   "role": "tribe_down",
+   "time": "any",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-116",
+   "line": "Weed is a luxury and acid is a rumour with a punchline. The tribes do not move luxuries. Luxuries move themselves, at prices that would make a landlord blush.",
+   "role": "tribe_side",
+   "time": "day",
+   "zone": "nw_corner"
+  },
+  {
+   "id": "dlg-117",
+   "line": "The phone has no buttons and one job: it rings before the night does something with a name. Answer it. The calls you ignore get answered by the coroner's office instead.",
+   "zones": {
+    "native_block": "On the Native Block the phone rings in the smoke vendor's pocket and he answers it like a relative. Because here, it is one."
+   },
+   "role": "fairy_phone",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-118",
+   "line": "PHONE: Tonight the man in the grey car is buying patience and selling rides. He is not a customer, he is a harvest. Walk the lit side. Tell the bench. Tell Grandmother first.",
+   "role": "fairy_phone",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-119",
+   "line": "PHONE: A batch on the east blanket is sitting wrong — light bags, heavy promises. Whoever sells it buys a funeral with the profit. You did not hear it from a telephone.",
+   "role": "fairy_phone",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-120",
+   "line": "PHONE: The searchlight van is fuelling on Cordova. The block has maybe an hour of being a neighbourhood before it becomes a form with a view.",
+   "role": "fairy_phone",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-121",
+   "line": "PHONE: Somebody you trust is going to ask you to hold a package and not ask what is in it. The package is the kind that ends childhoods in a courtroom. Say no in a voice your grandmother would sign.",
+   "role": "fairy_phone",
+   "time": "night",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-122",
+   "line": "PHONE: Battery is a lie I tell so you will hurry. I run on the block's conscience, and the block's conscience never sleeps, which is more than I can say for you. Sleep ugly tonight.",
+   "role": "fairy_phone",
+   "time": "night",
+   "zone": "nw_corner"
+  },
+  {
+   "id": "dlg-123",
+   "line": "The grey car does not honk, does not rush, does not haggle. It waits the way weather waits. Kids who get in come back as stories other kids get warned with.",
+   "role": "corner_local",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-124",
+   "line": "He offers a room, a shower, a meal, a phone charger — the whole liturgy of rescue, priced at exactly everything you are. The block has a word for the offer and the word is BAIT.",
+   "role": "bench_regular",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-125",
+   "line": "If a man's kindness needs a car door closed to work, it is not kindness, it is transport. Run toward people. Run toward Grandmother. Run toward the LAW if you must — Park at least writes things down.",
+   "role": "outreach_worker",
+   "time": "night",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-126",
+   "line": "The block protects its kids the only way it knows how: loudly, in public, with witnesses and a bench full of grandmothers who have buried better men than him for less.",
+   "role": "grandmother",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-127",
+   "line": "Nobody asks what you were wearing, where you were sleeping, what you were selling. The grey car is the whole sentence. The block saves its questions for the car.",
+   "role": "dealer",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-128",
+   "line": "GRANDMA SEES YOU DEALING. Grandma sees everything. Dealing is permitted. Dealing SLOPPY is a sin against the bench.",
+   "role": "grandmother",
+   "time": "day",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-129",
+   "line": "That boy pays his tax, washes his hands, and has never once sold a light bag. Learn his name. The block already has.",
+   "role": "grandmother",
+   "time": "day",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-130",
+   "line": "I do not call the police. I call the OTHER grandmothers. The police take an hour and bring forms. We take four minutes and bring consequences.",
+   "role": "grandmother",
+   "time": "any",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-131",
+   "line": "A goof is not an insult here, it is a diagnosis the block kills over. Whoever taught you that word owed you a warning and paid you in danger instead.",
+   "role": "grandmother",
+   "time": "any",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-132",
+   "line": "The aunties run a court with no appeal: tea, testimony, and a sentence you serve in public. I have seen dealers beg for jail instead. Jail has visiting hours. We ARE the visiting hours.",
+   "role": "grandmother",
+   "time": "day",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-133",
+   "line": "Feed a kid on this block and the block owes you. Starve one and the block collects. It is the only ledger the city has never managed to audit.",
+   "role": "grandmother",
+   "time": "day",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-134",
+   "line": "The van has no siren because a siren would be a warning, and warnings are not in the ministry's budget.",
+   "role": "corner_local",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-135",
+   "line": "Adults get arrested. Kids get FILED. Arrested is a night. Filed is a childhood with page numbers.",
+   "role": "bench_regular",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-136",
+   "line": "When the beam sweeps, the blanket folds like it was never there. Eleven seconds. The vendors rehearse it the way churches rehearse fire drills, and for the same reason.",
+   "role": "blanket_vendor",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-137",
+   "line": "The worker smiled at me and asked my name for the form, friendly as a census. I gave her the pigeon's name. Let the ministry file the pigeon. The pigeon has seniority.",
+   "role": "bench_regular",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-138",
+   "line": "Every bridge has a keeper and every keeper has a price, and mine is not money. Tell me one true thing about the block you came from. Lies bounce off the toll.",
+   "role": "bridge_keeper",
+   "time": "any",
+   "zone": "nw_corner"
+  },
+  {
+   "id": "dlg-139",
+   "line": "Your attestation says who vouches for you. Your face says whether they should have. I read faces; the paper is for the ministry.",
+   "role": "bridge_keeper",
+   "time": "any",
+   "zone": "nw_corner"
+  },
+  {
+   "id": "dlg-140",
+   "line": "Gastown trusts this block at half weight, because half of what travels is true and the keeper's whole job is guessing which half arrived.",
+   "role": "bridge_keeper",
+   "time": "any",
+   "zone": "nw_corner"
+  },
+  {
+   "id": "dlg-141",
+   "line": "Defederated men walk home the long way, through every neighbourhood that ever heard their name said wrong. Go home famous or go home quiet, keeper's advice is free.",
+   "role": "bridge_keeper",
+   "time": "night",
+   "zone": "nw_corner"
+  },
+  {
+   "id": "dlg-142",
+   "line": "Brisket has never lost a ticket, a ball, or an argument. The dog is the only incorruptible institution on the block and the block knows it.",
+   "role": "corner_local",
+   "time": "day",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-143",
+   "line": "Mira counts stock the way priests count sins: exactly, privately, and with a memory that outlives the sinner.",
+   "role": "corner_local",
+   "time": "day",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-144",
+   "line": "Return the dog's ball and the block updates your file in a hand you cannot see. Everything here is a ledger. Brisket is just the only honest auditor.",
+   "role": "bench_regular",
+   "time": "day",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-145",
+   "line": "Soup is a delivery, a password, and an alibi in a thermos. Mira has run more weight through this block in soup than the tribes move in a month, and hers arrives warm.",
+   "role": "trike_rider",
+   "time": "day",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-146",
+   "line": "At 3 a.m. the block tells the truth because there is nobody left awake worth lying to. Ask your questions then. Bring a coat for the answers.",
+   "role": "bench_regular",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-147",
+   "line": "The stain on the corner is a kid who ran the same route you are running, one winter ahead of you. He is not a warning. He is a mirror with better shoes.",
+   "role": "corner_local",
+   "time": "night",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-148",
+   "line": "Every ghost on this block died mid-errand. That is why the hauntings here are so practical: they do not rattle chains, they finish deliveries.",
+   "role": "sro_resident",
+   "time": "night",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-149",
+   "line": "Sleep is a business transaction and the night is a dishonest broker. Pay for the good spots. The cheap ones collect in merchandise.",
+   "role": "dealer",
+   "time": "night",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-150",
+   "line": "Dawn is the block's confession: the trucks come, the crew buffs, the books settle, and everybody pretends the night was a rumour they started themselves.",
+   "role": "busker",
+   "time": "day",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-151",
+   "line": "You want a storyline? Kid, the storyline is rent. Everything else is a subplot with better lighting.",
+   "role": "sro_resident",
+   "time": "any",
+   "zone": "merch_block_main_east"
+  },
+  {
+   "id": "dlg-152",
+   "line": "The pigeon has seen every deal on this corner since before your tier had a name. Respect the pigeon. The pigeon is load-bearing.",
+   "role": "bench_regular",
+   "time": "day",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-153",
+   "line": "Cheque day is a weather event: the block floods, the prices swim, and by Sunday everybody is dry again and swearing the river was a rumour.",
+   "role": "blanket_vendor",
+   "time": "day",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-154",
+   "line": "A reputation is just a debt the block owes you in public. Spend it slow. It is the only account here that pays interest and the only one that can be emptied by one sentence.",
+   "role": "dealer",
+   "time": "any",
+   "zone": "merch_block_south"
+  },
+  {
+   "id": "dlg-155",
+   "line": "The library is the only building on the block that will lend you its wealth and fine you in dimes for keeping it. Carnegie understood the assignment before the rest of us had names.",
+   "role": "corner_local",
+   "time": "day",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-156",
+   "line": "Hot food, no charge, no sermon — the freefood crew runs the only foreign policy this block has ever ratified.",
+   "role": "outreach_worker",
+   "time": "day",
+   "zone": "carnegie_sw"
+  },
+  {
+   "id": "dlg-157",
+   "line": "Somebody is always watching the corner: a grandmother, a digger, a constable in fishnets, or the pigeon. Act like the audience is permanent, because out here it is.",
+   "role": "busker",
+   "time": "any",
+   "zone": "benches_south"
+  },
+  {
+   "id": "dlg-158",
+   "line": "King of the block is not a crown, it is a shift. Somebody has to stay awake, stay honest, and stay kind in the specific ways that cost. Most nights, that is the whole job description.",
+   "role": "grandmother",
+   "time": "night",
+   "zone": "benches_south"
   }
  ],
  "factionBands": [
@@ -497,6 +1351,416 @@
     }
    },
    "start": "approach"
+  },
+  "dealer-court": {
+   "start": "summons",
+   "nodes": {
+    "summons": {
+     "line": "dlg-044",
+     "faction": "DEALERS",
+     "options": [
+      {
+       "id": "commission",
+       "label": "I am here about a commission.",
+       "next": "terms"
+      },
+      {
+       "id": "tribes",
+       "label": "Who actually runs the tribes?",
+       "next": "tribes"
+      },
+      {
+       "id": "leave",
+       "label": "Wrong door. Sorry.",
+       "next": "refused"
+      }
+     ]
+    },
+    "terms": {
+     "line": "dlg-046",
+     "options": [
+      {
+       "id": "accept",
+       "label": "Your name, my legs. Done.",
+       "next": "granted",
+       "effect": {
+        "kind": "encounter",
+        "verb": "commission"
+       }
+      },
+      {
+       "id": "decline",
+       "label": "Too rich for my blood.",
+       "next": "refused"
+      }
+     ]
+    },
+    "tribes": {
+     "line": "dlg-049",
+     "options": [
+      {
+       "id": "back",
+       "label": "Then let us talk about the tax.",
+       "next": "terms"
+      },
+      {
+       "id": "go",
+       "label": "That is all I needed.",
+       "next": "granted"
+      }
+     ]
+    },
+    "granted": {
+     "line": "dlg-047",
+     "end": true
+    },
+    "refused": {
+     "line": "dlg-048",
+     "end": true
+    }
+   }
+  },
+  "outreach-shift": {
+   "start": "greeting",
+   "nodes": {
+    "greeting": {
+     "line": "dlg-050",
+     "faction": "OUTREACH",
+     "options": [
+      {
+       "id": "walk",
+       "label": "Walk the route with you?",
+       "next": "shift"
+      },
+      {
+       "id": "refuse",
+       "label": "I am not the soup kind.",
+       "next": "refused"
+      }
+     ]
+    },
+    "shift": {
+     "line": "dlg-051",
+     "options": [
+      {
+       "id": "kit",
+       "label": "Gloves, kit, dignity. Ready.",
+       "next": "kitted",
+       "effect": {
+        "kind": "encounter",
+        "verb": "work-shift"
+       }
+      },
+      {
+       "id": "why",
+       "label": "Why do you do this route?",
+       "next": "why"
+      }
+     ]
+    },
+    "why": {
+     "line": "dlg-055",
+     "options": [
+      {
+       "id": "kit2",
+       "label": "Then I walk it too.",
+       "next": "kitted",
+       "effect": {
+        "kind": "encounter",
+        "verb": "work-shift"
+       }
+      }
+     ]
+    },
+    "kitted": {
+     "line": "dlg-052",
+     "end": true
+    },
+    "refused": {
+     "line": "dlg-053",
+     "end": true
+    }
+   }
+  },
+  "security-gate": {
+   "start": "door",
+   "nodes": {
+    "door": {
+     "line": "dlg-056",
+     "faction": "SECURITY",
+     "options": [
+      {
+       "id": "crew",
+       "label": "I want on the crew roster.",
+       "next": "terms"
+      },
+      {
+       "id": "leave",
+       "label": "Just looking at the door.",
+       "next": "closed"
+      }
+     ]
+    },
+    "terms": {
+     "line": "dlg-057",
+     "options": [
+      {
+       "id": "stand",
+       "label": "Point. I will be the wall.",
+       "next": "rostered",
+       "effect": {
+        "kind": "encounter",
+        "verb": "crew-job"
+       }
+      },
+      {
+       "id": "pass",
+       "label": "Another night, Doyle.",
+       "next": "closed"
+      }
+     ]
+    },
+    "rostered": {
+     "line": "dlg-058",
+     "end": true
+    },
+    "closed": {
+     "line": "dlg-059",
+     "end": true
+    }
+   }
+  },
+  "law-stop": {
+   "start": "stop",
+   "nodes": {
+    "stop": {
+     "line": "dlg-062",
+     "faction": "LAW",
+     "options": [
+      {
+       "id": "pockets",
+       "label": "Turn out your pockets.",
+       "next": "confiscation",
+       "effect": {
+        "kind": "story",
+        "verb": "confiscated"
+       }
+      },
+      {
+       "id": "talk",
+       "label": "Twenty years on this corner?",
+       "next": "weather"
+      },
+      {
+       "id": "walk",
+       "label": "Am I free to go, Sergeant?",
+       "next": "released"
+      }
+     ]
+    },
+    "weather": {
+     "line": "dlg-063",
+     "options": [
+      {
+       "id": "walk2",
+       "label": "Then I will stay boring.",
+       "next": "released"
+      },
+      {
+       "id": "pockets2",
+       "label": "Get the pockets over with.",
+       "next": "confiscation"
+      }
+     ]
+    },
+    "confiscation": {
+     "line": "dlg-066",
+     "end": true
+    },
+    "released": {
+     "line": "dlg-064",
+     "end": true
+    }
+   }
+  },
+  "grandmother-court": {
+   "start": "summons",
+   "nodes": {
+    "summons": {
+     "line": "dlg-069",
+     "faction": "DEALERS",
+     "options": [
+      {
+       "id": "tea",
+       "label": "Tea first, Grandmother.",
+       "next": "tea"
+      },
+      {
+       "id": "business",
+       "label": "I came about the corner.",
+       "next": "law"
+      }
+     ]
+    },
+    "tea": {
+     "line": "dlg-070",
+     "options": [
+      {
+       "id": "law",
+       "label": "Now the law of the block.",
+       "next": "law"
+      }
+     ]
+    },
+    "law": {
+     "line": "dlg-071",
+     "options": [
+      {
+       "id": "treaty",
+       "label": "I keep the treaty.",
+       "next": "treaty",
+       "effect": {
+        "kind": "reputation",
+        "verb": "vouch"
+       }
+      },
+      {
+       "id": "refuse",
+       "label": "Nobody makes my rules.",
+       "next": "closed"
+      }
+     ]
+    },
+    "treaty": {
+     "line": "dlg-072",
+     "end": true
+    },
+    "closed": {
+     "line": "dlg-073",
+     "end": true
+    }
+   }
+  },
+  "cps-beam": {
+   "start": "warning",
+   "nodes": {
+    "warning": {
+     "line": "dlg-077",
+     "options": [
+      {
+       "id": "run",
+       "label": "Move like water. RUN.",
+       "next": "run",
+       "effect": {
+        "kind": "story",
+        "verb": "beam-run"
+       }
+      },
+      {
+       "id": "talk",
+       "label": "Face the worker. Buy seconds.",
+       "next": "form"
+      },
+      {
+       "id": "cost",
+       "label": "What does the beam cost?",
+       "next": "cost"
+      }
+     ]
+    },
+    "form": {
+     "line": "dlg-078",
+     "options": [
+      {
+       "id": "van",
+       "label": "Smile for the form.",
+       "next": "van"
+      },
+      {
+       "id": "run2",
+       "label": "The block closes ranks. RUN.",
+       "next": "run"
+      }
+     ]
+    },
+    "van": {
+     "line": "dlg-079",
+     "end": true
+    },
+    "run": {
+     "line": "dlg-080",
+     "end": true
+    },
+    "cost": {
+     "line": "dlg-082",
+     "end": true
+    }
+   }
+  },
+  "night-depot": {
+   "start": "knock",
+   "nodes": {
+    "knock": {
+     "line": "dlg-084",
+     "options": [
+      {
+       "id": "enter",
+       "label": "Knock twice.",
+       "next": "empire"
+      },
+      {
+       "id": "notyet",
+       "label": "Not yet. I have taken more than I returned.",
+       "next": "books"
+      }
+     ]
+    },
+    "empire": {
+     "line": "dlg-085",
+     "options": [
+      {
+       "id": "throne",
+       "label": "And the throne at the top?",
+       "next": "top"
+      }
+     ]
+    },
+    "top": {
+     "line": "dlg-086",
+     "options": [
+      {
+       "id": "keeper",
+       "label": "I will hold the door. Give me the pin.",
+       "next": "keeper",
+       "effect": {
+        "kind": "story",
+        "verb": "keeper"
+       }
+      },
+      {
+       "id": "light",
+       "label": "Leave the light on. The corner is mine.",
+       "next": "light",
+       "effect": {
+        "kind": "story",
+        "verb": "light"
+       }
+      }
+     ]
+    },
+    "keeper": {
+     "line": "dlg-087",
+     "end": true
+    },
+    "light": {
+     "line": "dlg-088",
+     "end": true
+    },
+    "books": {
+     "line": "dlg-091",
+     "end": true
+    }
+   }
   }
  }
 }

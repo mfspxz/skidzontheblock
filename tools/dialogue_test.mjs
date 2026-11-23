@@ -45,7 +45,11 @@ console.log('tree validation');
 {
   const v = validateTrees(bank);
   ok(v.ok && v.problems.length === 0, `every shipped tree validates (${v.problems.join('; ')})`);
-  ok(v.treeCount === 1 && bank.trees['dealer-approach'], 'the dealer-approach tree ships in the bank');
+  // Superseded by CLOSURE-STORY (laneE): the bank grew
+  // seven authored trees (dealer-court, outreach-shift,
+  // security-gate, law-stop, grandmother-court, cps-beam,
+  // night-depot) beside dealer-approach — 8 trees.
+  ok(v.treeCount === 8 && bank.trees['dealer-approach'], 'the dealer-approach tree ships in the bank (8 trees total)');
   const broken = JSON.parse(JSON.stringify(bank));
   broken.trees['dealer-approach'].nodes.approach.options[0].next = 'nowhere';
   ok(!validateTrees(broken).ok, 'a tree pointing at a missing node fails validation by name');
@@ -60,7 +64,10 @@ console.log('style engine');
     `every bank line resolves at every tier (${audit.lineCount} lines × 5 tiers)`);
   // Superseded by U-043 (Wave 18): dlg-043 (the faction
   // tag line) joined the bank — 43 lines.
-  ok(audit.lineCount === 43, 'the bank carries 43 lines (38 street + 4 tree lines + dlg-043)');
+  // Superseded by CLOSURE-STORY (laneE): the story wave
+  // authored dlg-044..dlg-158 (the courts, the waves,
+  // the tribes, the Night Depot, the barks) — 158 lines.
+  ok(audit.lineCount === 158, 'the bank carries 158 lines (43 shipped + 115 story-wave lines)');
 
   const root0 = style.styled('dlg-039', 'T0');
   ok(root0.text === 'Hey, you need a fix?' && root0.via === 'exact',
@@ -231,8 +238,12 @@ console.log('faction tags (U-043)');
   // Superseded by the U-043 hookup (Wave 20): dlg-039
   // (the approach line) is faction-tagged too, so the
   // audit walks two tagged lines × 4 bands = 8 rows.
-  ok(fa.ok && fa.rows.length === 8,
-    'faction audit: both tagged lines resolve non-empty at all 4 bands, and every meter −100..+100 lands in a band');
+  // Superseded by CLOSURE-STORY (laneE): five court
+  // roots are faction-tagged (dlg-044 DEALERS, dlg-050
+  // OUTREACH, dlg-056 SECURITY, dlg-062 LAW, dlg-069
+  // DEALERS) — seven tagged lines × 4 bands = 28 rows.
+  ok(fa.ok && fa.rows.length === 28,
+    'faction audit: all tagged lines resolve non-empty at all 4 bands, and every meter −100..+100 lands in a band');
 
   // Engine level: a tree node declaring faction:'DEALERS'
   // renders the tag line coloured by the session's meter.
@@ -321,7 +332,10 @@ console.log('zone context (U-044)');
     'the east blanket shares the south blanket\'s context — kind, not just id');
 
   const za = style.zoneAudit();
-  ok(za.ok && za.rows.length === 3, 'zone audit: every zone-tagged variant resolves under its own key');
+  // Superseded by CLOSURE-STORY (laneE): the story wave
+  // zone-tagged dlg-069 (×2), dlg-077 (×2), dlg-084 and
+  // dlg-117 — nine zone-tagged variants in the bank.
+  ok(za.ok && za.rows.length === 9, 'zone audit: every zone-tagged variant resolves under its own key');
 
   // Precedence, named: faction outranks zone; zone
   // outranks register.

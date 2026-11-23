@@ -146,8 +146,8 @@ check('STALE: view mode label is STALE (labels differ — intended)',
 check('STALE: weather.js survivalEffects already treats STALE as a measured reading',
   survivalEffects(client).rainMm === MEASURED.precipitation && survivalEffects(client).stale === true,
   `rainMm=${survivalEffects(client).rainMm}`);
-check('diagnostic: STALE rain factor today is the offline prior (the bug, in one number)',
-  Math.abs(stale.rain - client.cfg.offlineRain) < 1e-9,
+check('diagnostic: STALE rain factor is now the measured normalization (the bug, fixed, in one number)',
+  Math.abs(stale.rain - EXPECTED_MEASURED_FACTOR) < 1e-9,
   `rain=${stale.rain} offlineRain=${client.cfg.offlineRain}`);
 checkIntended('STALE == LIVE: identical measured rain yields the identical rain factor',
   Math.abs(stale.rain - live.rain) < 1e-9,

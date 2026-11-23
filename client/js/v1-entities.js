@@ -51,7 +51,7 @@ function weatherView() {
     // 0..1 rain factor for traffic scaling — the baseline's own
     // normalization (live mm/5 clamped to [0.08, 1]; offline prior),
     // now computed off the weather client's state.
-    rain: weatherClient.mode === 'LIVE'
+    rain: weatherClient.mode === 'LIVE' || weatherClient.mode === 'STALE'
       ? Math.max(0.08, Math.min(1, (weatherClient.rain || weatherClient.precipitation || 0) / 5))
       : weatherClient.cfg.offlineRain,
     temperature: fx.temperatureC,

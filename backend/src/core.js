@@ -88,6 +88,7 @@ const SQL = {
   receiptsAll: 'SELECT scope, seq, type, data, prev, seal FROM receipts WHERE account_id = ? ORDER BY scope ASC, seq ASC',
   receiptInsert: 'INSERT INTO receipts (account_id, scope, seq, type, data, prev, seal) VALUES (?, ?, ?, ?, ?, ?, ?)',
   archivedCount: 'SELECT COUNT(DISTINCT life_index) AS n FROM archived_lives WHERE account_id = ?',
+  archivedAll: 'SELECT life_index, seq, type, data, prev, seal FROM archived_lives WHERE account_id = ? ORDER BY life_index ASC, seq ASC',
   archiveInsert: 'INSERT INTO archived_lives (account_id, life_index, seq, type, data, prev, seal) VALUES (?, ?, ?, ?, ?, ?, ?)',
   lifeDelete: "DELETE FROM receipts WHERE account_id = ? AND scope = 'life'",
   rateUpsert: 'INSERT INTO rate_counters (account_id, window_start, count) VALUES (?, ?, 1) ON CONFLICT(account_id, window_start) DO UPDATE SET count = count + 1',
@@ -194,6 +195,33 @@ export async function loadAccount(db, accountId) {
     accountReceipts: account,
     lifeReceipts: life,
     archivedLives: archived ? archived.n : 0,
+  };
+}
+
+// The full stored state, archives included (Wave 8): the
+// chains a diverged client rehydrates from. Archived lives
+// come back as an array of receipt chains in life_index
+// order — the same shape the local governor's
+// archivedLives() returns.
+export async function loadAccountChains(db, accountId) {
+  const stored = await loadAccount(db, accountId);
+  if (!stored) return null;
+  const { results } = await db.prepare(SQL.archivedAll).bind(accountId).all();
+  const archived = [];
+  for (const row of results || []) {
+    if (!archived[row.life_index]) archived[row.life_index] = [];
+    // The archived_lives table carries no scope column:
+    // an archived receipt is a life receipt by
+    // construction (only life chains are ever archived),
+    // so the scope the seal was computed over is restored
+    // here rather than stored.
+    archived[row.life_index].push({ ...rowToReceipt(row), scope: 'life' });
+  }
+  return {
+    envelopeHead: stored.envelopeHead,
+    accountReceipts: stored.accountReceipts,
+    lifeReceipts: stored.lifeReceipts,
+    archivedLives: archived.map(chain => chain || []),
   };
 }
 

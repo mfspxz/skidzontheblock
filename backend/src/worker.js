@@ -33,6 +33,10 @@
 //                           the stored receipt chains, plus
 //                           the envelope head + stream count
 //                           a sync client chains from
+//   GET  /v1/chains?account=<id>
+//                           the full stored chains (account,
+//                           life, archived lives) a diverged
+//                           client rehydrates from (Wave 8)
 //   POST /v1/stains         one Noter envelope, kind
 //                           'stain-submit': a death, with
 //                           its sealed replay log
@@ -98,7 +102,7 @@
 //                           binds the exact model
 
 import {
-  GENESIS, verifyEnvelope, loadAccount, hydrateGovernor,
+  GENESIS, verifyEnvelope, loadAccount, loadAccountChains, hydrateGovernor,
   persistCommit, persistStartLife, rateConfig, checkRateLimit,
   getIdentity, registerIdentity, bumpEnvelopeCount, bumpStainCount,
   bumpNoteCount, bumpPaperCount, bumpWallCount, bumpCognitionCount,
@@ -212,6 +216,41 @@ async function totals(url, env) {
     paperCount: identity ? identity.paperCount : 0,
     wallCount: identity ? identity.wallCount : 0,
     cognitionCount: identity ? identity.cognitionCount : 0,
+  });
+}
+
+// --- Wave 8: the chains read (divergence resolution) -----
+// The full stored receipt chains — account, live life, and
+// every archived life — for the sync client's
+// resolveDivergence(): the server chain is canonical, and
+// this is the read that lets a diverged device rehydrate
+// from it. The totals ride along, folded by the same
+// hydrated governor, so the client compares folds against
+// the very chains it is about to adopt.
+
+async function chains(url, env) {
+  const accountId = url.searchParams.get('account');
+  if (!accountId) return json(400, { ok: false, code: 'invalid-request' });
+  const stored = await loadAccountChains(env.DB, accountId);
+  if (!stored) return json(404, { ok: false, code: 'unknown-account' });
+  const gov = hydrateGovernor(stored);
+  const chainCheck = gov.verifyChain();
+  if (!chainCheck.ok) {
+    return json(500, { ok: false, code: 'stored-chain-broken', detail: chainCheck.code });
+  }
+  const identity = await getIdentity(env.DB, accountId);
+  return json(200, {
+    ok: true,
+    accountId,
+    totals: gov.totals(),
+    archivedLives: stored.archivedLives.length,
+    envelopeHead: stored.envelopeHead,
+    envelopeCount: identity ? identity.envelopeCount : 0,
+    chains: {
+      account: stored.accountReceipts,
+      life: stored.lifeReceipts,
+      archived: stored.archivedLives,
+    },
   });
 }
 
@@ -757,6 +796,9 @@ export default {
       }
       if (request.method === 'GET' && url.pathname === '/v1/totals') {
         return await totals(url, env);
+      }
+      if (request.method === 'GET' && url.pathname === '/v1/chains') {
+        return await chains(url, env);
       }
       if (request.method === 'POST' && url.pathname === '/v1/stains') {
         return await stainSubmit(request, env);

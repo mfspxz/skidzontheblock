@@ -85,6 +85,16 @@ export class FakeD1 {
       const idx = new Set(this.archived.filter(r => r.account_id === args[0]).map(r => r.life_index));
       return mode === 'first' ? { n: idx.size } : [{ n: idx.size }];
     }
+    if (text === S.archivedAll) {
+      const rows = this.archived
+        .filter(r => r.account_id === args[0])
+        .sort((a, b) => (a.life_index - b.life_index) || (a.seq - b.seq))
+        .map(r => ({
+          life_index: r.life_index, seq: r.seq, type: r.type,
+          data: r.data, prev: r.prev, seal: r.seal,
+        }));
+      return mode === 'first' ? (rows[0] || null) : rows;
+    }
     if (text === S.archiveInsert) {
       const [account_id, life_index, seq, type, data, prev, seal] = args;
       this.archived.push({ account_id, life_index, seq, type, data, prev, seal });

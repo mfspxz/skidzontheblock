@@ -298,11 +298,43 @@ export function createGovernor() {
     return { ok: true, archivedLives: archivedLives.length, totals: totals() };
   }
 
+  // Divergence resolution (Wave 8): replace this
+  // governor's chains wholesale with a canonical set —
+  // the server's, pulled by the sync client after the
+  // queue has drained. Every incoming chain is audited
+  // first (sequence + seals); a broken chain refuses the
+  // restore whole and nothing is swapped. This is the
+  // ONLY wholesale write to the chains: ordinary play
+  // goes through propose(), one verified transition at
+  // a time. The sync layer's rule stands — resolution
+  // never happens silently; the caller reports it.
+  function restoreChains({ account, life, archived } = {}) {
+    if (!Array.isArray(account) || !Array.isArray(life) || !Array.isArray(archived)) {
+      return failure('invalid-chains', 'restoreChains needs { account, life, archived } arrays.');
+    }
+    const accountAudit = auditChain(account);
+    if (!accountAudit.ok) return { ok: false, scope: 'account', ...accountAudit };
+    const lifeAudit = auditChain(life);
+    if (!lifeAudit.ok) return { ok: false, scope: 'life', ...lifeAudit };
+    for (let i = 0; i < archived.length; i += 1) {
+      if (!Array.isArray(archived[i])) {
+        return failure('invalid-chains', `Archived life ${i} is not a chain array.`);
+      }
+      const audit = auditChain(archived[i]);
+      if (!audit.ok) return { ok: false, scope: `archived:${i}`, ...audit };
+    }
+    accountChain.splice(0, accountChain.length, ...clone(account));
+    lifeChain.splice(0, lifeChain.length, ...clone(life));
+    archivedLives.splice(0, archivedLives.length, ...clone(archived));
+    return { ok: true, totals: totals(), archivedLives: archivedLives.length };
+  }
+
   return {
     propose,
     totals,
     verifyChain,
     startLife,
+    restoreChains,
     receipts(scope) {
       if (scope === 'account') return clone(accountChain);
       if (scope === 'life') return clone(lifeChain);

@@ -33,6 +33,22 @@
 // serverTotals are adopted as canonical, localTotals ride
 // alongside, `diverged` says whether they differ.
 //
+// Resolution (Wave 8, the step WO-102 named for the
+// integration layer): resolveDivergence() makes the local
+// governor BE the canonical chain. It drains the queue
+// first — a pending start-life in the outbox is how a
+// local archived life reaches the server, so archives are
+// pushed via the start-life path before they are compared
+// — then pulls the server's full chains (GET /v1/chains),
+// preserves any local archived life the canonical set does
+// not hold verbatim in the sync state (never dropped,
+// always reported), and rehydrates the local governor
+// from the server's chains via governor.restoreChains().
+// The rejected list is retained with its codes and named
+// in the resolution record; the outbox re-chains from the
+// server head. Calling it on an already-canonical client
+// is a no-op.
+//
 // The seal/canonical primitives below are byte-identical
 // copies of governor.js / backend core.js (the established
 // pattern — core.js carries its own copy for the same
@@ -245,6 +261,8 @@ export function createSyncClient({
     serverTotals: null,
     outbox: [],
     rejected: [],
+    preservedArchives: [],
+    lastResolution: null,
   });
   let state = (() => {
     const loaded = loadSlot(storage, SYNC_STATE_KEY);
@@ -416,6 +434,118 @@ export function createSyncClient({
     };
   }
 
+  async function pullChains() {
+    let res;
+    try {
+      res = await transport(`/v1/chains?account=${encodeURIComponent(accountId)}`, { method: 'GET' });
+    } catch {
+      return { ok: false, code: 'offline' };
+    }
+    if (res.status === 404) return { ok: false, code: 'unknown-account', status: 404 };
+    if (res.status !== 200 || !res.body || !res.body.ok) {
+      return { ok: false, code: (res.body && res.body.code) || 'chains-failed', status: res.status };
+    }
+    return { ok: true, view: res.body };
+  }
+
+  // Make the local governor BE the canonical chain. See
+  // the header for the rule; the steps are: drain, pull,
+  // preserve, rehydrate, record. A failure at any step
+  // leaves the local governor exactly as it was.
+  async function resolveDivergence() {
+    const drained = await sync();
+    if (!drained.ok) {
+      return { ok: false, code: drained.code || 'sync-failed', stage: 'sync', pending: state.outbox.length };
+    }
+    const pulled = await pullChains();
+    if (!pulled.ok) {
+      if (pulled.code === 'unknown-account') {
+        // The server holds nothing for this account. That
+        // is only a resolution if the local side is equally
+        // empty — anything else would be destroying state
+        // to match a void, and is refused in the open.
+        const emptyLocal = governor.receipts('account').length === 0
+          && governor.receipts('life').length === 0
+          && governor.archivedLivesCount() === 0
+          && state.rejected.length === 0;
+        if (emptyLocal) return { ok: true, noop: true, empty: true, totals: governor.totals() };
+      }
+      return { ok: false, code: pulled.code, stage: 'pull' };
+    }
+    const server = pulled.view;
+    const serverChains = server.chains;
+    const localChains = {
+      account: governor.receipts('account'),
+      life: governor.receipts('life'),
+      archived: governor.archivedLives(),
+    };
+    const identical = canonical(localChains.account) === canonical(serverChains.account)
+      && canonical(localChains.life) === canonical(serverChains.life)
+      && canonical(localChains.archived) === canonical(serverChains.archived);
+    if (identical) {
+      state.head = server.envelopeHead;
+      if (Number.isSafeInteger(server.envelopeCount)) state.envelopeCount = server.envelopeCount;
+      state.serverTotals = server.totals;
+      persist();
+      return {
+        ok: true, noop: true, diverged: false,
+        totals: clone(server.totals), localTotals: governor.totals(),
+        rejected: clone(state.rejected),
+        archivedLives: serverChains.archived.length,
+        preservedArchives: state.preservedArchives.length,
+      };
+    }
+
+    // Preserve, verbatim, any local archived life the
+    // canonical set does not hold — before anything is
+    // replaced. (Receipt seals are chain-relative, so a
+    // solo archive that settled into a SHARED server
+    // archive matches nothing seal-for-seal even where
+    // its transitions landed; the preserved copy is the
+    // device's own record of that life, and the rejected
+    // list names the transitions the governor refused.)
+    const localTotalsBefore = governor.totals();
+    const preservedNow = [];
+    for (const archive of localChains.archived) {
+      if (serverChains.archived.some(sa => canonical(sa) === canonical(archive))) continue;
+      const record = { chain: clone(archive), at: now(), receipts: archive.length };
+      preservedNow.push(record);
+      if (!state.preservedArchives.some(p => canonical(p.chain) === canonical(archive))) {
+        state.preservedArchives.push(record);
+      }
+    }
+
+    const restored = governor.restoreChains(serverChains);
+    if (!restored.ok) {
+      persist();
+      return { ok: false, code: restored.code || 'server-chain-broken', stage: 'restore', scope: restored.scope };
+    }
+    state.head = server.envelopeHead;
+    if (Number.isSafeInteger(server.envelopeCount)) state.envelopeCount = server.envelopeCount;
+    state.serverTotals = server.totals;
+    const record = {
+      at: now(),
+      localTotalsBefore,
+      serverTotals: clone(server.totals),
+      rejected: clone(state.rejected),
+      archivesLocal: localChains.archived.length,
+      archivesCanonical: serverChains.archived.length,
+      preservedArchives: preservedNow.map(p => ({ receipts: p.receipts })),
+      envelopes: state.envelopeCount,
+      head: state.head,
+    };
+    state.lastResolution = record;
+    persist();
+    return {
+      ok: true, noop: false, diverged: true,
+      totals: clone(server.totals), localTotals: governor.totals(),
+      rejected: clone(state.rejected),
+      resolution: clone(record),
+      archivedLives: serverChains.archived.length,
+      preservedArchives: state.preservedArchives.length,
+    };
+  }
+
   function status() {
     return {
       accountId,
@@ -426,6 +556,8 @@ export function createSyncClient({
       head: state.head,
       envelopeCount: state.envelopeCount,
       serverTotals: clone(state.serverTotals),
+      preservedArchives: state.preservedArchives.length,
+      lastResolution: clone(state.lastResolution),
     };
   }
 
@@ -438,7 +570,17 @@ export function createSyncClient({
     return governor.totals();
   }
 
-  return { propose, startLife, register, pullTotals, sync, status, signer, localTotals };
+  // The device-local preserved archives: local lives the
+  // canonical chain does not hold, kept verbatim by
+  // resolveDivergence() (see the header rule).
+  function preservedArchives() {
+    return clone(state.preservedArchives);
+  }
+
+  return {
+    propose, startLife, register, pullTotals, sync, status, signer,
+    localTotals, resolveDivergence, preservedArchives,
+  };
 }
 
 export default createSyncClient;

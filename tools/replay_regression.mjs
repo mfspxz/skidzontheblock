@@ -250,6 +250,8 @@ console.log('\nsuite manifest');
 // any drift, in either direction.
 const SUITES = [
   'boot_test.mjs',
+  'bar_crowds_test.mjs',
+  'blanket_pricing_test.mjs',
   'books_test.mjs',
   'buff_test.mjs',
   'bundle_test.mjs',
@@ -264,6 +266,8 @@ const SUITES = [
   'depot_swap_test.mjs',
   'depot_test.mjs',
   'dial_sheet_test.mjs',
+  'divergence_test.mjs',
+  'economy_core_test.mjs',
   'full_life_live_test.mjs',
   'full_life_test.mjs',
   'gap_fixes_test.mjs',
@@ -277,6 +281,7 @@ const SUITES = [
   'offline_chain_test.mjs',
   'save_schema_test.mjs',
   'sleep_test.mjs',
+  'spend_test.mjs',
   'stain_test.mjs',
   'survival_test.mjs',
   'sw_cache_test.mjs',
@@ -287,6 +292,7 @@ const SUITES = [
   'transit_test.mjs',
   'u020_fallback_test.mjs',
   'vendor_cycles_test.mjs',
+  'weather_overrides_test.mjs',
   'weather_test.mjs',
   'wo004_wiring_test.mjs',
   'wo005_status_test.mjs',

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="48" viewBox="0 0 32 48" shape-rendering="crispEdges">
+  <title>Eileen walking east, frame 0 — original top-down pixel art</title>
+  <desc>Right-facing profile with silver bob, glasses, plum coat, teal scarf and blue notebook.</desc>
+  <g id="ground-shadow" fill="#171426" opacity="0.3"><rect x="5" y="43" width="22" height="3"/><rect x="8" y="46" width="17" height="1"/></g>
+  <g id="legs" fill="#171426"><rect x="9" y="33" width="6" height="10"/><rect x="17" y="33" width="6" height="9"/><rect x="5" y="41" width="10" height="4"/><rect x="17" y="40" width="10" height="4"/></g>
+  <g fill="#52634B"><rect x="10" y="34" width="4" height="8"/><rect x="18" y="34" width="4" height="7"/></g>
+  <g fill="#AAA5B5"><rect x="6" y="41" width="8" height="2"/><rect x="19" y="40" width="7" height="2"/></g>
+  <g id="coat" fill="#171426"><rect x="7" y="21" width="18" height="15"/><rect x="5" y="23" width="5" height="12"/><rect x="22" y="23" width="5" height="11"/></g>
+  <g fill="#55445F"><rect x="8" y="22" width="16" height="12"/><rect x="6" y="24" width="4" height="8"/><rect x="22" y="23" width="4" height="9"/></g>
+  <g fill="#79658A"><rect x="9" y="22" width="4" height="11"/><rect x="7" y="24" width="2" height="6"/><rect x="19" y="23" width="4" height="5"/></g>
+  <g id="collar-and-scarf"><rect x="17" y="21" width="7" height="4" fill="#F4F0DF"/><rect x="18" y="23" width="5" height="4" fill="#28A7A1"/><rect x="17" y="26" width="3" height="7" fill="#187D7C"/></g>
+  <g fill="#C98B68"><rect x="6" y="31" width="4" height="3"/><rect x="23" y="31" width="4" height="3"/></g>
+  <g id="blue-notebook"><rect x="24" y="29" width="7" height="10" fill="#171426"/><rect x="25" y="29" width="5" height="8" fill="#315A78"/><rect x="26" y="30" width="3" height="1" fill="#28D6DC"/><rect x="26" y="32" width="1" height="4" fill="#D7D4BF"/><rect x="28" y="32" width="1" height="4" fill="#8FC2C0"/></g>
+  <g id="profile-head" fill="#171426"><rect x="10" y="3" width="12" height="2"/><rect x="7" y="5" width="17" height="16"/><rect x="22" y="10" width="4" height="10"/><rect x="10" y="20" width="13" height="3"/></g>
+  <g id="silver-bob" fill="#AAA5B5"><rect x="10" y="4" width="12" height="4"/><rect x="8" y="7" width="13" height="13"/><rect x="8" y="17" width="6" height="5"/><rect x="18" y="7" width="5" height="5"/></g>
+  <g fill="#D7D4BF"><rect x="11" y="4" width="9" height="3"/><rect x="9" y="7" width="4" height="10"/><rect x="13" y="7" width="3" height="5"/><rect x="19" y="7" width="3" height="3"/></g>
+  <g id="face"><rect x="17" y="10" width="7" height="10" fill="#C98B68"/><rect x="19" y="10" width="5" height="8" fill="#E3A06F"/><rect x="24" y="14" width="3" height="4" fill="#C98B68"/><rect x="25" y="15" width="2" height="2" fill="#F4C095"/><rect x="18" y="19" width="5" height="3" fill="#C98B68"/></g>
+  <g id="glasses" fill="#302638"><rect x="18" y="12" width="7" height="1"/><rect x="18" y="13" width="1" height="4"/><rect x="24" y="13" width="1" height="4"/><rect x="19" y="16" width="6" height="1"/></g>
+  <rect x="20" y="13" width="3" height="2" fill="#F4F0DF"/><rect x="22" y="14" width="1" height="2" fill="#171426"/><rect x="22" y="18" width="4" height="1" fill="#171426"/>
+</svg>

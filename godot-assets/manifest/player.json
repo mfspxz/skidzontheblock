@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "character": "Dave",
+  "asset_type": "top_down_sprite_frames",
+  "original_artwork": true,
+  "format": "svg",
+  "size": { "width": 32, "height": 48 },
+  "shape_rendering": "crispEdges",
+  "transparent_background": true,
+  "anchor_pixels": { "x": 16, "y": 44 },
+  "palette": "assets/art/palette/dave_palette.json",
+  "palette_preview": "assets/art/palette/dave_palette.svg",
+  "animations": {
+    "south": {
+      "frames": ["assets/art/player/dave_south_0.svg", "assets/art/player/dave_south_1.svg"],
+      "frame_duration_seconds": 0.16,
+      "loop": true
+    },
+    "north": {
+      "frames": ["assets/art/player/dave_north_0.svg", "assets/art/player/dave_north_1.svg"],
+      "frame_duration_seconds": 0.16,
+      "loop": true
+    },
+    "east": {
+      "frames": ["assets/art/player/dave_east_0.svg", "assets/art/player/dave_east_1.svg"],
+      "frame_duration_seconds": 0.16,
+      "loop": true
+    },
+    "west": {
+      "frames": ["assets/art/player/dave_west_0.svg", "assets/art/player/dave_west_1.svg"],
+      "frame_duration_seconds": 0.16,
+      "loop": true
+    }
+  },
+  "direction_aliases": {
+    "down": "south",
+    "up": "north",
+    "right": "east",
+    "left": "west"
+  },
+  "import": {
+    "filter": false,
+    "mipmaps": false,
+    "recommended_scale": 3
+  }
+}

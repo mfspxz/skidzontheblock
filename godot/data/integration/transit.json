@@ -1,0 +1,45 @@
+{
+  "station": {
+    "id": "commercial_broadway",
+    "stop_id": "commercial_broadway",
+    "name": "COMMERCIAL-BROADWAY"
+  },
+  "mode": "SIMULATED",
+  "offline_status": "OFFLINE  |  SIMULATED SCHEDULE  |  NOT LIVE",
+  "offline_detail": "OFFLINE: No live transit feed connected. All times are fictional game estimates.",
+  "cycle_minutes": 24,
+  "arrivals": [
+    {
+      "trip_id": "sim_expo_01",
+      "route": "EXPO",
+      "destination": "King George",
+      "platform": "1",
+      "minutes": 3,
+      "status": "SIMULATED"
+    },
+    {
+      "trip_id": "sim_millennium_01",
+      "route": "MILLENNIUM",
+      "destination": "VCC-Clark",
+      "platform": "3",
+      "minutes": 6,
+      "status": "SIMULATED"
+    },
+    {
+      "trip_id": "sim_expo_02",
+      "route": "EXPO",
+      "destination": "Production Way",
+      "platform": "2",
+      "minutes": 11,
+      "status": "SIMULATED"
+    },
+    {
+      "trip_id": "sim_millennium_02",
+      "route": "MILLENNIUM",
+      "destination": "Lafarge Lake",
+      "platform": "4",
+      "minutes": 18,
+      "status": "SIMULATED"
+    }
+  ]
+}

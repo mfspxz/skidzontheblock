@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "jobs": [
+    {
+      "id": "courier_bodega_coffee",
+      "name": "Coffee, Still Technically Warm",
+      "kind": "courier",
+      "pickup_id": "bodega_counter",
+      "dropoff_id": "church_basement",
+      "cargo_item": "sealed_coffee_carrier",
+      "cargo_quantity": 1,
+      "deadline_seconds": 120,
+      "cash_reward": 18,
+      "relationship_id": "mira",
+      "relationship_delta": 1,
+      "description": "Carry one abstract sealed coffee carrier from Mira to the community supper."
+    },
+    {
+      "id": "courier_community_supper",
+      "name": "The Spare Chair Express",
+      "kind": "courier",
+      "pickup_id": "church_basement",
+      "dropoff_id": "night_depot",
+      "cargo_item": "community_supper_token",
+      "cargo_quantity": 1,
+      "deadline_seconds": 150,
+      "cash_reward": 22,
+      "relationship_id": "church_community",
+      "relationship_delta": 2,
+      "description": "Deliver a fictional supper token; the chairs and meals are represented entirely by game state."
+    },
+    {
+      "id": "courier_abstract_contraband",
+      "name": "Definitely Just a Plot Token",
+      "kind": "abstract_contraband",
+      "pickup_id": "night_depot",
+      "dropoff_id": "commercial_drive",
+      "cargo_item": "unmarked_plot_token",
+      "cargo_quantity": 1,
+      "deadline_seconds": 75,
+      "cash_reward": 30,
+      "relationship_id": "night_dispatcher",
+      "relationship_delta": 0,
+      "consequences": {
+        "relationship_id": "night_dispatcher",
+        "relationship_delta": -2,
+        "flag_id": "courier.abstract_contraband.noticed"
+      },
+      "expiry_consequences": {
+        "relationship_id": "night_dispatcher",
+        "relationship_delta": -1,
+        "flag_id": "courier.abstract_contraband.late"
+      },
+      "description": "An abstract fictional contraband token with a numeric social consequence. Its contents and any real-world activity are deliberately unspecified."
+    }
+  ]
+}

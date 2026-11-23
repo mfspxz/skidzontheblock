@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "package": "A05",
+  "character": "nightlife_regular",
+  "display_name": "Nightlife Regular",
+  "description": "Original East Van club-goer in a magenta bomber jacket, cyan shirt and dark sneakers. Strictly orthogonal top-down pixel-grid art.",
+  "format": "svg",
+  "shape_rendering": "crispEdges",
+  "frame_size": { "width": 32, "height": 48 },
+  "transparent_background": true,
+  "directions": ["down", "up", "left", "right"],
+  "animation": {
+    "type": "walk",
+    "frames_per_direction": 2,
+    "fps": 6,
+    "loop": true,
+    "frame_order": [0, 1]
+  },
+  "pivot": { "x": 16, "y": 46 },
+  "palette": {
+    "deep_ink": "#171426",
+    "hair": "#231B35",
+    "hair_highlight": "#302644",
+    "magenta": "#E927A9",
+    "magenta_light": "#F058BE",
+    "magenta_shadow": "#9D287E",
+    "cyan": "#28D6DC",
+    "cyan_light": "#B4F4E8",
+    "skin": "#C98362",
+    "skin_light": "#F0B58B",
+    "trousers": "#29243B"
+  },
+  "frames": [
+    { "direction": "down", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_down_0.svg" },
+    { "direction": "down", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_down_1.svg" },
+    { "direction": "up", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_up_0.svg" },
+    { "direction": "up", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_up_1.svg" },
+    { "direction": "left", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_left_0.svg" },
+    { "direction": "left", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_left_1.svg" },
+    { "direction": "right", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_right_0.svg" },
+    { "direction": "right", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_right_1.svg" }
+  ],
+  "provenance": "Original vector artwork created for EAST VAN: CASH MONEY & CHAOS; no external source art or sampled imagery.",
+  "integration": "Optional artwork. Load only through the manifest; retain existing code-art fallback when unavailable."
+}

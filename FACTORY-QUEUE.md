@@ -85,3 +85,10 @@ U-002 lands and the tree is worth mirroring.
   graph parses end to end. Acceptance: node --check clean
   on every client JS file + the game boots headless.
   Deps: U-002b. Status: QUEUED.
+
+- U-002c GODOT PROJECT IMPORT — DONE 2026-11-23
+  skidz-on-the-block.zip from Drive (138,851,261 B, 1,196
+  entries, integrity clean): godot/project.godot, 57 GDScript
+  files, 33 scenes imported as godot/; shared art/audio assets
+  as godot-assets/. The browser build stays the V1 shipping
+  target; Godot is the supported desktop foundation.

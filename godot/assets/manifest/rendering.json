@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "rendering",
+  "authorship": "G01 / original project contract",
+  "generation_source": "hand-authored Godot and JSON policy; no generated pixels",
+  "projection": "orthogonal_top_down",
+  "viewport": {
+    "width": 480,
+    "height": 270,
+    "default_window_width": 960,
+    "default_window_height": 540,
+    "minimum_window_width": 480,
+    "minimum_window_height": 270
+  },
+  "scaling": {
+    "stretch_mode": "canvas_items",
+    "aspect": "keep",
+    "preferred_integer_scales": [1, 2, 3, 4]
+  },
+  "camera": {
+    "rotation_radians": 0.0,
+    "skew_radians": 0.0,
+    "zoom": [1.0, 1.0],
+    "ignore_rotation": true,
+    "global_basis_x": [1.0, 0.0],
+    "global_basis_y": [0.0, 1.0]
+  },
+  "texture_filter": {
+    "project_default": 0,
+    "canvas_item": "nearest",
+    "svg_shape_rendering": "crispEdges"
+  },
+  "asset_policy": {
+    "projection": "orthogonal_top_down",
+    "terrain_tile": [32, 32],
+    "character_frame": [32, 48],
+    "world_units": "pixels",
+    "legacy_references_as_gameplay": false,
+    "prohibited": [
+      "isometric_projection",
+      "three_quarter_gameplay_sprites",
+      "camera_rotation",
+      "camera_skew",
+      "linear_texture_filtering"
+    ]
+  },
+  "project_settings": {
+    "display/window/size/viewport_width": 480,
+    "display/window/size/viewport_height": 270,
+    "display/window/size/window_width_override": 960,
+    "display/window/size/window_height_override": 540,
+    "display/window/size/min_width": 480,
+    "display/window/size/min_height": 270,
+    "display/window/stretch/mode": "canvas_items",
+    "display/window/stretch/aspect": "keep",
+    "rendering/renderer/rendering_method": "gl_compatibility",
+    "rendering/renderer/rendering_method.mobile": "gl_compatibility",
+    "rendering/textures/canvas_textures/default_texture_filter": 0
+  }
+}

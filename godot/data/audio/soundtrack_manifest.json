@@ -1,0 +1,55 @@
+{
+	"channels": 1,
+	"crossfade_seconds": 0.8,
+	"generator": "res://scripts/features/generate_soundtrack.gd",
+	"music": {
+		"chase": {
+			"bpm": 148.0,
+			"loop": true,
+			"path": "res://assets/audio/soundtrack/chase.wav",
+			"seconds": 8.0
+		},
+		"explore": {
+			"bpm": 120.0,
+			"loop": true,
+			"path": "res://assets/audio/soundtrack/explore.wav",
+			"seconds": 8.0
+		},
+		"night": {
+			"bpm": 88.0,
+			"loop": true,
+			"path": "res://assets/audio/soundtrack/night.wav",
+			"seconds": 8.0
+		},
+		"title": {
+			"bpm": 100.0,
+			"loop": true,
+			"path": "res://assets/audio/soundtrack/title.wav",
+			"seconds": 8.0
+		}
+	},
+	"music_volume": 0.62,
+	"sample_rate": 22050,
+	"schema_version": 1,
+	"sfx": {
+		"cash": {
+			"path": "res://assets/audio/soundtrack/cash.wav",
+			"seconds": 0.28
+		},
+		"click": {
+			"path": "res://assets/audio/soundtrack/click.wav",
+			"seconds": 0.0899773242630385
+		},
+		"success": {
+			"path": "res://assets/audio/soundtrack/success.wav",
+			"seconds": 0.38
+		},
+		"warning": {
+			"path": "res://assets/audio/soundtrack/warning.wav",
+			"seconds": 0.28
+		}
+	},
+	"sfx_volume": 0.8,
+	"source_policy": "Original deterministic oscillators and synthesized noise only; no samples",
+	"title": "East Van: Cash Money & Chaos - original synthesized soundtrack"
+}

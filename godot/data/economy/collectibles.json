@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "collectibles": [
+    {
+      "id": "rainy_day_zine",
+      "name": "Rainy Day Zine",
+      "rarity": "uncommon",
+      "sources": ["bodega_counter", "resale_crate"],
+      "stack_max": 3,
+      "discovery_reward": 0,
+      "value": 7,
+      "use": {
+        "kind": "flag",
+        "flag_id": "collectible.rainy_day_zine.read",
+        "consume": false
+      },
+      "description": "A neighborhood art zine. Each listed source can yield one copy; reading it sets a persistent flag."
+    },
+    {
+      "id": "prism_archive_print",
+      "name": "Prism Archive Print",
+      "rarity": "rare",
+      "sources": ["night_depot_lost_property"],
+      "stack_max": 1,
+      "discovery_reward": 12,
+      "value": 35,
+      "use": {
+        "kind": "flag",
+        "flag_id": "collectible.prism_archive_print.displayed",
+        "consume": false
+      },
+      "description": "A rare geometric screen print from a deterministic lost-property source."
+    },
+    {
+      "id": "chromatic_daydream",
+      "name": "Chromatic Daydream",
+      "rarity": "extremely_rare",
+      "sources": ["five_phones_and_a_dream"],
+      "stack_max": 1,
+      "discovery_reward": 25,
+      "value": 150,
+      "use": {
+        "kind": "clue",
+        "clue_id": "chromatic_daydream_pattern",
+        "consume": false
+      },
+      "description": "An extremely rare psychedelic-themed fictional artwork. It is only an abstract inventory token and contains no real-world drug content or instructions.",
+      "deterministic": true
+    }
+  ]
+}

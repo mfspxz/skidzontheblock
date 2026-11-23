@@ -1,0 +1,21 @@
+{
+  "id": "fairy_phone",
+  "title": "THE FAIRY PHONE",
+  "phone_offset": [-36, -12],
+  "dial_solution": [4, 1, 3],
+  "catches_required": 4,
+  "tune_hits_required": 3,
+  "reward": {
+    "cash": 25,
+    "item_id": "fairy_phone_token",
+    "flag": "fairy_phone.reward_claimed"
+  },
+  "intro": [
+    "FAIRY: East Van? Your outside voice is showing.",
+    "FAIRY: I misplaced a tiny storm. Help me call it home.",
+    "Dial four gulls, one moon, three alarms. Then press CALL."
+  ],
+  "catch_dialogue": "The receiver grows wings. Catch four falling ring-tones; missed ones fly back up.",
+  "tune_dialogue": "Last thing: press HOLD when the needle crosses the glowing pocket. Land three clean notes.",
+  "outro": "A moth coughs up a crisp twenty-five and a brass moon token. The fairy insists this is normal banking."
+}

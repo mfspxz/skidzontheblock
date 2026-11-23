@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "missions": [
+    {
+      "id": "skytrain_is_late_again",
+      "title": "SKYTRAIN IS LATE AGAIN",
+      "speaker_id": "dave",
+      "landmark_id": "commercial_broadway",
+      "briefing": "The departure board has changed from TWO MINUTES to SOON. Nobody remembers authorizing either unit of time.",
+      "completion_text": "A simulated train arrives exactly when the offline timetable said it might. Dave considers this a transit miracle.",
+      "after_text": "The offline train has departed. The board has returned to its natural state: creatively optimistic.",
+      "transit": {
+        "stop_id": "commercial_broadway",
+        "mode": "SIMULATED",
+        "detail": "SIMULATED offline timetable; no live feed connected.",
+        "arrivals": [
+          {"trip_id": "offline_expo_01", "minutes": 3, "status": "SIMULATED"},
+          {"trip_id": "offline_expo_02", "minutes": 11, "status": "SIMULATED"}
+        ]
+      },
+      "objectives": [
+        {
+          "id": "check_departure_board",
+          "prompt": "Check the departure board",
+          "complete_text": "The board is explicitly simulated. The delay, sadly, feels completely authentic.",
+          "announcement": "SIMULATED: next train in 3 minutes; following train in 11 minutes.",
+          "dialogue": [
+            "ANNOUNCEMENT: Your attention please. The next train is arriving in two minutes. This announcement has been scheduled for seven minutes.",
+            "DAVE: Good. I was worried this trip might contain accurate numbers."
+          ]
+        },
+        {
+          "id": "wait_for_next_train",
+          "prompt": "Wait for the offline train",
+          "complete_text": "One simulated delay cycles through without a network request or a surprise bill.",
+          "announcement": "SIMULATED: delayed train now approaching Commercial-Broadway.",
+          "dialogue": [
+            "ANNOUNCEMENT: The delay has been delayed. Please enjoy this complementary pause between delays.",
+            "DAVE: Finally, a schedule I can fold into a little hat."
+          ]
+        },
+        {
+          "id": "board_the_train",
+          "prompt": "Board the simulated train",
+          "complete_text": "Dave boards the offline train and leaves the departure board to continue its abstract poetry.",
+          "announcement": "SIMULATED: boarding complete. Offline route continues.",
+          "dialogue": [
+            "ANNOUNCEMENT: Doors closing. Please stand clear of the doors and any further estimates.",
+            "DAVE: I made it. Somewhere, a pigeon just missed this train by one feather."
+          ]
+        }
+      ],
+      "reward": {
+        "cash": 20
+      }
+    },
+    {
+      "id": "mobility_scooter_grand_prix",
+      "title": "MOBILITY SCOOTER GRAND PRIX",
+      "speaker_id": "gloria",
+      "time_limit_seconds": 75,
+      "briefing": "Gloria has chalked a rectangular Grand Prix around the block. Five checkpoints. One cup. Zero pit stops.",
+      "completion_text": "Every checkpoint is stamped and Gloria raises an imaginary champagne bottle full of electrolytes.",
+      "after_text": "Gloria has retired the course for today. The championship cup remains a laminated photo of a cup.",
+      "objectives": [
+        {
+          "id": "checkpoint_commercial",
+          "prompt": "Stamp Commercial checkpoint",
+          "position": [200, 0],
+          "complete_text": "Commercial checkpoint stamped. Gloria demands more apex and less dramatic narration.",
+          "dialogue": ["GLORIA: Clean line! Now take Venables like the sidewalk owes you a podium."]
+        },
+        {
+          "id": "checkpoint_venables",
+          "prompt": "Stamp Venables checkpoint",
+          "position": [200, -680],
+          "complete_text": "Venables checkpoint stamped. The timer is still moving faster than the excuses.",
+          "dialogue": ["GLORIA: That turn had commitment! Questionable geometry, excellent commitment."]
+        },
+        {
+          "id": "checkpoint_clark",
+          "prompt": "Stamp Clark checkpoint",
+          "position": [-280, -680],
+          "complete_text": "Clark checkpoint stamped. The championship is now pointed directly at Broadway.",
+          "dialogue": ["GLORIA: Beautiful! Keep it tidy down Broadway. This is a race, not a loose interpretation of a route."]
+        },
+        {
+          "id": "checkpoint_broadway",
+          "prompt": "Stamp Broadway checkpoint",
+          "position": [-280, 0],
+          "complete_text": "Broadway checkpoint stamped. One final straight back to Gloria's extremely official finish line.",
+          "dialogue": ["GLORIA: Final straight! Empty the battery! Metaphorically! We need it for the victory lap!"]
+        },
+        {
+          "id": "cross_finish",
+          "prompt": "Cross Gloria's finish line",
+          "position": [0, 0],
+          "complete_text": "Finish line crossed with all five checkpoints in order.",
+          "dialogue": [
+            "GLORIA: CHECKERED FLAG! You took that corner like a shopping cart with a dream!",
+            "DAVE: Does first place come with a trophy?",
+            "GLORIA: Better. A photo of a trophy and cash you can actually spend."
+          ]
+        }
+      ],
+      "reward": {
+        "cash": 40,
+        "relationships": {
+          "gloria": 2
+        }
+      }
+    }
+  ]
+}

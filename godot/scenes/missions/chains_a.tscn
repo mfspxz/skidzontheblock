@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/missions/chains_a.gd" id="1_chains_a"]
+
+[node name="ChainsA" type="Node2D"]
+
+[node name="FairyPhone" type="Node2D" parent="."]
+position = Vector2(480, 360)
+script = ExtResource("1_chains_a")
+mission_id = "fairy_phone"
+
+[node name="WaldorfSituation" type="Node2D" parent="."]
+position = Vector2(1040, 360)
+script = ExtResource("1_chains_a")
+mission_id = "waldorf_situation"

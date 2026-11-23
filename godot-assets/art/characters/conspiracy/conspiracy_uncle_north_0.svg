@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="48" viewBox="0 0 32 48" shape-rendering="crispEdges">
+  <title>Conspiracy uncle walking north, frame 1 — original pixel art</title>
+  <desc>Rear view of the tinfoil-hat uncle, with an olive coat and a cork evidence board crossed by red string.</desc>
+  <g id="ground-shadow" fill="#11131a" opacity="0.35"><rect x="7" y="42" width="18" height="4"/><rect x="5" y="44" width="22" height="1"/></g>
+  <g id="legs">
+    <rect x="9" y="33" width="6" height="10" fill="#343844"/><rect x="18" y="33" width="5" height="8" fill="#454957"/>
+    <rect x="7" y="41" width="8" height="4" fill="#171923"/><rect x="18" y="40" width="7" height="4" fill="#171923"/>
+    <rect x="8" y="41" width="6" height="1" fill="#a79e82"/><rect x="19" y="40" width="5" height="1" fill="#a79e82"/>
+  </g>
+  <g id="coat">
+    <rect x="7" y="22" width="18" height="14" fill="#292c27"/><rect x="5" y="24" width="4" height="11" fill="#292c27"/><rect x="24" y="23" width="4" height="12" fill="#292c27"/>
+    <rect x="8" y="23" width="16" height="12" fill="#777044"/><rect x="5" y="24" width="4" height="8" fill="#918852"/><rect x="24" y="24" width="3" height="8" fill="#918852"/>
+    <rect x="5" y="32" width="4" height="3" fill="#d69a70"/><rect x="24" y="32" width="4" height="3" fill="#d69a70"/>
+    <rect x="8" y="34" width="16" height="2" fill="#514d33"/>
+  </g>
+  <g id="evidence-board">
+    <rect x="9" y="23" width="14" height="12" fill="#30232a"/><rect x="10" y="24" width="12" height="10" fill="#76533d"/>
+    <rect x="11" y="25" width="4" height="4" fill="#ddd0a7"/><rect x="17" y="25" width="4" height="3" fill="#c8bd99"/><rect x="14" y="30" width="5" height="3" fill="#ddd0a7"/>
+    <rect x="12" y="26" width="1" height="1" fill="#a54443"/><rect x="19" y="26" width="1" height="1" fill="#a54443"/><rect x="16" y="31" width="1" height="1" fill="#a54443"/>
+    <rect x="13" y="27" width="1" height="1" fill="#d95650"/><rect x="14" y="28" width="1" height="1" fill="#d95650"/><rect x="15" y="29" width="1" height="1" fill="#d95650"/>
+    <rect x="18" y="27" width="1" height="1" fill="#d95650"/><rect x="17" y="28" width="1" height="1" fill="#d95650"/><rect x="16" y="29" width="1" height="1" fill="#d95650"/>
+  </g>
+  <g id="head-back">
+    <rect x="8" y="9" width="16" height="14" fill="#29232a"/><rect x="9" y="11" width="14" height="11" fill="#858b88"/>
+    <rect x="10" y="17" width="12" height="6" fill="#b9bdb3"/><rect x="12" y="20" width="8" height="3" fill="#d5d6c9"/>
+    <rect x="8" y="15" width="2" height="5" fill="#d69a70"/><rect x="22" y="15" width="2" height="5" fill="#d69a70"/>
+    <rect x="13" y="22" width="6" height="3" fill="#7d3038"/>
+  </g>
+  <g id="tinfoil-hat">
+    <rect x="14" y="1" width="5" height="2" fill="#596875"/><rect x="11" y="3" width="11" height="2" fill="#596875"/>
+    <rect x="8" y="5" width="16" height="5" fill="#596875"/><rect x="7" y="9" width="18" height="4" fill="#596875"/>
+    <rect x="15" y="1" width="3" height="3" fill="#edf4ef"/><rect x="12" y="3" width="9" height="3" fill="#b8c7cb"/>
+    <rect x="9" y="5" width="14" height="5" fill="#b8c7cb"/><rect x="8" y="9" width="16" height="3" fill="#93a6ad"/>
+    <rect x="10" y="5" width="4" height="4" fill="#edf4ef"/><rect x="18" y="4" width="3" height="5" fill="#718792"/>
+    <rect x="14" y="7" width="4" height="2" fill="#dce7e5"/><rect x="17" y="10" width="6" height="2" fill="#dce7e5"/>
+  </g>
+</svg>

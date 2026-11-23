@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="48" viewBox="0 0 32 48" shape-rendering="crispEdges">
+  <title>Nightlife regular walking right, frame 0</title>
+  <desc>Right profile of an original orthogonal top-down pixel club-goer.</desc>
+  <g fill="#171426">
+    <rect x="10" y="3" width="11" height="2"/><rect x="8" y="5" width="16" height="12"/><rect x="23" y="10" width="3" height="5"/><rect x="9" y="17" width="13" height="3"/>
+    <rect x="7" y="20" width="18" height="15"/><rect x="5" y="21" width="4" height="11"/><rect x="23" y="22" width="4" height="12"/>
+    <rect x="8" y="34" width="7" height="9"/><rect x="16" y="34" width="7" height="11"/><rect x="6" y="41" width="8" height="3"/><rect x="16" y="43" width="10" height="3"/>
+  </g>
+  <path fill="#C98362" d="M10 10h12v2h3v3h-3v2H10z"/><rect x="12" y="17" width="7" height="3" fill="#C98362"/><rect x="5" y="29" width="4" height="4" fill="#C98362"/><rect x="23" y="31" width="4" height="4" fill="#C98362"/>
+  <path fill="#F0B58B" d="M13 11h9v1h2v2h-2v2h-9z"/><rect x="21" y="12" width="3" height="2" fill="#171426"/>
+  <path fill="#231B35" d="M10 5h11l3 2v5h-2V9h-9v5H8V7h2z"/><rect x="12" y="4" width="7" height="2" fill="#231B35"/>
+  <path fill="#E927A9" d="M11 20h11l2 2v12H8V23z"/><path fill="#9D287E" d="M8 21h5v13H8z"/><rect x="20" y="21" width="4" height="13" fill="#F058BE"/>
+  <path fill="#28D6DC" d="M17 21h4v13h-2v-9h-2z"/><rect x="14" y="24" width="2" height="2" fill="#F5F0E8"/>
+  <rect x="6" y="22" width="3" height="8" fill="#E927A9"/><rect x="23" y="23" width="3" height="9" fill="#E927A9"/>
+  <path fill="#29243B" d="M9 34h5v8H8zM17 34h5l1 6v4h-7z"/><rect x="7" y="41" width="7" height="2" fill="#28D6DC"/><rect x="16" y="43" width="9" height="2" fill="#28D6DC"/>
+</svg>

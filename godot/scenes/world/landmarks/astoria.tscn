@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/landmark.gd" id="1_landmark"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_entry"]
+radius = 24.0
+
+[node name="astoria" type="Area2D"]
+script = ExtResource("1_landmark")
+landmark_id = "astoria"
+display_name = "ASTORIA ARTS HALL"
+kind = "venue"
+dialogue_lines = Array[String](["Astoria Arts Hall is fictional, but the marquee's commitment to twelve overlapping events feels real.", "A volunteer hands you a schedule. Every act is listed as 'headliner' and every door time is 'eventually.'"])
+primary_color = Color(0.403922, 0.341176, 0.4, 1)
+accent_color = Color(0.913725, 0.152941, 0.662745, 1)
+
+[node name="EntryShape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_entry")

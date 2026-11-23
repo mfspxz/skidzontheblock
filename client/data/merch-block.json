@@ -64,7 +64,8 @@
       "inventory": [
         { "itemId": "bag", "label": "reusable street bag", "stock": 7, "buyPrice": 5, "sellPrice": 2 },
         { "itemId": "phone", "label": "fictional used phone", "stock": 3, "buyPrice": 14, "sellPrice": 8 },
-        { "itemId": "soup", "label": "emergency soup", "stock": 4, "buyPrice": 4, "sellPrice": 2 }
+        { "itemId": "soup", "label": "emergency soup", "stock": 4, "buyPrice": 4, "sellPrice": 2 },
+        { "itemId": "green_label", "label": "Green Label", "stock": 6, "buyPrice": 5, "sellPrice": 7 }
       ]
     },
     {
@@ -151,7 +152,9 @@
       "inventory": [
         { "itemId": "bag", "label": "patched shopping bag", "stock": 5, "buyPrice": 4, "sellPrice": 2 },
         { "itemId": "wool_socks", "label": "wool socks", "stock": 7, "buyPrice": 3, "sellPrice": 1 },
-        { "itemId": "blanket", "label": "small woven blanket", "stock": 3, "buyPrice": 8, "sellPrice": 4 }
+        { "itemId": "blanket", "label": "small woven blanket", "stock": 3, "buyPrice": 8, "sellPrice": 4 },
+        { "itemId": "green_label", "label": "Green Label", "stock": 4, "buyPrice": 5, "sellPrice": 7 },
+        { "itemId": "black_market", "label": "Black Market", "stock": 3, "buyPrice": 12, "sellPrice": 8 }
       ]
     }
   ],

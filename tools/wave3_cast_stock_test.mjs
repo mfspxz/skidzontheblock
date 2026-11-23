@@ -200,9 +200,11 @@ globalThis.Audio = class {
 
 const root = '../client/js/';
 const { Player } = await import(`${root}player.js`);
+const { V1 } = await import(`${root}v1.js`);
 const { Map: GameMap } = await import(`${root}map.js`);
 const { Entities } = await import(`${root}v1-entities.js`);
-const { Economy: Book } = await import(`${root}v1-economy.js`);
+const { Merch } = await import(`${root}v1-merch.js`);
+const { Economy: Book, ITEMS } = await import(`${root}v1-economy.js`);
 const { Economy: JamEconomy } = await import(`${root}systems/economy.js`);
 const corners = await import(`${root}v1-corners.js`);
 await import(`${root}main.js`);
@@ -245,11 +247,23 @@ check('C1 the cast stands within witness range of the serve point',
   stallCast.some((b) => Math.hypot(b.x - Player.x, b.y - Player.y) <= 260),
   JSON.stringify(stallCast.map((b) => [b.name, Math.round(Math.hypot(b.x - Player.x, b.y - Player.y))])));
 
-// Earn T2 (the closure suite's propose path).
-game.propose({ type: 'rep-grant', amount: 200, source: 'wave3-test' });
-game.propose({ type: 'cash-handled', amount: 120000, source: 'wave3-test' });
-game.propose({ type: 'faction-adjust', faction: 'DEALERS', delta: 30, source: 'wave3-test' });
-for (let i = 0; i < 40 && game.governor.totals().tier !== 'T2'; i += 1) await pump(6);
+// Earn T2 (the closure suite's propose path). Facilitator
+// arrangement, named as Session Two named it: a dry run
+// cannot grind real hours of errands, so the standing is
+// proposed in the governor's own vocabulary and every verb
+// after it is the loop's own. The arrangement is REPEATED
+// before the Unit-2 serve: a body left standing in Hastings
+// traffic gets run down (Session Two F3), deaths write
+// their receipts, and the fold honestly decays — the
+// re-stage restores the arrangement, not the evidence.
+async function ensureT2() {
+  if (game.governor.totals().tier === 'T2') return;
+  game.propose({ type: 'rep-grant', amount: 200, source: 'wave3-test' });
+  game.propose({ type: 'cash-handled', amount: 120000, source: 'wave3-test' });
+  game.propose({ type: 'faction-adjust', faction: 'DEALERS', delta: 30, source: 'wave3-test' });
+  for (let i = 0; i < 40 && game.governor.totals().tier !== 'T2'; i += 1) await pump(6);
+}
+await ensureT2();
 check('C2 the ladder climbs to T2 (dealing gate open)', game.governor.totals().tier === 'T2',
   game.governor.totals().tier);
 
@@ -295,9 +309,104 @@ await pump(4);
 const sales = game.dealing.getLedger().filter((e) => e.kind === 'sale');
 check('C3 the serve settles in the loop', served === true && sales.length >= 1,
   `served=${served} sales=${sales.length}`);
-// The act lives 2.5 s; the report walks 12 s to a phone.
-// Pump past both, then read the census's awareness: the
-// residue of the witness records the loop produced.
+// The witness assertions (C4) are read AFTER Part D: the
+// act's records and the landed report persist, and the
+// long pump they need must not park the body in traffic
+// before Unit 2's serve (see ensureT2's note).
+
+// ---- D. stall product: the data is the stock (Unit 2) --------
+{
+  const dataText = await readFile(new URL('../client/data/merch-block.json', import.meta.url), 'utf8');
+  const data = JSON.parse(dataText);
+  const stall03 = data.stalls.find((s) => s.id === 'bag-main-03');
+  const stall09 = data.stalls.find((s) => s.id === 'bag-main-pender-09');
+  const line = (stall, id) => stall.inventory.find((i) => i.itemId === id);
+  check('D1 the DATA carries the product: bag-main-03 stocks Green Label, bag-main-pender-09 stocks both',
+    Boolean(line(stall03, 'green_label') && line(stall09, 'green_label') && line(stall09, 'black_market')),
+    JSON.stringify([stall03.inventory.map((i) => i.itemId), stall09.inventory.map((i) => i.itemId)]));
+  check('D1 the data’s prices match the catalog dials exactly (ITEMS is the price owner)',
+    ['green_label', 'black_market'].every((id) => {
+      const l = line(stall09, id) || line(stall03, id);
+      return l.buyPrice === ITEMS[id].buyPrice && l.sellPrice === ITEMS[id].sellPrice;
+    }),
+    `green_label data ${line(stall03, 'green_label')?.buyPrice}/${line(stall03, 'green_label')?.sellPrice} catalog ${ITEMS.green_label.buyPrice}/${ITEMS.green_label.sellPrice}; black_market data ${line(stall09, 'black_market')?.buyPrice}/${line(stall09, 'black_market')?.sellPrice} catalog ${ITEMS.black_market.buyPrice}/${ITEMS.black_market.sellPrice}`);
+  const merchSource = await readFile(new URL('../client/js/v1-merch.js', import.meta.url), 'utf8');
+  check('D1 the code-side stock table is GONE — no second source of truth remains in v1-merch.js',
+    !merchSource.includes('export const PRODUCT_STOCK'), 'PRODUCT_STOCK table still present in v1-merch.js');
+  await Merch.ready();
+  const installed03 = Merch.getDebug().stalls.find((s) => s.id === 'bag-main-03');
+  check('D1 the installed stall reads its product from the data (stock 6, untouched by any code append)',
+    installed03.inventory.some((i) => i.itemId === 'green_label' && i.stock === 6 && i.initialStock === 6),
+    JSON.stringify(installed03.inventory.map((i) => [i.itemId, i.stock])));
+
+  // Buy Green Label at the stall, in the loop: the merch
+  // context is the jam state — the unit lands in the jam
+  // inventory at the catalog price.
+  const jamState = V1.getDebugState().state;
+  jamState.cash = 100;
+  const cash0 = jamState.cash;
+  const bought = Merch.buy('bag-main-03', 'green_label');
+  check('D2 BUY at the stall in the loop: Green Label lands in the jam inventory at exactly $5',
+    bought.ok && (jamState.inventory.green_label || 0) === 1 && jamState.cash === cash0 - ITEMS.green_label.buyPrice,
+    `bought=${JSON.stringify(bought).slice(0, 120)} inv=${jamState.inventory.green_label} cash ${cash0} → ${jamState.cash}`);
+  check('D2 the stall’s dealt stock decremented (6 → 5)',
+    installed03.inventory.find((i) => i.itemId === 'green_label').stock === 5,
+    `stock=${installed03.inventory.find((i) => i.itemId === 'green_label').stock}`);
+
+  // The bridge carries the stall-bought unit into the book
+  // unchanged; bagFromCatalog converts the same unit.
+  const book0 = Book.inventory.green_label || 0;
+  game.loopBridgeProduct();
+  check('D3 the pool bridge carries the stall-bought unit into the book unchanged',
+    (Book.inventory.green_label || 0) === book0 + 1 && (jamState.inventory.green_label || 0) === 0,
+    `book ${book0} → ${Book.inventory.green_label}, jam=${jamState.inventory.green_label}`);
+  // The conversion seed is chosen by READING the dealt
+  // bag first (dealBag is pure): a clean-read seed, so the
+  // serve below is a sale, not a burn — the check is the
+  // player's own instrument, used the way the game teaches.
+  let cleanSeed = null;
+  for (let s = 0; s < 60 && !cleanSeed; s += 1) {
+    const probe = game.dealing.dealBag(`wave3:stall:${s}`, 'side', 1);
+    if (probe && probe.purity === 'clean') cleanSeed = `wave3:stall:${s}`;
+  }
+  const converted = game.dealing.bagFromCatalog('green_label', cleanSeed);
+  check('D3 bagFromCatalog converts the bridged unit into a dealt bag (green_label deals side)',
+    converted.ok && converted.bag.product === 'side' && converted.bag.purity === 'clean'
+      && (Book.inventory.green_label || 0) === book0,
+    JSON.stringify(converted).slice(0, 160));
+
+  // Serve THAT bag: reseed the jam until its first waiting
+  // order wants side, then the loop's serve must consume
+  // the stall-bought bag itself (the sale ledger names it).
+  let sideOrder = null;
+  for (let s = 0; s < 60 && !sideOrder; s += 1) {
+    game.dealing.initJam(`wave3-d:${s}`, game.day);
+    await pump(420);
+    const w = game.dealing.queue().find((o) => o.state === 'waiting' || !o.state);
+    if (w && w.product === 'side') sideOrder = w;
+  }
+  check('D4 a dealt queue stands whose first buyer wants side', Boolean(sideOrder),
+    `queue=${JSON.stringify(game.dealing.queue())}`);
+  await ensureT2(); // the arrangement, re-staged (see C2's note)
+  goto(JamEconomy.stall.x, JamEconomy.stall.y);
+  await pump(4);
+  const salesBefore = game.dealing.getLedger().filter((e) => e.kind === 'sale').length;
+  const servedD = game.loopServe();
+  await pump(4);
+  const salesD = game.dealing.getLedger().filter((e) => e.kind === 'sale');
+  const saleD = salesD[salesD.length - 1];
+  check('D4 THE SERVE CONSUMES THE STALL-BOUGHT BAG (the sale ledger names its bag id)',
+    servedD === true && salesD.length === salesBefore + 1
+      && saleD?.data?.bagId === converted.bag.id && saleD?.data?.product === 'side'
+      && !game.dealing.getHoldings().bags.some((b) => b.id === converted.bag.id),
+    `served=${servedD} sale=${JSON.stringify(saleD?.data)} stallBag=${converted.bag.id}`);
+}
+
+// ---- C4. the witnessed serve, read late (see C3's note) -------
+// The C3 serve's act lived 2.5 s; its report walks 12 s to
+// a phone. Pump past both, then read the census's
+// awareness — the residue of the witness records the loop
+// produced — and the landed reports.
 await pump(1100);
 const awareCast = stallCast.filter((b) => game.witnesses.awarenessOf(b) !== 'unaware');
 check('C4 THE SERVE IS WITNESSED in the loop: a dealt bystander’s awareness moved off unaware',

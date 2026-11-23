@@ -1948,6 +1948,18 @@ U-002 lands and the tree is worth mirroring.
     DIALOGUE_UI_DIALS (Addendum v7) + conditional
     full-closure flip behind Lane C's federation
     door wiring.
+  - MANUAL v2.9 DONE 2026-11-23 (Lane D W20):
+    census 143 receipts all accounted; 109
+    sections; manuals_test 470/470 (coordinator-
+    verified). §INTEGRATION VERIFICATION states
+    f3/f4 as FAIL, open, S4-owned — not smoothed.
+    Session One skipped on its condition (no
+    bundle v5 yet). S4's F4 commit (77aebdb)
+    landed during the wave — S4 is mid-close.
+  - Wave 21 Lane D DISPATCHED: manual v3.0 (S4's
+    pack table takes §INTEGRATION VERIFICATION to
+    its final shape) + conditional Session One
+    behind bundle v5.
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

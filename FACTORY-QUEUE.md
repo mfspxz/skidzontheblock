@@ -1503,6 +1503,34 @@ U-002 lands and the tree is worth mirroring.
     wave start) + playtest kit v2 (K1–K9 fixed, one
     fix per item; protocol amendments proposed in
     an appendix, protocol itself untouched).
+  - STORE FOUNDATION DONE 2026-11-23 (Lane B) —
+    DEPLOYED LIVE: WO-201 entitlement ledger
+    (hash-chained grants/revokes on the governor
+    service, folded on read; 15 launch SKUs, real-
+    money prices as data — spec §7.1 fixes the
+    currency as real money only, so the store never
+    touches the governor spend transition) +
+    WO-202 client store/cosmetics (another client
+    renders your ghost from YOUR entitlements —
+    golden skin, trim, pigeon, title; a refund
+    undresses it on the next read). Coordinator-
+    verified 50/50 + 27/27. THE PAYMENT SWAP POINT
+    REFUSES HONESTLY (payment-not-configured):
+    nothing can be bought until the principal picks
+    and wires a provider (itch verification is the
+    named candidate) — principal gate, one line.
+    Live smoke 14/14 caught two real client bugs
+    the harness missed; both fixed + pinned.
+    Commits 705fae5 + 113d90a. NEVER-LIST audit
+    (docs/store/NEVER-LIST-AUDIT.md) awaits the
+    principal's reviewer signature — his gate.
+    Regression gate at this wave's end: 62/63
+    suites, 3,290/3,291 (the one red = the known
+    transit_live load flake, green on re-run).
+  - Lane B Wave 10 DISPATCHED: WO-203 (episode
+    entitlement effect — the Gastown SKU learns to
+    open its gate) → WO-301 (Phase 3 opener, zone
+    netcode per the plan).
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

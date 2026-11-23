@@ -94,7 +94,7 @@ export const CREDITS_WALL = [
   { kind: 'organelle', artifact: 'client/js/replay.js', name: 'replay', role: 'hash-sealed input logs; your last 30 seconds (WO-010)', sha256: '1c35d06e6ddc9cc49aaa7cd63ddbb37c6a940e51c9c17c1ae02723d5a4a98ab7' },
   { kind: 'organelle', artifact: 'client/js/sleep.js', name: 'sleep', role: 'sleep spots, scripted diggers, the night sim (WO-009)', sha256: 'd5de5bcd53de6dc6770a355689a861a2c9be2b149d98cdd2866df4dc65d55a55' },
   { kind: 'organelle', artifact: 'client/js/buff.js', name: 'buff', role: 'the dawn buff crew and the life of pieces (U-013)', sha256: 'a840631951b4f2ba93116703b91a13d46b4031f6ccee777bbf0ad5d4eaa5be9e' },
-  { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010)', sha256: 'e7d8afbff56ee3d9743b3dac4614a31c9c8d3a687638584d24b63564779c8264' },
+  { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010)', sha256: 'f36a8666ac000c3f51f209f87adf8253214ea5de1609787950f38e681bc04d88' },
   { kind: 'organelle', artifact: 'client/js/weather.js', name: 'weather', role: 'real Vancouver weather and the world clock (WO-004)', sha256: '7da87729e48543b4f2c885b4f727dab11dbcbb5d5e18e323d312d9cf90ea4fbb' },
   { kind: 'organelle', artifact: 'client/js/jobs.js', name: 'jobs', role: 'the full job system: errands, depot, trike, paper routes, commissions, crew jobs (WO-007 + Closure A)', sha256: '580558b40a22d2cd6b7002b16744cceecf43c9fdea80bfe832875881ef389f43' },
   // data sources, with their licences

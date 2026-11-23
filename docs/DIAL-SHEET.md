@@ -71,6 +71,8 @@ capture; its doctrine fix is dispatched (Lane C wave 4).
 | maxExtrapolateS | 120 | dead-reckoning horizon past the last fix (s) |
 | staleAfterS | 90 | feed age past which live data is flagged stale (s) |
 | boardRadiusPx | 56 | vehicle-to-stop distance that allows boarding (px) |
+| fareCents | 310 | the bus fare, charged from the purse at the boarding moment (U-065) |
+| evasionHeat | 25 | the fixed, named heat a dealt fare evasion adds — never rolled (U-065) |
 | dwellS | 4 | sim vehicles pause this long at each stop (s) |
 | dwellSpeedMaxMps | 0.5 | at/below this speed (m/s) a vehicle counts as dwelling (WO-X01 fix) |
 | simDefaultSpeedPxS | 140 | sim route speed when a route omits speedPxS (WO-X01 fix) |
@@ -814,7 +816,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "STORE_DIALS": {"characterBonusCap":3,"currency":"USD","inventoryBaseSlots":8,"inventoryBonusCap":10,"inventorySlotsPerPurchase":2,"lockerBaseSlots":4,"lockerBonusCap":12,"lockerSlotsPerPurchase":4,"paymentProvider":"none"},
   "SURVIVAL_DIALS": {"coldDamagePerGameHour":8,"coldGainPerMinAtFullRate":30,"coldStart":0,"coldWarmPerGameHour":12,"dayLengthSec":300,"eatRestore":35,"exhaustionDamagePerGameHour":4,"exhaustionDrainPerGameHour":5,"exhaustionSleepRestorePerGameHour":14,"exhaustionStart":0,"exposureDamageThreshold":70,"hazardBreakHour":7,"hazardDayFloor":0.08,"hazardPeak":1,"hazardPeakEndHour":4,"hazardPeakStartHour":3,"hazardRiseStartHour":22,"hungerDrainPerGameHour":5,"hungerSleepDrainFactor":0.5,"hungerStart":100,"serviceCloseHour":22,"serviceOpenHour":7,"starveDamagePerGameHour":6,"wetDryPerGameHour":10,"wetGainPerMinAtFullRate":30,"wetSleepRestoreFactor":0.4,"wetSleepThreshold":50,"wetStart":0},
   "SYNC_DIALS": {"batchMax":50,"endpoint":"https://skidz-governor.cutecity.workers.dev","maxChainRetries":3},
-  "TRANSIT_CONFIG": {"baseUrl":"https://translink-repeater.cutecity.workers.dev","boardRadiusPx":56,"dwellS":4,"dwellSpeedMaxMps":0.5,"maxExtrapolateS":120,"originLat":49.2845,"originLon":-123.112,"pixelsPerMeter":8,"refreshMs":20000,"simDefaultHeadwayS":300,"simDefaultSpeedPxS":140,"staleAfterS":90},
+  "TRANSIT_CONFIG": {"baseUrl":"https://translink-repeater.cutecity.workers.dev","boardRadiusPx":56,"dwellS":4,"dwellSpeedMaxMps":0.5,"evasionHeat":25,"fareCents":310,"maxExtrapolateS":120,"originLat":49.2845,"originLon":-123.112,"pixelsPerMeter":8,"refreshMs":20000,"simDefaultHeadwayS":300,"simDefaultSpeedPxS":140,"staleAfterS":90},
   "WALL_DIALS": {"buffsPerDawn":3,"coverPadPx":0,"longevityRepCap":10,"longevityRepPerHour":0.25,"maxPointsPerStroke":512,"maxStrokes":64},
   "WEATHER_CONFIG": {"coldRateOffsetC":1,"coldRatePerDegree":0.1,"coldThresholdC":2,"lat":49.2815,"lon":-123.1,"nightEndHour":7,"nightStartHour":22,"offlineRain":0.35,"offlineWetRateFactor":0.5,"refreshMs":600000,"rushWindows":[[7,9],[16,18]],"timezone":"America/Vancouver","wetRatePerMm":0.25,"wetRateRainingBump":0.1},
   "ZONE_DIALS": {"deadReckonCapMs":250,"designConcurrent":100,"eventBudgetPerS":500,"frameBufferMs":1500,"interpDelayMs":200,"moveSendHz":4,"resumeTtlS":300,"tickHz":10},

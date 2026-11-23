@@ -285,6 +285,12 @@ check('dead reckoning advances the live vehicle past its last fix along its bear
 
 // --- phase 4: boarding cycle on live-mode vehicles -------------------
 // Rewind to live1 so 8101 dwells at stop A again, then ride it to B.
+// U-065 (Closure Lane D): boarding settles a fare through the
+// loop's purse gate, so the rider is funded the way main.js's
+// job wiring funds it — a cash-handled proposal on the books
+// and the same cents in the purse.
+game.propose({ type: 'cash-handled', amount: 1000, source: 'transit-live-funding' });
+game.character.cash += 1000;
 phase = 'live1';
 await refreshTransit(Map.transit);
 Player.x = stopA.x;

@@ -79,7 +79,7 @@ ok(!!partV, 'snapshot carries Part V');
   ok(tocStart !== -1, 'manual carries its Contents of Part V');
   const tocRegion = manualText.slice(tocStart, manualText.indexOf('\n## ', tocStart));
   const entries = [...tocRegion.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => m[1].trim());
-  ok(entries.length >= 36, `TOC lists ${entries.length} entries (36 at v1.7)`);
+  ok(entries.length >= 44, `TOC lists ${entries.length} entries (44 at v1.8)`);
   const titles = partV.sections.map(s => squash(s.title).toUpperCase());
   for (const entry of entries) {
     const name = squash(entry.replace(/\s*\(.*$/, '')).toUpperCase();
@@ -89,6 +89,10 @@ ok(!!partV, 'snapshot carries Part V');
   // v1.7 anchors: the sections the Wave 7 census folded in.
   for (const anchor of ['§SYNC', '§HAUNTING SERVICE', '§ZONE UI', '§PRESS KIT']) {
     ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v1.7 section present: ${anchor}`);
+  }
+  // v1.8 anchors: the sections the Wave 9 census folded in.
+  for (const anchor of ['§DAY', '§STALE WEATHER', '§THE PEOPLE', '§MERCH ZONES', '§THE TWO MAPS', '§NOTES', '§MANUALS IN-WORLD', '§BUS']) {
+    ok(titles.some(t => t === anchor || t.startsWith(`${anchor} — `)), `v1.8 section present: ${anchor}`);
   }
 }
 
@@ -127,15 +131,15 @@ console.log('root layers — bold and inline forms, pointer, draft');
         `${sec.id}: no layers in source -> honest nulls in snapshot`);
     }
   }
-  ok(rootCount >= 35 && inlineCount === 4,
-    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections`);
+  ok(rootCount >= 38 && inlineCount === 10,
+    `layer census: ${rootCount} root-form + ${inlineCount} inline-form sections (38 + 10 at v1.8)`);
 
   const dials = byTitle.get('§DIALS');
   ok(dials.pointer === true && dials.pointerTo === 'docs/DIAL-SHEET.md' && dials.how === null,
     '§DIALS recorded as a pointer to docs/DIAL-SHEET.md, layers not duplicated');
   const zoneUi = partV.sections.find(s => s.title.startsWith('§ZONE UI'));
-  ok(zoneUi.shape === 'draft' && zoneUi.how === null && zoneUi.why === null && zoneUi.eli25 === null,
-    '§ZONE UI stands in draft shape, named by its nulls (the v1.7 remainder)');
+  ok(zoneUi.shape === 'root' && zoneUi.how && zoneUi.why && zoneUi.eli25,
+    '§ZONE UI re-cut into Law of Root shape in v1.8 (the v1.7 remainder, closed)');
 }
 
 // ----------------------------------------------------------------

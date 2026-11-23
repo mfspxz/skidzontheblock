@@ -572,44 +572,84 @@ carries neither marker and stands in draft shape, named
 in GAPS as the next pass's re-cut. Receipts landing after
 this census are named in GAPS as the new tail.*
 
+*Consolidation v1.8 (Lane D, Wave 9, 2026-11-23): fresh
+census at commit 19b3cf7 — 67 committed receipts, every
+one accounted for: the 54 of the v1.7 census and thirteen
+more. Lane D's MANUAL-CENSUS4 is embodied in these intro
+notes per the standing precedent. The rest are folded in
+here: the G4 drafts of U-019, U-020, U-029b, U-031,
+WO-104, WO-108 and STALL-RECONCILE are transcribed
+verbatim as §DAY, §STALE WEATHER, §MERCH ZONES, §THE
+PEOPLE, §NOTES, §MANUALS IN-WORLD and §THE TWO MAPS;
+DEPOT-LIVE's and DAWN-LIVE's drafts ride as addenda
+under §THE DEPOT and §DAWN SETTLEMENT; U-021 drafted no
+section and is a marked consolidation draft (§BUS);
+U-022 directed an addendum and has one, written as a
+marked consolidation draft under §SAVES;
+CREDITS-WEATHER-RECUT drafted no section and needs
+none — a credits-wall maintenance receipt, accounted in
+GAPS. §ZONE UI is re-cut into Law of Root shape: the
+why the v1.7 pass named as missing stands in its
+receipt's body (the plate only reads the feed's record,
+one derivation home for every surface, never colour
+alone), and fact preservation against the v1.7
+transcription is checked in receipts/MANUAL-CENSUS5-
+laneD.md. §THE TWO MAPS is this book's record of the
+zone-frame defect: the geography sections describe the
+zone systems as built and proven in the compiled frame
+and do not claim playable-frame truth until Lane C's
+Wave 10 reconciliation lands. The WO-108 snapshot is
+regenerated in this same commit
+(client/data/manual-index.json), per the drift rule in
+receipts/WO-108-laneD.md. Receipts landing after this
+census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
 2. §RESPECT (WO-006) [PREVIEW]
 3. §JOBS (WO-007, with the TIP-FIX addendum)
-4. §THE DEPOT (U-016)
+4. §THE DEPOT (U-016, with the DEPOT-LIVE addendum)
 5. §SLEEP (WO-009)
 6. §SLEEP-CHANCE (CHANCE-FIX, consolidation draft)
 7. §HAUNTING (WO-010, covering U-014)
 8. §THE SHIPPED HAUNTS (HAUNTINGS-CURATED)
-9. §SAVES (WO-011-readiness, consolidation draft)
+9. §SAVES (WO-011-readiness, consolidation draft, with the U-022 SAVE SCHEMA addendum)
 10. §SURVIVAL (WO-008)
 11. §WEATHER + CLOCK (WO-004, with the WO-004-wiring addendum)
-12. §OFFLINE WEATHER (U-018)
-13. §TRANSIT (U-010 + U-010 integration, with the TRANSIT-LIVE and TRANSIT-DWELL-FIX addenda)
-14. §CORNERS (U-026)
-15. §ZONE STATUS (U-027)
-16. §WHO STANDS WHERE (U-028)
-17. §ENCOUNTERS (U-029)
-18. §THE EXCHANGE (U-015)
-19. §THE BUFF (U-013)
-20. §DAWN SETTLEMENT (U-011)
-21. §THE BOOKS (U-012)
-22. §CREDITS (U-017, with the CREDITS-REPOST addendum)
-23. §TELEMETRY (WO-X02)
-24. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
-25. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM addendum)
-26. §FULL-LIFE (WO-011-harness, consolidation draft)
-27. §PERFORMANCE (WO-X05, consolidation draft)
-28. §ADAPTER (GAP-FIXES, consolidation draft)
-29. §GOVERNOR ONLINE (WO-101, consolidation draft)
-30. §BUNDLE (WO-011-bundle, with the BUNDLE-REFRESH addendum)
-31. §ART PASS (WO-X06, consolidation draft)
-32. §SYNC (WO-102)
-33. §HAUNTING SERVICE (WO-103)
-34. §ZONE UI (U-030)
-35. §PRESS KIT (WO-X07)
-36. GAPS
+12. §DAY (U-019)
+13. §OFFLINE WEATHER (U-018)
+14. §STALE WEATHER (U-020)
+15. §TRANSIT (U-010 + U-010 integration, with the TRANSIT-LIVE and TRANSIT-DWELL-FIX addenda)
+16. §CORNERS (U-026)
+17. §ZONE STATUS (U-027)
+18. §WHO STANDS WHERE (U-028)
+19. §ENCOUNTERS (U-029)
+20. §THE PEOPLE (U-031)
+21. §MERCH ZONES (U-029b)
+22. §THE TWO MAPS (STALL-RECONCILE)
+23. §THE EXCHANGE (U-015)
+24. §THE BUFF (U-013)
+25. §DAWN SETTLEMENT (U-011, with the DAWN-LIVE addendum)
+26. §THE BOOKS (U-012)
+27. §NOTES (WO-104)
+28. §MANUALS IN-WORLD (WO-108)
+29. §CREDITS (U-017, with the CREDITS-REPOST addendum)
+30. §TELEMETRY (WO-X02)
+31. §ACCESSIBILITY (WO-X04 + WO-X04 follow-through)
+32. §DIALS (WO-X01, with the DIAL-SHEET-ADDENDUM addendum)
+33. §FULL-LIFE (WO-011-harness, consolidation draft)
+34. §PERFORMANCE (WO-X05, consolidation draft)
+35. §ADAPTER (GAP-FIXES, consolidation draft)
+36. §BUS (U-021, consolidation draft)
+37. §GOVERNOR ONLINE (WO-101, consolidation draft)
+38. §BUNDLE (WO-011-bundle, with the BUNDLE-REFRESH addendum)
+39. §ART PASS (WO-X06, consolidation draft)
+40. §SYNC (WO-102)
+41. §HAUNTING SERVICE (WO-103)
+42. §ZONE UI (U-030)
+43. §PRESS KIT (WO-X07)
+44. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -716,7 +756,9 @@ shows which part of the driving cost you when it doesn't.
 
 ## §THE DEPOT
 
-*Source: receipts/U-016-laneD.md (U-016, Lane D).*
+*Source: receipts/U-016-laneD.md (U-016, Lane D), with the
+addendum from receipts/DEPOT-LIVE-laneD.md (DEPOT-LIVE,
+Lane D).*
 
 **How.** The depot counts what you haul and pays on ITS
 count, never yours. Rejects come off first; the rest pays
@@ -735,6 +777,32 @@ never rounds in your favour.
 
 **ELI25.** The depot is a scale, a ledger, and a judge, and
 all three are the same machine.
+
+### §THE DEPOT addendum — the book settles against the block's books (DEPOT-LIVE)
+
+*Addendum source: receipts/DEPOT-LIVE-laneD.md (DEPOT-LIVE,
+Lane D). Transcribed verbatim from the receipt's G4 draft
+in consolidation v1.8.*
+
+§THE DEPOT (addendum). The depot's book now settles
+against the block's books, not just its own. Every paid
+run's driver share travels as a signed receipt through
+the sync queue (§SYNC) and lands in the governor's
+server fold at exactly the cents the depot ledger
+counted — all four payout vectors, proven cent-for-cent
+against the live service. Money under review travels
+nowhere: a held share mints no receipt, the server's
+total is short exactly that share, and release — only
+release — settles it, at exactly the held amount. A
+forfeited share never leaves the book at all; it moves
+to the house locally and the server total does not
+blink. Why: the depot was always the game's bank; a
+bank whose books disagree with the referee's by one
+cent is two banks telling two stories. ELI25: the
+depot writes its receipts, the block's referee keeps
+the same receipts, and this test counted both piles —
+same pile, every cent, even the cents still waiting
+for an answer.
 
 ## §SLEEP
 
@@ -956,6 +1024,59 @@ that the loader returns null and never guesses. That
 surface is not specified in the receipt and is not invented
 here.*
 
+### §SAVES addendum — the player state has a contract (U-022)
+
+*Addendum source: receipts/U-022-laneA.md (U-022, Lane A).
+Consolidation draft written by Lane D (Wave 9) from that
+receipt; the receipt drafted no section of its own and
+directed this addendum.*
+
+**How.** The player half of the save now has a closed
+contract shape, registered in config.js as
+PLAYER_STATE_SCHEMA ('skidz.player-state', version 1):
+position and facing; status — health, sanity, sleep,
+battery; and inventory — cash floored to whole cents and
+items merged by id and sorted. Unknown fields do not
+survive normalization, missing status fields take the
+configured starting values, and two inventories holding
+the same things normalize identically. The contract
+state is written to canonical JSON — keys sorted at
+every depth — so the same state produces the same bytes
+whatever order the keys were inserted in, and those
+bytes are what the player's own Ed25519 identity signs
+(§SYNC). The payload rides inside the save envelope
+above, stamped with the schema's own name and version
+under the slot 'skidz.player-state.v1'; no second
+envelope was invented. Refusals mirror the envelope's
+honesty: corrupt JSON, a payload that is no player
+state, and a schema version newer than this build all
+load as null — refused, never guessed. An unstamped
+legacy payload migrates: both the pre-stamp schema shape
+and the raw live Player shape ({ x, y, facing, stats })
+come back marked migratedFrom: 'legacy-plain', and the
+envelope's write-forward re-stamps them on the next
+save.
+
+**Why.** A save the governor's world can verify has to
+mean one thing byte-for-byte: canonical bytes are what
+make a signature over a save checkable by anyone holding
+the same state, and the closed shape is what stops a
+save from quietly growing fields no system agreed to
+read. The schema carries inventory even though the live
+Player object does not — the economy layer owns
+inventory, and the contract is position + inventory +
+status, so the snapshot takes inventory from the
+caller's economy surface.
+
+**ELI25.** Your character sheet is now written on a
+form with fixed boxes. Fill it in any order you like —
+the form reads the same, folds to the same bytes, and
+you sign the folded copy. A form from the future, or
+one that isn't a character sheet at all, is handed back
+unread rather than guessed at; a form from before the
+boxes existed gets copied onto a new one, marked as
+copied, with nothing inside changed.
+
 ## §SURVIVAL
 
 *Source: receipts/WO-008-laneA.md (WO-008, Lane A).*
@@ -1041,6 +1162,26 @@ would otherwise have flagged.
 and they could argue. Now there is one report, one clock,
 and everything on the block reads the same sky.
 
+## §DAY — one watch, set to Vancouver
+
+*Source: receipts/U-019-laneA.md (U-019, Lane A).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.8.*
+
+§DAY. One object owns the day. The loop asks it for the Vancouver
+hour, the phase of the day, the weather's survival numbers, and —
+once per day, at 07:00 — a rollover event that says the night is
+over and names the day that ended and the day that began. The dawn
+settlement consumes that event. How: the clock is re-derived from
+real time on every call (no accumulator, no drift), the weather
+rides weather.js's throttled client, and a game day is defined as
+07:00 to 07:00 so the settlement break and the day break are the
+same line. Why: sleep, dawn settlement, and the night curve all
+keyed off their own private clocks would drift apart; one day
+object means one break, seen by everyone. ELI25: the game wears
+one watch, set to Vancouver; when it strikes 7 AM the day flips
+and the game says so, once, out loud.
+
 ## §OFFLINE WEATHER
 
 *Source: receipts/U-018-laneD.md (U-018, Lane D).*
@@ -1059,6 +1200,26 @@ disabled, and a stale-but-labelled sky beats a silent fake
 one. ELI25: the game remembers the last real weather report
 like a note on the fridge — it tells you when the note was
 written, and if there is no note it says so.
+
+## §STALE WEATHER — yesterday's report, date still on it
+
+*Source: receipts/U-020-laneA.md (U-020, Lane A).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.8.*
+
+§STALE WEATHER. When the network dies, the game does not invent
+a sky. The service worker hands back the last real Open-Meteo
+reading it cached and says how old it is; the game believes the
+numbers and prints the age — STALE 45M OLD — next to them. An
+HTTP error from the API counts as dying, same as no network.
+How: the worker labels the cached response in headers and a
+body field; weather.js reads the label and surfaces a STALE
+state with the true age; survival drinks the measured rain,
+because old rain still gets you wet. Why: a labelled old truth
+beats a fresh lie and beats a silent model — the player can
+price the staleness themselves. ELI25: it's yesterday's weather
+report read aloud with the date still on it — useful, and
+nobody pretends it's today's.
 
 ## §TRANSIT
 
@@ -1261,6 +1422,74 @@ their corner deals: buy from vendors, talk with outreach,
 haggle with dealers — and the price always shows the record
 that bent it.
 
+## §THE PEOPLE — the block has people, not just population
+
+*Source: receipts/U-031-laneC.md (U-031, Lane C).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.8.*
+
+§THE PEOPLE — The block has people, not just population.
+Dusty has been dealing since 2023 and he keeps a routine:
+half an hour selling on the blanket row, half an hour
+loitering on the Native Block, back and forth all night,
+because that is what Dusty does. June works outreach and
+checks in at Carnegie on her own offset — nobody on the
+block moves in lockstep. You can learn their rounds the
+way you learn anyone's: by watching what time it is and
+where they are in it. Their names for things live in the
+block's own books — when Dusty is selling his words are
+in the merch book, and when he drifts to the Native
+Block he talks out of that one. Nobody rolls to decide
+who someone is. They are who they are, on schedule.
+
+## §MERCH ZONES — a blanket prices by the ground it lies on
+
+*Source: receipts/U-029b-laneC.md (U-029b, Lane C).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.8.*
+
+§MERCH ZONES — A blanket prices by the ground it lies on.
+Sell where the dealers hold the benches and they bid your
+goods up; buy under the law's eye and vendors soften —
+heat makes stock cheap and makes buybacks impossible,
+because nobody takes goods while the law is standing
+there watching. Every zone price comes with its reasons
+attached: the stall names the zone and the rule that
+moved the number. Off the corners, on open street, the
+old prices hold exactly — the block only taxes ground
+that belongs to somebody.
+
+## §THE TWO MAPS — the block keeps two maps of itself
+
+*Source: receipts/STALL-RECONCILE-laneC.md
+(STALL-RECONCILE, Lane C). Transcribed verbatim from the
+receipt's G4 draft in consolidation v1.8.*
+
+§THE TWO MAPS — The block keeps two maps of itself. One
+was drawn from the survey data, corner by corner, with
+the blanket market laid along the south frontage of
+Hastings. The other is the map you walk: its Hastings
+runs a hundred and fifty pixels north of the survey's,
+and its buildings stand in a third alignment again. The
+blanket row stands on the walked map's sidewalk, where
+the game's own rule puts street furniture — sixteen
+pixels off the road's edge. The survey's blanket zone,
+read on the walked map, falls inside the Dawson
+Building. Neither map is lying; they were never pinned
+to each other. Until someone pins them, the row trades
+at catalog and the zone rules bite only where the two
+maps happen to agree.
+
+*Consolidation note (Lane D, v1.8): this section is the
+manual's record of the zone-frame defect. The geography
+sections (§CORNERS, §ZONE STATUS, §WHO STANDS WHERE,
+§ENCOUNTERS, §MERCH ZONES, §ZONE UI) describe the zone
+systems as built and proven in the compiled frame; they
+do not claim playable-frame truth, and will not until
+the reconciliation lands. Lane C's Wave 10 zone-frame
+reconciliation is in flight at this writing (dispatched
+per FACTORY-QUEUE.md, commit 3c7da16).*
+
 ## §THE EXCHANGE — why people say what they say
 
 *Source: receipts/U-015-laneC.md (U-015, Lane C).*
@@ -1312,7 +1541,9 @@ the side.
 
 ## §DAWN SETTLEMENT
 
-*Source: receipts/U-011-laneD.md (U-011, Lane D).*
+*Source: receipts/U-011-laneD.md (U-011, Lane D), with the
+addendum from receipts/DAWN-LIVE-laneD.md (DAWN-LIVE,
+Lane D).*
 
 **How.** At seven the block settles its books. Everything
 the night did — every stain laid, every sleeper dug or left
@@ -1330,6 +1561,38 @@ the paper says why.
 
 **ELI25.** Night is when things happen; dawn is when they
 become true.
+
+### §DAWN SETTLEMENT addendum — the rite settles against the block's books (DAWN-LIVE)
+
+*Addendum source: receipts/DAWN-LIVE-laneD.md (DAWN-LIVE,
+Lane D). Transcribed verbatim from the receipt's G4 draft
+in consolidation v1.8.*
+
+§DAWN SETTLEMENT (addendum). The rite now settles
+against the block's books, not just the local one. A
+night composed from the real systems — the depot's
+book, a dealt night's dig report, the dawn crew's real
+pass — folds into the one sealed settlement receipt,
+and the single move settlement owns, the buff crew's
+longevity rep, travels the sync queue and lands in the
+governor's server fold at exactly the rep the crew
+earned, exactly once. Settle the same night twice and
+the refusal happens before anything moves: the local
+queue stays as it was, and a re-sync carries nothing
+new across the wire — the envelope count does not
+blink. The morning headline is read off the settled
+receipt, so the RAG's front page and the server's
+books are the same sentence. Why: dawn is when
+offline play stops being provisional; if the rite
+could land its rep twice, every dawn would print
+money, and if it settled against a different fold
+than the player's own book, the block would keep two
+truths about the same night. ELI25: the night clerk
+carries one page to the referee's office — the page
+is stamped once, the office's copy and your copy show
+the same numbers, and handing the clerk the same page
+again gets it handed back, unstamped, with nothing
+moved.
 
 ## §THE BOOKS
 
@@ -1349,6 +1612,58 @@ success so a broken chain can't be buried in small type.
 
 **ELI25.** The newspaper doesn't keep the score; it reads
 the score out loud, and the score is receipts.
+
+## §NOTES — fridge-magnet poetry of the apocalypse
+
+*Source: receipts/WO-104-laneB.md (WO-104, Lane B).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.8.*
+
+§NOTES. You can leave a note anywhere on the block, but
+only in the block's own phrases: pick from the word
+racks — beware, seek, listen — a subject, a joiner, an
+ending. The racks are the whole language; a note cannot
+say anything the racks don't hold, so a note can warn,
+point, joke, and grieve, and it cannot pitch you
+anything. Other players rate the notes that helped
+them, and every rating is worth a little rep to the
+note's author — one point, no more, and a note can only
+earn so much before the well runs dry. The rep doesn't
+arrive by magic: it waits as a grant until your
+notebook settles its books, and then it lands on your
+own sealed chain like everything else you earn. Why
+phrase racks and not free text: free text on a wall
+nobody moderates becomes a billboard inside a week;
+a rack of phrases stays a neighbourhood. ELI25: it's
+the fridge-magnet poetry of the apocalypse — the words
+are fixed, the meaning is yours, and nobody can spell
+an advertisement with them.
+
+## §MANUALS IN-WORLD — the game carries its own instruction book
+
+*Source: receipts/WO-108-laneD.md (WO-108, Lane D).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.8.*
+
+§MANUALS IN-WORLD. The manual you are reading exists
+inside the game. A generator reads this book — the one
+source — and cuts a snapshot of its structure: every
+part, every section, and each section's how, why and
+ELI25, verbatim. The snapshot ships in the offline
+bundle, and a reader module in the client serves it:
+list the sections, open one by name, search the titles.
+Where the book carries no layers, the snapshot carries
+nulls and says the section stands in draft shape; where
+the book points elsewhere — the dial chapter — the
+snapshot points too and duplicates nothing. Why: a
+manual that lives only outside the game drifts from the
+build it describes; a snapshot that is regenerated, not
+retyped, cannot drift without the test turning red.
+ELI25: the game carries its own instruction book on a
+shelf by the door — same book as this one, copied by a
+machine that copies exactly, and the copy is checked
+against the original every time the factory runs its
+tests.
 
 ## §CREDITS
 
@@ -1691,6 +2006,55 @@ adapter is a translator that sits between them: whatever
 layout a note arrives in, the referee gets it in the layout
 he reads, word for word.
 
+## §BUS — everything that happens, announced once
+
+*Source: receipts/U-021-laneA.md (U-021, Lane A).
+Consolidation draft written by Lane D (Wave 9) from that
+receipt; the receipt drafted no section of its own.*
+
+**How.** The game now has one announcement channel.
+systems/bus.js makes a bus — on, off, emit — and
+config.js registers the canonical vocabulary beside
+SW_CACHE: BUS_EVENTS, movement, collision, time-tick.
+Every emission becomes a record { seq, type, payload }:
+the sequence number climbs per bus and is never reused,
+the payload is deep-cloned on the way in and the record
+frozen, so no subscriber can rewrite what later
+subscribers — or the history the bus keeps — will see.
+Delivery is synchronous and in registration order: the
+event's own subscribers first, then the wildcard
+subscribers who hear everything. A subscriber that
+throws does not break the loop or starve the rest: the
+failure is caught and kept on the bus's error list with
+the record's sequence and type, in the open. The bus is
+call-driven only — no timers, no polling, no clock of
+its own, and no network surface at all. A shared
+instance, gameBus, waits for the loop. Which call sites
+emit what — the time tick once per fixed step, movement
+beside the recorder's per-frame record, collision inside
+the player's own movement where the blocked axis is
+known — is specified in the receipt for the coordinator's
+integration pass; until that pass wires them, the bus is
+built and proven but the loop does not yet speak through
+it, and this section does not claim otherwise.
+
+**Why.** Systems that need to react to the same event —
+the recorder, the telemetry log, the haunting layer —
+used to each need their own hook into the loop, and
+every new listener meant new wiring in the thing being
+listened to. One bus with frozen, sequenced records
+means a listener can trust what it heard, in the order
+it happened, and the emitter never learns who is
+listening.
+
+**ELI25.** The block has a town crier now. Anything that
+happens gets called out once, in order, written down
+exactly as called — nobody gets to edit the call after
+the fact, and a listener who falls over doesn't stop
+the crying. Whoever wants to hear the news signs up;
+the crier doesn't keep a list of who cares, he just
+calls.
+
 ## §GOVERNOR ONLINE — the referee has an office now
 
 *Source: receipts/WO-101-laneB.md (WO-101, Lane B).
@@ -1934,18 +2298,45 @@ at.
 
 *Source: receipts/U-030-laneC.md (U-030, Lane C).
 Transcribed verbatim from the receipt's G4 draft in
-consolidation v1.7.*
+consolidation v1.7; re-cut into Law of Root shape in
+consolidation v1.8 from the draft and the receipt's body,
+with fact preservation checked against the v1.7
+transcription (see receipts/MANUAL-CENSUS5-laneD.md).*
 
-§ZONE UI — Stand somewhere that matters and the block tells
+**How.** Stand somewhere that matters and the block tells
 you where you are. The corner's name goes up under your
 gauges with who's holding it: dealers heavy on the benches,
 outreach present on the Native Block, the law's presence
 climbing with the heat — every faction shown as a symbol, a
 name, and a plain word for how strong they are, never just
-a colour. The readout is the status feed's own record; the
-screen invents nothing. On open street there is no plate —
-the crossing belongs to nobody, and the game says so by
-silence.
+a colour, and absent factions reported, not hidden. The
+plate only reads: a status record the host put on the draw
+state wins, then the status feed's own current record, then
+— with no feed wired — a standing derivation in the feed's
+exact shape, flagged standing on the record. On open street
+there is no plate — the crossing belongs to nobody, and the
+game says so by silence.
+
+**Why.** The readout is the status feed's own record; the
+screen invents nothing. The presence composition lives in
+one home, read by the feed, this plate, the Native Block's
+markers and the merch pricing alike, so the surfaces
+cannot drift into disagreeing about whose ground you are
+on — the plate can only move when the feed does. Symbol,
+name and plain word, never colour alone, is the block's
+accessibility discipline (§ACCESSIBILITY): a presence you
+can only tell by hue is a presence some players cannot
+read at all. And the silence on open street is the same
+honesty: a plate there would claim ground nobody holds.
+
+**ELI25.** Walk onto a corner and a sign goes up over your
+gauges: the corner's name, and who holds it, spelled out
+in symbols and words — never just a colour you might not
+be able to tell from the next one. The sign copies the
+corner's own ledger word for word; it has no opinion of
+its own, and it only changes when the ledger does. Stand
+where nobody holds anything and there is no sign at all,
+because there is nothing true to put on one.
 
 ## §PRESS KIT — we advertise the game we have
 
@@ -2006,25 +2397,51 @@ above.)
   §BUNDLE addendum) and press-kit wave (§PRESS KIT,
   transcribed verbatim), and Lane C's U-030, which landed
   in the same window (§ZONE UI, transcribed verbatim).
-- **Committed after the v1.7 census** — the v1.7 census
+- **Committed after the v1.7 census** — CLOSED in
+  consolidation v1.8 (Lane D, Wave 9). The v1.7 census
   was taken at commit 81cce9b: 54 committed receipts, all
-  accounted for. This wave's own MANUAL-CENSUS4 joins the
-  embodied consolidation receipts; this wave's DEPOT-LIVE
-  receipt (Lane D, Wave 7, Unit 2 — depot settlement
-  parity against the live governor service) lands after
-  the census and is the next pass's fold-in, owed under
-  §THE DEPOT or §SYNC as its receipt directs. Still in
-  flight at this writing, receipts not yet committed:
-  Lane A's Wave 8 (U-019 time-weather synchronization —
-  client/js/systems/day.js stands modified in the working
-  tree — and U-020) and Lane C's U-029b merch zones
-  (client/js/v1-merch.js modified, tools/merch_zones_test.mjs
-  untracked). One shape remainder rides with this tail:
-  §ZONE UI, transcribed verbatim in v1.7, stands in draft
-  shape — its receipt's draft carries no why or ELI25
-  marker — and is the next pass's re-cut, on the v1.3 →
-  v1.6 precedent. Whatever else lands after this census
-  is named here so the tail stays honest.
+  accounted for. MANUAL-CENSUS4 joined the embodied
+  consolidation receipts. Everything this entry named
+  has landed and is folded in: DEPOT-LIVE as the §THE
+  DEPOT addendum its receipt directed; Lane A's Wave 8
+  (U-019 as §DAY, U-020 as §STALE WEATHER); Lane C's
+  U-029b as §MERCH ZONES. Landed beside them and folded
+  in the same pass: Lane A's Wave 9 (U-021 as §BUS, a
+  consolidation draft — the receipt drafted no section;
+  U-022 as the §SAVES addendum its receipt directed),
+  Lane C's U-031 (§THE PEOPLE) and STALL-RECONCILE
+  (§THE TWO MAPS, this book's record of the zone-frame
+  defect), Lane B's WO-104 (§NOTES), and Lane D's own
+  Wave 8 pair (WO-108 as §MANUALS IN-WORLD; DAWN-LIVE as
+  the §DAWN SETTLEMENT addendum). One receipt of the
+  thirteen is accounted without a section:
+  CREDITS-WEATHER-RECUT (Lane C, Wave 9, Unit 3) drafted
+  no G4 section and needs none — it re-cut the credits
+  wall's weather panel to weather.js's current hash;
+  §CREDITS already describes the wall it maintains, and
+  the re-cut's record is its receipt. The shape
+  remainder that rode with this tail — §ZONE UI in
+  draft shape — is re-cut in v1.8; see the Structure
+  entry's v1.8 rider.
+- **Committed after the v1.8 census** — the v1.8 census
+  was taken at commit 19b3cf7: 67 committed receipts,
+  all accounted for. This wave's own MANUAL-CENSUS5
+  joins the embodied consolidation receipts; this wave's
+  FULL-LIFE-LIVE receipt (Lane D, Wave 9, Unit 2 — the
+  full-life harness settled through the live sync
+  service) lands after the census and is the next pass's
+  fold-in, owed under §FULL-LIFE or §SYNC as its receipt
+  directs. Still in flight at this writing, receipts not
+  yet committed: Lane B's Wave 6 remainder — WO-105
+  papers + newspaper boxes (backend/src/press.js and
+  backend/src/worker.js stand modified, client/js/
+  systems/papers.js and tools/wo105_papers_test.mjs
+  untracked in the working tree); §PAPERS is owed when
+  its receipt lands. Lane C's Wave 10 (zone frame
+  reconciliation — the fix §THE TWO MAPS waits on — then
+  U-034) and Lane A's Wave 10 (U-023, U-025) are likewise
+  in flight. Whatever else lands after this census is
+  named here so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -2069,8 +2486,22 @@ above.)
   shape inline as drafted; §ZONE UI does not and is named
   in the v1.7 tail entry as the next pass's re-cut — the
   standing exception list is §DIALS by design, §ZONE UI
-  by draft.)
-- **Uncommitted receipts** — none at v1.7 either: no
+  by draft.) (v1.8 rider: §ZONE UI is re-cut — the why
+  stood in its receipt's body all along (the plate only
+  reads the feed's record; one derivation home, so the
+  surfaces cannot drift; never colour alone, per
+  §ACCESSIBILITY) — and fact preservation against the
+  v1.7 transcription is checked in receipts/
+  MANUAL-CENSUS5-laneD.md. The standing exception list
+  is §DIALS by design, alone. Of the sections
+  transcribed in v1.8, §DAY, §STALE WEATHER, §NOTES and
+  §MANUALS IN-WORLD carry the shape inline as drafted,
+  as do the §THE DEPOT and §DAWN SETTLEMENT addenda;
+  three stand in draft shape because their receipts'
+  drafts carry no Root markers: §THE PEOPLE, §MERCH
+  ZONES and §THE TWO MAPS. Those three are the next
+  re-cut list, on the same precedent.)
+- **Uncommitted receipts** — none at v1.8 either: no
   receipt files sit uncommitted in the working tree (the
   in-flight waves named above have not written theirs
   yet; their code and tests stand modified or untracked,

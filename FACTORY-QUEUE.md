@@ -246,3 +246,60 @@ U-002 lands and the tree is worth mirroring.
     errands full; depot loop on the locked vectors as the
     marked placeholder binding for Lane D's U-016) →
     U-017 credits alley + dials door.
+  - U-010 INTEGRATION DONE 2026-11-23 (Lane A) — transit
+    wired into map.js/main.js: boarding replaces the
+    instant hop, HUD label = statusLine() verbatim.
+    tools/transit_integration_test.mjs 15/15 (wait at
+    Cambie → board → pinned 79/79 riding frames → alight
+    at a different stop, health unchanged). Commit 621c7a6.
+  - WO-008 SURVIVAL + NIGHT CURVE DONE 2026-11-23
+    (Lane A) — client/js/survival.js: hunger, wet/cold,
+    exhaustion off weather survivalEffects(); hazard
+    pressure curve 22:00→04:00 peak→07:00 break (pure
+    function, dials in SURVIVAL_DIALS). Neglect case dies
+    04:24 at the peak; eat-and-sleep control takes zero
+    damage. tools/survival_test.mjs 26/26. Commit 5de754c.
+    Remaining wiring (coordinator): survival → main loop
+    once WO-005 landed (it has); WO-009 consumes the
+    collapse event.
+  - WO-005 CHARACTER + STATUS DONE 2026-11-23 (Lane B) —
+    systems/dials.js + governor.js (two hash-chained
+    receipt chains; totals folded from receipts; propose()
+    ignores claimed totals) + character.js + trust.js.
+    Forgery suite: claimed totals, ladder skips, tampered
+    copies, tampered chains all rejected. Death keeps rep
+    + burn knowledge. tools/wo005_status_test.mjs 30/30.
+    Commit ffe72da. Receipt: receipts/WO-005-laneB.md.
+  - WO-006 FACTIONS + RESPECT DONE 2026-11-23 (Lane B) —
+    systems/factions.js: opposed-pair actions as governor
+    transitions, gates, dealer price bands, patrolPressure.
+    §3.3 examples exact; clamping ±100; LAW boundaries
+    probed. tools/wo006_factions_test.mjs 31/31.
+    Commit 749ff07. Receipt: receipts/WO-006-laneB.md.
+  - Coordinator owner-verified 2026-11-23: WO-005, WO-006,
+    transit integration, survival suites all re-run green.
+  - CHANCE DOCTRINE 2026-11-23 (Zack's order) —
+    docs/CHANCE-DOCTRINE.md (commit caafb26, signed):
+    flat output-randomness rolls BANNED. Chance is dealt
+    INPUT (tonight's roster/routes/weather, scoutable
+    before committing); outcomes emerge from simulated
+    detection (exposure × time × perception, capped);
+    leftovers are bagged/dealt, never diced; shown numbers
+    are true numbers. Offenders: sleep.js digChanceByTier
+    0.80→0.04 + prowlChancePerHour 0.55 +
+    hazardChancePerHour 0.10; buff.js secretPaintChance
+    0.25. CHANCE FIX WAVE dispatched (Lane C territory):
+    sleep.js + buff.js rebuilt on dealt nights +
+    deterministic detection; acceptance = same-seed
+    replay identical, ladder ordering across 100 dealt
+    nights, every dig names its cause.
+  - Lane D RE-DISPATCHED 2026-11-23 under Zack's standing
+    execution order (ledger 17579 — execute his code
+    estate-wide, no per-tree asks; supersedes the earlier
+    execution-risk hold): U-016 depot sim → U-012 THE
+    BOOKS → U-011 dawn settlement.
+  - Lane A Wave 3 DISPATCHED: WO-X01 dial sheet + G3
+    audit → WO-X04 accessibility + mobile foundations.
+  - Lane B Wave 2 DISPATCHED: WO-004 wiring into
+    v1-entities.js → WO-011 readiness (offline audit +
+    versioned save wrapper).

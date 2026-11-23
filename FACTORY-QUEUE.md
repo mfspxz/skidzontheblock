@@ -1332,3 +1332,34 @@ U-002 lands and the tree is worth mirroring.
     fold-in → PHASE0-EXIT-STATUS.md (the principal's
     ship-call sheet: every exit-gate element with
     its evidence pointer or its named owner/gate).
+  - DIALS2 / G3 RE-AUDIT DONE 2026-11-23 (Lane A) —
+    the tree carries 33 dial registries; the sheet
+    now covers all of them (18 new in Addendum v2,
+    values live-captured; the checker folded two
+    mid-audit landings). tools/dial_sheet_test
+    104/104. FINDINGS: 11 registries unreachable
+    through the credits.js DIAL_REGISTRIES door
+    (Lane C's file — door keys proposed in the
+    addendum); buried constants in v1-merch.js
+    (INTERACT_RANGE 72, SIDEWALK_OFFSET 16,
+    MAX_SALES_RECORDS 120, phase 0.73 — Lane C's);
+    systems/economy.js WO-X01 finding stands.
+    Commits 4341d41 + 232f944.
+  - WIRING DETERMINISM DONE 2026-11-23 (Lane A) —
+    the wo004 flake's mechanism is PROVEN, and it is
+    a PRODUCT BUG, not a test bug: nothing in the
+    client calls Entities.update — v1.js inits once,
+    so the entities' clock/weather view is FROZEN AT
+    BOOT in the shipped build; the old test sampled
+    a live clock against the frozen view and failed
+    on any minute boundary (reproduced 3/30, always
+    one minute stale). Test rebuilt honestly
+    (init-bracket sampling, stricter): 10/10 under
+    load 20.19. Commit da03bdc. INTEGRATION OWES:
+    wire Entities.update into the loop (it carries
+    syncWeather + the 1s clock cadence WO-004
+    intended) — added to the integration pass scope.
+  - Lane A Wave 13 DISPATCHED: bundle refresh v3
+    (discharges the playtest kit's named dependency;
+    bundle_test gains a population smoke) → perf
+    baseline v3.

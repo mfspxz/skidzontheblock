@@ -1815,6 +1815,36 @@ U-002 lands and the tree is worth mirroring.
     Both streams commit per chunk, boot-gated;
     the coordinator verifies each flip as it
     lands. DISPATCHED.
+  - INTEGRATION STREAMS 1+2 DONE 2026-11-23 —
+    THE SHIPPED LOOP IS WIRED. S1 (main.js): F1
+    night/dawn/survival consumed, F2 governor
+    booted + HUD reads governor totals + sync with
+    resolveDivergence at boot, F3 earn loops + THE
+    DEPOT REBIND applied exactly, F4 death tithe
+    as a governor transition, F5 haunt surfacing
+    ("Your stain waits at (x, y)"), SW registered,
+    resumeFromMs, bus emissions, manuals shelf,
+    zone feed. S2 (v1.js/v1-entities.js):
+    Entities.update wired (acceptance 12/12),
+    weatherView LIVE||STALE (acceptance 10/10),
+    population in the loop (spawner + derived
+    zones + bar crowds + encounters + patrol
+    blend), perf in the PERF5 band. Coordinator
+    re-ran: both acceptances green, full_life
+    46/46, full_life_live 119/119, boot OK. S2's
+    gate run: 74/74 suites, 3,788/3,788 — the
+    first fully green gate; coordinator's re-run
+    under load read 72/74 (transit_live flake +
+    in-flight lane edits). Boundary: TEST-
+    VERIFIED — the stranger playtest is still the
+    operational proof, and it is the principal's.
+  - INTEGRATION MICRO-STREAM (S3) DISPATCHED: the
+    last named seams — the silent-$10 skim itself
+    (v1.js:411, `Math.min(10, state.cash)`; S1
+    wired death's accounting but the line lives in
+    S2's file), the bus COLLISION emission inside
+    Player.update, and the sleep-arrests-movement
+    seam (wire or spec precisely).
   - WO-302 + WO-303 DONE 2026-11-23 (Lane B) —
     PHASE 3 CLOSED, both DEPLOYED LIVE. WO-302
     Block Party Mode: scheduled event nights

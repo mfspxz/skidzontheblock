@@ -1113,3 +1113,30 @@ U-002 lands and the tree is worth mirroring.
     v2 (dist/ predates sync/haunting/notes/papers/
     manuals/bus/day) → perf baseline v2 (the
     before-integration picture).
+  - MANUAL v1.8 DONE 2026-11-23 (Lane D) — census
+    67/67; §ZONE UI re-cut landed (12/12 fact tokens
+    kept); §THE TWO MAPS records the frame defect and
+    claims NO playable-frame truth until Lane C's
+    reconciliation lands; §PAPERS named as owed (its
+    receipt landed after census). Snapshot
+    regenerated in-commit; manuals_test 233/233.
+    Commit 68f8dde.
+  - FULL-LIFE LIVE HARNESS DONE 2026-11-23 (Lane D) —
+    THE PARITY CAPSTONE: tools/full_life_live_test
+    119/119 (coordinator re-ran), harness AND live
+    production smoke. One whole life — earn 488¢ /
+    rep 30 → promotion (server carries T1) → death
+    (the GAP-4 tithe executed as a governor
+    transition: both ledgers read 27) → dawn settles
+    exactly once (final rep 37; wire total frozen at
+    8 envelopes) — every move through the real sync
+    client, server fold == local fold at EVERY stage,
+    and a second client with the same identity and an
+    empty local governor pulls identical totals + the
+    archived life. Commit c586041.
+  - Lane D Wave 10 DISPATCHED: manual v1.9 fold-in
+    (§PAPERS + §FULL-LIFE LIVE + the standing tail;
+    §THE TWO MAPS resolution note when Lane C's
+    frame fix lands) → replay_regression manifest
+    refresh (enumerate every suite; fail loudly on
+    any unlisted test file; one full all-green gate).

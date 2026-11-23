@@ -314,6 +314,12 @@ console.log('\nsuite manifest');
 // carries it, a weed head is servable, the 400-seed
 // hot-shot sweep stays clean) listed as it lands: 106
 // suites. Receipt: receipts/WEED-SUPPLY.md.
+// LAST-REMAINDERS (2026-11-23): last_remainders_test (the
+// spoken goof: the word as a dialogue choice, hearers in
+// the data's order, the court adjudicates; the true bus
+// cause: the hit event threaded, a real bus kill reads
+// 'bus') listed as it lands: 107 suites. Receipt:
+// receipts/LAST-REMAINDERS.md.
 const SUITES = [
   'boot_test.mjs',
   'appearance_test.mjs',
@@ -395,6 +401,7 @@ const SUITES = [
   'witness_test.mjs',
   'wave3_cast_stock_test.mjs',
   'weed_supply_test.mjs',
+  'last_remainders_test.mjs',
   'wo004_wiring_test.mjs',
   'wo005_status_test.mjs',
   'wo006_factions_test.mjs',

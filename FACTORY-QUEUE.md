@@ -1052,3 +1052,64 @@ U-002 lands and the tree is worth mirroring.
     (+ snapshot regeneration, same commit) →
     full-life live harness (the whole life settled
     through sync; server fold == local fold).
+  - WO-104 NOTES DONE 2026-11-23 (Lane B) — DEPLOYED
+    LIVE. Soapstone by construction: notes compose
+    from a fixed phrase grammar (notes-grammar.js) —
+    property test proves the grammar cannot encode a
+    string outside its parts (780 sequences vs an
+    independent regex, 0 mismatches). Ratings mint
+    rep via claim-then-propose (the reverse order
+    could double-pay across devices; the accepted
+    loss window is named). tools/wo104_notes_test
+    43/43; live smoke 14/14 shared with WO-105.
+    Commit 6d26d66.
+  - WO-105 PAPERS + BOXES DONE 2026-11-23 (Lane B) —
+    DEPLOYED LIVE. Append-only signed press registry
+    (rewrite under a taken issue number = 409);
+    clients verify hash + signature + manifest
+    consistency before display — unverifiable papers
+    withheld, never shown. DISTRIBUTION IS
+    SERVER-COMPUTED FROM THE GOVERNOR FOLD: below T3
+    a paper stocks only its home zone whatever it
+    declares (the test publisher earned T3 through
+    the real chain). The real RAG issue-001 was filed
+    by a TEST identity only — no estate identity has
+    filed anything; WO-109 (the principal's first
+    issue) stays his act. TRUST GAP (integration):
+    print-cost debit is client-side — the governor
+    has no spend transition; closing it needs one.
+    tools/wo105_papers_test 36/36. Commit fd43728.
+    INCIDENT (owned in the receipt): first live notes
+    tables were created from stale planning notes,
+    not schema.sql — 500s, tables empty, dropped and
+    recreated verbatim; FakeD1 validates no columns,
+    the live smoke is the only gate for that class.
+  - U-023 PERSISTENT CLOCK DONE 2026-11-23 (Lane A) —
+    composition exposed a real gap: a 07:00 break
+    crossed while the game was closed was silently
+    skipped (baseline lived in memory only). day.js
+    now takes resumeFromMs (seed from the save
+    envelope's savedAt at boot — INTEGRATION) and
+    fires one rollover per break crossed, oldest
+    first, never compressed. Fresh cycles byte-
+    identical to U-019. tools/clock_continuity_test
+    18/18. Commit 6f9804a.
+  - U-025 OFFLINE FALLBACK CHAIN + U-024 ACCEPTANCE
+    DONE 2026-11-23 (Lane A) — one-run proof over the
+    real surfaces under total network loss, 20/20:
+    shell from cache, weather STALE with true age,
+    save loads, transit labelled SIMULATED, sync
+    queues without erroring, clock keeps Vancouver
+    time. Label audit clean — no unlabelled silent
+    fallback anywhere. U-024 (weather cache layer)
+    CLOSED on evidence; its build is U-018 + U-020.
+    Commit ceed4fd. THE U-021..U-025 WORLD STATE
+    BLOCK IS FULLY CLOSED.
+  - Lane B Wave 7 DISPATCHED: WO-106 walls (spray
+    surfaces service; filing free for everyone per
+    RFC-001) → WO-107 NPC cognition (the exchange
+    brains behind npc-exchange's swap point).
+  - Lane A Wave 11 DISPATCHED: WO-011 bundle refresh
+    v2 (dist/ predates sync/haunting/notes/papers/
+    manuals/bus/day) → perf baseline v2 (the
+    before-integration picture).

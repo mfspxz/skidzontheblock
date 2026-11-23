@@ -30,10 +30,27 @@
 // Gates: G1 offline data model. G3 every count, window, and
 // threshold is a dial in NPC_SPAWN_DIALS. G4 manual section
 // drafted in receipts/U-028-laneC.md.
+//
+// U-031 IDENTITIES + CORE ROUTINES: on top of the dealt cast
+// stand a small table of persistent people (client/data/
+// npc-routines.json). An identity is a person — a stable id
+// and role (dusty_2023, dealer) — whose routine rotates them
+// through a circuit of stops on a fixed cycle: Dusty sells
+// on the merch block, then loiters on the Native Block,
+// flipping every cycle (30 game-minutes by dial). Where an
+// identity stands is a pure function of the minute of the
+// day: schedule and state, dealt — never rolled (chance
+// doctrine). Each stop carries a dialogue tag tying the
+// person to the block data file their lines anchor in
+// (merch-block.json#dusty while selling, native-block.json#
+// dusty while loitering). The identity layer is opt-in
+// (createZoneSpawner({ routines: true }) and a minuteOfDay
+// on sync); with it off the spawner is exactly U-028.
 
 import { SHIPPED_NPCS } from './npc-exchange.js';
 import { Factions } from './systems/factions.js';
 import { zoneById, pointInPolygon } from './v1-corners.js';
+import ROUTINE_DATA from '../data/npc-routines.json' with { type: 'json' };
 
 // ---------------------------------------------------------------- dials
 
@@ -199,25 +216,103 @@ function standingPoint(zone, index, total) {
   return pts[pick];
 }
 
+// ------------------------------------------- identities (U-031)
+//
+// The routine table (client/data/npc-routines.json): each
+// identity's circuit is a list of stops { activity, zone,
+// anchor }. The stop an identity is on is dealt from the
+// minute of the day — phase = floor(minute / cycleMinutes),
+// offset by the identity's place in the table so the block's
+// people are not synchronized — and the dialogue tag for a
+// stop is `anchor#slug`, the package's own format.
+
+export const NPC_ROUTINE_DIALS = {
+  cycleMinutes: 30,        // each circuit stop lasts this long
+  maxIdentitiesPerZone: 4, // hard cap on identity bodies per zone
+};
+
+export const NPC_IDENTITIES = ROUTINE_DATA.identities;
+
+function routineDials(overrides = {}) {
+  return { ...NPC_ROUTINE_DIALS, ...overrides };
+}
+
+// Where one identity stands at a minute of the day. Pure:
+// same identity + minute in → same stop out, every run.
+export function routineStateAt(identity, minuteOfDay, dialOverrides = {}, tableIndex = -1) {
+  const dials = routineDials(dialOverrides);
+  const minute = ((Math.floor(minuteOfDay) % 1440) + 1440) % 1440;
+  const offset = tableIndex >= 0 ? tableIndex : Math.max(0, NPC_IDENTITIES.indexOf(identity));
+  const phase = (Math.floor(minute / dials.cycleMinutes) + offset) % identity.circuit.length;
+  const stop = identity.circuit[phase];
+  return {
+    identityId: identity.id,
+    slug: identity.slug,
+    name: identity.name,
+    role: identity.role,
+    faction: identity.faction || null,
+    activity: stop.activity,
+    zoneId: stop.zone,
+    anchor: stop.anchor,
+    dialogueTag: `${stop.anchor}#${identity.slug}`,
+    phase,
+    cycleMinutes: dials.cycleMinutes,
+    minuteOfDay: minute,
+    because: [
+      `identity ${identity.id} (${identity.role}): circuit stop ${phase + 1}/${identity.circuit.length} — ${stop.activity} on ${stop.zone}`,
+      `phase dealt from minute ${minute} (cycle ${dials.cycleMinutes}m, table offset ${offset}) — schedule, not a roll`,
+    ],
+  };
+}
+
+// Every identity's state at a minute of the day.
+export function dealIdentities(minuteOfDay, dialOverrides = {}, data = ROUTINE_DATA) {
+  return data.identities.map((identity, i) => routineStateAt(identity, minuteOfDay, dialOverrides, i));
+}
+
+// The identities whose routine puts them in a zone now.
+export function identitiesInZone(zoneId, minuteOfDay, dialOverrides = {}, data = ROUTINE_DATA) {
+  if (!zoneId) return [];
+  const dials = routineDials(dialOverrides);
+  return dealIdentities(minuteOfDay, dialOverrides, data)
+    .filter((state) => state.zoneId === zoneId)
+    .slice(0, dials.maxIdentitiesPerZone);
+}
+
 // -------------------------------------------------------------- spawner
 
 export function createZoneSpawner(options = {}) {
   const governor = options.governor || null;
   const dials = mergeDials(options.dials || {});
+  // U-031: the identity layer is opt-in. `routines: true`
+  // ships the table from npc-routines.json; a data object
+  // supplies a different table. Off (default) the spawner
+  // behaves exactly as U-028 dealt it.
+  const routineData = options.routines === true
+    ? ROUTINE_DATA
+    : (options.routines && Array.isArray(options.routines.identities) ? options.routines : null);
+  const rDials = routineDials(options.routineDials || {});
   let activeList = [];
   let signature = null;
 
   // Bring the standing cast in line with the dealt cast for
   // (zone, hour). Zone may be a U-026 zone record, a zone id,
-  // or null (open street — nobody stands). Returns
+  // or null (open street — nobody stands). With routines on,
+  // sync also takes minuteOfDay (default: hour × 60) and the
+  // zone's identity bodies stand alongside the cast. Returns
   // { spawned, despawned, active }; an unchanged deal is a
   // no-op, so the host can call this every frame.
   function sync(input = {}) {
     const zone = typeof input.zone === 'string' ? zoneById(input.zone) : (input.zone || null);
     const hour = input.hour !== undefined ? input.hour : 12;
     const specs = dealCast(zone, hour, governor, dials);
+    const minuteOfDay = input.minuteOfDay !== undefined ? input.minuteOfDay : hour * 60;
+    const idStates = routineData && zone
+      ? identitiesInZone(zone.id, minuteOfDay, rDials, routineData)
+      : [];
+    const total = specs.length + idStates.length;
     const next = specs.map((spec, i) => {
-      const pt = standingPoint(zone, i, specs.length);
+      const pt = standingPoint(zone, i, total);
       return {
         id: `${zone.id}:${spec.type}:${spec.name}`,
         ...spec,
@@ -225,7 +320,29 @@ export function createZoneSpawner(options = {}) {
         x: pt.x, y: pt.y,
       };
     });
-    const sig = JSON.stringify(next.map((n) => [n.id, n.x, n.y]));
+    for (let k = 0; k < idStates.length; k += 1) {
+      const state = idStates[k];
+      const pt = standingPoint(zone, specs.length + k, total);
+      next.push({
+        id: `identity:${state.identityId}`,
+        identityId: state.identityId,
+        slug: state.slug,
+        name: state.name,
+        type: state.role,
+        role: state.role,
+        faction: state.faction,
+        activity: state.activity,
+        dialogueTag: state.dialogueTag,
+        anchor: state.anchor,
+        identity: true,
+        named: true,
+        npcId: null,
+        because: state.because,
+        zoneId: zone.id,
+        x: pt.x, y: pt.y,
+      });
+    }
+    const sig = JSON.stringify(next.map((n) => [n.id, n.x, n.y, n.activity || null]));
     if (sig === signature) return { spawned: [], despawned: [], active: [...activeList] };
     const despawned = activeList;
     activeList = next;
@@ -235,6 +352,7 @@ export function createZoneSpawner(options = {}) {
 
   return {
     dials,
+    routineDials: rDials,
     sync,
     active: () => [...activeList],
     activeIn: (zoneId) => activeList.filter((n) => n.zoneId === zoneId),

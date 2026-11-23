@@ -3,7 +3,7 @@ import { Player } from './player.js';
 import { AudioSFX } from './audio.js';
 import { createWeatherClient, updateWeather, survivalEffects, vancouverNow } from './weather.js';
 import {
-  createZoneSpawner, dealBarCrowds, dealStallCrowds, dealGrandmothers, dialogueGroupFor,
+  createZoneSpawner, dealBarCrowds, dealStallCrowds, dealGrandmothers, dealDealerCourt, dealTribes, dialogueGroupFor,
   vendorStateAt, vendorRecordFor, NPC_IDENTITIES,
 } from './npc.js';
 import { Economy as V1Economy } from './v1-economy.js';
@@ -79,6 +79,8 @@ let population = [];
 let barCrowdBodies = [];
 let stallCrowdBodies = [];
 let grandmotherBodies = [];
+let courtBodies = [];
+let tribeBodies = [];
 // WO-006 patrol pressure, blended into updatePolice. The
 // no-governor record is the identity blend (floor 0, scale
 // 1, the shipped 150 px observe distance).
@@ -128,6 +130,17 @@ function updatePopulation() {
   // dealGrandmothers). The bench-sight summons and the
   // reaction table's grandmother row attach to these.
   grandmotherBodies = dealGrandmothers({ minuteOfDay });
+  // Wave-4 Unit 1: the dealer-court's holder — the
+  // Connection, dealt at the east blanket around the
+  // midnight sitting (npc.js dealDealerCourt). The tree
+  // had a mouth (the goof choice) but no body to open it;
+  // now the court's own ground deals its judge.
+  courtBodies = dealDealerCourt({ minuteOfDay });
+  // Wave-4 Unit 2: the tribes' dealt presence — rock on
+  // the east blanket, down on the benches, side on the
+  // north corners (npc.js dealTribes). The goof economy's
+  // tribe rung resolves against these bodies.
+  tribeBodies = dealTribes({ minuteOfDay });
   // S6a: walking out of earshot walks from a pending dealer
   // offer — the walk half of check-first/trust-or-walk.
   if (pendingDealerOffer && distance(Player, pendingDealerOffer.body) > 140) {
@@ -189,6 +202,8 @@ function populationBodies() {
       body?.id ? body : { ...body, id: `bar-crowd-${index}` }, 'bar-crowd')),
     ...stallCrowdBodies.map((body) => stableBody(body, 'stall-crowd')),
     ...grandmotherBodies.map((body) => stableBody(body, 'grandmother')),
+    ...courtBodies.map((body) => stableBody(body, 'dealer-court')),
+    ...tribeBodies.map((body) => stableBody(body, 'tribe')),
   ];
   const seen = new Set(all.map((body) => body.id));
   for (const id of [...stableBodies.keys()]) {
@@ -227,6 +242,7 @@ let pendingDealerOffer = null;
 function populationPrompt(body) {
   if (!body) return '';
   if (body.populationSource === 'bar-crowd') return `E talk to ${body.name || 'the uni kids'}`;
+  if (body.type === 'connection') return `E take the court's audience — ${body.name}`;
   if (pendingDealerOffer && pendingDealerOffer.body === body) {
     return `E trust ${body.name}'s bag ($${pendingDealerOffer.offer.price}) · walk away to walk`;
   }
@@ -311,6 +327,16 @@ function encounterInteract(body, opts = {}) {
   // bare talk bark.
   if (body.type === 'law') {
     return dialogueInteract(body, 'law-stop');
+  }
+  // Wave-4 Unit 1: the Connection's body opens his own
+  // court — the dealer-court tree, the audience the
+  // approach graduates into. Until this body was dealt,
+  // the tree could only be started through the host's
+  // seam; now the court's ground deals its judge and the
+  // interact is the door (Dusty's word vouches you in —
+  // the vouch is the ritual, the body is the room).
+  if (body.type === 'connection') {
+    return dialogueInteract(body, 'dealer-court');
   }
   if (encounterRunner.encounterKindFor(body) === 'negotiate') {
     return dialogueInteract(body);
@@ -1175,7 +1201,7 @@ function drawOverlay(ctx) {
 function getDebug() {
   return {
     rides, serviceVehicles, traffic, people, weather, clock, weatherClient,
-    population, barCrowds: barCrowdBodies, stallCrowds: stallCrowdBodies, grandmothers: grandmotherBodies, patrol: patrolPressureNow,
+    population, barCrowds: barCrowdBodies, stallCrowds: stallCrowdBodies, grandmothers: grandmotherBodies, court: courtBodies, tribes: tribeBodies, patrol: patrolPressureNow,
     zoneNow: zoneAtAll(Player.x, Player.y)?.id ?? null,
     encounterLedger: encounterRunner ? encounterRunner.ledger : [],
     dialogue: {

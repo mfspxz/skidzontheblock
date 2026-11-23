@@ -1283,6 +1283,142 @@ export function dealGrandmothers(input = {}, data = ROUTINE_DATA) {
   return bodies;
 }
 
+// ------------------------------------------- dealer court (Wave-4)
+//
+// The Connection's body. The dealer-court tree (Lane E)
+// and its goof mouth (Last Remainders) were wired with no
+// cast body to open them — proven only through the loop's
+// startDialogue seam (LAST-REMAINDERS, named remainder).
+// The bible gives the court a holder and a seat: THE
+// CONNECTION sits above the blanket (§3: "Room: the
+// blanket, and above it the Connection's court"), the
+// bank's court lines (dlg-044..049) are all zoned
+// merch_block_main_east at night, and Act III's set piece
+// fixes the hour — "the court sits at midnight." The
+// record (npc-routines.json `dealerCourt`) deals him like
+// the grandmothers: place-anchored at his zone's centroid
+// (his table), hour-scoped (23:00–01:00 around the
+// sitting), finite, no rolls. Dusty's word is the door;
+// this body is who the audience is taken with — the
+// loop's interact routes type 'connection' to the
+// dealer-court tree (v1-entities.js).
+
+export const DEALER_COURT = ROUTINE_DATA.dealerCourt || [];
+
+// Deal the court's holder at a minute of the day. Pure:
+// same minute in → same court out.
+export function dealDealerCourt(input = {}, data = ROUTINE_DATA) {
+  const minute = input.minuteOfDay !== undefined
+    ? Math.floor(input.minuteOfDay)
+    : (input.now ? input.now.hour * 60 + input.now.minute : null);
+  if (minute === null || !Number.isFinite(minute)) return [];
+  const bodies = [];
+  for (const rec of data.dealerCourt || []) {
+    const win = (rec.windows || []).find((w) => (w.endMinute > 1440
+      ? minute >= w.startMinute || minute < w.endMinute - 1440
+      : minute >= w.startMinute && minute < w.endMinute));
+    if (!win) continue;
+    const zone = zoneById(rec.zoneId);
+    if (!zone) continue;
+    const count = Math.min(win.count, rec.offsets.length);
+    for (let k = 0; k < count; k += 1) {
+      const [dx, dy] = rec.offsets[k];
+      const x = Math.round(zone.centroid.x + dx);
+      const y = Math.round(zone.centroid.y + dy);
+      bodies.push({
+        id: `${rec.id}:${zone.id}`,
+        crowdId: rec.id,
+        place: rec.place,
+        role: 'connection',
+        type: 'connection',
+        name: rec.name,
+        named: true,
+        faction: 'DEALERS',
+        standing: true,
+        zoneId: zone.id,
+        x, y,
+        // He sits at his table: on the centroid itself he
+        // faces down, the block's reading direction; off
+        // it, he faces his ground like the grandmothers do.
+        facing: (dx === 0 && dy === 0) ? 'down' : Math.atan2(-dy, -dx),
+        because: [
+          `dealer-court record ${rec.id}: ${rec.place} deals its holder from minute ${win.startMinute} to ${win.endMinute} (the court sits at midnight); minute ${minute} is inside the window`,
+          'the Connection holds the dealer-court: the bank\'s court lines (dlg-044..049) carry his role and this zone; Dusty\'s word is the door, his ear is the court',
+        ],
+      });
+    }
+  }
+  return bodies;
+}
+
+// ------------------------------------------- tribes (Wave-4)
+//
+// The flags get bodies. The goof economy's third rung —
+// a tribe member hears the word and no grandmother is in
+// earshot, so the answer goes physical — was named, not
+// built (LAST-REMAINDERS): the shipped cast dealt no
+// tribe-typed bodies, so the rung had no hearers. The
+// bible places all three flags (§3, and the tribes' own
+// bank lines): ROCK holds the east blanket (dlg-108),
+// DOWN holds the benches (dlg-109), SIDE holds the north
+// corners (dlg-110). The records (npc-routines.json
+// `tribes`) deal two bodies per flag at its zone, at the
+// flag's own hours — the blanket's dealing hours for
+// rock, the night watch from dusk for down, the night
+// shift for side — place-anchored like the grandmothers,
+// finite, no rolls. Typing is the point: role/type
+// 'tribe', a `tribe` field naming the flag, faction
+// DEALERS (three flags, one blanket, one tax — dlg-049),
+// so Lane G's reaction table reads them on the DEALERS
+// rows and the goof's hearer resolution can find them by
+// the tribe field.
+
+export const TRIBES = ROUTINE_DATA.tribes || [];
+
+// Deal every tribe body standing at a minute of the day.
+// Pure: same minute in → same flags out.
+export function dealTribes(input = {}, data = ROUTINE_DATA) {
+  const minute = input.minuteOfDay !== undefined
+    ? Math.floor(input.minuteOfDay)
+    : (input.now ? input.now.hour * 60 + input.now.minute : null);
+  if (minute === null || !Number.isFinite(minute)) return [];
+  const bodies = [];
+  for (const rec of data.tribes || []) {
+    const win = (rec.windows || []).find((w) => (w.endMinute > 1440
+      ? minute >= w.startMinute || minute < w.endMinute - 1440
+      : minute >= w.startMinute && minute < w.endMinute));
+    if (!win) continue;
+    const zone = zoneById(rec.zoneId);
+    if (!zone) continue;
+    const count = Math.min(win.count, rec.offsets.length);
+    for (let k = 0; k < count; k += 1) {
+      const [dx, dy] = rec.offsets[k];
+      const x = Math.round(zone.centroid.x + dx);
+      const y = Math.round(zone.centroid.y + dy);
+      bodies.push({
+        id: `${rec.id}:${zone.id}:${k + 1}`,
+        crowdId: rec.id,
+        place: rec.place,
+        role: 'tribe',
+        type: 'tribe',
+        tribe: rec.tribe,
+        name: `${rec.tribe}-${k + 1}`,
+        named: false,
+        faction: 'DEALERS',
+        standing: true,
+        zoneId: zone.id,
+        x, y,
+        facing: (dx === 0 && dy === 0) ? 'down' : Math.atan2(-dy, -dx),
+        because: [
+          `tribe record ${rec.id}: ${rec.tribe} holds ${rec.place} from minute ${win.startMinute} to ${win.endMinute}; minute ${minute} is inside the window`,
+          `${rec.tribe} body ${k + 1} stands at (${dx >= 0 ? '+' : ''}${dx}, ${dy >= 0 ? '+' : ''}${dy}) from the ${zone.id} centroid, facing the ground the flag holds`,
+        ],
+      });
+    }
+  }
+  return bodies;
+}
+
 // Resolve a dialogue tag (anchor#slug) against the street
 // dialogue sheet: a group tag like dialogue-street.json#
 // uni-group returns the group with its lines resolved —

@@ -42,6 +42,13 @@ import * as Manuals from './systems/manuals.js';
 
 const FIXED_DT = 1 / 60;
 const MAX_FRAME_DELTA = 0.05;
+// F5's pointer lifetime (Integration S4): how long the
+// death pointer stays on the glass after a respawn — long
+// enough to read and set out by, short enough to stop
+// being news. A named dial, single-sited here with the
+// loop's other timing constants; reaching the stain
+// clears it sooner (see update()).
+const HAUNT_POINTER_SECONDS = 20;
 const fallbackCamera = { x: 0, y: 0 };
 
 const game = {
@@ -79,6 +86,7 @@ const stainStore = createStainStore(storage);
 const replayStore = createReplayStore(storage);
 let recorder = createRecorder({ charId: 'v1' });
 let stainVisuals = [];
+let hauntPointer = null;
 
 game.account = account;
 game.stainStore = stainStore;
@@ -594,9 +602,20 @@ function handleDeath() {
   refreshStainVisuals();
   if (stain) {
     // F5: a returning player is POINTED at their stain.
-    UI.showPrompt(
-      `You died. Your stain waits at (${Math.round(stain.x)}, ${Math.round(stain.y)}) — go and meet yourself.`,
-    );
+    // The pointer is a CANVAS record drawn by draw(), not
+    // a UI prompt: the jam loop's per-step prompt
+    // (v1.js's UI.showPrompt(currentPrompt())) overwrites
+    // a prompt in the very step the death fires, so the
+    // old prompt pointer reached zero drawn frames
+    // (acceptance F4: 0 of 13,780 post-death texts).
+    // draw() renders this record every frame until
+    // HAUNT_POINTER_SECONDS runs out or the player
+    // reaches the stain.
+    hauntPointer = {
+      stainId: stain.id,
+      text: `You died. Your stain waits at (${Math.round(stain.x)}, ${Math.round(stain.y)}) — go and meet yourself.`,
+      untilMs: Date.now() + HAUNT_POINTER_SECONDS * 1000,
+    };
   }
 }
 
@@ -658,6 +677,8 @@ function update(dt) {
     if (dist < 28 && !visual.touched) {
       stainStore.touch(visual.stain.id);
       visual.touched = true;
+      // Arrived: the haunt pointer has done its work.
+      if (hauntPointer && hauntPointer.stainId === visual.stain.id) hauntPointer = null;
     } else if (dist > 44) {
       visual.touched = false;
     }
@@ -722,6 +743,27 @@ function draw() {
     ctx.fillStyle = '#e8e4c8';
     ctx.fillText(line, 12, 102);
     ctx.restore();
+  }
+  // F5 haunt pointer (Integration S4): drawn on the canvas
+  // itself, under the HUD's standing lines, in the stain's
+  // own red — in the frame stream every frame while it
+  // stands, so no per-step prompt can overwrite it before
+  // it is seen. Expiry is checked here, where the record
+  // is consumed.
+  if (hauntPointer) {
+    if (Date.now() > hauntPointer.untilMs) {
+      hauntPointer = null;
+    } else {
+      ctx.save();
+      ctx.font = 'bold 13px monospace';
+      ctx.textAlign = 'center';
+      const w = ctx.measureText(hauntPointer.text).width + 24;
+      ctx.fillStyle = 'rgba(40, 6, 8, 0.78)';
+      ctx.fillRect((canvas.width - w) / 2, 114, w, 22);
+      ctx.fillStyle = '#ff9a8a';
+      ctx.fillText(hauntPointer.text, canvas.width / 2, 130);
+      ctx.restore();
+    }
   }
   V1.drawOverlay(ctx);
 }

@@ -28,6 +28,8 @@
 // receipts/U-026-laneC.md.
 
 import DATA from '../data/corners.json' with { type: 'json' };
+import { Factions } from './systems/factions.js';
+import { FACTION_IDS } from './systems/governor.js';
 
 export const CORNERS_META = DATA.meta;
 
@@ -133,6 +135,190 @@ export function createCornerTracker() {
       currentZone = next;
       return event;
     },
+  };
+}
+
+// ------------------------------------------------------- zone status
+//
+// U-027 ZONE STATUS TRACKING. A zone's status is DERIVED state,
+// never rolled (CHANCE-DOCTRINE): for each faction, a presence
+// score composed from named parts —
+//
+//   base      the zone kind's standing affinity (dial table:
+//             dealers work the benches, outreach holds the
+//             Native Block and the Carnegie quadrant, …)
+//   meter     the WO-005 governor's faction meter, banded by
+//             dials: your standing with a faction precedes you
+//             into every zone (±1 past the dial thresholds)
+//   patrol    LAW only: the WO-006 patrol-pressure level —
+//             heat is a physical presence on the block
+//   occupants bodies physically inside the zone right now,
+//             counted from the positions the host feeds in
+//
+// Every part is named in the status record's `sources`, so any
+// presence level on screen can be traced to its causes. The
+// score bands into a level: absent / light / present / heavy.
+//
+// The feed is loop-driven (G2): the host feeds positions, the
+// feed derives. Status is exported state — statusFor(),
+// snapshot(), current() — and changes ride out as events from
+// update() and to subscribe() listeners: zone-enter, zone-exit,
+// presence-change. Leaving a zone (and its occupants leaving)
+// returns its status to the dealt baseline exactly.
+
+export const ZONE_STATUS_DIALS = {
+  // governor meter at/above this shifts presence +1 in every
+  // zone; at/below meterLow shifts −1 (dials, read at call time)
+  meterHigh: 30,
+  meterLow: -30,
+  // occupant bodies counted toward presence, per faction
+  occupantCap: 3,
+  // score → level: >= heavyAt 'heavy', >= presentAt 'present',
+  // >= lightAt 'light', below that 'absent'
+  lightAt: 1,
+  presentAt: 2,
+  heavyAt: 3,
+  // standing faction affinity per zone kind (the block's facts,
+  // from the compiled zone rules — U-004/U-026)
+  basePresence: {
+    'merch-blanket': { DEALERS: 2, OUTREACH: 0, SECURITY: 0, LAW: 1 },
+    'native-block': { DEALERS: 0, OUTREACH: 2, SECURITY: 0, LAW: 0 },
+    benches: { DEALERS: 3, OUTREACH: 0, SECURITY: 0, LAW: 1 },
+    carnegie: { DEALERS: 0, OUTREACH: 2, SECURITY: 1, LAW: 0 },
+    'nw-corner': { DEALERS: 1, OUTREACH: 0, SECURITY: 1, LAW: 1 },
+  },
+};
+
+export const PRESENCE_LEVELS = ['absent', 'light', 'present', 'heavy'];
+
+function presenceLevel(score, dials) {
+  if (score >= dials.heavyAt) return 'heavy';
+  if (score >= dials.presentAt) return 'present';
+  if (score >= dials.lightAt) return 'light';
+  return 'absent';
+}
+
+export function createZoneStatusFeed(options = {}) {
+  const governor = options.governor || null;
+  const dials = { ...ZONE_STATUS_DIALS, ...(options.dials || {}) };
+  const tracker = createCornerTracker();
+  const listeners = new Set();
+  let occupants = [];            // last census the host fed in
+  let playerZoneId = null;       // zone the player stands in
+  const signatures = new Map();  // zoneId -> last status signature
+  let seq = 0;
+
+  // Census: bodies per zone per faction, from raw positions.
+  function census(list) {
+    const byZone = new Map();
+    for (const occ of list || []) {
+      const zone = zoneAt(occ.x, occ.y);
+      if (!zone) continue;
+      if (!byZone.has(zone.id)) {
+        byZone.set(zone.id, { total: 0, byFaction: {} });
+      }
+      const entry = byZone.get(zone.id);
+      entry.total += 1;
+      if (occ.faction) entry.byFaction[occ.faction] = (entry.byFaction[occ.faction] || 0) + 1;
+    }
+    return byZone;
+  }
+
+  // Derive one zone's status from current governor state + the
+  // last census. Pure read: same state in, same status out.
+  function derive(zone, censusByZone) {
+    const meters = governor ? Factions.meters(governor) : null;
+    const patrol = governor ? Factions.patrolPressure(governor) : null;
+    const occ = censusByZone.get(zone.id) || { total: 0, byFaction: {} };
+    const base = dials.basePresence[zone.kind] || {};
+    const presence = {};
+    for (const faction of FACTION_IDS) {
+      const sources = [];
+      let score = base[faction] || 0;
+      if (score) sources.push(`base ${score} (${zone.kind})`);
+      if (meters) {
+        const meter = meters[faction];
+        if (meter >= dials.meterHigh) { score += 1; sources.push(`meter ${faction} ${meter} ≥ ${dials.meterHigh} → +1`); }
+        else if (meter <= dials.meterLow) { score -= 1; sources.push(`meter ${faction} ${meter} ≤ ${dials.meterLow} → −1`); }
+      } else {
+        sources.push('no governor — meters neutral');
+      }
+      if (faction === 'LAW' && patrol) {
+        const shift = patrol.level - 1;
+        if (shift !== 0) { score += shift; sources.push(`patrol pressure level ${patrol.level} → ${shift > 0 ? '+' : ''}${shift}`); }
+      }
+      const bodies = Math.min(occ.byFaction[faction] || 0, dials.occupantCap);
+      if (bodies) { score += bodies; sources.push(`${bodies} ${faction} bodies in zone → +${bodies}`); }
+      presence[faction] = { score, level: presenceLevel(score, dials), sources };
+    }
+    return {
+      zoneId: zone.id, kind: zone.kind, label: zone.label,
+      playerHere: playerZoneId === zone.id,
+      presence,
+      patrol: patrol ? { level: patrol.level, law: patrol.law, suspicionFloor: patrol.suspicionFloor } : null,
+      occupants: { total: occ.total, byFaction: { ...occ.byFaction } },
+    };
+  }
+
+  function signatureOf(status) {
+    return JSON.stringify([
+      status.playerHere, status.occupants.total,
+      ...FACTION_IDS.map((f) => status.presence[f].level),
+    ]);
+  }
+
+  // Feed the player's position (and optionally the block's
+  // bodies). Returns { current, events }: current is the status
+  // of the zone under the player's feet (null on open street);
+  // events name every status change this feed caused.
+  function update(x, y, occ = []) {
+    occupants = occ || [];
+    const crossing = tracker.update(x, y);
+    playerZoneId = crossing.zone ? crossing.zone.id : null;
+    const censusByZone = census(occupants);
+    const events = [];
+    if (crossing.entered) events.push({ type: 'zone-enter', zoneId: crossing.entered.id });
+    if (crossing.exited) events.push({ type: 'zone-exit', zoneId: crossing.exited.id });
+    for (const zone of CORNER_ZONES) {
+      const status = derive(zone, censusByZone);
+      const sig = signatureOf(status);
+      const prev = signatures.get(zone.id);
+      if (prev !== undefined && prev !== sig) {
+        const prevLevels = JSON.parse(prev);
+        FACTION_IDS.forEach((faction, i) => {
+          const from = prevLevels[2 + i];
+          const to = status.presence[faction].level;
+          if (from !== to) {
+            events.push({ type: 'presence-change', zoneId: zone.id, faction, from, to });
+          }
+        });
+        if (prevLevels[0] !== status.playerHere || prevLevels[1] !== status.occupants.total) {
+          events.push({ type: 'occupancy-change', zoneId: zone.id, playerHere: status.playerHere, occupants: status.occupants.total });
+        }
+      }
+      signatures.set(zone.id, sig);
+    }
+    seq += 1;
+    for (const event of events) {
+      event.seq = seq;
+      for (const fn of listeners) fn(event);
+    }
+    return { current: playerZoneId ? statusFor(playerZoneId) : null, events };
+  }
+
+  function statusFor(zoneId) {
+    const zone = zoneById(zoneId);
+    if (!zone) return null;
+    return derive(zone, census(occupants));
+  }
+
+  return {
+    dials,
+    update,
+    statusFor,
+    current: () => (playerZoneId ? statusFor(playerZoneId) : null),
+    snapshot: () => CORNER_ZONES.map((zone) => statusFor(zone.id)),
+    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   };
 }
 

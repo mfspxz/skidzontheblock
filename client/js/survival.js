@@ -61,7 +61,30 @@ export const SURVIVAL_DIALS = {
   // Daylight service hours (§3.5)
   serviceOpenHour: 7,
   serviceCloseHour: 22,
+  // Overdose (CLOSURE Lane C): an OD downs the body and burns
+  // health until it is reversed (naloxone) or the window passes.
+  odDamagePerGameHour: 30,
+  odWindowGameHours: 2,        // survived this long, the body keeps itself
+  // Sanity (CLOSURE Lane C): sleeping rough costs, sleeping
+  // housed restores — per game hour, by placement tier.
+  sanityRoughPerGameHour: -2,  // street / doorway / squat
+  sanityHousedPerGameHour: 3,  // shelter / couch / lockup
 };
+
+// Sanity writers (CLOSURE Lane C, GAP-AUDIT-BODY §3: sanity was a
+// HUD number with zero writers). Event deltas — witnessing and
+// using move the meter; sleep moves it in updateSurvival by tier.
+export const SANITY_DELTAS = Object.freeze({
+  witnessDig: -4,       // watching someone get dug
+  witnessDeath: -10,    // watching a body become a stain
+  witnessOd: -6,        // watching an overdose
+  useSubstance: -2,     // using, per use (item deltas may add more)
+  dugSelf: -8,          // being dug in the night
+  housedNight: 6,       // a full housed night (dawn-side grant)
+});
+
+const ROUGH_TIERS = new Set(['street', 'doorway', 'squat']);
+const HOUSED_TIERS = new Set(['shelter', 'couch', 'lockup']);
 
 const clamp100 = (v) => Math.max(0, Math.min(100, v));
 const wrapHour = (h) => ((h % 24) + 24) % 24;
@@ -104,9 +127,55 @@ export function createSurvival(options = {}) {
     hazard: hazardPressure(12, dials),
     servicesOpen: isServiceHour(12, dials),
     collapsed: false,
-    damageByCause: { starvation: 0, exposure: 0, exhaustion: 0 },
+    damageByCause: { starvation: 0, exposure: 0, exhaustion: 0, od: 0 },
     events: [],
+    // CLOSURE Lane C: sanity is a real meter now (writers:
+    // applySanity/witness below + sleep-tier drift in the tick);
+    // downed/od are the states the ambulance and the OD system
+    // run on; lastHarmCause names what hurt the body last, for
+    // the stain's cause plumbing.
+    sanity: 100,
+    downed: false,
+    od: null,
+    lastHarmCause: null,
   };
+}
+
+// Sanity moves by named events only — every change carries its
+// cause, and the clamped delta actually applied is returned.
+export function applySanity(state, delta, cause) {
+  const before = state.sanity;
+  state.sanity = clamp100(state.sanity + (Number.isFinite(delta) ? delta : 0));
+  const event = { type: 'sanity', delta: state.sanity - before, cause, sanity: state.sanity };
+  state.events.push(event);
+  return event;
+}
+
+export function witness(state, kind) {
+  const delta = SANITY_DELTAS[kind];
+  if (delta === undefined) return null;
+  return applySanity(state, delta, `witness:${kind}`);
+}
+
+// Overdose: cut product downs the body. The OD burns in
+// updateSurvival until naloxone reverses it (reverseOverdose)
+// or the window passes with the body still alive.
+export function startOverdose(state, source = 'cut-product') {
+  if (state.od) return { ok: false, code: 'already-overdosing' };
+  state.od = { source, elapsedGameHours: 0 };
+  state.downed = true;
+  const event = { type: 'od-start', source };
+  state.events.push(event);
+  return { ok: true, event };
+}
+
+export function reverseOverdose(state) {
+  if (!state.od) return { ok: false, code: 'no-overdose' };
+  state.od = null;
+  state.downed = false;
+  const event = { type: 'od-reversed' };
+  state.events.push(event);
+  return { ok: true, event };
 }
 
 export function restedness(state) {
@@ -180,18 +249,52 @@ export function updateSurvival(state, dtSec, env = {}) {
   state.hazard = hazardPressure(hourFloat, d);
   state.servicesOpen = isServiceHour(hourFloat, d);
 
+  // Sanity drift from where the body sleeps (CLOSURE Lane C):
+  // rough tiers cost, housed tiers restore — the placement tier
+  // rides in on env.sleepTier when the host knows it.
+  if (sleeping && env.sleepTier) {
+    if (ROUGH_TIERS.has(env.sleepTier)) {
+      state.sanity = clamp100(state.sanity + d.sanityRoughPerGameHour * gameHours);
+    } else if (HOUSED_TIERS.has(env.sleepTier)) {
+      state.sanity = clamp100(state.sanity + d.sanityHousedPerGameHour * gameHours);
+    }
+  }
+
+  // Overdose burn (CLOSURE Lane C): while the OD state stands,
+  // it damages at its own rate under its own cause; surviving
+  // the window clears it (the body keeps itself — barely).
+  let odDamage = 0;
+  if (state.od) {
+    state.od.elapsedGameHours += gameHours;
+    odDamage = d.odDamagePerGameHour * gameHours;
+    if (state.od.elapsedGameHours >= d.odWindowGameHours) {
+      state.od = null;
+      state.downed = false;
+      events.push({ type: 'od-survived' });
+    }
+  }
+
   // Damage for ignoring the pressures. Returned, never applied here.
-  const causes = { starvation: 0, exposure: 0, exhaustion: 0 };
+  const causes = { starvation: 0, exposure: 0, exhaustion: 0, od: odDamage };
   if (state.hunger <= 0) causes.starvation = d.starveDamagePerGameHour * gameHours;
   if (state.wet >= d.exposureDamageThreshold && state.cold >= d.exposureDamageThreshold) {
     causes.exposure = d.coldDamagePerGameHour * gameHours;
   }
   if (state.exhaustion >= 100) causes.exhaustion = d.exhaustionDamagePerGameHour * gameHours;
-  const damage = causes.starvation + causes.exposure + causes.exhaustion;
+  const damage = causes.starvation + causes.exposure + causes.exhaustion + causes.od;
   if (damage > 0) {
     state.damageByCause.starvation += causes.starvation;
     state.damageByCause.exposure += causes.exposure;
     state.damageByCause.exhaustion += causes.exhaustion;
+    state.damageByCause.od += causes.od;
+    // The stain's cause plumbing starts here: the dominant
+    // cause of the most recent harm is named on the state.
+    const dominant = Object.entries(causes).sort((a, b) => b[1] - a[1])[0];
+    if (dominant && dominant[1] > 0) {
+      state.lastHarmCause = dominant[0] === 'starvation' ? 'starved'
+        : dominant[0] === 'exposure' ? 'cold'
+          : dominant[0];
+    }
     events.push({ type: 'damage', damage, causes: { ...causes } });
   }
 

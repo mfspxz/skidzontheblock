@@ -101,7 +101,11 @@ export const DEALING_DIALS = {
   // Catalog good → the product its dealt bag carries.
   // black_market is dealt between down and rock by the seed
   // (null = dealt draw); green_label is the benchmark bag.
-  catalogProducts: { green_label: 'side', black_market: null },
+  // weed is the luxury: the catalog item IS the product
+  // (dlg-116 — the tribes do not move luxuries; the blanket
+  // stocks it at the catalog price, merch-block.json), so a
+  // held unit converts to a dealt weed bag, identity-mapped.
+  catalogProducts: { green_label: 'side', black_market: null, weed: 'weed' },
   dealtPair: ['down', 'rock'],
 };
 

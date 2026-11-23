@@ -759,7 +759,7 @@ function zoneAtPlayer() {
 // receipted by the book's own ledger (reason 'pool-bridge'),
 // and the jam count zeroes — a unit exists in exactly one
 // pool after the crossing, never both, never neither.
-const PRODUCT_ITEM_IDS = ['green_label', 'black_market'];
+const PRODUCT_ITEM_IDS = ['green_label', 'black_market', 'weed'];
 function bridgeJamProduct() {
   const jam = V1.getDebugState().state;
   const moved = {};

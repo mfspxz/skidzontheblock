@@ -65,7 +65,8 @@
         { "itemId": "bag", "label": "reusable street bag", "stock": 7, "buyPrice": 5, "sellPrice": 2 },
         { "itemId": "phone", "label": "fictional used phone", "stock": 3, "buyPrice": 14, "sellPrice": 8 },
         { "itemId": "soup", "label": "emergency soup", "stock": 4, "buyPrice": 4, "sellPrice": 2 },
-        { "itemId": "green_label", "label": "Green Label", "stock": 6, "buyPrice": 5, "sellPrice": 7 }
+        { "itemId": "green_label", "label": "Green Label", "stock": 6, "buyPrice": 5, "sellPrice": 7 },
+        { "itemId": "weed", "label": "Weed", "stock": 3, "buyPrice": 10, "sellPrice": 6 }
       ]
     },
     {
@@ -184,6 +185,7 @@
       { "itemId": "ditch_share", "resolvesTo": "catalog", "label": "ditch share", "note": "Catalog item ('ditch_share'). As above." },
       { "itemId": "green_label", "resolvesTo": "catalog", "label": "Green Label", "note": "The package's named economy good (U-036 test): a $5 bag bought from a vendor, resold to a dealer at $7 — catalog buyPrice 5 / sellPrice 7 in v1-economy.js, hash-sealed in the economy's history." },
       { "itemId": "black_market", "resolvesTo": "catalog", "label": "Black Market", "note": "The registry's benchmark good: catalog buyPrice $12 (the U-037 fixed price), priced at $9 on merch-blanket ground under blanketTerms. Catalog sellPrice $8 is the standing dealer buyback under the $12 ask." },
+      { "itemId": "weed", "resolvesTo": "catalog", "label": "Weed", "note": "The block's luxury (dialogue dlg-116: the tribes do not move luxuries — luxuries move themselves). A catalog item (v1-economy.js 'weed', buyPrice $10 / sellPrice $6) stocked on the blanket at Jo's Bag Exchange (bag-main-03) at exactly the catalog prices, finite ×3: the blanket is where everything on the block sells, and the luxury is no exception. Dealing converts a held unit to a dealt weed bag (DEALING_DIALS.catalogProducts weed → weed); the sale side is the dealing price (CONFIG weedPrice $100 — the landlord-blush margin dlg-116 names). No tribe, dealer ask, or vendor book carries it." },
       { "itemId": "syringes", "resolvesTo": "registry-only", "label": "syringes", "note": "Tina's vendor line (U-034). NOT admitted to the player catalog (coordinator ruling (c)): her stock is tracked in her vendor ledger, in the economy's history shape, and Economy.addItem('syringes') keeps refusing 'unknown-item'." },
       { "itemId": "snacks", "resolvesTo": "registry-only", "label": "Snacks", "note": "Eli's bench-vendor line (U-037): the $3 half of the train-fed slot (5x Black Market at the $12 catalog ask + 3x Snacks at $3, both in his vendorCycles record). Registry-only under the same ruling (c) as syringes: his stock is tracked in his vendor ledger, never in the player catalog." }
     ]

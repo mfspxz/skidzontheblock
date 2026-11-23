@@ -118,6 +118,15 @@ function update(dt, game) {
   state.hazardCooldown = Math.max(0, state.hazardCooldown - dt);
   state.hitCooldown = Math.max(0, state.hitCooldown - dt);
   state.suspicion = Math.max(0, state.suspicion - dt * 1.4);
+  // Death is processed at the TOP of the step, before the
+  // world acts: a body the death path owns is not treated,
+  // billed, or revived by a service later in the same step
+  // (the ambulance's completion sets health to 70 and charges
+  // its fee — both belong to the living). onDeath + respawn
+  // leave a fresh body at spawn; everything below then acts
+  // on that body, as it did when this check stood at the
+  // bottom of the step. (Integration S4, acceptance F3.)
+  if (Player.stats.health <= 0) { game.onDeath?.(); respawn(); }
   // INTEGRATION (Stream 2, WO-004): the loop drive v1-entities
   // was built for — re-derives the clock from vancouverNow()
   // on its 1 s cadence, re-syncs the weather view, and steps
@@ -133,6 +142,13 @@ function update(dt, game) {
   updateMusic();
   if (state.notice && state.time >= state.notice.until) state.notice = null;
   if (state.dialogue && state.time >= state.dialogue.until) state.dialogue = null;
+  // The same check, at the step's end: a body killed
+  // MID-step (traffic, puddles, the rival) is processed in
+  // the step that killed it, exactly as the shipped loop
+  // always did — the top check covers bodies already dead
+  // when the step began, this one covers the rest, and
+  // after either fires the other reads health 100 and
+  // stands down. Death is processed exactly once.
   if (Player.stats.health <= 0) { game.onDeath?.(); respawn(); }
   game.cash = state.cash;
   game.hour = (7 + Math.floor(state.time / 45)) % 24;
@@ -418,6 +434,28 @@ function respawn() {
   Player.y = spawn.y;
   Player.vx = 0;
   Player.vy = 0;
+  // Death cancels the call: a medical service dispatched
+  // for the dying body (ambulance/fire, 'responding' or
+  // mid-treatment 'medical') is stood down here, so its
+  // completion fee can never land on the next life — the
+  // death window is billed by applyDeath + the governor's
+  // receipts alone (Session Zero F4 / acceptance F3; the
+  // fee itself is a living player's price, unchanged in
+  // v1-entities.js). v1 holds the entities module's own
+  // serviceVehicles array (taken in init via
+  // Entities.getDebug()), so this writes the same vehicle
+  // records updateMedical reads; 'return' + timer 0 is
+  // the state a completed treatment leaves behind.
+  // state.downed clears with the body: it is the other
+  // half of updateMedical's dispatch condition.
+  for (const vehicle of serviceVehicles) {
+    if ((vehicle.type === 'ambulance' || vehicle.type === 'fire')
+      && (vehicle.state === 'medical' || vehicle.state === 'responding')) {
+      vehicle.state = 'return';
+      vehicle.timer = 0;
+    }
+  }
+  state.downed = false;
   state.mounted = false;
   state.suspicion = 0;
   state.slow = 0;

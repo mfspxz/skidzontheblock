@@ -129,7 +129,7 @@ export async function runV1Tests(game) {
     teleport(debug.puddles[0]);
     V1.update(1 / 60, game);
     assert(Player.stats.health === 100, 'hazard did not trigger death and same-frame respawn');
-    assert(debug.state.cash === Math.max(0, before - 10), 'respawn penalty was not applied once');
+    assert(debug.state.cash === before, 'respawn took cash outside applyDeath + governor transitions (the F4 skim is removed)');
   });
 
   await check('pause and resume preserve play state', async () => {

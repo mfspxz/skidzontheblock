@@ -408,8 +408,11 @@ function damage(amount, text) {
 }
 
 function respawn() {
-  const penalty = Math.min(10, state.cash);
-  state.cash -= penalty;
+  // Death costs flow ONLY through applyDeath + governor
+  // transitions (main.js handleDeath, the GAP-4 composition).
+  // The jam build's silent $10 "sidewalk service charge" skim
+  // lived here (Session Zero F4); it is removed — respawn
+  // itself takes no cash, ever.
   Player.stats.health = 100;
   Player.x = spawn.x;
   Player.y = spawn.y;
@@ -422,8 +425,8 @@ function respawn() {
   ball.mode = 'ground';
   ball.x = dog.x + 25;
   ball.y = dog.y + 10;
-  gameJournal(`Respawned at Cordova and Cambie. Sidewalk service charge: $${penalty}.`);
-  notify(`Respawned. The sidewalk charged you $${penalty}.`);
+  gameJournal('Respawned at Cordova and Cambie.');
+  notify('Respawned.');
 }
 
 function changeCash(amount) {

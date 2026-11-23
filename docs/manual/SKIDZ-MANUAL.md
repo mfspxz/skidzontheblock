@@ -554,6 +554,24 @@ in GAPS is WO-X03 (no section by design), the two pointers
 (DEPOT-SWAP, U-014), and the live tail of receipts newer
 than the v1.5 census.*
 
+*Consolidation v1.7 (Lane D, Wave 7, 2026-11-23): fresh
+census at commit 81cce9b — 54 committed receipts, every
+one accounted for: the 47 of the v1.5 census, Lane D's two
+Wave 6 consolidation receipts (MANUAL-CENSUS3,
+MANUAL-ROOT3) embodied in these intro notes per the
+standing precedent, and the five receipts the v1.5 tail
+named or that landed beside them — WO-102, WO-103,
+BUNDLE-REFRESH, WO-X07, U-030. The tail is folded in
+here: WO-102's, WO-103's, U-030's and WO-X07's G4 drafts
+are transcribed verbatim as §SYNC, §HAUNTING SERVICE,
+§ZONE UI and §PRESS KIT; BUNDLE-REFRESH drafted no
+section and rides as a marked consolidation addendum
+under §BUNDLE. Three of the four transcriptions carry
+their why and ELI25 inline, as drafted; §ZONE UI's draft
+carries neither marker and stands in draft shape, named
+in GAPS as the next pass's re-cut. Receipts landing after
+this census are named in GAPS as the new tail.*
+
 Contents of Part V:
 
 1. §STATUS (WO-005) [PREVIEW]
@@ -585,9 +603,13 @@ Contents of Part V:
 27. §PERFORMANCE (WO-X05, consolidation draft)
 28. §ADAPTER (GAP-FIXES, consolidation draft)
 29. §GOVERNOR ONLINE (WO-101, consolidation draft)
-30. §BUNDLE (WO-011-bundle, consolidation draft)
+30. §BUNDLE (WO-011-bundle, with the BUNDLE-REFRESH addendum)
 31. §ART PASS (WO-X06, consolidation draft)
-32. GAPS
+32. §SYNC (WO-102)
+33. §HAUNTING SERVICE (WO-103)
+34. §ZONE UI (U-030)
+35. §PRESS KIT (WO-X07)
+36. GAPS
 
 ## §STATUS — how a nobody becomes Block Royalty
 
@@ -1766,6 +1788,49 @@ The box itself is the deliverable; putting it on the store
 shelf (the itch page) is the principal's gate, and the
 receipt says so.
 
+*Addendum (bundle refresh, receipts/BUNDLE-REFRESH-laneA.md,
+Lane A; consolidation draft written by Lane D in v1.7 —
+the receipt drafted no section of its own).*
+
+**How.** The bundle has been refreshed against the current
+tree: a full rebuild, not an overlay copy, so removals
+would land too — there were none. The new dist/ is
+sha256-identical to client/ minus the signature sidecars:
+1,515 content files, 112,964,240 bytes (+60,359 over the
+Wave 5 bundle). The delta is 3 added, 8 changed, 0
+removed. Added: data/hauntings-curated.json (§THE SHIPPED
+HAUNTS — the file this refresh was briefed to carry, so
+the shipped haunt layer now rides in the bundle), and
+js/systems/sync.js and js/systems/haunting.js (§SYNC,
+§HAUNTING SERVICE), which stood uncommitted in the working
+tree at assembly time — the bundle snapshots the working
+tree, the same rule the Wave 5 assembly applied, named in
+the receipt so the provenance is exact. Changed: the art
+pass's ui.js and juice.js, the map.js dwell fix, stain.js
+and credits.js (the curated layer and its wall re-cut),
+and the zone-encounters family (minigames.js, npc.js,
+v1-corners.js). The bundle test grew four curated-hauntings
+checks on top of the fifteen above — the file is in the
+bundle, it parses with its 6 stains flagged and sourced,
+the bundle's own stain.js loads the layer offline (the
+JSON is an ES import, no fetch, so the network gate never
+sees it), and the sampler draws pigeon-park's 3 shipped
+ghosts, flagged — 19/19, two runs, the fetch log still
+exactly three. Still not published: the itch page update
+remains the principal's gate.
+
+**Why.** A bundle is a snapshot, and snapshots go stale
+the day the tree moves. The refresh re-proves the whole
+contract — inventory, offline boot, labelled fallbacks —
+against the tree as it stands, and the delta is computed
+by hash over both trees, not recalled.
+
+**ELI25.** The box got repacked with everything the game
+gained since: the shipped ghosts are in it now. The test
+unplugged the internet again, counted the calls out
+(still three, still blocked, still announced), and opened
+the ghost layer from inside the box to prove it travelled.
+
 ## §ART PASS — one palette, everywhere
 
 *Source: receipts/WO-X06-laneA.md (WO-X06, Lane A).
@@ -1815,6 +1880,89 @@ colour came from, and both painters use it. One colour
 change got taken back the same day because a test guards
 the lettering — the note about why is written in the code.
 
+## §SYNC — the key page settles the books
+
+*Source: receipts/WO-102-laneB.md (WO-102, Lane B).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.7.*
+
+§SYNC. Your notebook has a key page. It is yours, it lives
+on your device, and it is how the block knows your
+receipts are yours when you come back from offline. Play
+offline all week: everything you do queues in order, and
+when you reconnect the block settles its books — the
+governor checks every queued action against the receipts,
+in order, and anything it refuses comes back to you with
+the reason written on it. The server's books are the ones
+other players see. Lose the key page and the block cannot
+know you — your game on this device still plays, but it
+cannot settle as you. Why a key and not a password: a
+password can be guessed or phished off a server that
+holds it; your key never leaves your device, so there is
+nothing on the server worth stealing. ELI25: it's a
+wax-seal stamp you keep in your pocket — the block checks
+the stamp, and nobody can copy a stamp they've never
+held.
+
+## §HAUNTING SERVICE — the block keeps the stain
+
+*Source: receipts/WO-103-laneB.md (WO-103, Lane B).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.7; the receipt titles its draft
+§HAUNTING — it stands here as §HAUNTING SERVICE, §HAUNTING
+above being WO-010's section.*
+
+§HAUNTING. When you die, the block keeps the stain: where
+you fell, what got you, and the last seconds of the life,
+sealed so nobody can retouch them. Other players find it
+in their world and can watch the death play out. Watching
+is remembering — a stain the block has watched does not
+fade; a stain nobody ever looks at washes away when the
+zone fills up, oldest first. Your ghosts drift the same
+way: other players' minutes, looping, untouchable. Why
+sealed replays: a death you can edit is a story, not a
+haunting — the seal is what makes it evidence, and the
+registry checks the seal before it serves the stain to
+anyone. Playing offline? Your dead stay on your device,
+labelled as yours alone, and publish when you reconnect;
+the game never waits on the network. ELI25: it's
+chalk outlines that remember how the body fell — and the
+chalk only washes off the ones nobody stopped to look
+at.
+
+## §ZONE UI — the block tells you where you are
+
+*Source: receipts/U-030-laneC.md (U-030, Lane C).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.7.*
+
+§ZONE UI — Stand somewhere that matters and the block tells
+you where you are. The corner's name goes up under your
+gauges with who's holding it: dealers heavy on the benches,
+outreach present on the Native Block, the law's presence
+climbing with the heat — every faction shown as a symbol, a
+name, and a plain word for how strong they are, never just
+a colour. The readout is the status feed's own record; the
+screen invents nothing. On open street there is no plate —
+the crossing belongs to nobody, and the game says so by
+silence.
+
+## §PRESS KIT — we advertise the game we have
+
+*Source: receipts/WO-X07-laneA.md (WO-X07, Lane A).
+Transcribed verbatim from the receipt's G4 draft in
+consolidation v1.7.*
+
+§PRESS KIT. The game has a press kit and it is not
+published. It says only what the build can prove today:
+the block, the hustle, the buses, the haunting, the
+offline guarantee — and it names, in its own receipt,
+every claim that was cut or softened because the module
+exists but the wiring doesn't yet. Why: a kit that
+claims the spec instead of the build is a lie with good
+graphic design. ELI25: we advertise the game we have,
+and we keep a list of what we refused to advertise.
+
 ## GAPS
 
 Committed receipts whose units drafted no G4 manual section.
@@ -1847,20 +1995,36 @@ above.)
   TRANSIT-LIVE and TRANSIT-DWELL-FIX ride as addenda
   under §TRANSIT. Lane D's own MANUAL-CENSUS2 and
   MANUAL-ROOT2 join the embodied consolidation receipts.
-- **Committed after the v1.5 census** — the v1.5 census
+- **Committed after the v1.5 census** — CLOSED in
+  consolidation v1.7 (Lane D, Wave 7). The v1.5 census
   was taken at commit e68c528: 47 committed receipts, all
-  accounted for. This wave's own MANUAL-CENSUS3 and
-  MANUAL-ROOT3 join the embodied consolidation receipts. Still in flight at
-  this writing, receipts not yet committed: Lane B's
-  WO-102/WO-103 wave (its code is visible in the working
-  tree — backend/src/noter.js, backend/src/haunting.js,
-  client/js/systems/sync.js, client/js/systems/haunting.js,
-  tools/wo102_sync_test.mjs — but no receipt files yet),
-  and Lane A's bundle-refresh + press-kit wave (no
-  receipts committed at census; tools/bundle_test.mjs
-  stands modified in the working tree). Whatever lands
-  after this census is the next pass's fold-in, named
-  here so the tail stays honest.
+  accounted for. MANUAL-CENSUS3 and MANUAL-ROOT3 joined
+  the embodied consolidation receipts. The work this
+  entry named as in flight has landed and is folded in:
+  Lane B's WO-102 and WO-103 (§SYNC, §HAUNTING SERVICE,
+  transcribed verbatim), Lane A's bundle-refresh (the
+  §BUNDLE addendum) and press-kit wave (§PRESS KIT,
+  transcribed verbatim), and Lane C's U-030, which landed
+  in the same window (§ZONE UI, transcribed verbatim).
+- **Committed after the v1.7 census** — the v1.7 census
+  was taken at commit 81cce9b: 54 committed receipts, all
+  accounted for. This wave's own MANUAL-CENSUS4 joins the
+  embodied consolidation receipts; this wave's DEPOT-LIVE
+  receipt (Lane D, Wave 7, Unit 2 — depot settlement
+  parity against the live governor service) lands after
+  the census and is the next pass's fold-in, owed under
+  §THE DEPOT or §SYNC as its receipt directs. Still in
+  flight at this writing, receipts not yet committed:
+  Lane A's Wave 8 (U-019 time-weather synchronization —
+  client/js/systems/day.js stands modified in the working
+  tree — and U-020) and Lane C's U-029b merch zones
+  (client/js/v1-merch.js modified, tools/merch_zones_test.mjs
+  untracked). One shape remainder rides with this tail:
+  §ZONE UI, transcribed verbatim in v1.7, stands in draft
+  shape — its receipt's draft carries no why or ELI25
+  marker — and is the next pass's re-cut, on the v1.3 →
+  v1.6 precedent. Whatever else lands after this census
+  is named here so the tail stays honest.
 - **DEPOT-SWAP** (receipts/DEPOT-SWAP-laneD.md, Lane D) —
   NOT a gap: its receipt states the manual section is
   unaffected and points at the §JOBS depot paragraph
@@ -1900,11 +2064,17 @@ above.)
   duplicate or replace it. What remains in GAPS is not
   structure: WO-X03 (no section by design), the two
   pointers (DEPOT-SWAP, U-014), and the live tail of
-  receipts newer than the latest census.
-- **Uncommitted receipts** — none at v1.5 either: no
+  receipts newer than the latest census. (v1.7 rider: of
+  the four sections transcribed in v1.7, three carry the
+  shape inline as drafted; §ZONE UI does not and is named
+  in the v1.7 tail entry as the next pass's re-cut — the
+  standing exception list is §DIALS by design, §ZONE UI
+  by draft.)
+- **Uncommitted receipts** — none at v1.7 either: no
   receipt files sit uncommitted in the working tree (the
   in-flight waves named above have not written theirs
-  yet). (At v1 this entry named
+  yet; their code and tests stand modified or untracked,
+  which the tail entry records). (At v1 this entry named
   receipts/GAP-FIXES-laneB.md; it has since been committed
   and its section is §ADAPTER above.)
 

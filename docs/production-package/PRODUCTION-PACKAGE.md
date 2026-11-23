@@ -249,15 +249,15 @@ U-095 [PRESENTATION] Minigame UI framework + mobile touch fallback - files: clie
 
 ### WO-20 — Haunting
 
-U-096 [PRESENTATION] Web Audio context + spatial panner pool - files: client/audio.js, client/main.js - deps: U-002 - test: 32 concurrent panners; player at (1000,1000), siren at (1050,1000) → left ear -3dB, right ear +3dB; verified via analyser
+U-096 [PRESENTATION] Web Audio context + spatial panner pool - files: client/js/audio.js, client/main.js - deps: U-002 - test: 32 concurrent panners; player at (1000,1000), siren at (1050,1000) → left ear -3dB, right ear +3dB; verified via analyser
 
-U-097 [PRESENTATION] Dynamic music stems: 4 layers × 3 zones × day/night - files: client/audio.js, client/systems/day.js - deps: U-096 - test: Day in zone 1 (Hastings): stem A+B; night zone 1: stem B+C+D; crossfade 2s on zone boundary; no clipping
+U-097 [PRESENTATION] Dynamic music stems: 4 layers × 3 zones × day/night - files: client/js/audio.js, client/systems/day.js - deps: U-096 - test: Day in zone 1 (Hastings): stem A+B; night zone 1: stem B+C+D; crossfade 2s on zone boundary; no clipping
 
-U-098 [POPULATION] VO bark system: 50+ lines per archetype, respect-gated - files: client/audio.js, client/npc.js, client/systems/trust.js - deps: U-077 - test: Dealer at DEALERS +40 → "my friend" bark; at -40 → "fuck off" bark; each archetype has 8 variants, no repeat <5s
+U-098 [POPULATION] VO bark system: 50+ lines per archetype, respect-gated - files: client/js/audio.js, client/npc.js, client/systems/trust.js - deps: U-077 - test: Dealer at DEALERS +40 → "my friend" bark; at -40 → "fuck off" bark; each archetype has 8 variants, no repeat <5s
 
-U-099 [PRESENTATION] Offline asset bundle + lazy decode - files: client/audio.js, client/assets.js - deps: U-096 - test: Disconnect network → all SFX/music/VO play; first play decodes <200ms; total bundle <15MB; Service Worker caches on install
+U-099 [PRESENTATION] Offline asset bundle + lazy decode - files: client/js/audio.js, client/assets.js - deps: U-096 - test: Disconnect network → all SFX/music/VO play; first play decodes <200ms; total bundle <15MB; Service Worker caches on install
 
-U-100 [RUNTIME] Audio settings + master/per-stem volume persist - files: client/audio.js, client/ui.js, client/player.js - deps: U-096 - test: Set music 0.3, SFX 0.8, VO 1.0 → save → reload → values restored; mute toggle stops all stems instantly
+U-100 [RUNTIME] Audio settings + master/per-stem volume persist - files: client/js/audio.js, client/ui.js, client/player.js - deps: U-096 - test: Set music 0.3, SFX 0.8, VO 1.0 → save → reload → values restored; mute toggle stops all stems instantly
 
 ## Wave 5 — The press
 

@@ -1,0 +1,55 @@
+[package]
+name = "skidz-tools"
+version = "0.1.0"
+edition = "2021"
+
+# Shared cargo workspace for SkidZ dev tooling (Zack's order: ALL dev
+# tooling is Rust). One bin per ported tool, under src/bin/.
+
+[[bin]]
+name = "validate-features"
+path = "src/bin/validate-features.rs"
+
+[[bin]]
+name = "build-corners"
+path = "src/bin/build-corners.rs"
+
+[[bin]]
+name = "nim-package"
+path = "src/bin/nim-package.rs"
+
+[[bin]]
+name = "compile-world"
+path = "src/bin/compile-world.rs"
+
+# estate-demo uses sha2 (already declared below) + std only. It
+# deliberately does NOT use serde_json: serde_json's default Map is
+# key-sorted and its writer cannot reproduce Python json.dumps byte
+# format (", " / ": " separators, ensure_ascii escapes, insertion
+# order in pretty mode). The bin carries a small ordered-JSON module
+# tuned to the Python semantics instead — see
+# PORT-NOTES-estate-demo.md.
+[[bin]]
+name = "estate-demo"
+path = "src/bin/estate-demo.rs"
+
+[[bin]]
+name = "build-dtes-places"
+path = "src/bin/build-dtes-places.rs"
+
+# nim-package only: parses the ai-router's JSON responses. serde_json
+# is present in the local cargo cache (1.0.154), so this resolves
+# offline; validate-features remains std-only.
+# compile-world also uses serde_json (parses the frozen OSM extract)
+# plus sha2 (roof-colour derivation; 0.10.9 + its digest tree are in
+# the local cargo cache, so this resolves offline too).
+# build-dtes-places uses serde_json for PARSING only; its output
+# serializer is hand-rolled to match Python's json.dumps byte-for-byte
+# (see PORT-NOTES-build-dtes-places.md).
+[dependencies]
+serde = "1.0"
+serde_json = "1.0"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 2

@@ -5,11 +5,18 @@ import { DTES_BUILDINGS, DTES_ALLEYS } from './dtes-geometry.js';
 import {
   BUS_DEFAULT_HOUR,
   BUS_ROUTES,
-  createBusSimulation,
-  resetBusSimulation,
-  updateBusSimulation,
+  BUS_TUNING,
   drawBusSimulation,
 } from './minigames-extra.js';
+import {
+  createTransitClient,
+  updateTransit,
+  updateBoarding,
+  beginWait,
+  cancelRide,
+  ridePosition,
+  statusLine,
+} from './transit.js';
 import {
   createSkyTrainSystem,
   resetSkyTrainSystem,
@@ -296,13 +303,12 @@ function rideBus(target) {
     }
   }
   if (!from) return null;
-  if ((from.index === busStops.length - 1 && busDirection > 0) || (from.index === 0 && busDirection < 0)) busDirection *= -1;
-  const to = busStops[from.index + busDirection];
-  if (!to) return null;
-  target.x = to.x;
-  target.y = to.y;
+  // U-010 integration: the instant hop is gone. Waiting at the stop is
+  // the whole interaction now — stepTransit boards a dwelling vehicle,
+  // pins the rider to it, and alights at the next dwelling stop.
+  beginWait(transitClient.boarding, from);
   busTravelCooldown = 2;
-  return { type: 'bus', from: from.name, to: to.name, route: from.route, simulated: true };
+  return { type: 'wait', from: from.name, route: from.route, simulated: transitClient.mode !== 'live' };
 }
 
 const camera = { x: 0, y: 0, width: 960, height: 540 };
@@ -473,15 +479,130 @@ function draw(ctx, view = camera) {
   ctx.restore();
 }
 
-const busSimulation = createBusSimulation({
-  worldWidth: WORLD_WIDTH,
-  worldHeight: WORLD_HEIGHT,
-  roads: {
-    hastings: { x: 0, y: hastings.y, width: WORLD_WIDTH, height: hastings.height, orientation: 'horizontal' },
-    pender: { x: 0, y: pender.y, width: WORLD_WIDTH, height: pender.height, orientation: 'horizontal' },
-    main: { x: mainStreet.x, y: 0, width: mainStreet.width, height: WORLD_HEIGHT, orientation: 'vertical' },
-  },
+// --- U-010 integration (Lane A): transit.js is the vehicle source ---
+// Sim routes run the existing street lanes. The Hastings lane rides the
+// stop side (busStops y) so dwelling vehicles sit exactly at the five
+// stops; Pender and Main keep their lanes for parity with the old deck.
+const HASTINGS_LANE_Y = busStops[0].y;
+const transitClient = createTransitClient({
+  originLat: ORIGIN_LAT,
+  originLon: ORIGIN_LON,
+  pixelsPerMeter: PIXELS_PER_METER,
+  simRoutes: [
+    {
+      id: 'R5',
+      path: [
+        { x: -80, y: HASTINGS_LANE_Y },
+        ...busStops.map((stop) => ({ x: stop.x, y: stop.y, stop: stop.id })),
+        { x: WORLD_WIDTH + 80, y: HASTINGS_LANE_Y },
+      ],
+      speedPxS: 210,
+      headwayS: 45,
+    },
+    {
+      id: '19',
+      path: [
+        { x: -80, y: pender.centerY },
+        { x: WORLD_WIDTH + 80, y: pender.centerY },
+      ],
+      speedPxS: 190,
+      headwayS: 120,
+    },
+    {
+      id: '3',
+      path: [
+        { x: mainStreet.centerX, y: -80 },
+        { x: mainStreet.centerX, y: WORLD_HEIGHT + 80 },
+      ],
+      speedPxS: 180,
+      headwayS: 120,
+    },
+  ],
 });
+
+// Rect view of the transit vehicles, in the exact shape drawBusSimulation
+// has always drawn (records expose x/y/bearing/label; the rect is derived
+// from bearing + the BUS_ROUTES entry). Mutated in place every frame —
+// Map.buses holds this array.
+const busView = { buses: [] };
+let transitVehicles = [];
+let hitCooldown = 0;
+
+function toBusRect(v) {
+  const route = BUS_ROUTES.find((r) => r.id === v.routeId) || BUS_ROUTES.find((r) => r.id === v.label);
+  const length = route?.length || 104;
+  const height = BUS_TUNING.busHeight;
+  const bearing = ((Number.isFinite(v.bearing) ? v.bearing : 90) % 360 + 360) % 360;
+  const vertical = bearing < 45 || bearing >= 315 || (bearing >= 135 && bearing < 225);
+  const width = vertical ? height : length;
+  const rectHeight = vertical ? length : height;
+  return {
+    id: v.id,
+    route: v.label || v.routeId,
+    street: route?.street || 'hastings',
+    direction: vertical
+      ? (bearing < 45 || bearing >= 315 ? 1 : -1)
+      : (bearing < 180 ? 1 : -1),
+    speed: Number.isFinite(v.speed) ? v.speed * PIXELS_PER_METER : 0,
+    color: route?.color || '#8a8f7a',
+    articulated: Boolean(route?.articulated),
+    trolley: Boolean(route?.trolley),
+    night: Boolean(route?.night),
+    axis: vertical ? 'y' : 'x',
+    x: v.x - width / 2,
+    y: v.y - rectHeight / 2,
+    width,
+    height: rectHeight,
+    dwelling: v.dwelling === true,
+    simulated: v.simulated === true,
+  };
+}
+
+function rectsOverlap(a, b) {
+  return a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+}
+
+// One transit step, shared by Map.update and Map.updateBuses: advance
+// the feed/sim, run the boarding model, pin the rider, refresh the rect
+// view, and apply the Frogger hazard the retired bus sim used to own.
+function stepTransit(dt, target) {
+  hitCooldown = Math.max(0, hitCooldown - dt);
+  const { vehicles } = updateTransit(transitClient, dt);
+  transitVehicles = vehicles;
+  const events = updateBoarding(transitClient.boarding, vehicles, busStops, transitClient.cfg);
+  if (transitClient.boarding.phase === 'riding' && target) {
+    const pos = ridePosition(transitClient.boarding, vehicles);
+    if (pos) {
+      target.x = pos.x;
+      target.y = pos.y;
+    }
+  }
+  busView.buses.length = 0;
+  for (const v of vehicles) {
+    if (v.kind === 'bus' && v.x !== null && v.y !== null) busView.buses.push(toBusRect(v));
+  }
+  // Hazard, preserved semantics: a MOVING bus overlapping the player
+  // hits for BUS_TUNING.hitDamage on the old cooldown. Two deliberate
+  // exceptions: dwelling buses never hit (you board them), and a
+  // waiting/rider player is in the transit system, not in traffic.
+  const { phase } = transitClient.boarding;
+  if (target && Number.isFinite(target.x) && Number.isFinite(target.y)
+      && target.stats && hitCooldown === 0 && phase === 'idle') {
+    const bounds = {
+      x: target.x - BUS_TUNING.playerHalfWidth,
+      y: target.y - BUS_TUNING.playerHalfHeight,
+      width: BUS_TUNING.playerHalfWidth * 2,
+      height: BUS_TUNING.playerHalfHeight * 2,
+    };
+    const bus = busView.buses.find((b) => !b.dwelling && rectsOverlap(bounds, b));
+    if (bus) {
+      target.stats.health = Math.max(0, target.stats.health - BUS_TUNING.hitDamage);
+      hitCooldown = BUS_TUNING.hitCooldown;
+      events.push({ type: 'hit', route: bus.route, busId: bus.id, damage: BUS_TUNING.hitDamage });
+    }
+  }
+  return events;
+}
 const skyTrainSystem = createSkyTrainSystem([
   { id: 'stadium-chinatown', name: 'STADIUM–CHINATOWN', shortName: 'STADIUM', x: cambie.centerX, y: WORLD_HEIGHT - 240 },
   { id: 'main-science-world', name: 'MAIN STREET–SCIENCE WORLD', shortName: 'MAIN–SCIENCE', x: mainStreet.centerX, y: WORLD_HEIGHT - 240 },
@@ -506,21 +627,31 @@ const Map = {
   getPlaceAt,
   rideBus,
   busRoutes: BUS_ROUTES,
-  busState: busSimulation,
-  buses: busSimulation.buses,
+  busState: busView,
+  buses: busView.buses,
+  transit: transitClient,
+  transitLabel: () => statusLine(transitClient),
+  transitVehicles: () => transitVehicles,
   skyTrainStations: skyTrainSystem.stations,
   skyTrainState: skyTrainSystem,
   update(dt, target, hour = BUS_DEFAULT_HOUR) {
     updateCamera(dt, target);
     busTravelCooldown = Math.max(0, busTravelCooldown - dt);
-    updateBusSimulation(busSimulation, dt, hour, target);
+    stepTransit(dt, target);
     updateSkyTrain(skyTrainSystem, dt, target);
   },
   updateBuses(dt, hour = BUS_DEFAULT_HOUR, target = null, onHit = null) {
-    return updateBusSimulation(busSimulation, dt, hour, target, onHit);
+    const events = stepTransit(dt, target);
+    if (typeof onHit === 'function') {
+      for (const event of events) if (event.type === 'hit') onHit(event, target);
+    }
+    return events;
   },
   resetBuses() {
-    resetBusSimulation(busSimulation);
+    cancelRide(transitClient.boarding);
+    busView.buses.length = 0;
+    transitVehicles = [];
+    hitCooldown = 0;
   },
   resetSkyTrain() {
     resetSkyTrainSystem(skyTrainSystem);
@@ -532,7 +663,7 @@ const Map = {
     draw(ctx, view);
     ctx.save();
     ctx.translate(-view.x, -view.y);
-    drawBusSimulation(ctx, busSimulation, view); // arg order fixed U-007: callee is (ctx, state, view)
+    drawBusSimulation(ctx, busView, view); // arg order fixed U-007: callee is (ctx, state, view)
     drawSkyTrain(ctx, skyTrainSystem, view);
     ctx.restore();
   },

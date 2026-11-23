@@ -129,6 +129,7 @@ function update(dt) {
   V1.beforeUpdate(dt, game);
   Player.update(dt);
   Map.update?.(dt, Player, game.hour);
+  game.transitLabel = Map.transitLabel(); // U-010: statusLine() verbatim, never hardcoded
   const mv = Input.getMoveVector();
   recorder.record({
     mx: mv.x, my: mv.y, act: Input.isDown('action') ? 1 : 0,
@@ -177,6 +178,18 @@ function draw() {
   Juice.restoreShake(ctx);
   Juice.drawScreen(ctx, canvas.width, canvas.height);
   UI.setHUD(game);
+  // U-010 transit honesty label, drawn under the HUD exactly as
+  // statusLine() worded it — the sim/live truth is never rephrased here.
+  if (game.transitLabel) {
+    ctx.save();
+    ctx.font = 'bold 11px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(10, 12, 14, 0.55)';
+    ctx.fillRect(6, 70, ctx.measureText(game.transitLabel).width + 12, 16);
+    ctx.fillStyle = '#e8e4c8';
+    ctx.fillText(game.transitLabel, 12, 82);
+    ctx.restore();
+  }
   V1.drawOverlay(ctx);
 }
 

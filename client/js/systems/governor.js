@@ -135,6 +135,12 @@ export function createGovernor() {
     let tier = 'T0';
     for (const receipt of lifeChain) {
       if (receipt.type === 'cash-handled') cashHandled += receipt.data.amount;
+      // A spend is a debit against the same life-chain cash
+      // fold (Wave 8): the fold is what the character's
+      // handling history nets to, and it can never go
+      // negative — propose() refuses a spend the fold
+      // cannot cover before it ever becomes a receipt.
+      if (receipt.type === 'spend') cashHandled -= receipt.data.amount;
       if (receipt.type === 'promotion') tier = receipt.data.toTier;
     }
     const burnedFactions = [];
@@ -219,6 +225,29 @@ export function createGovernor() {
         const receipt = append(lifeChain, 'life', 'cash-handled', {
           amount: transition.amount,
           source: transition.source === undefined ? null : String(transition.source),
+        });
+        return { ok: true, receipts: [clone(receipt)], totals: totals() };
+      }
+      case 'spend': {
+        // The debit door (Wave 8, closing the WO-105 trust
+        // gap): cash already handled flows back out against
+        // a NAMED purpose — the press's print cost is the
+        // first consumer ('print'). A spend is not earnings:
+        // rep and tier are untouched, and the life fold can
+        // never go negative — a spend the fold cannot cover
+        // is refused with 'insufficient-cash' and leaves no
+        // receipt, locally or on the server (one semantics).
+        if (!isPositiveInt(transition.amount)) return failure('invalid-amount', 'spend amount must be a positive safe integer.');
+        if (typeof transition.purpose !== 'string' || !transition.purpose) {
+          return failure('invalid-purpose', 'spend purpose must be a non-empty string naming what the cash bought.');
+        }
+        const now = totals();
+        if (transition.amount > now.cashHandled) {
+          return failure('insufficient-cash', `Spend of ${transition.amount} exceeds the folded cash-handled ${now.cashHandled}; the fold never goes negative.`);
+        }
+        const receipt = append(lifeChain, 'life', 'spend', {
+          amount: transition.amount,
+          purpose: transition.purpose,
         });
         return { ok: true, receipts: [clone(receipt)], totals: totals() };
       }

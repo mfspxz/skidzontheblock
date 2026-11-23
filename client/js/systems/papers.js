@@ -14,6 +14,19 @@
 //     dials and records it; the debit is this client's
 //     economy act — publish() hands the charged cost to
 //     the caller's pay() hook exactly once per issue.
+//     WAVE 8: when the client is built with a syncClient
+//     (and no pay hook is passed), the charge stops being
+//     a hook into the caller's honesty and becomes a real
+//     governor 'spend' transition (purpose 'print')
+//     proposed through the sync client — closing the
+//     WO-105 trust gap. The desk pre-flights the local
+//     fold: a publish the governor would refuse for
+//     'insufficient-cash' is refused locally and never
+//     queues. Offline, the spend proposes against the
+//     provisional local fold and queues like any other
+//     transition (spec 6.7); it settles when the queue
+//     drains. An explicit pay hook still wins over the
+//     spend path (the WO-105 call shape is unchanged).
 //   - boxes: openBox(zone) fetches the box row and VERIFIES
 //     every paper before returning it for display (5.1:
 //     issues are signed before any client displays them).
@@ -224,12 +237,13 @@ export function createPapersClient({
   transport,
   storage = defaultStorage(),
   now = Date.now,
+  syncClient = null,
 }) {
   const signer = createNoterSigner(identity);
   const accountId = identity.accountId;
   const streamKey = `${accountId}:papers`;
 
-  const freshState = () => ({ paperCount: 0, pending: [], taken: {} });
+  const freshState = () => ({ paperCount: 0, pending: [], taken: {}, publishedIssues: [] });
   let state = (() => {
     const loaded = loadSlot(storage, PAPERS_STATE_KEY);
     return loaded && loaded.data && typeof loaded.data === 'object'
@@ -271,6 +285,8 @@ export function createPapersClient({
     'paper-publisher-mismatch', 'content-hash-mismatch', 'invalid-noter-envelope',
   ]);
 
+  const issueKeyOf = manifest => `${manifest.masthead}#${manifest.issue_no}`;
+
   // File a paper: validate at the desk, queue it, then try
   // to publish now. The pay hook fires exactly once per
   // issue, only on a fresh publish (an idempotent
@@ -279,6 +295,26 @@ export function createPapersClient({
     const shape = checkManifestLocal(manifest);
     if (!shape.ok) {
       return { ok: false, published: false, code: shape.code, pending: state.pending.length };
+    }
+    // Governor-spend pre-flight (Wave 8): with a sync
+    // client attached and no pay hook, the print charge is
+    // a governor spend — so a publish the local fold cannot
+    // cover is refused AT THE DESK with the governor's own
+    // code and never enters the queue. Two exemptions, both
+    // honest: an explicit pay hook is the caller's economy
+    // (the WO-105 shape), and an issue this desk already
+    // published fresh once will re-publish idempotently —
+    // the registry charges nothing for it, so the desk
+    // demands nothing either.
+    if (syncClient && typeof pay !== 'function'
+      && !state.publishedIssues.includes(issueKeyOf(manifest))) {
+      const quote = printQuote(manifest);
+      if (syncClient.localTotals().cashHandled < quote) {
+        return {
+          ok: false, published: false, code: 'insufficient-cash',
+          printCost: quote, pending: state.pending.length,
+        };
+      }
     }
     const entry = { manifest: clone(manifest), homeZone, queuedAt: now() };
     state.pending.push(entry);
@@ -289,7 +325,7 @@ export function createPapersClient({
       return {
         ok: true, published: true, paper: mine.paper, printCost: mine.printCost,
         effectiveZones: mine.effectiveZones, already: mine.already,
-        pending: state.pending.length,
+        payment: mine.payment, pending: state.pending.length,
       };
     }
     const rejected = flushed.rejected.find(r => r.manifest === entry.manifest);
@@ -352,14 +388,38 @@ export function createPapersClient({
         continue;
       }
       if (Number.isSafeInteger(sent.paperCount)) state.paperCount = sent.paperCount;
-      persist();
-      if (!sent.already && typeof pay === 'function') {
-        pay(sent.printCost, sent.paper);
+      // The charge, exactly once per fresh publish. An
+      // explicit pay hook is the caller's economy act
+      // (WO-105). Otherwise, with a sync client attached,
+      // the charge is a governor 'spend' proposed through
+      // it: applied to the local fold at once and queued
+      // for settlement like any transition (spec 6.7). The
+      // desk's pre-flight makes a refusal here a race, not
+      // an expectation — if it happens anyway, the payment
+      // result carries the governor's code in the open;
+      // the issue stands published and the debit is owed,
+      // never silently dropped.
+      let payment = null;
+      if (!sent.already) {
+        const key = issueKeyOf(entry.manifest);
+        if (!state.publishedIssues.includes(key)) state.publishedIssues.push(key);
+        if (typeof pay === 'function') {
+          pay(sent.printCost, sent.paper);
+          payment = { ok: true, via: 'hook', amount: sent.printCost };
+        } else if (syncClient) {
+          const spend = syncClient.propose({
+            type: 'spend', amount: sent.printCost, purpose: 'print',
+          });
+          payment = spend.ok
+            ? { ok: true, via: 'governor-spend', amount: sent.printCost, queued: !!spend.queued }
+            : { ok: false, via: 'governor-spend', amount: sent.printCost, code: spend.code };
+        }
       }
+      persist();
       results.push({
         manifest: entry.manifest, paper: sent.paper,
         printCost: sent.printCost, effectiveZones: sent.effectiveZones,
-        already: !!sent.already, tier: sent.tier,
+        already: !!sent.already, tier: sent.tier, payment,
       });
     }
     return { ok: true, results, rejected, pending: 0 };
@@ -427,6 +487,7 @@ export function createPapersClient({
       paperCount: state.paperCount,
       pending: state.pending.length,
       taken: Object.keys(state.taken).length,
+      published: state.publishedIssues.length,
       dials: { ...PRESS_DIALS },
     };
   }

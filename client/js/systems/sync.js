@@ -429,7 +429,16 @@ export function createSyncClient({
     };
   }
 
-  return { propose, startLife, register, pullTotals, sync, status, signer };
+  // The LOCAL governor's fold — the provisional truth the
+  // player is playing against right now (spec 6.7). Other
+  // surfaces (the papers desk, Wave 8) read affordability
+  // through here so the check is the governor's own
+  // arithmetic, never a second implementation of it.
+  function localTotals() {
+    return governor.totals();
+  }
+
+  return { propose, startLife, register, pullTotals, sync, status, signer, localTotals };
 }
 
 export default createSyncClient;

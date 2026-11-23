@@ -1611,6 +1611,29 @@ U-002 lands and the tree is worth mirroring.
   - Lane D Wave 15 DISPATCHED: regression manifest
     refresh (the population pair listed; full gate
     re-run and reported) + manual v2.4 fold-in.
+  - PERF5 DONE 2026-11-23 (Lane A) — the play-state
+    perf debt is answered BEFORE integration: a
+    composed play frame (real modules headlessly:
+    map + transit + entities driven + population +
+    live zone plate + weather + survival) measures
+    best 1.241 ms dry / 1.770 ms rain at load ~25 —
+    7–11% of the 16.7 ms budget (coordinator
+    re-run: 0.988 / 0.494 at lower load). There is
+    NO perf obstacle to the integration pass.
+    Exclusions named (input, save writes, sync
+    traffic; Entities.draw has no caller in the
+    shipped client — if integration wires it, its
+    cost adds unmeasured). Commit 6aecb71.
+    Press-kit technical claims refreshed in the
+    same wave (533635a): client code 24,026 lines;
+    the stale "sync in flight" line corrected to
+    deployed; gameplay claims untouched.
+  - Lane A Wave 17 DISPATCHED: bundle refresh v4
+    (the kit tests dist/; the tree has population,
+    store, episodes, and map culling since v3) +
+    the dial-checker flip IF Lane C's credits-door
+    receipt has landed (else skipped, not waited
+    on).
   - Lane A Wave 14 DISPATCHED: failing-first
     acceptance harnesses for the integration pass —
     Entities.update loop behaviour (shipped-state red

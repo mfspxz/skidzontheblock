@@ -62,6 +62,7 @@ import { ZONE_STATUS_DIALS } from './v1-corners.js';
 import { MAP_RENDER_DIALS } from './map.js';
 import { STORE_DIALS } from './systems/store-catalog.js';
 import { EPISODE_DIALS } from './systems/episodes.js';
+import { ZONE_DIALS } from './systems/zone-net.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -195,10 +196,15 @@ export const DIAL_REGISTRIES = {
   // the door's last gap registry in Wave 14 (its module was
   // then Lane B's uncommitted WO-203 work); episodes.js has
   // since committed (cc2b1b1), so the door wires it under
-  // the proposed key. ZONE_DIALS (systems/zone-net.js,
-  // WO-301) is still uncommitted Lane B work — named in
-  // receipts/DOOR2-laneC.md, not wired.
+  // the proposed key.
   episodes: EPISODE_DIALS,
+  // Wave 16 door closure: ZONE_DIALS (systems/zone-net.js,
+  // WO-301) was the door's last missing registry, named in
+  // receipts/DOOR2-laneC.md while the module was uncommitted
+  // Lane B work; zone-net.js has since committed (6d198a7),
+  // so the door wires it under the proposed key and the
+  // door's missing list is EMPTY.
+  zoneNet: ZONE_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   skytrain: SKYTRAIN_TUNING,

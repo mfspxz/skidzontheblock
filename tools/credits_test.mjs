@@ -54,6 +54,7 @@ const { MAP_RENDER_DIALS } = await import('../client/js/map.js');
 const { STORE_DIALS } = await import('../client/js/systems/store-catalog.js');
 const { MERCH_DIALS } = await import('../client/js/v1-merch.js');
 const { EPISODE_DIALS } = await import('../client/js/systems/episodes.js');
+const { ZONE_DIALS } = await import('../client/js/systems/zone-net.js');
 
 let checks = 0;
 function ok(cond, label) {
@@ -103,8 +104,8 @@ console.log('credits alley');
 console.log('dials door');
 {
   ok(Object.keys(DIAL_REGISTRIES).sort().join(',')
-    === 'a11y,barCrowd,books,buff,bus,cognition,config,credits,dawn,day,depot,encounters,episodes,input,jobs,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,press,replay,skytrain,sleep,stain,store,survival,sync,systems,transit,walls,weather,zoneStatus,zoneUi',
-    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes)');
+    === 'a11y,barCrowd,books,buff,bus,cognition,config,credits,dawn,day,depot,encounters,episodes,input,jobs,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,press,replay,skytrain,sleep,stain,store,survival,sync,systems,transit,walls,weather,zoneNet,zoneStatus,zoneUi',
+    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet — the door missing list is empty)');
   // The door holds the registries themselves, not copies — the
   // Wave 14 closure, proven by object identity per registry.
   const gapClosure = {
@@ -121,6 +122,10 @@ console.log('dials door');
   ok(DIAL_REGISTRIES.episodes === EPISODE_DIALS, "door key 'episodes' is the registry itself (Wave 15 follow-through)");
   ok(snapshotDials().episodes && typeof snapshotDials().episodes === 'object',
     'the snapshot seals the episodes registry alongside the rest');
+  ok(DIAL_REGISTRIES.zoneNet === ZONE_DIALS, "door key 'zoneNet' is the registry itself (Wave 16 closure — the door's last missing registry)");
+  ok(snapshotDials().zoneNet && snapshotDials().zoneNet.tickHz === 10
+    && snapshotDials().zoneNet.eventBudgetPerS === 500,
+    'the snapshot seals the zoneNet registry at its shipped values alongside the rest');
   ok(snapshotDials().merch.interactRangePx === 72 && snapshotDials().merch.maxSalesRecords === 120,
     'the snapshot seals the merch core dials at their shipped values');
   const snap = snapshotDials();

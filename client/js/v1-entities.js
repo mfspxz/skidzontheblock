@@ -132,23 +132,57 @@ function updatePopulation() {
 // facing of its own faces the street ('down', +y) — the
 // dealt default witness.js's facingOf would otherwise
 // assume east for.
-const crowdWrappers = new WeakMap();
+// S6a witness-identity fix: the spawner re-deals the cast
+// into NEW objects whenever a dealt position changes —
+// identity routines move every game minute and the sync
+// signature covers positions — while Lane G's witness
+// system keys its perception state by body OBJECT. Keyed
+// by object, attention wiped every re-deal, faster than
+// any act's window: no witness could ever finish seeing
+// anything. The census therefore hands out wrappers keyed
+// by body ID — stable for as long as the body stands,
+// each reading through to the body's current dealt object
+// (positions stay live). A body that leaves the census
+// loses its wrapper, and its witness state with it: it
+// left.
+const stableBodies = new globalThis.Map(); // (Map here is the game's map module)
+function stableBody(ref, source) {
+  if (!ref || ref.id == null) return ref;
+  let entry = stableBodies.get(ref.id);
+  if (!entry) {
+    const holder = { ref, source };
+    const proxy = new Proxy(holder, {
+      get(h, k) {
+        if (k === 'populationSource') return h.source;
+        const v = h.ref[k];
+        if (k === 'type') return v || h.ref.role;
+        if (k === 'zoneId' && h.source === 'bar-crowd' && v === undefined) return null;
+        return v;
+      },
+      set(h, k, v) { h.ref[k] = v; return true; },
+      has(h, k) { return k in h.ref; },
+    });
+    entry = { holder, proxy };
+    stableBodies.set(ref.id, entry);
+  }
+  entry.holder.ref = ref;
+  entry.holder.source = source;
+  return entry.proxy;
+}
+
 function populationBodies() {
-  const crowds = barCrowdBodies.map((body, index) => {
-    let wrapped = crowdWrappers.get(body);
-    if (!wrapped) {
-      wrapped = {
-        ...body,
-        id: body.id || `bar-crowd-${index}`,
-        type: body.type || body.role,
-        zoneId: null,
-        populationSource: 'bar-crowd',
-      };
-      crowdWrappers.set(body, wrapped);
-    }
-    return wrapped;
-  });
-  const all = [...population, ...crowds];
+  const all = [
+    ...population.map((body) => stableBody(body, 'spawner')),
+    ...barCrowdBodies.map((body, index) => stableBody(
+      body?.id ? body : { ...body, id: `bar-crowd-${index}` }, 'bar-crowd')),
+  ];
+  const seen = new Set(all.map((body) => body.id));
+  for (const id of [...stableBodies.keys()]) {
+    if (!seen.has(id)) stableBodies.delete(id);
+  }
+  // Lane G hookup 1: population bodies carry a facing (the
+  // witness cone reads it) — a body the deal left faceless
+  // faces down, the block's reading direction.
   for (const body of all) {
     if (body.facing == null && !Number.isFinite(body.vx)) body.facing = 'down';
   }

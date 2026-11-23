@@ -840,8 +840,21 @@ game.loopServe = loopServe;
 function dealerSeedFor(body) { return `${tonightSeed}:${body.id || body.name}`; }
 game.loopDealerInspect = (body) => dealing.inspectDealerOffer(body, dealerSeedFor(body));
 game.loopDealerCommit = (body, trust) => {
-  const result = dealing.commitDealerBuy(body, dealerSeedFor(body), { trust });
+  // The step-2 press IS the trust decision: the player saw
+  // the check at step 1 and pressed E again instead of
+  // walking (walking away is the walk — distance clears
+  // the pending offer). commitDealerBuy's own default is
+  // the walk, so the seam defaults trust on; only an
+  // explicit false walks.
+  const result = dealing.commitDealerBuy(body, dealerSeedFor(body), { trust: trust !== false });
   if (result.heat) addSuspicion(result.heat.delta);
+  // A public deal is a dealing act (Unit 3: the acts are
+  // fed by unit 1's surfaces) — registered where it
+  // happened, at the dealer's position, where the census
+  // actually stands. (The serve's act registers at the
+  // stall; see the receipt for the stall's witness
+  // geometry.)
+  if (result.ok) registerAct('dealing', body.x, body.y, 2.5);
   return result;
 };
 game.loopVendorBuy = (body, itemId) => {

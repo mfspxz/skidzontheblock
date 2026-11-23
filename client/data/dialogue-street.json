@@ -427,6 +427,12 @@
   "status": "original-fiction-on-modeled-map"
  },
  "title": "Street Dialogue — Main & Hastings",
+ "attribution": {
+  "licence": "ODbL",
+  "note": "U-045: the dialogue box (client/js/ui.js) renders this credit as its footer whenever a conversation is on screen. The words stand on OSM-derived ground — zone ids and street names resolve against the compiled twin (client/data/corners.json, U-001/U-007) — so the attribution travels with the conversation, not just the map.",
+  "source": "OpenStreetMap",
+  "text": "The block is modeled on OpenStreetMap — street names and place data © OpenStreetMap contributors, ODbL · openstreetmap.org/copyright"
+ },
  "trees": {
   "dealer-approach": {
    "nodes": {

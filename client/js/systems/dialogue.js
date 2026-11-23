@@ -30,6 +30,13 @@ export function zoneKindFor(zoneId) {
   return ZONE_KIND_BY_ID.get(zoneId) || null;
 }
 
+// U-045: the bank's attribution record (dialogue-street.json
+// `attribution`), re-exported so the dialogue box (ui.js) has
+// exactly one source for the credit it renders: the words
+// stand on OSM-derived ground, so the OSM/ODbL credit
+// travels with the conversation.
+export const DIALOGUE_ATTRIBUTION = STREET_DIALOGUE.attribution || null;
+
 const LINES = {
   // DIALOGUE: grandma.shout
   'grandma.shout': 'GRANDMA SEES YOU DEALING! Everybody, look!',

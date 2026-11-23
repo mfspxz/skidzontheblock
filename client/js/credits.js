@@ -47,7 +47,7 @@ import { NPC_EXCHANGE_DIALS } from './npc-exchange.js';
 import { ENCOUNTER_DIALS } from './minigames.js';
 import { CONFIG } from './config.js';
 import { BUS_TUNING, SKYTRAIN_TUNING } from './minigames-extra.js';
-import { A11Y_DIALS, ZONE_UI_DIALS } from './ui.js';
+import { A11Y_DIALS, ZONE_UI_DIALS, DIALOGUE_UI_DIALS } from './ui.js';
 import { MERCH_ZONE_DIALS, MERCH_DIALS } from './v1-merch.js';
 import { INPUT_DIALS } from './input.js';
 import { Dials } from './systems/dials.js';
@@ -175,6 +175,7 @@ export const DIAL_REGISTRIES = {
   npcExchange: NPC_EXCHANGE_DIALS,
   encounters: ENCOUNTER_DIALS,
   zoneUi: ZONE_UI_DIALS,
+  dialogueUi: DIALOGUE_UI_DIALS,
   merchZones: MERCH_ZONE_DIALS,
   merch: MERCH_DIALS,
   // The Addendum v2 + v3 door gap, closed (Lane C, Wave 14):

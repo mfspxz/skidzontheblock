@@ -6,6 +6,7 @@ import { Map } from './map.js';
 import { PALETTE } from './juice.js';
 import { zoneAt, deriveStandingStatus } from './v1-corners.js';
 import { FACTION_IDS } from './systems/governor.js';
+import { DIALOGUE_ATTRIBUTION } from './systems/dialogue.js';
 
 const DEFAULT_WIDTH = 960;
 const DEFAULT_HEIGHT = 540;
@@ -132,6 +133,41 @@ export const ZONE_UI_DIALS = {
   rowGapPx: 4,  // dial: gap between the name row and the tag rows
 };
 
+// --- dialogue box (U-045) -----------------------------------------
+// The conversation surface for the U-041 dialogue engine's node
+// views: speaker, the resolved line, the numbered options, and
+// the bank's OSM attribution as a footer credit. Spray-paint
+// aesthetic by the WO-X06 discipline — the panel treatment is
+// drawPanel's graffiti print (hard offset shadows, no blur) and
+// the drips under the top rule are DEALT from the line itself
+// (an FNV-1a hash of speaker + text: same words, same drips, on
+// every machine — decoration, never an outcome, so the chance
+// doctrine is not engaged; there is no Math.random here).
+// Offline is the box's native state: the engine and the bank
+// are local data, so a conversation renders identically with
+// the network gone; the host flags offline and the box LABELS
+// it (RFC-001 C3: fallbacks are named, never silent). All
+// sizes are dials (G3), text flows through the scaled-font
+// discipline, and option rows are canvas hit targets grown to
+// the touch dial by input.js.
+export const DIALOGUE_UI_DIALS = {
+  namePx: 13,        // dial: speaker name font size (pre-scale)
+  textPx: 13,        // dial: line font size (pre-scale)
+  optionPx: 12,      // dial: option row font size (pre-scale)
+  attributionPx: 9,  // dial: OSM credit font size (pre-scale)
+  tagPx: 9,          // dial: offline tag font size (pre-scale)
+  padPx: 12,         // dial: box padding
+  rowGapPx: 6,       // dial: gap between box rows
+  bottomPx: 24,      // dial: box offset from the canvas bottom (the prompt's)
+  maxWidthPx: 640,   // dial: widest box, px (before canvas margins)
+  maxTextLines: 3,   // dial: the line wraps to at most this many rows
+  dripMax: 7,        // dial: max paint drips under the top rule
+  dripLenMaxPx: 14,  // dial: longest drip, px
+};
+
+// DIALOGUE: dialogue.offlineTag
+const OFFLINE_TAG = 'OFFLINE — LOCAL WORDS';
+
 const a11y = { ...A11Y_DIALS };
 
 export function setTextScale(value) {
@@ -238,6 +274,9 @@ let economy = null;
 let trust = null;
 let daySystem = null;
 let zoneFeed = null;
+let dialogueView = null;
+let dialogueOffline = false;
+let dialogueChoiceHandler = null;
 let latestState = {};
 let activeMenu = null;
 let promptText = '';
@@ -636,6 +675,171 @@ function drawPrompt(ctx, width, height) {
   }
 }
 
+// The drip deal (U-045): FNV-1a over the speaker + line, the
+// estate's stable-hash idiom. The drips are a function of the
+// words — dealt, deterministic, identical on every redraw and
+// every machine. Returns [{ at, len }] with `at` a 0..1
+// fraction across the box width.
+function dealDrips(speaker, text, dials = DIALOGUE_UI_DIALS) {
+  let h = 0x811c9dc5;
+  const s = `${speaker || ''}\n${text || ''}`;
+  for (let i = 0; i < s.length; i += 1) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  const count = 1 + (h % Math.max(1, dials.dripMax));
+  const drips = [];
+  let seed = h;
+  for (let i = 0; i < count; i += 1) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    drips.push({
+      at: (seed % 1000) / 1000,
+      len: 4 + (seed % Math.max(1, dials.dripLenMaxPx)),
+    });
+  }
+  return drips;
+}
+
+// Draw the dialogue box for the current node view (U-045).
+// The view is module state set once by the host — it persists
+// across frames until the host advances or clears it, which
+// is what "persists through offline mode" means at this
+// layer: rendering never waits on anything but the view.
+// Returns the box height (0 when no conversation is up).
+function drawDialogueBox(ctx, width, height) {
+  const view = dialogueView;
+  if (!view) {
+    for (let i = 0; i < 4; i += 1) unregisterHitTarget(`dialogue-choice-${i}`);
+    return 0;
+  }
+  const dials = DIALOGUE_UI_DIALS;
+  const pad = dials.padPx;
+  const boxW = Math.min(width - a11y.panelMarginPx * 2, dials.maxWidthPx);
+  const innerW = boxW - pad * 2;
+  const speaker = view.speaker ? String(view.speaker).toUpperCase() : '';
+  const namePx = scaledFontPx(dials.namePx);
+  const textPx = scaledFontPx(dials.textPx);
+  const optionPx = scaledFontPx(dials.optionPx);
+  const attrPx = scaledFontPx(dials.attributionPx);
+  const tagPx = scaledFontPx(dials.tagPx);
+  const { lines } = wrapText(ctx, view.text || '', dials.textPx, false, innerW, dials.maxTextLines);
+  const options = Array.isArray(view.options) ? view.options.slice(0, 4) : [];
+  const attribution = view.attribution || DIALOGUE_ATTRIBUTION;
+  const attrLines = attribution?.text
+    ? wrapText(ctx, attribution.text, dials.attributionPx, false, innerW, 2).lines
+    : [];
+  const offline = dialogueOffline || view.offline === true;
+
+  const nameH = speaker ? namePx : 0;
+  const textH = lines.length * (textPx + 4);
+  // Option rows are REAL touch rows: at least the touch dial
+  // tall, so their hit targets never overlap the next row
+  // (a grown target on a shorter row would swallow its
+  // neighbour's taps — the choice must be the row touched).
+  const optionRowH = Math.max(optionPx + dials.rowGapPx, INPUT_DIALS.touchTargetMinPx);
+  const optionsH = options.length ? options.length * optionRowH + dials.rowGapPx : 0;
+  const attrH = attrLines.length ? attrLines.length * (attrPx + 3) + dials.rowGapPx : 0;
+  const boxH = pad + nameH + (speaker ? dials.rowGapPx : 0) + textH + optionsH + attrH + pad;
+  const x = (width - boxW) / 2;
+  const y = height - dials.bottomPx - boxH;
+
+  // Graffiti print treatment (drawPanel's): hard offset
+  // shadows, no blur — pink dropped low-right, green high-left.
+  ctx.fillStyle = 'rgba(255, 46, 154, 0.30)'; // PALETTE.pink
+  ctx.fillRect(x + 8, y + 9, boxW, boxH);
+  ctx.fillStyle = 'rgba(70, 255, 125, 0.18)'; // PALETTE.green
+  ctx.fillRect(x - 6, y - 5, boxW, boxH);
+  ctx.fillStyle = COLORS.panel;
+  ctx.fillRect(x, y, boxW, boxH);
+  ctx.strokeStyle = COLORS.panelEdge;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x + 1, y + 1, boxW - 2, boxH - 2);
+  // The dealt drips hang off the top rule.
+  ctx.fillStyle = 'rgba(255, 46, 154, 0.55)'; // PALETTE.pink, spray weight
+  for (const drip of dealDrips(speaker, view.text, dials)) {
+    ctx.fillRect(x + 4 + drip.at * (boxW - 8), y + 2, 2, drip.len);
+  }
+  recordBox('dialogue-box', x, y, boxW, boxH);
+
+  let cursorY = y + pad;
+  if (speaker) {
+    ctx.font = font(dials.namePx, true);
+    drawText(ctx, speaker, x + pad, cursorY + namePx, COLORS.cash);
+    recordBox('dialogue-speaker', x + pad, cursorY, estTextWidth(speaker, dials.namePx), namePx);
+    cursorY += nameH + dials.rowGapPx;
+  }
+  if (offline) {
+    ctx.font = font(dials.tagPx, true);
+    const tagW = estTextWidth(OFFLINE_TAG, dials.tagPx);
+    drawText(ctx, OFFLINE_TAG, x + boxW - pad, y + pad + tagPx, COLORS.good, 'right');
+    recordBox('dialogue-offline', x + boxW - pad - tagW, y + pad, tagW, tagPx);
+  }
+  ctx.font = font(dials.textPx);
+  lines.forEach((line, i) => {
+    drawText(ctx, line, x + pad, cursorY + textPx + i * (textPx + 4), COLORS.text);
+  });
+  if (lines.length) {
+    recordBox('dialogue-text', x + pad, cursorY, innerW, textH);
+  }
+  cursorY += textH;
+
+  if (options.length) {
+    cursorY += dials.rowGapPx;
+    options.forEach((option, i) => {
+      const rowY = cursorY + i * optionRowH;
+      // Spray highlight behind the row (the panel shadow's pink).
+      ctx.fillStyle = 'rgba(255, 46, 154, 0.18)';
+      ctx.fillRect(x + pad / 2, rowY, boxW - pad, optionRowH - 2);
+      ctx.font = font(dials.optionPx);
+      const label = `${i + 1}. ${option.label}`;
+      drawText(ctx, label, x + pad, rowY + optionPx, COLORS.text);
+      recordBox(`dialogue-option-${i}`, x + pad / 2, rowY, boxW - pad, optionRowH - 2);
+      // The row is a canvas hit target under the same action
+      // name the number key fires (input.js grows it to the
+      // touch dial) — one choice contract, two surfaces.
+      registerHitTarget({
+        id: `dialogue-choice-${i}`, action: `choice${i + 1}`,
+        x: x + pad / 2, y: rowY, width: boxW - pad, height: optionRowH - 2,
+        bounds: { width, height },
+      });
+    });
+    for (let i = options.length; i < 4; i += 1) unregisterHitTarget(`dialogue-choice-${i}`);
+    cursorY += optionsH - dials.rowGapPx;
+  } else {
+    for (let i = 0; i < 4; i += 1) unregisterHitTarget(`dialogue-choice-${i}`);
+  }
+
+  if (attrLines.length) {
+    cursorY += dials.rowGapPx;
+    ctx.font = font(dials.attributionPx);
+    attrLines.forEach((line, i) => {
+      drawText(ctx, line, x + pad, cursorY + attrPx + i * (attrPx + 3), COLORS.muted);
+    });
+    recordBox('dialogue-attribution', x + pad, cursorY, innerW, attrLines.length * (attrPx + 3));
+  }
+  return boxH;
+}
+
+/** Host surface (U-045): set (or clear, with null) the node
+ * view the dialogue box renders. The view persists until the
+ * host replaces it — advancing a conversation is the host
+ * setting the next view, ending one is clearing it. */
+function setDialogueView(view, options = {}) {
+  dialogueView = view || null;
+  if ('offline' in options) dialogueOffline = options.offline === true;
+  return dialogueView;
+}
+
+function setDialogueOffline(value) {
+  dialogueOffline = value === true;
+  return dialogueOffline;
+}
+
+function setDialogueChoiceHandler(handler) {
+  dialogueChoiceHandler = typeof handler === 'function' ? handler : null;
+  return dialogueChoiceHandler;
+}
+
 // Draw one menu line centred, wrapped to the panel width, and
 // record each line's box. Returns the y just past the text.
 function drawMenuLine(ctx, id, text, cx, y, panelW, px, bold, color) {
@@ -741,6 +945,10 @@ function init(options = {}) {
   // An explicit zoneFeed key (even null) replaces the wired
   // feed; omitting the key leaves it alone.
   if ('zoneFeed' in options) zoneFeed = options.zoneFeed || null;
+  if ('dialogueChoiceHandler' in options) {
+    dialogueChoiceHandler = typeof options.dialogueChoiceHandler === 'function'
+      ? options.dialogueChoiceHandler : null;
+  }
   if (!context) resolveContext();
   return UI;
 }
@@ -754,6 +962,19 @@ function setZoneFeed(feed) {
 /** Update keyboard-driven menu state. Main calls this once per fixed step. */
 function update(dt, state = latestState) {
   latestState = state || latestState;
+  // U-045: a number-key (or option-row tap, same action names)
+  // press while a conversation is up goes to the host's choice
+  // handler with the option's id — the UI routes input, the
+  // host owns the engine.
+  if (dialogueView && dialogueChoiceHandler
+    && Array.isArray(dialogueView.options) && dialogueView.options.length) {
+    for (let i = 0; i < dialogueView.options.length && i < 4; i += 1) {
+      if (input?.isPressed?.(`choice${i + 1}`)) {
+        dialogueChoiceHandler(dialogueView.options[i].id, dialogueView);
+        break;
+      }
+    }
+  }
   if (input?.isPressed?.('journal')) {
     activeMenu = activeMenu === 'journal' ? null : 'journal';
   } else if (activeMenu === 'journal' && input?.isPressed?.('interact')) {
@@ -776,6 +997,7 @@ function draw(ctx, state = latestState) {
   const plateHeight = drawZonePlate(ctx, latestState, width, hudHeight);
   drawMinimap(ctx, latestState, width, hudHeight + plateHeight);
   drawPrompt(ctx, width, height);
+  drawDialogueBox(ctx, width, height);
   drawMenu(ctx, latestState, width, height);
   ctx.restore();
 }
@@ -821,4 +1043,12 @@ export const UI = {
   getZoneFeed: () => zoneFeed,
   getZoneStatus: (state = latestState) => zoneStatusFrom(state),
   getZoneDials: () => ({ ...ZONE_UI_DIALS }),
+  // U-045 dialogue box surface.
+  setDialogueView,
+  getDialogueView: () => dialogueView,
+  setDialogueOffline,
+  getDialogueOffline: () => dialogueOffline,
+  setDialogueChoiceHandler,
+  getDialogueDials: () => ({ ...DIALOGUE_UI_DIALS }),
+  getDialogueAttribution: () => DIALOGUE_ATTRIBUTION,
 };

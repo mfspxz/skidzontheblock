@@ -37,10 +37,22 @@ const ACTION_KEYS = {
   Escape: 'pause',
   KeyG: 'spray',
   KeyC: 'color',
-  Enter: 'finish'
+  Enter: 'finish',
+  // U-045: dialogue option keys — the number row (and the
+  // numpad) pick the dialogue box's numbered options. The
+  // box's canvas rows register hit targets under the same
+  // action names, so a tap and a key are one contract.
+  Digit1: 'choice1',
+  Digit2: 'choice2',
+  Digit3: 'choice3',
+  Digit4: 'choice4',
+  Numpad1: 'choice1',
+  Numpad2: 'choice2',
+  Numpad3: 'choice3',
+  Numpad4: 'choice4'
 };
 
-const ACTION_NAMES = ['interact', 'action', 'journal', 'mute', 'sprint', 'pause', 'spray', 'color', 'finish'];
+const ACTION_NAMES = ['interact', 'action', 'journal', 'mute', 'sprint', 'pause', 'spray', 'color', 'finish', 'choice1', 'choice2', 'choice3', 'choice4'];
 
 // Accessibility dials (WO-X04; G3 — config, not buried constants).
 // touchTargetMinPx is the single touch-target dial for the whole

@@ -400,6 +400,20 @@ function stepIntegration(dt) {
     settleNight(`jam:day-${game.day - 1}`);
   }
   prevJamHour = game.hour;
+
+  // F2 (playtest gate T2): the HUD's standing numbers ARE
+  // the governor's fold. GLOBAL REP reads game.globalRep;
+  // the status line drawn in draw() reads game.status —
+  // statusOf(governor), folded from receipts at this step.
+  const totals = governor.totals();
+  game.globalRep = totals.rep;
+  game.status = statusOf(governor);
+
+  // U-027: the zone feed is fed the player's position per
+  // step; the census is Stream 2's spawner bodies when they
+  // land on game.npcBodies, else an empty census (the feed's
+  // meters + standing-affinity derivation still runs).
+  zoneFeed.update(Player.x, Player.y, Array.isArray(game.npcBodies) ? game.npcBodies : []);
 }
 
 function refreshStainVisuals() {
@@ -544,6 +558,23 @@ function draw() {
     ctx.fillRect(6, 70, ctx.measureText(game.transitLabel).width + 12, 16);
     ctx.fillStyle = '#e8e4c8';
     ctx.fillText(game.transitLabel, 12, 82);
+    ctx.restore();
+  }
+  // F2 status line: the player's standing, folded from
+  // governor receipts (statusOf) — the surface T2's gate
+  // compares against the chains. Drawn under the transit
+  // label in the same style; HANDLED is the life fold in
+  // cents, PURSE is the character's cash on hand in cents.
+  if (game.status) {
+    const s = game.status;
+    const line = `${s.tier} · REP ${s.rep} · HANDLED ${s.cashHandled}¢ · PURSE ${character.cash}¢`;
+    ctx.save();
+    ctx.font = 'bold 11px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(10, 12, 14, 0.55)';
+    ctx.fillRect(6, 90, ctx.measureText(line).width + 12, 16);
+    ctx.fillStyle = '#e8e4c8';
+    ctx.fillText(line, 12, 102);
     ctx.restore();
   }
   V1.drawOverlay(ctx);

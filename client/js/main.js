@@ -613,6 +613,9 @@ function handleDeath() {
     // reaches the stain.
     hauntPointer = {
       stainId: stain.id,
+      x: stain.x,
+      y: stain.y,
+      drawnFrames: 0,
       text: `You died. Your stain waits at (${Math.round(stain.x)}, ${Math.round(stain.y)}) — go and meet yourself.`,
       untilMs: Date.now() + HAUNT_POINTER_SECONDS * 1000,
     };
@@ -677,8 +680,6 @@ function update(dt) {
     if (dist < 28 && !visual.touched) {
       stainStore.touch(visual.stain.id);
       visual.touched = true;
-      // Arrived: the haunt pointer has done its work.
-      if (hauntPointer && hauntPointer.stainId === visual.stain.id) hauntPointer = null;
     } else if (dist > 44) {
       visual.touched = false;
     }
@@ -751,7 +752,16 @@ function draw() {
   // it is seen. Expiry is checked here, where the record
   // is consumed.
   if (hauntPointer) {
-    if (Date.now() > hauntPointer.untilMs) {
+    // Arrival clears the pointer — but only once it has
+    // been DRAWN at least once. The check lives here, not
+    // in update()'s touch: a player who dies where they
+    // stand respawns within touch range of their own
+    // stain, and an update-side clear fired in the death
+    // step itself, before the first frame could show the
+    // pointer (the acceptance probe's geometry exactly).
+    const arrived = hauntPointer.drawnFrames >= 1
+      && Math.hypot(Player.x - hauntPointer.x, Player.y - hauntPointer.y) < 28;
+    if (Date.now() > hauntPointer.untilMs || arrived) {
       hauntPointer = null;
     } else {
       ctx.save();
@@ -763,6 +773,7 @@ function draw() {
       ctx.fillStyle = '#ff9a8a';
       ctx.fillText(hauntPointer.text, canvas.width / 2, 130);
       ctx.restore();
+      hauntPointer.drawnFrames += 1;
     }
   }
   V1.drawOverlay(ctx);

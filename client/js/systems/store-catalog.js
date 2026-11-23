@@ -18,6 +18,16 @@
 // folded — never a mutable owned-flag. Refunds revoke an
 // entry; the earned world (governor chains) is a different
 // ledger entirely and is never touched here (spec 7.4).
+//
+// WO-303 adds the third action: 'gift-out'. A gift is a
+// ledger operation across two chains (gift first; trade
+// windows are deferred to the O3 review): the giver's
+// chain records gift-out for the ref they held, the
+// receiver's chain records a grant with source 'gift'
+// under a derived ref naming the giver (giftRefFor).
+// The fold treats gift-out exactly like revoke — the
+// item leaves the giver — and verifyGift re-proves the
+// whole transfer from the two public chains alone.
 
 function sealFor(text) {
   let h1 = 0xdeadbeef;
@@ -211,7 +221,7 @@ export function foldEntitlements(entries) {
     let slot = bySku.get(entry.skuId);
     if (!slot) { slot = { skuId: entry.skuId, refs: new Map() }; bySku.set(entry.skuId, slot); }
     if (entry.action === 'grant') slot.refs.set(entry.ref, true);
-    else if (entry.action === 'revoke') slot.refs.delete(entry.ref);
+    else if (entry.action === 'revoke' || entry.action === 'gift-out') slot.refs.delete(entry.ref);
   }
   const owned = [];
   for (const sku of STORE_SKUS) {
@@ -224,6 +234,63 @@ export function foldEntitlements(entries) {
     });
   }
   return owned;
+}
+
+// WO-303: the gift ref. When a giver gives the ref they
+// hold, the receiver's grant is recorded under a ref that
+// NAMES the transfer: gift:<giverAccountId>:<ref>. The
+// receiver can gift it onward under that ref, and the
+// next receiver's ref nests the whole path — the chain
+// of custody is readable from the refs alone.
+export function giftRefFor(giverAccountId, ref) {
+  return `gift:${giverAccountId}:${ref}`;
+}
+
+// WO-303: the third-party gift proof. Given the giver's
+// and the receiver's entitlement entries (the public
+// /v1/store/entitlements reads) and the claimed transfer
+// { giver, skuId, ref }, re-derive the whole event:
+//   - both chains verify seal-for-seal;
+//   - the giver HELD (skuId, ref): a grant for it, still
+//     active when the gift-out landed (no revoke or
+//     earlier gift-out of that ref in between);
+//   - the gift-out exists on the giver's chain with
+//     source 'gift';
+//   - the receiver's chain holds the matching grant:
+//     source 'gift', ref giftRefFor(giver, ref).
+// ownedNow reports whether the receiver's fold still
+// holds the item under the gift ref (they may have
+// revoked or gifted it on since — the transfer is
+// history either way, and history is what verifies).
+export function verifyGift(giverEntries, receiverEntries, { giver, skuId, ref }) {
+  const giverChain = verifyEntitlementChain(giverEntries || []);
+  if (!giverChain.ok) return { ok: false, code: 'giver-chain-broken', detail: giverChain.code };
+  const receiverChain = verifyEntitlementChain(receiverEntries || []);
+  if (!receiverChain.ok) return { ok: false, code: 'receiver-chain-broken', detail: receiverChain.code };
+  const giftRef = giftRefFor(giver, ref);
+  // Replay the giver's chain for this (sku, ref): track
+  // whether the ref was held when the gift-out landed.
+  let held = false;
+  let giftOut = null;
+  for (const entry of giverEntries) {
+    if (entry.skuId !== skuId || entry.ref !== ref) continue;
+    if (entry.action === 'grant') held = true;
+    else if (entry.action === 'revoke') held = false;
+    else if (entry.action === 'gift-out') {
+      if (!held) return { ok: false, code: 'gift-not-held', giftRef };
+      if (entry.source !== 'gift') return { ok: false, code: 'gift-out-source-mismatch', giftRef };
+      giftOut = entry;
+      held = false;
+    }
+  }
+  if (!giftOut) return { ok: false, code: 'gift-out-missing', giftRef };
+  const receiverGrant = (receiverEntries || []).find(e => e.action === 'grant'
+    && e.skuId === skuId && e.ref === giftRef && e.source === 'gift');
+  if (!receiverGrant) return { ok: false, code: 'gift-grant-missing', giftRef };
+  const owned = foldEntitlements(receiverEntries);
+  const row = owned.find(o => o.skuId === skuId);
+  const ownedNow = !!(row && row.refs.includes(giftRef));
+  return { ok: true, giftRef, giftOut, receiverGrant, ownedNow };
 }
 
 // Slot bonuses from the owned view, capped by dial — the

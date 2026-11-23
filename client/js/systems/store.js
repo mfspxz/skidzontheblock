@@ -46,11 +46,13 @@ import {
   STORE_DIALS, STORE_SKUS, skuById, auditCatalog,
   verifyEntitlementChain, foldEntitlements, slotBonuses,
   lockerCapacity, inventoryCapacity,
+  giftRefFor, verifyGift,
 } from './store-catalog.js';
 
 export {
   STORE_DIALS, STORE_SKUS, skuById, auditCatalog,
   slotBonuses, lockerCapacity, inventoryCapacity,
+  giftRefFor, verifyGift,
 };
 
 const STORE_STATE_KEY = 'skidz.store-state.v1';
@@ -59,6 +61,7 @@ const ROUTES = {
   'store-grant': '/v1/store/grant',
   'store-revoke': '/v1/store/revoke',
   'store-purchase': '/v1/store/purchase',
+  'store-gift': '/v1/store/gift',
 };
 
 function clone(value) {
@@ -331,6 +334,22 @@ export function createStoreClient({
     };
   }
 
+  // WO-303: gift an owned entitlement to another player.
+  // A signed act on the GIVER's store stream; the server
+  // writes the gift-out here and the gift grant on the
+  // receiver's chain in one request. The response's
+  // `owned` is the RECEIVER's fold (the gift's landing);
+  // `giverOwned` is your own fold after the gift-out.
+  async function gift({ skuId, ref, to }) {
+    const res = await send('store-gift', { skuId, ref, to });
+    if (!res.ok) return { ok: false, code: res.code, status: res.status };
+    return {
+      ok: true, already: !!res.body.already, giftRef: res.body.giftRef,
+      entry: res.body.entry, receiverEntry: res.body.receiverEntry,
+      owned: res.body.owned, bonuses: res.body.bonuses, giverOwned: res.body.giverOwned,
+    };
+  }
+
   function status() {
     return {
       accountId,
@@ -342,7 +361,7 @@ export function createStoreClient({
     };
   }
 
-  return { catalog, entitlements, purchase, grant, revoke, resyncCount, status };
+  return { catalog, entitlements, purchase, grant, revoke, gift, resyncCount, status };
 }
 
 export default createStoreClient;

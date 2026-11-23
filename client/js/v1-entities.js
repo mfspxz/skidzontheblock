@@ -716,7 +716,11 @@ function updateTraffic(dt, state) {
       if (overlap) {
         vehicle.cooldown = CAR_TUNING.hitCooldownS;
         context.damage(CAR_TUNING.hitDamage, `${vehicleName(vehicle.type)} ran you over. Health -${CAR_TUNING.hitDamage}.`, 'traffic');
-      } else if (distance(vehicle, Player) < 22) {
+      } else if (distance(vehicle, Player) < 22 && Math.abs(cross) > vehicle.widthPx / 2 + CAR_TUNING.playerHalfHeight) {
+        // A graze is a pass BESIDE the body. Head-on, the clip's
+        // centre-distance reach fires a frame before the rects
+        // meet and its cooldown would eat the run-over — so a
+        // vehicle on a collision line never clips, it connects.
         vehicle.cooldown = CAR_TUNING.hitCooldownS;
         context.damage(CAR_TUNING.clipDamage, `${vehicleName(vehicle.type)} clipped your personal space. Health -${CAR_TUNING.clipDamage}.`, 'traffic');
       }
@@ -738,7 +742,15 @@ function updateCybertruck(vehicle, dt, state, speedScale) {
     moveToward(vehicle, target, 170 * speedScale, dt);
     if (distance(vehicle, target) < 20 && vehicle.cooldown <= 0) {
       vehicle.cooldown = 4;
-      context.damage(12, 'Reckless Cybertruck swerve. Health -12. Its driver calls it innovation.', 'traffic');
+      // The swerve connects with whoever it aimed at — the
+      // damage bills only when that body is the player's.
+      // (Defect found by the spawn & traffic proofs, 2026-11-23:
+      // the truck swerved at pedestrians anywhere on the block
+      // and the player paid the 12 from across the map — the
+      // phantom hits the sessions measured at spawn.)
+      if (target === Player) {
+        context.damage(12, 'Reckless Cybertruck swerve. Health -12. Its driver calls it innovation.', 'traffic');
+      }
     }
     if (vehicle.timer <= 0) vehicle.state = 'cruise';
     return;

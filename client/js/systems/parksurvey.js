@@ -1,6 +1,6 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
 // illustrations), orders 041 + 042 + 043 + 044 + 045 + 046 +
-// 047: SURVEYED BOUNDS for the park register's gaps.
+// 047 + 048: SURVEYED BOUNDS for the park register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
 // export PARKS) carries real property-line bounds for its 11
@@ -100,12 +100,36 @@
 //       TOUCHES the shore and 31 coastline points (way
 //       591277597) fall inside the polygon. All recorded
 //       in the data file as measured, not adjudicated.
+//   048 Alexandra Park — OpenStreetMap way 117240645
+//       (leisure=park), cross-checked against the City
+//       parks dataset (parkid 199: 1755 Beach Ave,
+//       0.55 ha). Sixth of the thirteen census parks; no
+//       gap patch and no washroom; its entry address is
+//       the City record's, corroborated by the way's own
+//       addr tags (as 043/046's were). 047's bbox sweep
+//       had sighted this way; 048 re-probed from the
+//       census name and the name query returned it — the
+//       sighting confirmed, not taken on trust. Its City
+//       googlemapdest point falls INSIDE the surveyed
+//       polygon, as 044/045/046's did. Its area sources
+//       AGREE in magnitude (7,244 m² vs 5,500 m², ratio
+//       1.32, as 047 agreed). Its washrooms flag is "N"
+//       and every source agrees the dealt layer is empty
+//       — no dealt washroom, and no City washroom site
+//       either (047's third half is absent). And it
+//       carries a shore relation of the opposite sign to
+//       047's: against the estate's true coastline its
+//       boundary does NOT touch — no coastline point
+//       falls inside and the nearest approach is 79.7 m,
+//       the parcel standing across Beach Ave from the
+//       water.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
 // build_park_survey_042.mjs, build_park_survey_043.mjs,
 // build_park_survey_044.mjs, build_park_survey_045.mjs,
-// build_park_survey_046.mjs and build_park_survey_047.mjs).
+// build_park_survey_046.mjs, build_park_survey_047.mjs and
+// build_park_survey_048.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -140,13 +164,18 @@
 // inside the polygon unmatched (checks.washroomFlag) — and
 // it carries the survey's first SHORE relation: boundary
 // touching the true coastline, 31 coastline points inside
+// (checks.shoreRelation). Alexandra Park's areas agree
+// (7,244 m² vs 5,500 m², ratio 1.32); its washrooms flag
+// "N" agrees with its empty dealt layer on every source;
+// and its shore relation is the clearance, not the touch:
+// no coastline point inside, nearest approach 79.7 m
 // (checks.shoreRelation).
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
 // (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md +
 // RFC004-044.md + RFC004-045.md + RFC004-046.md +
-// RFC004-047.md, "Owed to integration").
+// RFC004-047.md + RFC004-048.md, "Owed to integration").
 // Nothing here edits
 // parks.js, and unknown ids read null, never a forked guess.
 

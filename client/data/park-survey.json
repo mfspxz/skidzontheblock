@@ -1,6 +1,6 @@
 {
   "format": "skidz-park-survey/1",
-  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square), receipts/RFC004-047.md (sunset-beach).",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square), receipts/RFC004-047.md (sunset-beach), receipts/RFC004-048.md (alexandra-park).",
   "frame": {
     "originLat": 49.32,
     "originLon": -123.17,
@@ -1661,6 +1661,177 @@
           "retrieved": "2026-11-24"
         },
         "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: \"Sunset Beach\" among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. The census name is the BEACH's name: OSM way 86340766 (natural=beach, surface sand, wikidata Q22445781) carries \"Sunset Beach\"; the park itself is \"Sunset Beach Park\" in both sources — OSM way 37063035, the only leisure=park element bearing the Sunset name in frame (probe sunset-beach-probe2a.json), and City parks record parkid 207. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (1204 Beach Avenue — the way carries no addr tags), as with 044/045."
+      }
+    },
+    {
+      "id": "alexandra-park",
+      "name": "Alexandra Park",
+      "address": "1755 Beach Ave, Vancouver, BC",
+      "registerEntry": {
+        "id": "alexandra-park",
+        "name": "Alexandra Park",
+        "lonW": -123.1427214,
+        "lonE": -123.1414321,
+        "latS": 49.2847227,
+        "latN": 49.2861397,
+        "note": "The West End park on Beach Ave at Bidwell, across the street from English Bay — lawn and big trees above the seawall."
+      },
+      "polygon": [
+        [
+          -123.1414321,
+          49.2855579
+        ],
+        [
+          -123.1414327,
+          49.285544
+        ],
+        [
+          -123.1414382,
+          49.2855302
+        ],
+        [
+          -123.1414452,
+          49.28552
+        ],
+        [
+          -123.1414572,
+          49.2855075
+        ],
+        [
+          -123.1426131,
+          49.2847422
+        ],
+        [
+          -123.1426608,
+          49.2847259
+        ],
+        [
+          -123.1426785,
+          49.2847227
+        ],
+        [
+          -123.1426933,
+          49.2847235
+        ],
+        [
+          -123.1427088,
+          49.2847285
+        ],
+        [
+          -123.142719,
+          49.2847366
+        ],
+        [
+          -123.1427214,
+          49.2847472
+        ],
+        [
+          -123.1427132,
+          49.284848
+        ],
+        [
+          -123.1424525,
+          49.2860908
+        ],
+        [
+          -123.1424451,
+          49.2861093
+        ],
+        [
+          -123.1424274,
+          49.2861238
+        ],
+        [
+          -123.1424159,
+          49.2861292
+        ],
+        [
+          -123.1423936,
+          49.2861362
+        ],
+        [
+          -123.1423711,
+          49.2861397
+        ],
+        [
+          -123.1423514,
+          49.2861397
+        ],
+        [
+          -123.1423341,
+          49.2861362
+        ],
+        [
+          -123.142315,
+          49.2861303
+        ],
+        [
+          -123.1422966,
+          49.2861199
+        ],
+        [
+          -123.1414407,
+          49.2855699
+        ],
+        [
+          -123.1414321,
+          49.2855579
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 7244,
+        "cityHectare": 0.55,
+        "cityM2": 5500
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 0,
+          "coastlineWayIdsInside": [],
+          "minBoundaryDistanceM": 79.7,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), the surveyed boundary does NOT touch the coastline — NO coastline point falls inside the park polygon and the boundary's nearest approach to the coastline is 79.7 m: the parcel stands across Beach Avenue from the English Bay water. 047's boundary TOUCHED the shore (0 m) and held 31 coastline points inside; this park does neither, and the record carries the clearance as measured rather than leaving the shore question unasked for a Beach Ave park. No ground-at-the-waterline decision is owed on this entry; the survey ships the boundary as OSM maps it and the relation as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 117240645,
+          "tags": {
+            "addr:city": "Vancouver",
+            "addr:housenumber": "1755",
+            "addr:street": "Beach Avenue",
+            "leisure": "park",
+            "name": "Alexandra Park",
+            "website": "https://covapp.vancouver.ca/ParkFinder/parkdetail.aspx?inparkid=199"
+          },
+          "vertices": 25,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T14:39:54Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 199,
+          "name": "Alexandra Park",
+          "official": 1,
+          "hectare": 0.55,
+          "streetnumber": "1755",
+          "streetname": "Beach Avenue",
+          "ewstreet": "Beach Avenue",
+          "nsstreet": "Bidwell Street",
+          "neighbourhoodname": "West End",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.14223,
+            "lat": 49.28546
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, recomputed in the test) — recorded as the inside it is, as with 044/045/046; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Alexandra Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. 047's second probe sighted a leisure=park way named \"Alexandra Park\" in its Sunset Beach bbox sweep (way 117240645, 25 points); this order re-probed from the census name as every order here has (probe alexandra-park-probe.json) and the name query returned exactly that way — the sighting confirmed as the park itself, not taken on the earlier lane's say-so. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's, corroborated by the OSM way's own addr tags (1755 Beach Avenue), as with 043/046."
       }
     }
   ]

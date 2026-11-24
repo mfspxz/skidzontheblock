@@ -1,0 +1,198 @@
+{
+  "format": "skidz-park-survey/1",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; this order: receipts/RFC004-041.md.",
+  "frame": {
+    "originLat": 49.32,
+    "originLon": -123.17,
+    "pixelsPerMeter": 32
+  },
+  "entries": [
+    {
+      "id": "harbour-green",
+      "name": "Harbour Green Park",
+      "address": "1199 W Cordova St, Vancouver, BC",
+      "registerEntry": {
+        "id": "harbour-green",
+        "name": "Harbour Green Park",
+        "lonW": -123.1238371,
+        "lonE": -123.1187192,
+        "latS": 49.2891511,
+        "latN": 49.291232,
+        "note": "Coal Harbour's waterfront park at the foot of Bute — grand staircase, splash pad, seawall lawn."
+      },
+      "polygon": [
+        [
+          -123.1233764,
+          49.29119
+        ],
+        [
+          -123.1237303,
+          49.290954
+        ],
+        [
+          -123.1238371,
+          49.2908804
+        ],
+        [
+          -123.1232575,
+          49.290526
+        ],
+        [
+          -123.1227621,
+          49.2902677
+        ],
+        [
+          -123.1218216,
+          49.2898162
+        ],
+        [
+          -123.1222428,
+          49.2893525
+        ],
+        [
+          -123.1222158,
+          49.2893444
+        ],
+        [
+          -123.1219771,
+          49.2892682
+        ],
+        [
+          -123.1216128,
+          49.2891511
+        ],
+        [
+          -123.1212524,
+          49.2896252
+        ],
+        [
+          -123.1212123,
+          49.2896886
+        ],
+        [
+          -123.1203816,
+          49.2894486
+        ],
+        [
+          -123.1197406,
+          49.2893225
+        ],
+        [
+          -123.1191564,
+          49.2892735
+        ],
+        [
+          -123.1187192,
+          49.2892945
+        ],
+        [
+          -123.1188661,
+          49.2893812
+        ],
+        [
+          -123.1194614,
+          49.2896938
+        ],
+        [
+          -123.1196676,
+          49.2897894
+        ],
+        [
+          -123.1198388,
+          49.289814
+        ],
+        [
+          -123.1199533,
+          49.289836
+        ],
+        [
+          -123.1204493,
+          49.2899619
+        ],
+        [
+          -123.120958,
+          49.2901083
+        ],
+        [
+          -123.1213416,
+          49.290245
+        ],
+        [
+          -123.1218726,
+          49.2904761
+        ],
+        [
+          -123.1223707,
+          49.2907281
+        ],
+        [
+          -123.1226577,
+          49.2908954
+        ],
+        [
+          -123.1231343,
+          49.2912045
+        ],
+        [
+          -123.1232067,
+          49.291232
+        ],
+        [
+          -123.1232722,
+          49.2912318
+        ],
+        [
+          -123.1233764,
+          49.29119
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 23545,
+        "cityHectare": 3.1,
+        "cityM2": 31000
+      },
+      "checks": {
+        "gapPointInsidePolygon": true,
+        "washroomAnchorInsidePolygon": true
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37057434,
+          "tags": {
+            "leisure": "park",
+            "name": "Harbour Green Park",
+            "wikidata": "Q22596778"
+          },
+          "vertices": 31,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T11:44:35Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 21,
+          "name": "Harbour Green Park",
+          "official": 1,
+          "hectare": 3.1,
+          "streetnumber": "1199",
+          "streetname": "W Cordova Street",
+          "ewstreet": "W Cordova Street",
+          "nsstreet": "Bute Street",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "Y",
+          "googlemapdest": {
+            "lon": -123.121924,
+            "lat": 49.290263
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "gapPatch": "client/data/parks-gap.json (receipts/PARKS-GAP.md) — the UNKNOWN this survey closes; register note adapted from its park note."
+      }
+    }
+  ]
+}

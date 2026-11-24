@@ -111,7 +111,7 @@
     "condition": "A boarded northbound SeaBus ride from Waterfront Station completing its crossing at Lonsdale Quay. No other condition in this module kills: not standing on either apron, not a sailing passing unboarded, not a southbound plan (refused \u2014 there is no living boarding at Lonsdale), not a missed last sailing.",
     "message": "the people of north van paid them to feed you to the crabs.",
     "provenance": "WO-7 verbatim. Carried as data in waterfront.js (WO7_DEATH_MESSAGE); this copy is the data record \u2014 tools/lonsdale_test.mjs proves the two byte-identical. The module returns waterfront.js's constant, never this copy.",
-    "vocabularyNote": "stain.js DEATH_CAUSES is a closed vocabulary and does not carry 'crabs'; adding it (one line, next to WO-5's 'shipped'/'crushed') is the wiring lane's call \u2014 this lane is new-files-only and does not touch stain.js."
+    "vocabularyNote": "stain.js DEATH_CAUSES is a closed vocabulary; the wiring lane has added 'crabs' to it (one line, next to WO-5's 'shipped'/'crushed'), so this cause now lands in the stain under its own name (receipts/INTEGRATION-DEATH-CAUSES.md)."
   },
   "landing": {
     "anchoredTo": "Lonsdale Quay apron (GTFS stop 99958), resolved at runtime from waterfront.js LONSDALE_TERMINAL.apron",

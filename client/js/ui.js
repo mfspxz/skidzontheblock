@@ -218,7 +218,7 @@ const WIN_TITLE = 'THE BLOCK IS YOURS';
 const RESPAWN_LINE = 'Press ACTION — the block gives you another body. It keeps the rest.';
 // What took you, per cause (Lane C owns the cause vocabulary
 // in stain.js — closed set: bus, cold, starved, exhaustion,
-// dug, rival, od, traffic, puddle, shipped, crushed, dead.
+// dug, rival, od, traffic, puddle, shipped, crushed, crabs, dead.
 // The epitaphs live
 // here, where the screen does; an unmapped cause falls back
 // to the standing line, never to silence).
@@ -234,6 +234,7 @@ const DEATH_CAUSE_LINES = {
   puddle: 'Face down in two inches of Main Street.',
   shipped: 'Shipped off in a drug box. The manifest just said CONTENTS: ONE (1) GUY.',
   crushed: 'The night crane stacked a pile on your spot. It was very efficient.',
+  crabs: 'the people of north van paid them to feed you to the crabs.',
   dead: 'The block took you. It does not say why.',
 };
 

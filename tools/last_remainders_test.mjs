@@ -383,7 +383,16 @@ for (let attempt = 0; attempt < 8 && !busStain; attempt += 1) {
   goto(GameMap.spawnPoints[0].x, GameMap.spawnPoints[0].y);
   for (let i = 0; i < 1200 && !target; i += 1) {
     Player.stats.health = 100;
-    GameMap.update(0.25, Player, 12);
+    // Prospect on the LOOP's own clock (game.hour — the hour
+    // main.js passes Map.update), never a private hour: the
+    // GTFS sim anchors its schedule to the caller's hour and
+    // re-anchors on >0.5h drift, re-dealing the whole fleet —
+    // a bus found at another hour ceases to exist on the
+    // loop's first step, before it can ever hit. (§6 above
+    // prospects at 12 but asserts through direct calls only,
+    // so its clock is its own; the kill here must land
+    // through the loop, so its clock must be the loop's.)
+    GameMap.update(0.25, Player, game.hour);
     target = GameMap.buses.find((b) => !b.dwelling && b.speed > 0) || null;
   }
   if (!target) break;
@@ -424,6 +433,13 @@ await pump(3);
 {
   const prevStainId = game.lastStain?.id || null;
   game.loopDamage(1000, 'traffic'); // the funnel v1's vehicle clips route through
+  // 'traffic' is a SURVIVABLE cause at the door (Lane C): the
+  // first lethal clip downs the body at 1 HP and the ambulance
+  // is already rolling — that downing is the pinned design
+  // (death_causes_test), not a failed kill. The kill is the
+  // second clip landing while the body is down: receiveDamage
+  // names it dead with the cause, and the stain must read it.
+  game.loopDamage(1000, 'traffic');
   const trafficStain = await dieAndGetStain(prevStainId, 6000);
   check('a car kill through the damage door still reads ‘traffic’',
     trafficStain?.cause === 'traffic', `cause=${trafficStain?.cause}`);

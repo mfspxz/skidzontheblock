@@ -298,6 +298,12 @@ export const DEATH_CAUSES = Object.freeze([
   // under a relocated pile. The vocabulary stays closed; the
   // port's outcomes normalize into it like everything else.
   'shipped', 'crushed',
+  // WO-7: fed to the crabs off the North Shore — the Lonsdale
+  // ride's outcome (systems/lonsdale.js). That lane reported
+  // the cause under its own id and left this line to the
+  // wiring lane; until it landed, normalizeCause folded every
+  // crabs death to 'dead' and the stain lost the cause.
+  'crabs',
 ]);
 
 const CAUSE_ALIASES = Object.freeze({
@@ -316,7 +322,8 @@ export function ghostSkin(cause, tier, dials = STAIN_DIALS) {
   switch (normalizeCause(cause)) {
     case 'bus':
     case 'crushed': return { style: 'flat', alpha: dials.ghostAlphaFlat, scaleY: dials.ghostScaleYFlat, drip: false, clutch: false };
-    case 'cold': return { style: 'drip', alpha: dials.ghostAlphaDrip, scaleY: 1, drip: true, clutch: false };
+    case 'cold':
+    case 'crabs': return { style: 'drip', alpha: dials.ghostAlphaDrip, scaleY: 1, drip: true, clutch: false };
     case 'dug': return { style: 'clutch', alpha: dials.ghostAlphaClutch, scaleY: 1, drip: false, clutch: true };
     case 'od': return { style: 'ashen', alpha: dials.ghostAlphaPale, scaleY: 1, drip: false, clutch: false };
     case 'starved':

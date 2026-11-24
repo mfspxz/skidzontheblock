@@ -30,12 +30,12 @@
 // far side is the dressed landing + the ride, not a second
 // map. Beyond the apron, every answer here is open water.
 //
-// Death-cause note: stain.js's DEATH_CAUSES is a closed
-// vocabulary and does not carry 'crabs' yet. This module
-// reports the WO-7 outcome under its own cause id 'crabs'
-// (recorded in lonsdale.json); adding it to the vocabulary —
-// one line, next to WO-5's 'shipped'/'crushed' — is the
-// wiring lane's call. New-files-only lane: stain.js untouched.
+// Death-cause note: this module reports the WO-7 outcome
+// under its own cause id 'crabs' (recorded in lonsdale.json).
+// The wiring lane has since added 'crabs' to stain.js's
+// closed DEATH_CAUSES vocabulary (next to WO-5's
+// 'shipped'/'crushed'), so a crabs death now lands in the
+// stain under its own name (receipts/INTEGRATION-DEATH-CAUSES.md).
 //
 // NOT WIRED: main.js/waterfront.js do not import this
 // (integration lane's work, with the WO-2 wiring). Dials in

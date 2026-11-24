@@ -33,6 +33,7 @@
 //
 import { depotPayout } from './depot.js';
 import { Factions } from './systems/factions.js';
+import { DTES_DATA } from './dtes-places.js';
 
 // CHANCE-DOCTRINE (docs/CHANCE-DOCTRINE.md, binding): the fare tip
 // is NOT rolled. Wave 3 shipped a flat `rng() < fareTipChance`
@@ -46,8 +47,11 @@ import { Factions } from './systems/factions.js';
 // ---------------------------------------------------------------- dials
 
 export const JOBS_DIALS = {
-  pixelsPerMeter: 8,          // world scale (matches TRANSIT_CONFIG)
-  walkPxPerSec: 111,          // §3.4 walk 5 km/h at 8 px/m
+  pixelsPerMeter: DTES_DATA.meta.pixelsPerMeter, // the world's one scale (32) — read from
+                              // DTES_DATA.meta like v1-rides.js/map.js; no second constant
+                              // lives here (was a hardcoded 8 from the dead frame, which
+                              // read every route as 4× its true metres — receipts/JOBS-SCALE-FIX.md)
+  walkPxPerSec: 111,          // dial: job-leg walk speed, px/s (≈3.5 m/s at the world scale)
   trikePxPerSec: 200,         // dial: trike cruise on the twin's streets
   arriveRadiusPx: 4,          // dial: leg endpoint snap distance
   // trike fares

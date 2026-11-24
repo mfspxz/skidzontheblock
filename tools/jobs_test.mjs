@@ -5,6 +5,7 @@
 import {
   createStreetGraph, findRoute, createJobSystem, depotPayoutPlaceholder, JOBS_DIALS,
 } from '../client/js/jobs.js';
+import { DTES_DATA } from '../client/js/dtes-places.js';
 
 let checks = 0;
 function ok(cond, label) {
@@ -17,7 +18,8 @@ function lcg(seed) {
   return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
 }
 
-// Fixture twin: a 3×3 corner grid at 8 px/m (800 px = 100 m blocks).
+// Fixture twin: a 3×3 corner grid read at the world's scale
+// (DTES_DATA.meta.pixelsPerMeter = 32 px/m: 800 px = 25 m blocks).
 const nodes = [];
 for (let r = 0; r < 3; r += 1) for (let c = 0; c < 3; c += 1) {
   nodes.push({ id: `n${r}${c}`, x: c * 800, y: r * 600 });
@@ -48,6 +50,11 @@ const route = findRoute(graph, 'n00', 'n22');
 ok(route && route.nodeIds[0] === 'n00' && route.nodeIds.at(-1) === 'n22', 'route spans the grid');
 ok(Math.abs(route.distancePx - (1600 + 1200)) < 1e-6, `shortest distance is the Manhattan path (${route.distancePx}px)`);
 ok(findRoute(graph, 'n00', 'nope') === null, 'unknown node routes to null');
+
+// ---------- the one world scale (receipts/JOBS-SCALE-FIX.md) ----------
+console.log('world scale');
+ok(JOBS_DIALS.pixelsPerMeter === DTES_DATA.meta.pixelsPerMeter && JOBS_DIALS.pixelsPerMeter === 32,
+  'job distance/fare math reads the world\'s own scale (DTES_DATA.meta.pixelsPerMeter = 32) — no second scale lives in the dials');
 
 // ---------- depot payout: the LOCKED vectors ----------
 console.log('depot payout placeholder (U-016 binding)');

@@ -74,6 +74,27 @@ QUEUED / RUNNING / BLOCKED(missing input named) / DONE(receipt)
   built there (shell, spray, entities) and become
   verify-and-finish units instead of greenfield builds.
 
+- WO-START MACHINE 001 START SCREEN (Zack's order
+  2026-11-23 via main chat; ledger 18003/18004/18006)
+  The game STARTS on the Machine 001 cabinet: the close-up
+  play screen — green pixel PLAY screen, Vancouver skyline —
+  is the start screen. The art is used AS ITSELF, in itself
+  and of itself: no restyle, no blending into the existing
+  game art. The pixel sprite of the cabinet is the in-game
+  machine. Assets (Zack-supplied, wsign-signed):
+  ~/workspace/cutecity-rebuild/arcade-assets/
+  machine-001-closeup-play-screen.jpg (945x1659, sha
+  deabede7...), machine-001-sprite.jpg (1024x1536),
+  machine-001-skidz-on-the-block.jpg,
+  stadium-arcade-downs-venue-concept-01.jpg.
+  Close-up rule applies: close-ups gnarlier than the wide
+  shot. Owed from Zack, non-blocking: a clean close-up
+  without the phone-notification strip over the marquee.
+  Deps: none on running lanes; lands at a wave boundary.
+  The arcade page (cutecity.cc/city/arcade) already iframes
+  play.cutecity.cc — this work is game-side.
+  Status: QUEUED.
+
 ## Backup rule (Zack: "back everything up")
 Every unit lands as a git commit in this repo. Repo mirrors
 to R2 cold storage on the estate's existing discipline once

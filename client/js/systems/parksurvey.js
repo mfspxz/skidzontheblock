@@ -1,6 +1,6 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
 // illustrations), orders 041 + 042 + 043 + 044 + 045 + 046 +
-// 047 + 048 + 049 + 050: SURVEYED BOUNDS for the park
+// 047 + 048 + 049 + 050 + 051: SURVEYED BOUNDS for the park
 // register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
@@ -173,14 +173,44 @@
 //       Creek shore and 12 coastline points (way
 //       850028420) fall inside the polygon. All recorded
 //       in the data file as measured, not adjudicated.
+//   051 George Wainborn Park — OpenStreetMap way 37055593
+//       (leisure=park, wikidata Q5545799 — the park's
+//       own), cross-checked against the City parks
+//       dataset (parkid 225: 450 Beach Crescent,
+//       2.49 ha). Ninth of the thirteen census parks; no
+//       gap patch and no washroom; its entry address is
+//       the City record's alone (the way carries no addr
+//       tags, as 044/045/047's did not). The name was
+//       counted before the entry was shaped (049's
+//       lesson) and the count is the cleanest in the
+//       survey: exactly one element of any kind in frame
+//       bears the name — the way itself (no second
+//       parcel as 049 had, no namesake node as 050 had).
+//       Its City googlemapdest point falls INSIDE the
+//       surveyed polygon, as 044–050's did. Its area
+//       sources AGREE (23,853 m² vs 24,900 m², ratio
+//       0.96). Its washrooms flag is "N" and every
+//       source agrees the dealt layer is empty — no
+//       dealt washroom, and no City washroom site either
+//       (047's third half is absent), as 048/049
+//       recorded. And its shore relation is a NEAR
+//       clearance, the survey's closest: against the
+//       estate's true coastline no coastline point falls
+//       inside, but the boundary's nearest approach is
+//       only 8.5 m — the parcel's seaward edge stands
+//       just off the water, neither 047/050's touch
+//       (0 m) nor 048/049's wide clearances (79.7 m /
+//       71 m). All recorded in the data file as
+//       measured, not adjudicated.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
 // build_park_survey_042.mjs, build_park_survey_043.mjs,
 // build_park_survey_044.mjs, build_park_survey_045.mjs,
 // build_park_survey_046.mjs, build_park_survey_047.mjs,
-// build_park_survey_048.mjs, build_park_survey_049.mjs
-// and build_park_survey_050.mjs).
+// build_park_survey_048.mjs, build_park_survey_049.mjs,
+// build_park_survey_050.mjs and
+// build_park_survey_051.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -237,14 +267,20 @@
 // checks.washroomFlag); and its shore relation is 047's
 // touch on a second shore: the boundary touches the
 // true coastline on False Creek and 12 coastline points
-// fall inside (checks.shoreRelation).
+// fall inside (checks.shoreRelation). George Wainborn
+// Park's areas agree (23,853 m² vs 24,900 m², ratio
+// 0.96); its washrooms flag "N" agrees with its empty
+// dealt layer on every source; and its shore relation
+// is the survey's closest clearance: no coastline point
+// inside, nearest approach 8.5 m — the parcel stands
+// just off the water (checks.shoreRelation).
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
 // (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md +
 // RFC004-044.md + RFC004-045.md + RFC004-046.md +
 // RFC004-047.md + RFC004-048.md + RFC004-049.md +
-// RFC004-050.md, "Owed to integration").
+// RFC004-050.md + RFC004-051.md, "Owed to integration").
 // Nothing here edits
 // parks.js, and unknown ids read null, never a forked guess.
 

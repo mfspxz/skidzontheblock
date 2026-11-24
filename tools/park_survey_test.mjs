@@ -16,12 +16,14 @@
 // build_park_survey_046.mjs (046),
 // build_park_survey_047.mjs (047),
 // build_park_survey_048.mjs (048),
-// build_park_survey_049.mjs (049) and
-// build_park_survey_050.mjs (050).
+// build_park_survey_049.mjs (049),
+// build_park_survey_050.mjs (050) and
+// build_park_survey_051.mjs (051).
 // Orders covered: 041 harbour-green, 042 coal-harbour,
 // 043 cathedral-square, 044 devonian-harbour, 045 nelson-park,
 // 046 barclay-heritage-square, 047 sunset-beach,
-// 048 alexandra-park, 049 morton-park, 050 david-lam-park.
+// 048 alexandra-park, 049 morton-park, 050 david-lam-park,
+// 051 george-wainborn-park.
 // The first two close gap-patch bounds (gap point + dealt
 // washroom as containment anchors); 043, 044, 045 and 046 are
 // census parks — no gap patch, no washroom — so their
@@ -89,7 +91,23 @@
 // shore: the boundary touches the true coastline on
 // False Creek and 12 coastline points (way 850028420)
 // fall inside the polygon, recomputed from the shore
-// file here.
+// file here. 051 shares 044/045/046/048/049/050's
+// dest-inside shape; its address rests on the City
+// record alone (450 Beach Crescent — the way carries
+// no addr tags, as 044/045/047's did not); its areas
+// AGREE (ratio 0.96 — 23,853 m² vs 24,900 m²); its
+// washrooms flag "N" agrees with its empty dealt layer
+// on every source, as 048/049's did (no dealt washroom
+// AND no City washroom site); the name count is the
+// cleanest in the survey (exactly one bearer of any
+// kind — the way itself, wikidata Q5545799, the park's
+// own); and its shore relation is a NEAR clearance,
+// the survey's closest: NO coastline point falls
+// inside and the boundary's nearest approach to the
+// true coastline recomputes to 8.5 m here — neither
+// 047/050's touch (0 m) nor 048/049's wide clearances
+// (79.7 m / 71 m), so it takes its own shoreNearMiss
+// shape below rather than shoreClearance's >50 m band.
 // Run: node tools/park_survey_test.mjs
 import SURVEY from '../client/data/park-survey.json' with { type: 'json' };
 import GAP from '../client/data/parks-gap.json' with { type: 'json' };
@@ -157,7 +175,7 @@ function segSegDistM(a, b, c, d) {
 
 // ---- the file's own shape ---------------------------------------
 ok(SURVEY.format === 'skidz-park-survey/1', 'format tag is skidz-park-survey/1');
-ok(SURVEY.entries.length === 10, 'exactly ten surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048 + 049 + 050)');
+ok(SURVEY.entries.length === 11, 'exactly eleven surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048 + 049 + 050 + 051)');
 
 // Per-park facts, each traceable to a named source: the gap
 // patch (address, point), the dealt washroom (id, parkId), the
@@ -204,7 +222,18 @@ ok(SURVEY.entries.length === 10, 'exactly ten surveyed entries (041 + 042 + 043 
 // cityWashroomSiteInside (the City's own "West side"
 // site, match: null, inside the polygon), and a
 // shoreRelation TOUCH (12 coastline points of False
-// Creek way 850028420 inside, boundary at 0 m).
+// Creek way 850028420 inside, boundary at 0 m). 051
+// shares the 'city-dest-inside' shape and takes its
+// address from the City record alone (the way carries
+// no addr tags); it agrees on area (ratio 0.96) and on
+// washrooms on every source (flag "N", dealt layer
+// zero, no City washroom site — the agreement 048/049
+// recorded); and it adds shoreNearMiss: NO coastline
+// point falls inside and the boundary's nearest
+// approach is 8.5 m — the survey's closest clearance,
+// an order of magnitude nearer than 048/049's, so the
+// shoreClearance block's >50 m band does not fit it
+// and its recomputation takes its own block below.
 const FACTS = [
   {
     id: 'harbour-green', name: 'Harbour Green Park',
@@ -295,6 +324,15 @@ const FACTS = [
     washroomId: null, washroomLabel: null,
     osmId: 37055742, wikidata: null, vertices: 94,
     parkid: 16, cityHectare: 4.34, cityM2: 43400,
+  },
+  {
+    id: 'george-wainborn-park', name: 'George Wainborn Park',
+    address: '450 Beach Crescent, Vancouver, BC', addressSource: 'the City record',
+    anchors: 'city-dest-inside',
+    shoreNearMiss: { pointsInside: 0, minDistanceM: 8.5 },
+    washroomId: null, washroomLabel: null,
+    osmId: 37055593, wikidata: 'Q5545799', vertices: 61,
+    parkid: 225, cityHectare: 2.49, cityM2: 24900,
   },
 ];
 
@@ -533,6 +571,51 @@ for (const f of FACTS) {
     ok(sites.length === 0 && e.provenance.cityRecord.washrooms === 'N',
       `${f.id}: no City washroom site names this park in city-records.json and the City flag is "N" — the empty dealt layer agrees on every source`);
   }
+  if (f.shoreNearMiss) {
+    // 051's shore relation, a third sign beside 047's
+    // touch and 048's clearance: against the estate's
+    // true coastline (coal-harbour-shore.json), NO
+    // coastline point falls inside the polygon — but
+    // the boundary's nearest approach is only 8.5 m,
+    // the survey's closest clearance, an order of
+    // magnitude nearer than 048/049's 79.7 m / 71 m:
+    // the parcel's seaward edge stands just off the
+    // mapped waterline, a seawall's width apart. The
+    // band asserted here is the measured one (clear of
+    // the water, but near), not shoreClearance's
+    // >50 m. Both halves recomputed here from the
+    // shipped shore file.
+    let insideCount = 0;
+    const insideWays = new Set();
+    for (const pl of SHORE.polylines) {
+      for (const p of pl.points) {
+        if (pointInPolygon(p[0], p[1], poly)) { insideCount += 1; insideWays.add(pl.wayId); }
+      }
+    }
+    ok(insideCount === f.shoreNearMiss.pointsInside && insideWays.size === 0 &&
+       e.checks.shoreRelation.coastlinePointsInsidePolygon === 0 &&
+       e.checks.shoreRelation.coastlineWayIdsInside.length === 0,
+      `${f.id}: NO coastline points fall inside the polygon (recomputed) — no shore ground is claimed for this parcel`);
+    let minDistM = Infinity;
+    for (let i = 0; i < poly.length - 1; i++) {
+      for (const pl of SHORE.polylines) {
+        for (let j = 0; j < pl.points.length - 1; j++) {
+          minDistM = Math.min(minDistM, segSegDistM(poly[i], poly[i + 1], pl.points[j], pl.points[j + 1]));
+        }
+      }
+    }
+    ok(minDistM > 0.5 && minDistM < 25 && Math.abs(minDistM - e.checks.shoreRelation.minBoundaryDistanceM) <= 0.5 &&
+       Math.abs(minDistM - f.shoreNearMiss.minDistanceM) <= 0.5,
+      `${f.id}: the surveyed boundary stands just clear of the true coastline (nearest approach ${Math.round(minDistM * 10) / 10} m, recomputed — the survey's closest clearance, not a touch and not a wide clearance)`);
+    // And the washroom agreement's third source, as in
+    // the shoreClearance block: the City's own washroom
+    // dataset carries NO site for this park either
+    // (047's third half is absent — every source agrees
+    // the layer is empty).
+    const sites = CITYREC.washrooms.records.filter((r) => r.parkName === f.name);
+    ok(sites.length === 0 && e.provenance.cityRecord.washrooms === 'N',
+      `${f.id}: no City washroom site names this park in city-records.json and the City flag is "N" — the empty dealt layer agrees on every source`);
+  }
   if (f.twoParcels) {
     // 049's structural first: the park's OSM boundary is
     // TWO disjoint leisure=park ways bearing its name.
@@ -683,16 +766,16 @@ ok(chEntry.provenance.cityRecord.streetnumber === '480' &&
   'coal-harbour: City address (480 Broughton St) carried verbatim beside the gap patch\'s 323 Jervis St — divergence recorded, not smoothed');
 
 // ---- the module surface ---------------------------------------------
-ok(surveyedParks().length === 10 && surveySummary().count === 10 &&
-   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park,morton-park,david-lam-park',
-  'module lists the survey (all ten orders, data order)');
+ok(surveyedParks().length === 11 && surveySummary().count === 11 &&
+   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park,morton-park,david-lam-park,george-wainborn-park',
+  'module lists the survey (all eleven orders, data order)');
 for (const f of FACTS) {
   const e = entriesById.get(f.id);
   ok(surveyedPark(f.id) === e, `surveyedPark('${f.id}') returns the entry by identity`);
   ok(JSON.stringify(registerEntry(f.id)) === JSON.stringify(e.registerEntry), `registerEntry('${f.id}') matches the data file`);
   ok(parkPolygon(f.id) === e.polygon, `parkPolygon('${f.id}') returns the polygon by identity`);
 }
-ok(surveyedPark('george-wainborn-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
-  'unsurveyed ids read null, never a forked guess (george-wainborn-park is order 051, not this file)');
+ok(surveyedPark('emery-barnes-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
+  'unsurveyed ids read null, never a forked guess (emery-barnes-park is order 052, not this file)');
 
 console.log(`\npark_survey_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

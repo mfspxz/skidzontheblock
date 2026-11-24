@@ -382,6 +382,11 @@ console.log('\nsuite manifest');
 // cheque-day pulse, the spawner's dated/dateless surfaces)
 // — listed as the integration commits them: 120 suites.
 // Receipt: receipts/V13-INTEGRATION.md.
+// F-16 (2026-11-24): f16_carter_cotton_test (streets win
+// their own ground: the Hastings band walk Cambie -> Main,
+// centre lines across the dealt core, Carter-Cotton solid
+// off the streets, borders sealed, spawns off the roadway)
+// listed as it lands. Receipt: receipts/F16-CARTER-COTTON.md.
 const SUITES = [
   'boot_test.mjs',
   'appearance_test.mjs',
@@ -412,6 +417,7 @@ const SUITES = [
   'divergence_test.mjs',
   'economy_core_test.mjs',
   'entities_update_test.mjs',
+  'f16_carter_cotton_test.mjs',
   'food_effects_test.mjs',
   'full_life_live_test.mjs',
   'full_life_test.mjs',

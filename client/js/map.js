@@ -470,6 +470,16 @@ function fillGridRect(x, y, width, height) {
   }
 }
 
+function clearGridRect(x, y, width, height) {
+  const left = Math.max(0, Math.floor(x / CELL));
+  const top = Math.max(0, Math.floor(y / CELL));
+  const right = Math.min(GRID_WIDTH - 1, Math.ceil((x + width) / CELL));
+  const bottom = Math.min(GRID_HEIGHT - 1, Math.ceil((y + height) / CELL));
+  for (let gy = top; gy < bottom; gy += 1) {
+    for (let gx = left; gx < right; gx += 1) collisionGrid[gridIndex(gx, gy)] = 0;
+  }
+}
+
 function fillPolygon(points) {
   let minY = Infinity;
   let maxY = -Infinity;
@@ -513,15 +523,6 @@ fillGridRect(WORLD_WIDTH - CELL * 2, 0, CELL * 2, WORLD_HEIGHT);
 // Alexander warehouses flank the rail strip — they win their
 // footprints back), then flood the water and lay the dock
 // over it. Geometry is systems/port.js's, from the real shore.
-function clearGridRect(x, y, width, height) {
-  const left = Math.max(0, Math.floor(x / CELL));
-  const top = Math.max(0, Math.floor(y / CELL));
-  const right = Math.min(GRID_WIDTH - 1, Math.ceil((x + width) / CELL));
-  const bottom = Math.min(GRID_HEIGHT - 1, Math.ceil((y + height) / CELL));
-  for (let gy = top; gy < bottom; gy += 1) {
-    for (let gx = left; gx < right; gx += 1) collisionGrid[gridIndex(gx, gy)] = 0;
-  }
-}
 {
   const g = PORT_GEO;
   for (const r of [g.promenade, g.crabPark, g.yard, g.railStrip]) {
@@ -553,6 +554,49 @@ function clearGridRect(x, y, width, height) {
   clearGridRect(g.dock.x, g.dock.y, g.dock.width, g.dock.height);
   // The border rule still owns the world's north edge.
   fillGridRect(0, 0, WORLD_WIDTH, CELL * 2);
+}
+
+// --- STREETS WIN THEIR OWN GROUND (F-16) ---------------------------
+// The dealt building layer sits a uniform (+2322, +1781) px off
+// the projection frame the streets are dealt in (measured over
+// all 2,157 footprints against their OSM geometry: every one,
+// to sub-pixel rounding). Where a shifted footprint swallows a
+// dealt street, the street seals: the Carter-Cotton Building
+// (way 124047020) covered the Hastings band to within 9 px of
+// its south edge, the band-confined body-walk Cambie -> Main
+// was BLOCKED, and a playtest pilot was held at the wall for
+// ~4 game-hours (docs/playtest/BASELINE-V13.md F-16). The port
+// block above already states the rule for its one swallowed
+// street — "the one footprint that swallows it whole in the
+// data loses to the street" — so the rule is dealt here for
+// the whole street network: every dealt avenue and cross
+// street carves its own rect back open. No footprint moves
+// and none shrinks; the drawing is untouched. Collision alone
+// yields, exactly where a footprint swallows a street.
+//
+// The carve is dealt LAST, after the port block: the port's
+// re-fill restores whole polygons for buildings whose bounds
+// clip the precinct, and three of them reach south across
+// Powell (the Malkin Building among them) — carved earlier,
+// they would seal Powell again behind this rule's back. The
+// one clip: cross streets run north into the inlet, and the
+// water owns its ground — a cross street's carve starts at
+// the water's south edge (the shore corridor and the dock
+// above already deal Main's line through the shore ground).
+// The border stamps are re-dealt after the carve, so the
+// world's edge stays sealed where street rects reach it.
+{
+  const waterSouth = PORT_GEO.water.y + PORT_GEO.water.height;
+  for (const road of [...streets, ...crossStreets]) {
+    const top = Math.max(road.y, waterSouth);
+    if (top < road.y + road.height) {
+      clearGridRect(road.x, top, road.width, road.y + road.height - top);
+    }
+  }
+  fillGridRect(0, 0, WORLD_WIDTH, CELL * 2);
+  fillGridRect(0, WORLD_HEIGHT - CELL * 2, WORLD_WIDTH, CELL * 2);
+  fillGridRect(0, 0, CELL * 2, WORLD_HEIGHT);
+  fillGridRect(WORLD_WIDTH - CELL * 2, 0, CELL * 2, WORLD_HEIGHT);
 }
 
 function isSolid(tx, ty) {
@@ -597,6 +641,23 @@ function bodyFitsAt(x, y) {
   return true;
 }
 
+// The sidewalk rule, stated as a predicate (F-16): a standing
+// body is off the roadway when its centre is outside every
+// dealt road rect and its box touches none. The corner points
+// get this by construction (the stand-off clears both roads);
+// the searches that walk outward for open ground need it
+// stated — since the streets won their own ground back, open
+// ground is no longer proof of off-road ground.
+function offRoadway(x, y) {
+  const hw = SPAWN_SIDEWALK.playerHalfWidth;
+  const hh = SPAWN_SIDEWALK.playerHalfHeight;
+  for (const road of [...streets, ...crossStreets]) {
+    if (x >= road.x && x < road.x + road.width && y >= road.y && y < road.y + road.height) return false;
+    if (x - hw < road.x + road.width && x + hw > road.x && y - hh < road.y + road.height && y + hh > road.y) return false;
+  }
+  return true;
+}
+
 function sidewalkCorner(name, avenue, crossStreet) {
   const dx = crossStreet.width / 2 + SPAWN_SIDEWALK.standOffPx;
   const dy = avenue.height / 2 + SPAWN_SIDEWALK.standOffPx;
@@ -619,9 +680,9 @@ function sidewalkCorner(name, avenue, crossStreet) {
     for (const sy of [1, -1]) {
       for (const sx of [1, -1]) {
         const along = { x: crossStreet.centerX + sx * (dx + step * SPAWN_SIDEWALK.standOffPx), y: avenue.centerY + sy * dy };
-        if (bodyFitsAt(along.x, along.y)) return { name, ...along, corner: 'band' };
+        if (bodyFitsAt(along.x, along.y) && offRoadway(along.x, along.y)) return { name, ...along, corner: 'band' };
         const beside = { x: crossStreet.centerX + sx * dx, y: avenue.centerY + sy * (dy + step * SPAWN_SIDEWALK.standOffPx) };
-        if (bodyFitsAt(beside.x, beside.y)) return { name, ...beside, corner: 'band' };
+        if (bodyFitsAt(beside.x, beside.y) && offRoadway(beside.x, beside.y)) return { name, ...beside, corner: 'band' };
       }
     }
   }
@@ -656,14 +717,18 @@ const spawnPoints = [
   (() => {
     // Pigeon Park: the nominal point sits under a footprint in
     // the real geometry; take the nearest open ground in rings
-    // around it — the park's own ground, off every road.
+    // around it — the park's own ground, off every road. The
+    // off-road half of the test is stated, not assumed (F-16):
+    // with the streets' ground carved back open, a ring
+    // candidate can fit in the Hastings roadway itself, and
+    // open ground alone no longer keeps the spawn off it.
     const base = { x: carrall.centerX + PIGEON_PARK_BASE.dx, y: hastings.centerY + PIGEON_PARK_BASE.dy };
-    if (bodyFitsAt(base.x, base.y)) return { name: 'Pigeon Park', ...base, corner: 'park' };
+    if (bodyFitsAt(base.x, base.y) && offRoadway(base.x, base.y)) return { name: 'Pigeon Park', ...base, corner: 'park' };
     for (let ring = 1; ring <= 10; ring += 1) {
       for (let a = 0; a < 8; a += 1) {
         const x = base.x + Math.round(Math.cos(a * Math.PI / 4) * ring * SPAWN_SIDEWALK.standOffPx);
         const y = base.y + Math.round(Math.sin(a * Math.PI / 4) * ring * SPAWN_SIDEWALK.standOffPx);
-        if (bodyFitsAt(x, y)) return { name: 'Pigeon Park', x, y, corner: 'park' };
+        if (bodyFitsAt(x, y) && offRoadway(x, y)) return { name: 'Pigeon Park', x, y, corner: 'park' };
       }
     }
     return { name: 'Pigeon Park', ...base, corner: 'unfit' };

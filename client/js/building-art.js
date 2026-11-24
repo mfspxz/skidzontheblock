@@ -297,6 +297,23 @@ export const BUILDING_ART = new Map([
   // from the anchor and the slice's twenty-fourth
   // unbuilt entry. Receipts/RFC004-ART-044.md.
   [299568581, 'beijing-building'],
+  // Cheng Wing Yeong Tong Society Building, 79 E
+  // Pender St: the three-storey Chinatown clan hall —
+  // restrained Italianate brick lower floors built
+  // 1911 for Lang Kwan (Campbell and Dawson; the 1915
+  // drawings signed by W.H. Chow), raised in 1925-26
+  // by a third storey for the Tong itself (Henry
+  // Holdsby Simmonds): a recessed balcony with an
+  // inset frame and cast-iron balustrade under a
+  // pediment-capped parapet carved 1926 over CHENG
+  // WING YEONG TONG, three-light sash windows with
+  // brick drip mouldings on the plainer second floor,
+  // an asymmetrical storefront with a side staircase
+  // at the ground; painted pale yellow with red trim
+  // in its modern dress. 192 m from the anchor and
+  // the slice's twenty-fifth unbuilt entry. Receipts/
+  // RFC004-ART-045.md.
+  [299568582, 'cheng-wing-yeong-tong'],
 ]);
 
 export function buildingArtKey(building) {

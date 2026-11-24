@@ -75,6 +75,14 @@ import { HEAT_DIALS } from './systems/trust.js';
 import { QUEST_DIALS } from './systems/quests.js';
 import { LIGHTING_DIALS } from './ui.js';
 import { PORT_DIALS } from './systems/port.js';
+import { BATHHOUSE_DIALS } from './systems/bathhouse.js';
+import { GENDER_DIALS } from './systems/gender.js';
+import { LONSDALE_DIALS } from './systems/lonsdale.js';
+import { SEWER_DIALS } from './systems/sewers.js';
+import { TEAMJERKS_DIALS } from './systems/teamjerks.js';
+import { TRAIN_DIALS } from './systems/trainyards.js';
+import { WASHROOM_DIALS } from './systems/washrooms.js';
+import { WATERFRONT_DIALS } from './systems/waterfront.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -275,6 +283,22 @@ export const DIAL_REGISTRIES = {
   // U-045 precedent — the missing list stays EMPTY.
   label: LABEL_DIALS,
   startScreen: START_SCREEN_DIALS,
+  // Wave B/C door closure (receipts/DIAL-SHEET-BACKLOG.md):
+  // the eight registries the Wave B/C systems landed in the
+  // tree undoored — BATHHOUSE_DIALS (WO-13b), GENDER_DIALS
+  // (WO-12), LONSDALE_DIALS (WO-7), SEWER_DIALS (WO-14),
+  // TEAMJERKS_DIALS (WO-13), TRAIN_DIALS (WO-6),
+  // WASHROOM_DIALS (WO-15), WATERFRONT_DIALS (WO-2) — wired
+  // by identity under their module keys, the U-045
+  // precedent — the missing list stays EMPTY.
+  bathhouse: BATHHOUSE_DIALS,
+  gender: GENDER_DIALS,
+  lonsdale: LONSDALE_DIALS,
+  sewers: SEWER_DIALS,
+  teamjerks: TEAMJERKS_DIALS,
+  trainyards: TRAIN_DIALS,
+  washrooms: WASHROOM_DIALS,
+  waterfront: WATERFRONT_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   car: CAR_TUNING,

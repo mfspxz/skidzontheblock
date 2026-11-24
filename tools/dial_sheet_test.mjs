@@ -62,7 +62,18 @@
 //           SURVIVAL_DIALS values included), and flips
 //           the counts to tree 46 / door 46 with the gap
 //           expectation still [] (receipts/S6B-FIXES.md,
-//           Addendum v10).
+//           Addendum v10). The tree grew again with the
+//           Wave B/C systems (WO-2/6/7/12/13/13b/14/15):
+//           eight registries landed unsheeted and undoored
+//           — BATHHOUSE_DIALS, GENDER_DIALS, LONSDALE_DIALS,
+//           SEWER_DIALS, TEAMJERKS_DIALS, TRAIN_DIALS,
+//           WASHROOM_DIALS, WATERFRONT_DIALS — and this test
+//           went red on exactly those names (169/180, the
+//           DEAD-FRAME-SWEEP remainder) until the
+//           DIAL-SHEET-BACKLOG pass sheeted + doored all
+//           eight and flipped the counts to tree 60 /
+//           door 60, the gap expectation still []
+//           (receipts/DIAL-SHEET-BACKLOG.md, Addendum v15).
 // PERF_DIALS lives in tools/perf_probe.mjs (a harness registry)
 // and is sheeted but out of this test's tree scope.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -149,7 +160,7 @@ const treeNames = [...treeByFile.values()].flat().sort();
 // (start-screen.js, WO-START) — sheeted and doored in the
 // same pass, counts flipped 50 → 52, the gap expectation
 // still [] (receipts/V13-INTEGRATION.md).)
-check('tree enumeration finds the 52 named registries', treeNames.length === 52, `${treeNames.length} found`);
+check('tree enumeration finds the 60 named registries', treeNames.length === 60, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -196,7 +207,7 @@ check("door carries the live 'systems' getter", 'systems' in DIAL_REGISTRIES);
 const doorValues = new Set(
   Object.entries(DIAL_REGISTRIES).filter(([k]) => k !== 'systems').map(([, v]) => v),
 );
-check('door has 52 static entries + systems', doorValues.size === 52, `${doorValues.size} static`);
+check('door has 60 static entries + systems', doorValues.size === 60, `${doorValues.size} static`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
 // The DOOR3+PARTY gap is CLOSED (Lane A Wave 19,
 // receipts/DIALS5-laneA.md): the 13 Addendum v2/v3

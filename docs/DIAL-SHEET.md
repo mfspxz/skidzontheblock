@@ -823,6 +823,7 @@ sheet is updated — the audit is re-runnable, not prose.
 {
   "A11Y_DIALS": {"charWidthRatio":0.62,"layoutGapPx":14,"layoutRowGapPx":6,"panelMarginPx":16,"promptMaxLines":2,"textScale":1,"textScaleMax":1.6,"textScaleMin":0.8,"touchTargetMinPx":44},
   "BAR_CROWD_DIALS": {"lingerDropPx":14,"lingerSpreadPx":16},
+  "BATHHOUSE_DIALS": {"crewDiscount":0.5,"pixelsPerMeter":32,"settleCandidates":64,"spawnClearPx":64},
   "BOOKS_DIALS": {"maxLines":40},
   "BUFF_DIALS": {"buffsPerDawn":3,"dripEveryNthPoint":3,"dripJitterBase":0.7,"dripJitterSpan":0.6,"dripMaxPx":42,"dripMinPx":2,"dripPxPerMm":1.2,"grievanceThreshold":3,"longevityRepCap":10,"longevityRepPerHour":0.25,"rosterBlankCards":1,"rosterDraws":3},
   "BUS_TUNING": {"articulatedInset":20,"busHeight":96,"hitCooldown":1.25,"hitDamage":24,"labelSize":13,"laneGap":16,"nightEndHour":5,"nightStartHour":1,"offscreenMargin":640,"playerHalfHeight":8,"playerHalfWidth":6,"retrySeconds":1,"spawnGap":2,"spawnSeconds":{"hastings":{"max":10,"min":6},"main":{"max":20,"min":15},"pender":{"max":18,"min":12}},"verticalLabelSize":12,"wheelSize":20,"windowGap":20,"windowHeight":24,"windowInset":36,"windowWidth":48},
@@ -839,11 +840,13 @@ sheet is updated — the audit is re-runnable, not prose.
   "ENCOUNTER_DIALS": {"dealItem":"phone","defaultWares":["soup","coffee"],"waresByKind":{"merch-blanket":["soup","coffee","collectible","spray_can"],"native-block":["soup","coffee"],"nw-corner":["coffee","soup","collectible"]}},
   "EPISODE_DIALS": {"packageFormat":"skidz-episode/1","soldVia":"itch / the game's site"},
   "FEDERATION_DIALS": {"attestationTtlS":86400,"carrySource":"federation-carry","defederatedSource":"federation-defederated"},
+  "GENDER_DIALS": {"baseRate":{"alley":0.34,"bar":0.4,"bench":0.18,"cafe":0.18,"construction-site":0.28,"default":0.15,"downtown":0.26,"dtes":0.34,"lounge":0.22,"office":0.22,"park":0.18,"sidewalk":0.26,"skytrain":0.28,"stadium":0.4,"streets":0.34},"defaultIntervention":"watch","densityFloor":0.35,"hourFactor":[[22,24,1.35],[0,4,1.35],[18,22,1.15],[4,7,0.7],[7,18,1]],"interventions":[{"action":"confront","role":"grandmother"},{"action":"report","role":"law"},{"action":"report","faction":"LAW"},{"action":"confront","faction":"SECURITY"},{"action":"step-in","faction":"OUTREACH"},{"action":"watch","faction":"CIVILIAN"}],"maxRate":0.95,"pedicabDomains":["streets","dtes","downtown","sidewalk","stadium"],"pedicabRate":0.45,"reportLawDelta":10},
   "HEAT_DIALS": {"base":{"buying":2,"dealing":6,"digging":8,"painting":5,"selling":4},"concealedFactor":0.5,"lawFactor":{"0":0.5,"1":1,"2":1.5,"3":2},"maxDelta":25,"minutesCap":30,"presenceFactor":{"absent":0.5,"heavy":1.5,"light":0.75,"present":1}},
   "INPUT_DIALS": {"joystickDeadzone":0.15,"touchTargetMinPx":44},
   "JOBS_DIALS": {"arriveRadiusPx":4,"baseRejectFrac":0.06,"boardDwellSec":3,"collectDwellSec":5,"commissionBoardSize":3,"commissionPayBaseCents":400,"commissionPayPerMeterCents":1,"containerRateCents":10,"containersMaxPerStop":46,"containersMinPerStop":18,"countDwellSec":6,"crewBoardDwellSec":3,"crewPayBaseCents":800,"crewPayPerMeterCents":0.8,"crewPickupStops":2,"crewWorkDwellSec":8,"depotCapacity":240,"errandBoardSize":4,"errandPayBaseCents":150,"errandPayPerMeterCents":0.5,"fareBaseCents":300,"farePerMeterCents":1.2,"faresPerShift":3,"gateId":{"crew-job":"job:crew-work"},"paperDwellSec":2,"paperPayPerStopCents":60,"paperRouteBonusCents":100,"paperStopsPerRoute":4,"pixelsPerMeter":32,"rejectReviewFrac":0.2,"splitCustomer":0.69,"splitDriver":0.21,"tipCollisionPenalty":0.34,"tipHitPenalty":0.5,"tipMaxFrac":0.3,"tipWeightClean":2,"tipWeightDirect":1,"tipWeightFast":1,"trikePxPerSec":200,"unlockTier":{"commission":"T2","crew-job":"T3","depot":"T0","errand":"T0","paper-route":"T1","trike":"T1"},"walkPxPerSec":111},
   "LABEL_DIALS": {"farPx":2160,"nearPx":1200},
   "LIGHTING_DIALS": {"dawnEndHour":7.5,"dayAlpha":0,"duskStartHour":16.5,"interiorAlpha":0.1,"lampAlpha":0.5,"lampRadiusPx":64,"lampSpacingPx":170,"lampWarmth":"255, 196, 110","maxLamps":64,"nightAlpha":0.74,"nightEndHour":5,"nightStartHour":19.5,"playerAlpha":0.32,"playerRadiusPx":46},
+  "LONSDALE_DIALS": {"boardRadiusM":12},
   "MAP_RENDER_DIALS": {"cullMarginPx":0},
   "MERCH_DIALS": {"bobRatePerSec":2,"browseNotifySec":2.5,"interactRangePx":72,"maxSalesRecords":120,"phaseStep":0.73,"sidewalkOffsetPx":16},
   "MERCH_ZONE_DIALS": {"buyDiscountLawHeavy":0.1,"buyDiscountLawPresent":0.05,"buyDiscountOutreachHeavy":0.05,"heatBuybackRefusalLevel":"heavy","sellBonusDealersHeavy":0.15,"sellBonusDealersPresent":0.05},
@@ -857,6 +860,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "PRESS_DIALS": {"bodyMaxChars":4000,"flagshipMasthead":"THE CUTE CITY RAG","headingMax":120,"mastheadMax":80,"pageCap":8,"printBase":5,"printPerPage":2},
   "QUEST_DIALS": {"rewardCentsPerDollar":100},
   "REPLAY_DIALS": {"maxStoreSec":600,"tickHz":60,"windowSec":30},
+  "SEWER_DIALS": {"cryptid":{"bodyChanceGivenGlimpse":0.045,"evidenceChancePerTypePerNight":0.06,"glimpseChanceGivenEvidence":0.18,"maxBodyEncountersPerNight":1,"note":"Evidence first, always: a body is only dealt on a night that already dealt a glimpse for that type, and a glimpse only on a night with evidence. Unconditional body rate = 0.06 x 0.18 x 0.045 = 0.000486 per type per night (x1.8 on storm nights), before the one-body-per-night cap.","stormMultiplier":1.8}},
   "SKYTRAIN_TUNING": {"cooldownSeconds":0.75,"interactionRadius":56,"labelSize":10,"platformHeight":18,"platformWidth":58,"promptSize":11},
   "SLEEP_DIALS": {"detectionPerHour":3.4,"detectionThreshold":1,"maxDigsPerNight":2,"nightHours":8,"rosterBlankCards":2,"rosterDraws":3,"roughTiers":["street","doorway"],"spotPhysics":{"couch":{"barrierMin":35,"concealment":0.8,"light":0.3,"noise":0.35},"doorway":{"barrierMin":3,"concealment":0.3,"light":0.7,"noise":0.6},"lockup":{"barrierMin":45,"concealment":0.85,"light":0.25,"noise":0.3},"shelter":{"barrierMin":20,"concealment":0.7,"light":0.5,"noise":0.4},"squat":{"barrierMin":8,"concealment":0.55,"light":0.4,"noise":0.5},"street":{"barrierMin":0,"concealment":0.05,"light":0.9,"noise":0.7}},"sweepBag":[{"count":1,"id":"sweep"},{"count":3,"id":"none"}],"sweepDetectionPerHour":5.6,"sweepRadiusPx":110,"sweepSpeedPxPerHour":420,"ticksPerHour":6,"weatherBag":[{"count":3,"id":"clear"},{"count":2,"id":"rain"},{"count":1,"id":"wind"},{"count":1,"id":"storm"}]},
   "STAIN_DIALS": {"cinemaProgrammeLimit":5,"cinemaZone":"pigeon-park","deathTithe":0.1,"digMax":0.9,"digMin":0.1,"ghostAlphaClutch":0.6,"ghostAlphaDrip":0.6,"ghostAlphaFlat":0.6,"ghostAlphaGolden":0.85,"ghostAlphaPale":0.5,"ghostDripAlphaFactor":0.7,"ghostSampleMax":6,"ghostScaleYFlat":0.25,"lockerSlots":4,"zoneStainCap":50},
@@ -867,8 +871,12 @@ sheet is updated — the audit is re-runnable, not prose.
   "STREET_LIFE_DIALS": {"congaCountBase":13,"congaCountRange":13,"congaSpacingPx":120,"congaSpeedPxPerMin":4797,"smokesItem":"cigarettes","smokesPrice":4},
   "SURVIVAL_DIALS": {"coldDamagePerGameHour":8,"coldGainPerMinAtFullRate":30,"coldStart":0,"coldWarmPerGameHour":12,"dayLengthSec":300,"eatRestore":35,"exhaustionDamagePerGameHour":4,"exhaustionDrainPerGameHour":5,"exhaustionSleepRestorePerGameHour":14,"exhaustionStart":0,"exposureDamageThreshold":70,"hazardBreakHour":7,"hazardDayFloor":0.08,"hazardPeak":1,"hazardPeakEndHour":4,"hazardPeakStartHour":3,"hazardRiseStartHour":22,"hungerDrainPerGameHour":5,"hungerSleepDrainFactor":0.5,"hungerStart":100,"odDamagePerGameHour":30,"odWindowGameHours":2,"sanityHousedPerGameHour":3,"sanityRoughPerGameHour":-2,"serviceCloseHour":22,"serviceOpenHour":7,"starveDamagePerGameHour":6,"wetDryPerGameHour":10,"wetGainPerMinAtFullRate":30,"wetSleepRestoreFactor":0.4,"wetSleepThreshold":50,"wetStart":0},
   "SYNC_DIALS": {"batchMax":50,"endpoint":"https://skidz-governor.cutecity.workers.dev","maxChainRetries":3},
+  "TEAMJERKS_DIALS": {"pixelsPerMeter":32,"settleCandidates":64,"slotMinutes":3,"spawnClearPx":64},
+  "TRAIN_DIALS": {"ballastSpeedFactor":0.75,"consistHalfWidthM":1.6,"railHalfWidthM":0.9},
   "TRANSIT_CONFIG": {"baseUrl":"https://translink-repeater.cutecity.workers.dev","boardRadiusM":7,"dwellS":4,"dwellSpeedMaxMps":0.5,"evasionHeat":25,"fareCents":310,"maxExtrapolateS":120,"originLat":49.32,"originLon":-123.17,"pixelsPerMeter":32,"refreshMs":20000,"simDefaultHeadwayS":300,"simDefaultSpeedPxS":140,"staleAfterS":90},
   "WALL_DIALS": {"buffsPerDawn":3,"coverPadPx":0,"longevityRepCap":10,"longevityRepPerHour":0.25,"maxPointsPerStroke":512,"maxStrokes":64},
+  "WASHROOM_DIALS": {"accidentChancePerHour":0.25,"alleyHealthDelta":-2,"alleySanityDelta":-6,"buildingAt":50,"cleanerShare":0.18,"desperateAt":90,"desperateReachM":250,"facilityHealthDelta":1,"facilitySanityDelta":3,"lawReportDelta":10,"needDrinkBoostPerGameHour":7,"needFillPerGameHour":14,"outOfServiceMaxHours":4,"outOfServiceMinHours":1,"passedOutShare":0.12,"urgentAt":75},
+  "WATERFRONT_DIALS": {"anchoredMax":3,"anchoredMin":1,"freighterLaneLat":49.292,"lonsdaleApronDepthM":35,"lonsdaleApronWidthM":70,"promenadeDepthM":25,"stationApronDepthM":60,"stationApronWidthM":110,"tugLaneLat":49.2905},
   "WEATHER_CONFIG": {"coldRateOffsetC":1,"coldRatePerDegree":0.1,"coldThresholdC":2,"lat":49.2815,"lon":-123.1,"nightEndHour":7,"nightStartHour":22,"offlineRain":0.35,"offlineWetRateFactor":0.5,"refreshMs":600000,"rushWindows":[[7,9],[16,18]],"timezone":"America/Vancouver","wetRatePerMm":0.25,"wetRateRainingBump":0.1},
   "WITNESS_DIALS": {"actNoise":{"burn":"loud","dealing":"street","digging":"quiet","painting":"street","violence":"loud"},"actSeverity":{"burn":3,"dealing":2,"digging":1,"painting":1,"violence":3},"defaultReaction":"ignore","hearAttention":0.5,"heardCapsReaction":"watch","noiseRadiusPx":{"crash":1280,"loud":720,"quiet":160,"street":360},"noticeThreshold":1,"perceptionPerS":1.6,"reactions":[{"act":"*","minSeverity":1,"reaction":"confront","role":"grandmother"},{"act":"*","minSeverity":1,"reaction":"report","role":"law"},{"act":"violence","minSeverity":1,"reaction":"confront","role":"security"},{"act":"burn","minSeverity":1,"reaction":"confront","role":"security"},{"act":"*","faction":"LAW","minSeverity":1,"reaction":"report"},{"act":"dealing","faction":"SECURITY","minSeverity":1,"reaction":"report"},{"act":"*","faction":"SECURITY","minSeverity":1,"reaction":"watch"},{"act":"burn","faction":"DEALERS","minSeverity":1,"reaction":"confront"},{"act":"violence","faction":"DEALERS","minSeverity":1,"reaction":"watch"},{"act":"digging","faction":"DEALERS","minSeverity":1,"reaction":"watch"},{"act":"*","faction":"DEALERS","minSeverity":1,"reaction":"ignore"},{"act":"violence","faction":"OUTREACH","minSeverity":1,"reaction":"flee"},{"act":"*","faction":"OUTREACH","minSeverity":1,"reaction":"watch"},{"act":"violence","faction":"CIVILIAN","minSeverity":1,"reaction":"report"},{"act":"burn","faction":"CIVILIAN","minSeverity":1,"reaction":"report"},{"act":"*","faction":"CIVILIAN","minSeverity":1,"reaction":"watch"}],"reportLawDelta":10,"reportToLawS":4,"reportToPhoneS":12,"suspiciousAbove":0.25,"visionHalfAngleDeg":55,"visionMinRangeScale":0.35,"visionRangePx":1040},
   "ZONE_DIALS": {"deadReckonCapMs":250,"designConcurrent":100,"eventBudgetPerS":500,"frameBufferMs":1500,"interpDelayMs":200,"moveSendHz":4,"resumeTtlS":300,"tickHz":10},
@@ -1368,6 +1376,169 @@ Canonical: `{"farPx":2160,"nearPx":1200}`
 | dismissKeys | Enter, Space, KeyE | any of them dismisses, exactly once |
 
 Canonical: `{"artHeight":540,"artUrl":"assets/machine-001/machine-001-skidz-on-the-block.jpg","artWidth":960,"dismissKeys":["Enter","Space","KeyE"],"spriteHeight":512,"spriteUrl":"assets/machine-001/sprite.jpg","spriteWidth":341}`
+
+## Addendum v15 — Wave B/C backlog closure: the eight unsheeted registries sheeted + doored (2026-11-24)
+
+The Wave B/C systems (WO-2/6/7/12/13/13b/14/15) each
+landed a dial registry in the tree and none of them were
+sheeted or doored — the designed bell rang: dial_sheet
+stood at 169/180 with exactly these eight names red
+(receipts/DEAD-FRAME-SWEEP.md named the remainder). This
+pass sheets all eight below, wires them into the door in
+credits.js by identity under their module keys, re-captures
+the machine-readable snapshot over all 61 names, and flips
+the counts to tree 60 / door 60 — the gap expectation
+stays [], full closure re-asserted
+(receipts/DIAL-SHEET-BACKLOG.md).
+
+### WATERFRONT_DIALS — client/js/systems/waterfront.js (WO-2, Waterfront + SeaBus)
+
+Stated in metres, resolved through M() in the module so a
+rescale cannot shrink them silently.
+
+| Dial | Value | Meaning |
+|---|---|---|
+| promenadeDepthM | 25 | walkable shore band south of the waterline |
+| stationApronWidthM / stationApronDepthM | 110 / 60 | the station/terminal apron, centred between the feed station point and the berths |
+| lonsdaleApronWidthM / lonsdaleApronDepthM | 70 / 35 | the far landing: a pier apron, not North Shore ground |
+| freighterLaneLat | 49.2920 | derived: the crossing shape's mid-inlet band |
+| tugLaneLat | 49.2905 | derived: inside the shape's northern reach |
+| anchoredMin / anchoredMax | 1 / 3 | anchored freighters dealt per date, like the port field |
+
+Canonical: `{"anchoredMax":3,"anchoredMin":1,"freighterLaneLat":49.292,"lonsdaleApronDepthM":35,"lonsdaleApronWidthM":70,"promenadeDepthM":25,"stationApronDepthM":60,"stationApronWidthM":110,"tugLaneLat":49.2905}`
+
+### TRAIN_DIALS — client/js/systems/trainyards.js (WO-6, train yards)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| railHalfWidthM | 0.9 | the gauge band: 1.435 m gauge + clearance |
+| consistHalfWidthM | 1.6 | a car's body is ~3 m wide; occupancy band |
+| ballastSpeedFactor | 0.75 | on foot over gravel + ties |
+
+Canonical: `{"ballastSpeedFactor":0.75,"consistHalfWidthM":1.6,"railHalfWidthM":0.9}`
+
+### LONSDALE_DIALS — client/js/systems/lonsdale.js (WO-7, the off-map ride)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| boardRadiusM | 12 | how close to the northbound berth a body must be to board |
+
+Canonical: `{"boardRadiusM":12}`
+
+### GENDER_DIALS — client/js/systems/gender.js (WO-12, presentation + harassment)
+
+Harassment is dealt to a scene, never to a person:
+baseRate is the chance a dealt slot at full density in
+daytime carries an event, per domain class; the dealt
+rate scales by hour and density and caps at maxRate.
+
+| Dial | Value | Meaning |
+|---|---|---|
+| baseRate | bar/stadium 0.40; streets/dtes/alley 0.34; construction-site/skytrain 0.28; downtown/sidewalk 0.26; lounge/office 0.22; park/bench/cafe 0.18; default 0.15 | per-domain-class scene rate |
+| hourFactor | 22–04 ×1.35; 18–22 ×1.15; 04–07 ×0.70; 07–18 ×1.00 | first matching band wins |
+| densityFloor | 0.35 | rate scales densityFloor + (1 − floor) × densityFactor |
+| maxRate | 0.95 | the dealt rate never exceeds this |
+| pedicabRate | 0.45 | pedicab attention, dealt by the same scene machinery |
+| pedicabDomains | streets, dtes, downtown, sidewalk, stadium | where pedicab attention is dealt |
+| reportLawDelta | 10 | one landed LAW report — witness.js's own delta, interchangeable at the governor |
+| interventions | grandmother confront; law report; LAW report; SECURITY confront; OUTREACH step-in; CIVILIAN watch | bystander table, first matching row wins |
+| defaultIntervention | watch | the row that fires when no table row matches |
+
+Canonical: `{"baseRate":{"alley":0.34,"bar":0.4,"bench":0.18,"cafe":0.18,"construction-site":0.28,"default":0.15,"downtown":0.26,"dtes":0.34,"lounge":0.22,"office":0.22,"park":0.18,"sidewalk":0.26,"skytrain":0.28,"stadium":0.4,"streets":0.34},"defaultIntervention":"watch","densityFloor":0.35,"hourFactor":[[22,24,1.35],[0,4,1.35],[18,22,1.15],[4,7,0.7],[7,18,1]],"interventions":[{"action":"confront","role":"grandmother"},{"action":"report","role":"law"},{"action":"report","faction":"LAW"},{"action":"confront","faction":"SECURITY"},{"action":"step-in","faction":"OUTREACH"},{"action":"watch","faction":"CIVILIAN"}],"maxRate":0.95,"pedicabDomains":["streets","dtes","downtown","sidewalk","stadium"],"pedicabRate":0.45,"reportLawDelta":10}`
+
+### TEAMJERKS_DIALS — client/js/systems/teamjerks.js (WO-13, the crews)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| slotMinutes | 3 | one interaction slot per crew per this many game-minutes |
+| pixelsPerMeter | 32 | the v13 life-size frame (a literal second constant — the DEAD-FRAME-SWEEP doctrine nit, recorded there; the value is right) |
+| spawnClearPx | 64 | a dealt body never lands within this of a player spawn point |
+| settleCandidates | 64 | hash-dealt candidate positions tried per member before the member is left undealt |
+
+Canonical: `{"pixelsPerMeter":32,"settleCandidates":64,"slotMinutes":3,"spawnClearPx":64}`
+
+### BATHHOUSE_DIALS — client/js/systems/bathhouse.js (WO-13b, the TEAMJERKS bathhouse)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| pixelsPerMeter | 32 | the v13 life-size frame (same recorded nit as TEAMJERKS_DIALS) |
+| spawnClearPx | 64 | a dealt body never lands within this of a player spawn point (teamjerks.js's own dial, same figure) |
+| settleCandidates | 64 | deterministic settle candidates per dealt body |
+| crewDiscount | 0.5 | goodwill at the crew threshold halves the door price |
+
+Canonical: `{"crewDiscount":0.5,"pixelsPerMeter":32,"settleCandidates":64,"spawnClearPx":64}`
+
+### SEWER_DIALS — client/js/systems/sewers.js (WO-14, sewers + cryptids)
+
+The registry is data-carried: `SEWER_DATA.dials` out of
+client/data/sewers.json. The cryptid ladder is evidence
+first, always — a body only on a night that already dealt
+a glimpse, a glimpse only on a night with evidence.
+
+| Dial | Value | Meaning |
+|---|---|---|
+| cryptid.evidenceChancePerTypePerNight | 0.06 | tracks/sounds per type per night |
+| cryptid.glimpseChanceGivenEvidence | 0.18 | a glimpse, given that night's evidence |
+| cryptid.bodyChanceGivenGlimpse | 0.045 | a body, given that night's glimpse |
+| cryptid.stormMultiplier | 1.8 | storm nights multiply the ladder |
+| cryptid.maxBodyEncountersPerNight | 1 | one body per night, cap |
+| cryptid (unconditional body rate) | 0.000486 / type / night | 0.06 × 0.18 × 0.045, before the cap (×1.8 on storm nights) |
+
+Canonical: `{"cryptid":{"bodyChanceGivenGlimpse":0.045,"evidenceChancePerTypePerNight":0.06,"glimpseChanceGivenEvidence":0.18,"maxBodyEncountersPerNight":1,"note":"Evidence first, always: a body is only dealt on a night that already dealt a glimpse for that type, and a glimpse only on a night with evidence. Unconditional body rate = 0.06 x 0.18 x 0.045 = 0.000486 per type per night (x1.8 on storm nights), before the one-body-per-night cap.","stormMultiplier":1.8}}`
+
+### WASHROOM_DIALS — client/js/systems/washrooms.js (WO-15, poop + washrooms)
+
+The need meter runs on the existing survival vocabulary —
+no parallel stats. Fills in ~7 game hours dry; relief at a
+facility pays out on health + sanity, relief in an alley
+costs both and, when witnessed, receipts to LAW.
+
+| Dial | Value | Meaning |
+|---|---|---|
+| needFillPerGameHour | 14 | need accumulation per game hour (0 just went → 100 accident) |
+| needDrinkBoostPerGameHour | 7 | extra per hour while a drink is fresh |
+| buildingAt / urgentAt / desperateAt | 50 / 75 / 90 | urgency tiers on the meter |
+| accidentChancePerHour | 0.25 | at desperate, per game hour (dealt by hash, never rolled) |
+| desperateReachM | 250 | how far a desperate body will travel for a door that takes them |
+| facilitySanityDelta / facilityHealthDelta | +3 / +1 | relief at a facility: dignity back, washed hands |
+| alleySanityDelta / alleyHealthDelta | −6 / −2 | the alley: dignity + exposure/hygiene cost |
+| lawReportDelta | 10 | the witnessed alley act, in witness.js's numbers |
+| outOfServiceMinHours / outOfServiceMaxHours | 1 / 4 | the one dealt out-of-service window per site per day |
+| cleanerShare | 0.18 | dealt occupancy: the orange-vest cleaner is present (site still usable) |
+| passedOutShare | 0.12 | dealt occupancy: a passed-out occupant (site NOT usable) |
+
+Canonical: `{"accidentChancePerHour":0.25,"alleyHealthDelta":-2,"alleySanityDelta":-6,"buildingAt":50,"cleanerShare":0.18,"desperateAt":90,"desperateReachM":250,"facilityHealthDelta":1,"facilitySanityDelta":3,"lawReportDelta":10,"needDrinkBoostPerGameHour":7,"needFillPerGameHour":14,"outOfServiceMaxHours":4,"outOfServiceMinHours":1,"passedOutShare":0.12,"urgentAt":75}`
+
+### Named non-registries — pigs, dial, furniture, spritegen (checked, nothing to sheet)
+
+Four Wave B/C systems carry tunables but export no
+registry const matching the tree scan's contract
+(`export const *DIALS|CONFIG|TUNING`), so there is
+nothing for the sheet, the snapshot, or the door to hold
+until their owning lanes export one:
+
+- **pigs.js** (Wave B) exports the roster (PIGS,
+  PIG_POWERS, BASE_PIGS, CHAUVINIST_PIGS) and the two
+  behaviour machines' state/transition tables
+  (AUTHORITY_STATES/TRANSITIONS, HARASSER_STATES/
+  TRANSITIONS) — authored data and machines, no dial
+  registry.
+- **dial.js** (WO-19) keeps its levels in
+  client/data/dial.json and exports DIAL_FRAMING,
+  DIAL_DOCUMENTATION and NEUTRAL_DIAL_ID — the dial
+  itself is data, not a registry const.
+- **furniture.js** (WO-16) likewise: its types and
+  dealing rules live in client/data/furniture.json
+  (FURNITURE_DATA); no registry const is exported.
+- **spritegen.js** (WO-11) exports composition tables
+  (BUILDS, SKIN_TONES, SPRITE_LAYER_TABLE,
+  WO11_ARTICLES, CELL/DETAIL_CELL, COMPOSE_ORDER) — art
+  tables, no dial registry.
+
+Sheeting any of the four means adding an exported
+registry const to the system module — a system-side
+change, named here for their owning lanes, not made by
+this pass (receipts/DIAL-SHEET-BACKLOG.md).
 
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in

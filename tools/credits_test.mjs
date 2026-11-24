@@ -68,6 +68,14 @@ const { LIGHTING_DIALS } = await import('../client/js/ui.js');
 const { QUEST_DIALS } = await import('../client/js/systems/quests.js');
 const { STEALTH_DIALS } = await import('../client/js/systems/stealth.js');
 const { DIALOGUE_UI_DIALS } = await import('../client/js/ui.js');
+const { BATHHOUSE_DIALS } = await import('../client/js/systems/bathhouse.js');
+const { GENDER_DIALS } = await import('../client/js/systems/gender.js');
+const { LONSDALE_DIALS } = await import('../client/js/systems/lonsdale.js');
+const { SEWER_DIALS } = await import('../client/js/systems/sewers.js');
+const { TEAMJERKS_DIALS } = await import('../client/js/systems/teamjerks.js');
+const { TRAIN_DIALS } = await import('../client/js/systems/trainyards.js');
+const { WASHROOM_DIALS } = await import('../client/js/systems/washrooms.js');
+const { WATERFRONT_DIALS } = await import('../client/js/systems/waterfront.js');
 
 let checks = 0;
 function ok(cond, label) {
@@ -138,9 +146,23 @@ console.log('dials door');
   // and startScreen (WO-START's START_SCREEN_DIALS,
   // start-screen.js), doored at integration — the door
   // missing list is empty (receipts/V13-INTEGRATION.md).
+  // SUPERSEDED in place (DIAL-SHEET-BACKLOG, 2026-11-24):
+  // the key list gains the eight Wave B/C registries —
+  // bathhouse, gender, lonsdale, sewers, teamjerks,
+  // trainyards, washrooms, waterfront — doored by the
+  // backlog pass (receipts/DIAL-SHEET-BACKLOG.md,
+  // docs/DIAL-SHEET.md Addendum v15).
   ok(Object.keys(DIAL_REGISTRIES).sort().join(',')
-    === 'a11y,barCrowd,books,buff,bus,car,cognition,config,credits,dawn,day,dealing,depot,dialogueUi,encounters,episodes,federation,heat,input,jobs,label,lighting,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,port,press,quests,replay,skytrain,sleep,stain,startScreen,stealth,store,streetLife,streetlife,survival,sync,systems,transit,walls,weather,witness,zoneNet,zoneStatus,zoneUi',
-    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation + Closure Lane G witness/stealth + S6b DIALS8 dealing/heat/lighting/quests + Spawn & Traffic car + WO-5 port + WO-10 streetLife/streetlife + v13 label/startScreen — the door missing list is empty)');
+    === 'a11y,barCrowd,bathhouse,books,buff,bus,car,cognition,config,credits,dawn,day,dealing,depot,dialogueUi,encounters,episodes,federation,gender,heat,input,jobs,label,lighting,lonsdale,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,port,press,quests,replay,sewers,skytrain,sleep,stain,startScreen,stealth,store,streetLife,streetlife,survival,sync,systems,teamjerks,trainyards,transit,walls,washrooms,waterfront,weather,witness,zoneNet,zoneStatus,zoneUi',
+    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation + Closure Lane G witness/stealth + S6b DIALS8 dealing/heat/lighting/quests + Spawn & Traffic car + WO-5 port + WO-10 streetLife/streetlife + v13 label/startScreen + Wave B/C bathhouse/gender/lonsdale/sewers/teamjerks/trainyards/washrooms/waterfront — the door missing list is empty)');
+  ok(DIAL_REGISTRIES.bathhouse === BATHHOUSE_DIALS, "door key 'bathhouse' is the registry itself (WO-13b)");
+  ok(DIAL_REGISTRIES.gender === GENDER_DIALS, "door key 'gender' is the registry itself (WO-12)");
+  ok(DIAL_REGISTRIES.lonsdale === LONSDALE_DIALS, "door key 'lonsdale' is the registry itself (WO-7)");
+  ok(DIAL_REGISTRIES.sewers === SEWER_DIALS, "door key 'sewers' is the registry itself (WO-14)");
+  ok(DIAL_REGISTRIES.teamjerks === TEAMJERKS_DIALS, "door key 'teamjerks' is the registry itself (WO-13)");
+  ok(DIAL_REGISTRIES.trainyards === TRAIN_DIALS, "door key 'trainyards' is the registry itself (WO-6)");
+  ok(DIAL_REGISTRIES.washrooms === WASHROOM_DIALS, "door key 'washrooms' is the registry itself (WO-15)");
+  ok(DIAL_REGISTRIES.waterfront === WATERFRONT_DIALS, "door key 'waterfront' is the registry itself (WO-2)");
   ok(DIAL_REGISTRIES.car === CAR_TUNING, "door key 'car' is the registry itself (Spawn & Traffic)");
   ok(DIAL_REGISTRIES.label === LABEL_DIALS, "door key 'label' is the registry itself (v13 integration)");
   ok(DIAL_REGISTRIES.startScreen === START_SCREEN_DIALS, "door key 'startScreen' is the registry itself (v13 integration)");

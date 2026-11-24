@@ -5520,3 +5520,882 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 4): this pass signs the updated
   file and commits BOTH FACTORY-QUEUE.md and
   FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 5 SCOPE NOTE
+  2026-11-24: this pass records the completions
+  landed since closure pass 4 — surveys 049
+  through 055 (the thirteen-park census set
+  CLOSED), ART-026 through ART-037, the P0
+  playtest wave and the v13.1 deploy, the F-13,
+  F-15 and F-16 fixes, the parks register
+  integrations, and the death-cause wiring.
+  Every entry below was verified against its
+  receipt on disk and its commit in HEAD's
+  history before writing. One entry is booked
+  with a named gap: the playtest wave's receipt
+  and baseline (receipts/PLAYTEST-V13.md,
+  docs/playtest/BASELINE-V13.md) stand on disk
+  UNSIGNED and UNCOMMITTED at the time of this
+  pass — see that entry. Boundaries stand as
+  each receipt states them: TEST-VERIFIED
+  in-tree is not deployed, and no entry below
+  promotes a boundary its receipt did not.
+- RFC-004 049 — MORTON PARK SURVEY DONE
+  2026-11-24 (receipts/RFC004-049.md):
+  subproject 041–060 (park surveys), the
+  subproject's first TWO-parcel boundary. OSM
+  ways 362291266 (2,754 m², primary, ships as
+  the entry polygon) + 363907229 (422 m², in
+  additionalParcels), disjoint, 14.3 m apart;
+  register bounds are the union bbox. City
+  parks record parkid 202, 1800 Morton Ave, as
+  cross-check only (City record alone —
+  neither way carries addr tags). AREA
+  AGREEMENT on the combined figure: parcels
+  3,176 m² vs City 0.22 ha (2,200 m²), ratio
+  1.44 inside the 0.5–1.5 band. City
+  googlemapdest falls INSIDE the primary
+  parcel only (17.9 m from its boundary),
+  recorded as the inside it is, parcel named.
+  WASHROOM AGREEMENT on all three sources
+  (City flag "N", dealt layer zero, City
+  washroom dataset no site). SHORE CLEARANCE
+  over both parcels: no coastline point inside
+  either, nearest approach 71 m. Register
+  overlap none, surveyed-bounds overlap none.
+  Proof: park_survey 299/299, neighbours
+  unregressed, BOOT OK. One-vs-two register
+  entries named as integration's call (closed
+  by the parks integration entry below: ONE
+  union-bbox entry). Commit 4eb7ebc.
+  TEST-VERIFIED in-tree; not wired at this
+  commit, not deployed.
+- RFC-004 050 — DAVID LAM PARK SURVEY DONE
+  2026-11-24 (receipts/RFC004-050.md):
+  subproject 041–060. OSM way 37055742
+  verbatim (94 vertices, closed); the name
+  counted first — exactly one leisure=park
+  way bears it, its only other bearer a Mobi
+  bike-share node (namesake point, recorded,
+  not the park). City parks record parkid 16,
+  1300 Pacific Blvd, address CORROBORATED by
+  the way's addr tags. AREA AGREEMENT, the
+  closest in the survey: OSM polygon 43,466 m²
+  vs City 4.34 ha (43,400 m²), ratio 1.00.
+  City googlemapdest INSIDE (63.1 m). WASHROOM
+  DISAGREEMENT in three halves: City flag "Y",
+  dealt layer zero, and the City's own
+  washroom site ("West side", match: null)
+  standing inside the polygon — recorded in
+  checks.washroomFlag, not adjudicated. SHORE
+  TOUCH: boundary touches the true coastline
+  at 0 m, 12 coastline points of False Creek
+  way 850028420 inside — the survey's second
+  touch. The way's name:etymology:wikidata
+  Q465073 (the person) explicitly NOT promoted
+  to a park wikidata claim. Proof: park_survey
+  339/339, BOOT OK. Commit 1b2772f.
+  TEST-VERIFIED in-tree; not wired at this
+  commit, not deployed.
+- RFC-004 051 — GEORGE WAINBORN PARK SURVEY
+  DONE 2026-11-24 (receipts/RFC004-051.md):
+  subproject 041–060, the cleanest name count
+  in the survey (exactly one element of any
+  kind bears it). OSM way 37055593 verbatim
+  (61 vertices, wikidata Q5545799 — the park's
+  own). City parks record parkid 225, 450
+  Beach Crescent (City record alone, no addr
+  tags). AREA AGREEMENT: 23,853 m² vs City
+  2.49 ha (24,900 m²), ratio 0.96. City
+  googlemapdest INSIDE (70.3 m). WASHROOM
+  AGREEMENT on all three sources. SHORE NEAR
+  CLEARANCE 8.5 m — a third sign, neither
+  touch nor wide clearance (the test gained a
+  shoreNearMiss block). Proof: park_survey
+  376/376, BOOT OK. Commit d01d3b6.
+  TEST-VERIFIED in-tree; not wired at this
+  commit, not deployed.
+- RFC-004 052 — EMERY BARNES PARK SURVEY DONE
+  2026-11-24 (receipts/RFC004-052.md):
+  subproject 041–060. The first lane died
+  after the probe stage; the completion lane
+  built from the preserved probes without
+  re-probing. OSM way 37055818 verbatim (21
+  vertices, no wikidata, no addr tags; working
+  tags ship verbatim). City parks record
+  parkid 20, 1170 Richards St (City alone).
+  AREA AGREEMENT: 10,357 m² vs City 0.85 ha
+  (8,500 m²), ratio 1.22. City googlemapdest
+  INSIDE (25.1 m). WASHROOM AGREEMENT on all
+  three sources. SHORE INLAND CLEARANCE
+  450.4 m — a fourth kind, the survey's
+  widest (the relation was run anyway on a
+  downtown parcel, recorded honestly). Proof:
+  park_survey 414/414, BOOT OK. Commit
+  546a9fd. TEST-VERIFIED in-tree; not wired at
+  this commit, not deployed.
+- RFC-004 053 — COOPERS' PARK SURVEY DONE
+  2026-11-24 (receipts/RFC004-053.md):
+  subproject 041–060. OSM way 37058200
+  verbatim (65 vertices, closed; exactly one
+  element of any kind bears the name). City
+  parks record parkid 14, 1020 Marinaside
+  Crescent, address CORROBORATED by the way's
+  addr tags. AREA AGREEMENT: 23,543 m² vs City
+  1.71 ha (17,100 m²), ratio 1.38 — the widest
+  agreement recorded, still an agreement. City
+  googlemapdest INSIDE (20.9 m). WASHROOM
+  DISAGREEMENT of a new kind: City flag "N"
+  and the dealt layer agree, but the City's
+  own washroom dataset carries a site for this
+  park ("East side of baskeball court"
+  [dataset's spelling], Park - Portland Loo,
+  match: null) inside the polygon — the City's
+  two halves disagree with EACH OTHER;
+  recorded, not adjudicated. SHORE TOUCH
+  spanning TWO coastline ways: 0 m, 10
+  coastline points inside (1 of way 5455076, 9
+  of False Creek way 850028420) — the survey's
+  third touch, its first on two ways. The
+  parcel runs beneath the Cambie Bridge.
+  Proof: park_survey 455/455, BOOT OK. Commit
+  92e1d21. TEST-VERIFIED in-tree; not wired at
+  this commit, not deployed.
+- RFC-004 054 — CREEKSIDE PARK SURVEY DONE
+  2026-11-24 (receipts/RFC004-054.md):
+  subproject 041–060, the survey's second
+  two-parcel boundary. OSM ways 37058199
+  (16,025 m², primary) + 363059124 (8,202 m²,
+  second), disjoint, 16.5 m apart; register
+  bounds the union bbox. City parks record
+  parkid 15, 1455 Quebec Street (City record
+  alone — neither way carries addr tags). AREA
+  AGREEMENT on the combined figure: 24,227 m²
+  vs City 2.53 ha (25,300 m²), ratio 0.96
+  (neither parcel alone is the park's area).
+  City googlemapdest INSIDE the primary parcel
+  (40.5 m), not inside the second (153.3 m),
+  parcel named. WASHROOM AGREEMENT on all
+  three sources, with 053's check run and
+  passed (the City's two halves agree with
+  each other here). SHORE TOUCH on BOTH
+  parcels — the survey's fourth touch, its
+  first spanning FOUR coastline ways: 13
+  coastline points inside the two parcels
+  combined. Proof: park_survey 507/507, BOOT
+  OK. Commit f3b0615. TEST-VERIFIED in-tree;
+  not wired at this commit, not deployed.
+- RFC-004 055 — VANIER PARK SURVEY DONE
+  2026-11-24 (receipts/RFC004-055.md):
+  subproject 041–060, the THIRTEENTH AND LAST
+  of the thirteen census parks — with this
+  entry the census set 043–055 is CLOSED. A
+  new boundary kind: OSM maps the park not as
+  a way but as RELATION 17511676 (multipolygon,
+  wikidata Q7914902 — the park's own); its two
+  outer member ways ship verbatim as closed
+  rings — way 23198536 (124 vertices,
+  198,785 m²) as the entry polygon, way
+  1275791647 (40 vertices, 12,118 m²) in
+  additionalParcels — disjoint, 6.9 m apart,
+  register bounds the union bbox. The name's
+  only other bearer is a Mobi docking-station
+  way (a namesake, not the park). City parks
+  record parkid 120, 1000 Chestnut Street
+  (City record alone — no addr tags anywhere).
+  AREA AGREEMENT on the combined figure:
+  210,903 m² vs City 16.95 ha (169,500 m²),
+  ratio 1.24. City googlemapdest INSIDE the
+  primary ring (143.7 m), not inside the
+  second (166.9 m). WASHROOMS: 050's
+  combination — City flag "Y", dealt layer
+  zero, the City's own "Burrard Civic Marina"
+  site (match: null) inside the primary ring;
+  the City's two halves checked against each
+  other per 053's lesson and agreeing with
+  each other. SHORE TOUCH on the primary ring
+  only — the survey's fifth touch: 0 m, 12
+  coastline points inside spanning two ways;
+  the second ring holds none, 218.1 m clear.
+  Proof: park_survey 561/561, neighbours
+  green, BOOT OK. Commit 5b353e6.
+  TEST-VERIFIED in-tree; the register merge
+  is booked in the parks integration follow-on
+  entry below.
+- RFC-004 ART 026 — SEQUEL 138 DONE
+  2026-11-24 (receipts/RFC004-ART-026.md):
+  subproject 021–040, sixth advance. Sequel
+  138, OSM way 298465053, 138 E Hastings — the
+  mixed-use block on the old Pantages Theatre
+  site (Studio One Architecture, 2015, 97
+  units). BUILT:
+  client/assets/buildings/sequel-138.png —
+  3137×2524, EXACTLY 2× its draw rect, 80.8%
+  painted + one registry entry [298465053,
+  'sequel-138'] in client/js/building-art.js.
+  Identity grounded against a reference photo
+  (six-storey light-gray panel block, mustard/
+  coral window accents, "138" over the
+  entrance) — no collision. LANE HISTORY, on
+  the record: the first lane died leaving the
+  full build uncommitted in-tree; the
+  coordinator verified the suite green
+  directly; the record lane ran the battery
+  (ART-021..025 15/15 ×5, WO34 61/61, BOOT OK)
+  and wrote the receipt, but signing + commit
+  were blocked by the write-layer outage; the
+  recovery lane waited it out and landed both
+  commits. Proof: rfc004_art026_test 15/15,
+  WO34 61/61 (dressed count 10). Commits
+  1e4ac75 + receipt addendum 5d84123.
+  TEST-VERIFIED in-tree. NOT deployed.
+- RFC-004 ART 027 — REGENT HOTEL DONE
+  2026-11-24 (receipts/RFC004-ART-027.md):
+  subproject 021–040, seventh advance. Regent
+  Hotel, OSM way 298465051, 160 E Hastings —
+  the 1913 eight-storey Chicago-style brick
+  hotel (Art Clemes; architect Emil G.
+  Guenther), 153-room SRO, closed by city
+  order June 2018, city-owned since
+  expropriation. BUILT:
+  client/assets/buildings/regent-hotel.png —
+  893×2506 opaque RGB, sha256 690c039c…,
+  EXACTLY 2× its draw rect (446×1253) +
+  registry entry [298465051, 'regent-hotel'].
+  Identity verified BEFORE generating (the
+  ART-025 lesson); no collision (the Balmoral
+  opposite is a different, already-dressed
+  polygon). Master 1 REJECTED on inspection —
+  its blade sign carried SEVEN letter boxes
+  (R-E-G-E-N-T-T); master 2 spells REGENT in
+  exactly six and was composited with NATIVE
+  PIXELS ONLY, zero resampling. DISCLOSED: the
+  portrait reads eleven window rows / six bays
+  against the real eight storeys / five bays
+  (the rect's fiction, ART-021 class). Proof:
+  rfc004_art027_test 15/15 (87.4% painted),
+  ART-021..026 15/15 each superseded in place,
+  WO34 65/65 (dressed count 11), BOOT OK.
+  Commit 5e94286. TEST-VERIFIED in-tree. NOT
+  deployed.
+- RFC-004 ART 028 — COLUMBIA HOTEL DONE
+  2026-11-24 (receipts/RFC004-ART-028.md):
+  subproject 021–040, eighth advance. The New
+  Columbia Hotel, OSM way 299585390, 303
+  Columbia St (HistoricPlaces.ca id 7900:
+  southern part three storeys 1910–1920,
+  northern section six storeys 1925–1950,
+  brick with stone trim, ground-floor beer
+  parlour; recorded discrepancy: OSM
+  start_date=1900 vs the register's dates —
+  the register governs). BUILT:
+  client/assets/buildings/columbia-hotel.png
+  — 1068×2591, sha256 f39d976a…, EXACTLY 2×
+  its draw rect (534×1296) + registry entry
+  [299585390, 'columbia-hotel']. The first
+  lane died after generating two masters; the
+  completion lane audited them first — master
+  1 REJECTED on massing (wide panorama, 4+2
+  storeys against the documented 6+3), master
+  2 ACCEPTED (signs read letter-by-letter:
+  blade C-O-L-U-M-B-I-A, fascia COLUMBIA
+  HOTEL, BEER PARLOUR • PUB) and composited
+  native pixels only. DISCLOSED: 63.3%
+  painted — the lowest of the advances;
+  measured regional dark fractions prove it is
+  the master's darker palette, not surround.
+  Proof: rfc004_art028_test 15/15,
+  ART-021..027 15/15 superseded in place, WO34
+  69/69 (dressed count 12), BOOT OK. Commit
+  0b980ac. TEST-VERIFIED in-tree. NOT
+  deployed. (This delivery was later swept out
+  of HEAD by the death-cause lane's first
+  commit and restored byte-identical — see the
+  death-cause entry below.)
+- RFC-004 ART 029 — HAMPTON HOTEL DONE
+  2026-11-24 (receipts/RFC004-ART-029.md):
+  subproject 021–040, ninth advance. Hampton
+  Hotel, OSM way 299348074, 124 Powell St —
+  three-storey 1912 rooming house
+  (HistoricPlaces.ca id 7883), dark brick in
+  four recessed bays, 46 units of MPA
+  supportive housing today. BUILT:
+  client/assets/buildings/hampton-hotel.png —
+  983×2420, sha256 35ee2d3f…, EXACTLY 2× its
+  draw rect + registry entry [299348074,
+  'hampton-hotel']. Master 1 ACCEPTED (fascia
+  HAMPTON HOTEL and 124 POWELL STREET
+  letter-exact at native resolution); master 2
+  REJECTED on massing/palette. Width came by
+  strip REMOVALS (this master was wider than
+  its rect). DISCLOSED: the portrait reads
+  four window rows vs the real three storeys
+  (the standing rect fiction). Proof:
+  rfc004_art029_test 15/15 (70.7% painted),
+  ART-021..028 15/15 superseded in place, WO34
+  73/73 (dressed count 13), BOOT OK. Commit
+  30751c9 + append-only receipt correction
+  a46fd75 (the ART-028 restoration
+  attribution). TEST-VERIFIED in-tree. NOT
+  deployed.
+- RFC-004 ART 030 — MOLSON HOTEL DONE
+  2026-11-24 (receipts/RFC004-ART-030.md):
+  subproject 021–040, tenth advance. Molson
+  Hotel, OSM way 298465046, 166 E Hastings —
+  the 1911 Molson's Bank East End Branch (H.L.
+  Stevens; HistoricPlaces.ca id 8290 as
+  "Roosevelt Hotel"), six-storey reinforced-
+  concrete Edwardian, yellow brick, operator
+  Portland Hotel Society. BUILT:
+  client/assets/buildings/molson-hotel.png —
+  620×2466, sha256 c08b517a…, EXACTLY 2× its
+  draw rect + registry entry [298465046,
+  'molson-hotel']. Master 1 ACCEPTED (MOLSON
+  HOTEL and 166 EAST HASTINGS letter-exact);
+  master 2 REJECTED on documented detail.
+  Defects caught by inspection and fixed
+  before shipping, disclosed in the receipt:
+  the first build's fascia read "IOLSON HOTE"
+  (letter span mis-measured) and its ground
+  arches were sheared by a zone boundary — the
+  final lettering is the master's untouched
+  pixels. Proof: rfc004_art030_test 15/15
+  (79.2% painted), ART-021..029 15/15
+  superseded in place, WO34 77/77 (dressed
+  count 14), BOOT OK. Commit 7796b9d.
+  TEST-VERIFIED in-tree. NOT deployed.
+- RFC-004 ART 031 — OPPENHEIMER BUILDING DONE
+  2026-11-24 (receipts/RFC004-ART-031.md):
+  subproject 021–040, eleventh advance.
+  Oppenheimer Building, OSM way 299348079, 100
+  Powell St — Vancouver's OLDEST brick
+  building (1886, architect Noble Stonestreet
+  Hoffar; HistoricPlaces.ca id 7880),
+  three-storey brick warehouse, Oppenheimer
+  Brothers wholesale grocery, temporary City
+  Hall, today the Warehouse Studio. BUILT:
+  client/assets/buildings/
+  oppenheimer-building.png — 892×2407, sha256
+  f64cf590…, EXACTLY 2× its draw rect +
+  registry entry [299348079,
+  'oppenheimer-building']. Master 1 ACCEPTED
+  (OPPENHEIMER BUILDING and 100 POWELL STREET
+  letter-exact); master 2 REJECTED on
+  documented detail (open loggia ground floor,
+  oversized cornice). Native pixels only.
+  DISCLOSED: the portrait reads five window
+  rows against the real three storeys (the
+  dealt silhouette is 37.6 m tall for a ~15 m
+  building — the rect's fiction). Proof:
+  rfc004_art031_test 15/15 (80.0% painted),
+  ART-021..030 15/15 superseded in place, WO34
+  81/81 (dressed count 15), BOOT OK. Commit
+  40ae61e. TEST-VERIFIED in-tree. NOT
+  deployed.
+- RFC-004 ART 032 — BRUCE ERIKSEN PLACE DONE
+  2026-11-24 (receipts/RFC004-ART-032.md):
+  subproject 021–040, twelfth advance. Bruce
+  Eriksen Place, OSM way 295876021, 380 Main
+  St — 1996, architect Gregory Henriquez, 35
+  self-contained units, operator Neighbourhood
+  Housing Society, named for DERA founder
+  Bruce Eriksen; character-defining: Blake
+  Williams' 15 balcony word panels, six B/W
+  silkscreen-photo ceramic murals, red
+  entrance drum. BUILT:
+  client/assets/buildings/
+  bruce-eriksen-place.png — 1927×1210, sha256
+  99915b61…, EXACTLY 2× its draw rect +
+  registry entry [295876021,
+  'bruce-eriksen-place']. Master 1 REJECTED on
+  massing/drum/lighting; master 2 ACCEPTED —
+  fascia and all 15 words (COMMIT HOPE CHANGE
+  / DREAM VOTE ELECT / SHARE HOME TRUST /
+  VISION WORK VOICE / DIGNITY RESPECT
+  COURAGE) letter-verified at native
+  resolution. Defect caught by inspection and
+  fixed before shipping: the first build
+  sheared the caps off SHARE/HOME/TRUST (glyph
+  tops six rows above the slice's first cut);
+  boundary moved, rebuilt, re-inspected.
+  Proof: rfc004_art032_test 15/15 (83.6%
+  painted), ART-021..031 15/15 superseded in
+  place, WO34 85/85 (dressed count 16), BOOT
+  OK. Commit e9de322. TEST-VERIFIED in-tree.
+  NOT deployed.
+- RFC-004 ART 033 — FOUR CORNERS COMMUNITY
+  BANK DONE 2026-11-24
+  (receipts/RFC004-ART-033.md): subproject
+  021–040, thirteenth advance. Four Corners
+  Community Bank, OSM way 136962414, 390 Main
+  St — the 1927 Bank of Montreal temple bank
+  at Main & Hastings (province bought the
+  building for $900,000; the community bank
+  opened April 15, 1996, operated 1996 →
+  spring 2004); one-storey neoclassical, light
+  stone, giant Ionic colonnade, BANK OF
+  MONTREAL carved in the frieze. BUILT:
+  client/assets/buildings/four-corners-bank
+  .png — 2341×1203, sha256 c5162bd2…, EXACTLY
+  2× its draw rect + registry entry
+  [136962414, 'four-corners-bank']. Master 1
+  ACCEPTED (frieze BANK OF MONTREAL and
+  hanging sign FOUR / CORNERS letter-exact);
+  master 2 REJECTED on palette/composition/
+  surgery depth. Native pixels only: the
+  frieze takes all width growth in letter-free
+  margins — letters untouched. Proof:
+  rfc004_art033_test 15/15 (85.0% painted),
+  ART-021..032 15/15 superseded in place, WO34
+  89/89 (dressed count 17), BOOT OK. Commit
+  44bb13d. TEST-VERIFIED in-tree. NOT
+  deployed.
+- RFC-004 ART 034 — THE LUX DONE 2026-11-24
+  (receipts/RFC004-ART-034.md): subproject
+  021–040, fourteenth advance. The Lux, OSM
+  way 299584086, 65 E Hastings — 2009
+  Gomberoff Bell Lyon, 92 RainCity studio
+  units on the old Lux Theatre site. BUILT:
+  client/assets/buildings/the-lux.png —
+  1944×2486, sha256 4f7a3115…, EXACTLY 2× its
+  draw rect + registry entry [299584086,
+  'the-lux']. Master 1 ACCEPTED (THE LUX and
+  65 letter-verified; massing = the documented
+  9 storeys); master 2 REJECTED on massing.
+  Two inspection cuts rejected and rebuilt
+  before shipping, disclosed: growth first
+  placed at the cap slots (blew the narrow
+  slots into wide windows), then band
+  background slivers carried through the
+  widening (navy void stripes) — the shipped
+  build grows on the cream piers over per-band
+  measured content spans. DISCLOSED: warm
+  share 2.1% (documented daytime building,
+  most windows dark; suite warm floor set to
+  the measured palette per the recalibration
+  convention). Proof: rfc004_art034_test 15/15
+  (91.9% painted), ART-021..033 15/15
+  superseded in place, WO34 93/93 (dressed
+  count 18), BOOT OK. Commit 6dffca8.
+  TEST-VERIFIED in-tree. NOT deployed.
+- RFC-004 ART 035 — McLENNAN AND McFEELY
+  BUILDING DONE 2026-11-24
+  (receipts/RFC004-ART-035.md): subproject
+  021–040, fifteenth advance. McLennan and
+  McFeely Building, OSM way 136251336, 55 E
+  Cordova (alt_name Koret Lofts;
+  HistoricPlaces.ca id 1174) — 1906
+  five-storey buff pier-and-spandrel brick
+  warehouse, architect Edward Evans Blackmore,
+  brick corbelling, Cordova fire escapes.
+  BUILT: client/assets/buildings/
+  mclennan-mcfeely.png — 4972×2577, sha256
+  cb0e3445…, EXACTLY 2× its draw rect +
+  registry entry [136251336,
+  'mclennan-mcfeely']. Master 1 ACCEPTED
+  ("McLENNAN & McFEELY" and "55" letter-exact;
+  12 bays × 4 rows + ground = the documented 5
+  storeys; escape present); master 2 REJECTED
+  on the record (no fire escape, duplicated
+  "55", dentil band reading as metal cornice).
+  First build rejected on inspection and
+  rebuilt — three defects (cornice strip
+  stacking, edge-pier donor tiling,
+  buzzer-strip stacking down the '55' pier),
+  all disclosed. Proof: rfc004_art035_test
+  15/15 (82.3% painted), ART-021..034 15/15
+  superseded in place, WO34 97/97 (dressed
+  count 19), BOOT OK. Commit d273af3.
+  TEST-VERIFIED in-tree. NOT deployed.
+- RFC-004 ART 036 — COMMERCIAL BLOCK DONE
+  2026-11-24 (receipts/RFC004-ART-036.md):
+  subproject 021–040, sixteenth advance.
+  Commercial Block, OSM way 136251332, 211
+  Columbia St (HistoricPlaces.ca id 2808):
+  southern part two storeys / nine bays
+  (William Blackmore, 1893), northern addition
+  three storeys / four bays (c.1905–08), red
+  brick with split-faced stone bands, parapet
+  name panel. BUILT:
+  client/assets/buildings/commercial-block.png
+  — 2591×2439, sha256 0493f4ad…, EXACTLY 2×
+  its draw rect + registry entry [136251332,
+  'commercial-block']. THREE masters
+  generated, all preserved: master 1 ACCEPTED
+  with surgery (panel letter-exact "COMMERCIAL
+  BLOCK"; faults were massing only), masters 2
+  and 3 REJECTED. Generation never converged
+  on the documented storeys, so massing was
+  restored from master 1 by native-pixel band
+  deletion + whole-bay repeats; two
+  shipped-candidate builds were rejected on
+  inspection and rebuilt, disclosed. Proof:
+  rfc004_art036_test 16/16 (84.9% painted),
+  ART-021..035 15/15 superseded in place, WO34
+  101/101 (dressed count 20), BOOT OK. Commit
+  1adce03. TEST-VERIFIED in-tree. NOT
+  deployed.
+- RFC-004 ART 037 — VANCOUVER CRIMINAL COURT
+  DONE 2026-11-24 (receipts/RFC004-ART-037.md):
+  subproject 021–040, seventeenth advance.
+  Vancouver Criminal Court, OSM way 136259209,
+  222 Main St — Vancouver Provincial Court
+  (criminal), opened May 30, 1975; Brutalist
+  multi-storey grey concrete slab, strict
+  window grid, deep planter ledges with
+  trailing greenery, covered entrance on large
+  cylindrical columns, raised "PROVINCIAL
+  COURT OF BRITISH COLUMBIA" facade lettering.
+  Identity verified three ways (shipped
+  geometry, the OSM way's own tags — operator
+  Provincial Court of British Columbia,
+  wikidata Q7252628 — and the published
+  record). BUILT:
+  client/assets/buildings/
+  vancouver-criminal-court.png — 3300×5296,
+  EXACTLY 2× its draw rect + registry entry
+  [136259209, 'vancouver-criminal-court'].
+  Master 1's lettering verified letter-by-
+  letter at native resolution. Proof:
+  rfc004_art037_test 16/16 (74.0% painted),
+  ART-021..036 superseded in place (dressed
+  count 20 → 21), WO34 registry 23 → 24
+  footprints, BOOT OK. Next in slice order:
+  Hotel Empress (way 297417367). Commit
+  3121340 (HEAD at the time of this pass).
+  TEST-VERIFIED in-tree. NOT deployed.
+- P0 PLAYTEST WAVE + v13.1 DEPLOY — F-14 FIXED
+  AND LIVE, WAVE BOOKED WITH A NAMED GAP
+  2026-11-24 (receipts/PLAYTEST-V13.md +
+  docs/playtest/BASELINE-V13.md): Zack's
+  2026-11-24 00:51 PST "No game" was a
+  RETURNING-PLAYER defect: v13 shipped the 4×
+  world with PLAYER_STATE_SCHEMA still v1 and
+  no migration, so a v12-era save resumed at
+  old-frame pixels in the empty NW (seeded
+  repro: boots (5000, 2662) into void; fresh
+  boot correct at (139499, 137335));
+  SW_CACHE.version stayed 2, so returning
+  browsers could serve the v12 shell
+  indefinitely. FIX (verified in HEAD's
+  history): PLAYER_STATE_MIGRATIONS[1] scales
+  v1 positions ×4 from the old spawn anchor
+  onto Map.spawnPoints[0]; schema 1→2,
+  SW_CACHE 2→3 — commit 0efaf26, with the
+  wave's harness extensions at 1c49aa6. Proof
+  on the fix: save_schema 30/30 incl. 3
+  migration checks; the seeded save boots at
+  (154672, 137108) ON HASTINGS STREET on the
+  shipped dist. DEPLOY: Build-Id
+  skidz-bundle-v13.1-bdc2e00476f9 LIVE per the
+  receipt (deploy.py DEPLOY_DONE, verify.py
+  VERIFY_OK byte-identical, cache-busted
+  manifest returns v13.1); itch zip refreshed
+  to v13.1. BATTERY (v13.1, ≥3 seeds): 28
+  runs, 0 PASS / 28 FAIL as-run; SHIP GATE:
+  FAIL (19) — stated plainly, not smoothed.
+  Verdicts: F-12 corrupted account
+  PROVEN-FIXED (3/3); F-02 hunger PROVEN-FIXED
+  (starvation deaths watched live twice),
+  traffic STILL-PRESENT; F-10 recovery PROVEN
+  on v13.0, UNREACHED on v13.1; F-01/F-03/
+  F-05/F-07/F-08 STILL-PRESENT; F-13
+  STILL-PRESENT, worse (0/811) — fixed since,
+  see the F-13 entry below; F-15 NEW (harness
+  budgets on the old frame — the largest
+  single cause of FAIL rows) — fixed since,
+  see below; F-16 NEW (Carter-Cotton wall) —
+  fixed since, see below; 03:00 capture STILL
+  OWED (renderer crashed in all attempts).
+  Regression on the v13.0 tree: 105/120
+  suites, 6,396/6,444 checks. NAMED GAP: the
+  wave's receipt and baseline stand on disk
+  UNSIGNED (no .sig, no manifest entry; wsign
+  verify fails at the time of this pass) and
+  UNCOMMITTED (untracked in git status) —
+  their signing + selective commit were
+  blocked by the write-layer outage and the
+  detached retry loops did not land them. The
+  fix half of this entry is verified against
+  commits in history; the deploy + battery
+  half rests on the on-disk receipt alone and
+  is booked UNVERIFIED against committed
+  evidence until the two files are signed and
+  committed. OPERATIONALLY-VERIFIED still
+  waits on Zack reloading play.cutecity.cc
+  (his save migrates on first boot).
+- F-13 — EXPLORER COVERAGE DIAGNOSED + FIXED
+  2026-11-24 (receipts/F13-EXPLORER.md): the
+  v13.1 battery's X1 visited 0 of 811
+  waypoints. Diagnosed headless over the
+  shipped dist + the game's own collision
+  model (no browser — Chromium SIGTRAP-dead on
+  this VM). The waypoint set was NOT stale
+  (806 headless-countable in the current
+  frame); the broken layer was the X1
+  session's own targeting + ordering in
+  tools/playtest/sessions.mjs: (1) centroid
+  targeting — 374/806 points beyond goto's
+  60 px arrival radius from walkable ground,
+  277/806 ≥160 px away, so the shipped <160 px
+  visit check could NEVER fire for them under
+  any steering (worst: Steamworks 2,919 px);
+  (2) shuffle leg geometry — median leg
+  17,417 px = 68 s of the 100 s leg budget at
+  full sprint, 25.5% of legs exceed the whole
+  budget in free space. A mirror of the as-run
+  pilot reproduces 0, 0, 1 visits (as-run: 0);
+  both fixes together → 35. FIX IS
+  HARNESS-ONLY: new tools/playtest/explorer
+  .mjs (bodyFits, standPointFor,
+  planExplorerRoute); X1 consumes stand-points
+  nearest-first; new metrics
+  waypointsReachable/Unreachable name the 277
+  every run; the visit check + coverage
+  denominator are UNCHANGED (ratios stay
+  comparable with v12/v13). Proof:
+  explorer_route_test 14/14 (as-run shape
+  asserted ≤1 visit; fixed shape ≥30, measured
+  35); neighbours green incl. budget_test
+  26/26. STRUCTURAL CEILING NAMED: 529/806
+  (65.6%) under the shipped <160 check —
+  raising it (dealt entrance points or a
+  radius change) is a world/data decision, not
+  taken. Commit 3cbf489. TEST-VERIFIED at
+  harness level; the embodied X1 re-run is
+  owed to the next playtest wave (needs
+  Chromium).
+- F-15 — PLAYTEST HARNESS BUDGETS RESTATED TO
+  THE SHIPPED FRAME, FIXED 2026-11-24
+  (receipts/F15-BUDGETS.md): F-15 was the
+  battery's largest single FAIL cause — step
+  budgets were never restated from the old
+  8 px/m frame, so errands completed ~5 min
+  after the 420 s budget expired (+699¢ late
+  pay proven). FIX: new tools/playtest/budget
+  .mjs is the single derivation point — scale
+  READ from DTES_DATA.meta.pixelsPerMeter (32,
+  no second constant), foot baseline 5.625 m/s
+  (the game's own 180 px/s; sprint never
+  credited), budget = distance / speed ×
+  MARGIN 3, FLOOR 30 s, DWELL 60 s, REPLANS 3;
+  every flat travel budget in personas/
+  sessions/smoke derives or is gone. THE
+  SECOND CLOCK (this lane's key find, and its
+  own corrected error): a job completes on the
+  JOB MACHINE's clock, not the pilot's feet —
+  dist/js/jobs.js rides the job marker along
+  each phase route at dials.walkPxPerSec =
+  111 px/s and pays when the last phase
+  finishes; the first derivation keyed to the
+  pilot's distance and S8 falsified it in
+  95 s; the shipped derivation keys the
+  deadline per phase to the remaining phase
+  routes at the job's leg speed. The falsified
+  first cut is recorded in the receipt, not
+  smoothed. Proof: budget_test 26/26 (scale
+  provenance, both clocks' arithmetic, the S8
+  trap, source scans), BOOT OK. S8's job-step
+  re-run is NOT green, said plainly: with the
+  phase-derived deadline the job stayed
+  legitimately in progress for the full
+  1,643 s run (no budget false-kill — the
+  F-15 failure mode did not recur), but the
+  pilot sat walled at the F-16 Carter-Cotton
+  pinch (fixed since, next entry) and this
+  VM's frame clamp does the rest. NOTED, out
+  of scope, routed: dist/js/jobs.js dials
+  still read the 8 px/m frame
+  (pixelsPerMeter: 8 — errand pay computed on
+  4× the real metres; walkPxPerSec: 111 is
+  "5 km/h at 8 px/m") — game-side balance, not
+  touched; the harness budgets against the
+  game as shipped. Commit 8dcc261.
+  TEST-VERIFIED; harness only, no game code
+  changed, NOT deployed.
+- F-16 — CARTER-COTTON PINCH FIXED: STREETS
+  WIN THEIR OWN GROUND 2026-11-24
+  (receipts/F16-CARTER-COTTON.md): the
+  playtest wave's F-16 — the Carter-Cotton
+  Building footprint walled Hastings at band
+  centre (x ≈ 142,490–143,010, only a southern
+  gutter threading); it held S11's pilot ~4
+  game-hours and set up its starvation. ROOT
+  CAUSE, measured: the collision grid is built
+  from building polygons only — streets are
+  never carved — AND the dealt building layer
+  sits at a uniform (+2322, +1781) px
+  translation from the game's projection
+  frame, measured over all 2,157 footprints
+  against their OSM geometry (no exceptions).
+  Carter-Cotton's true position clears the
+  Hastings band by 1,469 px (45.9 m); dealt,
+  it covers the band to 9 px from its south
+  edge. Before-probe: centre row Cambie→Main
+  572/1431 open; band walk BLOCKED.
+  Alternatives rejected on evidence
+  (translating the whole layer moves pinches,
+  doesn't cure them — Hastings has 34
+  full-depth sealed runs in BOTH frames;
+  moving Carter-Cotton alone is dishonest —
+  its true lot is occupied in the dealt
+  frame). FIX (client/js/map.js, the port
+  precinct's own rule dealt network-wide —
+  "the footprint that swallows the street
+  loses to the street"): after the port block,
+  every dealt avenue and cross street carves
+  its own rect back open; no footprint moves
+  or shrinks; drawing untouched. One coupled
+  side effect, also fixed: the carve made the
+  Hastings roadway the nearest fitting ground
+  for the Pigeon Park spawn ring search — the
+  sidewalk rule is now a stated offRoadway
+  predicate required by both outward spawn
+  searches. Proof: new suite
+  tools/f16_carter_cotton_test.mjs 11/11 —
+  centre row 1431/1431, band walk REACHED,
+  Carter-Cotton 1550/1550 deep samples solid,
+  footprint byte-identical to shipped
+  geometry; neighbours green; full regression
+  112/120 suites, 6,658/6,670 checks vs the
+  v13.0 baseline's 105/120 — the 8 reds are
+  all baseline reds, ZERO new reds. The
+  layer's uniform offset itself is recorded
+  in the receipt as a measured fact and a
+  decision above this lane. Commit 21cce57.
+  TEST-VERIFIED in-tree at body-box
+  resolution; embodied proof owed by the
+  playtest pipeline. NOT deployed (lands with
+  the next bundle).
+- INTEGRATION — PARKS REGISTER MERGE FOR
+  SURVEYS 041–054 DONE 2026-11-24
+  (receipts/INTEGRATION-PARKS-041-054.md): the
+  fourteen surveyed parks enter PARKS
+  (client/js/parks.js 11 → 25), bounds
+  byte-equal to each shipped registerEntry
+  (probe: 14/14, zero duplicate ids). Art
+  needed no assets.js edit — assets.js derives
+  park:<id> per PARKS entry by construction,
+  so merging IS the registration; with no
+  bespoke dioramas yet, all fourteen draw
+  PARKS-GAP's labelled fallback — no
+  placeholder art fabricated. The receipts'
+  constraints carried exactly: Morton +
+  Creekside each merge as ONE union-bbox entry
+  (the two-parcel shape decision, shared with
+  049/054, taken as surveyed); Nelson
+  (21,663 m² vs City 11,600, ratio 1.87) and
+  Barclay (9,207 vs 5,600, ratio 1.64) notes
+  carry the SURVEYED figures with the
+  divergences named — never the smoothed
+  number; the four washroom disagreements
+  (Barclay, Sunset Beach, David Lam, Coopers')
+  are named in their notes and the dealt
+  washroom layer is byte-untouched — nothing
+  dealt, moved or removed (the §B washroom
+  decisions stay open, named in the receipt);
+  Devonian Harbour merges as its own entry as
+  surveyed, stanley-park byte-identical (bbox
+  intersection 0.904 on record). washrooms §B
+  superseded in place: canon still asserted
+  for the WO-8 eleven + gap pair (washrooms
+  #24/#25 now resolve against the register
+  proper), and the twelve census parks pin the
+  measured no-washroom state under a named
+  list that fails loudly if a future lane
+  deals one. Proof: parks_gap 80/80,
+  park_survey 561/561, washrooms 261/261,
+  city_records 23/23, dial_sheet 203/203, BOOT
+  OK — in the working tree AND a clean
+  worktree of HEAD; full regression 141/151
+  with every red attributed, ZERO reds
+  attributable to the merge. Commit 9df1464.
+  TEST-VERIFIED in-tree. NOT deployed.
+- INTEGRATION FOLLOW-ON — VANIER PARK REGISTER
+  MERGE DONE 2026-11-24
+  (receipts/INTEGRATION-PARKS-055.md):
+  vanier-park enters PARKS (25 → 26) as ONE
+  entry spanning both rings of OSM relation
+  17511676 (union bbox, bounds byte-equal to
+  the survey's shipped registerEntry),
+  following the 041–054 idiom exactly; art
+  registers by construction (labelled fallback
+  until its diorama lands). The note carries
+  the surveyed text verbatim plus the riders:
+  combined area agreement (210,903 m² vs City
+  169,500 m², ratio 1.24), shore touch on the
+  primary ring (12 coastline points inside,
+  two ways), the 050-pattern washroom clause
+  (City flag "Y", its own "Burrard Civic
+  Marina" site inside the primary ring, dealt
+  layer zero — named, not adjudicated; dealt
+  washroom layer byte-untouched), and the Mobi
+  namesake. washrooms gains vanier-park on the
+  measured-no-washroom list (262/262);
+  parks_gap count 25 → 26 (82/82); park_survey
+  561/561 with the collision block recomputing
+  vanier against the other 25. Proof: probe
+  12/12; the six named suites green in the
+  working tree AND a clean worktree of HEAD.
+  WITH THIS MERGE THE REGISTER HOLDS EVERY
+  SURVEYED PARK — the 041–055 register step is
+  COMPLETE. Still owed elsewhere, unchanged:
+  the §B washroom decisions (046/047/050/053/
+  055), the waterline decision for shore-touch
+  parks, and the 057–060 diorama passes.
+  Commit cd59bbb. TEST-VERIFIED in-tree. NOT
+  deployed.
+- INTEGRATION — DEATH-CAUSE WIRING DONE
+  2026-11-24 (receipts/INTEGRATION-DEATH-
+  CAUSES.md): consolidation-60's open red
+  closed — last_remainders 35/39 → 39/39, and
+  WO-7's 'crabs' cause enters the vocabulary.
+  The chain into stain.js was intact; THREE
+  separate breaks kept causes from ever
+  reaching it (probes preserved in
+  ~/workspace/skidz-deathprobe-scratch): (1)
+  BUS — a clock mismatch, not a missing wire:
+  the test prospected the fleet at a direct
+  hour while the shipped loop steps transit at
+  game.hour, and the GTFS sim re-anchors on
+  >0.5h drift, re-dealing the whole fleet — a
+  bus found at hour 12 is gone after 10 steps
+  at any other hour; the stain end was proven
+  sound independently. (2) CAR — the door's
+  downed rule: 'traffic' ∈
+  EFFECT_TABLE.survivableCauses, so one lethal
+  hit downs the body at 1 HP and the ambulance
+  treats it back — no death, ever; that
+  downing is the pinned Lane C design, and the
+  door's kill shape is a second lethal hit
+  while downed. (3) CRABS — a missing key:
+  never added to DEATH_CAUSES, so
+  normalizeCause('crabs') folded to 'dead',
+  and ui.js had no epitaph for it. FIXES
+  (smallest, in idiom, ZERO game-behaviour
+  change): the bus check prospects at
+  game.hour (no assertion changed); the car
+  check lands a second clip on the downed
+  body; 'crabs' added to DEATH_CAUSES with the
+  drip (wet) ghost skin and its verbatim WO-7
+  epitaph in ui.js DEATH_CAUSE_LINES. Proof:
+  last_remainders 39/39 (runtime 290 s →
+  46 s), death_causes OK, stain 38/38, port
+  52/52, lonsdale 36/36, waterfront 32/32,
+  dial_sheet 203/203, BOOT OK; every cause in
+  DEATH_CAUSES now normalizes to itself.
+  INCIDENT, disclosed in the receipt addendum:
+  the lane's first commit (43ce4e4) chained
+  git add && git commit and the shared index's
+  staged residue swept ART-028's just-committed
+  delivery into it (18 files); repaired
+  append-only via temporary index in 84b6d16 —
+  all 12 swept paths verified byte-identical
+  to ART-028's 0b980ac and restored, final diff
+  vs 0b980ac shows exactly the lane's 6 files,
+  ART-028's suite passes 15/15 on the final
+  tree. Commits 43ce4e4 + repair 84b6d16.
+  TEST-VERIFIED in-tree. NOT deployed.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 5): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

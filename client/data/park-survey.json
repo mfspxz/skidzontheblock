@@ -1,6 +1,6 @@
 {
   "format": "skidz-park-survey/1",
-  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park).",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square).",
   "frame": {
     "originLat": 49.32,
     "originLon": -123.17,
@@ -1064,6 +1064,304 @@
           "retrieved": "2026-11-24"
         },
         "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Nelson Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's (the OSM way carries no addr tags, so no second source corroborates it)."
+      }
+    },
+    {
+      "id": "barclay-heritage-square",
+      "name": "Barclay Heritage Square",
+      "address": "1433 Barclay St, Vancouver, BC",
+      "registerEntry": {
+        "id": "barclay-heritage-square",
+        "name": "Barclay Heritage Square",
+        "lonW": -123.1331401,
+        "lonE": -123.1310819,
+        "latS": 49.2865969,
+        "latN": 49.2879155,
+        "note": "The West End heritage square at Barclay & Nicola — a lawn block among the old houses."
+      },
+      "polygon": [
+        [
+          -123.1321311,
+          49.2879095
+        ],
+        [
+          -123.1321415,
+          49.2879137
+        ],
+        [
+          -123.1321551,
+          49.2879155
+        ],
+        [
+          -123.1321694,
+          49.2879152
+        ],
+        [
+          -123.1321857,
+          49.287913
+        ],
+        [
+          -123.1321998,
+          49.2879092
+        ],
+        [
+          -123.13221,
+          49.2879059
+        ],
+        [
+          -123.1322222,
+          49.287898
+        ],
+        [
+          -123.1322582,
+          49.2878741
+        ],
+        [
+          -123.1331193,
+          49.2873071
+        ],
+        [
+          -123.1331319,
+          49.287294
+        ],
+        [
+          -123.1331401,
+          49.2872763
+        ],
+        [
+          -123.1331375,
+          49.2872581
+        ],
+        [
+          -123.1331297,
+          49.2872459
+        ],
+        [
+          -123.1323636,
+          49.2867507
+        ],
+        [
+          -123.1321645,
+          49.286622
+        ],
+        [
+          -123.1321338,
+          49.2866087
+        ],
+        [
+          -123.1321161,
+          49.286602
+        ],
+        [
+          -123.1320981,
+          49.286598
+        ],
+        [
+          -123.1320759,
+          49.2865969
+        ],
+        [
+          -123.1320475,
+          49.2865994
+        ],
+        [
+          -123.1320267,
+          49.2866052
+        ],
+        [
+          -123.1320088,
+          49.2866133
+        ],
+        [
+          -123.1319524,
+          49.2866486
+        ],
+        [
+          -123.1316838,
+          49.2868265
+        ],
+        [
+          -123.1316009,
+          49.2868804
+        ],
+        [
+          -123.1315436,
+          49.2869185
+        ],
+        [
+          -123.1318384,
+          49.287101
+        ],
+        [
+          -123.1315061,
+          49.2873029
+        ],
+        [
+          -123.131223,
+          49.2871306
+        ],
+        [
+          -123.1311928,
+          49.2871515
+        ],
+        [
+          -123.1311793,
+          49.2871537
+        ],
+        [
+          -123.1311499,
+          49.2871552
+        ],
+        [
+          -123.1311267,
+          49.2871609
+        ],
+        [
+          -123.1311083,
+          49.2871724
+        ],
+        [
+          -123.1310981,
+          49.2871824
+        ],
+        [
+          -123.1310871,
+          49.2871931
+        ],
+        [
+          -123.1310819,
+          49.2872121
+        ],
+        [
+          -123.1310863,
+          49.2872265
+        ],
+        [
+          -123.1311011,
+          49.2872449
+        ],
+        [
+          -123.1311094,
+          49.2872506
+        ],
+        [
+          -123.1311396,
+          49.2872713
+        ],
+        [
+          -123.1311581,
+          49.2872784
+        ],
+        [
+          -123.1311777,
+          49.2872824
+        ],
+        [
+          -123.131206,
+          49.2872855
+        ],
+        [
+          -123.1314374,
+          49.2874387
+        ],
+        [
+          -123.1317951,
+          49.2871983
+        ],
+        [
+          -123.1321231,
+          49.2874088
+        ],
+        [
+          -123.1317647,
+          49.287655
+        ],
+        [
+          -123.1319716,
+          49.287791
+        ],
+        [
+          -123.1319783,
+          49.2877974
+        ],
+        [
+          -123.1319797,
+          49.2878082
+        ],
+        [
+          -123.1319845,
+          49.2878172
+        ],
+        [
+          -123.131994,
+          49.2878259
+        ],
+        [
+          -123.1321311,
+          49.2879095
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 9207,
+        "cityHectare": 0.56,
+        "cityM2": 5600
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "areaDivergence": {
+          "osmPolygonM2": 9207,
+          "cityM2": 5600,
+          "ratioOsmToCity": 1.64,
+          "note": "MEASURED DIVERGENCE, on record: the OSM polygon measures 9207 m² against the City's published 0.56 ha (5600 m²) — ratio 1.64, outside the magnitude band (0.5–1.5) four of the earlier orders' two sources fell inside (041: 0.76, 042: 0.97, 043: 1.22, 044: 0.98); 045 diverged the same way (1.87). Both figures ship side by side per 041's rule; this lane does not adjudicate between its sources and does not shrink either figure toward the other."
+        },
+        "washroomFlag": {
+          "cityRecordFlag": "Y",
+          "dealtWashroomsNamingPark": 0,
+          "dealtAnchorsInsidePolygon": 0,
+          "note": "MEASURED DISAGREEMENT, on record: the City parks record flags washrooms \"Y\" for parkid 200, yet the dealt washroom layer (client/data/washrooms.json) names this park 0 times and no dealt washroom anchor falls inside the surveyed polygon. 043/044/045 all carried a City flag of \"N\" agreeing with their empty dealt layers; this order's flag does not agree. Both halves ship as measured; this lane does not adjudicate — the dealt layer stands on its own sources, and integration's §B canon (a washroom for every registered park) speaks when the entry merges."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37056114,
+          "tags": {
+            "addr:housenumber": "1433",
+            "addr:street": "Barclay Street",
+            "leisure": "park",
+            "name": "Barclay Heritage Square",
+            "operator": "Vancouver Board of Parks and Recreation",
+            "operator:type": "government",
+            "website": "https://covapp.vancouver.ca/parkfinder/parkdetail.aspx?inparkid=200"
+          },
+          "vertices": 55,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T13:53:02Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 200,
+          "name": "Barclay Heritage Square",
+          "official": 1,
+          "hectare": 0.56,
+          "streetnumber": "1433",
+          "streetname": "Barclay Street",
+          "ewstreet": "Barclay Street",
+          "nsstreet": "Nicola Street",
+          "neighbourhoodname": "West End",
+          "washrooms": "Y",
+          "googlemapdest": {
+            "lon": -123.132167,
+            "lat": 49.28718
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, recomputed in the test) — recorded as the inside it is, as with 044/045; the mirror of 043, whose dest point fell 3.3 m outside.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Barclay Heritage Square among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's, corroborated by the OSM way's own addr tags (1433 Barclay Street), as with 043."
       }
     }
   ]

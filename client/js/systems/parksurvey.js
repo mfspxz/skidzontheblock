@@ -1,6 +1,6 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
-// illustrations), orders 041 + 042 + 043 + 044 + 045: SURVEYED
-// BOUNDS for the park register's gaps.
+// illustrations), orders 041 + 042 + 043 + 044 + 045 + 046:
+// SURVEYED BOUNDS for the park register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
 // export PARKS) carries real property-line bounds for its 11
@@ -56,11 +56,28 @@
 //       City's 11,600 m², ratio 1.87, outside the band the
 //       other four orders fell inside — recorded in the
 //       data file as the divergence it is, not smoothed.
+//   046 Barclay Heritage Square — OpenStreetMap way 37056114
+//       (leisure=park), cross-checked against the City parks
+//       dataset (parkid 200: 1433 Barclay St, 0.56 ha).
+//       Fourth of the thirteen census parks; no gap patch
+//       and no washroom; its entry address is the City
+//       record's, corroborated by the way's own addr tags
+//       (as 043's was). Its City googlemapdest point falls
+//       INSIDE the surveyed polygon, as 044/045's did. TWO
+//       divergences ride on this entry: its area sources
+//       diverge again — polygon 9,207 m² vs the City's
+//       5,600 m², ratio 1.64, outside the band, the same
+//       way 045 diverged — and its City washrooms flag is
+//       "Y" while NO dealt washroom names the park (043,
+//       044 and 045 all carried "N", agreeing with their
+//       empty dealt layers). Both are recorded in the data
+//       file as measured, not adjudicated.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
 // build_park_survey_042.mjs, build_park_survey_043.mjs,
-// build_park_survey_044.mjs and build_park_survey_045.mjs).
+// build_park_survey_044.mjs, build_park_survey_045.mjs and
+// build_park_survey_046.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -82,11 +99,18 @@
 // file's provenance). Nelson Park's divergence is AREA, not
 // address: 21,663 m² vs 11,600 m² (ratio 1.87) — both figures
 // on record in the data file's checks.areaDivergence.
+// Barclay Heritage Square's is area again — 9,207 m² vs
+// 5,600 m² (ratio 1.64, checks.areaDivergence) — plus a
+// WASHROOM-FLAG disagreement no earlier order carried: the
+// City record flags washrooms "Y" for parkid 200, the dealt
+// washroom layer names the park zero times
+// (checks.washroomFlag).
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
 // (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md +
-// RFC004-044.md + RFC004-045.md, "Owed to integration").
+// RFC004-044.md + RFC004-045.md + RFC004-046.md, "Owed to
+// integration").
 // Nothing here edits
 // parks.js, and unknown ids read null, never a forked guess.
 

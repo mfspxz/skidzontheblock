@@ -7,6 +7,7 @@
 // cannot be crossed this way, that is a finding, not a pilot bug
 // to paper over.
 import { Map } from '../../dist/js/map.js';
+import { legBudgetMs } from './budget.mjs';
 
 export const WORLD = {
   spawnPoints: Map.spawnPoints,
@@ -62,10 +63,19 @@ export class Pilot {
     this.lastActionAt = Date.now();
   }
   // Steer to (x, y) by state feedback. Returns {arrived, dist, stucks}.
-  async goto(x, y, { timeoutMs = 120000, arriveRadius = 26, sprint = false, label = '' } = {}) {
+  // No flat timeout: when the caller passes none, the budget is
+  // derived from the actual distance at entry (budget.mjs, F-15).
+  // A passed timeoutMs is honoured as-is (a caller's own cap).
+  async goto(x, y, { timeoutMs = null, arriveRadius = 26, sprint = false, label = '' } = {}) {
     const t0 = Date.now();
     let lastPos = null, stillSince = Date.now(), stucks = 0;
     await this.s.input('goto', `${label} -> ${Math.round(x)},${Math.round(y)}`);
+    if (timeoutMs == null) {
+      const s0 = await this.snap();
+      // No snap yet: assume a cross-DTES leg rather than guess small.
+      const d0 = s0 ? Math.hypot(x - s0.x, y - s0.y) : 20000;
+      timeoutMs = legBudgetMs(d0);
+    }
     if (sprint) await this.down('ShiftLeft');
     try {
       while (Date.now() - t0 < timeoutMs) {

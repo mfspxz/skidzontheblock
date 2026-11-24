@@ -9,8 +9,10 @@ await s.page.waitForTimeout(1500);
 const snap = await p.snap();
 console.log('TAP missing:', snap.missing);
 console.log('TAP state/hour/pos:', snap.state, snap.hour, Math.round(snap.x), Math.round(snap.y), 'bodies:', snap.bodies.length, 'spots:', snap.spots?.length, 'board:', snap.jobsBoard.length);
-const go = await p.goto(snap.x + 400, snap.y, { timeoutMs: 30000, arriveRadius: 24, sprint: true, label: 'smoke-walk' });
+const go = await p.goto(snap.x + 400, snap.y, { arriveRadius: 24, sprint: true, label: 'smoke-walk' });
 console.log('goto:', JSON.stringify(go));
+// 240 s is smoke's own bounded-attempt cap: runJob honours a
+// passed timeoutMs as a hard cap; sessions use derived budgets.
 const jr = await runJob(p, { timeoutMs: 240000, sprint: true });
 console.log('runJob:', JSON.stringify(jr));
 const end = await p.snap();

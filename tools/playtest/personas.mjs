@@ -4,6 +4,20 @@
 // If a build change breaks a path, the routine fails loudly —
 // it does not walk around the break with a brittle key macro.
 import { Pilot, WORLD, nodePos } from './pilot.mjs';
+import { jobLegBudgetMs, phaseBudgetMs } from './budget.mjs';
+
+// A phase's route length from its node list (the tap carries
+// route nodeIds; nodePos resolves them, the same assumption
+// runJob already makes for targetNode).
+const phaseRoutePx = (ph) => {
+  const nodes = (ph && ph.nodes) || [];
+  let px = 0;
+  for (let i = 1; i < nodes.length; i++) {
+    const a = nodePos(nodes[i - 1]), b = nodePos(nodes[i]);
+    if (a && b) px += Math.hypot(b.x - a.x, b.y - a.y);
+  }
+  return px;
+};
 
 export const PERSONAS = {
   stranger: { skill: { reactionMs: 600, misclickRate: 0.06, readPausePerCharMs: 45 }, sprint: false, fantasy: 'Knows nothing. Follows on-screen prompts only, reads every box, misclicks. The E4 rehearsal.' },
@@ -26,7 +40,14 @@ export function makePilot(session, personaName) {
 // Run whatever job the loop offers: J starts one; then chase the
 // active job's current target node until it leaves activeJobs and
 // a jobs receipt lands. Returns evidence, never assumes success.
-export async function runJob(pilot, { timeoutMs = 420000, sprint = true } = {}) {
+// F-15: no flat budget (the old 420 s was tuned at 8 px/m). The
+// deadline is derived per phase: each time the job's phase
+// index changes, it extends by the remaining phases' derived
+// budgets — their routes ridden at the job machine's own leg
+// speed (budget.mjs: the job completes on the job's clock, not
+// the pilot's feet). A caller-passed timeoutMs is a hard
+// overall cap (smoke's bounded attempt), nothing else.
+export async function runJob(pilot, { timeoutMs = null, sprint = true } = {}) {
   const s0 = await pilot.snap();
   const receipts0 = s0 ? s0.jobsReceipts : 0;
   const handled0 = s0 ? s0.cashHandled : 0;
@@ -40,8 +61,12 @@ export async function runJob(pilot, { timeoutMs = 420000, sprint = true } = {}) 
   }
   const kind = job.kind;
   const t0 = Date.now();
+  const hardCap = timeoutMs != null ? t0 + timeoutMs : Infinity;
+  // Until the first phase is seen: one floored leg of grace.
+  let deadline = t0 + jobLegBudgetMs(0);
+  let budgetedPhase = -1;
   let lastTarget = null, atTargetSince = null;
-  while (Date.now() - t0 < timeoutMs) {
+  while (Date.now() < deadline && Date.now() < hardCap) {
     const s = await pilot.snap();
     if (!s) break;
     if (s.state === 'dead') return { ok: false, reason: 'died', kind, receiptsDelta: s.jobsReceipts - receipts0, handledDelta: s.cashHandled - handled0 };
@@ -58,9 +83,20 @@ export async function runJob(pilot, { timeoutMs = 420000, sprint = true } = {}) 
     const tp = targetNode ? nodePos(targetNode) : null;
     if (!tp) { await pilot.page.waitForTimeout(600); continue; }
     const dist = Math.hypot(tp.x - s.x, tp.y - s.y);
+    const phaseIdx = active.phase || 0;
+    if (phaseIdx !== budgetedPhase) {
+      budgetedPhase = phaseIdx;
+      let allowance = 0;
+      const phases = active.phases || [];
+      for (let i = phaseIdx; i < phases.length; i++) allowance += phaseBudgetMs(phaseRoutePx(phases[i]), phases[i].dwell || 0);
+      // No phase data in the tap: fall back to the pilot-leg
+      // derivation rather than guess a flat number.
+      if (!allowance) allowance = jobLegBudgetMs(dist);
+      deadline = Date.now() + Math.max(allowance, jobLegBudgetMs(dist));
+    }
     if (dist > 30) {
       lastTarget = targetNode; atTargetSince = null;
-      await pilot.goto(tp.x, tp.y, { timeoutMs: 90000, arriveRadius: 22, sprint, label: 'job-' + kind });
+      await pilot.goto(tp.x, tp.y, { arriveRadius: 22, sprint, label: 'job-' + kind });
     } else {
       if (lastTarget !== targetNode) { lastTarget = targetNode; atTargetSince = Date.now(); }
       // At the node: legs may need dwell or an interact. Wait,
@@ -88,7 +124,7 @@ export async function talkTo(pilot, match, { timeoutMs = 180000, choicePolicy = 
     await pilot.page.waitForTimeout(800);
   }
   if (!body) return { ok: false, reason: 'body-not-present' };
-  const go = await pilot.goto(body.x, body.y, { timeoutMs: 120000, arriveRadius: 60, sprint, label: 'talk:' + (body.name || body.role) });
+  const go = await pilot.goto(body.x, body.y, { arriveRadius: 60, sprint, label: 'talk:' + (body.name || body.role) });
   if (!go.arrived) return { ok: false, reason: 'unreachable:' + go.reason, body };
   const j0 = await pilot.snap();
   const legit0 = (j0?.journalLegit || []).length;
@@ -129,9 +165,9 @@ export async function eatSomewhere(pilot, { places = [], timeoutMs = 240000 } = 
     // not the retired 8 px/m frame constants.
     const base = WORLD.spawnPoints[0] || { x: 0, y: 0 };
     const sp = { x: base.x + 100, y: base.y - 28 };
-    await pilot.goto(sp.x, sp.y, { timeoutMs: 120000, arriveRadius: 22, sprint: true, label: 'eat:mira' });
+    await pilot.goto(sp.x, sp.y, { arriveRadius: 22, sprint: true, label: 'eat:mira' });
     await pilot.action('buy-soup-at-mira');
-    await pilot.goto(sp.x - 130, sp.y + 70, { timeoutMs: 60000, arriveRadius: 24, sprint: true, label: 'eat:step-away' });
+    await pilot.goto(sp.x - 130, sp.y + 70, { arriveRadius: 24, sprint: true, label: 'eat:step-away' });
     await pilot.action('eat-held');
     await pilot.page.waitForTimeout(900);
     const s = await rose(hunger0);
@@ -139,7 +175,7 @@ export async function eatSomewhere(pilot, { places = [], timeoutMs = 240000 } = 
   }
   for (const place of places) {
     const hB = (await pilot.snap())?.hunger ?? hunger0;
-    const go = await pilot.goto(place.x, place.y, { timeoutMs: 120000, arriveRadius: 30, sprint: true, label: 'eat:' + place.name });
+    const go = await pilot.goto(place.x, place.y, { arriveRadius: 30, sprint: true, label: 'eat:' + place.name });
     // Even when the centroid is unreachable (footprints), the
     // verbs get tried from the edge — the prompt radius may
     // still cover where the walker stopped.
@@ -164,7 +200,7 @@ export async function sleepAtSpot(pilot, { tier = null, timeoutMs = 300000 } = {
   const me = { x: s0.x, y: s0.y };
   spots.sort((a, b) => Math.hypot(a.x - me.x, a.y - me.y) - Math.hypot(b.x - me.x, b.y - me.y));
   const spot = spots[0];
-  const go = await pilot.goto(spot.x, spot.y, { timeoutMs: 150000, arriveRadius: 40, sprint: true, label: 'sleep:' + spot.id });
+  const go = await pilot.goto(spot.x, spot.y, { arriveRadius: 40, sprint: true, label: 'sleep:' + spot.id });
   if (!go.arrived) {
     // The spot may sit inside a footprint the walker cannot
     // enter; try the verbs from wherever the walker stopped —

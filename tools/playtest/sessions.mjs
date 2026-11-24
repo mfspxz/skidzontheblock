@@ -3,6 +3,7 @@
 // A step that cannot be reached is recorded UNREACHED with its
 // reason — never silently skipped, never walked around.
 import { PERSONAS, makePilot, runJob, talkTo, eatSomewhere, sleepAtSpot, WORLD, nodePos } from './personas.mjs';
+import { legBudgetMs, REPLANS } from './budget.mjs';
 import { planExplorerRoute } from './explorer.mjs';
 
 function ctx(session, personaName, opts = {}) {
@@ -62,7 +63,7 @@ export const SESSIONS = [
         return { ok: r.ok, reason: r.reason || 'talked', detail: r.ok ? 'Mira reached' : 'Mira not in the state tap census during the attempt window' };
       });
       await c.step('first-job-and-pay', async () => {
-        const r = await runJob(p, { timeoutMs: 420000, sprint: false });
+        const r = await runJob(p, { sprint: false });
         if (r.ok) c.metrics.tFirstPaySec = Math.round(c.elapsed());
         return { ok: r.ok, reason: r.reason, detail: `kind=${r.kind} handledDelta=${r.handledDelta}` };
       });
@@ -86,7 +87,7 @@ export const SESSIONS = [
       let jobsDone = 0; const kinds = {};
       for (let i = 0; i < 5; i++) {
         const r = await c.step(`job-${i + 1}`, async () => {
-          const jr = await runJob(p, { timeoutMs: 360000, sprint: true });
+          const jr = await runJob(p, { sprint: true });
           if (jr.kind) kinds[jr.kind] = (kinds[jr.kind] || 0) + (jr.ok ? 1 : 0);
           if (jr.ok) jobsDone++;
           return { ok: jr.ok, reason: jr.reason, detail: `kind=${jr.kind} handledDelta=${jr.handledDelta}` };
@@ -113,7 +114,7 @@ export const SESSIONS = [
         while (Date.now() - t0 < 900000) {
           const s = await p.snap();
           if (s && (s.tier === 'T2' || s.tier === 'T3' || s.tier === 'T4')) return { ok: true, detail: 'tier ' + s.tier };
-          const jr = await runJob(p, { timeoutMs: 300000, sprint: true });
+          const jr = await runJob(p, { sprint: true });
           if (!jr.ok) return { ok: false, reason: 'job failed while climbing: ' + jr.reason };
         }
         const s = await p.snap();
@@ -229,7 +230,7 @@ export const SESSIONS = [
         const hast = WORLD.streets.find(s => /hastings/i.test(s.name || ''));
         const roadY = hast ? (hast.centerY ?? (hast.y + hast.height / 2)) : stop.y;
         c.metrics.roadY = Math.round(roadY);
-        await p.goto(stop.x, roadY, { timeoutMs: 180000, arriveRadius: 18, sprint: true, label: 'roadway' });
+        await p.goto(stop.x, roadY, { arriveRadius: 18, sprint: true, label: 'roadway' });
         let minHealth = 100;
         const w = await p.waitFor(s => { if (typeof s.health === 'number') minHealth = Math.min(minHealth, s.health); return s.state === 'dead'; }, { timeoutMs: 720000, pollMs: 600, label: 'traffic-death' });
         const s = await p.snap();
@@ -264,11 +265,11 @@ export const SESSIONS = [
         // purse), stands exactly on the stop point, presses E
         // ONCE (the prompt says "E wait for the bus"), and then
         // only watches.
-        const job = await runJob(p, { timeoutMs: 420000 });
+        const job = await runJob(p);
         const sJ = await p.snap();
         c.metrics.purseAfterJob = sJ?.purse;
         const stop = WORLD.busStops[0];
-        await p.goto(stop.x, stop.y, { timeoutMs: 90000, arriveRadius: 8, sprint: true, label: 'exact-stop' });
+        await p.goto(stop.x, stop.y, { arriveRadius: 8, sprint: true, label: 'exact-stop' });
         const posBefore = await p.pos();
         await p.interact('wait-for-bus');
         await p.page.waitForTimeout(1500);
@@ -285,7 +286,9 @@ export const SESSIONS = [
         if (!gran) return { ok: false, reason: 'no grandmother body in census tap' };
         // On foot: the benches are ~5,800px east of spawn; the
         // courts evidence does not ride on the transit verdict.
-        const r = await talkTo(p, b => b.type === 'grandmother', { timeoutMs: 420000 });
+        // The walk is budget-derived inside talkTo's goto (F-15);
+        // this timeout is only the census search window.
+        const r = await talkTo(p, b => b.type === 'grandmother');
         const end = await p.snap();
         c.metrics.summonsAfter = end?.waves?.summons;
         return { ok: r.ok, reason: r.reason || '', detail: 'interactChanged=' + r.interactChanged + ' choices=' + r.choices };
@@ -316,7 +319,7 @@ export const SESSIONS = [
         return { ok: Math.hypot(b.x - a.x, b.y - a.y) > 30 && s.state === 'play', detail: `state=${s.state}` };
       });
       await c.step('a-job-offline', async () => {
-        const r = await runJob(p, { timeoutMs: 300000, sprint: false });
+        const r = await runJob(p, { sprint: false });
         return { ok: r.ok, reason: r.reason, detail: `kind=${r.kind} handledDelta=${r.handledDelta}` };
       });
       c.metrics.externalAttempts = session.externalRequests;
@@ -428,13 +431,21 @@ export const SESSIONS = [
       // wall (observed at x~142.5k on Hastings). The baseline's
       // own pattern (runJob) is to re-plan and re-issue — do
       // the same, and keep the stuck count as friction
-      // evidence instead of hiding it.
-      const travel = async (x, y, { budgetMs = 600000, arriveRadius = 300, label = 'travel' } = {}) => {
+      // evidence instead of hiding it. F-15: the re-plan
+      // budget is derived, not the old flat 600 s — REPLANS
+      // full derived leg budgets for the actual distance
+      // (budget.mjs), unless a caller passes its own budgetMs.
+      const travel = async (x, y, { budgetMs = null, arriveRadius = 300, label = 'travel' } = {}) => {
         const t0 = Date.now();
+        if (budgetMs == null) {
+          const s0 = await p.snap();
+          const d0 = s0 ? Math.hypot(x - s0.x, y - s0.y) : 0;
+          budgetMs = legBudgetMs(d0) * REPLANS;
+        }
         let stucks = 0, attempts = 0;
         while (Date.now() - t0 < budgetMs) {
           attempts++;
-          const go = await p.goto(x, y, { timeoutMs: 180000, arriveRadius, sprint: true, label });
+          const go = await p.goto(x, y, { arriveRadius, sprint: true, label });
           stucks += go.stucks || 0;
           if (go.arrived) { c.metrics['travel_' + label] = { attempts, stucks, ms: Date.now() - t0 }; return { arrived: true, stucks, attempts }; }
           if (go.reason === 'died') { c.metrics['travel_' + label] = { attempts, stucks, died: true }; return { arrived: false, reason: 'died', stucks, attempts }; }
@@ -485,14 +496,14 @@ export const SESSIONS = [
       await c.step('density census — midday DTES (Main & Hastings)', async () => {
         const w = await waitHour(s => s.hour >= 11.5, 1800000, 'midday');
         if (!w.ok) return { ok: false, reason: w.reason };
-        const go = await travel(DTES.x, DTES.y, { budgetMs: 720000, arriveRadius: 300, label: 'census-dtes-midday' });
+        const go = await travel(DTES.x, DTES.y, { arriveRadius: 300, label: 'census-dtes-midday' });
         await page.waitForTimeout(2500);
         const s = await p.snap();
         c.metrics.censusMiddayDTES = census(s); c.metrics.censusMiddayDTESHour = s?.hour;
         return { ok: go.arrived, detail: `hour=${s?.hour?.toFixed?.(1)} counts=${JSON.stringify(c.metrics.censusMiddayDTES)} totalBodies=${(s?.bodies || []).length}` };
       });
       await c.step('density census — midday Gastown', async () => {
-        const go = await travel(GASTOWN.x, GASTOWN.y, { budgetMs: 720000, arriveRadius: 300, label: 'census-gastown-midday' });
+        const go = await travel(GASTOWN.x, GASTOWN.y, { arriveRadius: 300, label: 'census-gastown-midday' });
         await page.waitForTimeout(2500);
         const s = await p.snap();
         c.metrics.censusMiddayGastown = census(s); c.metrics.censusMiddayGastownHour = s?.hour;
@@ -500,13 +511,13 @@ export const SESSIONS = [
       });
       await c.step('labels — present at their ground, no floating field', async () => {
         const park = WORLD.spawnPoints[4]; // Pigeon Park
-        const go = await travel(park.x, park.y, { budgetMs: 720000, arriveRadius: 60, label: 'labels-park' });
+        const go = await travel(park.x, park.y, { arriveRadius: 60, label: 'labels-park' });
         await page.waitForTimeout(1200);
         await session.shot('labels-at-park');
         // ~100 m west: the park (and its name) leave the 30 m
         // view entirely — the v12 complaint was names floating
         // over ground the player is nowhere near.
-        await travel(park.x - 3200, park.y, { budgetMs: 480000, arriveRadius: 80, label: 'labels-far' });
+        await travel(park.x - 3200, park.y, { arriveRadius: 80, label: 'labels-far' });
         await page.waitForTimeout(1200);
         await session.shot('labels-far-view');
         const s = await p.snap();
@@ -520,7 +531,7 @@ export const SESSIONS = [
         const candidates = [{ x: 140250, y: 146250 }, { x: 140000, y: 145000 }, { x: 140500, y: 147000 }];
         let anchor = null;
         for (const cand of candidates) {
-          const go = await travel(cand.x, cand.y, { budgetMs: 600000, arriveRadius: 120, label: 'bluff' });
+          const go = await travel(cand.x, cand.y, { arriveRadius: 120, label: 'bluff' });
           if (go.arrived) { anchor = cand; break; }
         }
         if (!anchor) return { ok: false, reason: 'no bluff candidate reachable on foot' };
@@ -532,7 +543,7 @@ export const SESSIONS = [
           return Math.round((b.x - a.x) * -0.81 + (b.y - a.y) * -0.59);
         };
         const up = await measure(['KeyA', 'KeyW']);       // +projection = uphill metres-px
-        await travel(anchor.x, anchor.y, { budgetMs: 300000, arriveRadius: 60, label: 'bluff-reset' });
+        await travel(anchor.x, anchor.y, { arriveRadius: 60, label: 'bluff-reset' });
         const downRaw = await measure(['KeyD', 'KeyS']);  // projection negative = downhill
         const down = -downRaw;
         c.metrics.slope = { anchor, uphillPxIn4s: up, downhillPxIn4s: down };
@@ -546,13 +557,13 @@ export const SESSIONS = [
         await session.shot('night-0300');
         c.metrics.shot0300Hour = sAt ? { day: sAt.day, hour: sAt.hour } : null;
         if (!w.ok) return { ok: false, reason: w.reason, detail: 'night-0300 shot taken at whatever hour the cap ended' };
-        const go = await travel(DTES.x, DTES.y, { budgetMs: 720000, arriveRadius: 300, label: 'census-dtes-0300' });
+        const go = await travel(DTES.x, DTES.y, { arriveRadius: 300, label: 'census-dtes-0300' });
         await page.waitForTimeout(2500);
         const s = await p.snap();
         c.metrics.census0300DTES = census(s); c.metrics.census0300DTESHour = s?.hour;
         let gastown = null;
         if (s && s.hour < 4.6) {
-          const go2 = await travel(GASTOWN.x, GASTOWN.y, { budgetMs: 720000, arriveRadius: 300, label: 'census-gastown-0300' });
+          const go2 = await travel(GASTOWN.x, GASTOWN.y, { arriveRadius: 300, label: 'census-gastown-0300' });
           await page.waitForTimeout(2500);
           const s2 = await p.snap();
           if (go2.arrived) { gastown = census(s2); c.metrics.census0300Gastown = gastown; c.metrics.census0300GastownHour = s2?.hour; }
@@ -655,7 +666,7 @@ export const SESSIONS = [
       });
       await c.step('hustler-one-job-after-chaos', async () => {
         const hp = makePilot(session, 'hustler');
-        const r = await runJob(hp, { timeoutMs: 300000, sprint: true });
+        const r = await runJob(hp, { sprint: true });
         return { ok: r.ok, reason: r.reason, detail: `kind=${r.kind} handledDelta=${r.handledDelta}` };
       });
       const heap1 = await session.page.evaluate(() => performance.memory?.usedJSHeapSize || null).catch(() => null);

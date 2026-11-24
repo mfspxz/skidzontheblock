@@ -3679,3 +3679,702 @@ U-002 lands and the tree is worth mirroring.
   the books, not silent. THIS pass (closure pass 2)
   signs the updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 3 SCOPE NOTE
+  2026-11-24: this pass records the MAX-push
+  completions not yet on the books — aggro fallback
+  through census determinism, below. Two items in
+  the same range were already entered in closure
+  pass 2's range and are NOT duplicated here:
+  STALL_INTERACT_RADIUS (receipts/STALL-RADIUS.md,
+  commit 02e3844) and WATERLINE RECONCILIATION
+  TABLE (receipts/WATERLINE-CORRECTION.md, commit
+  a9abe9a) — see their entries above. Boundaries
+  stand as each receipt states them: TEST-VERIFIED
+  in-tree is not deployed, and no entry below
+  promotes a boundary its receipt did not.
+- AGGRO FALLBACK DONE 2026-11-24 (receipts/
+  AGGRO-FALLBACK.md): v1-entities.js's no-governor
+  patrol-pressure record carried aggroRadiusPx: 150
+  as a literal in two places — lawBands level 1's
+  value at the dead 8 px/m frame. The DEAD-FRAME
+  SWEEP restated the bands to 600/880/1200 at
+  32 px/m and the governor path delivers 600, so
+  with no governor present patrols aggroed inside
+  4.7 m while the governed game aggroed at
+  18.75 m: the same street, two different police,
+  chosen by whether a governor object happened to
+  exist. Fix (v1-entities.js only, fallback only):
+  one noGovernorPressure() derivation reading
+  Dials.get().factions.lawBands level 1 at both
+  sites; the identity blend is untouched (level 1,
+  suspicionFloor 0, patrolSpeedScale 1, law null,
+  source 'no-governor') — the band supplies only
+  the observe distance it always mirrored,
+  deliberately NOT its floor/scale (10 / 0.8).
+  New pin suite tools/aggro_fallback_test.mjs
+  12/12: §B fallback === level-1 band ===
+  Factions.patrolPressure at LAW 0 === 600; §C
+  drift-proof — the band retuned to a 777 sentinel
+  via Dials.set, a fresh (cache-busted) module
+  instance's fallback follows it, and the governor
+  path follows the same retune. Negative proof:
+  with 150 spliced back into the helper, the pin
+  fails exactly 4 checks, each naming the
+  divergence. Neighbours at baseline parity
+  (spawn_traffic 52/52, stale_traffic 10/10,
+  live_defects 16/16, dial 47/47, factions PASS,
+  dial_sheet 169/180 = the sweep's named
+  pre-existing backlog, boot OK). Commit 77a6eee.
+  TEST-VERIFIED in-tree, NOT deployed — rides the
+  next integration.
+- SCALE CONSTANTS DONE 2026-11-24 (receipts/
+  SCALE-CONSTANTS.md): the DEAD-FRAME SWEEP's
+  doctrine nit closed — teamjerks.js
+  TEAMJERKS_DIALS.pixelsPerMeter and bathhouse.js
+  BATHHOUSE_DIALS.pixelsPerMeter carried the RIGHT
+  value (32) as literal second constants; both
+  defaults now read DTES_DATA.meta.pixelsPerMeter,
+  the jobs.js shape (dtes-places.js is pure data
+  with no imports — no cycle). No field names
+  changed; no consumer edited. Overridability
+  proven by probe: Main Event crew, day 3, hour
+  21 — default dials deal 7 bodies out to 1738 px
+  (cap 55 m × 32); a host dials object with
+  pixelsPerMeter: 16 deals the same 7 out to
+  869 px (cap 55 × 16) — the override wins,
+  exactly halved. Scale pin added as the first
+  check in each suite, the jobs_test shape (the
+  pin's teeth are source identity: the moment
+  DTES_DATA.meta moves, a literal fails while the
+  read follows): teamjerks 31/31, bathhouse 59
+  checks 0 failures, boot OK — value-identical at
+  the current frame, as designed. Named remainder,
+  observed not touched: bathhouse_test's own
+  fixture literal (const PPM = 32) is test
+  geometry restating the frame, not a module dial.
+  Commit 17569d4. TEST-VERIFIED in-tree, NOT
+  deployed (neither module is wired into the live
+  tree yet).
+- DIAL-SHEET BACKLOG DONE 2026-11-24 (receipts/
+  DIAL-SHEET-BACKLOG.md): the eight Wave B/C
+  registries the sweep left unsheeted —
+  WATERFRONT_DIALS (WO-2), TRAIN_DIALS (WO-6),
+  LONSDALE_DIALS (WO-7), GENDER_DIALS (WO-12),
+  TEAMJERKS_DIALS (WO-13), BATHHOUSE_DIALS
+  (WO-13b), SEWER_DIALS (WO-14), WASHROOM_DIALS
+  (WO-15) — are sheeted + doored. Dial-sheet
+  machinery only: no system file touched, no dial
+  value changed. docs/DIAL-SHEET.md Addendum v15
+  (a faithful section per registry, values read
+  from the modules' own source) + the snapshot
+  re-captured over all 61 names with credits.js
+  canonical() — the diff is exactly +8 lines,
+  every pre-existing line byte-identical.
+  credits.js door gains the eight imports +
+  entries by object identity. dial_sheet_test
+  counts flipped 52 → 60 (tree + door static);
+  the gap expectation stays [] — the closure
+  assertion outright. dial_sheet_test FULLY GREEN
+  188/188 (baseline 169/180 — the sweep's 11
+  failures closed); boot OK; dialogue_ui 39/39.
+  credits_test fails IDENTICALLY to baseline —
+  the start-screen.js:124 import crash (its
+  harness stub lacks classList; the P0 lane's
+  surface) — so its new door assertions were
+  verified standalone instead (sorted key list
+  matches exactly, 61 keys incl. systems; all
+  eight entries object-identical to their
+  modules' exports). Four systems checked and NOT
+  sheetable, named for their owning lanes (closed
+  by the REGISTRY EXPORTS + SHEET THE FOUR entries
+  below): pigs.js, dial.js, furniture.js and
+  spritegen.js export no const matching the tree
+  scan's contract — authored data and tables, no
+  dial registry. Commit 58aca7f. TEST-VERIFIED
+  in-tree, NOT deployed.
+- REGISTRY EXPORTS DONE 2026-11-24 (receipts/
+  REGISTRY-EXPORTS.md): the four unsheetable
+  systems grow a *DIALS const, each holding its
+  system's existing values BY REFERENCE — no
+  copied literals, no behaviour change, no
+  consumer edited, no field name changed.
+  PIGS_DIALS: roster: PIGS + authorityStates /
+  authorityTransitions + harasserStates /
+  harasserTransitions — the very objects the step
+  functions walk (the module's parameters are the
+  roster and the two behaviour machines; there
+  are no loose tuning numbers). DIAL_DIALS:
+  levels: LEVELS (the loaded array dialLevel()
+  resolves from) + neutralLevel: NEUTRAL_DIAL_ID
+  + baseRates from client/data/dial.json.
+  FURNITURE_DIALS: rules / dealRules / types, the
+  data file's own tables — the anchors stay out
+  (placement data, not dials). SPRITEGEN_DIALS:
+  all eight composition tables (builds, skinTones,
+  layerTable, articles, cell, detailCell,
+  sheetDirs, composeOrder). Each registry
+  Object.freeze'd like its siblings. Identity
+  asserted three ways: a pin in each system's own
+  suite (pigs §5, dial §F, furniture §F,
+  spritegen §8); a standalone strict-identity
+  probe through the modules' own APIs (all four
+  plain-data clean — canonical sizes PIGS 5108,
+  DIAL 4005, FURNITURE 3326, SPRITEGEN 1373
+  chars, so the follow-on lane can snapshot them
+  with canonical()); and the suites before →
+  after (pigs 28/0 → 29/0, dial 47/0 → 50/0,
+  furniture 44/0 → 46/0, spritegen 50/0 → 51/0,
+  boot OK). THE DESIGNED BELL: dial_sheet went
+  red on exactly these four — 189/196 (tree 64
+  found vs 60 expected, the four "sheet names"
+  checks, snapshot 61 vs 65, door gap naming
+  DIAL_DIALS / FURNITURE_DIALS / PIGS_DIALS /
+  SPRITEGEN_DIALS) — the test's own documented
+  design, and the follow-on lane's exact work
+  order (closed by SHEET THE FOUR below). This
+  lane did NOT touch credits.js or
+  docs/DIAL-SHEET.md. Commit 2b19d65.
+  TEST-VERIFIED in-tree, NOT deployed.
+- CAST TESTS v13 DONE 2026-11-24 (receipts/
+  CAST-TESTS-V13.md): the wave3/wave4 cast suites
+  restated to the life-size frame, TEST-SIDE ONLY
+  — no client code, no data files, no other tests
+  touched; file ownership was the two test files.
+  Every restated expectation is DERIVED from the
+  data/converter, not a new magic number:
+  FRAME_SCALE = GameMap.pixelsPerMeter / 8 = 4.
+  wave3_cast_stock_test 40/40 (was 10 failures):
+  STALL now read from ROUTINES.stallCrowds[0]
+  (the test's old-frame literal stood ~200,629 px
+  from the dealt bystanders); the queue check
+  derived from the record's own queue {count, dx,
+  dy, spacing}; witness range =
+  WITNESS_DIALS.visionRangePx × FRAME_SCALE
+  (1040 px); the grandmother pair derived from
+  the record's ±919 offsets off the benches_south
+  centroid (the A4 check NAME restated to say what
+  it now measures — the only name changed).
+  E3/E4 had two stacked causes: the picked pair
+  (d = 212 px) sits beyond the visibility-scaled
+  vision range at the player's standing-still
+  exposure (260 × (0.35 + 0.65 × 0.55) ≈ 184 px),
+  and under the suite's async pump() the act's
+  perception never landed at all — the test now
+  steps the scene's 220-frame observation window
+  by hand off the RAF queue at the loop's own
+  16.7 ms cadence, reason recorded at the site;
+  assertions unchanged. wave4_cast_test 28/28
+  (was 9 failures): tribe flag positions derived
+  from npc-routines.json (record offsets off zone
+  centroids); the hearer scenes (B3, C1/C2, D1/D2)
+  now stage the speaker at a hearer's own post —
+  rock stands ~330 px from its centroid and the
+  shipped earshot (GOOF_EARSHOT_PX = 180 px ≈
+  5.6 m) cannot reach it from there; E2 failed
+  only cumulatively and passes once staging is
+  fixed. DISCLOSED CONFIGURATION, plainly: the
+  wave3 unit witness scenes construct the witness
+  system through its own designed dials parameter
+  with WITNESS_DIALS restated × FRAME_SCALE,
+  because the shipped defaults are old-frame px
+  (vision 260 px = 8.1 m at this frame) while the
+  cast is dealt at converted geometry — on shipped
+  defaults the stall-cast scene cannot be seen by
+  the cast it names. The loop-level checks (C1/C4)
+  construct nothing: they run the shipped defaults
+  in the real loop and pass on them. Two
+  client-side items flagged for their owners, NOT
+  fixed by this lane: (1) shipped WITNESS_DIALS
+  defaults are old-frame px; (2) GOOF_EARSHOT_PX
+  (client/js/main.js) is the authored loud-noise
+  radius unconverted. The §C census caveat this
+  receipt recorded (a cold-boot probe sees a
+  leaner census than the suite's live census) is
+  resolved by the CENSUS DETERMINISM entry below.
+  Commit 20c6a91 (ledger 18290). TEST-VERIFIED
+  in-tree, NOT deployed.
+- RFC-004 CITY RECORDS DONE 2026-11-24 (receipts/
+  RFC004-CITY-RECORDS.md): subproject 001–020
+  (Geography and world compiler) DISCHARGED IN
+  FULL — its §1 final item built: City of
+  Vancouver published records as world-compiler
+  input (the register read from §1's six items in
+  RFC order, audited against receipts first; the
+  other five were already discharged by WO-2,
+  WO-3, WO-7, WO-1, WO-15 and the park register).
+  client/data/city-records.json: the City's
+  records VERBATIM, clipped to the shipped frame
+  (lon [−123.170, −123.075], lat [49.269, 49.320])
+  and projected with the world's one projection —
+  fetched live from the opendata.vancouver.ca
+  explore API v2.1, retrieved 2026-11-24, Open
+  Government Licence — City of Vancouver;
+  generator preserved in scratch.
+  client/js/systems/cityrecords.js: the reader
+  surface in the washrooms.js idiom; unknown kinds
+  read null, never a forked guess.
+  tools/city_records_test.mjs 23/23 — every
+  projection, clip and match classification
+  recomputed from washrooms.json + furniture.json
+  + DTES_DATA.meta; neighbours unregressed
+  (washrooms 247/247, waterline_correction 29/29,
+  boot OK). THE RECONCILIATION (the point of the
+  input): washrooms 161 citywide → 59 in frame —
+  13 within 150 m of a dealt WO-15 site, 46 GAPS
+  (real City washrooms the game never dealt:
+  Stanley Park fieldhouses, West End APTs, the
+  Coopers' Park Portland Loo, downtown APTs at
+  Powell & Main, Robson & Granville…), and 7 dealt
+  public sites with NO City counterpart, including
+  BOTH underground washrooms — the City dataset
+  carries no underground entries, so the RFC's
+  underground pair remains canon-sourced; that
+  asymmetry is pinned by test, not just noted.
+  Drinking fountains: 106 City points in frame vs
+  WO-16's 8 OSM anchors (6 City / 5 furniture
+  points match within 25 m) — the City's amenity
+  record is an order of magnitude denser than the
+  dealt furniture. Bike racks: the City dataset
+  publishes NO coordinates at all (0 of 1,731
+  records carry geometry) — recorded in the data
+  as an address-side inventory with the finding
+  stated, NOT smoothed into a fake zero-coverage
+  claim; WO-16's 177 OSM anchors remain the only
+  rack coordinates in the estate. Honest edges:
+  match is a nearest-site candidate filter, not
+  identity (two tolerance-limit pairings named in
+  the receipt and left as the data reports them);
+  City points are NOT dealt to open ground — a
+  City point can stand inside a footprint, the
+  dealt site remains the playable one; one City
+  record's own location text disagrees with its
+  coordinates and is carried verbatim, flagged.
+  Owed to integration: deal the 46 washroom gaps +
+  the fountain field as playable sites and wire
+  cityrecords.js into the compiler path — until
+  then this is an input layer with a proven
+  reconciliation, not playable content. Commit
+  425d7d1. TEST-VERIFIED in-tree, NOT wired, NOT
+  deployed.
+- SHEET THE FOUR DONE 2026-11-24 (receipts/
+  SHEET-THE-FOUR.md): REGISTRY EXPORTS' follow-on
+  executed in the DIAL-SHEET-BACKLOG lane's shape
+  — dial-sheet machinery only, no system file
+  touched, no dial value changed. docs/DIAL-SHEET
+  .md Addendum v16: a faithful section per
+  registry (the Canonical line of each section is
+  the snapshot's own canonical string, filled
+  mechanically — the four sizes match the
+  REGISTRY-EXPORTS probe exactly: PIGS 5108, DIAL
+  4005, FURNITURE 3326, SPRITEGEN 1373 chars) +
+  the snapshot re-captured with credits.js
+  canonical() over the committed tree (the walk is
+  git ls-files). credits.js door: four imports +
+  four entries by object identity (pigs, dial,
+  furniture, spritegen). dial_sheet counts
+  flipped; credits_test door key list superseded
+  in place + one identity assertion per new key.
+  PLUS A FIFTH, disclosed scope growth:
+  CITY_RECORD_DIALS (systems/cityrecords.js) was
+  a sibling lane's uncommitted module at this
+  lane's baseline; mid-pass it committed
+  (425d7d1) unsheeted and undoored, and the bell
+  named it in this pass's own runs (tree 65,
+  snapshot short one name, door gap
+  missing=CITY_RECORD_DIALS). Its registry is two
+  reconciliation tolerances (washroomMatchM 150,
+  amenityMatchM 25) mirroring city-records.json's
+  own tolerances block. Leaving it red would have
+  failed this brief's own prove-bar and handed a
+  red test forward for the sake of a count written
+  before the module landed — so the same pass
+  sheeted + doored it too, disclosed in the
+  receipt, Addendum v16, the test header and the
+  credits comments: snapshot +5 lines total (+4
+  the brief's four, +1 the fifth), every
+  pre-existing line byte-identical; counts 60 →
+  65 (tree) and 60 → 65 (door); door key
+  cityRecords. dial_sheet_test FULLY GREEN
+  203/203 (baseline at lane start 190/198; tree
+  65, snapshot 66/66 values equal, door 65 static
+  + systems, gap []); boot OK; dialogue_ui 39/39.
+  credits_test fails IDENTICALLY to its
+  pre-existing baseline (start-screen.js:124
+  import crash, the P0 lane's surface) — its new
+  assertions verified standalone (66 keys incl.
+  systems; all five new door entries
+  object-identical to their modules' exports).
+  65 registries now sheeted + doored. Commit
+  abe15cc. TEST-VERIFIED in-tree, NOT deployed.
+- RFC-004 ART 021 — HARBOUR LIGHT DONE 2026-11-24
+  (receipts/RFC004-ART-021.md): subproject 021–040
+  (Bespoke architectural art), first order taken
+  from it. THE AUDIT (recomputed from the shipped
+  geometry): 353 named polygons in
+  client/js/dtes-geometry.js; WO-4's own eight
+  named buildings ALL already carry art
+  (WO34-ART / WO34-REGEN), and 348 named polygons
+  had none. Order of taking, defined not vibes:
+  WO-4's list first in WO-4's order, then its tail
+  ("every other named building the map carries")
+  in RFC-004 §6 slice order — distance of the
+  polygon centre from the Main × Hastings anchor
+  (162586, 137111); 312 Main excluded wherever it
+  falls (WO-4 assigns the cop shop to WO-9; it
+  falls at 131 m — not first in any case). First
+  unbuilt: The Salvation Army — Harbour Light, OSM
+  way 299339678, 119 E Cordova St, centre 8 m from
+  the anchor — closer than any other undressed
+  named building on the map. BUILT:
+  client/assets/buildings/harbour-light.png —
+  2993×2561 opaque RGB, sha256 5690f153…,
+  EXACTLY 2× its draw rect (1497×1280: footprint
+  bounds 1497×1230 + heightPx 50 under the WO34
+  replication) + one registry entry
+  [299339678, 'harbour-light'] in
+  client/js/building-art.js — registration IS the
+  placement (assets.js loads every BUILDING_ART
+  entry, map.js draws it; the integration/bundle
+  lane ships it). Portrayed straight from the real
+  building's identity (four-to-six-storey brick
+  institutional block, Salvation Army shield +
+  HARBOUR LIGHT sign over a recessed central
+  entrance, Canadian flag on the roof pole — a
+  neighbourhood landmark, no satire aimed at the
+  people it serves). Production per WO34-REGEN
+  discipline: generated style-stack master
+  (1408×1584, preserved in scratch) composited to
+  the exact target with NATIVE PIXELS ONLY, zero
+  resampling — window-bay unit repeats in the
+  upper band (the front goes 6 bays → 15; the real
+  frontage is 46.8 m, ~3.1 m per bay), storefront
+  repeats in the ground band balanced so the
+  shield and sign stay aligned, the row-2 floor
+  unit repeated ×3 plus one spandrel strip at the
+  course line for height. DISCLOSED ARTIFACTS:
+  build 1's sign-board filler slices repeated
+  lettering fragments as white strokes flanking
+  HARBOUR LIGHT, and its spandrel strip read as
+  blind keystones — both caught by the lane's own
+  visual inspection and FIXED in build 2 (every
+  ground-band slice sourced from board-free
+  columns; the shipped board and lettering are
+  the master's own, untouched). Remaining,
+  recorded not retouched: a shallow cap course
+  from the strip's lower edge above the shield
+  floor's lintels (reads as a stone cap moulding
+  course at native res), and the side wall's floor
+  bands jog at the filler strip (a sliver the
+  renderer's silhouette clip mostly trims).
+  Proof: tools/rfc004_art021_test.mjs 15/15
+  (audit invariants, name match, exact 2× size,
+  full PNG decode, 81.9% painted / 6.2% warm);
+  wo34_art_test 41/41 with expectations superseded
+  in place per the file's convention (registry
+  7 → 8, EXPECTED_NAMES gains Harbour Light —
+  disclosed in the receipt, not smoothed); boot
+  OK. Next in slice order: Maple Hotel (way
+  299338913, 53 m) — closed by the ART 022 entry
+  below. Commit 8377fc9. TEST-VERIFIED at the
+  data level + the lane's visual inspection of
+  the full portrait and native-res seam crops;
+  in-browser appearance NOT claimed (that proof
+  belongs to the playtest/bundle pipeline). NOT
+  deployed; nothing deleted, no other asset
+  modified.
+- RFC-004 041 — HARBOUR GREEN SURVEYED BOUNDS
+  DONE 2026-11-24 (receipts/RFC004-041.md):
+  subproject 041–060 (Parks and illustrations),
+  order 041 — the register materialized from the
+  park register's own unfinished business, in the
+  order the receipts queue it: 041 Harbour Green
+  survey → 042 Coal Harbour survey → 043–055 the
+  thirteen source-less in-frame parks, one survey
+  + register-entry order each, in PARKS-GAP census
+  order (Cathedral Square, Devonian Harbour,
+  Nelson Park, Barclay Heritage Square, Sunset
+  Beach, Alexandra Park, Morton Park, David Lam
+  Park, George Wainborn Park, Emery Barnes Park,
+  Coopers' Park, Creekside Park, Vanier Park) →
+  056 Stanley Park reachable ground (a
+  world-origin move; explicitly NOT self-contained
+  — integration/world lane, no register lane can
+  take it) → 057–060 diorama detail passes for the
+  vertical-slice parks (Oppenheimer, Pigeon, Andy
+  Livingstone, Thornton). 044's lane owes a
+  reconciliation: PARKS-GAP recorded Devonian
+  Harbour's ground as covered by Stanley Park's
+  register bbox. PARKS-GAP left Harbour Green at
+  bounds: null (UNKNOWN — no estate source held
+  property lines); it now has REAL bounds.
+  client/data/park-survey.json (format
+  skidz-park-survey/1): Harbour Green Park's
+  boundary as OpenStreetMap way 37057434
+  (leisure=park, wikidata Q22596778), 31 vertices,
+  closed, carried VERBATIM (ODbL; retrieved
+  2026-11-24), plus the City of Vancouver parks
+  record parkid 21 (1199 W Cordova St, 3.1 ha)
+  verbatim as the independent cross-check (Open
+  Government Licence — City of Vancouver).
+  Generator preserved in scratch. Bounds = the
+  surveyed polygon's OWN bbox (lonW −123.1238371,
+  lonE −123.1187192, latS 49.2891511, latN
+  49.2912320), in exact PARKS field shape — not a
+  rect padded out from the gap point. Projected
+  rect 11883 × 7412 px, fully inside the world
+  frame, intersecting none of the 11 registered
+  parks. Containment proven by ray-cast,
+  recomputed in the test: the PARKS-GAP point and
+  washroom #24's anchor (the same point; its
+  parkId is already harbour-green) both sit
+  inside the polygon. client/js/systems/
+  parksurvey.js: the reader surface in the
+  washrooms/cityrecords idiom (surveyedPark /
+  registerEntry / parkPolygon / surveySummary;
+  unsurveyed ids read null); deliberately NO
+  *DIALS export — the module holds no dials, so
+  dial_sheet stays green untouched.
+  tools/park_survey_test.mjs 27/27, every bound,
+  area and containment claim recomputed from the
+  shipped polygon + estate sources; neighbours
+  unregressed (parks_gap 49/49, washrooms 247/247,
+  city_records 23/23, dial_sheet 203/203, boot
+  OK). HONEST EDGES: the OSM polygon measures
+  23,545 m² vs the City's published 31,000 m²
+  (ratio 0.76) — BOTH figures ship side by side,
+  the test asserts only magnitude agreement
+  (ratio in [0.5, 1.5]), and the lane does not
+  adjudicate between its sources. The City
+  dataset publishes no polygon; its googlemapdest
+  point is carried verbatim as a routing
+  destination, never dressed as a boundary or a
+  centroid. "Surveyed" means real boundary
+  geometry from a named source — not a legal
+  survey. This order is bounds, not illustration.
+  The gap file stands as the historical record;
+  this survey supersedes its boundsState for
+  harbour-green and says so rather than editing
+  the audit. Owed to integration: merge
+  registerEntry('harbour-green') into PARKS and
+  register park:harbour-green art (bespoke
+  illustration or labelled fallback); the true
+  polygon ships for any renderer that wants the
+  outline over the bbox. Commit 5ade405.
+  TEST-VERIFIED in-tree, NOT wired, NOT deployed.
+- RFC-004 042 — COAL HARBOUR PARK SURVEYED BOUNDS
+  DONE 2026-11-24 (receipts/RFC004-042.md): order
+  042, the second PARKS-GAP entry, in 041's exact
+  shape. EXISTENCE CHECK FIRST (this order's
+  first job): 041's scratch probe died on
+  Overpass 502s (server at capacity, three
+  attempts), so the way's existence was
+  unconfirmed; retried with the shore-pull
+  discipline (overpass-api.de, real User-Agent,
+  retry with patience — the successful run itself
+  absorbed two 502s first): OpenStreetMap way
+  120629480 EXISTS (leisure=park, name "Coal
+  Harbour Park"), 25 vertices, closed. The City
+  parks dataset holds exactly one record for the
+  name (parkid 13). No fallback source was
+  needed; nothing was invented. Probe + generator
+  preserved in scratch. client/data/park-survey
+  .json: second entry appended in the 041 format;
+  the harbour-green entry is BYTE-IDENTICAL to
+  041's (verified against the pre-042 copy in
+  scratch). The boundary is carried verbatim
+  (ODbL; retrieved 2026-11-24) with the City
+  record verbatim as cross-check. Bounds = the
+  polygon's own bbox (lonW −123.1258903, lonE
+  −123.1238565, latS 49.2895299, latN 49.2904688)
+  in the PARKS field shape; projected rect
+  x 102422, y 105197, 4722 × 3345 px — fully
+  inside the frame, intersecting none of the 11
+  registered parks nor Harbour Green's surveyed
+  bounds (the two parks are distinct ground on
+  one seawall). Containment proven by ray-cast:
+  the PARKS-GAP point and washroom #25's anchor
+  (the same point; parkId already coal-harbour)
+  both inside the polygon. parksurvey.js surface
+  unchanged (header extended to state both
+  orders); still deliberately NO *DIALS export.
+  tools/park_survey_test.mjs extended to a
+  per-entry recomputation over both parks: 56/56
+  (was 27/27); neighbours unregressed (parks_gap
+  49/49, washrooms 247/247, city_records 23/23,
+  dial_sheet 203/203, boot OK). HONEST EDGES:
+  area — OSM polygon 9,228 m² vs City 0.95 ha
+  (9,500 m²), ratio 0.97, the sources nearly agree
+  (unlike Harbour Green's 0.76); both figures ship
+  side by side per 041's rule, test asserts only
+  magnitude agreement, no adjudication. ADDRESS
+  DIVERGENCE on record: the gap patch gives 323
+  Jervis St; the City record (parkid 13) gives
+  480 Broughton Street — the park sits between
+  the two; the entry keeps the gap patch's, the
+  City's is carried verbatim with the divergence
+  stated, neither smoothed into the other. The
+  City record's washrooms flag for parkid 13 is
+  "N", yet washroom #25 stands dealt in this park
+  on the estate geo source — recorded plainly,
+  not adjudicated. City googlemapdest carried
+  verbatim as a routing destination, never a
+  boundary. "Surveyed" = real boundary geometry
+  from a named source, not a legal survey. This
+  order is bounds, not illustration. Owed to
+  integration: merge registerEntry('coal-harbour')
+  into PARKS + register park:coal-harbour art
+  (bespoke or labelled fallback). Next: 043
+  Cathedral Square, first of the thirteen
+  source-less parks. Commit 5e823ae.
+  TEST-VERIFIED in-tree, NOT wired, NOT deployed.
+- RFC-004 ART 022 — MAPLE HOTEL DONE 2026-11-24
+  (receipts/RFC004-ART-022.md): subproject
+  021–040, second advance. Maple Hotel, OSM way
+  299338913, 177 E Hastings St — centre 53 m from
+  Main & Hastings, the next unbuilt entry in
+  ART-021's §6 slice order (Dawson Building, way
+  295876029 at 80 m, follows it). BUILT:
+  client/assets/buildings/maple-hotel.png —
+  611×2492 opaque RGB, sha256 b3089060…,
+  EXACTLY 2× its draw rect (306×1246: footprint
+  bounds 306×1212 + heightPx 34 under the WO34
+  replication — the narrow-tall carnegie-portico
+  shape) + one registry entry
+  [299338913, 'maple-hotel'] in
+  client/js/building-art.js — registration is the
+  placement. Portrayed straight from the real
+  building's identity (web-grounded: the 1912
+  Edwardian brick hotel by Parr & Fee, opened as
+  Hotel Maple, later the Washington, Maple again
+  since the 2013–14 SRO Renewal Initiative;
+  PHS-run, 81 units): three-bay red-brick block,
+  stone lintels/sills and string courses, dentil
+  cornice, MAPLE HOTEL marquee over the recessed
+  entrance, "177 EAST HASTINGS ST. VANCOUVER"
+  painted over the door — a neighbourhood
+  landmark, no satire aimed at the people it
+  houses. Production: generated style-stack
+  master (800×3200, preserved in scratch)
+  composited with NATIVE PIXELS ONLY, zero
+  resampling. Where ART-021 EXTENDED a smaller
+  master, this master was larger in both
+  dimensions, so the surgery was removal at
+  architectural seams: width 645 → 611 by a crop
+  falling entirely in the dark return wall
+  (42 → 8 px; the front face kept whole — no
+  pier, cornice or marquee letterform cut);
+  height 2832 → 2492 by removing one whole floor
+  unit at the sill-course seam (rows 1162–1490 —
+  the window above the cut keeps a sill band, the
+  join invisible at native resolution), 9
+  machine-verified plain-brick rows above the
+  marquee, and a 3-row bottom-edge crop. A first
+  brick-strip draft caught the sill course's pale
+  rows and was REJECTED by the build script's own
+  plainness assertion — disclosed in the receipt,
+  along with the thinner return wall (the width
+  cut, taken deliberately in the shadow zone).
+  Proof: tools/rfc004_art022_test.mjs 15/15
+  (audit invariants recomputed — 353 named
+  polygons, exactly 6 dressed; name match; exact
+  2× size; full decode; 88.8% painted / 9.0%
+  lit-window warm); ART-021 suite 15/15 and WO34
+  suite 45/45 with expectations superseded in
+  place per convention (dressed count 5 → 6,
+  registry 8 → 9, ART-021's unregistered-building
+  example moved to United Rooms — all disclosed);
+  boot OK. Visual self-inspection: full portrait
+  + native-resolution crops of both seams — both
+  joins invisible, marquee lettering crisp. Next
+  in slice order: United Rooms (OSM way
+  299346078), 62 m from Main & Hastings. Commit
+  2547d4b. TEST-VERIFIED at the data level + the
+  lane's visual inspection; in-browser appearance
+  NOT claimed. NOT deployed; nothing deleted, no
+  other asset modified.
+- CENSUS DETERMINISM DONE 2026-11-24 (receipts/
+  CENSUS-DETERMINISM.md): the CAST-TESTS-V13 §C
+  caveat diagnosed (re-dispatch — the first lane
+  died in a runtime restart; its one durable
+  thing, the experiment probe, was preserved in
+  scratch and used as-is). VERDICT: neither a
+  defect nor designed history-dependence — the
+  census is a deterministic pure function of the
+  deal; the apparent history-dependence was a
+  concurrent dial change landing mid-diagnosis.
+  THE TRACE: the wave4 suite's census() is
+  Entities.populationBodies() (v1-entities.js);
+  its grandmother and tribe layers are RE-DEALT
+  FROM SCRATCH on every updatePopulation() from
+  npc.js's pure deal functions ("same minute in →
+  same court out"). Grep-verified: zero
+  Math.random in npc.js, v1-entities.js,
+  v1-corners.js, density.js; the dealt layers'
+  only time input is minuteOfDay. The spawner
+  layer is likewise a pure function of (zone,
+  hour, minuteOfDay, weather, calendar date)
+  behind a signature cache — an unchanged deal is
+  a no-op, never a re-roll. The only non-minute
+  inputs are designed and are NOT run history:
+  player position gates the spawner radius
+  (CENSUS_RADIUS_PX = 6000 — a
+  measurement-position input, controlled in every
+  probe by reading the census from the benches
+  centroid), and the real calendar date feeds
+  density's cheque-day factor for the spawner
+  layer only. THE PURE DEAL at 20:30 (minute
+  1230) is exactly what the cold probe saw: ONE
+  grandmother, grandmothers-benches:
+  benches_south:1 at (160707, 137400) — the
+  record's evening window (17:00–21:00) deals
+  count 1 ("the thinning is the data's, not a
+  roll") — plus downs at (161146, 137400) and
+  (162106, 137400); nearest grandmother–down pair
+  439 px. The probe was measuring the true and
+  only census. THREE HISTORIES, ONE CENSUS
+  (the shipped loop booted each way, census read
+  from the benches centroid at 20:30): cold
+  (boot 23:50 → jump to 20:30, no play), warm
+  (boot 23:50 → wave4 §B court audience + goof
+  replayed → jump), direct (boot straight at
+  20:30, a different weekday) — ALL BYTE-IDENTICAL:
+  dealt-layer sha256 57edae87…, full census
+  20208bfb…, 98 bodies. WHAT ACTUALLY DIFFERED
+  WAS THE YARDSTICK: probe-w4c.mjs is timestamped
+  2026-11-24 09:33 UTC and ran against pre-sweep
+  dials (WITNESS_DIALS.noiseRadiusPx.loud = 180;
+  439 > 2 × 180, so "unstageable" was CORRECT
+  arithmetic for the tree it measured). The
+  DEAD-FRAME SWEEP (commit 1aa75a7, 10:14:51 UTC)
+  restated loud to 720 — its authored 22.5 m at
+  32 px/m. The suite's green runs are logged
+  10:38 / 10:58 UTC — post-sweep, where the
+  midpoint seat (219.5 px per hearer) stages
+  honestly on the IDENTICAL census. The cast
+  receipt's "presents it in sequence" phrasing
+  misattributes a dial's history to the census.
+  LESSON RECORDED: when a probe and a suite
+  disagree on geometry, check git log on the
+  dial's file for a concurrent restatement before
+  concluding statefulness. THE PIN:
+  tools/wave4_census_determinism_test.mjs
+  constructs all three histories explicitly in
+  child processes and asserts census byte-identity
+  (dealt layer and full), the grandmother/down
+  rows equal to the pure deals at minute 1230,
+  and the §C staging property against the LIVE
+  WITNESS_DIALS-derived earshot — 6 checks, 0
+  failures. Wave4 suite re-run this lane: 28/28.
+  No client code changed — none was needed.
+  HONEST BOUNDARY: the full-hash equality is
+  same-day evidence (the spawner density factor
+  legitimately reads the calendar, so a cross-day
+  full-census difference would be designed
+  calendar dependence, not history); the
+  dealt-layer assertions are date-free and
+  load-bearing. Commit 65b9392. TEST-VERIFIED
+  in-tree, NOT deployed.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 3): this pass signs the updated
+  file and commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig.

@@ -284,6 +284,19 @@ export const BUILDING_ART = new Map([
   // the slice's twenty-third unbuilt entry. Receipts/
   // RFC004-ART-043.md.
   [299584083, 'olivia-skye'],
+  // Beijing Building, 87 E Pender St: the two-storey
+  // red-brick corner block of 1901 at Pender and
+  // Columbia in Chinatown — one tall upper floor of
+  // six narrow dark windows over ground-floor
+  // storefronts sheltered by a continuous white
+  // canopy, recessed horizontal brick banding above
+  // the windows and a heavy cornice over the
+  // chamfered corner; S.U.C.C.E.S.S.'s house in the
+  // 1990s, Prospero's commercial building today, and
+  // no name sign on its facade then or now. 185 m
+  // from the anchor and the slice's twenty-fourth
+  // unbuilt entry. Receipts/RFC004-ART-044.md.
+  [299568581, 'beijing-building'],
 ]);
 
 export function buildingArtKey(building) {

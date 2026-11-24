@@ -63,6 +63,13 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's fourth unbuilt entry. Receipts/
   // RFC004-ART-024.md.
   [295876029, 'dawson-building'],
+  // Jubilee Rooms, 235 Main St: the two combined four-
+  // storey brick SRO hotels at 233/235 and 237/239 Main —
+  // 80 rooms, supportive housing run by RainCity Housing
+  // since the Province's 2018 purchase. 97 m from the
+  // anchor and the slice's fifth unbuilt entry. Receipts/
+  // RFC004-ART-025.md.
+  [295880553, 'jubilee-rooms'],
 ]);
 
 export function buildingArtKey(building) {

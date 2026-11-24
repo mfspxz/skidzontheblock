@@ -4,8 +4,9 @@
 // can instantiate wheelchair and BMX from rides roster
 // with correct speed/acceleration stats." Correct is
 // pinned two ways: the roster's own numbers are the
-// definition (wheelchair 0.5 m/s, BMX 12 m/s — the
-// package's U-047 movement numbers, stated here so the
+// definition (wheelchair 0.5 m/s — the package's U-047
+// number verbatim; BMX 10.5 m/s — re-derived from a
+// real BMX's geared top, receipts/RIDES-CONSTANTS.md), stated here so the
 // physics unit proves against this one table), and the
 // px conversions derive from the world's single scale
 // (DTES_DATA.meta.pixelsPerMeter, the constant map.js
@@ -89,8 +90,8 @@ ok(Object.isFrozen(RIDE_ROSTER) && RIDE_ROSTER.every((r) => Object.isFrozen(r)),
 console.log('package numbers');
 ok(rideById('wheelchair').topSpeedMps === 0.5,
   'the wheelchair tops out at 0.5 m/s — the package\'s U-047 number, pinned at the roster');
-ok(rideById('bmx').topSpeedMps === 12,
-  'the BMX tops out at 12 m/s — the package\'s U-047 number, pinned at the roster');
+ok(rideById('bmx').topSpeedMps === 10.5,
+  'the BMX tops out at 10.5 m/s = 37.8 km/h — a real BMX\'s sprint top on one low gear (re-derived, receipts/RIDES-CONSTANTS.md)');
 ok(rideById('wheelchair').accelMps2 === 0.4 && rideById('bmx').accelMps2 === 2.8,
   'acceleration is defined per ride, not implied (wheelchair 0.4 m/s², BMX 2.8 m/s²)');
 ok(rideById('electric-wheelchair').topSpeedMps > rideById('wheelchair').topSpeedMps,
@@ -98,10 +99,25 @@ ok(rideById('electric-wheelchair').topSpeedMps > rideById('wheelchair').topSpeed
 ok(rideById('crutches').topSpeedMps < rideById('wheelchair').topSpeedMps,
   'and crutches are the slowest definition on the table');
 
+// ---------- the ladder, against the foot baseline ----------
+console.log('ordering');
+ok(rideById('skateboard').topSpeedMps < rideById('bmx').topSpeedMps,
+  'skateboard < BMX: a pushed board tops out under a pedalled bike');
+ok(rideById('bmx').topSpeedMps < rideById('bicycle').topSpeedMps
+  && rideById('bicycle').topSpeedMps < rideById('ebike').topSpeedMps,
+  'BMX < bicycle < e-bike: one low gear spins out first, gears go faster, the motor goes fastest');
+ok(createRide('bmx').stats.topSpeedPxS > 180,
+  'the inversion is dead: the BMX at 336 px/s outruns the player\'s 180 px/s foot sprint (CONFIG.PLAYER.speed)');
+ok(RIDE_ROSTER.every((r) => {
+  const inst = createRide(r.id);
+  return inst.stats.topSpeedPxS === r.topSpeedMps * PIXELS_PER_METER
+    && inst.stats.accelPxS2 === r.accelMps2 * PIXELS_PER_METER;
+}), 'every instance conversion is its m/s value x the one world scale — no px constant lives in the roster');
+
 // ---------- one scale ----------
 console.log('scale');
-ok(PIXELS_PER_METER === DTES_DATA.meta.pixelsPerMeter && PIXELS_PER_METER === 8,
-  'the px scale is the world\'s own (DTES_DATA.meta.pixelsPerMeter = 8) — no second scale lives in the roster');
+ok(PIXELS_PER_METER === DTES_DATA.meta.pixelsPerMeter && PIXELS_PER_METER === 32,
+  'the px scale is the world\'s own (DTES_DATA.meta.pixelsPerMeter = 32) — no second scale lives in the roster');
 
 // ---------- instantiation ----------
 console.log('instantiation');
@@ -110,11 +126,11 @@ console.log('instantiation');
   ok(chair && chair.id === 'wheelchair' && chair.name === 'Wheelchair',
     'createRide instantiates the wheelchair from the roster');
   ok(chair.stats.topSpeedMps === 0.5 && chair.stats.accelMps2 === 0.4
-    && chair.stats.topSpeedPxS === 4 && chair.stats.accelPxS2 === 3.2,
-    'the instance carries speed/acceleration in m/s AND their px conversions (0.5 m/s = 4 px/s at the world scale)');
+    && chair.stats.topSpeedPxS === 16 && chair.stats.accelPxS2 === 12.8,
+    'the instance carries speed/acceleration in m/s AND their px conversions (0.5 m/s = 16 px/s at 32 px/m)');
   const bmx = createRide('bmx');
-  ok(bmx.stats.topSpeedMps === 12 && bmx.stats.topSpeedPxS === 96,
-    'the BMX instance: 12 m/s = 96 px/s');
+  ok(bmx.stats.topSpeedMps === 10.5 && bmx.stats.topSpeedPxS === 336,
+    'the BMX instance: 10.5 m/s = 336 px/s at 32 px/m');
   const chair2 = createRide('wheelchair');
   ok(chair2 !== chair && chair2.stats !== chair.stats,
     'each instantiation is a fresh instance — two players never share a ride object');
@@ -133,9 +149,9 @@ console.log('player seam');
   ok(mounted.ok && Player.ride.id === 'wheelchair' && Player.rideStats().topSpeedMps === 0.5,
     'the package test: the Player instantiates the wheelchair from the roster, stats intact');
   const swapped = Player.mount('bmx');
-  ok(swapped.ok && Player.ride.id === 'bmx' && Player.rideStats().topSpeedMps === 12
+  ok(swapped.ok && Player.ride.id === 'bmx' && Player.rideStats().topSpeedMps === 10.5
     && Player.rideStats().accelMps2 === 2.8,
-    'the package test: the Player instantiates the BMX, 12 m/s with its acceleration');
+    'the package test: the Player instantiates the BMX, 10.5 m/s with its acceleration');
   const refused = Player.mount('hoverboard');
   ok(!refused.ok && refused.reason === 'unknown-ride' && Player.ride.id === 'bmx',
     'an unknown ride is refused by name and the current ride is untouched');

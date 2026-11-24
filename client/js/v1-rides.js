@@ -9,7 +9,8 @@
 // numbers landed with U-047 (Closure Lane D): player.js's
 // update() consumes the mounted instance's stats, and its
 // package numbers are pinned HERE, at the definition: a
-// wheelchair tops out at 0.5 m/s, a BMX at 12 m/s.
+// wheelchair tops out at 0.5 m/s, a BMX at 10.5 m/s
+// (re-derived 2026-11-24 — receipts/RIDES-CONSTANTS.md).
 // tools/rides_physics_test.mjs proves movement against
 // this table, not against a second one.
 //
@@ -36,13 +37,21 @@ import { DTES_DATA } from './dtes-places.js';
 export const PIXELS_PER_METER = DTES_DATA.meta.pixelsPerMeter;
 
 // id, name, topSpeedMps, accelMps2 — in the jam
-// roster's order. Wheelchair and BMX carry the
-// package's U-047 numbers verbatim; the rest are
-// authored to the same scale (a powered chair is
-// quicker than a manual one and slower than anything
-// with pedals; crutches are the slowest way to be
+// roster's order. The wheelchair carries the package's
+// U-047 number verbatim. Every other top speed is a
+// real-world flat-ground top, converted honestly
+// (receipts/RIDES-CONSTANTS.md, 2026-11-24), and the
+// ladder orders against the player's foot sprint —
+// 180 px/s at the world's 32 px/m = 5.625 m/s:
+// mobility aids slowest (they are, in the world);
+// kick-powered small wheels next; boards and blades
+// at the foot line (a pushed board's ~20 km/h top
+// sits a hair under the sprint); anything with a
+// motor or gears above it; and a BMX — one low gear,
+// spun out at ~38 km/h — under a geared bicycle,
+// never above it. Crutches are the slowest way to be
 // on wheels-adjacent ground, because they are not
-// wheels at all).
+// wheels at all.
 const RIDE_LIST = [
   ['wheelchair', 'Wheelchair', 0.5, 0.4],
   ['electric-wheelchair', 'Electric wheelchair', 2.0, 0.9],
@@ -50,14 +59,14 @@ const RIDE_LIST = [
   ['scooter', 'Scooter', 3.0, 1.2],
   ['trick-scooter', 'Trick scooter', 3.5, 1.5],
   ['electric-scooter', 'Electric scooter', 7.0, 2.2],
-  ['bmx', 'BMX', 12.0, 2.8],
-  ['bicycle', 'Bicycle', 8.0, 2.0],
-  ['ebike', 'E-bike', 11.0, 3.2],
-  ['skateboard', 'Skateboard', 4.0, 1.6],
-  ['eskate', 'E-skate', 8.0, 2.6],
+  ['bmx', 'BMX', 10.5, 2.8],
+  ['bicycle', 'Bicycle', 11.0, 2.0],
+  ['ebike', 'E-bike', 12.0, 3.2],
+  ['skateboard', 'Skateboard', 5.5, 1.6],
+  ['eskate', 'E-skate', 9.0, 2.6],
   ['crutches', 'Crutches', 0.4, 0.3],
-  ['dog-skate', 'Skate towed by dog', 6.0, 2.4],
-  ['rollerblades', 'Rollerblades', 5.0, 1.8],
+  ['dog-skate', 'Skate towed by dog', 7.5, 2.4],
+  ['rollerblades', 'Rollerblades', 6.5, 1.8],
 ];
 
 export const RIDE_ROSTER = Object.freeze(RIDE_LIST.map(([id, name, topSpeedMps, accelMps2]) => Object.freeze({

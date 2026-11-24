@@ -4,11 +4,11 @@
 // through input.js's real key listeners, measured over a
 // course on the Hastings centreline. The package's two
 // pinned numbers are the proof: a wheelchair tops out at
-// 0.5 m/s (4 px/s at the world's 8 px/m), a BMX at 12 m/s
-// (96 px/s), and the BMX takes topSpeed/accel = 4.29 s to
-// get there — acceleration is physics, not a snap. The
-// jam bicycle rides at the roster's 8 m/s, never the old
-// flat 310 px/s. Rain (U-050) slows wheeled rides by the
+// 0.5 m/s (16 px/s at the world's 32 px/m), a BMX at
+// 10.5 m/s (336 px/s), and the BMX takes topSpeed/accel
+// = 3.75 s to get there — acceleration is physics, not
+// a snap. The jam bicycle rides at the roster's 11 m/s,
+// never the old flat 310 px/s. Rain (U-050) slows wheeled rides by the
 // derived factor and leaves crutches alone. Braking costs
 // the same rate as acceleration. No rolls anywhere.
 // Run: node tools/rides_physics_test.mjs
@@ -68,12 +68,11 @@ const DT = 1 / 60;
 const hastings = GameMap.streets[2];
 const COURSE_Y = hastings.centerY;
 // The measured course: the Hastings centreline east of
-// x=13896 is collision-clear for 4,340 px (probed against
-// Map.isSolid with the player's own box). West of there
-// the shipped building layer crosses the street band in
-// places — the named world-data misalignment, not a
-// physics fact — so the course starts where the street
-// is actually open.
+// the start is collision-clear for the full run of this
+// suite at the 32 px/m frame (the BMX below covers
+// ~2,730 px at full speed without a solid stopping it —
+// the suite's own clean settles are the re-measurement).
+// The course starts where the street is actually open.
 const START_X = 13900;
 
 function reset(rideId, weatherFactor = 1) {
@@ -98,23 +97,23 @@ const speed = () => Math.hypot(Player.vx, Player.vy);
 // --- wheelchair: the pinned 0.5 m/s ----------------------
 reset('wheelchair');
 holdRight(10);
-check('wheelchair settles at 0.5 m/s = 4 px/s', Math.abs(speed() - 4) < 0.05, `speed=${speed()}`);
+check('wheelchair settles at 0.5 m/s = 16 px/s (32 px/m)', Math.abs(speed() - 16) < 0.05, `speed=${speed()}`);
 const chairDistance = Player.x - START_X;
-check('wheelchair covers ~37.5 px in 10 s (accel phase + cruise)',
-  chairDistance > 34 && chairDistance < 41, `distance=${chairDistance.toFixed(1)}`);
+check('wheelchair covers ~150 px in 10 s (1.25 s accel phase + cruise at 16 px/s)',
+  chairDistance > 145 && chairDistance < 155, `distance=${chairDistance.toFixed(1)}`);
 
-// --- BMX: the pinned 12 m/s, and it takes its time -------
+// --- BMX: the pinned 10.5 m/s, and it takes its time -----
 reset('bmx');
 dispatch('keydown', { code: 'KeyD', repeat: false, preventDefault() {} });
 let timeToTop = null;
 for (let i = 0; i < 600; i += 1) {
   Player.update(DT);
-  if (timeToTop === null && speed() >= 95.9) timeToTop = (i + 1) * DT;
+  if (timeToTop === null && speed() >= 335.9) timeToTop = (i + 1) * DT;
 }
 dispatch('keyup', { code: 'KeyD', preventDefault() {} });
-check('BMX settles at 12 m/s = 96 px/s', Math.abs(speed() - 96) < 0.1, `speed=${speed()}`);
-check('BMX time-to-top is topSpeed/accel = 4.29 s (physics, not a snap)',
-  timeToTop !== null && Math.abs(timeToTop - 12 / 2.8) < 0.05, `t=${timeToTop}`);
+check('BMX settles at 10.5 m/s = 336 px/s (32 px/m)', Math.abs(speed() - 336) < 0.1, `speed=${speed()}`);
+check('BMX time-to-top is topSpeed/accel = 3.75 s (physics, not a snap)',
+  timeToTop !== null && Math.abs(timeToTop - 10.5 / 2.8) < 0.05, `t=${timeToTop}`);
 const bmxDistance = Player.x - START_X;
 check('BMX covers >15x the wheelchair distance over the same 10 s',
   bmxDistance > chairDistance * 15, `bmx=${bmxDistance.toFixed(1)} chair=${chairDistance.toFixed(1)}`);
@@ -124,28 +123,31 @@ dispatch('keydown', { code: 'KeyA', repeat: false, preventDefault() {} });
 let brakeTime = null;
 for (let i = 0; i < 600; i += 1) {
   Player.update(DT);
-  if (brakeTime === null && speed() <= 0.1) brakeTime = (i + 1) * DT;
+  // The stop is the frame vx crosses zero — at 32 px/m a
+  // frame's accel step is ~1.49 px/s, so a |v| <= 0.1 test
+  // can step clean over the crossing and never see it.
+  if (brakeTime === null && Player.vx <= 0.05) brakeTime = (i + 1) * DT;
   if (brakeTime !== null) break;
 }
 dispatch('keyup', { code: 'KeyA', preventDefault() {} });
-check('braking from full BMX speed takes the same ~4.29 s',
-  brakeTime !== null && Math.abs(brakeTime - 12 / 2.8) < 0.35, `t=${brakeTime}`);
+check('braking from full BMX speed takes the same ~3.75 s',
+  brakeTime !== null && Math.abs(brakeTime - 10.5 / 2.8) < 0.35, `t=${brakeTime}`);
 
 // --- the jam bicycle is the roster's bike -----------------
 reset('bicycle');
 holdRight(8);
-check('bicycle settles at the roster 8 m/s = 64 px/s', Math.abs(speed() - 64) < 0.1, `speed=${speed()}`);
-check('bicycle does NOT ride at the old flat 310 px/s', Math.abs(speed() - 310) > 100, `speed=${speed()}`);
+check('bicycle settles at the roster 11 m/s = 352 px/s (32 px/m)', Math.abs(speed() - 352) < 0.1, `speed=${speed()}`);
+check('bicycle does NOT ride at the old flat 310 px/s', Math.abs(speed() - 310) > 30, `speed=${speed()}`);
 
 // --- weather (U-050): derived factor, wheeled only --------
 reset('bmx', weatherFactorFor({ wheeled: true }, 1));
 holdRight(10);
-check('full measured rain slows the BMX to 96 x 0.65 = 62.4 px/s',
-  Math.abs(speed() - 62.4) < 0.15, `speed=${speed()} factor=${weatherFactorFor({ wheeled: true }, 1)}`);
+check('full measured rain slows the BMX to 336 x 0.65 = 218.4 px/s',
+  Math.abs(speed() - 218.4) < 0.15, `speed=${speed()} factor=${weatherFactorFor({ wheeled: true }, 1)}`);
 reset('crutches', weatherFactorFor({ wheeled: false }, 1));
 holdRight(6);
-check('crutches ignore the weather factor (not wheels): 0.4 m/s = 3.2 px/s',
-  Math.abs(speed() - 3.2) < 0.05, `speed=${speed()}`);
+check('crutches ignore the weather factor (not wheels): 0.4 m/s = 12.8 px/s',
+  Math.abs(speed() - 12.8) < 0.05, `speed=${speed()}`);
 
 // --- on foot: the shipped snap is untouched ---------------
 reset(null);

@@ -268,6 +268,22 @@ export const BUILDING_ART = new Map([
   // twenty-second unbuilt entry. Receipts/
   // RFC004-ART-042.md.
   [297829048, 'vancouver-police-annex'],
+  // Olivia Skye, 41 E Hastings St: the thirteen-storey
+  // mixed-income tower Perkins+Will designed and the
+  // Atira Development Society opened in 2018 on the old
+  // United We Can bottle depot site — 198 studio and
+  // junior one-bedroom homes named in honour of Marnie
+  // Crassweller, after her daughters; a pale blue-grey
+  // window grid in silver frames split by two dark
+  // charcoal-brick piers, Judy Chartrand's fourteen
+  // black-and-white art-glass panels of women around a
+  // medicine wheel scattered across the side fields, a
+  // vivid sky-blue band above the glazed ground floor,
+  // the red entrance portal at the left end and the red
+  // crown band at the top. 174 m from the anchor and
+  // the slice's twenty-third unbuilt entry. Receipts/
+  // RFC004-ART-043.md.
+  [299584083, 'olivia-skye'],
 ]);
 
 export function buildingArtKey(building) {

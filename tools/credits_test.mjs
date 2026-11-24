@@ -11,12 +11,15 @@ import { createHash } from 'node:crypto';
 // the same headless stubs tools/boot_test.mjs uses, then import
 // dynamically (static imports would hoist above the stubs).
 const elStub = () => ({
+  classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
   style: {}, dataset: {}, children: [], textContent: '', innerHTML: '',
   width: 0, height: 0,
   addEventListener() {}, removeEventListener() {},
   appendChild() {}, remove() {}, focus() {},
   querySelector: () => elStub(), querySelectorAll: () => [],
   getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
+  // every real Element carries these; start-screen's boot entry uses them
+  setAttribute() {}, getAttribute: () => null,
   setPointerCapture() {},
   getContext: () => new Proxy({}, { get: (t, p) => (p === 'canvas' ? elStub() : () => {}), set: () => true }),
 });

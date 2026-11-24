@@ -1,0 +1,2295 @@
+{
+ "meta": {
+  "lane": "WATERLINE RECONCILIATION TABLE, 2026-11-24",
+  "purpose": "Correction data for the integration lane. This file moves NO game line: waterfront.js WATERLINE, PORT_GEO and helijet.json are untouched. It states, from the OSM true shore, what the correction is when integration applies it.",
+  "sources": {
+   "trueShore": "client/data/coal-harbour-shore.json (OpenStreetMap natural=coastline via Overpass, retrieved 2026-11-24, ODbL)",
+   "gameWaterline": "client/js/systems/waterfront.js WATERLINE + waterlineYAt; client/js/systems/port.js PORT_DIALS.shoreLat 49.28430 / PORT_GEO",
+   "heliport": "client/data/helijet.json (Nav Canada CFS entry BCCBC7 reference point)",
+   "wo2Anchors": "client/data/waterfront.json (TransLink GTFS feed 26SEP_20261120) + waterfront.js aprons"
+  },
+  "frame": {
+   "pixelsPerMeter": 32,
+   "originLat": 49.32,
+   "originLon": -123.17
+  },
+  "method": {
+   "trueShoreLatAtLon": "latitude where the OSM coastline crosses the longitude, crossing nearest the game line latitude — SHORE-PULL's own method (tools/shore_test.mjs shoreLatAtLon) over the full pull; the carried chain's crossings agree with it at every sampled longitude within the tolerance stated in trueShoreSpan.chainCrossCheckMaxDisagreementM",
+   "deviationMeasures": "deviationM is the VERTICAL separation at the longitude: (trueLat − gameLat) × 111320. perpendicularM is the shortest distance from the game-line point to any true-shore segment — the measure SHORE-PULL's headlines use (220.3 m at Cambie, 432.9 m at the Granville foot); the two differ where the shore runs diagonally or a pier face juts toward the line",
+   "classification": "game: waterfront.js isWaterPoint(x, y). true: point vs the shore latitude at its longitude — on the south shore water is north of the line; on the Lonsdale (north) shore water is south of it",
+   "deviationSign": "deviationM = (trueLat − gameLat) × 111320; positive means the true shore is NORTH of the game line — the game paints water over a band of real land"
+  },
+  "generator": "~/workspace/skidz-waterline-scratch/build_correction.mjs (preserved; re-running it against the same sources reproduces this file)",
+  "proof": "tools/waterline_correction_test.mjs recomputes every table from the source files and compares"
+ },
+ "trueShoreSpan": {
+  "span": {
+   "westLon": -123.12072,
+   "eastLon": -123.075,
+   "basis": "west: the Granville foot, west end of waterfront.js WATERLINE (the westernmost shore the game draws in this band). east: lon −123.075, the east edge of PORT_GEO.water (projectLon(−123.075) = PORT_GEO WORLD_W). North of this span the game draws only the Lonsdale landing in open water; the North Shore mainland is not compiled, so no north-shore span is carried."
+  },
+  "polylines": [
+   {
+    "role": "main-south-shore",
+    "note": "The continuous Burrard Inlet south shore across the span, OSM points verbatim in chain (west→east walk) order — the line doubles back around piers and dock faces; it is NOT sorted by longitude and must not be read as a function of longitude. Ends are interpolated at the span boundaries and marked.",
+    "assembledFromWayIds": [
+     591277605,
+     1216968927,
+     850200730,
+     1216968926,
+     591277606,
+     5455071,
+     1172622376
+    ],
+    "points": [
+     [
+      -123.12072,
+      49.29017132367209,
+      "clip-interpolated"
+     ],
+     [
+      -123.1205626,
+      49.2901193,
+      "osm-verbatim"
+     ],
+     [
+      -123.1197347,
+      49.2899351,
+      "osm-verbatim"
+     ],
+     [
+      -123.1190743,
+      49.2898678,
+      "osm-verbatim"
+     ],
+     [
+      -123.1189391,
+      49.2898696,
+      "osm-verbatim"
+     ],
+     [
+      -123.1189391,
+      49.2899382,
+      "osm-verbatim"
+     ],
+     [
+      -123.1188229,
+      49.2899527,
+      "osm-verbatim"
+     ],
+     [
+      -123.1188155,
+      49.2899346,
+      "osm-verbatim"
+     ],
+     [
+      -123.1186938,
+      49.2899647,
+      "osm-verbatim"
+     ],
+     [
+      -123.1183617,
+      49.2900754,
+      "osm-verbatim"
+     ],
+     [
+      -123.1181514,
+      49.2901789,
+      "osm-verbatim"
+     ],
+     [
+      -123.11796,
+      49.2902895,
+      "osm-verbatim"
+     ],
+     [
+      -123.117767,
+      49.2904312,
+      "osm-verbatim"
+     ],
+     [
+      -123.1176561,
+      49.2905253,
+      "osm-verbatim"
+     ],
+     [
+      -123.1167647,
+      49.2901594,
+      "osm-verbatim"
+     ],
+     [
+      -123.116682,
+      49.2902383,
+      "osm-verbatim"
+     ],
+     [
+      -123.1166657,
+      49.2902562,
+      "osm-verbatim"
+     ],
+     [
+      -123.1164935,
+      49.2902132,
+      "osm-verbatim"
+     ],
+     [
+      -123.1165686,
+      49.2900961,
+      "osm-verbatim"
+     ],
+     [
+      -123.116237,
+      49.2899599,
+      "osm-verbatim"
+     ],
+     [
+      -123.1157809,
+      49.289838,
+      "osm-verbatim"
+     ],
+     [
+      -123.1152277,
+      49.2896907,
+      "osm-verbatim"
+     ],
+     [
+      -123.1143385,
+      49.2894962,
+      "osm-verbatim"
+     ],
+     [
+      -123.1139705,
+      49.2894209,
+      "osm-verbatim"
+     ],
+     [
+      -123.1141172,
+      49.2892475,
+      "osm-verbatim"
+     ],
+     [
+      -123.1144995,
+      49.2888878,
+      "osm-verbatim"
+     ],
+     [
+      -123.1147666,
+      49.2886325,
+      "osm-verbatim"
+     ],
+     [
+      -123.114973,
+      49.2884214,
+      "osm-verbatim"
+     ],
+     [
+      -123.1149518,
+      49.2882896,
+      "osm-verbatim"
+     ],
+     [
+      -123.114322,
+      49.2881029,
+      "osm-verbatim"
+     ],
+     [
+      -123.1143917,
+      49.2880035,
+      "osm-verbatim"
+     ],
+     [
+      -123.1127607,
+      49.2875024,
+      "osm-verbatim"
+     ],
+     [
+      -123.1125732,
+      49.2874312,
+      "osm-verbatim"
+     ],
+     [
+      -123.111576,
+      49.2870346,
+      "osm-verbatim"
+     ],
+     [
+      -123.1116386,
+      49.2869774,
+      "osm-verbatim"
+     ],
+     [
+      -123.1114834,
+      49.28691,
+      "osm-verbatim"
+     ],
+     [
+      -123.1112377,
+      49.2868157,
+      "osm-verbatim"
+     ],
+     [
+      -123.1112153,
+      49.2868444,
+      "osm-verbatim"
+     ],
+     [
+      -123.1110551,
+      49.2868081,
+      "osm-verbatim"
+     ],
+     [
+      -123.1103257,
+      49.2870679,
+      "osm-verbatim"
+     ],
+     [
+      -123.1103159,
+      49.2870972,
+      "osm-verbatim"
+     ],
+     [
+      -123.1103254,
+      49.2871306,
+      "osm-verbatim"
+     ],
+     [
+      -123.1104795,
+      49.2873309,
+      "osm-verbatim"
+     ],
+     [
+      -123.1104749,
+      49.2873544,
+      "osm-verbatim"
+     ],
+     [
+      -123.110462,
+      49.2873729,
+      "osm-verbatim"
+     ],
+     [
+      -123.1104386,
+      49.287379,
+      "osm-verbatim"
+     ],
+     [
+      -123.110387,
+      49.2873606,
+      "osm-verbatim"
+     ],
+     [
+      -123.1102704,
+      49.287235,
+      "osm-verbatim"
+     ],
+     [
+      -123.1101609,
+      49.2871275,
+      "osm-verbatim"
+     ],
+     [
+      -123.1095087,
+      49.2863184,
+      "osm-verbatim"
+     ],
+     [
+      -123.1093311,
+      49.2862526,
+      "osm-verbatim"
+     ],
+     [
+      -123.1091755,
+      49.2862312,
+      "osm-verbatim"
+     ],
+     [
+      -123.1090156,
+      49.2862404,
+      "osm-verbatim"
+     ],
+     [
+      -123.1087197,
+      49.2863268,
+      "osm-verbatim"
+     ],
+     [
+      -123.1084745,
+      49.2863818,
+      "osm-verbatim"
+     ],
+     [
+      -123.1081466,
+      49.286484,
+      "osm-verbatim"
+     ],
+     [
+      -123.1080215,
+      49.2865027,
+      "osm-verbatim"
+     ],
+     [
+      -123.1078671,
+      49.2865352,
+      "osm-verbatim"
+     ],
+     [
+      -123.1077196,
+      49.2865737,
+      "osm-verbatim"
+     ],
+     [
+      -123.107546,
+      49.2866316,
+      "osm-verbatim"
+     ],
+     [
+      -123.1074001,
+      49.2866345,
+      "osm-verbatim"
+     ],
+     [
+      -123.107203,
+      49.2866467,
+      "osm-verbatim"
+     ],
+     [
+      -123.107017,
+      49.28663,
+      "osm-verbatim"
+     ],
+     [
+      -123.1068452,
+      49.2866564,
+      "osm-verbatim"
+     ],
+     [
+      -123.1066755,
+      49.2866323,
+      "osm-verbatim"
+     ],
+     [
+      -123.1066098,
+      49.2866152,
+      "osm-verbatim"
+     ],
+     [
+      -123.105952,
+      49.2864189,
+      "osm-verbatim"
+     ],
+     [
+      -123.1058219,
+      49.2863944,
+      "osm-verbatim"
+     ],
+     [
+      -123.1057093,
+      49.2863393,
+      "osm-verbatim"
+     ],
+     [
+      -123.1055081,
+      49.2863393,
+      "osm-verbatim"
+     ],
+     [
+      -123.105374,
+      49.2862824,
+      "osm-verbatim"
+     ],
+     [
+      -123.1048027,
+      49.2861424,
+      "osm-verbatim"
+     ],
+     [
+      -123.104576,
+      49.2861092,
+      "osm-verbatim"
+     ],
+     [
+      -123.1043842,
+      49.2860838,
+      "osm-verbatim"
+     ],
+     [
+      -123.1042086,
+      49.2860471,
+      "osm-verbatim"
+     ],
+     [
+      -123.104049,
+      49.286062,
+      "osm-verbatim"
+     ],
+     [
+      -123.1039269,
+      49.2861249,
+      "osm-verbatim"
+     ],
+     [
+      -123.1038677,
+      49.2862253,
+      "osm-verbatim"
+     ],
+     [
+      -123.1038157,
+      49.2862938,
+      "osm-verbatim"
+     ],
+     [
+      -123.1037064,
+      49.2863417,
+      "osm-verbatim"
+     ],
+     [
+      -123.1035645,
+      49.2863725,
+      "osm-verbatim"
+     ],
+     [
+      -123.1034639,
+      49.2863708,
+      "osm-verbatim"
+     ],
+     [
+      -123.1033565,
+      49.2863342,
+      "osm-verbatim"
+     ],
+     [
+      -123.1032275,
+      49.2862686,
+      "osm-verbatim"
+     ],
+     [
+      -123.1031749,
+      49.2861847,
+      "osm-verbatim"
+     ],
+     [
+      -123.1031303,
+      49.2860628,
+      "osm-verbatim"
+     ],
+     [
+      -123.1031353,
+      49.2859565,
+      "osm-verbatim"
+     ],
+     [
+      -123.1031451,
+      49.2858543,
+      "osm-verbatim"
+     ],
+     [
+      -123.1031284,
+      49.2856995,
+      "osm-verbatim"
+     ],
+     [
+      -123.1031425,
+      49.2856587,
+      "osm-verbatim"
+     ],
+     [
+      -123.1031559,
+      49.2856197,
+      "osm-verbatim"
+     ],
+     [
+      -123.103141,
+      49.2855642,
+      "osm-verbatim"
+     ],
+     [
+      -123.1030177,
+      49.2854653,
+      "osm-verbatim"
+     ],
+     [
+      -123.1028768,
+      49.2853945,
+      "osm-verbatim"
+     ],
+     [
+      -123.1026037,
+      49.2853252,
+      "osm-verbatim"
+     ],
+     [
+      -123.1023646,
+      49.2853286,
+      "osm-verbatim"
+     ],
+     [
+      -123.1021474,
+      49.2853451,
+      "osm-verbatim"
+     ],
+     [
+      -123.1016853,
+      49.2853818,
+      "osm-verbatim"
+     ],
+     [
+      -123.1013908,
+      49.2854645,
+      "osm-verbatim"
+     ],
+     [
+      -123.1010818,
+      49.2855161,
+      "osm-verbatim"
+     ],
+     [
+      -123.1005923,
+      49.2855415,
+      "osm-verbatim"
+     ],
+     [
+      -123.1000558,
+      49.2855598,
+      "osm-verbatim"
+     ],
+     [
+      -123.0998252,
+      49.285557,
+      "osm-verbatim"
+     ],
+     [
+      -123.0997695,
+      49.2855817,
+      "osm-verbatim"
+     ],
+     [
+      -123.0996323,
+      49.2857473,
+      "osm-verbatim"
+     ],
+     [
+      -123.0995511,
+      49.2860057,
+      "osm-verbatim"
+     ],
+     [
+      -123.0995473,
+      49.2860754,
+      "osm-verbatim"
+     ],
+     [
+      -123.0995277,
+      49.2869384,
+      "osm-verbatim"
+     ],
+     [
+      -123.0994401,
+      49.2870085,
+      "osm-verbatim"
+     ],
+     [
+      -123.0993199,
+      49.2870315,
+      "osm-verbatim"
+     ],
+     [
+      -123.0988623,
+      49.2869569,
+      "osm-verbatim"
+     ],
+     [
+      -123.0987835,
+      49.286926,
+      "osm-verbatim"
+     ],
+     [
+      -123.0986938,
+      49.2868647,
+      "osm-verbatim"
+     ],
+     [
+      -123.098629,
+      49.2867255,
+      "osm-verbatim"
+     ],
+     [
+      -123.0985719,
+      49.2865853,
+      "osm-verbatim"
+     ],
+     [
+      -123.0983992,
+      49.2863198,
+      "osm-verbatim"
+     ],
+     [
+      -123.098218,
+      49.2857591,
+      "osm-verbatim"
+     ],
+     [
+      -123.0980522,
+      49.2855814,
+      "osm-verbatim"
+     ],
+     [
+      -123.0978147,
+      49.2854016,
+      "osm-verbatim"
+     ],
+     [
+      -123.097742,
+      49.2853893,
+      "osm-verbatim"
+     ],
+     [
+      -123.0976669,
+      49.2854022,
+      "osm-verbatim"
+     ],
+     [
+      -123.0962064,
+      49.2856712,
+      "osm-verbatim"
+     ],
+     [
+      -123.0961715,
+      49.2859083,
+      "osm-verbatim"
+     ],
+     [
+      -123.0963787,
+      49.286257,
+      "osm-verbatim"
+     ],
+     [
+      -123.0963917,
+      49.2863013,
+      "osm-verbatim"
+     ],
+     [
+      -123.0963731,
+      49.2863583,
+      "osm-verbatim"
+     ],
+     [
+      -123.0963268,
+      49.2863906,
+      "osm-verbatim"
+     ],
+     [
+      -123.0963319,
+      49.2864167,
+      "osm-verbatim"
+     ],
+     [
+      -123.0964089,
+      49.2864948,
+      "osm-verbatim"
+     ],
+     [
+      -123.097145,
+      49.2870868,
+      "osm-verbatim"
+     ],
+     [
+      -123.0972434,
+      49.2871436,
+      "osm-verbatim"
+     ],
+     [
+      -123.0975114,
+      49.2872373,
+      "osm-verbatim"
+     ],
+     [
+      -123.0984122,
+      49.2874911,
+      "osm-verbatim"
+     ],
+     [
+      -123.0999256,
+      49.2878652,
+      "osm-verbatim"
+     ],
+     [
+      -123.1014353,
+      49.2882507,
+      "osm-verbatim"
+     ],
+     [
+      -123.1018855,
+      49.2883842,
+      "osm-verbatim"
+     ],
+     [
+      -123.1019927,
+      49.2884374,
+      "osm-verbatim"
+     ],
+     [
+      -123.1021017,
+      49.2885293,
+      "osm-verbatim"
+     ],
+     [
+      -123.1021606,
+      49.2886094,
+      "osm-verbatim"
+     ],
+     [
+      -123.1021934,
+      49.2887138,
+      "osm-verbatim"
+     ],
+     [
+      -123.1022048,
+      49.2888023,
+      "osm-verbatim"
+     ],
+     [
+      -123.102181,
+      49.2888927,
+      "osm-verbatim"
+     ],
+     [
+      -123.1021264,
+      49.2889813,
+      "osm-verbatim"
+     ],
+     [
+      -123.1017882,
+      49.2895303,
+      "osm-verbatim"
+     ],
+     [
+      -123.101338,
+      49.2901727,
+      "osm-verbatim"
+     ],
+     [
+      -123.1012959,
+      49.2902053,
+      "osm-verbatim"
+     ],
+     [
+      -123.1012384,
+      49.2902112,
+      "osm-verbatim"
+     ],
+     [
+      -123.1012037,
+      49.290263,
+      "osm-verbatim"
+     ],
+     [
+      -123.1010337,
+      49.2905171,
+      "osm-verbatim"
+     ],
+     [
+      -123.1000433,
+      49.2902458,
+      "osm-verbatim"
+     ],
+     [
+      -123.0927711,
+      49.2882294,
+      "osm-verbatim"
+     ],
+     [
+      -123.091805,
+      49.2879638,
+      "osm-verbatim"
+     ],
+     [
+      -123.0917402,
+      49.2895324,
+      "osm-verbatim"
+     ],
+     [
+      -123.0879167,
+      49.2884673,
+      "osm-verbatim"
+     ],
+     [
+      -123.0877459,
+      49.2884951,
+      "osm-verbatim"
+     ],
+     [
+      -123.0866379,
+      49.2881704,
+      "osm-verbatim"
+     ],
+     [
+      -123.0866175,
+      49.288156,
+      "osm-verbatim"
+     ],
+     [
+      -123.0866089,
+      49.2881397,
+      "osm-verbatim"
+     ],
+     [
+      -123.0866057,
+      49.2867361,
+      "osm-verbatim"
+     ],
+     [
+      -123.0865966,
+      49.2866676,
+      "osm-verbatim"
+     ],
+     [
+      -123.0865743,
+      49.2866323,
+      "osm-verbatim"
+     ],
+     [
+      -123.085211,
+      49.2862483,
+      "osm-verbatim"
+     ],
+     [
+      -123.0850756,
+      49.2862285,
+      "osm-verbatim"
+     ],
+     [
+      -123.0850245,
+      49.2862282,
+      "osm-verbatim"
+     ],
+     [
+      -123.0847639,
+      49.2862591,
+      "osm-verbatim"
+     ],
+     [
+      -123.0847523,
+      49.2862734,
+      "osm-verbatim"
+     ],
+     [
+      -123.0845637,
+      49.2862727,
+      "osm-verbatim"
+     ],
+     [
+      -123.0845554,
+      49.2862584,
+      "osm-verbatim"
+     ],
+     [
+      -123.0843071,
+      49.2862125,
+      "osm-verbatim"
+     ],
+     [
+      -123.0842559,
+      49.286196,
+      "osm-verbatim"
+     ],
+     [
+      -123.0843042,
+      49.2849503,
+      "osm-verbatim"
+     ],
+     [
+      -123.0841974,
+      49.2849485,
+      "osm-verbatim"
+     ],
+     [
+      -123.0841554,
+      49.2849478,
+      "osm-verbatim"
+     ],
+     [
+      -123.0841122,
+      49.2849181,
+      "osm-verbatim"
+     ],
+     [
+      -123.0841344,
+      49.2848298,
+      "osm-verbatim"
+     ],
+     [
+      -123.0841337,
+      49.2847547,
+      "osm-verbatim"
+     ],
+     [
+      -123.0841082,
+      49.2847294,
+      "osm-verbatim"
+     ],
+     [
+      -123.0841243,
+      49.2843494,
+      "osm-verbatim"
+     ],
+     [
+      -123.084113,
+      49.2840094,
+      "osm-verbatim"
+     ],
+     [
+      -123.0840961,
+      49.2838593,
+      "osm-verbatim"
+     ],
+     [
+      -123.0840647,
+      49.2838219,
+      "osm-verbatim"
+     ],
+     [
+      -123.0838825,
+      49.2837856,
+      "osm-verbatim"
+     ],
+     [
+      -123.0832721,
+      49.283764,
+      "osm-verbatim"
+     ],
+     [
+      -123.0830051,
+      49.283772,
+      "osm-verbatim"
+     ],
+     [
+      -123.0827748,
+      49.2837653,
+      "osm-verbatim"
+     ],
+     [
+      -123.0826669,
+      49.2838037,
+      "osm-verbatim"
+     ],
+     [
+      -123.082541,
+      49.283893,
+      "osm-verbatim"
+     ],
+     [
+      -123.0825193,
+      49.2839591,
+      "osm-verbatim"
+     ],
+     [
+      -123.082459,
+      49.2845022,
+      "osm-verbatim"
+     ],
+     [
+      -123.082379,
+      49.2846457,
+      "osm-verbatim"
+     ],
+     [
+      -123.0823349,
+      49.28475,
+      "osm-verbatim"
+     ],
+     [
+      -123.082316,
+      49.2848478,
+      "osm-verbatim"
+     ],
+     [
+      -123.082288,
+      49.2848758,
+      "osm-verbatim"
+     ],
+     [
+      -123.0822348,
+      49.2849003,
+      "osm-verbatim"
+     ],
+     [
+      -123.0820526,
+      49.2849276,
+      "osm-verbatim"
+     ],
+     [
+      -123.082,
+      49.2850575,
+      "osm-verbatim"
+     ],
+     [
+      -123.0819591,
+      49.2854175,
+      "osm-verbatim"
+     ],
+     [
+      -123.0821558,
+      49.2857617,
+      "osm-verbatim"
+     ],
+     [
+      -123.0822602,
+      49.2861049,
+      "osm-verbatim"
+     ],
+     [
+      -123.0822111,
+      49.2862209,
+      "osm-verbatim"
+     ],
+     [
+      -123.0820834,
+      49.2863335,
+      "osm-verbatim"
+     ],
+     [
+      -123.0816905,
+      49.28637,
+      "osm-verbatim"
+     ],
+     [
+      -123.0815307,
+      49.2865418,
+      "osm-verbatim"
+     ],
+     [
+      -123.0813255,
+      49.2868792,
+      "osm-verbatim"
+     ],
+     [
+      -123.0812254,
+      49.2869526,
+      "osm-verbatim"
+     ],
+     [
+      -123.08115,
+      49.286969,
+      "osm-verbatim"
+     ],
+     [
+      -123.0809514,
+      49.2870524,
+      "osm-verbatim"
+     ],
+     [
+      -123.0803743,
+      49.2870205,
+      "osm-verbatim"
+     ],
+     [
+      -123.0803061,
+      49.2867404,
+      "osm-verbatim"
+     ],
+     [
+      -123.0803134,
+      49.286469,
+      "osm-verbatim"
+     ],
+     [
+      -123.0802701,
+      49.2862015,
+      "osm-verbatim"
+     ],
+     [
+      -123.0802532,
+      49.2857928,
+      "osm-verbatim"
+     ],
+     [
+      -123.0802695,
+      49.2856288,
+      "osm-verbatim"
+     ],
+     [
+      -123.0802299,
+      49.285494,
+      "osm-verbatim"
+     ],
+     [
+      -123.0801837,
+      49.2854159,
+      "osm-verbatim"
+     ],
+     [
+      -123.0801305,
+      49.2851658,
+      "osm-verbatim"
+     ],
+     [
+      -123.0799737,
+      49.2851436,
+      "osm-verbatim"
+     ],
+     [
+      -123.0798754,
+      49.2851561,
+      "osm-verbatim"
+     ],
+     [
+      -123.0798229,
+      49.2851729,
+      "osm-verbatim"
+     ],
+     [
+      -123.0798193,
+      49.2853363,
+      "osm-verbatim"
+     ],
+     [
+      -123.0797634,
+      49.2855457,
+      "osm-verbatim"
+     ],
+     [
+      -123.0797831,
+      49.2870123,
+      "osm-verbatim"
+     ],
+     [
+      -123.0797656,
+      49.2871017,
+      "osm-verbatim"
+     ],
+     [
+      -123.0797209,
+      49.2871609,
+      "osm-verbatim"
+     ],
+     [
+      -123.0795791,
+      49.2871816,
+      "osm-verbatim"
+     ],
+     [
+      -123.0794071,
+      49.2871882,
+      "osm-verbatim"
+     ],
+     [
+      -123.0792797,
+      49.287166,
+      "osm-verbatim"
+     ],
+     [
+      -123.0792309,
+      49.2871407,
+      "osm-verbatim"
+     ],
+     [
+      -123.0791319,
+      49.2870659,
+      "osm-verbatim"
+     ],
+     [
+      -123.0788855,
+      49.2870148,
+      "osm-verbatim"
+     ],
+     [
+      -123.078606,
+      49.2869568,
+      "osm-verbatim"
+     ],
+     [
+      -123.0785072,
+      49.2869751,
+      "osm-verbatim"
+     ],
+     [
+      -123.0783763,
+      49.2870355,
+      "osm-verbatim"
+     ],
+     [
+      -123.0782929,
+      49.287083,
+      "osm-verbatim"
+     ],
+     [
+      -123.0781686,
+      49.287131,
+      "osm-verbatim"
+     ],
+     [
+      -123.077968,
+      49.2872053,
+      "osm-verbatim"
+     ],
+     [
+      -123.0778206,
+      49.2872696,
+      "osm-verbatim"
+     ],
+     [
+      -123.0776651,
+      49.287279,
+      "osm-verbatim"
+     ],
+     [
+      -123.0773906,
+      49.2873899,
+      "osm-verbatim"
+     ],
+     [
+      -123.0773032,
+      49.2874278,
+      "osm-verbatim"
+     ],
+     [
+      -123.0772555,
+      49.2874484,
+      "osm-verbatim"
+     ],
+     [
+      -123.0772068,
+      49.2874556,
+      "osm-verbatim"
+     ],
+     [
+      -123.0771923,
+      49.2888467,
+      "osm-verbatim"
+     ],
+     [
+      -123.0778236,
+      49.2889756,
+      "osm-verbatim"
+     ],
+     [
+      -123.0778653,
+      49.2889874,
+      "osm-verbatim"
+     ],
+     [
+      -123.0778852,
+      49.289004,
+      "osm-verbatim"
+     ],
+     [
+      -123.0778991,
+      49.2890207,
+      "osm-verbatim"
+     ],
+     [
+      -123.0779086,
+      49.289043,
+      "osm-verbatim"
+     ],
+     [
+      -123.0779084,
+      49.2896398,
+      "osm-verbatim"
+     ],
+     [
+      -123.0778895,
+      49.2896712,
+      "osm-verbatim"
+     ],
+     [
+      -123.0778592,
+      49.2896873,
+      "osm-verbatim"
+     ],
+     [
+      -123.0778225,
+      49.2896936,
+      "osm-verbatim"
+     ],
+     [
+      -123.0770042,
+      49.289524,
+      "osm-verbatim"
+     ],
+     [
+      -123.075,
+      49.28910274780615,
+      "clip-interpolated"
+     ]
+    ],
+    "pointCount": 254
+   }
+  ],
+  "notCarried": "One detached shore fragment exists just WEST of the span and is not carried: OSM ways 592834005 + 592834004 (lon −123.1245..−123.1212, lat 49.2940..49.2971) — the shore of the island in Coal Harbour at that position (Deadman's Island), west of the Granville foot where the drawn waterline begins. It is disconnected from the mainland chain and outside the span; integration extending the waterline west would need it.",
+  "chainCrossCheckMaxDisagreementM": 0.1
+ },
+ "bandSummary": {
+  "note": "Sampled every 0.0005° of longitude. A sample counts as game-water-over-true-land when the true shore crossing is north of the game line (deviation > 0).",
+  "extensionGranvilleToCambie": {
+   "samples": 22,
+   "samplesGameWaterOverTrueLand": 22,
+   "minDeviationM": 98.6,
+   "maxDeviationM": 484.5
+  },
+  "portBandCambieToEastEdge": {
+   "samples": 70,
+   "samplesGameWaterOverTrueLand": 67,
+   "minDeviationM": -59.4,
+   "maxDeviationM": 577.7
+  }
+ },
+ "deviationTable": [
+  {
+   "lon": -123.075,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.289103,
+   "deviationM": 534.6,
+   "perpendicularM": 363.2,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.0775,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.287346,
+   "deviationM": 339,
+   "perpendicularM": 194.6,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.08,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.285147,
+   "deviationM": 94.3,
+   "perpendicularM": 93.9,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.0825,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.284133,
+   "deviationM": -18.6,
+   "perpendicularM": 1.3,
+   "direction": "true shore SOUTH of game line (game paints land over water)"
+  },
+  {
+   "lon": -123.085,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.286231,
+   "deviationM": 215,
+   "perpendicularM": 63.6,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.0875,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.288423,
+   "deviationM": 459,
+   "perpendicularM": 242.9,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.09,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.289048,
+   "deviationM": 528.5,
+   "perpendicularM": 359.4,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.0925,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.288155,
+   "deviationM": 429.1,
+   "perpendicularM": 309.2,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.095,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.288847,
+   "deviationM": 506.2,
+   "perpendicularM": 176,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.0975,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.285433,
+   "deviationM": 126.1,
+   "perpendicularM": 122.5,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.1,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.285559,
+   "deviationM": 140.2,
+   "perpendicularM": 140.1,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.1025,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.285327,
+   "deviationM": 114.3,
+   "perpendicularM": 114.3,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.105,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.286191,
+   "deviationM": 210.5,
+   "perpendicularM": 193.7,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.106111,
+   "namedPoint": "Heliport reference point longitude",
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.286466,
+   "deviationM": 241.2,
+   "perpendicularM": 225.4,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.1075,
+   "namedPoint": null,
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.286633,
+   "deviationM": 259.7,
+   "perpendicularM": 242.1,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.10984,
+   "namedPoint": "Cambie — the join (PORT_GEO takes over east of here)",
+   "gameLine": "port-flat",
+   "gameLat": 49.2843,
+   "trueLat": 49.286729,
+   "deviationM": 270.4,
+   "perpendicularM": 220.3,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.11,
+   "namedPoint": null,
+   "gameLine": "waterfront-waterline",
+   "gameLat": 49.284492,
+   "trueLat": 49.286928,
+   "deviationM": 271.2,
+   "perpendicularM": 202,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.111306,
+   "namedPoint": "Waterfront NB berth longitude",
+   "gameLine": "waterfront-waterline",
+   "gameLat": 49.286055,
+   "trueLat": 49.286842,
+   "deviationM": 87.6,
+   "perpendicularM": 84.8,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.11131,
+   "namedPoint": "WATERLINE feed point (Waterfront SeaBus terminal, stop 8035)",
+   "gameLine": "waterfront-waterline",
+   "gameLat": 49.28606,
+   "trueLat": 49.286843,
+   "deviationM": 87.2,
+   "perpendicularM": 84.3,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.111773,
+   "namedPoint": "Waterfront Station longitude",
+   "gameLine": "waterfront-waterline",
+   "gameLat": 49.286073,
+   "trueLat": 49.287113,
+   "deviationM": 115.8,
+   "perpendicularM": 91.4,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.1125,
+   "namedPoint": null,
+   "gameLine": "waterfront-waterline",
+   "gameLat": 49.286093,
+   "trueLat": 49.287402,
+   "deviationM": 145.7,
+   "perpendicularM": 116.6,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.11421,
+   "namedPoint": "WATERLINE feed point (between the SeaBus platform points)",
+   "gameLine": "waterfront-waterline",
+   "gameLat": 49.28614,
+   "trueLat": 49.287948,
+   "deviationM": 201.2,
+   "perpendicularM": 182,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.115,
+   "namedPoint": null,
+   "gameLine": "waterfront-waterline",
+   "gameLat": 49.286135,
+   "trueLat": 49.289641,
+   "deviationM": 390.3,
+   "perpendicularM": 207,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.1175,
+   "namedPoint": null,
+   "gameLine": "waterfront-waterline",
+   "gameLat": 49.28612,
+   "trueLat": 49.290461,
+   "deviationM": 483.3,
+   "perpendicularM": 304.2,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.12,
+   "namedPoint": null,
+   "gameLine": "waterfront-waterline",
+   "gameLat": 49.286104,
+   "trueLat": 49.289994,
+   "deviationM": 433,
+   "perpendicularM": 424.3,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  },
+  {
+   "lon": -123.12072,
+   "namedPoint": "Granville foot (waterfront.js WATERLINE west end, derived)",
+   "gameLine": "waterfront-waterline",
+   "gameLat": 49.2861,
+   "trueLat": 49.290171,
+   "deviationM": 453.2,
+   "perpendicularM": 432.9,
+   "direction": "true shore NORTH of game line (game paints water over land)"
+  }
+ ],
+ "heliport": {
+  "referencePoint": {
+   "lat": 49.2869444,
+   "lon": -123.1061111
+  },
+  "recordedFigure": {
+   "metresNorthOfPortWaterline": 294.4,
+   "basis": "the port band flat waterline (PORT_DIALS.shoreLat 49.28430), per helijet.json offshore.note"
+  },
+  "againstTrueShore": {
+   "trueShoreLatAtHeliportLon": 49.286466,
+   "verticalDistanceM": 53.2,
+   "perpendicularDistanceM": 48.4,
+   "side": "north of the true shore — still offshore (water side)"
+  },
+  "deck": {
+   "rectPx": {
+    "x": 146749,
+    "y": 116952,
+    "width": 3200,
+    "height": 1600
+   },
+   "sizeM": {
+    "widthM": 100,
+    "depthM": 50
+   },
+   "corners": [
+    {
+     "lat": 49.287169,
+     "lon": -123.1068,
+     "gameClass": "water",
+     "trueClass": "water",
+     "trueShoreLatAtLon": 49.28665,
+     "distanceToTrueShoreM": 57.2,
+     "flipped": false
+    },
+    {
+     "lat": 49.287169,
+     "lon": -123.105422,
+     "gameClass": "water",
+     "trueClass": "water",
+     "trueShoreLatAtLon": 49.286303,
+     "distanceToTrueShoreM": 91,
+     "flipped": false
+    },
+    {
+     "lat": 49.28672,
+     "lon": -123.1068,
+     "gameClass": "water",
+     "trueClass": "water",
+     "trueShoreLatAtLon": 49.28665,
+     "distanceToTrueShoreM": 7.6,
+     "flipped": false
+    },
+    {
+     "lat": 49.28672,
+     "lon": -123.105422,
+     "gameClass": "water",
+     "trueClass": "water",
+     "trueShoreLatAtLon": 49.286303,
+     "distanceToTrueShoreM": 42.8,
+     "flipped": false
+    }
+   ],
+   "stillStands": true,
+   "verdict": "The whole deck stands on the water side of the TRUE shore — the deck geometry stands as drawn."
+  },
+  "shoreCorridor": {
+   "centreLon": -123.10618,
+   "fromDeckSouthEdgeY": 118552,
+   "recordedToWaterlineY": 127172,
+   "trueShoreCrossingY": 119381,
+   "flatWaterlineY": 127172,
+   "waterRunM": 25.9,
+   "landRunM": 243.5,
+   "crossesLand": true,
+   "verdict": "The corridor CROSSES LAND under the true line: it runs 25.9 m over water from the deck's south edge to the true shore, then 243.5 m over land to the flat waterline it was drawn to. As a connector that is the correct shape (deck → shore → land); as a strip of water it is not — only its northern 25.9 m is water."
+  }
+ },
+ "anchors": [
+  {
+   "id": "wf-station",
+   "label": "Waterfront Station (GTFS stop 12034)",
+   "source": "waterfront.json terminals.waterfront.station",
+   "lat": 49.285687,
+   "lon": -123.111773,
+   "kind": "point",
+   "gameClass": "land",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.287113,
+   "distanceToTrueShoreM": 131.5,
+   "flipped": false
+  },
+  {
+   "id": "wf-berth-nb",
+   "label": "Waterfront SeaBus northbound departure berth (stop 8035)",
+   "source": "waterfront.json terminals.waterfront.northboundDeparture",
+   "lat": 49.286063,
+   "lon": -123.111306,
+   "kind": "point",
+   "gameClass": "water",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.286842,
+   "distanceToTrueShoreM": 83.9,
+   "flipped": true
+  },
+  {
+   "id": "wf-berth-sb",
+   "label": "Waterfront SeaBus southbound arrival berth (stop 8038)",
+   "source": "waterfront.json terminals.waterfront.southboundArrival",
+   "lat": 49.286137,
+   "lon": -123.111403,
+   "kind": "point",
+   "gameClass": "water",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.286879,
+   "distanceToTrueShoreM": 76.5,
+   "flipped": true
+  },
+  {
+   "id": "seabus-nb-start",
+   "label": "SeaBus northbound shape start (Waterfront end)",
+   "source": "waterfront.json crossing.shapes.northbound[0]",
+   "lat": 49.28651,
+   "lon": -123.110526,
+   "kind": "point",
+   "gameClass": "water",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.286997,
+   "distanceToTrueShoreM": 47.5,
+   "flipped": true
+  },
+  {
+   "id": "seabus-nb-end",
+   "label": "SeaBus northbound shape end (Lonsdale end)",
+   "source": "waterfront.json crossing.shapes.northbound[last]",
+   "lat": 49.309322,
+   "lon": -123.084112,
+   "kind": "point",
+   "gameClass": "water",
+   "trueClass": "water",
+   "trueShoreLatAtLon": 49.309363,
+   "distanceToTrueShoreM": 3.1,
+   "flipped": false
+  },
+  {
+   "id": "lq-station",
+   "label": "Lonsdale Quay Station (GTFS stop 99958)",
+   "source": "waterfront.json terminals.lonsdale.station",
+   "lat": 49.310142,
+   "lon": -123.083309,
+   "kind": "point",
+   "gameClass": "water",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.309552,
+   "distanceToTrueShoreM": 46.5,
+   "flipped": true
+  },
+  {
+   "id": "lq-berth-nb",
+   "label": "Lonsdale Quay northbound arrival berth (stop 8036)",
+   "source": "waterfront.json terminals.lonsdale.northboundArrival",
+   "lat": 49.310116,
+   "lon": -123.08323,
+   "kind": "point",
+   "gameClass": "water",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.309627,
+   "distanceToTrueShoreM": 40.7,
+   "flipped": true
+  },
+  {
+   "id": "lq-berth-sb",
+   "label": "Lonsdale Quay southbound departure berth (stop 8037)",
+   "source": "waterfront.json terminals.lonsdale.southboundDeparture",
+   "lat": 49.310161,
+   "lon": -123.083358,
+   "kind": "point",
+   "gameClass": "water",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.309505,
+   "distanceToTrueShoreM": 42.9,
+   "flipped": true
+  },
+  {
+   "id": "waterline-v0",
+   "label": "waterfront.js WATERLINE vertex 0 (derived)",
+   "source": "waterfront.js WATERLINE",
+   "lat": 49.2861,
+   "lon": -123.12072,
+   "kind": "game-waterline-vertex",
+   "gameClass": "land",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.290171,
+   "distanceToTrueShoreM": 432.9,
+   "flipped": false,
+   "note": "On the game waterline by construction (the line itself); trueClass says which side of the TRUE shore the vertex falls on."
+  },
+  {
+   "id": "waterline-v1",
+   "label": "waterfront.js WATERLINE vertex 1 (feed)",
+   "source": "waterfront.js WATERLINE",
+   "lat": 49.28614,
+   "lon": -123.11421,
+   "kind": "game-waterline-vertex",
+   "gameClass": "land",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.287948,
+   "distanceToTrueShoreM": 182,
+   "flipped": false,
+   "note": "On the game waterline by construction (the line itself); trueClass says which side of the TRUE shore the vertex falls on."
+  },
+  {
+   "id": "waterline-v2",
+   "label": "waterfront.js WATERLINE vertex 2 (feed)",
+   "source": "waterfront.js WATERLINE",
+   "lat": 49.28606,
+   "lon": -123.11131,
+   "kind": "game-waterline-vertex",
+   "gameClass": "land",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.286843,
+   "distanceToTrueShoreM": 84.3,
+   "flipped": false,
+   "note": "On the game waterline by construction (the line itself); trueClass says which side of the TRUE shore the vertex falls on."
+  },
+  {
+   "id": "waterline-v3",
+   "label": "waterfront.js WATERLINE vertex 3 (estate)",
+   "source": "waterfront.js WATERLINE",
+   "lat": 49.2843,
+   "lon": -123.10984,
+   "kind": "game-waterline-vertex",
+   "gameClass": "land",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.286729,
+   "distanceToTrueShoreM": 220.3,
+   "flipped": false,
+   "note": "On the game waterline by construction (the line itself); trueClass says which side of the TRUE shore the vertex falls on."
+  },
+  {
+   "id": "wf-apron",
+   "label": "Waterfront Station apron (110 m × 60 m, waterfront.js WATERFRONT_STATION.apron)",
+   "source": "waterfront.js apronAround(stationApronWidthM, stationApronDepthM)",
+   "kind": "rect",
+   "rectPx": {
+    "x": 133928,
+    "y": 120536,
+    "width": 3520,
+    "height": 1920
+   },
+   "corners": [
+    {
+     "lat": 49.286163,
+     "lon": -123.112322,
+     "gameClass": "water",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.287331,
+     "distanceToTrueShoreM": 102.9,
+     "flipped": true
+    },
+    {
+     "lat": 49.286163,
+     "lon": -123.110806,
+     "gameClass": "water",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.286897,
+     "distanceToTrueShoreM": 74.1,
+     "flipped": true
+    },
+    {
+     "lat": 49.285624,
+     "lon": -123.112322,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.287331,
+     "distanceToTrueShoreM": 154.2,
+     "flipped": false
+    },
+    {
+     "lat": 49.285624,
+     "lon": -123.110806,
+     "gameClass": "water",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.286897,
+     "distanceToTrueShoreM": 121.8,
+     "flipped": true
+    }
+   ],
+   "centre": {
+    "lat": 49.285893,
+    "lon": -123.111564,
+    "gameClass": "land",
+    "trueClass": "land",
+    "trueShoreLatAtLon": 49.286945,
+    "distanceToTrueShoreM": 105.4,
+    "flipped": false
+   },
+   "gameClass": "straddles game waterline",
+   "trueClass": "land",
+   "flipped": true
+  },
+  {
+   "id": "port-water",
+   "label": "PORT_GEO.water rect (the inlet as the port band draws it), classified clipped to the drawn span",
+   "source": "port.js PORT_GEO.water, x clipped to the Granville foot",
+   "kind": "rect",
+   "rectPx": {
+    "x": 114428,
+    "y": 0,
+    "width": 106161,
+    "height": 127172
+   },
+   "corners": [
+    {
+     "lat": 49.32,
+     "lon": -123.12072,
+     "gameClass": "water",
+     "trueClass": "water",
+     "trueShoreLatAtLon": 49.290171,
+     "distanceToTrueShoreM": 885.6,
+     "flipped": false
+    },
+    {
+     "lat": 49.32,
+     "lon": -123.075,
+     "gameClass": "water",
+     "trueClass": "water",
+     "trueShoreLatAtLon": 49.289103,
+     "distanceToTrueShoreM": 1145.1,
+     "flipped": false
+    },
+    {
+     "lat": 49.2843,
+     "lon": -123.12072,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.290171,
+     "distanceToTrueShoreM": 610.3,
+     "flipped": false
+    },
+    {
+     "lat": 49.2843,
+     "lon": -123.075,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.289103,
+     "distanceToTrueShoreM": 363.2,
+     "flipped": false
+    }
+   ],
+   "centre": {
+    "lat": 49.30215,
+    "lon": -123.09786,
+    "gameClass": "water",
+    "trueClass": "water",
+    "trueShoreLatAtLon": 49.285436,
+    "distanceToTrueShoreM": 1014.1,
+    "flipped": false
+   },
+   "gameClass": "straddles game waterline",
+   "trueClass": "straddles true shore",
+   "flipped": false,
+   "rawRectPx": {
+    "x": 0,
+    "y": 0,
+    "width": 220589,
+    "height": 127172
+   },
+   "note": "A rect cannot flip corner-by-corner the way a point does: the finding is the band. Along the port span the true shore runs north of this rect's south edge (the flat line) at 67 of 70 sampled longitudes, so the rect's southern band — as deep as the deviation table's port rows state, sample counts in bandSummary.portBandCambieToEastEdge — is land under the true line that the game paints as inlet. The rect's north is water under both lines."
+  },
+  {
+   "id": "port-promenade",
+   "label": "PORT_GEO.promenade",
+   "source": "port.js PORT_GEO.promenade",
+   "kind": "rect",
+   "rectPx": {
+    "x": 138891,
+    "y": 127172,
+    "width": 74371,
+    "height": 784
+   },
+   "corners": [
+    {
+     "lat": 49.2843,
+     "lon": -123.110184,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.287151,
+     "distanceToTrueShoreM": 226,
+     "flipped": false
+    },
+    {
+     "lat": 49.2843,
+     "lon": -123.078155,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.287136,
+     "distanceToTrueShoreM": 155.2,
+     "flipped": false
+    },
+    {
+     "lat": 49.28408,
+     "lon": -123.110184,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.287151,
+     "distanceToTrueShoreM": 249.7,
+     "flipped": false
+    },
+    {
+     "lat": 49.28408,
+     "lon": -123.078155,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.287136,
+     "distanceToTrueShoreM": 171.6,
+     "flipped": false
+    }
+   ],
+   "centre": {
+    "lat": 49.28419,
+    "lon": -123.09417,
+    "gameClass": "land",
+    "trueClass": "land",
+    "trueShoreLatAtLon": 49.288617,
+    "distanceToTrueShoreM": 221.4,
+    "flipped": false
+   },
+   "gameClass": "land",
+   "trueClass": "land",
+   "flipped": false
+  },
+  {
+   "id": "port-crabpark",
+   "label": "PORT_GEO.crabPark",
+   "source": "port.js PORT_GEO.crabPark",
+   "kind": "rect",
+   "rectPx": {
+    "x": 152263,
+    "y": 127956,
+    "width": 9963,
+    "height": 712
+   },
+   "corners": [
+    {
+     "lat": 49.28408,
+     "lon": -123.104426,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.286089,
+     "distanceToTrueShoreM": 184.5,
+     "flipped": false
+    },
+    {
+     "lat": 49.28408,
+     "lon": -123.100135,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.285557,
+     "distanceToTrueShoreM": 164.2,
+     "flipped": false
+    },
+    {
+     "lat": 49.28388,
+     "lon": -123.104426,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.286089,
+     "distanceToTrueShoreM": 202.6,
+     "flipped": false
+    },
+    {
+     "lat": 49.28388,
+     "lon": -123.100135,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.285557,
+     "distanceToTrueShoreM": 186.4,
+     "flipped": false
+    }
+   ],
+   "centre": {
+    "lat": 49.28398,
+    "lon": -123.10228,
+    "gameClass": "land",
+    "trueClass": "land",
+    "trueShoreLatAtLon": 49.285335,
+    "distanceToTrueShoreM": 150.3,
+    "flipped": false
+   },
+   "gameClass": "land",
+   "trueClass": "land",
+   "flipped": false
+  },
+  {
+   "id": "port-dock",
+   "label": "PORT_GEO.dock (foot of Main, over the water)",
+   "source": "port.js PORT_GEO.dock",
+   "kind": "rect",
+   "rectPx": {
+    "x": 162306,
+    "y": 0,
+    "width": 560,
+    "height": 127692
+   },
+   "corners": [
+    {
+     "lat": 49.32,
+     "lon": -123.1001,
+     "gameClass": "water",
+     "trueClass": "water",
+     "trueShoreLatAtLon": 49.285558,
+     "distanceToTrueShoreM": 362.7,
+     "flipped": false
+    },
+    {
+     "lat": 49.32,
+     "lon": -123.099859,
+     "gameClass": "water",
+     "trueClass": "water",
+     "trueShoreLatAtLon": 49.285557,
+     "distanceToTrueShoreM": 370.3,
+     "flipped": false
+    },
+    {
+     "lat": 49.284154,
+     "lon": -123.1001,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.285558,
+     "distanceToTrueShoreM": 156.1,
+     "flipped": false
+    },
+    {
+     "lat": 49.284154,
+     "lon": -123.099859,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.285557,
+     "distanceToTrueShoreM": 156.2,
+     "flipped": false
+    }
+   ],
+   "centre": {
+    "lat": 49.302077,
+    "lon": -123.09998,
+    "gameClass": "water",
+    "trueClass": "water",
+    "trueShoreLatAtLon": 49.285559,
+    "distanceToTrueShoreM": 978,
+    "flipped": false
+   },
+   "gameClass": "straddles game waterline",
+   "trueClass": "straddles true shore",
+   "flipped": false
+  },
+  {
+   "id": "port-yard",
+   "label": "PORT_GEO.yard",
+   "source": "port.js PORT_GEO.yard",
+   "kind": "rect",
+   "rectPx": {
+    "x": 163026,
+    "y": 127956,
+    "width": 49036,
+    "height": 1638
+   },
+   "corners": [
+    {
+     "lat": 49.28408,
+     "lon": -123.09979,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.285572,
+     "distanceToTrueShoreM": 164.4,
+     "flipped": false
+    },
+    {
+     "lat": 49.28408,
+     "lon": -123.078672,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.286971,
+     "distanceToTrueShoreM": 147.6,
+     "flipped": false
+    },
+    {
+     "lat": 49.28362,
+     "lon": -123.09979,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.285572,
+     "distanceToTrueShoreM": 215.6,
+     "flipped": false
+    },
+    {
+     "lat": 49.28362,
+     "lon": -123.078672,
+     "gameClass": "land",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.286971,
+     "distanceToTrueShoreM": 192,
+     "flipped": false
+    }
+   ],
+   "centre": {
+    "lat": 49.28385,
+    "lon": -123.089231,
+    "gameClass": "land",
+    "trueClass": "land",
+    "trueShoreLatAtLon": 49.288833,
+    "distanceToTrueShoreM": 364.8,
+    "flipped": false
+   },
+   "gameClass": "land",
+   "trueClass": "land",
+   "flipped": false
+  },
+  {
+   "id": "port-shorecorridor-north-end",
+   "label": "PORT_GEO.shoreCorridor north end",
+   "source": "port.js PORT_GEO.shoreCorridor",
+   "lat": 49.28408,
+   "lon": -123.100049,
+   "kind": "point",
+   "gameClass": "land",
+   "trueClass": "land",
+   "trueShoreLatAtLon": 49.28556,
+   "distanceToTrueShoreM": 164.5,
+   "flipped": false
+  },
+  {
+   "id": "lq-apron",
+   "label": "Lonsdale Quay apron (70 m × 35 m, waterfront.js LONSDALE_TERMINAL.apron)",
+   "source": "waterfront.js apronAround(lonsdaleApronWidthM, lonsdaleApronDepthM)",
+   "kind": "rect",
+   "rectPx": {
+    "x": 200210,
+    "y": 34569,
+    "width": 2240,
+    "height": 1120
+   },
+   "corners": [
+    {
+     "lat": 49.310296,
+     "lon": -123.083776,
+     "gameClass": "water",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.309497,
+     "distanceToTrueShoreM": 19.8,
+     "flipped": true
+    },
+    {
+     "lat": 49.310296,
+     "lon": -123.082812,
+     "gameClass": "water",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.309846,
+     "distanceToTrueShoreM": 49.1,
+     "flipped": true
+    },
+    {
+     "lat": 49.309981,
+     "lon": -123.083776,
+     "gameClass": "water",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.309497,
+     "distanceToTrueShoreM": 11.2,
+     "flipped": true
+    },
+    {
+     "lat": 49.309981,
+     "lon": -123.082812,
+     "gameClass": "water",
+     "trueClass": "land",
+     "trueShoreLatAtLon": 49.309846,
+     "distanceToTrueShoreM": 14.2,
+     "flipped": true
+    }
+   ],
+   "gameClass": "water (a landing in open water by design — North Shore ground is not compiled)",
+   "trueClass": "land",
+   "flipped": true
+  }
+ ],
+ "flips": [
+  "wf-berth-nb",
+  "wf-berth-sb",
+  "seabus-nb-start",
+  "lq-station",
+  "lq-berth-nb",
+  "lq-berth-sb",
+  "wf-apron",
+  "lq-apron"
+ ]
+}

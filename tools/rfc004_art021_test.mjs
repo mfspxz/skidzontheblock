@@ -22,7 +22,10 @@
 // RFC004-ART-029 (2026-11-24) registered a thirteenth
 // (Hampton Hotel, way 299348074); superseded in place
 // again, same convention.
-// The ART-021
+// RFC004-ART-030 (2026-11-24) registered a fourteenth
+// (Molson Hotel, way 298465046); superseded in place
+// again, same convention.
+// // The ART-021
 // checks proper are unchanged.
 //
 // Proven here, at the data level (the WO34 suite's standard):
@@ -82,7 +85,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 13 named polygons dressed after ART-029', dressedNamed.length === 13,
+check('audit: exactly 14 named polygons dressed after ART-030', dressedNamed.length === 14,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Harbour Light: registry, geometry, asset, placement ---
@@ -91,7 +94,7 @@ const src = byId.get(ID);
 check('geometry carries way 299339678', Boolean(src));
 check('way 299339678 is The Salvation Army - Harbour Light', src && src.name === 'The Salvation Army - Harbour Light', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to harbour-light', buildingArtKey({ id: ID }) === 'harbour-light');
-check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 298465046 }) === null);
+check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 299348079 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'harbour-light.png');
 check('asset harbour-light.png exists', existsSync(file));

@@ -12,7 +12,7 @@
 // tenth (Sequel 138, way 298465053); superseded in place
 // again, same convention. RFC004-ART-027 (2026-11-24)
 // registered an eleventh (Regent Hotel, way 298465051);
-// superseded in place again, same convention. RFC004-ART-028 (2026-11-24) registered a twelfth (Columbia Hotel, way 299585390); superseded in place again, same convention. The ART-023 checks proper are unchanged.
+// superseded in place again, same convention. RFC004-ART-028 (2026-11-24) registered a twelfth (Columbia Hotel, way 299585390); superseded in place again, same convention. RFC004-ART-030 (2026-11-24) registered a fourteenth (Molson Hotel, way 298465046); superseded in place again, same convention. The ART-023 checks proper are unchanged.
 // RFC004-ART-029 (2026-11-24) registered a thirteenth
 // (Hampton Hotel, way 299348074); superseded in place
 // again, same convention.
@@ -74,7 +74,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 13 named polygons dressed after ART-029', dressedNamed.length === 13,
+check('audit: exactly 14 named polygons dressed after ART-030', dressedNamed.length === 14,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- United Rooms: registry, geometry, asset, placement ---
@@ -83,8 +83,8 @@ const src = byId.get(ID);
 check('geometry carries way 299346078', Boolean(src));
 check('way 299346078 is United Rooms', src && src.name === 'United Rooms', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to united-rooms', buildingArtKey({ id: ID }) === 'united-rooms');
-check('buildingArtKey stays null for the next unbuilt slice entry (Molson Hotel)',
-  buildingArtKey({ id: 298465046 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Oppenheimer Building)',
+  buildingArtKey({ id: 299348079 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'united-rooms.png');
 check('asset united-rooms.png exists', existsSync(file));

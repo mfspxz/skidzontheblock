@@ -111,6 +111,16 @@ export const BUILDING_ART = new Map([
   // the slice's ninth unbuilt entry. Receipts/
   // RFC004-ART-029.md.
   [299348074, 'hampton-hotel'],
+  // Molson Hotel, 166 E Hastings: the 1911 Molson's Bank
+  // East End Branch (H.L. Stevens) — six-storey Edwardian
+  // early skyscraper in reinforced concrete, tripartite
+  // facade: terra-cotta swags and ornamented top floor,
+  // plain yellow-brick paired windows, rusticated stone
+  // ground floor with arched openings; the Roosevelt
+  // Hotel for a time, PHS supportive housing today.
+  // 111 m from the anchor and the slice's tenth unbuilt
+  // entry. Receipts/RFC004-ART-030.md.
+  [298465046, 'molson-hotel'],
 ]);
 
 export function buildingArtKey(building) {

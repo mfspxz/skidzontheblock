@@ -14,6 +14,7 @@ import { zoneAtAll, ALL_ZONES } from './v1-corners.js';
 import { createEncounterRunner } from './minigames.js';
 import { createNpcExchange } from './npc-exchange.js';
 import { Factions } from './systems/factions.js';
+import { Dials } from './systems/dials.js';
 import { createDialogueEngine } from './systems/dialogue.js';
 import { gameBus } from './systems/bus.js';
 
@@ -206,8 +207,21 @@ const CENSUS_RADIUS_PX = 6000;
 const zoneSpawners = new globalThis.Map();
 // WO-006 patrol pressure, blended into updatePolice. The
 // no-governor record is the identity blend (floor 0, scale
-// 1, the shipped 150 px observe distance).
-let patrolPressureNow = { level: 1, suspicionFloor: 0, patrolSpeedScale: 1, aggroRadiusPx: 150, law: null, source: 'no-governor' };
+// 1) — except its observe distance, which is not a free
+// literal: it reads the level-1 LAW band's aggroRadiusPx
+// from the dial sheet, the same value Factions.patrolPressure
+// delivers on the governor path, so the two paths can never
+// disagree. The literal it replaces (150 px) was lawBands
+// level 1's value at the old 8 px/m frame; the DEAD-FRAME
+// SWEEP restated the bands (600/880/1200 at 32 px/m) and
+// the fallback silently stayed 4× under the governed path.
+// Receipt: receipts/AGGRO-FALLBACK.md.
+function noGovernorPressure() {
+  const bands = Dials.get().factions.lawBands;
+  const band = bands.find((b) => b.level === 1) || bands[bands.length - 1];
+  return { level: 1, suspicionFloor: 0, patrolSpeedScale: 1, aggroRadiusPx: band.aggroRadiusPx, law: null, source: 'no-governor' };
+}
+let patrolPressureNow = noGovernorPressure();
 
 function liveGovernor() {
   return context?.game?.governor || null;
@@ -233,7 +247,7 @@ function updatePopulation() {
   const gov = spawnerGovernor;
   patrolPressureNow = gov
     ? { ...Factions.patrolPressure(gov), source: 'governor' }
-    : { level: 1, suspicionFloor: 0, patrolSpeedScale: 1, aggroRadiusPx: 150, law: null, source: 'no-governor' };
+    : noGovernorPressure();
   const zone = zoneAtAll(Player.x, Player.y);
   const minuteOfDay = clock.hour * 60 + clock.minute;
   // Weather overrides ride the sync input (U-035): the

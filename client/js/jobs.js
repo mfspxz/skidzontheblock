@@ -51,7 +51,10 @@ export const JOBS_DIALS = {
                               // DTES_DATA.meta like v1-rides.js/map.js; no second constant
                               // lives here (was a hardcoded 8 from the dead frame, which
                               // read every route as 4× its true metres — receipts/JOBS-SCALE-FIX.md)
-  walkPxPerSec: 111,          // dial: job-leg walk speed, px/s (≈3.5 m/s at the world scale)
+  walkPxPerSec: 44.44,        // §3.4 walk 5 km/h at the world scale: 5 km/h
+                              // = 25/18 m/s ≈ 1.3889 m/s × 32 px/m = 44.44 px/s
+                              // (exact 400/9 ≈ 44.444). Was 111 px/s = 3.47 m/s
+                              // ≈ 12.5 km/h — receipts/JOBS-DIALS-FRAME.md
   trikePxPerSec: 200,         // dial: trike cruise on the twin's streets
   arriveRadiusPx: 4,          // dial: leg endpoint snap distance
   // trike fares

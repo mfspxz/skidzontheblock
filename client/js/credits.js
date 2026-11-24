@@ -117,7 +117,7 @@ export const CREDITS_WALL = [
   { kind: 'organelle', artifact: 'client/js/buff.js', name: 'buff', role: 'the dawn buff crew and the life of pieces (U-013)', sha256: 'a840631951b4f2ba93116703b91a13d46b4031f6ccee777bbf0ad5d4eaa5be9e' },
   { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010); WO-1: deals the real GTFS timetable (bus-timetable.js)', sha256: 'c0a524e6be365bcda838648514f66457b2675ab056950fa4bf1c8d01b886bbb3' },
   { kind: 'organelle', artifact: 'client/js/weather.js', name: 'weather', role: 'real Vancouver weather and the world clock (WO-004)', sha256: '7da87729e48543b4f2c885b4f727dab11dbcbb5d5e18e323d312d9cf90ea4fbb' },
-  { kind: 'organelle', artifact: 'client/js/jobs.js', name: 'jobs', role: 'the full job system: errands, depot, trike, paper routes, commissions, crew jobs (WO-007 + Closure A)', sha256: '580558b40a22d2cd6b7002b16744cceecf43c9fdea80bfe832875881ef389f43' },
+  { kind: 'organelle', artifact: 'client/js/jobs.js', name: 'jobs', role: 'the full job system: errands, depot, trike, paper routes, commissions, crew jobs (WO-007 + Closure A)', sha256: '0a12c560d5ef6907616ddd40995a88ae300c8da2b4a532132880ced461eb7581' },
   // data sources, with their licences
   { kind: 'data', name: 'OpenStreetMap — DTES core extract', role: 'the twin itself: 2,157 buildings, 2,490 roads (U-001)', licence: 'ODbL — © OpenStreetMap contributors; provenance in data/PROVENANCE.md' },
   { kind: 'data', name: 'TransLink GTFS-RT', role: 'the buses and trains, live (via the estate translink-repeater)', licence: 'Open data — served through the estate repeater' },

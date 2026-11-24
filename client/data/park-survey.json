@@ -1,6 +1,6 @@
 {
   "format": "skidz-park-survey/1",
-  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; this order: receipts/RFC004-041.md.",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour).",
   "frame": {
     "originLat": 49.32,
     "originLon": -123.17,
@@ -192,6 +192,168 @@
           "retrieved": "2026-11-24"
         },
         "gapPatch": "client/data/parks-gap.json (receipts/PARKS-GAP.md) — the UNKNOWN this survey closes; register note adapted from its park note."
+      }
+    },
+    {
+      "id": "coal-harbour",
+      "name": "Coal Harbour Park",
+      "address": "323 Jervis St, Vancouver, BC",
+      "registerEntry": {
+        "id": "coal-harbour",
+        "name": "Coal Harbour Park",
+        "lonW": -123.1258903,
+        "lonE": -123.1238565,
+        "latS": 49.2895299,
+        "latN": 49.2904688,
+        "note": "The smaller seawall park at the foot of Jervis St, west of Harbour Green along the Coal Harbour shore."
+      },
+      "polygon": [
+        [
+          -123.1258903,
+          49.289783
+        ],
+        [
+          -123.1256978,
+          49.2901286
+        ],
+        [
+          -123.125658,
+          49.2901788
+        ],
+        [
+          -123.125586,
+          49.2902112
+        ],
+        [
+          -123.125533,
+          49.2903603
+        ],
+        [
+          -123.1253215,
+          49.2903503
+        ],
+        [
+          -123.1249538,
+          49.290385
+        ],
+        [
+          -123.1247141,
+          49.2904364
+        ],
+        [
+          -123.1243986,
+          49.2904688
+        ],
+        [
+          -123.1243478,
+          49.2904664
+        ],
+        [
+          -123.1238565,
+          49.2901476
+        ],
+        [
+          -123.1238815,
+          49.2901232
+        ],
+        [
+          -123.1238969,
+          49.2901041
+        ],
+        [
+          -123.1239257,
+          49.2901079
+        ],
+        [
+          -123.1239575,
+          49.2901077
+        ],
+        [
+          -123.1239992,
+          49.2901024
+        ],
+        [
+          -123.1240357,
+          49.2900914
+        ],
+        [
+          -123.1240822,
+          49.2900693
+        ],
+        [
+          -123.1248764,
+          49.2895432
+        ],
+        [
+          -123.1248869,
+          49.289538
+        ],
+        [
+          -123.1249113,
+          49.2895325
+        ],
+        [
+          -123.1249375,
+          49.2895299
+        ],
+        [
+          -123.1249719,
+          49.2895339
+        ],
+        [
+          -123.1249936,
+          49.2895383
+        ],
+        [
+          -123.1258903,
+          49.289783
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 9228,
+        "cityHectare": 0.95,
+        "cityM2": 9500
+      },
+      "checks": {
+        "gapPointInsidePolygon": true,
+        "washroomAnchorInsidePolygon": true
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 120629480,
+          "tags": {
+            "leisure": "park",
+            "name": "Coal Harbour Park"
+          },
+          "vertices": 25,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T12:00:54Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 13,
+          "name": "Coal Harbour Park",
+          "official": 1,
+          "hectare": 0.95,
+          "streetnumber": "480",
+          "streetname": "Broughton Street",
+          "ewstreet": "W Hastings Street",
+          "nsstreet": "Broughton Street",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.125015,
+            "lat": 49.289981
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "gapPatch": "client/data/parks-gap.json (receipts/PARKS-GAP.md) — the UNKNOWN this survey closes; register note adapted from its park note. ADDRESS DIVERGENCE: the gap patch gives \"323 Jervis St\" (estate geo file, published place result); the City record above gives 480 Broughton Street. The park sits between Jervis and Broughton; the entry address keeps the gap patch's and the City's is carried verbatim — neither smoothed into the other."
       }
     }
   ]

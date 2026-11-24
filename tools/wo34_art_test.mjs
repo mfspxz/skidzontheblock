@@ -12,6 +12,8 @@
 // footprint (Harbour Light, way 299339678) under RFC-004 orders
 // 021–040; the exact-count and name expectations below were
 // superseded in place to match, per this file's convention.
+// RFC004-ART-022 (2026-11-24) registered a ninth (Maple Hotel,
+// way 299338913); superseded in place again, same convention.
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,6 +58,7 @@ const EXPECTED_NAMES = new Map([
   [297638010, 'Astoria Hotel'],
   [297417369, 'Belmont Building'],
   [299339678, 'The Salvation Army - Harbour Light'],
+  [299338913, 'Maple Hotel'],
 ]);
 for (const [id, key] of BUILDING_ART) {
   const src = byId.get(id);
@@ -75,7 +78,7 @@ for (const [id, key] of BUILDING_ART) {
       size ? `${size.width}x${size.height} vs rect ${Math.round(rect.width)}x${Math.round(rect.height)}` : 'unreadable png');
   }
 }
-check('registry dresses exactly 8 footprints', BUILDING_ART.size === 8, `${BUILDING_ART.size}`);
+check('registry dresses exactly 9 footprints', BUILDING_ART.size === 9, `${BUILDING_ART.size}`);
 
 // --- WO-4 cards: files + clear ground ---
 const allBounds = DTES_BUILDINGS.map(b => boundsOf(b.points));

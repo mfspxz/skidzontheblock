@@ -43,6 +43,12 @@ export const BUILDING_ART = new Map([
   // corner) and the first unbuilt entry of the §6 vertical
   // slice. Receipts/RFC004-ART-021.md carries the full audit.
   [299339678, 'harbour-light'],
+  // Maple Hotel, 177 E Hastings: the 1912 Parr & Fee brick
+  // hotel (Hotel Maple, later the Washington, Maple again
+  // since the 2013-14 SRO renewal), 53 m from the anchor and
+  // the slice's second unbuilt entry. Receipts/
+  // RFC004-ART-022.md.
+  [299338913, 'maple-hotel'],
 ]);
 
 export function buildingArtKey(building) {

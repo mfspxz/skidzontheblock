@@ -153,6 +153,41 @@ function positionFor(spec) {
   throw new Error(`Unsupported merch layout: ${spec.layout}`);
 }
 
+// LIVE-DEFECT fix (2026-11-23): the layout formula stands every
+// stall the same 16px off the road edge, but the building faces
+// on the west half of the merch block run solid well past that
+// line — three of the nine stalls were dealt inside the
+// buildings (blanket-main-01, cardboard-main-02 and
+// bag-main-pender-06, measured against Map.isSolid). A stall
+// now settles on the nearest open ground to its dealt spot, so
+// it stands where a body can stand; on this block the open
+// ground is the frontage where it clears and the Piss Alley
+// mouth where it doesn't.
+function openGround(pos) {
+  const solidAt = (x, y) => Map.isSolid(Math.floor(x / Map.tileSize), Math.floor(y / Map.tileSize));
+  if (!solidAt(pos.x, pos.y)) return pos;
+  // Bound in metres (Map.pixelsPerMeter) so the search covers
+  // the same ground whatever scale the world is compiled at.
+  const maxRadius = 24 * (Map.pixelsPerMeter || 8);
+  for (let radius = 4; radius <= maxRadius; radius += 4) {
+    let best = null;
+    let bestD = Infinity;
+    for (let dx = -radius; dx <= radius; dx += 4) {
+      for (let dy = -radius; dy <= radius; dy += 4) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== radius) continue;
+        const x = pos.x + dx;
+        const y = pos.y + dy;
+        if (!solidAt(x, y)) {
+          const d = dx * dx + dy * dy;
+          if (d < bestD) { bestD = d; best = { x, y }; }
+        }
+      }
+    }
+    if (best) return best;
+  }
+  return pos;
+}
+
 function validateItem(stallId, item) {
   if (!item.itemId || !item.label || !Number.isInteger(item.stock) || item.stock < 0 ||
       !Number.isFinite(item.buyPrice) || !Number.isFinite(item.sellPrice) ||
@@ -224,7 +259,7 @@ function install(data) {
     }
     ids.add(spec.id);
     for (const item of spec.inventory) validateItem(spec.id, item);
-    const pos = positionFor(spec);
+    const pos = openGround(positionFor(spec));
     // U-029b: every stall knows the corner zone it stands in
     // (null on open street — the legacy path, untouched).
     const zone = zoneAt(pos.x, pos.y);

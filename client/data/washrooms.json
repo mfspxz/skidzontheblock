@@ -297,6 +297,7 @@
     "type": "public",
     "note": "In Harbour Green Park on the Coal Harbour waterfront."
    },
+   "parkId": "harbour-green",
    "fixtures": 2,
    "anchor": {
     "lat": 49.289337,
@@ -551,6 +552,30 @@
     "lon": -123.0996162,
     "x": 163430,
     "y": 160013,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "coal-harbour-park",
+   "name": "Coal Harbour Park washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "In Coal Harbour Park on the Coal Harbour waterfront."
+   },
+   "parkId": "coal-harbour",
+   "fixtures": 2,
+   "anchor": {
+    "lat": 49.289966,
+    "lon": -123.125019,
+    "precision": "park-level",
+    "source": "Coal Harbour Park — client/data/parks-gap.json, feature coal_harbour_park in ~/workspace/coal-harbour-cute-city/harbour-green-geo.json (mirrored in ~/workspace/gis/cute-city-geospatial/city/cute-city-geo.json; the feature's own stated precision is 'published place result'); PARK-LEVEL precision — the anchor is the park's graph point, not a surveyed fixture location"
+   },
+   "point": {
+    "lat": 49.289966,
+    "lon": -123.125019,
+    "x": 104445,
+    "y": 106988,
     "offsetM": 0
    }
   }

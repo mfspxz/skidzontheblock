@@ -29,9 +29,19 @@
 //      facility uses and public poops.
 //   G. washroom #24 (WO-15 addendum): the Harbour Green Park
 //      washroom from the cute-city geospatial graph is in the
-//      register — exactly 24 entries — public, on legal
-//      ground, with its park-level precision stated in its
-//      provenance rather than dressed up as surveyed fact.
+//      register — public, on legal ground, with its park-level
+//      precision stated in its provenance rather than dressed
+//      up as surveyed fact; its parkId now names the gap-patch
+//      park (PARKS-GAP integration item).
+//   H. washroom #25 (WO-15 addendum 2): the Coal Harbour Park
+//      washroom owed by the §B canon (one washroom per park)
+//      once PARKS-GAP registered the park — exactly 25
+//      entries; #25 public, on legal ground, provenance in
+//      the parks-gap patch + harbour-green-geo.json, and
+//      every parks-gap park now has its washroom. ParkIds
+//      resolve against the register (client/js/parks.js)
+//      plus the signed gap patch (client/data/parks-gap.json)
+//      until integration merges the patch into the register.
 //
 // Run: node tools/washrooms_test.mjs
 
@@ -46,6 +56,7 @@ const { Map } = await import('../client/js/map.js');
 const { PARKS } = await import('../client/js/parks.js');
 
 const RAW = JSON.parse(readFileSync(new URL('../client/data/washrooms.json', import.meta.url), 'utf8'));
+const GAP_PARKS = JSON.parse(readFileSync(new URL('../client/data/parks-gap.json', import.meta.url), 'utf8')).parks;
 
 let failures = 0;
 let total = 0;
@@ -86,12 +97,21 @@ const distM = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / RAW.frame.pixelsPerMe
   }
   for (const w of WASHROOMS.filter((x) => x.parkId)) {
     const park = PARKS.find((pk) => pk.id === w.parkId);
-    check(`${w.id}: park register holds ${w.parkId}`, !!park);
+    const gap = park ? null : GAP_PARKS.find((pk) => pk.id === w.parkId);
+    check(`${w.id}: park register or gap patch holds ${w.parkId}`, !!park || !!gap);
     if (park) {
       check(`${w.id}: stands inside ${park.name}`,
         w.point.lon >= park.lonW && w.point.lon <= park.lonE
         && w.point.lat >= park.latS && w.point.lat <= park.latN,
         `${w.point.lat},${w.point.lon} vs ${park.latS}..${park.latN}, ${park.lonW}..${park.lonE}`);
+    }
+    if (gap) {
+      // Gap-patch parks carry no surveyed bounds (bounds: null,
+      // stated UNKNOWN in the patch) — the washroom instead
+      // stands at the park's graph point, park-level precision.
+      const gp = projectPoint(gap.point.lat, gap.point.lon);
+      check(`${w.id}: stands at the ${gap.name} gap-patch point`, distM(projectPoint(w.point.lat, w.point.lon), gp) <= 60,
+        `${distM(projectPoint(w.point.lat, w.point.lon), gp).toFixed(1)} m`);
     }
   }
 }
@@ -227,10 +247,10 @@ const distM = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / RAW.frame.pixelsPerMe
 
 // ---------- G: washroom #24 — Harbour Green Park (addendum) ----------
 {
-  check('the register holds exactly 24 washrooms', WASHROOMS.length === 24, `${WASHROOMS.length}`);
   const hg = washroomById('harbour-green-park');
   check('washroom #24 exists: Harbour Green Park', !!hg && hg.kind === 'park');
   if (hg) {
+    check('harbour-green: parkId names the gap-patch park', hg.parkId === 'harbour-green', `${hg.parkId}`);
     check('harbour-green: public access', hg.access.type === 'public');
     check('harbour-green: provenance names the geospatial graph',
       hg.anchor.source.includes('cute-city-geo.json') && hg.anchor.source.includes('harbour-green-geo.json'),
@@ -245,6 +265,33 @@ const distM = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / RAW.frame.pixelsPerMe
     check('harbour-green: dealt point stays at the re-anchored park point', distM(p, a) <= 60,
       `${distM(p, a).toFixed(1)} m`);
     check('harbour-green: a stranger can use it', accessFor({}, hg).allowed === true);
+  }
+}
+
+// ---------- H: washroom #25 — Coal Harbour Park (addendum 2) ----------
+{
+  check('the register holds exactly 25 washrooms', WASHROOMS.length === 25, `${WASHROOMS.length}`);
+  const ch = washroomById('coal-harbour-park');
+  check('washroom #25 exists: Coal Harbour Park', !!ch && ch.kind === 'park');
+  if (ch) {
+    check('coal-harbour: parkId names the gap-patch park', ch.parkId === 'coal-harbour', `${ch.parkId}`);
+    check('coal-harbour: public access', ch.access.type === 'public');
+    check('coal-harbour: provenance names the parks-gap patch + harbour-green-geo.json',
+      ch.anchor.source.includes('parks-gap.json') && ch.anchor.source.includes('harbour-green-geo.json'),
+      ch.anchor.source);
+    check('coal-harbour: park-level precision stated, not surveyed',
+      ch.anchor.precision === 'park-level' && /park-level/i.test(ch.anchor.source));
+    const p = projectPoint(ch.point.lat, ch.point.lon);
+    check('coal-harbour: on legal ground (no footprint, no water)', !solidAt(p.x, p.y));
+    const e = elevationAt(p.x, p.y);
+    check('coal-harbour: above the inlet', e !== null && e > 0.5, `elev ${e}`);
+    const a = projectPoint(ch.anchor.lat, ch.anchor.lon);
+    check('coal-harbour: dealt point stays at the park point', distM(p, a) <= 60,
+      `${distM(p, a).toFixed(1)} m`);
+    check('coal-harbour: a stranger can use it', accessFor({}, ch).allowed === true);
+  }
+  for (const gap of GAP_PARKS) {
+    check(`gap park ${gap.id} has a washroom (§B canon)`, WASHROOMS.some((w) => w.parkId === gap.id));
   }
 }
 

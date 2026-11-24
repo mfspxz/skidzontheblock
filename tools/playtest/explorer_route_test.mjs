@@ -32,13 +32,22 @@ const waypoints = [
 check('waypoint set is the shipped 806 (801 band places + 5 nodes)', waypoints.length === 806, `n=${waypoints.length}`);
 
 // Conviction 1 — the dealt points vs walkable ground.
+// Superseded in place (receipts/EXPLORER-ROUTE-SUPERSESSION.md):
+// F-13 pinned this split at 529 reachable / 277 unreachable
+// (3cbf489), true on the map as dealt then. F-16's street carve
+// (21cce57) gave the dealt streets their ground back under the
+// translated building layer, and the split moved to 661 / 145 —
+// 132 waypoints flipped reachable, 0 flipped back, and every
+// flipped stand-point's old blocking cells are cells the carve
+// cleared (cell-level reconciliation in the receipt). The pin
+// follows the map.
 let nVisit = 0, nGotoOnly = 0;
 for (const wp of waypoints) {
   const sp = standPointFor(wp.x, wp.y);
   if (sp && sp.d < 160) nVisit++;
   else if (sp && sp.d <= 480) nGotoOnly++;
 }
-check('277 dealt points can NEVER register a visit (>=160px from walkable)', waypoints.length - nVisit === 277, `reachable=${nVisit}, unreachable=${waypoints.length - nVisit}`);
+check('145 dealt points can NEVER register a visit (>=160px from walkable)', waypoints.length - nVisit === 145, `reachable=${nVisit}, unreachable=${waypoints.length - nVisit}`);
 
 // Conviction 2 — shuffled leg geometry vs the as-run 100s budget
 // (first 40 legs pooled over 10 pilot-rng shuffles).
@@ -57,7 +66,9 @@ check('277 dealt points can NEVER register a visit (>=160px from walkable)', way
 
 // The plan for a body standing at spawn.
 const plan = planExplorerRoute(waypoints, Map.spawnPoints[0]);
-check('plan routes exactly the visit-reachable set', plan.route.length === 529 && plan.unreachable.length === 277, `route=${plan.route.length}, unreachable=${plan.unreachable.length}`);
+// (The 529/277 split this asserted was superseded by the F-16
+// carve — see the Conviction 1 note above.)
+check('plan routes exactly the visit-reachable set', plan.route.length === 661 && plan.unreachable.length === 145, `route=${plan.route.length}, unreachable=${plan.unreachable.length}`);
 check('every routed stand-point is ground the body can occupy', plan.route.every(w => bodyFits(w.stand.x, w.stand.y)));
 check('every routed stand-point is inside the visit radius of its dealt point', plan.route.every(w => w.stand.d < 160));
 check('every unrouted waypoint is genuinely unvisitable (no stand, or stand >=160px out)', plan.unreachable.every(w => !w.stand || w.stand.d >= 160));

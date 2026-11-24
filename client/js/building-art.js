@@ -241,6 +241,20 @@ export const BUILDING_ART = new Map([
   // 172 m from the anchor and the slice's twentieth
   // unbuilt entry. Receipts/RFC004-ART-040.md.
   [136259219, 'columbia-house'],
+  // Phoenix Hotel, 237 E Hastings St: the 1908 Henry B.
+  // Watson five-storey Edwardian hotel built for V.W.
+  // Haywood as the Empress Hotel — the "Old Hotel
+  // Empress" once the taller 1913 Hotel Empress rose on
+  // the shared party wall west of it, the Phoenix since
+  // the mid-century renamings, the Toi Shan Benevolent
+  // Society's apartments today — cream-white glazed
+  // brick, two white-painted canted bay windows stacked
+  // through the top three floors over a flat sash floor,
+  // dentilled sheet-metal cornices at the parapet and
+  // above the storefront, the PHOENIX HOTEL fascia.
+  // 172 m from the anchor and the slice's twenty-first
+  // unbuilt entry. Receipts/RFC004-ART-041.md.
+  [297417368, 'phoenix-hotel'],
 ]);
 
 export function buildingArtKey(building) {

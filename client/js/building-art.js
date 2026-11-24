@@ -162,6 +162,18 @@ export const BUILDING_ART = new Map([
   // the anchor and the slice's fourteenth unbuilt entry.
   // Receipts/RFC004-ART-034.md.
   [299584086, 'the-lux'],
+  // McLennan and McFeely Building, 55 E Cordova St: the
+  // 1906 Edward Evans Blackmore five-storey brick-and-stone
+  // warehouse in Gastown — buff pier-and-spandrel brickwork,
+  // brick corbelling at the roofline, sandstone lintels and
+  // sills, a stone string course below the second floor,
+  // steel lintels with rosettes over large ground-floor
+  // display windows, metal fire escapes on the Cordova
+  // elevation; built for the McLennan, McFeely and Company
+  // hardware firm, the Koret Lofts since 2004. 155 m from
+  // the anchor and the slice's fifteenth unbuilt entry.
+  // Receipts/RFC004-ART-035.md.
+  [136251336, 'mclennan-mcfeely'],
 ]);
 
 export function buildingArtKey(building) {

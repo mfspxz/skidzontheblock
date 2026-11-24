@@ -60,7 +60,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 18 named polygons dressed after this lane', dressedNamed.length === 18,
+check('audit: exactly 19 named polygons dressed after ART-035', dressedNamed.length === 19,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- The Lux: registry, geometry, asset, placement ---
@@ -69,8 +69,8 @@ const src = byId.get(ID);
 check('geometry carries way 299584086', Boolean(src));
 check('way 299584086 is The Lux', src && src.name === 'The Lux', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to the-lux', buildingArtKey({ id: ID }) === 'the-lux');
-check('buildingArtKey stays null for the next unbuilt slice entry (McLennan and McFeely Building)',
-  buildingArtKey({ id: 136251336 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Commercial Block)',
+  buildingArtKey({ id: 136251332 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'the-lux.png');
 check('asset the-lux.png exists', existsSync(file));

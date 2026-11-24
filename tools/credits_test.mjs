@@ -48,7 +48,8 @@ const { NOTE_DIALS } = await import('../client/js/systems/notes-grammar.js');
 const { PRESS_DIALS } = await import('../client/js/systems/papers.js');
 const { WALL_DIALS } = await import('../client/js/systems/walls.js');
 const { COGNITION_DIALS } = await import('../client/js/systems/cognition.js');
-const { NPC_SPAWN_DIALS, NPC_ROUTINE_DIALS, NPC_WEATHER_DIALS, BAR_CROWD_DIALS } = await import('../client/js/npc.js');
+const { NPC_SPAWN_DIALS, NPC_ROUTINE_DIALS, NPC_WEATHER_DIALS, BAR_CROWD_DIALS, STREET_LIFE_DIALS } = await import('../client/js/npc.js');
+const { STREETLIFE_DIALS } = await import('../client/js/systems/streetlife.js');
 const { ZONE_STATUS_DIALS } = await import('../client/js/v1-corners.js');
 const { MAP_RENDER_DIALS } = await import('../client/js/map.js');
 const { STORE_DIALS } = await import('../client/js/systems/store-catalog.js');
@@ -59,6 +60,8 @@ const { PARTY_DIALS } = await import('../client/js/systems/party.js');
 const { FEDERATION_DIALS } = await import('../client/js/systems/federation.js');
 const { WITNESS_DIALS } = await import('../client/js/systems/witness.js');
 const { CAR_TUNING } = await import('../client/js/v1-entities.js');
+const { LABEL_DIALS } = await import('../client/js/map.js');
+const { START_SCREEN_DIALS } = await import('../client/js/start-screen.js');
 const { DEALING_DIALS } = await import('../client/js/systems/dealing.js');
 const { HEAT_DIALS } = await import('../client/js/systems/trust.js');
 const { LIGHTING_DIALS } = await import('../client/js/ui.js');
@@ -125,10 +128,24 @@ console.log('dials door');
   // SUPERSEDED in place (Spawn & Traffic, 2026-11-23): the
   // key list gains car — CAR_TUNING arrived doored by its
   // creating unit (docs/DIAL-SHEET.md Addendum v11).
+  // SUPERSEDED in place (WO-5 + WO-10, 2026-11-23): the key
+  // list gains port (WO-5's PORT_DIALS, doored by its
+  // creating unit) and streetLife + streetlife (WO-10's
+  // STREET_LIFE_DIALS / STREETLIFE_DIALS, doored by their
+  // creating unit, docs/DIAL-SHEET.md Addendum v13-WO10).
+  // SUPERSEDED in place (v13 integration, 2026-11-24): the
+  // key list gains label (LIVE-DEFECTS' LABEL_DIALS, map.js)
+  // and startScreen (WO-START's START_SCREEN_DIALS,
+  // start-screen.js), doored at integration — the door
+  // missing list is empty (receipts/V13-INTEGRATION.md).
   ok(Object.keys(DIAL_REGISTRIES).sort().join(',')
-    === 'a11y,barCrowd,books,buff,bus,car,cognition,config,credits,dawn,day,dealing,depot,dialogueUi,encounters,episodes,federation,heat,input,jobs,lighting,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,press,quests,replay,skytrain,sleep,stain,stealth,store,survival,sync,systems,transit,walls,weather,witness,zoneNet,zoneStatus,zoneUi',
-    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation + Closure Lane G witness/stealth + S6b DIALS8 dealing/heat/lighting/quests + Spawn & Traffic car — the door missing list is empty)');
+    === 'a11y,barCrowd,books,buff,bus,car,cognition,config,credits,dawn,day,dealing,depot,dialogueUi,encounters,episodes,federation,heat,input,jobs,label,lighting,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,port,press,quests,replay,skytrain,sleep,stain,startScreen,stealth,store,streetLife,streetlife,survival,sync,systems,transit,walls,weather,witness,zoneNet,zoneStatus,zoneUi',
+    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation + Closure Lane G witness/stealth + S6b DIALS8 dealing/heat/lighting/quests + Spawn & Traffic car + WO-5 port + WO-10 streetLife/streetlife + v13 label/startScreen — the door missing list is empty)');
   ok(DIAL_REGISTRIES.car === CAR_TUNING, "door key 'car' is the registry itself (Spawn & Traffic)");
+  ok(DIAL_REGISTRIES.label === LABEL_DIALS, "door key 'label' is the registry itself (v13 integration)");
+  ok(DIAL_REGISTRIES.startScreen === START_SCREEN_DIALS, "door key 'startScreen' is the registry itself (v13 integration)");
+  ok(DIAL_REGISTRIES.streetLife === STREET_LIFE_DIALS, "door key 'streetLife' is the registry itself (WO-10)");
+  ok(DIAL_REGISTRIES.streetlife === STREETLIFE_DIALS, "door key 'streetlife' is the registry itself (WO-10)");
   ok(DIAL_REGISTRIES.witness === WITNESS_DIALS, "door key 'witness' is the registry itself (Closure Lane G)");
   ok(DIAL_REGISTRIES.stealth === STEALTH_DIALS, "door key 'stealth' is the registry itself (Closure Lane G)");
   ok(DIAL_REGISTRIES.dealing === DEALING_DIALS, "door key 'dealing' is the registry itself (S6b DIALS8)");

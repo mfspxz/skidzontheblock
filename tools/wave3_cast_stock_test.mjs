@@ -21,8 +21,11 @@
 //   stubbing the wall clock its vancouverNow reads —
 //   the serve at the stall moves a bystander's
 //   awareness and a witness report lands LAW −10,
-//   receipted; at the empty hour the same serve is
-//   seen by nobody).
+//   receipted; at the stall-cast-empty hour the same
+//   serve is seen by nobody FROM THE STALL CAST — since
+//   WO-10 (2026-11-23) the Pigeon Park corner itself is
+//   dealt street life, and C5 asserts the perceivers are
+//   exactly those corner bodies, no phantoms).
 //
 // Run: node tools/wave3_cast_stock_test.mjs
 
@@ -448,9 +451,23 @@ check('C5 at the empty hour the loop clock reads 12:30 and the stall cast is gon
   const act = { id: 'wave3-control-act', kind: 'dealing', x: JamEconomy.stall.x, y: JamEconomy.stall.y, visibility: 1 };
   let records = [];
   for (let t = 0; t < 3; t += 0.25) records = witnesses2.observe(act, game.npcBodies || [], { dtS: 0.25 });
-  check('C5 the same act at the empty hour: every body in the census MISSES it (nobody home)',
-    records.every((r) => r.verdict === 'missed'),
-    JSON.stringify(records.filter((r) => r.verdict !== 'missed').map((r) => [r.name, r.verdict])));
+  // WO-10 SUPERSEDES the nobody-home premise (2026-11-23):
+  // the stall stands at Pigeon Park, and the park's NW
+  // corner is a dealt street corner now — smokes sellers
+  // work it 06:00–02:00, so at 12:30 the corner is staffed
+  // and a serve at the stall IS seen, by the corner. The
+  // control's honesty property survives in its exact form:
+  // no STALL-CROWD body perceives (that cast is gone, first
+  // C5 check), no phantom perceives — every perceiver is a
+  // real dealt street body (street-corner / streetlife)
+  // standing at the corner. The unit-level nobody-home
+  // control (B2: no cast → no records) is untouched.
+  const byId = new Map((game.npcBodies || []).map((b) => [String(b.id), b]));
+  const perceivers = records.filter((r) => r.verdict !== 'missed');
+  check('C5 the same act at the stall-cast-empty hour: the WO-10 corner sees it — every perceiver a dealt street body, none a phantom',
+    perceivers.length >= 1
+      && perceivers.every((r) => ['street-corner', 'streetlife'].includes(byId.get(r.bodyId)?.populationSource)),
+    JSON.stringify(perceivers.map((r) => [r.name, r.verdict, byId.get(r.bodyId)?.populationSource])));
 }
 
 // ---- E. grandmothers in the loop; the bench-sight summons -----

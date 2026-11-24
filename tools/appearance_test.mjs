@@ -148,7 +148,9 @@ console.log('cosmetics');
   ok(d.styles.includes('#9fb6ff'), 'the owned outfit trim paints over the look trim');
   Appearance.setOwned([{ skuId: 'the-pigeon' }]);
   d = drawPlayer();
-  ok(d.rects.some((r) => r.x === 8 && r.y === -10 && r.w === 6 && r.h === 4 && r.style === '#8d9299'),
+  // RENDERER-SPEC §4.2 (RFC-004 priority lane): the figure
+  // scaled to 48x64; the pigeon's shoulder moved with it.
+  ok(d.rects.some((r) => r.x === 15 && r.y === -38 && r.w === 11 && r.h === 7 && r.style === '#8d9299'),
     'the pigeon rides the shoulder');
   Appearance.setOwned([{ skuId: 'title-night-mayor' }]);
   d = drawPlayer();

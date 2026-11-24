@@ -771,6 +771,46 @@ Re-capture against the sections above this addendum:
   pre-existing named-constant pattern from the jam baseline;
   named, not anonymous, and not new in this audit.
 
+## Addendum v13 — WO-10 THE STREET, ALIVE (2026-11-23)
+
+Two new registries, both doored by their creating unit
+(credits.js keys `streetLife` / `streetlife`), and one
+retune. (WO-5's PORT_DIALS landed doored in the same
+window.) Tree 47 → **50 registries**; door 47 → **50
+static entries** + the live `systems` getter; the gap
+stays [].
+
+### STREET_LIFE_DIALS — client/js/npc.js (WO-10)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| smokesPrice | 4 | the corners' pack price, dollars (catalog shelf price 7) |
+| smokesItem | cigarettes | the goods id the corners sell |
+| congaCountBase | 13 | the Ken Sim conga line's dealt floor |
+| congaCountRange | 13 | dealt span above the floor (13–25 total) |
+| congaSpacingPx | 30 | px between conga bodies on the route |
+| congaSpeedPxPerMin | 1200 | the line's walking pace, px per game-minute |
+
+### STREETLIFE_DIALS — client/js/systems/streetlife.js (WO-10)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| slotMinutes | 3 | the dealt schedule's slot length, game-minutes |
+| bags | dense/sparse dealt kind bags | what the street deals per slot, per anchor class |
+| durationsS | od [120,175] · fight [45,90] · arrest [90,170] · hustle [60,170] | event durations, real seconds |
+| odFallS | 1.2 | the GTA 2 fall-down's duration |
+| odResponderDelayS | 45 | seconds before a bystander kneels with the kit |
+| fightSwingPx | 7 | the fighters' separation swing |
+| arrestConfrontS | 25 | seconds the arrest stands confronting before the led walk |
+| arrestLedPx | 90 | how far the arrested body is led |
+
+### Retune — NPC_SPAWN_DIALS (npc.js)
+
+- `maxPerZone` 12 → **30**; `densityBands` multipliers
+  1 / 1.5 / 2 / 2.5 → **1.5 / 2.25 / 3 / 4** (WO-10
+  density: the street was too empty; set-piece casts are
+  dealt outside the bands and are untouched).
+
 ### Machine-readable snapshot (canonical JSON, live at capture)
 
 `tools/dial_sheet_test.mjs` re-derives every value below
@@ -785,7 +825,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "BAR_CROWD_DIALS": {"lingerDropPx":14,"lingerSpreadPx":16},
   "BOOKS_DIALS": {"maxLines":40},
   "BUFF_DIALS": {"buffsPerDawn":3,"dripEveryNthPoint":3,"dripJitterBase":0.7,"dripJitterSpan":0.6,"dripMaxPx":42,"dripMinPx":2,"dripPxPerMm":1.2,"grievanceThreshold":3,"longevityRepCap":10,"longevityRepPerHour":0.25,"rosterBlankCards":1,"rosterDraws":3},
-  "BUS_TUNING": {"articulatedInset":5,"busHeight":24,"hitCooldown":1.25,"hitDamage":24,"labelSize":13,"laneGap":4,"nightEndHour":5,"nightStartHour":1,"offscreenMargin":160,"playerHalfHeight":8,"playerHalfWidth":6,"retrySeconds":1,"spawnGap":2,"spawnSeconds":{"hastings":{"max":10,"min":6},"main":{"max":20,"min":15},"pender":{"max":18,"min":12}},"verticalLabelSize":12,"wheelSize":5,"windowGap":5,"windowHeight":6,"windowInset":9,"windowWidth":12},
+  "BUS_TUNING": {"articulatedInset":20,"busHeight":96,"hitCooldown":1.25,"hitDamage":24,"labelSize":13,"laneGap":16,"nightEndHour":5,"nightStartHour":1,"offscreenMargin":640,"playerHalfHeight":8,"playerHalfWidth":6,"retrySeconds":1,"spawnGap":2,"spawnSeconds":{"hastings":{"max":10,"min":6},"main":{"max":20,"min":15},"pender":{"max":18,"min":12}},"verticalLabelSize":12,"wheelSize":20,"windowGap":20,"windowHeight":24,"windowInset":36,"windowWidth":48},
   "CAR_TUNING": {"clipDamage":5,"hitCooldownS":2,"hitDamage":20,"playerHalfHeight":8,"playerHalfWidth":6},
   "COGNITION_DIALS": {"model":"skidz-local-deterministic-1","provider":"local-deterministic","timeoutMs":1500},
   "CONFIG": {"AGGRO":{"moneyThreshold":500},"DAY":{"lengthSec":300,"startHour":7},"ECONOMY":{"downPrice":30,"productCap":100,"rockPrice":40,"sidePrice":20,"startCash":40,"startProduct":10,"weedPrice":100},"PLAYER":{"battery":100,"health":100,"sanity":100,"sleep":100,"speed":180},"TILE":32,"TRUST":{"burnFaction":-30,"burnGlobal":-10,"cleanSale":2,"kingCash":5000,"kingRep":100},"WORLD":{"blocks":14,"streets":3}},
@@ -802,6 +842,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "HEAT_DIALS": {"base":{"buying":2,"dealing":6,"digging":8,"painting":5,"selling":4},"concealedFactor":0.5,"lawFactor":{"0":0.5,"1":1,"2":1.5,"3":2},"maxDelta":25,"minutesCap":30,"presenceFactor":{"absent":0.5,"heavy":1.5,"light":0.75,"present":1}},
   "INPUT_DIALS": {"joystickDeadzone":0.15,"touchTargetMinPx":44},
   "JOBS_DIALS": {"arriveRadiusPx":4,"baseRejectFrac":0.06,"boardDwellSec":3,"collectDwellSec":5,"commissionBoardSize":3,"commissionPayBaseCents":400,"commissionPayPerMeterCents":1,"containerRateCents":10,"containersMaxPerStop":46,"containersMinPerStop":18,"countDwellSec":6,"crewBoardDwellSec":3,"crewPayBaseCents":800,"crewPayPerMeterCents":0.8,"crewPickupStops":2,"crewWorkDwellSec":8,"depotCapacity":240,"errandBoardSize":4,"errandPayBaseCents":150,"errandPayPerMeterCents":0.5,"fareBaseCents":300,"farePerMeterCents":1.2,"faresPerShift":3,"gateId":{"crew-job":"job:crew-work"},"paperDwellSec":2,"paperPayPerStopCents":60,"paperRouteBonusCents":100,"paperStopsPerRoute":4,"pixelsPerMeter":8,"rejectReviewFrac":0.2,"splitCustomer":0.69,"splitDriver":0.21,"tipCollisionPenalty":0.34,"tipHitPenalty":0.5,"tipMaxFrac":0.3,"tipWeightClean":2,"tipWeightDirect":1,"tipWeightFast":1,"trikePxPerSec":200,"unlockTier":{"commission":"T2","crew-job":"T3","depot":"T0","errand":"T0","paper-route":"T1","trike":"T1"},"walkPxPerSec":111},
+  "LABEL_DIALS": {"farPx":2160,"nearPx":1200},
   "LIGHTING_DIALS": {"dawnEndHour":7.5,"dayAlpha":0,"duskStartHour":16.5,"interiorAlpha":0.1,"lampAlpha":0.5,"lampRadiusPx":64,"lampSpacingPx":170,"lampWarmth":"255, 196, 110","maxLamps":64,"nightAlpha":0.74,"nightEndHour":5,"nightStartHour":19.5,"playerAlpha":0.32,"playerRadiusPx":46},
   "MAP_RENDER_DIALS": {"cullMarginPx":0},
   "MERCH_DIALS": {"bobRatePerSec":2,"browseNotifySec":2.5,"interactRangePx":72,"maxSalesRecords":120,"phaseStep":0.73,"sidewalkOffsetPx":16},
@@ -809,20 +850,24 @@ sheet is updated — the audit is re-runnable, not prose.
   "NOTE_DIALS": {"maxParts":5,"maxRepPerNote":10,"ratingRep":1},
   "NPC_EXCHANGE_DIALS": {"defaultTokenBudget":1200},
   "NPC_ROUTINE_DIALS": {"cycleMinutes":30,"maxIdentitiesPerZone":4},
-  "NPC_SPAWN_DIALS": {"cast":{"anchored-retail":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}],"bar-frontage":[{"base":3,"faction":null,"hours":[17,2],"type":"regular"},{"base":1,"faction":"SECURITY","hours":[18,2],"type":"security"},{"base":1,"faction":"DEALERS","hours":[20,4],"type":"dealer"}],"bench-ground":[{"base":2,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"benches":[{"base":3,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"carnegie":[{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[9,21],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[7,23],"type":"security"}],"doorway-ground":[{"base":2,"faction":null,"hours":[6,24],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[10,18],"type":"outreach"},{"base":1,"faction":"DEALERS","hours":[20,6],"type":"dealer"}],"merch-blanket":[{"base":3,"faction":"DEALERS","hours":[6,24],"type":"vendor"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"native-block":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":2,"faction":"OUTREACH","hours":[8,22],"type":"outreach"}],"nw-corner":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}],"retail-frontage":[{"base":2,"faction":"DEALERS","hours":[7,22],"type":"vendor"},{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"service-ground":[{"base":3,"faction":null,"hours":[7,12],"type":"regular"},{"base":2,"faction":"OUTREACH","hours":[8,20],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[8,18],"type":"security"}]},"dealerMeterBonusAt":30,"dealerMeterPenaltyAt":-30,"densityBands":[{"minPlaces":0,"mult":1},{"minPlaces":5,"mult":1.5},{"minPlaces":10,"mult":2},{"minPlaces":18,"mult":2.5}],"heatDealerCutAt":2,"lawPatrolAt":2,"maxPerZone":12,"outreachMeterBonusAt":30},
+  "NPC_SPAWN_DIALS": {"cast":{"anchored-retail":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}],"bar-frontage":[{"base":3,"faction":null,"hours":[17,2],"type":"regular"},{"base":1,"faction":"SECURITY","hours":[18,2],"type":"security"},{"base":1,"faction":"DEALERS","hours":[20,4],"type":"dealer"}],"bench-ground":[{"base":2,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"benches":[{"base":3,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"carnegie":[{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[9,21],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[7,23],"type":"security"}],"doorway-ground":[{"base":2,"faction":null,"hours":[6,24],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[10,18],"type":"outreach"},{"base":1,"faction":"DEALERS","hours":[20,6],"type":"dealer"}],"merch-blanket":[{"base":3,"faction":"DEALERS","hours":[6,24],"type":"vendor"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"native-block":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":2,"faction":"OUTREACH","hours":[8,22],"type":"outreach"}],"nw-corner":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}],"retail-frontage":[{"base":2,"faction":"DEALERS","hours":[7,22],"type":"vendor"},{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"service-ground":[{"base":3,"faction":null,"hours":[7,12],"type":"regular"},{"base":2,"faction":"OUTREACH","hours":[8,20],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[8,18],"type":"security"}]},"dealerMeterBonusAt":30,"dealerMeterPenaltyAt":-30,"densityBands":[{"minPlaces":0,"mult":1.5},{"minPlaces":5,"mult":2.25},{"minPlaces":10,"mult":3},{"minPlaces":18,"mult":4}],"heatDealerCutAt":2,"lawPatrolAt":2,"maxPerZone":30,"outreachMeterBonusAt":30},
   "NPC_WEATHER_DIALS": {"alleyActivities":["restocking"],"coverActivity":"under-cover","coverRoles":["vendor","regular"],"coverZoneId":"carnegie_sw","huddleActivity":"huddling","huddleRoles":["dealer"],"huddleZoneId":"benches_south","openAnchorPattern":"pharmacy"},
   "PARTY_DIALS": {"endHour":7,"entryEarlyMin":0,"listLimit":20,"maxEntrants":100,"startHour":21,"tz":"America/Vancouver"},
+  "PORT_DIALS": {"craneCount":2,"craneDropSec":2,"craneLiftSec":2.5,"craneSpeedPxPerSec":220,"emptySlotCards":14,"fieldMarginPx":360,"fieldMarginYPx":160,"parkSouthLat":49.28388,"precinctSouthLat":49.28357,"promenadeLat":49.28408,"shoreLat":49.2843,"sleepHazardBag":[{"count":12,"id":"quiet"},{"count":3,"id":"roust"},{"count":2,"id":"drug-box"},{"count":1,"id":"sealed"},{"count":1,"id":"crane-load"},{"count":1,"id":"stowaway"}],"slotGapPx":176,"slotGapYPx":88,"slotHeightPx":520,"slotWidthPx":1280,"yardSouthLat":49.28362},
   "PRESS_DIALS": {"bodyMaxChars":4000,"flagshipMasthead":"THE CUTE CITY RAG","headingMax":120,"mastheadMax":80,"pageCap":8,"printBase":5,"printPerPage":2},
   "QUEST_DIALS": {"rewardCentsPerDollar":100},
   "REPLAY_DIALS": {"maxStoreSec":600,"tickHz":60,"windowSec":30},
   "SKYTRAIN_TUNING": {"cooldownSeconds":0.75,"interactionRadius":56,"labelSize":10,"platformHeight":18,"platformWidth":58,"promptSize":11},
   "SLEEP_DIALS": {"detectionPerHour":3.4,"detectionThreshold":1,"maxDigsPerNight":2,"nightHours":8,"rosterBlankCards":2,"rosterDraws":3,"roughTiers":["street","doorway"],"spotPhysics":{"couch":{"barrierMin":35,"concealment":0.8,"light":0.3,"noise":0.35},"doorway":{"barrierMin":3,"concealment":0.3,"light":0.7,"noise":0.6},"lockup":{"barrierMin":45,"concealment":0.85,"light":0.25,"noise":0.3},"shelter":{"barrierMin":20,"concealment":0.7,"light":0.5,"noise":0.4},"squat":{"barrierMin":8,"concealment":0.55,"light":0.4,"noise":0.5},"street":{"barrierMin":0,"concealment":0.05,"light":0.9,"noise":0.7}},"sweepBag":[{"count":1,"id":"sweep"},{"count":3,"id":"none"}],"sweepDetectionPerHour":5.6,"sweepRadiusPx":110,"sweepSpeedPxPerHour":420,"ticksPerHour":6,"weatherBag":[{"count":3,"id":"clear"},{"count":2,"id":"rain"},{"count":1,"id":"wind"},{"count":1,"id":"storm"}]},
   "STAIN_DIALS": {"cinemaProgrammeLimit":5,"cinemaZone":"pigeon-park","deathTithe":0.1,"digMax":0.9,"digMin":0.1,"ghostAlphaClutch":0.6,"ghostAlphaDrip":0.6,"ghostAlphaFlat":0.6,"ghostAlphaGolden":0.85,"ghostAlphaPale":0.5,"ghostDripAlphaFactor":0.7,"ghostSampleMax":6,"ghostScaleYFlat":0.25,"lockerSlots":4,"zoneStainCap":50},
+  "START_SCREEN_DIALS": {"closeupHeight":1659,"closeupUrl":"assets/machine-001/closeup-play-screen.jpg","closeupWidth":945,"loadTimeoutMs":5000,"spriteHeight":1536,"spriteUrl":"assets/machine-001/sprite.jpg","spriteWidth":1024},
   "STEALTH_DIALS": {"carryOpenFactor":1.25,"exposedAbove":0.67,"hiddenBelow":0.34,"minLightFactor":0.25,"minVisibility":0.05,"runFactor":1.3,"stillFactor":0.55,"walkSpeedPxS":90},
   "STORE_DIALS": {"characterBonusCap":3,"currency":"USD","inventoryBaseSlots":8,"inventoryBonusCap":10,"inventorySlotsPerPurchase":2,"lockerBaseSlots":4,"lockerBonusCap":12,"lockerSlotsPerPurchase":4,"paymentProvider":"none"},
+  "STREETLIFE_DIALS": {"arrestConfrontS":25,"arrestLedPx":360,"bags":{"dense":["od","hustle","fight","hustle","arrest","od","hustle","fight"],"sparse":["none","hustle","none","od","none","hustle","fight","none","arrest","none"]},"durationsS":{"arrest":[90,170],"fight":[45,90],"hustle":[60,170],"od":[120,175]},"fightSwingPx":28,"odFallS":1.2,"odResponderDelayS":45,"slotMinutes":3},
+  "STREET_LIFE_DIALS": {"congaCountBase":13,"congaCountRange":13,"congaSpacingPx":120,"congaSpeedPxPerMin":4797,"smokesItem":"cigarettes","smokesPrice":4},
   "SURVIVAL_DIALS": {"coldDamagePerGameHour":8,"coldGainPerMinAtFullRate":30,"coldStart":0,"coldWarmPerGameHour":12,"dayLengthSec":300,"eatRestore":35,"exhaustionDamagePerGameHour":4,"exhaustionDrainPerGameHour":5,"exhaustionSleepRestorePerGameHour":14,"exhaustionStart":0,"exposureDamageThreshold":70,"hazardBreakHour":7,"hazardDayFloor":0.08,"hazardPeak":1,"hazardPeakEndHour":4,"hazardPeakStartHour":3,"hazardRiseStartHour":22,"hungerDrainPerGameHour":5,"hungerSleepDrainFactor":0.5,"hungerStart":100,"odDamagePerGameHour":30,"odWindowGameHours":2,"sanityHousedPerGameHour":3,"sanityRoughPerGameHour":-2,"serviceCloseHour":22,"serviceOpenHour":7,"starveDamagePerGameHour":6,"wetDryPerGameHour":10,"wetGainPerMinAtFullRate":30,"wetSleepRestoreFactor":0.4,"wetSleepThreshold":50,"wetStart":0},
   "SYNC_DIALS": {"batchMax":50,"endpoint":"https://skidz-governor.cutecity.workers.dev","maxChainRetries":3},
-  "TRANSIT_CONFIG": {"baseUrl":"https://translink-repeater.cutecity.workers.dev","boardRadiusPx":56,"dwellS":4,"dwellSpeedMaxMps":0.5,"evasionHeat":25,"fareCents":310,"maxExtrapolateS":120,"originLat":49.2845,"originLon":-123.112,"pixelsPerMeter":8,"refreshMs":20000,"simDefaultHeadwayS":300,"simDefaultSpeedPxS":140,"staleAfterS":90},
+  "TRANSIT_CONFIG": {"baseUrl":"https://translink-repeater.cutecity.workers.dev","boardRadiusM":7,"dwellS":4,"dwellSpeedMaxMps":0.5,"evasionHeat":25,"fareCents":310,"maxExtrapolateS":120,"originLat":49.32,"originLon":-123.17,"pixelsPerMeter":32,"refreshMs":20000,"simDefaultHeadwayS":300,"simDefaultSpeedPxS":140,"staleAfterS":90},
   "WALL_DIALS": {"buffsPerDawn":3,"coverPadPx":0,"longevityRepCap":10,"longevityRepPerHour":0.25,"maxPointsPerStroke":512,"maxStrokes":64},
   "WEATHER_CONFIG": {"coldRateOffsetC":1,"coldRatePerDegree":0.1,"coldThresholdC":2,"lat":49.2815,"lon":-123.1,"nightEndHour":7,"nightStartHour":22,"offlineRain":0.35,"offlineWetRateFactor":0.5,"refreshMs":600000,"rushWindows":[[7,9],[16,18]],"timezone":"America/Vancouver","wetRatePerMm":0.25,"wetRateRainingBump":0.1},
   "WITNESS_DIALS": {"actNoise":{"burn":"loud","dealing":"street","digging":"quiet","painting":"street","violence":"loud"},"actSeverity":{"burn":3,"dealing":2,"digging":1,"painting":1,"violence":3},"defaultReaction":"ignore","hearAttention":0.5,"heardCapsReaction":"watch","noiseRadiusPx":{"crash":320,"loud":180,"quiet":40,"street":90},"noticeThreshold":1,"perceptionPerS":1.6,"reactions":[{"act":"*","minSeverity":1,"reaction":"confront","role":"grandmother"},{"act":"*","minSeverity":1,"reaction":"report","role":"law"},{"act":"violence","minSeverity":1,"reaction":"confront","role":"security"},{"act":"burn","minSeverity":1,"reaction":"confront","role":"security"},{"act":"*","faction":"LAW","minSeverity":1,"reaction":"report"},{"act":"dealing","faction":"SECURITY","minSeverity":1,"reaction":"report"},{"act":"*","faction":"SECURITY","minSeverity":1,"reaction":"watch"},{"act":"burn","faction":"DEALERS","minSeverity":1,"reaction":"confront"},{"act":"violence","faction":"DEALERS","minSeverity":1,"reaction":"watch"},{"act":"digging","faction":"DEALERS","minSeverity":1,"reaction":"watch"},{"act":"*","faction":"DEALERS","minSeverity":1,"reaction":"ignore"},{"act":"violence","faction":"OUTREACH","minSeverity":1,"reaction":"flee"},{"act":"*","faction":"OUTREACH","minSeverity":1,"reaction":"watch"},{"act":"violence","faction":"CIVILIAN","minSeverity":1,"reaction":"report"},{"act":"burn","faction":"CIVILIAN","minSeverity":1,"reaction":"report"},{"act":"*","faction":"CIVILIAN","minSeverity":1,"reaction":"watch"}],"reportLawDelta":10,"reportToLawS":4,"reportToPhoneS":12,"suspiciousAbove":0.25,"visionHalfAngleDeg":55,"visionMinRangeScale":0.35,"visionRangePx":260},
@@ -1257,6 +1302,73 @@ Canonical: `{"dawnEndHour":7.5,"dayAlpha":0,"duskStartHour":16.5,"interiorAlpha"
 
 Canonical: `{"rewardCentsPerDollar":100}`
 
+## Addendum v12 — WO-5: PORT_DIALS sheeted (2026-11-23)
+
+### PORT_DIALS — client/js/systems/port.js (WO-5, the Port of Vancouver)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| shoreLat | 49.2843 | the waterline's latitude; north of it is the inlet |
+| promenadeLat | 49.28408 | the shore promenade's south edge (walkable) |
+| parkSouthLat | 49.28388 | Crab Park's south edge |
+| yardSouthLat | 49.28362 | the container yard's south edge |
+| precinctSouthLat | 49.28357 | the rail strip's south edge — the precinct's floor |
+| fieldMarginPx | 90 | the pile field's inset from the yard fence |
+| fieldMarginYPx | 40 | its vertical inset |
+| slotWidthPx | 320 | one pile slot wide (a seacan's footprint, roughly) |
+| slotHeightPx | 130 | one pile slot deep |
+| slotGapPx | 44 | the lanes between slots |
+| slotGapYPx | 22 | the lanes between rows |
+| emptySlotCards | 14 | empty cards in the day field's bag — the yard breathes |
+| craneCount | 2 | gantry cranes working the yard |
+| craneSpeedPxPerSec | 55 | a crane's travel speed |
+| craneLiftSec | 2.5 | hook-down + lift time per move |
+| craneDropSec | 2 | set-down time per move |
+| sleepHazardBag | quiet×12, roust×3, drug-box×2, sealed×1, crane-load×1, stowaway×1 | the port sleep roll, public composition: 20 cards, 5 kill (25%) — shipped or crushed |
+
+Canonical: `{"craneCount":2,"craneDropSec":2,"craneLiftSec":2.5,"craneSpeedPxPerSec":55,"emptySlotCards":14,"fieldMarginPx":90,"fieldMarginYPx":40,"parkSouthLat":49.28388,"precinctSouthLat":49.28357,"promenadeLat":49.28408,"shoreLat":49.2843,"sleepHazardBag":[{"count":12,"id":"quiet"},{"count":3,"id":"roust"},{"count":2,"id":"drug-box"},{"count":1,"id":"sealed"},{"count":1,"id":"crane-load"},{"count":1,"id":"stowaway"}],"slotGapPx":44,"slotGapYPx":22,"slotHeightPx":130,"slotWidthPx":320,"yardSouthLat":49.28362}`
+
+## Addendum v14 — v13 integration: LABEL_DIALS + START_SCREEN_DIALS sheeted, snapshot re-captured at the life-size frame (2026-11-24)
+
+The v13 integration pass (receipts/V13-INTEGRATION.md) closes
+the sheet's standing remainders in one move: the tree grew
+two registries after Addendum v13 — LABEL_DIALS (map.js,
+the LIVE-DEFECTS floating-label dials) and
+START_SCREEN_DIALS (start-screen.js, WO-START's Machine 001
+start screen) — and the life-size rescale (32 px/m,
+receipts/WORLD-SCALE.md) plus this pass's own restatements
+moved five sheeted values (BUS_TUNING, PORT_DIALS,
+STREETLIFE_DIALS, STREET_LIFE_DIALS, TRANSIT_CONFIG —
+the port and street-life dials restated in metres, the
+transit board radius restated as boardRadiusM, the
+TRANSIT_CONFIG defaults restated to the compiled-world
+origin). Both new registries are doored in credits.js
+under the keys label / startScreen, the counts flip to
+tree 52 / door 52, the gap expectation stays [], and the
+machine-readable snapshot above is re-captured from the
+live tree.
+
+### LABEL_DIALS — client/js/map.js (LIVE-DEFECTS, 2026-11-23)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| nearPx | 1200 | full label alpha inside 37.5 m of the viewer |
+| farPx | 2160 | labels gone beyond 67.5 m (before the topography sight bonus) |
+
+Canonical: `{"farPx":2160,"nearPx":1200}`
+
+### START_SCREEN_DIALS — client/js/start-screen.js (WO-START)
+
+| Dial | Value | Meaning |
+|---|---|---|
+| artUrl | assets/machine-001/machine-001-skidz-on-the-block.jpg | the start art (Machine 001, Zack-supplied) |
+| spriteUrl | assets/machine-001/sprite.jpg | the machine sprite, also drawn in-world at BC Place |
+| artWidth / artHeight | 960 / 540 | the shell's contain-fit box |
+| spriteWidth / spriteHeight | 341 / 512 | the authored sprite's aspect |
+| dismissKeys | Enter, Space, KeyE | any of them dismisses, exactly once |
+
+Canonical: `{"artHeight":540,"artUrl":"assets/machine-001/machine-001-skidz-on-the-block.jpg","artWidth":960,"dismissKeys":["Enter","Space","KeyE"],"spriteHeight":512,"spriteUrl":"assets/machine-001/sprite.jpg","spriteWidth":341}`
+
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in
 receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
@@ -1294,7 +1406,13 @@ is receipted in receipts/S6B-FIXES.md. Addendum v11
 (CAR_TUNING arrived doored by its creating unit — the
 spawn & traffic rulings: cars run you over — snapshot
 re-captured over all 48 names, tree 47 / door 47) is
-receipted in receipts/SPAWN-TRAFFIC.md. G4
+receipted in receipts/SPAWN-TRAFFIC.md. Addendum v12
+(PORT_DIALS arrived doored by its creating unit — WO-5,
+the Port of Vancouver — snapshot re-captured over all
+51 names, tree 50 / door 50; the same atomic re-capture
+also carries WO-10's two street-life registries and its
+NPC_SPAWN_DIALS retune, sheeted in their Addendum v11
+sections above) is receipted in receipts/WO5-PORT.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at
 integration.*

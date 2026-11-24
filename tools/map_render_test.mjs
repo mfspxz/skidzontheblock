@@ -29,6 +29,18 @@
 // changes — must match element for element. Any future intentional
 // difference must be added to this rule explicitly and named in the
 // wave receipt, never silently absorbed.
+//
+// WO-8 ADDITION (2026-11-23, receipts/WO8-PARKS.md): the map gained
+// an intentional new layer — drawParkArt (client/js/map.js), the
+// illustrative park renders. Its ops are INSERTIONS between the road
+// layer and the building layer, so the rule gains a strip step: ops
+// belonging to the park layer are removed from the ACTUAL sequence
+// before comparison, identified structurally against Map.parks /
+// Map.bloodAlley (fallback fill+stroke+label groups, drawImage at a
+// park rect, and the Blood Alley save/translate/rotate/restore
+// group). A per-scene check counts stripped ops so the layer cannot
+// silently stop drawing — if a scene that intersects a park strips
+// zero ops, the test fails.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -108,9 +120,9 @@ function recordScene(view) {
 }
 
 if (CAPTURE) {
-  const golden = { note: 'Golden op sequences for Map.draw, captured from the pre-optimization draw (Lane A Wave 15). See tools/map_render_test.mjs for the equivalence rule.', scenes: {} };
+  const golden = { note: 'Golden op sequences for Map.draw, captured from the RFC-004 façade renderer (2026-11-23, receipts/RFC4-RENDERER-SCALE.md), park layer stripped at capture — the park form (loaded sprite vs fallback rect) is a load race, so the golden is the park-free reference stream the verify side compares against. See tools/map_render_test.mjs for the equivalence rule.', scenes: {} };
   for (const [name, view] of Object.entries(SCENES)) {
-    golden.scenes[name] = { view, ops: recordScene(view) };
+    golden.scenes[name] = { view, ops: stripParkLayer(recordScene(view)).ops };
     console.log(`captured ${name}: ${golden.scenes[name].ops.length} ops`);
   }
   mkdirSync(path.dirname(fixturePath), { recursive: true });
@@ -166,6 +178,56 @@ function expectedFromGolden(goldenOps, view) {
   }
   return { expected: out, removed };
 }
+// WO-8: remove the park layer's ops from an actual op sequence.
+// Returns { ops, stripped }.
+function stripParkLayer(actualOps) {
+  const out = [];
+  let stripped = 0;
+  const rects = Map.parks.map((p) => p.rect);
+  const alley = Map.bloodAlley;
+  const isParkRect = (x, y, w, h) => rects.some((r) => r.x === x && r.y === y && r.width === w && r.height === h);
+  let i = 0;
+  while (i < actualOps.length) {
+    const op = actualOps[i];
+    // Blood Alley group: save, translate(cx, cy), rotate(angle), …, restore.
+    if (op[0] === 'save' && actualOps[i + 1] && actualOps[i + 1][0] === 'translate'
+      && actualOps[i + 1][1] === alley.cx && actualOps[i + 1][2] === alley.cy) {
+      let j = i;
+      while (j < actualOps.length && actualOps[j][0] !== 'restore') j += 1;
+      if (j < actualOps.length) { stripped += j - i + 1; i = j + 1; continue; }
+    }
+    // Park image: drawImage at a park rect.
+    if (op[0] === 'drawImage' && isParkRect(op[2], op[3], op[4], op[5])) { stripped += 1; i += 1; continue; }
+    // Park fallback: set fillStyle #2e4a2f, fillRect(park rect), then
+    // the stroke pair; the optional name label may follow.
+    if (op[0] === 'set' && op[1] === 'fillStyle' && op[2] === '#2e4a2f'
+      && actualOps[i + 1] && actualOps[i + 1][0] === 'fillRect'
+      && isParkRect(actualOps[i + 1][1], actualOps[i + 1][2], actualOps[i + 1][3], actualOps[i + 1][4])) {
+      let j = i + 2;
+      // stroke set/set/strokeRect
+      if (actualOps[j] && actualOps[j][0] === 'set' && actualOps[j][1] === 'strokeStyle') j += 1;
+      if (actualOps[j] && actualOps[j][0] === 'set' && actualOps[j][1] === 'lineWidth') j += 1;
+      if (actualOps[j] && actualOps[j][0] === 'strokeRect') j += 1;
+      // label: set font, set textAlign, set fillStyle, fillText, set fillStyle, fillText
+      if (actualOps[j] && actualOps[j][0] === 'set' && actualOps[j][1] === 'font') {
+        let k = j + 1;
+        if (actualOps[k] && actualOps[k][0] === 'set' && actualOps[k][1] === 'textAlign') k += 1;
+        if (actualOps[k] && actualOps[k][0] === 'set' && actualOps[k][1] === 'fillStyle') k += 1;
+        if (actualOps[k] && actualOps[k][0] === 'fillText') k += 1;
+        if (actualOps[k] && actualOps[k][0] === 'set' && actualOps[k][1] === 'fillStyle') k += 1;
+        if (actualOps[k] && actualOps[k][0] === 'fillText') k += 1;
+        j = k;
+      }
+      stripped += j - i;
+      i = j;
+      continue;
+    }
+    out.push(op);
+    i += 1;
+  }
+  return { ops: out, stripped };
+}
+
 function countDashes(opList) {
   let style = null; let n = 0;
   for (const op of opList) {
@@ -189,7 +251,15 @@ check('golden fixture carries every scene', Object.keys(golden.scenes).length ==
 for (const [name, view] of Object.entries(SCENES)) {
   const g = golden.scenes[name];
   check(`${name}: golden view matches scene view`, JSON.stringify(g.view) === JSON.stringify(view));
-  const actual = recordScene(view);
+  const rawActual = recordScene(view);
+  const { ops: actual, stripped } = stripParkLayer(rawActual);
+  const viewIntersectsPark = Map.parks.some((p) => {
+    const r = p.rect;
+    return r.x + r.width >= view.x && r.x <= view.x + view.width && r.y + r.height >= view.y && r.y <= view.y + view.height;
+  });
+  if (viewIntersectsPark) {
+    check(`${name}: WO-8 park layer drew (ops stripped for comparison)`, stripped > 0, `${stripped} park ops`);
+  }
   const { expected, removed } = expectedFromGolden(g.ops, view);
   const diff = firstDiff(expected, actual);
   check(`${name}: op sequence == golden minus removable off-view road ops`,

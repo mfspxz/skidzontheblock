@@ -40,7 +40,9 @@ const downFetch = async () => errJson(503, { error: 'key_not_configured', feed: 
 check('route R5 is a bus', classifyRoute('R5') === 'bus');
 check('route EXPO is skytrain', classifyRoute('EXPO') === 'skytrain');
 check('route SEABUS is seabus', classifyRoute('SEABUS') === 'seabus');
-const origin = project(49.2845, -123.112);
+// (v13 integration: the compiled-world origin is the
+// life-size frame's NW corner — docs/WORLD-SCALE.md.)
+const origin = project(49.320, -123.170);
 check('origin projects to 0,0', origin.x === 0 && origin.y === 0);
 
 // --- live path engages on a good snapshot -----------------------------

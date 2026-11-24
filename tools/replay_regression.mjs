@@ -336,6 +336,52 @@ console.log('\nsuite manifest');
 // damage, a dealt car connecting at run-over weight, a
 // car kill staining 'traffic') listed as it lands: 109
 // suites. Receipt: receipts/SPAWN-TRAFFIC.md.
+// WO-10 THE STREET, ALIVE (2026-11-23): wo10_street_test
+// (density dials up + the multi-zone census; the real
+// corners dealt by place and role under RFC-004 — smokes
+// at Pigeon Park NW + Carrall north, hustles on Hastings
+// north / Main north / Gore north; VANDU placed beside
+// InSite + the OPS with staffed doors; Piss Alley and
+// Ashtrey Alley named with the memorial mural; the idle
+// watch at Main & Hastings logging ODs/fights/arrests/a
+// conga line and never an empty street; ambient acts
+// consumed by the witness system) listed as it lands:
+// 110 suites. Receipt: receipts/WO10-STREET.md.
+// WO-17 + WO-18 (2026-11-23): hud_layout_test (the measured
+// HUD grid — bands pairwise non-overlapping at every text
+// scale and state shape; the top-stack export the host
+// lines and V1 panel stack against) and ride_parking_test
+// (dealt ride parking: ones and twos on block frontages,
+// no pose/colour runs by construction) listed as they
+// land. Receipt: receipts/WO1718-HUD-ROWS.md.
+// WO-5 THE PORT OF VANCOUVER (2026-11-23): port_test
+// (the day-seeded pile field — two dates deal different
+// fields, blocked slots never dealt; the crane cycle
+// relocating piles with receipts; the port sleep hazard
+// dealing at its bagged rate over 2,000 receipted nights;
+// the shipped loop sleeping at the yard spot — a quiet
+// card lives, a death card ships the body) listed as it
+// lands. Receipt: receipts/WO5-PORT.md.
+// RFC-004 PRIORITY LANE — RENDERER + CHARACTER SCALE
+// (2026-11-23): renderer_depth_test (the façade far-cap
+// geometry: the clip bound, south safety, north torso/head
+// occlusion at estate scale; the 64px figure metrics; the
+// cap registry) listed as it lands. Receipt:
+// receipts/RFC4-RENDERER-SCALE.md.
+// V13 INTEGRATION (2026-11-24): the six suites the v13
+// lanes landed unlisted — world_scale_test (the life-size
+// frame: affine round-trips, anchor preservation, spawn →
+// Stanley Park reachability), topo_test (the elevation
+// grid's ground truth + relief/slope wiring), live_defects
+// _test (Zack's v12 defect list: banner discipline,
+// placement pile-ups, merch settle, label gating),
+// wo34_art_test (the gate + building registry at the
+// life-size frame), start_screen_test (Machine 001's
+// start screen, WO-START) and density_test (the sourced
+// population model wired into the dealing: zone curves,
+// cheque-day pulse, the spawner's dated/dateless surfaces)
+// — listed as the integration commits them: 120 suites.
+// Receipt: receipts/V13-INTEGRATION.md.
 const SUITES = [
   'boot_test.mjs',
   'appearance_test.mjs',
@@ -389,6 +435,7 @@ const SUITES = [
   'promotion_loop_test.mjs',
   'promotion_test.mjs',
   'quests_test.mjs',
+  'renderer_depth_test.mjs',
   'respawn_body_test.mjs',
   'rides_physics_test.mjs',
   'rides_test.mjs',
@@ -419,7 +466,11 @@ const SUITES = [
   'weed_supply_test.mjs',
   'last_remainders_test.mjs',
   'wave4_cast_test.mjs',
+  'port_test.mjs',
   'spawn_traffic_test.mjs',
+  'wo10_street_test.mjs',
+  'hud_layout_test.mjs',
+  'ride_parking_test.mjs',
   'wo004_wiring_test.mjs',
   'wo005_status_test.mjs',
   'wo006_factions_test.mjs',
@@ -446,6 +497,12 @@ const SUITES = [
   'zone_remotes_test.mjs',
   'zone_status_test.mjs',
   'zone_ui_test.mjs',
+  'world_scale_test.mjs',
+  'topo_test.mjs',
+  'live_defects_test.mjs',
+  'wo34_art_test.mjs',
+  'start_screen_test.mjs',
+  'density_test.mjs',
 ];
 const toolsDir = path.dirname(fileURLToPath(import.meta.url));
 

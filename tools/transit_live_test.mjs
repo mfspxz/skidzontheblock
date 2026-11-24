@@ -332,7 +332,11 @@ check(`rider pinned to the live vehicle every riding frame (${pinOk}/${pinChecks
 // at the current second like a real GTFS-RT fix, the rider pinned
 // to the interpolated vehicle after each one. The last fix dwells
 // at stop B and the rider alights there.
-const ENROUTE = [1200, 2400, 3600, 4800, 5150, 5450, 5650];
+// (v13 integration: the walk is restated on the life-size frame —
+// the same real A→B leg; at 8 px/m its last fix stood 33 px short
+// of stop B, and the un-restated numbers stranded the rider at
+// the last pin, 17,063 px from B, when the final fix landed.)
+const ENROUTE = [4797, 9593, 14390, 19186, 20585, 21784, 22584];
 for (let i = 0; i < ENROUTE.length; i += 1) {
   busOverride = {
     ll: toLatLon(stopA.x + ENROUTE[i], stopA.y),
@@ -344,7 +348,7 @@ for (let i = 0; i < ENROUTE.length; i += 1) {
 }
 check('rider tracked the bus enroute (pinned near the latest fix)',
   Map.transit.boarding.phase === 'riding'
-  && Math.abs(Player.x - (stopA.x + ENROUTE[ENROUTE.length - 1])) <= 200);
+  && Math.abs(Player.x - (stopA.x + ENROUTE[ENROUTE.length - 1])) <= 800);
 check('no bus hit while waiting or riding (health unchanged through the ride)',
   Player.stats.health === healthAtWait);
 busOverride = { ll: bLL, speed: 0, ts: Math.floor(Date.now() / 1000) };

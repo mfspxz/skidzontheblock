@@ -310,8 +310,15 @@ console.log('zone context (U-044)');
     'zone kinds read from the compiled corners record (set pieces), unknown ids → null');
   const corners = JSON.parse(readFileSync(new URL('../client/data/corners.json', import.meta.url), 'utf8'));
   const derived = corners.derivedZones[0];
-  ok(corners.derivedZones.length === 74 && style.zoneKindFor(derived.zone) === derived.kind,
-    'the kind map covers the derived layer too (74 zones, first sampled by id)');
+  // 73, not 74 (v13 integration, accepting the world-scale
+  // lane's derived-zone merge — receipts/WORLD-SCALE.md "The
+  // lost derived zone"): at the 32 px/m frame the corners
+  // compiler emits the Pender-north Main→Gore face as ONE
+  // zone of 8 members (3+5) where the old frame's clip path
+  // split it in two; coverage, members and classification
+  // are provably unchanged.
+  ok(corners.derivedZones.length === 73 && style.zoneKindFor(derived.zone) === derived.kind,
+    'the kind map covers the derived layer too (73 zones, first sampled by id)');
 
   // The package's own acceptance: the SAME NPC, the SAME
   // line, different ground.

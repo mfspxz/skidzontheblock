@@ -101,11 +101,14 @@ if (existsSync(gateFile)) {
   check('gate asset is 264x300 RGBA', s && s.width === 264 && s.height === 300 && s.colorType === 6, s ? `${s.width}x${s.height} type ${s.colorType}` : 'unreadable');
 }
 const rect = gateRect();
-const PENDER = [3263, 3327]; // road band in the shipped geometry
+// (v13 integration: the band restated on the life-size frame
+// — the exact transform of the old shipped band [3263, 3327];
+// the 20px tolerance was 2.5 m → 80.)
+const PENDER = [139512, 139768]; // road band in the shipped geometry
 check('gate sprite spans the Pender road band', rect.y < PENDER[0] && MILLENNIUM_GATE.groundY >= PENDER[1],
   `sprite y ${rect.y}..${MILLENNIUM_GATE.groundY} vs road ${PENDER[0]}..${PENDER[1]}`);
-check('gate ground line sits on the south sidewalk (within 20px of the road edge)',
-  MILLENNIUM_GATE.groundY - PENDER[1] >= 0 && MILLENNIUM_GATE.groundY - PENDER[1] <= 20);
+check('gate ground line sits on the south sidewalk (within 80px = 2.5 m of the road edge)',
+  MILLENNIUM_GATE.groundY - PENDER[1] >= 0 && MILLENNIUM_GATE.groundY - PENDER[1] <= 80);
 check('gate base strip is a thin feet line, not the whole sprite', MILLENNIUM_GATE.basePx > 0 && MILLENNIUM_GATE.basePx < MILLENNIUM_GATE.height / 4);
 check('gate depth cap is the full/unclipped kind', gateDepthCap.id === 'millennium-gate' && gateDepthCap.clip === 'full' && typeof gateDepthCap.draw === 'function');
 

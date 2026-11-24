@@ -2827,3 +2827,855 @@ U-002 lands and the tree is worth mirroring.
   not modelled (service windows stand in for closure).
   TEST-VERIFIED in-tree, NOT wired into main.js, NOT
   deployed.
+- WO-7 THE OFF-MAP RIDE (LONSDALE) DONE 2026-11-24
+  (receipts/WO7-LONSDALE.md): NEW FILES ONLY —
+  client/data/lonsdale.json (the castle as dressing
+  data: 10 pieces anchored on WO-2's Waterfront
+  apron — main keep, 52 m centre spire, four turrets,
+  clock tower, gatehouse, banner row, gold trim; the
+  landing's 7 pieces on the Lonsdale apron) +
+  client/js/systems/lonsdale.js — the ride as pure
+  functions (planRide / boardAt / rideStateAt /
+  rideOutcome); the SeaBus is CONSUMED, not forked
+  (sailings from waterfront.js's nextSeabus,
+  mid-crossing positions coordinate-identical to its
+  seabusPosition, the death returns its
+  WO7_DEATH_MESSAGE constant itself). The killing,
+  exactly WO-7's condition and no other: a boarded
+  northbound ride reaching arrived at Lonsdale —
+  cause crabs, message byte-identical across WO-7's
+  text, waterfront.js's carried data and
+  lonsdale.json; proven negatives: alive at
+  departure, mid-crossing, one minute before
+  landfall; unboarded sailing kills nobody; missed
+  last sailing strands you alive; southbound
+  planning refuses (no-living-boarding-at-lonsdale).
+  lonsdale_test 36/36, WO-2's suite untouched 32/32,
+  boot OK. North Shore stays uncompiled. TEST-
+  VERIFIED in-tree, NOT wired into main.js, NOT
+  deployed. Remainders (integration's): handing the
+  death to stain.js + adding crabs to its closed
+  DEATH_CAUSES (one line, flagged), the in-play
+  acceptance.
+- WO-11 SPRITEGEN DONE 2026-11-24 (receipts/
+  WO11.md): the order required PercyphonAI
+  generation as gender × size × ethnicity, then
+  articles — shoes, tops, bottoms, glasses,
+  accessories, hair, gloves, backpacks, hats —
+  composed into proper sprite sheets, player scale
+  UP so an East Van ball cap logo reads. What
+  already stood (re-verified, not rebuilt): Wave B's
+  charactergen.js, the Percyphon port proven
+  byte-identical to the Rust engine, 5 article
+  categories, 43 layers (charactergen 14/14, boot
+  OK). Built NEW FILES ONLY:
+  client/js/systems/spritegen.js — the axes dealt
+  from trunk slots 6–8 (presentation in gender.js's
+  own PRESENTATIONS vocabulary, imported; build with
+  a host draw-width factor; skinTone as a 4-step
+  palette), glasses + gloves tables (slots 9–10),
+  composeSheet() — proper sheets, 4 direction rows,
+  fixed layer order, sha256 manifest, at native
+  64×96 and RFC-004 detailed 128×192 cells. 12 new
+  layer PNGs from the preserved deterministic
+  generator tools/draw_wo11_layers.mjs (re-run
+  reproduces them byte-for-byte): glasses
+  (shades/specs), gloves (mitts/work), top_tee_logo
+  (the shipped white tee carried NO logo at all —
+  the order's "a shirt logo reads" was impossible
+  against it; the variant differs from the plain tee
+  only inside the chest-mark rect, 98 px of ink),
+  head_cap_ev_detail at 128×192. spritegen_test
+  50/50: 100 citizens = 100 unique canonical forms,
+  99 distinct looks; all nine articles on real
+  tables; 1,582 named files on disk; skin-tone swap
+  touches exactly the skin ramp. The scale clause,
+  honestly split: the native cap's EV mark measures
+  19 px, 7×5 — present, not legible (the problem the
+  order names); the detailed cap's mark is 127 px,
+  24×13, drawn E+V letterforms, and survives
+  detailed composition whole. Documented choices:
+  the "ethnicity" axis is dealt as a skin-tone
+  palette, not an identity label — the art carries
+  tones, not peoples; axes are presentation-only
+  (source scan asserts no behaviour vocabulary in
+  the module). Left/right sheet rows carry the base
+  alone — down/up is all the art lane ever shipped;
+  only the cap has true detailed art, the rest
+  upscale 2× nearest. TEST-VERIFIED in-tree, NOT
+  wired into main.js, NOT deployed. The in-game
+  street screenshot remains the integration/
+  playtest lane's proof.
+- WO-16 SATELLITE FURNITURE DONE 2026-11-24
+  (receipts/WO16-FURNITURE.md): NEW FILES ONLY —
+  client/data/furniture.json (15 furniture types
+  with footprints + interaction hooks as data,
+  dealing rules, 373 real-coordinate anchors) +
+  client/js/systems/furniture.js (one deterministic
+  dealer, dealFurniture(ground) → { items, report },
+  hash-seeded, no Math.random/clock; two deals
+  byte-identical). Anchors extracted from the
+  estate-held OpenStreetMap extract
+  (data/osm-dtes-core-raw.json, the same source the
+  game's places were generated from), OSM node id
+  kept on every item: 177 bike racks, 106 benches,
+  42 waste baskets, 22 post boxes, 14 washrooms, 8
+  drinking fountains, 2 dumpsters, 1 bus shelter —
+  plus the VANDU sharps drop as a named anchor from
+  the WO-10 record in map.js. The City of Vancouver
+  open-data catalogue has no furniture point layer
+  the estate holds, and neither OSM extract holds
+  hydrant/pay-phone/newspaper-box/planter/memorial
+  coordinates — those types are DEALT on the street
+  network and every dealt item carries source:
+  "dealt" rather than dressing up as surveyed fact.
+  Placement law — 946 items, 0 violations
+  (independent point-in-polygon in the test): 0
+  inside building footprints (centre + 4 footprint
+  corners), 0 spawn collisions (≥4 m clearance), 0
+  on asphalt, 0 on solid ground, 0 stacked. Anchor
+  accounting complete: 190 placed exactly on their
+  coordinates, 168 nudged to nearest legal ground
+  ≤26 m with the distance recorded per item (OSM
+  maps bike corrals on the asphalt and racks inside
+  building outlines — 87 of the nudges are bike
+  racks), 1 deduped, 14 dropped (all inside
+  footprints, no legal ground in reach; reasons
+  counted in the deal report). One bus stop's
+  shelter was refused by the law and the refusal
+  stands (4/5 stops sheltered). Density follows the
+  zone model: dealt spacing derives from the sourced
+  density model's peak people-present per zone (15
+  zone pairs, 0 inverted); a design flaw was caught
+  and fixed in-lane (off-model ground originally
+  dealt denser than Oppenheimer, the quietest
+  counted zone; off-model is unknown, so its factor
+  is now the minimum modelled factor by
+  construction). Newspaper boxes carry the
+  vanity-press hooks as data (read + publish). The
+  Ashtray Alley memorial (REST IN PAINT, Trey Helten)
+  and 11/11 park shelters stand. furniture_test
+  44/44 over the real Map, boot OK. Commit
+  disclosure (in the receipt): the four content
+  files were staged in the shared index and swept
+  into the concurrent WO-15 lane's commit 6d59522;
+  the lane's commit e68e519 added the four signed
+  .sig sidecars on top — all 8 files committed,
+  tracked, verified; no history rewritten, nothing
+  lost. TEST-VERIFIED in-tree, NOT wired into
+  map.js/main.js, NOT deployed. Named as not done by
+  this lane: fire halls (buildings/places, no
+  estate-held point source — not furniture items)
+  and the urban-decay art pass (rendering work, not
+  data/placement). Coverage is the dealt street
+  network (the DTES slice); west/north of the slice
+  has no dealt streets yet (WO-2 compiler work).
+- WO-20 MANUALS THROUGHOUT DONE 2026-11-24
+  (receipts/WO20-MANUALS.md): NEW FILES ONLY
+  (manuals.js untouched) —
+  client/data/manuals-wave-c.json: 19 entries in the
+  exact section-record shape manuals.js serves
+  ({id, part, title, level, shape:'root', how, why,
+  eli25, pointer, body}, format skidz-manual-index/1,
+  declared as Part VI), so integration merges the
+  data into the snapshot with zero code changes.
+  Coverage: 13 systems (density, topography, pigs,
+  charactergen/Percyphon, waterfront/SeaBus,
+  teamjerks crews, gender, sewers, washrooms, the
+  WO-19 dial, furniture, train yards, bathhouse) +
+  the 6 named §4 showcase entries (Noter/SupDox,
+  Organelles, Proof Ledger, VanCan, PercyphonAI,
+  Park Send Wreck), each framed on §4's own
+  "Demonstrated in SKIDZ" line and expanded only
+  with receipt-verified facts. manuals_wavec_test
+  485 checks, ALL PASS: format conformance per
+  entry, layer/body verbatim consistency, coverage
+  of every named system + showcase project, no id
+  collisions with the shipped 131-section index,
+  honesty spot-checks (each entry's cited source
+  file verified to exist on disk). One material
+  event, recorded in the receipt: the bathhouse and
+  washroom units landed concurrently from sibling
+  lanes while the entries were being written — the
+  first-pass entries were stale by commit time, so
+  both were rewritten to the built facts (the lane
+  re-ran bathhouse_test itself: 58/58) and the
+  suite's honesty checks flipped to assert the built
+  claims. Unwired systems (pigs, charactergen,
+  gender, waterfront, washrooms, bathhouse) state
+  that boundary in their entries, matching their
+  receipts. TEST-VERIFIED in-tree, NOT wired, NOT
+  deployed.
+- SERVICE-VEHICLE SPEEDS DONE 2026-11-24 (receipts/
+  SERVICE-SPEEDS.md): the fix (client/js/
+  v1-entities.js, the only place the constants
+  lived) — new exported dial table SERVICE_SPEED_MPS
+  beside CAR_TUNING, derivation in comments; init()
+  now reads serviceSpeedPx(type) = m/s × 32 (the
+  shipped frame). The old literals were authored at
+  8 px/m — at 32 px/m the ambulance crawled at
+  4.7 m/s and a cross-map re-base took ~19
+  game-minutes. Restated from real urban operating
+  speeds: ambulance 150 px/s → 17 m/s (61 km/h,
+  urban lights-and-sirens) = 544 px/s; fire 135 →
+  14 m/s (50 km/h, heavy apparatus) = 448; police
+  125 → 15 m/s (54 km/h; patrol cruises 0.65×, LAW
+  band composes untouched) = 480; garbage 75 →
+  9 m/s (32 km/h) = 288; engineering 85 → 11 m/s
+  (40 km/h) = 352; sweeper 60 → 6 m/s (22 km/h) =
+  192. Re-base crossing now ~5.2 game-minutes by
+  ambulance (was ~18.7). Proof (lane's runs on the
+  assembled tree): boot OK, spawn_traffic 52/52,
+  stale_traffic 10/10, live_defects 16/16 (§A
+  jackknife banner discipline holds at the new
+  tempo). No test expectations pinned the old
+  speeds, so no test files changed. TEST-VERIFIED
+  in-tree, NOT deployed. Flagged, not touched
+  (outside this remainder): general traffic's
+  baseSpeed (60 + random×75 px/s, same file) is the
+  same old-frame class — closed by the
+  TRAFFIC-SPEEDS entry below.
+- GENERAL TRAFFIC SPEED DONE 2026-11-24 (receipts/
+  TRAFFIC-SPEEDS.md): the defect — init() in
+  client/js/v1-entities.js dealt each of the 84
+  ambient cars baseSpeed: 60 + random × 75 px/s —
+  at the shipped 32 px/m frame that's 1.9–4.2 m/s,
+  slower than the 180 px/s (5.6 m/s) foot baseline,
+  with a 2.25× spread mixing crawl and freeway on
+  the same street. The fix (same style as
+  SERVICE_SPEED_MPS, which was not touched): new
+  exported TRAFFIC_SPEED_MPS dial table +
+  trafficBandFor(road) + trafficSpeedPx(road, seed).
+  The band follows the road's own cross-section —
+  map.js's arterial marker (10 m asphalt = Hastings,
+  Prior/Terminal, Main, Clark; 8 m = the rest of the
+  DTES grid): arterial 13.9 m/s (50 km/h, posted
+  limit) = 400–489 px/s; downtown-core 11.1 m/s
+  (40 km/h) = 320–391; residential 8.3 m/s (30 km/h)
+  = 239–292. Residential is dealt nowhere in the
+  DTES slice yet (WO-2 compiler territory) and
+  doubles as the fallback for a road whose
+  cross-section is unknown — slowest band, never
+  fastest. Per-car variation preserved as a ±10%
+  band fraction drawn from the same seeded random
+  with the same per-car seed (index * 43 + 11), so
+  each car's place in the deal is unchanged.
+  Composed with the untouched update-loop scales:
+  arterial flows ~42 km/h at cruise (0.85×), ~21
+  km/h at rush (0.42×); the slowest car the deal can
+  produce (239 px/s) still outruns the player on
+  foot. Proof (lane's runs): BOOT OK (180 frames),
+  spawn_traffic 52 checks / 0 failures, stale_traffic
+  10/10 (weather speed scaling composes unchanged),
+  live_defects 16/16. No test pinned the old literal;
+  no test files changed. TEST-VERIFIED in-tree, NOT
+  deployed — rides the next integration, same as the
+  service-speed fix.
+- RIDES CONSTANTS + BMX INVERSION DONE 2026-11-24
+  (receipts/RIDES-CONSTANTS.md): what was actually
+  wrong — the roster code already derived every px
+  conversion from the world's one scale
+  (DTES_DATA.meta.pixelsPerMeter, now 32), so bodies
+  already moved at the new scale — but both suites
+  hardcoded the dead 8 px/m frame (rides_test
+  pinning PIXELS_PER_METER === 8, wheelchair 4 px/s,
+  BMX 96 px/s), and the roster's m/s ladder was
+  mis-ordered at the fast end: BMX 12.0 above the
+  geared bicycle (8.0) and the e-bike (11.0). The
+  fix: roster re-derived in client/js/v1-rides.js
+  against the foot baseline (180 px/s = 5.625 m/s at
+  32 px/m — a sprint), each value a real-world
+  flat-ground top converted honestly: BMX 12.0 →
+  10.5 (37.8 km/h, one low gear spins out — under a
+  geared bike, never above it), bicycle 8.0 → 11.0,
+  e-bike 11.0 → 12.0, skateboard 4.0 → 5.5 (pushed
+  top ~20 km/h, a hair under the sprint),
+  rollerblades 5.0 → 6.5, dog-skate 6.0 → 7.5,
+  e-skate 8.0 → 9.0. Wheelchair keeps the U-047
+  package pin (0.5 m/s) verbatim; mobility aids and
+  crutches unchanged — they're slowest in the world
+  too. Accelerations untouched (never scale-stale).
+  Both suites restated in metres at 32 px/m, plus
+  new ordering proofs in rides_test (skateboard <
+  BMX < bicycle < e-bike; a loop proving every
+  instance conversion is exactly m/s × the one scale
+  — no px constant lives in the roster). One
+  measurement fix named in the receipt: the physics
+  braking check stepped clean over the zero-crossing
+  at 32 px/m (one frame's accel step ≈1.49 px/s vs
+  the old |v| ≤ 0.1 test) and reported a null brake
+  time that was a test artefact; it now detects the
+  vx crossing. Proofs (lane's runs): rides_test
+  29/29 ALL PASS (was 3 failures), rides_physics
+  12/12 (was 3/12), boot BOOT OK. The inversion is
+  dead embodied: BMX settles at 336 px/s against the
+  180 px/s foot snap in the same suite. TEST-
+  VERIFIED in-tree, NOT deployed. Named remainders
+  (not touched, outside ownership): ambient
+  v1-entities.js RIDE_SPECS keep their jam numbers
+  (scenery pacing, per the roster header — another
+  unit's merge); and a find for the jobs estate —
+  client/js/jobs.js still carried pixelsPerMeter: 8
+  feeding job distance/fare math at the 32 px/m
+  frame (closed by the JOBS-SCALE-FIX entry below).
+  No pedicab was added: the roster is the jam's
+  fourteen ids by pinned contract.
+- JOBS px/m FIX DONE 2026-11-24 (receipts/
+  JOBS-SCALE-FIX.md): the defect, proven before
+  touching it — JOBS_DIALS.pixelsPerMeter: 8, the
+  last holder of the dead frame (transit.js moved to
+  32 at v13 integration; the dial's "matches
+  TRANSIT_CONFIG" comment was stale). Measured on
+  the live wiring's own graph (Map.spawnPoints,
+  exactly as main.js builds it; seeded rng, 12
+  shifts / 36 fares): a Hastings at Main → Pigeon
+  Park ride read 1,097.4 "m" and paid 1,617¢; median
+  ride read 2,858 "m" and paid 3,730¢. The fix
+  (smallest targeted change): pixelsPerMeter:
+  DTES_DATA.meta.pixelsPerMeter — jobs.js now
+  imports DTES_DATA from dtes-places.js and reads the
+  world's one scale exactly as v1-rides.js/map.js
+  do; no second constant. NO rate was touched (fare
+  1.2¢/m, errand 0.5, commission 1.0, crew 0.8, all
+  bases unchanged). One comment-only restatement:
+  walkPxPerSec's comment cited the dead frame; its
+  value is unchanged (speeds are px/s dials, never
+  fed the distance math). Why the new money is
+  right: the rates are design values in ¢/metre,
+  authored when the world compiled at 8 px/m and
+  px÷8 WAS a true metre — the same dials paid
+  629¢-class fares for this geography then. The
+  recompile quadrupled route px; the stale divisor
+  turned that into quadruple metres and quadruple
+  distance pay. After the fix, the same sample ride
+  is 274.3 m → 629¢ and the median fare is 1,157¢
+  (300¢ flag fall + 1.2¢/m × 714.5 true m) —
+  restored authored rates against true metres, not
+  a hand rebalance in either direction. Post-fix
+  measurement with default dials reproduces the
+  true-scale run exactly, proving the live wiring
+  (no dial override) now deals true metres. Proof:
+  baseline all-green before the edit; after —
+  jobs_test 47/47 (46 + a new scale pin:
+  JOBS_DIALS.pixelsPerMeter ===
+  DTES_DATA.meta.pixelsPerMeter === 32, same pin
+  shape as rides_test; fixture comment restated at
+  the world scale), jobs2 26/26 (its commission
+  expectation derives from JOBS_DIALS and followed
+  the dial), tip 24/24, economy_core 71/71,
+  depot_swap 36/36, promotion 19/19, gap_fixes
+  27/27, full_life 46/46, full_life_live 119/119,
+  boot OK. TEST-VERIFIED in-tree, NOT deployed.
+  (The "last holder" claim itself is DISPROVEN by
+  the DEAD-FRAME SWEEP entry below — four more live
+  defects of the same class were still standing.)
+- DEAD-FRAME SWEEP DONE 2026-11-24 (receipts/
+  DEAD-FRAME-SWEEP.md): headline — the jobs lane's
+  "last holder" claim is DISPROVEN. Four more live
+  defects, all authored 2026-11-23 against the
+  8 px/m world (git blame on each line, pre-rescale
+  commit cff6297) and never restated: (1) Witness
+  vision (systems/witness.js): visionRangePx 260
+  shipped as 8.1 m; authored 32.5 m → 32.5 * PPM =
+  1040. (2) Witness noise radii: quiet/street/loud/
+  crash 40/90/180/320 shipped as 1.25/2.8/5.6/10 m;
+  authored 5/11.25/22.5/40 m → 160/360/720/1280.
+  (3) LAW lawBands aggro (systems/dials.js):
+  150/220/300 shipped as 4.7/6.9/9.4 m — the
+  patrol-radius lever CRIME-SIM-SYSTEMS designs
+  around was effectively deleted → 600/880/1200
+  (level 0 stays 0). (4) Goof earshot (main.js):
+  literal 180, a frozen second copy of witness loud
+  → now reads WITNESS_DIALS.noiseRadiusPx.loud
+  (= 720) — the same structural shape the wave4 cast
+  suite already derives from. (5) v1-merch.js:
+  removed the last literal 8 tied to pixelsPerMeter
+  (Map.pixelsPerMeter || 8 fallback;
+  behaviour-identical today, contradicted its own
+  comment). All fixes are metres ×
+  DTES_DATA.meta.pixelsPerMeter (the jobs.js way, no
+  second constant, no field renames, no consumer
+  edits). Proof (lane's runs): boot OK, witness
+  50/50, wo006 PASS, dial 47/47, merch_zones 48/48,
+  wo10_street 48/48, sleep 59/59, night_loop_space
+  12/12, jobs 47/47 + jobs2 26/26, gender 34/34,
+  wave3_cast_stock 40/0 and wave4_cast 28/0 — both
+  were RED (3 and 2 failures) on the lane's pre-fix
+  baseline run and went green on the fixed defaults,
+  the independent corroboration. dial_sheet 168/180
+  → 169/180 (JOBS_DIALS snapshot closed; no new
+  failures; the remaining 11 are the pre-existing
+  unsheeted Wave B/C registry backlog). Disclosed in
+  the receipt: tools/witness_test.mjs scene geometry
+  was itself old-frame (Dusty at 100 px = "just
+  past" the old 90 px radius) — restated ×4,
+  authored metres preserved, commented in-file (the
+  witness system's own suite, not a cast/dialogue
+  file); DIAL-SHEET.md sheet maintenance (snapshot
+  re-captured for WITNESS_DIALS, Dials and
+  JOBS_DIALS — the jobs lane had left
+  "pixelsPerMeter":8 in the snapshot — + human rows
+  incl. the stale TRANSIT_CONFIG row). Named
+  remainder for the traffic estate (not touched —
+  its file): v1-entities.js lines 210/236, the
+  no-governor fallback aggroRadiusPx: 150 still
+  mirrors lawBands level 1's old value; factions.js
+  delivers the fixed 600 whenever the governor path
+  runs. Sleep dials classified DESIGN, with the
+  ambiguity stated plainly: authored pre-rescale,
+  but they're dealt-simulation constants (230 px/h
+  is a walking speed at no frame) and the
+  sleep-projection lane proved the system's designed
+  outcomes in the current frame with these values
+  (652 digs/3,600 nights; both suites re-run green).
+  A future lane wanting the ≈12 m authored reading
+  must re-derive the exposure calibration, not
+  silently ×4. Everything else swept (full table in
+  the receipt): map/transit/port/density/waterfront/
+  sewers/washrooms/topo read the one scale
+  correctly; streetlife was provably converted at
+  integration; teamjerks/bathhouse carry a literal
+  pixelsPerMeter: 32 — right value, recorded as a
+  doctrine nit for their lanes; speeds, body-scale
+  reaches, UI/minigame px vocabularies classified
+  DESIGN with per-row evidence. Pre-existing, not
+  this lane's: credits_test crashes at import in
+  start-screen.js:124 (DOM stub; that file imports
+  nothing the lane touched — the P0 lane's surface).
+  TEST-VERIFIED in-tree, NOT deployed — the live
+  bundle still serves the old-frame witness/aggro
+  values until an integration lane ships the tree.
+- A1 BYSTANDER ANCHOR DONE 2026-11-24 (receipts/
+  A1-ANCHOR.md): DIAGNOSED, FIXED, TEST-VERIFIED
+  in-tree, NOT deployed. What the named numbers
+  actually were: the V13 receipt's "dealt ~200,629
+  vs the stall's ~153,310" — 200,629 px is the
+  distance from the wave3 test's stale old-frame
+  stall literal (4694, 2714, still at HEAD in the
+  cast lane's file) to dealt buyer-1 at (153310,
+  137492); 153,310 is buyer-1's x. Underneath it sat
+  a real client-side divergence of the same class,
+  measured headless: census record stall
+  (npc-routines.json, the point dealStallCrowds deals
+  the bystanders around): (153438, 137316); runtime
+  jam stall (economy.js: Map.stallAnchor +
+  STALL_X/Y_OFFSET): (153306.9, 137416.6) — 165.2 px
+  = 5.16 m apart. The cast stood around one point;
+  the stall the player serves at stood 5.16 m away.
+  Which was true — the record. Three independent
+  proofs: (1) the record's stallSource documents the
+  old construction measured at (4694, 2714) on the
+  shipped old map, converted exactly at the rescale;
+  (2) record − Map.stallAnchor = (+175.1, −134.6) ≈
+  the old offsets (44, −34) × 4 = (+176, −136),
+  residual ≤1.4 px of reprojection rounding; (3) the
+  record's queue geometry (−128, +176, spacing 100)
+  is economy.js's queue constants (−32, +44, 25) × 4
+  exactly. The named place is Pigeon Park — the
+  dealing stall, off the Carrall × Hastings ground
+  point; map.js had already restated the base in
+  metres (PIGEON_PARK_BASE) — only economy.js's
+  offsets were never converted. The fix (economy.js
+  only, module-private constants, only uses are the
+  stall + queue in that file): the five constants
+  restated in metres off Map.pixelsPerMeter — stall
+  (5.5 m, −4.25 m) → (176, −136); queue (−4 m,
+  5.5 m, spacing 3.125 m) → (−128, 176, 100),
+  byte-identical to the record's dealt geometry.
+  Proof: after the fix the runtime stall sits 1.66 px
+  (5 cm) from the record anchor; all 5 dealt
+  bystanders within the restated witness range (max
+  656 px ≤ 1040 px). wave3_cast_stock_test (the
+  encounter's suite): 40/40 — run with the cast
+  lane's in-flight restated file, untouched by this
+  lane. Boot OK, economy_core 71/71, dealing 47/47,
+  dealing_crime 31/31, dealing_supply 54/54.
+  Disclosed, not smoothed: witness_test had 2
+  failures (noise-radius) in a suite that never
+  imports economy.js — witness.js/dials.js carried
+  other lanes' uncommitted edits (the DEAD-FRAME
+  SWEEP's fixes, above); integration_closure_test
+  crashed at start-screen dismissal (root.setAttribute
+  is not a function) — reproduced identically with
+  HEAD's economy.js swapped in, so pre-existing in
+  the P0/start-screen lane's surface, not this
+  change. Flagged remainder in the receipt:
+  STALL_INTERACT_RADIUS = 88 is the same old-frame
+  class (11 m then, 2.75 m now) but a gameplay
+  radius, not an anchor — left untouched by this
+  lane, named for the economy estate (closed by the
+  STALL-RADIUS entry below).
+- STALL_INTERACT_RADIUS DONE 2026-11-24 (receipts/
+  STALL-RADIUS.md): the defect —
+  STALL_INTERACT_RADIUS = 88 in
+  client/js/systems/economy.js, the gate inside
+  isNearStall(player) that decides whether the
+  interact press serves the stall's first waiting
+  buyer (economy.js update loop; main.js reads the
+  same gate). Authored as 11 m at the old 8 px/m
+  frame, it had shrunk to 2.75 m at the shipped
+  32 px/m — closer than the queue's own head, which
+  stands 5.5 m south of the stall. Grep-verified:
+  the constant is referenced nowhere outside
+  economy.js. The fix (smallest targeted change, A1
+  style): Math.round(11 * Map.pixelsPerMeter) =
+  352 px = 11 m, with the restatement comment block
+  in the same voice as the A1 fix. The A1 lane's
+  restated stall/queue constants were not touched;
+  no second scale constant introduced. Proof — dealt
+  scenario added to tools/dealing_test.mjs (new
+  section, 8 checks, through the real Economy.update()
+  path: seeded rng, clean-settling checker, interact
+  press the only stubbed edge, stall pinned at
+  (20000, 20000)): player at exactly 352 px (the
+  authored 11 m edge) → isNearStall true, press
+  serves the first waiting buyer (served receipted);
+  player at 353 px → out of reach, no serve fires;
+  player at 200 px (6.25 m) → serves — the band the
+  stale 88 px radius refused outright (both scenario
+  distances exceed 88, so the section fails against
+  the old constant by construction). Suites (baseline
+  all-green before the edit, re-run after): dealing
+  55/55 (47 baseline + 8 new), economy_core 71/71,
+  dealing_crime 31/31, dealing_supply 54/54,
+  wave3_cast_stock 40/40, boot BOOT OK. No existing
+  test pinned the old radius, so no expectation
+  needed restating — the new scenario is the pin.
+  The receipt states the honest note on intent: no
+  record speaks to this radius directly — 11 m is
+  the value the constant held at its authored frame,
+  preserved rather than re-tuned. TEST-VERIFIED
+  in-tree, NOT deployed.
+- HELIJET HUNT DONE 2026-11-24 (receipts/
+  HELIJET-HUNT.md): SPLIT result. (1) Helijet base:
+  FOUND and placed. The estate absence the WO-2
+  receipt recorded is real (re-confirmed), so the
+  hunt went to the web leg and found the published
+  source: Nav Canada's Canada Flight Supplement,
+  entry BCCBC7 — Vancouver / Harbour (Public)
+  Heliport, read in full. REF N49 17 13 W123 06 22 →
+  49.2869444, −123.1061111, elev 2 ft, operator
+  Pacific Heliport Services (Helijet's subsidiary —
+  this IS the Helijet base; its site gives 455 West
+  Waterfront Road, matching the Port Authority's
+  ramp project). Corroborated by Wikipedia's Lower
+  Mainland list citing the same CFS entry. The point
+  projects with the waterfront module's own formula
+  (re-proven against the Waterfront Station anchor)
+  to world (148349, 117752) — water in three
+  independent answers (waterfront waterline, PORT_GEO
+  water rect, HRDEM grid reading 0.1 m through the
+  game's own heightAtLatLon), intersecting zero
+  PORT_GEO land footprints. Deliverables (new files
+  only; waterfront.js untouched):
+  client/data/helijet.json — the published point +
+  full CFS heli data; the deck extent (100×50 m from
+  the CFS FATO dimensions) and the shore corridor to
+  the module waterline are labelled derived in the
+  data itself — only the point is published.
+  helijet_test 28/28 ALL PASS (waterfront 32/32 and
+  boot still green). (2) Coal Harbour shoreline:
+  UNKNOWN stands — the deliverable is the search
+  receipt: every leg recorded (ledger — only
+  hex-substring false positives; Drive name-field
+  over 97,132 rows — 0 heliport/shoreline hits, the
+  only OSM files are Salt Spring Island; estate
+  ripgrep — prose mentions only, harbour-green-geo
+  has park points, no shoreline; City of Vancouver
+  Open Data — no shoreline dataset, floodplain only)
+  and the one real in-estate candidate, the HRDEM
+  elevation grid, tested and REJECTED on evidence:
+  it's a smoothed 20 m DTM whose near-shore values
+  are a ramp (berths read ~4 m, station 11 m, Victory
+  Square 9.6 vs published 18.8) and whose 0.5
+  m-threshold boundary flickers across a ~300 m noise
+  band hundreds of metres from the feed-verified
+  waterline — a polyline from it would be a threshold
+  choice dressed as geometry. What unblocks it is
+  named: an OSM extract (Geofabrik BC .pbf or an
+  Overpass pull of the coastline way) landed in the
+  estate (closed by the SHORE-PULL entry below).
+  TEST-VERIFIED (headless), NOT wired — waterfront.js
+  untouched; integration applies the data. Named
+  remainders for integration: wire helijet.json and
+  flip waterfront.json's meta helijet note (still
+  reads UNKNOWN there — WO-2's file, not edited).
+- SHORE-PULL DONE 2026-11-24 (receipts/SHORE-PULL.md):
+  FOUND and landed. Overpass is reachable from this
+  VM — slowly, and only via overpass-api.de with a
+  real User-Agent. Attempt record (all in the
+  receipt): status endpoint 406 without UA / empty
+  with UA; kumi.systems 502; nchc/private.coffee/
+  openstreetmap.ru dead air through the proxy; the
+  interpreter probe answered in ~41 s (9 coastline
+  ways in the Coal Harbour bbox); the first
+  full-frame POST hit the server's capacity wall
+  (502 "all query workers are busy"). Split the bbox
+  (49.24–49.32, −123.17–−123.02) at lon −123.095 and
+  pulled under a retry loop: west succeeded attempt 2
+  (191,545 B), east attempt 1 (119,001 B). The VM
+  write quirk was handled as prescribed — curl to
+  stdout, separate write step, every file
+  size-checked and JSON-parsed before use (final
+  data file 203,793 B, not the 0-byte lie). Raw pulls
+  + merge generator preserved at
+  ~/workspace/skidz-shore-scratch/. Delivered:
+  client/data/coal-harbour-shore.json — 80 OSM
+  natural=coastline ways, 4,071 points, geometry
+  verbatim (no smoothing/clipping/hand edits; whole
+  ways carried past bbox edges where they cross),
+  each polyline with its OSM way id, provenance in
+  meta: Overpass source, retrieval date 2026-11-24,
+  OSM base timestamps 2026-11-24T10:05:32Z/10:06:36Z,
+  ODbL attribution, the exact query. shore_test
+  14/14 ALL PASS (waterfront 32/32 and boot still
+  green): formula re-proven on Waterfront Station
+  (135202, 122231); all 2,684 in-window points
+  project inside the compiled world; the 4 Coal
+  Harbour span ways project fully inside (227/227).
+  THE HONEST HEADLINE: the game's flat waterline is
+  94–578 m off the true OSM shore. The real line does
+  join at Cambie's longitude, but the game's anchors
+  are well inland of the true shore: the real shore
+  crosses lon −123.10984 at lat 49.28673 — PORT_GEO's
+  flat waterline (49.28430) passes 220.3 m south of
+  the real line at the join; the 'derived' Granville
+  foot (−123.12072, 49.28610) sits 432.9 m from the
+  real shoreline (true shore at that longitude: lat
+  49.29017); east of Cambie the flat port line
+  deviates 94–359 m at sampled in-world longitudes.
+  Test tolerances state these gaps (250 m / 500 m)
+  rather than pretending the anchors were accurate.
+  TEST-VERIFIED (headless), NOT wired — waterfront.js
+  untouched; the correction is data awaiting
+  integration. Named remainders for integration:
+  apply the real line to WATERLINE/PORT_GEO and
+  re-derive the heliport's 294.4 m "offshore" figure
+  (measured against the flat line) against the true
+  shore (both tabulated by the WATERLINE-CORRECTION
+  entry below).
+- WATERLINE RECONCILIATION TABLE DONE 2026-11-24
+  (receipts/WATERLINE-CORRECTION.md): the correction
+  exists as DATA, TEST-VERIFIED in-tree; NOTHING was
+  applied — waterfront.js, port.js and helijet.json
+  untouched (the test asserts the premise —
+  PORT_DIALS.shoreLat still the flat 49.28430 — as
+  one of its checks). New files only:
+  client/data/waterline-correction.json +
+  tools/waterline_correction_test.mjs — 29/29 ALL
+  PASS, every number recomputed from the three
+  source files; waterfront 32/32, shore 14/14,
+  helijet 28/28, boot OK. Generator preserved at
+  ~/workspace/skidz-waterline-scratch/
+  build_correction.mjs. Two measures, defined in the
+  data and receipt: deviationM = vertical separation
+  at the longitude (crossing nearest the game line,
+  SHORE-PULL's method); perpendicularM = shortest
+  distance to the true shore (SHORE-PULL's headline
+  measure). The table reconciles with SHORE-PULL
+  exactly — Cambie perpendicular 220.3 m, Granville
+  foot 432.9 m — while the vertical separations there
+  are 270.4 m / 453.2 m. (1) True-shore polyline: the
+  continuous south shore, Granville foot (−123.12072)
+  → PORT_GEO east edge (−123.075), 254 points at full
+  OSM source precision in chain walk order (7 ways;
+  only the two span endpoints interpolated and
+  marked). Its own crossings reproduce the table
+  within 0.2 m. Not carried, named in the data: the
+  detached island shore just west of the span (ways
+  592834005 + 592834004 — Deadman's Island by
+  position), disconnected from the mainland chain.
+  (2) Deviation table: 26 longitudes — true shore
+  north of the game line at 22/22 sampled longitudes
+  across the extension (vertical +98.6…+484.5 m) and
+  67/70 across the port band (−59.4…+577.7 m). (3)
+  Heliport — the 294.4 m figure does NOT survive the
+  true shore: REF point stands 48.4 m perpendicular /
+  53.2 m vertical off the true shore, water side —
+  under a quarter of the recorded figure. The deck
+  stands: all four corners water under both lines,
+  but the SE corner is only 7.6 m from the true
+  shore. The corridor crosses land, stated plainly:
+  25.9 m over water from the deck's south edge to the
+  true shore, then 243.5 m over land to the flat line
+  it was drawn to (true crossing at corridor
+  longitude: y 119381 vs the recorded toWaterlineY
+  127172). (4) Anchor flips — 8 of 20 checked:
+  Waterfront NB berth (83.9 m from shore), SB berth
+  (76.5 m) and the SeaBus shape start (47.5 m) are
+  game-water → true land (the GTFS points stand at
+  the terminal, inland of the OSM water's edge); the
+  station apron's whole rect is true land (north edge
+  74 m from shore — its pier claim holds only against
+  the game's line); Lonsdale station, both berths and
+  the apron flip to land (11–49 m from the line — the
+  uncompiled-far-shore simplification made precise),
+  while the shape's Lonsdale end point does not flip
+  (water under both, 3.1 m off the shore). No flip:
+  the station point, all four WATERLINE vertices (all
+  land-side of the true shore, 84–433 m — the game's
+  line is an inland line), promenade/Crab Park/yard/
+  dock. PORT_GEO.water is recorded as a band finding
+  (southern band is true land at 67/70 port
+  longitudes), not a corner flip. One process note
+  (in the receipt): the first assembly sorted the
+  clipped chain by longitude, which welded a phantom
+  chord to a detached fragment and produced a false
+  1,065.8 m deviation at the Granville foot — caught
+  against SHORE-PULL's published crossings, rebuilt
+  in walk order with the full-pull crossing method;
+  final chain-vs-table disagreement 0.1–0.2 m.
+  TEST-VERIFIED in-tree, NOT deployed — the game's
+  flat waterline stands 94–578 m off the true OSM
+  shore and this correction is data awaiting
+  integration.
+- PARK REGISTER GAP HUNT DONE 2026-11-24 (receipts/
+  PARKS-GAP.md): register shape, as found (corrects
+  the lane brief's premise) — there is no
+  client/data/parks.json or client/js/systems/
+  parks.js. The register is client/js/parks.js,
+  export PARKS — 11 entries, not 12 (oppenheimer,
+  pigeon, crab, thornton, andy-livingstone,
+  victory-square, maclean, strathcona, sun-yat-sen,
+  stanley-park, trillium-north; BLOOD_ALLEY is a
+  separate export, not a park). Entries carry real
+  lat/lon bounds, projected by map.js through
+  DTES_DATA.meta (32 px/m, origin 49.320/−123.170).
+  GAPS FOUND: TWO real in-frame parks, both in the
+  patch — client/data/parks-gap.json: (1) Harbour
+  Green Park (harbour-green) — point (−123.121779,
+  49.289337), 1199 W Cordova St, from
+  ~/workspace/coal-harbour-cute-city/
+  harbour-green-geo.json feature harbour_green
+  (mirrored in the gis geo file); its washroom was
+  already dealt in-game as WO-15 #24 with no parkId
+  — the washroom was in, the park wasn't. (2) Coal
+  Harbour Park (coal-harbour) — point (−123.125019,
+  49.289966), 323 Jervis St, same source file,
+  feature coal_harbour_park. The source's seawall
+  line runs from this point through Harbour Green's
+  — two distinct parks ~400 m apart, not one park
+  under two names. Honest boundary, in the data
+  itself: no estate source holds surveyed bounds for
+  either park — only the points, at park-level
+  precision; the patch carries bounds: null with the
+  UNKNOWN stated rather than padding a rect from the
+  point. Both points project onto real ground
+  (non-solid, elevation 10.5/10.4 m, offset 0),
+  outside every registered park's bounds. Audit of
+  the other sources (all in the receipt): the OSM
+  extract covers only the DTES slice and has zero
+  park tagging (leisure census: stadium ×2; the
+  MacLean way is untagged with its nodes absent);
+  world.json and dtes-places yield only parking false
+  positives (Impark, WestPark, "Sparkle");
+  washrooms.json references exactly the 11 registered
+  parkIds plus the gap-exposing Harbour Green entry.
+  A name census for 13 other real in-frame parks
+  (Cathedral Square, David Lam, Nelson, Vanier,
+  Creekside, etc.) across the repo + gis inventory
+  returned zero hits — no estate source carries them,
+  so they're not in the patch (absence of source
+  recorded, not absence of parks). Maple Tree Square
+  examined and excluded (already a dealt place in
+  dtes-places, not a Park Board park); Devonian
+  Harbour ground is already covered by the register's
+  Stanley Park bounds. parks_gap_test 49/49 PASS
+  (frame match, projection, real ground, no id/name/
+  bounds duplication, provenance + precision carried,
+  parking-disguise guard); boot OK. TEST-VERIFIED
+  in-tree, NOT wired, NOT deployed. What integration
+  owes on merge (named in the receipt): set washroom
+  #24's parkId to harbour-green (closed by the WO-15
+  addendum-2 entry below), deal a washroom for Coal
+  Harbour Park (washrooms §B canon — also closed
+  below), and supply art/render extent for both.
+- WO-15 ADDENDUM — WASHROOM #24 HARBOUR GREEN DONE
+  2026-11-24 (receipts/WO15-WASHROOMS.md, addendum
+  appended; the original claims were not rewritten):
+  one real site inside the world frame was missed by
+  the original 23 — a public washroom "within Harbour
+  Green Park" (Coal Harbour), recorded as a typed
+  feature in ~/workspace/gis/cute-city-geospatial/
+  city/cute-city-geo.json (feature washrooms, access
+  PUBLIC, source harbour-green-geo.json). It is not a
+  City of Vancouver washrooms dataset, so the
+  receipt's provenance claim stands as written.
+  Entry #24 harbour-green-park in
+  client/data/washrooms.json: kind park, access
+  public. Provenance states the precision honestly:
+  anchor.precision "park-level" plus source text
+  naming the geospatial graph and saying outright the
+  anchor is the park's graph point, not a surveyed
+  fixture location. Re-anchored with the WO-15
+  generator's own spiral walk — the anchor itself
+  stands on open ground, so the dealt point is the
+  anchor: offset 0 m, world px (111969, 109229),
+  HRDEM elevation 10.5 m. No parkId at the time —
+  Harbour Green was not in the parks.js register, so
+  none was claimed (superseded by addendum 2 below,
+  on the PARKS-GAP authority). washrooms_test section
+  G: exactly 24 entries; #24 exists, is public,
+  stands on legal ground (non-solid on the collision
+  grid — no footprint, no water — and above the
+  inlet), provenance names the graph and states
+  park-level precision, a stranger can use it. Full
+  suite 225 checks, 0 failures (210 baseline + 15
+  new). Boot OK. TEST-VERIFIED in-tree, NOT wired
+  into main.js, NOT deployed.
+- WO-15 ADDENDUM 2 — WASHROOM #25 COAL HARBOUR PARK
+  + #24's parkId DONE 2026-11-24 (receipts/
+  WO15-WASHROOMS.md, Addendum 2 appended; no earlier
+  claim rewritten): entry #25 coal-harbour-park in
+  client/data/washrooms.json: kind park, access
+  public, parkId "coal-harbour", fixtures 2. Anchor
+  (49.289966, −123.125019) from client/data/
+  parks-gap.json (feature coal_harbour_park,
+  harbour-green-geo.json). Provenance states
+  park-level precision in both anchor.precision and
+  the source text (also noting the feature's own
+  stated precision, "published place result") — the
+  anchor is the park's graph point, not a surveyed
+  fixture location. Dealt point resolved with the
+  WO-15 generator's spiral walk (preserved at
+  ~/workspace/skidz-wo15-scratch/
+  resolve_coal_harbour.mjs): the anchor stands on
+  open ground, so the dealt point is the anchor —
+  offset 0 m, world px (104445, 106988),
+  byte-identical to the parks-gap patch's stored
+  point, HRDEM elevation 10.4 m. Same file: washroom
+  #24 harbour-green-park gains "parkId":
+  "harbour-green" (the PARKS-GAP integration item;
+  the patch's id is the authority). Nothing else in
+  the entry changed. washrooms_test: 247 checks, 0
+  failures (was 225); boot OK. New §H: exactly 25
+  entries; #25 exists/public/on legal ground
+  (non-solid, above the inlet)/provenance names
+  parks-gap + harbour-green-geo.json with park-level
+  precision/a stranger can use it; every parks-gap
+  park has its washroom. §G gains the #24 parkId ===
+  'harbour-green' assertion (its old exact-24 count
+  moved to §H as 25). One design point recorded:
+  setting parkIds forced a test-semantics decision —
+  §A previously asserted every parkId resolves in
+  client/js/parks.js PARKS, but both gap parks live
+  only in the signed gap patch, whose bounds are
+  honestly null (UNKNOWN); §A now resolves parkIds
+  against the register PLUS the gap patch — register
+  parks keep the inside-bounds proof, gap-patch
+  washrooms are instead proven at the park's graph
+  point (≤60 m). The register merge itself (patch →
+  parks.js, art + render extent) remains
+  integration's, exactly as PARKS-GAP left it.
+  TEST-VERIFIED in-tree, NOT wired, NOT deployed.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24: closure
+  pass 1 (commit 9324c8c) signed FACTORY-QUEUE.md
+  before commit (key d452a6b7bdefd1ac, sha256
+  f54be8b8…) but left FACTORY-QUEUE.md.sig — the
+  sidecar — modified in the working tree,
+  unstaged: that pass's brief said stage the queue
+  file by name alone, and it followed the brief
+  literally. Recorded here so the loose end is on
+  the books, not silent. THIS pass (closure pass 2)
+  signs the updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

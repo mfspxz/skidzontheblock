@@ -1,6 +1,7 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
 // illustrations), orders 041 + 042 + 043 + 044 + 045 + 046 +
-// 047 + 048 + 049: SURVEYED BOUNDS for the park register's gaps.
+// 047 + 048 + 049 + 050: SURVEYED BOUNDS for the park
+// register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
 // export PARKS) carries real property-line bounds for its 11
@@ -146,14 +147,40 @@
 //       as 048's did. And its shore relation is 048's
 //       clearance over both parcels: no coastline point
 //       inside either, nearest approach 71 m.
+//   050 David Lam Park — OpenStreetMap way 37055742
+//       (leisure=park, addr tags aboard), cross-checked
+//       against the City parks dataset (parkid 16: 1300
+//       Pacific Blvd, 4.34 ha). Eighth of the thirteen
+//       census parks; no gap patch and no washroom; its
+//       entry address is the City record's, corroborated
+//       by the way's own addr tags (as 043/046/048's
+//       were). The name was counted before the entry was
+//       shaped (049's lesson): exactly one leisure=park
+//       way bears it — the name's only other OSM bearer
+//       in frame is a Mobi bike docking station node,
+//       not the park. Its City googlemapdest point falls
+//       INSIDE the surveyed polygon, as 044/045/046/
+//       048/049's did. Its area sources agree more
+//       closely than any earlier order's — polygon
+//       43,466 m² vs the City's 43,400 m², ratio 1.00.
+//       Its washrooms flag repeats 046's disagreement
+//       WITH 047's third half (flag "Y", dealt layer
+//       zero, and the City's own washroom site —
+//       "West side", match: null — standing inside the
+//       polygon). And it is the survey's second
+//       SHORE-TOUCH park after 047: against the estate's
+//       true coastline its boundary touches the False
+//       Creek shore and 12 coastline points (way
+//       850028420) fall inside the polygon. All recorded
+//       in the data file as measured, not adjudicated.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
 // build_park_survey_042.mjs, build_park_survey_043.mjs,
 // build_park_survey_044.mjs, build_park_survey_045.mjs,
 // build_park_survey_046.mjs, build_park_survey_047.mjs,
-// build_park_survey_048.mjs and
-// build_park_survey_049.mjs).
+// build_park_survey_048.mjs, build_park_survey_049.mjs
+// and build_park_survey_050.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -202,14 +229,22 @@
 // inside either, nearest approach 71 m); and its
 // two-parcel structure is on record with both parcels'
 // figures, their disjointness and their 14.3 m gap
-// (checks.twoParcels).
+// (checks.twoParcels). David Lam Park's areas agree the
+// closest of any order (43,466 m² vs 43,400 m², ratio
+// 1.00); its washroom flag repeats Sunset Beach's
+// three-half disagreement (flag "Y", dealt layer zero,
+// the City's own "West side" site inside the polygon —
+// checks.washroomFlag); and its shore relation is 047's
+// touch on a second shore: the boundary touches the
+// true coastline on False Creek and 12 coastline points
+// fall inside (checks.shoreRelation).
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
 // (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md +
 // RFC004-044.md + RFC004-045.md + RFC004-046.md +
-// RFC004-047.md + RFC004-048.md + RFC004-049.md,
-// "Owed to integration").
+// RFC004-047.md + RFC004-048.md + RFC004-049.md +
+// RFC004-050.md, "Owed to integration").
 // Nothing here edits
 // parks.js, and unknown ids read null, never a forked guess.
 

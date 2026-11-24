@@ -1,6 +1,6 @@
 {
   "format": "skidz-park-survey/1",
-  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square), receipts/RFC004-047.md (sunset-beach), receipts/RFC004-048.md (alexandra-park), receipts/RFC004-049.md (morton-park).",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square), receipts/RFC004-047.md (sunset-beach), receipts/RFC004-048.md (alexandra-park), receipts/RFC004-049.md (morton-park), receipts/RFC004-050.md (david-lam-park).",
   "frame": {
     "originLat": 49.32,
     "originLon": -123.17,
@@ -2136,6 +2136,462 @@
           "retrieved": "2026-11-24"
         },
         "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Morton Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes morton-park-probe.json, morton-park-probe-b.json, morton-park-probe2.json) and the name query returned TWO leisure=park ways bearing the name — the first two-parcel boundary in this subproject; both are carried, and the measured relation between them is checks.twoParcels. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (1800 Morton Avenue) — NEITHER way carries addr tags, so unlike 043/046/048 there is no second source to corroborate it, as with 044/045/047."
+      }
+    },
+    {
+      "id": "david-lam-park",
+      "name": "David Lam Park",
+      "address": "1300 Pacific Blvd, Vancouver, BC",
+      "registerEntry": {
+        "id": "david-lam-park",
+        "name": "David Lam Park",
+        "lonW": -123.1268642,
+        "lonE": -123.1221358,
+        "latS": 49.2706334,
+        "latN": 49.2733044,
+        "note": "The Yaletown waterfront park on False Creek at the foot of Drake — seawall, big lawn and the dragon-boat shore."
+      },
+      "polygon": [
+        [
+          -123.1257632,
+          49.2729455
+        ],
+        [
+          -123.1257933,
+          49.272939
+        ],
+        [
+          -123.1258218,
+          49.2729253
+        ],
+        [
+          -123.1258397,
+          49.2729138
+        ],
+        [
+          -123.1258498,
+          49.2729024
+        ],
+        [
+          -123.1258528,
+          49.2728925
+        ],
+        [
+          -123.1258548,
+          49.2728826
+        ],
+        [
+          -123.1258416,
+          49.2726351
+        ],
+        [
+          -123.1258476,
+          49.2725297
+        ],
+        [
+          -123.1258775,
+          49.2724158
+        ],
+        [
+          -123.1259138,
+          49.2723219
+        ],
+        [
+          -123.1259589,
+          49.2722401
+        ],
+        [
+          -123.1259992,
+          49.2721862
+        ],
+        [
+          -123.1260418,
+          49.2721316
+        ],
+        [
+          -123.1261182,
+          49.2720508
+        ],
+        [
+          -123.1261246,
+          49.2720489
+        ],
+        [
+          -123.1261544,
+          49.2720498
+        ],
+        [
+          -123.1261607,
+          49.2720483
+        ],
+        [
+          -123.1261672,
+          49.2720456
+        ],
+        [
+          -123.1262162,
+          49.2719996
+        ],
+        [
+          -123.1262816,
+          49.2719512
+        ],
+        [
+          -123.1262866,
+          49.2719442
+        ],
+        [
+          -123.1262851,
+          49.2719345
+        ],
+        [
+          -123.1262894,
+          49.2719281
+        ],
+        [
+          -123.1266995,
+          49.2716552
+        ],
+        [
+          -123.1267059,
+          49.271654
+        ],
+        [
+          -123.1267237,
+          49.2716549
+        ],
+        [
+          -123.1267306,
+          49.2716529
+        ],
+        [
+          -123.1268473,
+          49.2715779
+        ],
+        [
+          -123.1268586,
+          49.2715694
+        ],
+        [
+          -123.1268629,
+          49.2715635
+        ],
+        [
+          -123.1268642,
+          49.2715561
+        ],
+        [
+          -123.126863,
+          49.2715487
+        ],
+        [
+          -123.1268578,
+          49.2715408
+        ],
+        [
+          -123.1268363,
+          49.2715255
+        ],
+        [
+          -123.1260469,
+          49.2710365
+        ],
+        [
+          -123.12602,
+          49.2709953
+        ],
+        [
+          -123.1264083,
+          49.2706878
+        ],
+        [
+          -123.1264492,
+          49.270658
+        ],
+        [
+          -123.1263081,
+          49.2706334
+        ],
+        [
+          -123.1260165,
+          49.2706356
+        ],
+        [
+          -123.1258308,
+          49.2706455
+        ],
+        [
+          -123.1257714,
+          49.270661
+        ],
+        [
+          -123.1257304,
+          49.2706894
+        ],
+        [
+          -123.125709,
+          49.2706761
+        ],
+        [
+          -123.1255174,
+          49.2707978
+        ],
+        [
+          -123.1258654,
+          49.2710257
+        ],
+        [
+          -123.1247538,
+          49.2718786
+        ],
+        [
+          -123.1247063,
+          49.2719257
+        ],
+        [
+          -123.1246891,
+          49.2719367
+        ],
+        [
+          -123.1246645,
+          49.2719416
+        ],
+        [
+          -123.1246416,
+          49.2719411
+        ],
+        [
+          -123.1246188,
+          49.2719346
+        ],
+        [
+          -123.124414,
+          49.2718101
+        ],
+        [
+          -123.1237628,
+          49.2718119
+        ],
+        [
+          -123.1236902,
+          49.2718618
+        ],
+        [
+          -123.1236703,
+          49.27187
+        ],
+        [
+          -123.1236497,
+          49.2718745
+        ],
+        [
+          -123.1236302,
+          49.2718758
+        ],
+        [
+          -123.1236095,
+          49.2718737
+        ],
+        [
+          -123.1235864,
+          49.271868
+        ],
+        [
+          -123.1235611,
+          49.2718571
+        ],
+        [
+          -123.1226171,
+          49.2712377
+        ],
+        [
+          -123.1226413,
+          49.2712215
+        ],
+        [
+          -123.1224175,
+          49.2710767
+        ],
+        [
+          -123.1221787,
+          49.2712285
+        ],
+        [
+          -123.1221358,
+          49.2712352
+        ],
+        [
+          -123.1223075,
+          49.2713618
+        ],
+        [
+          -123.1227225,
+          49.2717482
+        ],
+        [
+          -123.1232253,
+          49.2720723
+        ],
+        [
+          -123.122467,
+          49.2725733
+        ],
+        [
+          -123.1225149,
+          49.2726043
+        ],
+        [
+          -123.1225176,
+          49.2726095
+        ],
+        [
+          -123.1225133,
+          49.2726198
+        ],
+        [
+          -123.1225142,
+          49.2726252
+        ],
+        [
+          -123.1225426,
+          49.2726438
+        ],
+        [
+          -123.1225823,
+          49.2726677
+        ],
+        [
+          -123.122592,
+          49.272669
+        ],
+        [
+          -123.1226163,
+          49.2726638
+        ],
+        [
+          -123.122625,
+          49.2726648
+        ],
+        [
+          -123.1235882,
+          49.2732874
+        ],
+        [
+          -123.1236098,
+          49.2732983
+        ],
+        [
+          -123.123638,
+          49.2733039
+        ],
+        [
+          -123.1236675,
+          49.2733044
+        ],
+        [
+          -123.1236941,
+          49.2733009
+        ],
+        [
+          -123.124061,
+          49.2732036
+        ],
+        [
+          -123.1246062,
+          49.2730591
+        ],
+        [
+          -123.1247941,
+          49.2730157
+        ],
+        [
+          -123.1250348,
+          49.2729751
+        ],
+        [
+          -123.1252255,
+          49.2729533
+        ],
+        [
+          -123.1253735,
+          49.2729425
+        ],
+        [
+          -123.125449,
+          49.2729412
+        ],
+        [
+          -123.1255318,
+          49.2729397
+        ],
+        [
+          -123.1257632,
+          49.2729455
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 43466,
+        "cityHectare": 4.34,
+        "cityM2": 43400
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "washroomFlag": {
+          "cityRecordFlag": "Y",
+          "dealtWashroomsNamingPark": 0,
+          "dealtAnchorsInsidePolygon": 0,
+          "cityWashroomSiteInsidePolygon": true,
+          "note": "MEASURED DISAGREEMENT, on record: the City parks record flags washrooms \"Y\" for parkid 16, yet the dealt washroom layer (client/data/washrooms.json) names this park 0 times and no dealt washroom anchor falls inside the surveyed polygon — 046's disagreement. And the third half 047 added is here too: the City's own washroom dataset, as dealt into client/data/city-records.json, carries a washroom site for this park (\"West side\", Park - Public Washroom, -123.12541503573891, 49.272383006623514) with match: null — one of that lane's 46 unmatched City sites — and its point falls INSIDE the surveyed polygon. The City says washrooms stand here twice over (the parks flag and its own washroom point in the parcel); the dealt layer has none. All three halves ship as measured; this lane does not adjudicate — the dealt layer stands on its own sources, and integration's §B canon (a washroom for every registered park) speaks when the entry merges."
+        },
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 12,
+          "coastlineWayIdsInside": [
+            850028420
+          ],
+          "minBoundaryDistanceM": 0,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), the surveyed boundary TOUCHES the coastline (minimum boundary-to-coastline distance 0 m) and 12 coastline points — all of OSM way 850028420, the False Creek shore — fall INSIDE the park polygon: the parcel's seaward edge runs along and across the mapped waterline, as a waterfront park's should. This is the survey's second shore-touch (047: English Bay, 31 points of way 591277597; 048 and 049 stood clear at 79.7 m and 71 m). The waterline-correction polyline (receipts/WATERLINE-CORRECTION.md) spans only the Burrard Inlet south shore (lon −123.12072..−123.075), east of this parcel; it says nothing here — the shore file does. Whether the merged register's ground should stop at the waterline is integration's call; this survey ships the boundary as OSM maps it and the relation as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37055742,
+          "tags": {
+            "addr:city": "Vancouver",
+            "addr:housenumber": "1300",
+            "addr:street": "Pacific Boulevard",
+            "leisure": "park",
+            "name": "David Lam Park",
+            "name:etymology:wikidata": "Q465073"
+          },
+          "vertices": 94,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T15:19:18Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 16,
+          "name": "David Lam Park",
+          "official": 1,
+          "hectare": 4.34,
+          "streetnumber": "1300",
+          "streetname": "Pacific Boulevard",
+          "ewstreet": "Drake Street",
+          "nsstreet": "Pacific Boulevard",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "Y",
+          "googlemapdest": {
+            "lon": -123.124145,
+            "lat": 49.272569
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, 63.1 m from the nearest boundary point, recomputed in the test) — recorded as the inside it is, as with 044/045/046/048/049; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: David Lam Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, David Lam Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes david-lam-park-probe.json, david-lam-park-probe-b.json), counting the ways that bear the name before shaping the entry (049's lesson): the leisure=park name query returned exactly ONE way — OSM way 37055742 — and the any-kind query returned that way plus a Mobi bike-share docking station node (5240815608, amenity=bicycle_rental, network Mobi, ref 0136) that carries the park's name as its station name: a namesake point, not the park, and not a boundary source. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's (1300 Pacific Boulevard), corroborated by the way's own addr tags (addr:housenumber 1300, addr:street Pacific Boulevard), as with 043/046/048. The way carries name:etymology:wikidata Q465073 — the wikidata of David Lam, the man the park is named for — and no wikidata tag of its own; the etymology tag ships verbatim in the boundary tags and is not promoted into a park wikidata claim."
       }
     }
   ]

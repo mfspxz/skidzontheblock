@@ -76,6 +76,11 @@ const { TEAMJERKS_DIALS } = await import('../client/js/systems/teamjerks.js');
 const { TRAIN_DIALS } = await import('../client/js/systems/trainyards.js');
 const { WASHROOM_DIALS } = await import('../client/js/systems/washrooms.js');
 const { WATERFRONT_DIALS } = await import('../client/js/systems/waterfront.js');
+const { PIGS_DIALS } = await import('../client/js/systems/pigs.js');
+const { DIAL_DIALS } = await import('../client/js/systems/dial.js');
+const { FURNITURE_DIALS } = await import('../client/js/systems/furniture.js');
+const { SPRITEGEN_DIALS } = await import('../client/js/systems/spritegen.js');
+const { CITY_RECORD_DIALS } = await import('../client/js/systems/cityrecords.js');
 
 let checks = 0;
 function ok(cond, label) {
@@ -152,9 +157,22 @@ console.log('dials door');
   // trainyards, washrooms, waterfront — doored by the
   // backlog pass (receipts/DIAL-SHEET-BACKLOG.md,
   // docs/DIAL-SHEET.md Addendum v15).
+  // SUPERSEDED in place (SHEET-THE-FOUR, 2026-11-24): the
+  // key list gains pigs, dial, furniture, spritegen — the
+  // four Addendum v15 non-registries, given exported
+  // registry consts by the REGISTRY-EXPORTS pass and
+  // doored by this pass — and cityRecords: CITY_RECORD_DIALS
+  // landed mid-pass (425d7d1) unsheeted and undoored, and
+  // the same pass closed it (receipts/SHEET-THE-FOUR.md,
+  // docs/DIAL-SHEET.md Addendum v16).
   ok(Object.keys(DIAL_REGISTRIES).sort().join(',')
-    === 'a11y,barCrowd,bathhouse,books,buff,bus,car,cognition,config,credits,dawn,day,dealing,depot,dialogueUi,encounters,episodes,federation,gender,heat,input,jobs,label,lighting,lonsdale,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,port,press,quests,replay,sewers,skytrain,sleep,stain,startScreen,stealth,store,streetLife,streetlife,survival,sync,systems,teamjerks,trainyards,transit,walls,washrooms,waterfront,weather,witness,zoneNet,zoneStatus,zoneUi',
-    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation + Closure Lane G witness/stealth + S6b DIALS8 dealing/heat/lighting/quests + Spawn & Traffic car + WO-5 port + WO-10 streetLife/streetlife + v13 label/startScreen + Wave B/C bathhouse/gender/lonsdale/sewers/teamjerks/trainyards/washrooms/waterfront — the door missing list is empty)');
+    === 'a11y,barCrowd,bathhouse,books,buff,bus,car,cityRecords,cognition,config,credits,dawn,day,dealing,depot,dial,dialogueUi,encounters,episodes,federation,furniture,gender,heat,input,jobs,label,lighting,lonsdale,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,pigs,port,press,quests,replay,sewers,skytrain,sleep,spritegen,stain,startScreen,stealth,store,streetLife,streetlife,survival,sync,systems,teamjerks,trainyards,transit,walls,washrooms,waterfront,weather,witness,zoneNet,zoneStatus,zoneUi',
+    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation + Closure Lane G witness/stealth + S6b DIALS8 dealing/heat/lighting/quests + Spawn & Traffic car + WO-5 port + WO-10 streetLife/streetlife + v13 label/startScreen + Wave B/C bathhouse/gender/lonsdale/sewers/teamjerks/trainyards/washrooms/waterfront + sheet-the-four pigs/dial/furniture/spritegen + cityRecords — the door missing list is empty)');
+  ok(DIAL_REGISTRIES.pigs === PIGS_DIALS, "door key 'pigs' is the registry itself (Wave B pigs)");
+  ok(DIAL_REGISTRIES.dial === DIAL_DIALS, "door key 'dial' is the registry itself (WO-19)");
+  ok(DIAL_REGISTRIES.furniture === FURNITURE_DIALS, "door key 'furniture' is the registry itself (WO-16)");
+  ok(DIAL_REGISTRIES.spritegen === SPRITEGEN_DIALS, "door key 'spritegen' is the registry itself (WO-11)");
+  ok(DIAL_REGISTRIES.cityRecords === CITY_RECORD_DIALS, "door key 'cityRecords' is the registry itself (RFC-004 001-020)");
   ok(DIAL_REGISTRIES.bathhouse === BATHHOUSE_DIALS, "door key 'bathhouse' is the registry itself (WO-13b)");
   ok(DIAL_REGISTRIES.gender === GENDER_DIALS, "door key 'gender' is the registry itself (WO-12)");
   ok(DIAL_REGISTRIES.lonsdale === LONSDALE_DIALS, "door key 'lonsdale' is the registry itself (WO-7)");

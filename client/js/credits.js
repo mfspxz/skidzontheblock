@@ -83,6 +83,11 @@ import { TEAMJERKS_DIALS } from './systems/teamjerks.js';
 import { TRAIN_DIALS } from './systems/trainyards.js';
 import { WASHROOM_DIALS } from './systems/washrooms.js';
 import { WATERFRONT_DIALS } from './systems/waterfront.js';
+import { PIGS_DIALS } from './systems/pigs.js';
+import { DIAL_DIALS } from './systems/dial.js';
+import { FURNITURE_DIALS } from './systems/furniture.js';
+import { SPRITEGEN_DIALS } from './systems/spritegen.js';
+import { CITY_RECORD_DIALS } from './systems/cityrecords.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -299,6 +304,26 @@ export const DIAL_REGISTRIES = {
   trainyards: TRAIN_DIALS,
   washrooms: WASHROOM_DIALS,
   waterfront: WATERFRONT_DIALS,
+  // Sheet-the-four door closure (receipts/SHEET-THE-FOUR.md):
+  // the four systems Addendum v15 named as non-registries —
+  // PIGS_DIALS (Wave B pigs), DIAL_DIALS (WO-19),
+  // FURNITURE_DIALS (WO-16), SPRITEGEN_DIALS (WO-11) — grew
+  // exported registry consts holding their existing values
+  // by reference in the REGISTRY-EXPORTS pass
+  // (receipts/REGISTRY-EXPORTS.md) and are wired here by
+  // identity under their module keys, the U-045 precedent —
+  // the missing list stays EMPTY.
+  pigs: PIGS_DIALS,
+  dial: DIAL_DIALS,
+  furniture: FURNITURE_DIALS,
+  spritegen: SPRITEGEN_DIALS,
+  // Same pass, fifth name: CITY_RECORD_DIALS
+  // (systems/cityrecords.js, RFC-004 001-020) landed
+  // mid-pass (425d7d1) unsheeted and undoored; the bell
+  // named it in this pass's own runs, so the pass closes
+  // it too — wired by identity under its module key, the
+  // U-045 precedent — the missing list stays EMPTY.
+  cityRecords: CITY_RECORD_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   car: CAR_TUNING,

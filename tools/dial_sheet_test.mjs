@@ -74,6 +74,26 @@
 //           eight and flipped the counts to tree 60 /
 //           door 60, the gap expectation still []
 //           (receipts/DIAL-SHEET-BACKLOG.md, Addendum v15).
+//           The tree grew once more by export, not by new
+//           systems: the REGISTRY-EXPORTS pass
+//           (receipts/REGISTRY-EXPORTS.md) gave the four
+//           systems Addendum v15 named as non-registries —
+//           pigs, dial, furniture, spritegen — exported
+//           registry consts holding their existing values
+//           by reference, and this test went red on exactly
+//           those four names (189/196) until the
+//           SHEET-THE-FOUR pass sheeted + doored all four
+//           and flipped the counts to tree 64 / door 64,
+//           the gap expectation still []
+//           (receipts/SHEET-THE-FOUR.md, Addendum v16).
+//           A fifth name landed mid-pass: CITY_RECORD_DIALS
+//           (systems/cityrecords.js, RFC-004 001-020,
+//           committed 425d7d1 unsheeted and undoored) — the
+//           bell named it in that pass's own runs, so the
+//           same pass sheeted + doored it too and the
+//           counts stand at tree 65 / door 65, the gap
+//           expectation still [] (receipts/SHEET-THE-FOUR.md,
+//           Addendum v16).
 // PERF_DIALS lives in tools/perf_probe.mjs (a harness registry)
 // and is sheeted but out of this test's tree scope.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -160,7 +180,7 @@ const treeNames = [...treeByFile.values()].flat().sort();
 // (start-screen.js, WO-START) — sheeted and doored in the
 // same pass, counts flipped 50 → 52, the gap expectation
 // still [] (receipts/V13-INTEGRATION.md).)
-check('tree enumeration finds the 60 named registries', treeNames.length === 60, `${treeNames.length} found`);
+check('tree enumeration finds the 65 named registries', treeNames.length === 65, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -207,7 +227,7 @@ check("door carries the live 'systems' getter", 'systems' in DIAL_REGISTRIES);
 const doorValues = new Set(
   Object.entries(DIAL_REGISTRIES).filter(([k]) => k !== 'systems').map(([, v]) => v),
 );
-check('door has 60 static entries + systems', doorValues.size === 60, `${doorValues.size} static`);
+check('door has 65 static entries + systems', doorValues.size === 65, `${doorValues.size} static`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
 // The DOOR3+PARTY gap is CLOSED (Lane A Wave 19,
 // receipts/DIALS5-laneA.md): the 13 Addendum v2/v3

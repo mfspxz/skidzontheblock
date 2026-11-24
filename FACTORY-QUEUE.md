@@ -6399,3 +6399,39 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 5): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- ERRATA — PASS 5 P0 PLAYTEST ENTRY
+  SUPERSEDED IN PART 2026-11-24: the P0
+  PLAYTEST WAVE + v13.1 DEPLOY entry above
+  (closure pass 5, commit ecc21fe) booked
+  the wave UNVERIFIED against committed
+  evidence because, at the moment that pass
+  checked, receipts/PLAYTEST-V13.md and
+  docs/playtest/BASELINE-V13.md stood on
+  disk UNSIGNED and UNCOMMITTED. That gap
+  is now CLOSED, verified at the time of
+  this errata: both files were signed with
+  pl wsign (key d452a6b7bdefd1ac) and
+  committed in ab3d2d8 — wsign verify OK on
+  both files; the committed blob sha256s
+  equal the signed worktree hashes
+  (PLAYTEST-V13.md a70ce496…, BASELINE-V13
+  .md 5f9b7314…); git log names ab3d2d8 as
+  each file's latest commit. The v13.0
+  runs set (runs-index + scorecards for
+  skidz-bundle-v13-2644e596ab25) landed in
+  722e009 as a follow-up to ab3d2d8. The P0
+  entry's NAMED GAP paragraph is therefore
+  stale and is superseded by this errata;
+  the original entry stands unrewritten,
+  exactly as written. The wave's
+  substantive verdicts are UNCHANGED: the
+  F-14 fix is LIVE as v13.1 (Build-Id
+  skidz-bundle-v13.1-bdc2e00476f9) and the
+  SHIP GATE stands at FAIL (19).
+  OPERATIONALLY-VERIFIED still waits on
+  Zack reloading play.cutecity.cc (his save
+  migrates on first boot).
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (pass 5 errata): this errata re-signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

@@ -1,0 +1,8 @@
+{
+  "build": "skidz-bundle-v12-d91039bb6da8",
+  "capturedAt": "2026-11-24",
+  "note": "First embodied baseline. Means are 480px-wide grayscale luminance from the baseline run-set's own screenshots (tools/playtest/visual.mjs, system ffmpeg). The 'death-screen' reference is the S6 roadway shot at window end — no death occurred in the baseline, so no true death-screen reference exists yet; replace on the first run-set that records one.",
+  "spawn-dawn": { "mean": 56.8, "file": "spawn-dawn.png" },
+  "hud-purse": { "mean": 57.1, "file": "hud-purse.png" },
+  "death-screen": { "mean": 60.4, "file": "death-screen.png" }
+}

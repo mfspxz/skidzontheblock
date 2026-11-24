@@ -1,0 +1,283 @@
+{
+ "build": "skidz-bundle-v12-d91039bb6da8",
+ "generatedAt": "2026-11-24T02:20:21.255Z",
+ "systems": [
+  {
+   "system": "jobs",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": true,
+   "visible": null,
+   "pacing": null,
+   "friction": 4,
+   "evidence": "J-key job starts + node-chase completions in S1/S2/S8/S10"
+  },
+  {
+   "system": "promotion",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": false,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "S2 tier T0 -> T0"
+  },
+  {
+   "system": "dealing",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": false,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "S3 stages: tier climb, dealer-body search, source attempt, queue check"
+  },
+  {
+   "system": "bag-check",
+   "verdict": "UNPLAYED",
+   "reached": false,
+   "worked": null,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "No session performed an inspect-bag action through input (dealer source stage did not get there)."
+  },
+  {
+   "system": "food",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": true,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "S4 sources: Mira (soup, $3); Mira (soup, $3); S1 first-food attempted"
+  },
+  {
+   "system": "effects/powerups",
+   "verdict": "UNPLAYED",
+   "reached": false,
+   "worked": null,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "No persona consumed an effect item through input in the baseline run-set (effects.active never observed non-empty in a summary)."
+  },
+  {
+   "system": "vehicles/transit",
+   "verdict": "UNPLAYED",
+   "reached": false,
+   "worked": null,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "S7 bus ride: null; S6 traffic death cause=null"
+  },
+  {
+   "system": "witnesses",
+   "verdict": "UNPLAYED",
+   "reached": false,
+   "worked": null,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "No landed/travelling witness report observed in any baseline summary (witness system never fired visibly during embodied play)."
+  },
+  {
+   "system": "stealth",
+   "verdict": "UNPLAYED",
+   "reached": false,
+   "worked": null,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "Exposure band is computed (tap reads it) but no session produced a stealth-relevant event (witness reaction / hidden-at-night evidence)."
+  },
+  {
+   "system": "factions",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": null,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "Faction meters read at boot (all zero); no embodied session moved a meter observably in summaries."
+  },
+  {
+   "system": "courts/waves",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": false,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "S7 grandmother attempt; dealer-court + Night Depot UNREACHED (named in S7 steps)."
+  },
+  {
+   "system": "dialogue",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": false,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "talkTo attempts: Mira (S1), grandmother (S7), law (S7)."
+  },
+  {
+   "system": "story/endings",
+   "verdict": "UNPLAYED",
+   "reached": false,
+   "worked": null,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "No mission completion or ending reached through input in baseline windows; win state never observed."
+  },
+  {
+   "system": "survival/dawn",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": false,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "S5 hour trail: [{\"hour\":7,\"day\":1,\"wallMs\":8759},{\"hour\":7,\"day\":1,\"wallMs\":11281},{\"hour\":7,\"day\":1,\"wallMs\":13573},{\"hour\":7,\"day\":1,\"wallMs\":16167},{\"hour\":7,\"day\":1,\"wallMs\":18771},{\"hour\":7,\"day\":1,\"wallMs\":211"
+  },
+  {
+   "system": "death/haunting",
+   "verdict": "UNPLAYED",
+   "reached": false,
+   "worked": false,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "deaths recorded: none; respawn step in S6"
+  },
+  {
+   "system": "economy/governor",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": true,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "Governor receipts counted via tap (receiptsCount) during job sessions."
+  },
+  {
+   "system": "store/appearance",
+   "verdict": "UNPLAYED",
+   "reached": false,
+   "worked": null,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "Character boots as the dealt default (\"green\"); no select/store surface was entered through input in the baseline (boot goes straight to play; select only follows death/win)."
+  },
+  {
+   "system": "identity/recovery",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": true,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "S9 panel/code/wipe/restore steps via the real DOM form."
+  },
+  {
+   "system": "lighting/day-night",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": null,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "Luminance measured on spawn-dawn vs night-0300 screenshots (see visual section of the run index). Luminance: dawn=56.8, 03:00=undefined (threshold 90), brightFraction@03:00=undefined."
+  },
+  {
+   "system": "audio cues (state-claimed)",
+   "verdict": "UNPLAYED",
+   "reached": false,
+   "worked": null,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "Harness runs muted (headless). Audio is state-claimed only; no embodied audio oracle exists in this pipeline. UNPLAYED by construction — named, not hidden."
+  },
+  {
+   "system": "save/load",
+   "verdict": "PLAYED",
+   "reached": true,
+   "worked": true,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "S9 storage wipe + restore; identity persists across reloads in every session boot."
+  },
+  {
+   "system": "party/federation",
+   "verdict": "UNPLAYED",
+   "reached": false,
+   "worked": null,
+   "visible": null,
+   "pacing": null,
+   "friction": null,
+   "evidence": "No baseline session enters party/federation surfaces (single-player embodied set)."
+  }
+ ],
+ "unplayed": [
+  "bag-check",
+  "effects/powerups",
+  "vehicles/transit",
+  "witnesses",
+  "stealth",
+  "story/endings",
+  "death/haunting",
+  "store/appearance",
+  "audio cues (state-claimed)",
+  "party/federation"
+ ],
+ "deaths": {
+  "total": 0,
+  "distribution": {},
+  "maxCauseShare": 0,
+  "spawnAreaDeaths": 0
+ },
+ "visual": {
+  "spawn-dawn": {
+   "mean": 56.8,
+   "pixels": 144000,
+   "brightFraction": 0.021,
+   "file": "000-spawn-dawn.png",
+   "fromSession": "S1-first-fifteen"
+  },
+  "hud-purse": {
+   "mean": 57.1,
+   "pixels": 144000,
+   "brightFraction": 0.021,
+   "file": "001-hud-purse.png",
+   "fromSession": "S1-first-fifteen"
+  },
+  "death-screen": {
+   "mean": 60.4,
+   "pixels": 144000,
+   "brightFraction": 0.019,
+   "file": "000-death-screen.png",
+   "fromSession": "S6-death-and-after"
+  }
+ },
+ "funnel": {
+  "tFirstVerbSec": 8,
+  "tFirstPaySec": 294,
+  "tFirstFoodSec": null,
+  "targets": {
+   "firstFoodMaxSeconds": 480,
+   "firstPayMaxSeconds": 300,
+   "firstVerbMaxSeconds": 60,
+   "maxUnexplainedIdleSeconds": 20
+  }
+ },
+ "coverage": {
+  "ratio": 0.006,
+  "visited": 3,
+  "total": 492
+ }
+}

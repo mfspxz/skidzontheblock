@@ -77,6 +77,7 @@ if (sc && index) {
   if (existsSync(join(baseDir, 'baselines.json'))) {
     const base = JSON.parse(await readFile(join(baseDir, 'baselines.json'), 'utf8'));
     for (const [label, b] of Object.entries(base)) {
+      if (!b || typeof b.mean !== 'number') continue; // metadata keys (build/capturedAt/note) are not labels
       const cur = sc.visual[label];
       if (!cur || cur.mean == null) { check(`visual ${label}`, false, 'not captured in this run-set'); continue; }
       check(`visual ${label} luminance`, Math.abs(cur.mean - b.mean) <= 25, `mean ${cur.mean} vs baseline ${b.mean}`);

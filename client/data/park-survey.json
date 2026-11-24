@@ -1,6 +1,6 @@
 {
   "format": "skidz-park-survey/1",
-  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour).",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square).",
   "frame": {
     "originLat": 49.32,
     "originLon": -123.17,
@@ -354,6 +354,131 @@
           "retrieved": "2026-11-24"
         },
         "gapPatch": "client/data/parks-gap.json (receipts/PARKS-GAP.md) — the UNKNOWN this survey closes; register note adapted from its park note. ADDRESS DIVERGENCE: the gap patch gives \"323 Jervis St\" (estate geo file, published place result); the City record above gives 480 Broughton Street. The park sits between Jervis and Broughton; the entry address keeps the gap patch's and the City's is carried verbatim — neither smoothed into the other."
+      }
+    },
+    {
+      "id": "cathedral-square",
+      "name": "Cathedral Square",
+      "address": "566 Richards St, Vancouver, BC",
+      "registerEntry": {
+        "id": "cathedral-square",
+        "name": "Cathedral Square",
+        "lonW": -123.1142932,
+        "lonE": -123.1131424,
+        "latS": 49.282114,
+        "latN": 49.2828703,
+        "note": "The small downtown square at Richards & Dunsmuir, named for Holy Rosary Cathedral across Richards St."
+      },
+      "polygon": [
+        [
+          -123.1142792,
+          49.2823498
+        ],
+        [
+          -123.1139285,
+          49.2821244
+        ],
+        [
+          -123.113917,
+          49.2821263
+        ],
+        [
+          -123.1139036,
+          49.2821285
+        ],
+        [
+          -123.1138789,
+          49.282114
+        ],
+        [
+          -123.1131424,
+          49.2825961
+        ],
+        [
+          -123.1132162,
+          49.2826456
+        ],
+        [
+          -123.1135205,
+          49.2828471
+        ],
+        [
+          -123.11353,
+          49.2828534
+        ],
+        [
+          -123.1135555,
+          49.2828703
+        ],
+        [
+          -123.1142807,
+          49.2823888
+        ],
+        [
+          -123.1142905,
+          49.2823774
+        ],
+        [
+          -123.1142932,
+          49.2823677
+        ],
+        [
+          -123.1142894,
+          49.2823576
+        ],
+        [
+          -123.1142792,
+          49.2823498
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 3300,
+        "cityHectare": 0.27,
+        "cityM2": 2700
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": false,
+        "cityDestPointSouthOffsetM": 3.3
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37056022,
+          "tags": {
+            "addr:housenumber": "566",
+            "addr:street": "Richards Street",
+            "leisure": "park",
+            "name": "Cathedral Square",
+            "website": "https://covapp.vancouver.ca/parkfinder/parkdetail.aspx?inparkid=12"
+          },
+          "vertices": 15,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T12:23:20Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 12,
+          "name": "Cathedral Square",
+          "official": 1,
+          "hectare": 0.27,
+          "streetnumber": "566",
+          "streetname": "Richards Street",
+          "ewstreet": "Dunsmuir Street",
+          "nsstreet": "Richards Street",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.113877,
+            "lat": 49.282084
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls 3.3 m SOUTH of the surveyed polygon's southern edge, within the bbox's longitude span — a routing point at the Dunsmuir Street edge, not in the parcel. No containment is claimed for it (contrast 041/042, whose anchors stand inside).",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md name census — the ONLY estate evidence for this park before this order: the census names Cathedral Square among the real in-frame parks and records zero estate sources for it (absence of a source, not of the park). No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's, corroborated by the OSM way's own addr tags (566 Richards Street)."
       }
     }
   ]

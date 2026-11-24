@@ -1,6 +1,6 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
-// illustrations), orders 041 + 042: SURVEYED BOUNDS for the
-// park register's gaps.
+// illustrations), orders 041 + 042 + 043: SURVEYED BOUNDS for
+// the park register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
 // export PARKS) carries real property-line bounds for its 11
@@ -16,10 +16,24 @@
 //   042 Coal Harbour Park — OpenStreetMap way 120629480
 //       (leisure=park), cross-checked against the City parks
 //       dataset (parkid 13: 0.95 ha).
+// Order 043 starts the audit's other list — the thirteen real
+// in-frame parks its name census recorded with NO estate
+// source at all (orders 043–055, census order):
+//   043 Cathedral Square — OpenStreetMap way 37056022
+//       (leisure=park), cross-checked against the City parks
+//       dataset (parkid 12: 566 Richards St, 0.27 ha). No gap
+//       patch and no washroom exist for it, so its register
+//       entry is NEW here, not a patch closure; its address is
+//       the City record's, corroborated by the way's own addr
+//       tags. Its City googlemapdest point falls 3.3 m SOUTH
+//       of the surveyed polygon's southern edge — a routing
+//       point at the Dunsmuir St edge, not in the parcel — so
+//       this entry carries NO containment claim; the measured
+//       near-miss is recorded in the data file instead.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
-// ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs
-// and build_park_survey_042.mjs).
+// ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
+// build_park_survey_042.mjs and build_park_survey_043.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -41,9 +55,9 @@
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
-// (receipts/RFC004-041.md + RFC004-042.md, "Owed to
-// integration"). Nothing here edits parks.js, and unknown
-// ids read null, never a forked guess.
+// (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md,
+// "Owed to integration"). Nothing here edits parks.js, and
+// unknown ids read null, never a forked guess.
 
 import PARK_SURVEY from '../../data/park-survey.json' with { type: 'json' };
 

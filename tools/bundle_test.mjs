@@ -345,6 +345,17 @@ check('bundle population: rain conserves the population (same people, moved — 
 // runtime resolves it, and the bundle's npc.js deals casts
 // for derived ground under the same row law Lane C's suites
 // pin against the client tree.
+//
+// SUPERSEDED 2026-11-24 (receipts/CORNERS-DRIFT.md): the
+// derived count below was 74 (anchored-retail 15, all-zones
+// 80) as written against 65196b7. The WORLD-SCALE recompile
+// (cff6297, 8 -> 32 px/m) merged the two kept pieces of
+// pender-street_n_main-street-gore-avenue into one zone —
+// members conserved (3 + 5 = 8, Garlane Pharmacy face),
+// ground conserved, no other kind moved, open streets
+// still 184. The compiler is unchanged and reproduces the
+// shipped 73-entry record byte for byte, so the pins now
+// read 73 derived / 14 anchored / 79 all-zones.
 const V4_FILES = [
   'js/systems/store.js', 'js/systems/store-catalog.js',
   'js/systems/episodes.js',
@@ -354,9 +365,9 @@ for (const rel of V4_FILES) {
 }
 let cornersFile = null;
 try { cornersFile = JSON.parse(await readFile(path.join(distRoot, 'data', 'corners.json'), 'utf8')); } catch { /* reported below */ }
-check('bundle corners.json carries the full zone record (6 set pieces + 74 derived + 184 open streets, each with its reason)',
+check('bundle corners.json carries the full zone record (6 set pieces + 73 derived + 184 open streets, each with its reason)',
   cornersFile !== null && cornersFile.zones.length === 6
-    && cornersFile.derivedZones.length === 74
+    && cornersFile.derivedZones.length === 73
     && cornersFile.openStreets.length === 184
     && cornersFile.openStreets.every((s) => typeof s.reason === 'string' && s.reason.length > 0),
   cornersFile ? `${cornersFile.zones.length} set + ${cornersFile.derivedZones.length} derived + ${cornersFile.openStreets.length} open` : 'unparseable');
@@ -364,11 +375,11 @@ check('bundle corners.json carries the full zone record (6 set pieces + 74 deriv
 const BundleCorners = await import(distFile('js/v1-corners.js'));
 const derivedKinds = {};
 for (const z of BundleCorners.DERIVED_ZONES) derivedKinds[z.kind] = (derivedKinds[z.kind] || 0) + 1;
-check('bundle corners runtime loads the derived layer (74 zones: 20 bar, 17 retail, 15 anchored, 9 bench, 8 service, 5 doorway)',
-  BundleCorners.DERIVED_ZONES.length === 74 && BundleCorners.ALL_ZONES.length === 80
+check('bundle corners runtime loads the derived layer (73 zones: 20 bar, 17 retail, 14 anchored, 9 bench, 8 service, 5 doorway)',
+  BundleCorners.DERIVED_ZONES.length === 73 && BundleCorners.ALL_ZONES.length === 79
     && BundleCorners.OPEN_STREETS.length === 184
     && derivedKinds['bar-frontage'] === 20 && derivedKinds['retail-frontage'] === 17
-    && derivedKinds['anchored-retail'] === 15 && derivedKinds['bench-ground'] === 9
+    && derivedKinds['anchored-retail'] === 14 && derivedKinds['bench-ground'] === 9
     && derivedKinds['service-ground'] === 8 && derivedKinds['doorway-ground'] === 5,
   `derived=${BundleCorners.DERIVED_ZONES.length}, all=${BundleCorners.ALL_ZONES.length}`);
 const centroidHits = BundleCorners.DERIVED_ZONES.filter(

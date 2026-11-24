@@ -186,6 +186,18 @@ export const BUILDING_ART = new Map([
   // the slice's sixteenth unbuilt entry.
   // Receipts/RFC004-ART-036.md.
   [136251332, 'commercial-block'],
+  // Vancouver Criminal Court, 222 Main St: the 1975
+  // Brutalist provincial courthouse — a broad grey
+  // concrete slab of louvered windows and deep planter
+  // ledges trailing ivy over every floor, the entrance
+  // portico on round concrete columns carrying the
+  // 222 MAIN STREET sign over the glass doors, the BC
+  // crest panel and the PROVINCIAL COURT OF BRITISH
+  // COLUMBIA lettering flanking them; some 128,000 sq ft
+  // of court and office space, opened May 30, 1975.
+  // 162 m from the anchor and the slice's seventeenth
+  // unbuilt entry. Receipts/RFC004-ART-037.md.
+  [136259209, 'vancouver-criminal-court'],
 ]);
 
 export function buildingArtKey(building) {

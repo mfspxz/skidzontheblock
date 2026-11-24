@@ -29,7 +29,12 @@ const CHROME_CANDIDATES = [
   join(process.env.HOME, '.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'),
   join(process.env.HOME, '.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell'),
 ];
-export const CHROME_EXE = CHROME_CANDIDATES.find(p => existsSync(p));
+// PLAYTEST_CHROME overrides the pick: on 2026-11-24 the full
+// chrome binary began dying with SIGTRAP at launch on this VM
+// (worked until ~15:17Z, dead after; the headless shell runs
+// fine) — the override lets a run use the shell without
+// reordering the candidates for everyone.
+export const CHROME_EXE = process.env.PLAYTEST_CHROME || CHROME_CANDIDATES.find(p => existsSync(p));
 export const TARGETS = JSON.parse(readFileSync(join(HERE, 'targets.json'), 'utf8'));
 
 export function buildId() {

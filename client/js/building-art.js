@@ -121,6 +121,17 @@ export const BUILDING_ART = new Map([
   // 111 m from the anchor and the slice's tenth unbuilt
   // entry. Receipts/RFC004-ART-030.md.
   [298465046, 'molson-hotel'],
+  // Oppenheimer Building, 100 Powell St: Vancouver's oldest
+  // brick building (1886, N.S. Hoffar) — three-storey
+  // Victorian Commercial warehouse at Powell & Columbia,
+  // plain red-brown brick divided by pale string courses,
+  // wooden cornice, flat-headed windows with wood lintels
+  // and divided lights; the Oppenheimer Brothers' wholesale
+  // grocery, temporary City Hall under Mayor David
+  // Oppenheimer, the Warehouse Studio today. 130 m from
+  // the anchor and the slice's eleventh unbuilt entry.
+  // Receipts/RFC004-ART-031.md.
+  [299348079, 'oppenheimer-building'],
 ]);
 
 export function buildingArtKey(building) {

@@ -12,6 +12,9 @@
 // RFC004-ART-029 (2026-11-24) registered a thirteenth
 // (Hampton Hotel, way 299348074); superseded in place
 // again, same convention.
+// RFC004-ART-031 (2026-11-24) registered a fifteenth
+// (Oppenheimer Building, way 299348079); superseded in place
+// again, same convention.
 //
 // Proven here, at the data level (the WO34 suite's standard):
 //   - the audit invariants: every WO-4 named building resolves
@@ -70,7 +73,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 14 named polygons dressed after ART-030', dressedNamed.length === 14,
+check('audit: exactly 15 named polygons dressed after ART-031', dressedNamed.length === 15,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Jubilee Rooms: registry, geometry, asset, placement ---
@@ -79,8 +82,8 @@ const src = byId.get(ID);
 check('geometry carries way 295880553', Boolean(src));
 check('way 295880553 is Jubilee Rooms', src && src.name === 'Jubilee Rooms', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to jubilee-rooms', buildingArtKey({ id: ID }) === 'jubilee-rooms');
-check('buildingArtKey stays null for the next unbuilt slice entry (Oppenheimer Building)',
-  buildingArtKey({ id: 299348079 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Bruce Eriksen Place)',
+  buildingArtKey({ id: 295876021 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'jubilee-rooms.png');
 check('asset jubilee-rooms.png exists', existsSync(file));

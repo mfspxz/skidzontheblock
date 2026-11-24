@@ -169,18 +169,36 @@ export function routeById(id) { return ROUTES.find((r) => r.id === id) || null; 
 // The routes above live in this module's own design frame — the
 // block model every dial is tuned to (digger speeds 230–260 px/h,
 // search radii 80–95 px, sweep 420 px/h). The shipped loop's
-// world is a GIS projection 21,494 × 13,804 px (map.js); its
 // placements sat >1,000 px from every route point, so no dealt
 // night in the loop could ever dig or move on a sleeper
 // (Session One F1: 0 digs in 2,400 dealt nights). The seam is a
 // projection at the loop's one simulateNight call site: the
-// placement is scaled UNIFORMLY (route-frame width / world
+// placement is scaled UNIFORMLY (route-frame width / window
 // width) and letterboxed vertically, so distances in the frame
 // stay true — a search radius remains a radius and the dig math
 // is untouched. The sleeper's world record (beginSleep) keeps
 // world coordinates for rendering; only the simulation sees the
 // projected placement. Determinism is preserved: the projection
 // is a pure function of the placement and the world's extents.
+//
+// The window is the DTES slice the route frame was tuned
+// against — NOT the full world. The original seam projected
+// over the whole GIS world, which was the slice itself
+// (21,494 × 13,804 px at 8 px/m). The 32 px/m life-size rescale
+// kept the slice's east/south edges and moved the origin NW
+// (world now 220,589 × 181,675), so the full-world projection
+// shrank the slice ~10× and dropped the DTES cluster into the
+// alley loop's dead interior, 184–249 px from the nearest route
+// against a largest search radius of 95 px — zero digs in 3,600
+// dealt nights, mathematically forced (receipts/
+// SMALL-REMAINDERS-V13.md §3). The slice's extents are read off
+// the world's own dealt network: every avenue starts at the
+// slice's west edge and every cross street at its north edge,
+// and both run to the world's far edges. Placements in the open
+// territory west/north of the slice project outside the route
+// frame — no route passes there; that is the honest geography.
+// A world with no dealt network (module callers) keeps the
+// full-extents projection it always had.
 export const ROUTE_SPACE = {
   width: Math.max(...ROUTES.flatMap((r) => r.waypoints.map((w) => w[0]))),
   height: Math.max(...ROUTES.flatMap((r) => r.waypoints.map((w) => w[1]))),
@@ -188,12 +206,30 @@ export const ROUTE_SPACE = {
 
 export function projectPlacementToRouteSpace(placement, world) {
   if (!placement || !world || !(world.width > 0) || !(world.height > 0)) return placement;
-  const scale = ROUTE_SPACE.width / world.width;
-  const offsetY = (ROUTE_SPACE.height - world.height * scale) / 2;
+  // The projection window: the DTES slice, read off the world's
+  // dealt street network when it offers one (avenues start at
+  // the slice's west edge, cross streets at its north edge);
+  // the full extents otherwise.
+  let winX = 0;
+  let winY = 0;
+  let winW = world.width;
+  let winH = world.height;
+  const avenue = Array.isArray(world.streets) ? world.streets[0] : null;
+  const cross = Array.isArray(world.crossStreets) ? world.crossStreets[0] : null;
+  if (avenue && cross
+    && avenue.x > 0 && avenue.x < world.width
+    && cross.y > 0 && cross.y < world.height) {
+    winX = avenue.x;
+    winY = cross.y;
+    winW = world.width - winX;
+    winH = world.height - winY;
+  }
+  const scale = ROUTE_SPACE.width / winW;
+  const offsetY = (ROUTE_SPACE.height - winH * scale) / 2;
   return {
     ...placement,
-    x: (placement.x || 0) * scale,
-    y: (placement.y || 0) * scale + offsetY,
+    x: ((placement.x || 0) - winX) * scale,
+    y: ((placement.y || 0) - winY) * scale + offsetY,
   };
 }
 

@@ -888,14 +888,15 @@ export function ridePoseFamily(id) {
 // (base angle 0); east/west edges along the cross streets (π/2).
 export function rideParkingAnchors() {
   const anchors = [];
+  const anchorInsetPx = 1.5 * Map.pixelsPerMeter;
   for (const block of Map.blocks) {
     if (block.width < 120 || block.height < 120) continue;
     for (const frac of [0.28, 0.55, 0.82]) {
-      anchors.push({ x: block.x + block.width * frac, y: block.y + 12, baseAngle: 0, along: 'x' });
-      anchors.push({ x: block.x + block.width * frac, y: block.y + block.height - 12, baseAngle: 0, along: 'x' });
+      anchors.push({ x: block.x + block.width * frac, y: block.y + anchorInsetPx, baseAngle: 0, along: 'x' });
+      anchors.push({ x: block.x + block.width * frac, y: block.y + block.height - anchorInsetPx, baseAngle: 0, along: 'x' });
     }
-    anchors.push({ x: block.x + 12, y: block.y + block.height * 0.5, baseAngle: Math.PI / 2, along: 'y' });
-    anchors.push({ x: block.x + block.width - 12, y: block.y + block.height * 0.5, baseAngle: Math.PI / 2, along: 'y' });
+    anchors.push({ x: block.x + anchorInsetPx, y: block.y + block.height * 0.5, baseAngle: Math.PI / 2, along: 'y' });
+    anchors.push({ x: block.x + block.width - anchorInsetPx, y: block.y + block.height * 0.5, baseAngle: Math.PI / 2, along: 'y' });
   }
   return anchors;
 }
@@ -922,13 +923,58 @@ function insideFootprint(x, y) {
 function parkingSpot(x, y) {
   const first = nearestWalkable(x, y);
   if (!insideFootprint(first.x, first.y)) return first;
-  for (let radius = 16; radius <= 128; radius += 16) {
-    for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 4) {
-      const candidate = { x: x + Math.cos(angle) * radius, y: y + Math.sin(angle) * radius };
-      if (walkable(candidate.x, candidate.y) && !insideFootprint(candidate.x, candidate.y)) return candidate;
+
+  // The nearest walkable point can still sit in a footprint
+  // sliver. Search outward from the requested point, rather
+  // than ever falling back to that unchecked point. The first
+  // search radius is the pre-rescale ring cap stated in metres
+  // (16 m); if the surrounding footprint exhausts it, widen to
+  // the same 60 m bound nearestWalkable uses for open ground.
+  const ringCapPx = 16 * Map.pixelsPerMeter;
+  const widenedCapPx = 60 * Map.pixelsPerMeter;
+  const stepPx = 4;
+  const searchRings = (fromRadiusPx, toRadiusPx) => {
+    for (let radius = fromRadiusPx; radius <= toRadiusPx; radius += stepPx) {
+      let best = null;
+      let bestDistanceSq = Infinity;
+      const test = (dx, dy) => {
+        const candidate = { x: x + dx, y: y + dy };
+        if (!walkable(candidate.x, candidate.y) || insideFootprint(candidate.x, candidate.y)) return;
+        const distanceSq = dx * dx + dy * dy;
+        if (distanceSq < bestDistanceSq) {
+          bestDistanceSq = distanceSq;
+          best = candidate;
+        }
+      };
+      for (let dx = -radius; dx <= radius; dx += stepPx) {
+        if (Math.abs(dx) === radius) {
+          for (let dy = -radius; dy <= radius; dy += stepPx) test(dx, dy);
+        } else {
+          test(dx, -radius);
+          test(dx, radius);
+        }
+      }
+      if (best) return best;
+    }
+    return null;
+  };
+  const firstPass = searchRings(stepPx, ringCapPx);
+  if (firstPass) return firstPass;
+  const widened = searchRings(ringCapPx + stepPx, widenedCapPx);
+  if (widened) return widened;
+
+  // Spawn corners are the verified-sidewalk last resort used
+  // by nearestWalkable, but they too must pass the footprint
+  // check before one can be returned here.
+  const corners = [...Map.spawnPoints].sort(
+    (a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y),
+  );
+  for (const corner of corners) {
+    if (walkable(corner.x, corner.y) && !insideFootprint(corner.x, corner.y)) {
+      return { x: corner.x, y: corner.y };
     }
   }
-  return first;
+  throw new Error('parkingSpot: no footprint-free walkable point found');
 }
 
 export function planRideParking(specs = RIDE_SPECS) {

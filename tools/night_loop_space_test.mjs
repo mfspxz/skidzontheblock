@@ -32,9 +32,15 @@ console.log('S6b F1: the route frame and the projection seam');
 ok(ROUTE_SPACE.width === 1000 && ROUTE_SPACE.height === 920,
   'route frame is the routes\' own extent (1000×920)');
 {
-  const world = { kind: 'spot', spotId: 'x', tier: 'squat', zone: 'core', x: 4650, y: 2747, physics: null };
+  // A real loop placement inside the DTES slice (the Hastings &
+  // Main spawn). The original fixture point (4650, 2747) was an
+  // old-frame coordinate; at the 32 px/m frame that ground is
+  // open territory north-west of the slice, off every route.
+  const sx = Map.spawnPoints[1].x;
+  const sy = Map.spawnPoints[1].y;
+  const world = { kind: 'spot', spotId: 'x', tier: 'squat', zone: 'core', x: sx, y: sy, physics: null };
   const p = projectPlacementToRouteSpace(world, Map);
-  ok(world.x === 4650 && world.y === 2747, 'projection does not mutate the world placement');
+  ok(world.x === sx && world.y === sy, 'projection does not mutate the world placement');
   ok(p.tier === 'squat' && p.spotId === 'x' && p.kind === 'spot',
     'projection carries tier/spotId/kind through unchanged');
   ok(p.x >= 0 && p.x <= ROUTE_SPACE.width && p.y >= 0 && p.y <= ROUTE_SPACE.height,

@@ -93,7 +93,19 @@ QUEUED / RUNNING / BLOCKED(missing input named) / DONE(receipt)
   Deps: none on running lanes; lands at a wave boundary.
   The arcade page (cutecity.cc/city/arcade) already iframes
   play.cutecity.cc — this work is game-side.
-  Status: QUEUED.
+  Status: DONE 2026-11-23 (hook worker, never-done-skidz
+  wake) — the game starts on the cabinet: #start-screen
+  shell surface in index.html shows the close-up art AS
+  ITSELF (byte-identical copy in client/assets/machine-001/,
+  sha deabede7…), dismissed by the ACTION gestures exactly
+  once; client/js/start-screen.js + tools/
+  start_screen_test.mjs 24/24, boot OK. Receipt:
+  receipts/WO-START-hook.md. NAMED REMAINDER: the sprite's
+  in-world draw (MACHINE_SPRITE exported, asset in tree)
+  waits on map.js/v1.js — both in another lane's
+  uncommitted wave at build time; integration pass owns
+  the one draw call. Bundle refresh rides the next bundle
+  wave.
 
 ## Backup rule (Zack: "back everything up")
 Every unit lands as a git commit in this repo. Repo mirrors

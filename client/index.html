@@ -45,6 +45,26 @@
     }
     #account-card button.primary { background: #ff2e9a; color: #14101f; font-weight: bold; }
     #account-status { min-height: 18px; color: #46ff7d; }
+    /* WO-START: the Machine 001 start screen — a shell surface
+       like the account panel. The cabinet close-up art is shown
+       AS ITSELF (whole, contain-fit, no filter, no restyle);
+       these rules only frame the page around it. */
+    #start-screen {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; background: #07060b; cursor: pointer;
+      font-family: monospace; color: #e8e4da; text-align: center;
+    }
+    #start-screen[hidden] { display: none; }
+    #start-screen img.start-art {
+      max-width: min(96vw, 560px); max-height: calc(100vh - 120px);
+      width: auto; height: auto; object-fit: contain; display: block;
+    }
+    #start-screen.art-missing img.start-art { display: none; }
+    #start-screen .start-play {
+      font-size: 17px; letter-spacing: 2px; color: #46ff7d; font-weight: bold;
+    }
+    #start-screen .start-note { font-size: 11.5px; color: #9d97ad; letter-spacing: 1px; }
   </style>
 </head>
 <body>
@@ -83,6 +103,12 @@
         <p id="account-status" role="status"></p>
       </div>
     </section>
+    <section id="start-screen" aria-label="Machine 001 — SkidZ on the Block start screen">
+      <img class="start-art" src="assets/machine-001/closeup-play-screen.jpg"
+           alt="Machine 001 arcade cabinet — the SkidZ on the Block play screen under a Vancouver skyline" width="945" height="1659">
+      <div class="start-play">PRESS ACTION — PLAY</div>
+      <div class="start-note">MACHINE 001 · FRONT KNUCKLE OF A DEAD THEORY ARCADE STADIUM DOWNS</div>
+    </section>
     <section id="touch-controls" aria-label="Touch controls">
       <div id="joystick-zone" aria-label="Movement joystick">
         <div id="joystick"><div id="joystick-knob"></div></div>
@@ -96,5 +122,6 @@
     </section>
   </main>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/start-screen.js"></script>
 </body>
 </html>

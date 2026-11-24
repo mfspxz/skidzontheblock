@@ -46,7 +46,11 @@ export const CONFIG = {
 // weather.js reads). No polling anywhere: caches update on fetch
 // events and page-driven refresh only (G2).
 export const SW_CACHE = {
-  version: 2,
+  // Version 3 (v13.1, F-14): v13 shipped without bumping this,
+  // so returning browsers kept cache-first v12 shell files
+  // under the v2 cache name. Bump on every bundle that changes
+  // the shell — that is what this knob is for.
+  version: 3,
   weatherKey: 'last-known-weather',
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',
@@ -74,5 +78,10 @@ export const BUS_EVENTS = {
 // ones step by step.
 export const PLAYER_STATE_SCHEMA = {
   name: 'skidz.player-state',
-  version: 1,
+  // Version 2 (v13.1, F-14): the world went life-size (8 -> 32
+  // px/m) between v12 and v13 and version 1 positions are
+  // old-frame pixels. player.js's migration 1 converts them;
+  // without it a returning player resumed in the empty NW of
+  // the new frame and saw no world at all.
+  version: 2,
 };

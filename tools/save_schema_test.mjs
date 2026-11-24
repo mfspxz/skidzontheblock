@@ -109,7 +109,9 @@ const stateB = {
 
 // ------------------------------------- canonical stability
 check('schema registry is stamped in config.js',
-  PLAYER_STATE_SCHEMA.name === 'skidz.player-state' && PLAYER_STATE_SCHEMA.version === 1);
+  // Version 2 since v13.1 (F-14): v1 positions are pre-life-size
+  // frame pixels; the 1->2 migration in player.js converts them.
+  PLAYER_STATE_SCHEMA.name === 'skidz.player-state' && PLAYER_STATE_SCHEMA.version === 2);
 check('normalization merges split item counts and sorts by id',
   deepEq(normalizeInventory(stateB.inventory), stateA.inventory));
 check('canonical JSON is identical across key insertion order',
@@ -152,7 +154,7 @@ check('canonical form is sorted, closed JSON',
     envelope.saveVersion === SAVE_VERSION && envelope.savedAt === 1700000000000);
   const raw = JSON.parse(storage.raw(PLAYER_STATE_KEY));
   check('the stored payload is versioned under the schema name',
-    raw.data.schema === 'skidz.player-state' && raw.data.schemaVersion === 1);
+    raw.data.schema === 'skidz.player-state' && raw.data.schemaVersion === PLAYER_STATE_SCHEMA.version);
   const loaded = loadPlayerState(storage);
   check('a state restored from the envelope deep-equals the original',
     loaded && deepEq(loaded.state, normalizePlayerState(stateA)));
@@ -179,6 +181,27 @@ check('canonical form is sorted, closed JSON',
     loaded && loaded.migratedFrom === 'legacy-plain'
     && loaded.state.position.x === 42 && loaded.state.position.y === 99
     && loaded.state.facing === 'right' && loaded.state.status.sleep === 77);
+}
+
+// --------------------------------- F-14: the v1 -> v2 frame migration
+{
+  const storage = memStorage();
+  // A v13.0-era save: stamped schemaVersion 1, position in the
+  // pre-life-size frame (mid-Hastings, x 5000 / y 2662 at 8 px/m).
+  saveSlot(storage, PLAYER_STATE_KEY, {
+    schema: 'skidz.player-state', schemaVersion: 1,
+    state: {
+      position: { x: 5000, y: 2662 }, facing: 'down',
+      status: { health: 76, sanity: 88, sleep: 41, battery: 63 },
+      inventory: { cash: 4000, items: [] },
+    },
+  });
+  const loaded = loadPlayerState(storage);
+  check('a v1 save migrates (migratedFrom === 1)', loaded && loaded.migratedFrom === 1);
+  check('the v1 position converts onto the life-size Hastings band',
+    loaded && Math.abs(loaded.state.position.x - 154672) <= 4 && Math.abs(loaded.state.position.y - 137108) <= 4);
+  check('stats and facing survive the frame migration',
+    loaded && loaded.state.status.health === 76 && loaded.state.facing === 'down');
 }
 
 // -------------------------------------------------- refusals

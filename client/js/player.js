@@ -369,9 +369,39 @@ export const Player = {
 export const PLAYER_STATE_KEY = 'skidz.player-state.v1';
 
 // Schema migrations, keyed by the version they migrate FROM
-// (the save.js pattern). Version 1 is the first stamped
-// schema, so there are no steps yet.
-const PLAYER_STATE_MIGRATIONS = {};
+// (the save.js pattern).
+//
+// Migration 1 -> 2 (v13.1, F-14): the life-size world. Version
+// 1 positions are pixels of the pre-v13 frame (8 px/m, spawn
+// at 1206.777, 2718.774 — the jam frame the playtest baseline
+// was measured against). The v13 frame is 32 px/m and its
+// spawn (Map.spawnPoints[0], the same named corner: Hastings
+// at Cambie) sits at the converted anchor; both frames share
+// that corner and orientation, so a v1 position converts by
+// scaling its offset from the old spawn by exactly 4 and
+// re-anchoring on the new one. Cross-check on a second known
+// point: the old Hastings band centre (y 2662) converts to
+// 137107.5; the compiled band centre is 137110.6 (the old
+// figure was itself rounded). Anything that does not convert
+// to a finite in-world position re-seats at spawn — a
+// returning player keeps stats and inventory either way;
+// only the frame-bound field changes.
+const PRE_LIFESIZE_FRAME = { spawnX: 1206.777, spawnY: 2718.774, scale: 4 };
+const PLAYER_STATE_MIGRATIONS = {
+  1: (state) => {
+    const s = isPlainObject(state) ? state : {};
+    const pos = isPlainObject(s.position) ? s.position : {};
+    const anchor = (Map.spawnPoints && Map.spawnPoints[0]) || { x: 0, y: 0 };
+    let x = anchor.x + (finiteOr(pos.x, PRE_LIFESIZE_FRAME.spawnX) - PRE_LIFESIZE_FRAME.spawnX) * PRE_LIFESIZE_FRAME.scale;
+    let y = anchor.y + (finiteOr(pos.y, PRE_LIFESIZE_FRAME.spawnY) - PRE_LIFESIZE_FRAME.spawnY) * PRE_LIFESIZE_FRAME.scale;
+    if (!Number.isFinite(x) || !Number.isFinite(y)
+      || x < 0 || y < 0
+      || (Map.width && x > Map.width) || (Map.height && y > Map.height)) {
+      x = anchor.x; y = anchor.y;
+    }
+    return { ...s, position: { x, y } };
+  },
+};
 
 // canonical(): byte-identical copy of the sync/governor
 // primitive (the established pattern — all copies swap

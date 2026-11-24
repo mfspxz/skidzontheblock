@@ -29,6 +29,10 @@
 // no-duplication checks read as exactly-one-entry, carrying
 // the surveyed bounds, point inside its own entry and
 // outside every other.
+// FOLLOW-ON (receipts/INTEGRATION-PARKS-055.md): vanier-
+// park (order 055) has since merged by the identical step
+// — the register now holds 26, and §C's outside-every-other
+// checks run against it as against every other entry.
 //
 // Run: node tools/parks_gap_test.mjs
 
@@ -83,8 +87,8 @@ const norm = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   check('register audit count is the register as found (11, pre-merge)',
     GAP.register.entriesAudited === 11,
     `patch says ${GAP.register.entriesAudited}`);
-  check('register now holds 25 after the integration merge (11 + fourteen surveyed)',
-    PARKS.length === 25, `register holds ${PARKS.length}`);
+  check('register now holds 26 after the integration merges (11 + fourteen surveyed + vanier-park, order 055)',
+    PARKS.length === 26, `register holds ${PARKS.length}`);
   check('patch carries at least one park', Array.isArray(GAP.parks) && GAP.parks.length >= 1, `${GAP.parks && GAP.parks.length}`);
 }
 

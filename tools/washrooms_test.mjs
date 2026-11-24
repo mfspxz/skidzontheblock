@@ -54,6 +54,15 @@
 //      twelve §B pins the measured state (no washroom) —
 //      a future washroom lane supersedes that list with its
 //      own receipt, as G and H superseded their states.
+//   J. FOLLOW-ON (receipts/INTEGRATION-PARKS-055.md):
+//      vanier-park (order 055, surveyed after the merge set
+//      was fixed) has since been merged into the register
+//      by the identical step. Its washroom record is 050's
+//      combination (City flag "Y", dealt layer zero, the
+//      City's own "Burrard Civic Marina" site inside the
+//      primary ring), so its id joins the §B measured list
+//      below — the list now names thirteen census parks.
+//      The dealt washroom layer is byte-untouched.
 //
 // Run: node tools/washrooms_test.mjs
 
@@ -134,15 +143,16 @@ const distM = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / RAW.frame.pixelsPerMe
   const vs = washroomById('underground-victory-square');
   check('underground washroom at Main & Hastings exists', !!mh && mh.kind === 'underground' && mh.access.type === 'public');
   check('underground washroom at Victory Square exists', !!vs && vs.kind === 'underground' && vs.access.type === 'public');
-  // §B canon, post-integration scope (header item I): the
-  // WO-8 eleven + the two gap parks hold their washrooms;
-  // the twelve surveyed census parks carry the dealt layer
-  // exactly as the surveys measured it — none.
+  // §B canon, post-integration scope (header items I + J):
+  // the WO-8 eleven + the two gap parks hold their
+  // washrooms; the thirteen surveyed census parks carry the
+  // dealt layer exactly as the surveys measured it — none.
   const SURVEYED_WITHOUT_WASHROOM = [
     'cathedral-square', 'devonian-harbour', 'nelson-park',
     'barclay-heritage-square', 'sunset-beach', 'alexandra-park',
     'morton-park', 'david-lam-park', 'george-wainborn-park',
     'emery-barnes-park', 'coopers-park', 'creekside-park',
+    'vanier-park',
   ];
   for (const park of PARKS) {
     if (SURVEYED_WITHOUT_WASHROOM.includes(park.id)) {

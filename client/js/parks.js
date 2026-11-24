@@ -203,6 +203,20 @@ export const PARKS = [
     lonW: -123.1043834, lonE: -123.1021586, latS: 49.2720069, latN: 49.2755749,
     note: 'The park at the east end of False Creek at 1455 Quebec Street, beside Science World — lawns, a playground and the seawall at the head of the creek, in two parcels.',
   },
+  // RFC-004 055 FOLLOW-ON (receipts/INTEGRATION-PARKS-055.md):
+  // Vanier Park, surveyed after the 041–054 merge set was
+  // fixed (commit 5b353e6), merged by the identical step —
+  // ONE entry spanning both rings (the union bbox), the
+  // shape the survey ships. Its washroom record is 050's
+  // combination, so its note carries the same clause and
+  // its id stands on washrooms_test's measured-no-washroom
+  // list; the dealt washroom layer is untouched.
+  {
+    id: 'vanier-park',
+    name: 'Vanier Park',
+    lonW: -123.146225, lonE: -123.1384733, latS: 49.2740135, latN: 49.2788843,
+    note: 'The Kitsilano shore park at 1000 Chestnut Street, beside the Maritime Museum — lawns and seawall at the mouth of False Creek, in two parcels. The two parcels are the outer rings of OSM relation 17511676. Area agrees on the combined figure: the surveyed rings measure 210,903 m² against the City\'s 169,500 m² (ratio 1.24). The primary ring touches the true shore — 12 coastline points fall inside it, spanning two coastline ways — while the second ring stands clear. Washrooms are on record as a disagreement: the City flags "Y" and its own washroom dataset carries a "Burrard Civic Marina" site (match: null) inside the surveyed primary ring, while the dealt layer names the park zero times — carried as measured, not adjudicated (receipts/RFC004-055.md). The name\'s only other bearer is a Mobi bike-share docking station (ref 0077) — a namesake, not the park.',
+  },
 ];
 
 // Blood Alley is the widened square of Trounce Alley, between

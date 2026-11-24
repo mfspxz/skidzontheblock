@@ -15,8 +15,10 @@
 // unchanged: no OTHER registered park is intersected,
 // except 044's recorded stanley-park overlap, recomputed
 // exactly as before. (055 vanier-park, surveyed after the
-// merge set was fixed, is not yet registered; its check
-// runs against the merged register as-is.)
+// merge set was fixed, has since been registered by the
+// follow-on merge, receipts/INTEGRATION-PARKS-055.md; its
+// own entry is excluded from its overlap set by the same
+// rule, and it intersects no other registered park.)
 // The fetches are not re-run (tests do not hit the network);
 // the generators are preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs

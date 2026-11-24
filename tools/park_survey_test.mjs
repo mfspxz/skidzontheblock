@@ -19,14 +19,15 @@
 // build_park_survey_049.mjs (049),
 // build_park_survey_050.mjs (050),
 // build_park_survey_051.mjs (051),
-// build_park_survey_052.mjs (052) and
-// build_park_survey_053.mjs (053).
+// build_park_survey_052.mjs (052),
+// build_park_survey_053.mjs (053) and
+// build_park_survey_054.mjs (054).
 // Orders covered: 041 harbour-green, 042 coal-harbour,
 // 043 cathedral-square, 044 devonian-harbour, 045 nelson-park,
 // 046 barclay-heritage-square, 047 sunset-beach,
 // 048 alexandra-park, 049 morton-park, 050 david-lam-park,
 // 051 george-wainborn-park, 052 emery-barnes-park,
-// 053 coopers-park.
+// 053 coopers-park, 054 creekside-park.
 // The first two close gap-patch bounds (gap point + dealt
 // washroom as containment anchors); 043, 044, 045 and 046 are
 // census parks — no gap patch, no washroom — so their
@@ -147,7 +148,32 @@
 // spanning TWO coastline ways: the boundary touches
 // the true coastline and 10 coastline points fall
 // inside — 1 of way 5455076 and 9 of way 850028420,
-// recomputed from the shore file here.
+// recomputed from the shore file here. 054 shares
+// 044–053's dest-inside shape (the point stands in
+// the PRIMARY parcel, named in its record, as 049
+// named it) and carries the survey's SECOND two-parcel
+// boundary: OSM maps the park as two disjoint
+// leisure=park ways bearing its name (37058199 +
+// 363059124, 16.5 m apart), the second shipping in
+// additionalParcels, the register bounds the union
+// bbox, the area figure the parcels' combined area
+// (24,227 m², ratio 0.96 — agreement) — its
+// twoParcels block recomputes both parcels, their
+// disjointness, the gap and the combined area, as
+// 049's did. Its washrooms agree on every source —
+// flag "N", dealt layer zero, AND no City washroom
+// site, the City's two halves checked against each
+// other per 053's lesson — recomputed in its
+// washroomAgreement block below. And its shoreRelation
+// is the survey's fourth TOUCH and its first spanning
+// FOUR coastline ways, on BOTH parcels: the combined
+// 13 coastline points inside (4 in the primary — 1 of
+// way 236020242, 3 of way 1223181903; 9 in the second
+// — 1 of way 850173145, 8 of way 1182582796) and both
+// boundaries at 0 m recompute in the shoreRelation
+// block (which for a two-parcel entry runs over BOTH
+// parcels) and in the twoParcels block's per-parcel
+// split.
 // Run: node tools/park_survey_test.mjs
 import SURVEY from '../client/data/park-survey.json' with { type: 'json' };
 import GAP from '../client/data/parks-gap.json' with { type: 'json' };
@@ -215,7 +241,7 @@ function segSegDistM(a, b, c, d) {
 
 // ---- the file's own shape ---------------------------------------
 ok(SURVEY.format === 'skidz-park-survey/1', 'format tag is skidz-park-survey/1');
-ok(SURVEY.entries.length === 13, 'exactly thirteen surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048 + 049 + 050 + 051 + 052 + 053)');
+ok(SURVEY.entries.length === 14, 'exactly fourteen surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048 + 049 + 050 + 051 + 052 + 053 + 054)');
 
 // Per-park facts, each traceable to a named source: the gap
 // patch (address, point), the dealt washroom (id, parkId), the
@@ -298,6 +324,26 @@ ok(SURVEY.entries.length === 13, 'exactly thirteen surveyed entries (041 + 042 +
 // with each other; and it carries a shoreRelation
 // TOUCH spanning two coastline ways (10 points
 // inside: 1 of way 5455076, 9 of way 850028420).
+// 054 shares the 'city-dest-inside' shape (the dest
+// point stands in the PRIMARY parcel) and takes its
+// address from the City record alone (1455 Quebec
+// Street — NEITHER way carries addr tags); it
+// carries twoParcels, the survey's second (37058199
+// primary, 36 vertices, 16,025 m²; 363059124 second,
+// 47 vertices, 8,202 m²; disjoint, 16.5 m apart; the
+// area figure the COMBINED 24,227 m², ratio 0.96 —
+// agreement); it carries washroomAgreement: flag
+// "N", dealt layer zero, no City washroom site —
+// the City's halves agreeing with each other, per
+// 053's lesson; and it carries a shoreRelation
+// TOUCH over BOTH parcels (combined 13 points
+// inside spanning four coastline ways; the second
+// parcel's own split — 9 points, ways 850173145 +
+// 1182582796 — rides in twoParcels as
+// secondCoastlinePointsInside / secondCoastlineWayIds,
+// and 049's facts carry the same fields at 0 / [] so
+// the twoParcels block's coastline check is one
+// shape for both two-parcel parks).
 const FACTS = [
   {
     id: 'harbour-green', name: 'Harbour Green Park',
@@ -373,7 +419,7 @@ const FACTS = [
     id: 'morton-park', name: 'Morton Park',
     address: '1800 Morton Ave, Vancouver, BC', addressSource: 'the City record',
     anchors: 'city-dest-inside',
-    twoParcels: { secondOsmId: 363907229, secondVertices: 19, primaryAreaM2: 2754, secondAreaM2: 422, gapM: 14.3 },
+    twoParcels: { secondOsmId: 363907229, secondVertices: 19, primaryAreaM2: 2754, secondAreaM2: 422, gapM: 14.3, secondCoastlinePointsInside: 0, secondCoastlineWayIds: [] },
     shoreClearance: { pointsInside: 0, minDistanceM: 71 },
     washroomId: null, washroomLabel: null,
     osmId: 362291266, wikidata: null, vertices: 29,
@@ -416,6 +462,17 @@ const FACTS = [
     washroomId: null, washroomLabel: null,
     osmId: 37058200, wikidata: null, vertices: 65,
     parkid: 14, cityHectare: 1.71, cityM2: 17100,
+  },
+  {
+    id: 'creekside-park', name: 'Creekside Park',
+    address: '1455 Quebec Street, Vancouver, BC', addressSource: 'the City record',
+    anchors: 'city-dest-inside',
+    twoParcels: { secondOsmId: 363059124, secondVertices: 47, primaryAreaM2: 16025, secondAreaM2: 8202, gapM: 16.5, secondCoastlinePointsInside: 9, secondCoastlineWayIds: [850173145, 1182582796] },
+    washroomAgreement: true,
+    shoreRelation: { pointsInside: 13, wayIds: [236020242, 850173145, 1182582796, 1223181903] },
+    washroomId: null, washroomLabel: null,
+    osmId: 37058199, wikidata: null, vertices: 36,
+    parkid: 15, cityHectare: 2.53, cityM2: 25300,
   },
 ];
 
@@ -592,24 +649,44 @@ for (const f of FACTS) {
     // the SHORE-PULL lane's verbatim OSM coastline), the
     // boundary TOUCHES the coastline and coastline points
     // fall INSIDE the polygon. Both halves recomputed here
-    // from the shipped shore file.
+    // from the shipped shore file. For a two-parcel entry
+    // (054) the record is the COMBINED relation over both
+    // parcels — as 049's clearance record was over both —
+    // so the recomputation runs over both polygons and
+    // the coastline way ids compare sorted (four ways,
+    // two parcels; the per-parcel split recomputes in
+    // the twoParcels block).
+    const shorePolys = f.twoParcels ? [poly, e.additionalParcels[0].polygon] : [poly];
     let insideCount = 0;
     const insideWays = new Set();
-    for (const pl of SHORE.polylines) {
-      for (const p of pl.points) {
-        if (pointInPolygon(p[0], p[1], poly)) { insideCount += 1; insideWays.add(pl.wayId); }
+    for (const sp of shorePolys) {
+      for (const pl of SHORE.polylines) {
+        for (const p of pl.points) {
+          if (pointInPolygon(p[0], p[1], sp)) { insideCount += 1; insideWays.add(pl.wayId); }
+        }
       }
     }
+    const waysJoin = f.twoParcels
+      ? [...insideWays].sort((x, y) => x - y).join(',')
+      : [...insideWays].join(',');
+    const factsWaysJoin = f.twoParcels
+      ? [...f.shoreRelation.wayIds].sort((x, y) => x - y).join(',')
+      : f.shoreRelation.wayIds.join(',');
+    const fileWaysJoin = f.twoParcels
+      ? [...e.checks.shoreRelation.coastlineWayIdsInside].sort((x, y) => x - y).join(',')
+      : e.checks.shoreRelation.coastlineWayIdsInside.join(',');
     ok(insideCount === f.shoreRelation.pointsInside &&
-       [...insideWays].join(',') === f.shoreRelation.wayIds.join(',') &&
+       waysJoin === factsWaysJoin &&
        e.checks.shoreRelation.coastlinePointsInsidePolygon === insideCount &&
-       e.checks.shoreRelation.coastlineWayIdsInside.join(',') === [...insideWays].join(','),
-      `${f.id}: ${insideCount} coastline points fall inside the polygon (recomputed), all of way ${[...insideWays].join(',')} — the English Bay shore`);
+       fileWaysJoin === waysJoin,
+      `${f.id}: ${insideCount} coastline points fall inside ${f.twoParcels ? 'the two parcels combined' : 'the polygon'} (recomputed), of way ${[...insideWays].join(',')} — the true coastline on record`);
     let minDistM = Infinity;
-    for (let i = 0; i < poly.length - 1; i++) {
-      for (const pl of SHORE.polylines) {
-        for (let j = 0; j < pl.points.length - 1; j++) {
-          minDistM = Math.min(minDistM, segSegDistM(poly[i], poly[i + 1], pl.points[j], pl.points[j + 1]));
+    for (const sp of shorePolys) {
+      for (let i = 0; i < sp.length - 1; i++) {
+        for (const pl of SHORE.polylines) {
+          for (let j = 0; j < pl.points.length - 1; j++) {
+            minDistM = Math.min(minDistM, segSegDistM(sp[i], sp[i + 1], pl.points[j], pl.points[j + 1]));
+          }
         }
       }
     }
@@ -743,13 +820,37 @@ for (const f of FACTS) {
     ok(!pointInPolygon(dest.lon, dest.lat, p2),
       `${f.id}: the City dest point does NOT fall in the second parcel — it stands in the primary, as recorded`);
     let inside2 = 0;
+    const ways2 = new Set();
     for (const pl of SHORE.polylines) {
       for (const p of pl.points) {
-        if (pointInPolygon(p[0], p[1], p2)) inside2 += 1;
+        if (pointInPolygon(p[0], p[1], p2)) { inside2 += 1; ways2.add(pl.wayId); }
       }
     }
-    ok(inside2 === 0,
-      `${f.id}: no coastline point falls inside the second parcel either (recomputed — the recorded clearance is over both boundaries)`);
+    ok(inside2 === f.twoParcels.secondCoastlinePointsInside &&
+       [...ways2].sort((x, y) => x - y).join(',') === [...f.twoParcels.secondCoastlineWayIds].sort((x, y) => x - y).join(','),
+      `${f.id}: coastline points inside the second parcel recompute (${inside2} of way ${[...ways2].join(',') || 'none'} — the per-parcel shore split on record in checks.twoParcels; 049's second parcel holds none, 054's holds 9)`);
+  }
+  if (f.washroomAgreement) {
+    // 054's washroom record: agreement on every source,
+    // with 053's lesson applied — the City's two halves
+    // checked against EACH OTHER, not only against the
+    // dealt layer. The City parks flag is "N"; the
+    // City's own washroom dataset (city-records.json)
+    // carries NO site for this park (its halves agree);
+    // the dealt layer names the park zero times and no
+    // dealt anchor falls inside any parcel. (048/049/
+    // 051/052's agreement is asserted inside their
+    // shore blocks; a two-parcel touch entry takes its
+    // own block.) All halves recomputed here.
+    const parcels = f.twoParcels ? [poly, e.additionalParcels[0].polygon] : [poly];
+    ok(e.provenance.cityRecord.washrooms === 'N' && !('washroomFlag' in e.checks),
+      `${f.id}: City washrooms flag "N" carried verbatim and no washroomFlag record is carried — agreement is the record, as at 048/049`);
+    ok(!DEALT.washrooms.some((w) => w.parkId === f.id) &&
+       !DEALT.washrooms.some((w) => w.anchor && parcels.some((sp) => pointInPolygon(w.anchor.lon, w.anchor.lat, sp))),
+      `${f.id}: dealt washroom layer names this park ZERO times and no dealt anchor falls inside any parcel (recomputed)`);
+    const sites = CITYREC.washrooms.records.filter((r) => r.parkName === f.name);
+    ok(sites.length === 0,
+      `${f.id}: no City washroom site names this park in city-records.json — the City's two halves agree with each other and with the dealt layer (053's check, run and passed)`);
   }
 
   // ---- area cross-check (City hectare vs polygon) -----------------
@@ -849,16 +950,16 @@ ok(chEntry.provenance.cityRecord.streetnumber === '480' &&
   'coal-harbour: City address (480 Broughton St) carried verbatim beside the gap patch\'s 323 Jervis St — divergence recorded, not smoothed');
 
 // ---- the module surface ---------------------------------------------
-ok(surveyedParks().length === 13 && surveySummary().count === 13 &&
-   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park,morton-park,david-lam-park,george-wainborn-park,emery-barnes-park,coopers-park',
-  'module lists the survey (all thirteen orders, data order)');
+ok(surveyedParks().length === 14 && surveySummary().count === 14 &&
+   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park,morton-park,david-lam-park,george-wainborn-park,emery-barnes-park,coopers-park,creekside-park',
+  'module lists the survey (all fourteen orders, data order)');
 for (const f of FACTS) {
   const e = entriesById.get(f.id);
   ok(surveyedPark(f.id) === e, `surveyedPark('${f.id}') returns the entry by identity`);
   ok(JSON.stringify(registerEntry(f.id)) === JSON.stringify(e.registerEntry), `registerEntry('${f.id}') matches the data file`);
   ok(parkPolygon(f.id) === e.polygon, `parkPolygon('${f.id}') returns the polygon by identity`);
 }
-ok(surveyedPark('creekside-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
-  'unsurveyed ids read null, never a forked guess (creekside-park is order 054, not this file)');
+ok(surveyedPark('vanier-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
+  'unsurveyed ids read null, never a forked guess (vanier-park is order 055, not this file)');
 
 console.log(`\npark_survey_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

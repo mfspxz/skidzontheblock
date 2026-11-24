@@ -1,7 +1,7 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
 // illustrations), orders 041 + 042 + 043 + 044 + 045 + 046 +
-// 047 + 048 + 049 + 050 + 051 + 052 + 053: SURVEYED BOUNDS for
-// the park register's gaps.
+// 047 + 048 + 049 + 050 + 051 + 052 + 053 + 054: SURVEYED
+// BOUNDS for the park register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
 // export PARKS) carries real property-line bounds for its 11
@@ -266,6 +266,40 @@
 //       the parcel that runs beneath the Cambie
 //       Bridge. All recorded in the data file as
 //       measured, not adjudicated.
+//   054 Creekside Park — OpenStreetMap ways 37058199
+//       (leisure=park, name:en/name:ko) and 363059124
+//       (leisure=park, name:en/name:ko), cross-checked
+//       against the City parks dataset (parkid 15: 1455
+//       Quebec Street, 2.53 ha). Twelfth of the thirteen
+//       census parks; no gap patch and no washroom; its
+//       entry address is the City record's alone
+//       (NEITHER way carries addr tags, as 044/045/047/
+//       049/051/052's did not). The survey's SECOND
+//       TWO-PARCEL boundary (049's Morton Park was the
+//       first): the primary parcel (36 vertices,
+//       16,025 m², the City googlemapdest standing
+//       inside it, 40.5 m from its boundary) and a
+//       second parcel south of it (47 vertices,
+//       8,202 m²), disjoint, 16.5 m apart; the register
+//       bounds are the parcels' union bbox. Its area
+//       sources AGREE on the COMBINED figure
+//       (24,227 m² vs 25,300 m², ratio 0.96 — neither
+//       parcel alone is the park's area). Its washroom
+//       sources agree on EVERY source, the City's two
+//       halves checked against each other per 053's
+//       lesson: flag "N", no City washroom site, dealt
+//       layer empty — no disagreement to carry. And
+//       its shore relation is a TOUCH on BOTH parcels,
+//       the survey's fourth: the boundaries touch the
+//       true coastline at the head of False Creek and
+//       13 coastline points fall inside the two
+//       parcels combined, spanning FOUR coastline
+//       ways (the primary holds 4 — 1 of way 236020242,
+//       3 of way 1223181903; the second holds 9 — 1 of
+//       way 850173145, 8 of way 1182582796) — the
+//       first touch spanning four ways, and the first
+//       on a two-parcel park. All recorded in the data
+//       file as measured, not adjudicated.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
@@ -275,8 +309,9 @@
 // build_park_survey_048.mjs, build_park_survey_049.mjs,
 // build_park_survey_050.mjs,
 // build_park_survey_051.mjs,
-// build_park_survey_052.mjs and
-// build_park_survey_053.mjs).
+// build_park_survey_052.mjs,
+// build_park_survey_053.mjs and
+// build_park_survey_054.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -358,6 +393,21 @@
 // two coastline ways: boundary touching the true
 // coastline, 10 coastline points inside (1 of way
 // 5455076, 9 of way 850028420 — checks.shoreRelation).
+// Creekside Park's areas agree on the combined figure
+// of its two parcels (24,227 m² vs 25,300 m², ratio
+// 0.96 — neither parcel alone is the park's area); its
+// washrooms flag "N" agrees with its empty dealt layer
+// on every source, the City's own washroom dataset
+// carrying no site either (the City's halves agree with
+// each other, checked per 053's lesson); and its shore
+// relation is the survey's fourth touch, its first
+// spanning four coastline ways and its first on both
+// parcels of a two-parcel park: boundaries touching
+// the true coastline, 13 coastline points inside the
+// two parcels combined (4 in the primary — 1 of way
+// 236020242, 3 of way 1223181903; 9 in the second — 1
+// of way 850173145, 8 of way 1182582796 —
+// checks.shoreRelation, split in checks.twoParcels).
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
@@ -365,7 +415,7 @@
 // RFC004-044.md + RFC004-045.md + RFC004-046.md +
 // RFC004-047.md + RFC004-048.md + RFC004-049.md +
 // RFC004-050.md + RFC004-051.md + RFC004-052.md +
-// RFC004-053.md,
+// RFC004-053.md + RFC004-054.md,
 // "Owed to integration").
 // Nothing here edits
 // parks.js, and unknown ids read null, never a forked guess.
@@ -392,9 +442,10 @@ export function registerEntry(id) {
 }
 
 /// The surveyed boundary polygon ([lon, lat] pairs, closed —
-/// first pair repeats last), or null. For morton-park (049)
-/// this is the PRIMARY parcel; its second parcel ships in
-/// the entry's additionalParcels[0].polygon.
+/// first pair repeats last), or null. For the two-parcel
+/// parks (morton-park 049, creekside-park 054) this is the
+/// PRIMARY parcel; the second parcel ships in the entry's
+/// additionalParcels[0].polygon.
 export function parkPolygon(id) {
   return BY_ID.get(id)?.polygon ?? null;
 }

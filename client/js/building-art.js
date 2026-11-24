@@ -36,6 +36,13 @@ export const BUILDING_ART = new Map([
   // Save-On-Meats, 43 W Hastings: the unnamed lot its point
   // stands in.
   [620738803, 'save-on-meats'],
+  // RFC-004 orders 021-040 (bespoke architectural art beyond
+  // WO-4's named eight): The Salvation Army — Harbour Light,
+  // 119 E Cordova. The nearest named building to Main &
+  // Hastings without art (its centre stands 8 m from the
+  // corner) and the first unbuilt entry of the §6 vertical
+  // slice. Receipts/RFC004-ART-021.md carries the full audit.
+  [299339678, 'harbour-light'],
 ]);
 
 export function buildingArtKey(building) {

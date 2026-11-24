@@ -8,6 +8,10 @@
 // sidewalk. The raster-level draw-order proof (behind -> under
 // -> in front) lives in the playtest harness run recorded in
 // receipts/WO34-ART.md — this suite is the deterministic half.
+// History: RFC004-ART-021 (2026-11-24) registered an eighth
+// footprint (Harbour Light, way 299339678) under RFC-004 orders
+// 021–040; the exact-count and name expectations below were
+// superseded in place to match, per this file's convention.
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,6 +55,7 @@ const EXPECTED_NAMES = new Map([
   [295882770, 'RIckshaw Theatre'],
   [297638010, 'Astoria Hotel'],
   [297417369, 'Belmont Building'],
+  [299339678, 'The Salvation Army - Harbour Light'],
 ]);
 for (const [id, key] of BUILDING_ART) {
   const src = byId.get(id);
@@ -70,7 +75,7 @@ for (const [id, key] of BUILDING_ART) {
       size ? `${size.width}x${size.height} vs rect ${Math.round(rect.width)}x${Math.round(rect.height)}` : 'unreadable png');
   }
 }
-check('registry dresses exactly 7 footprints', BUILDING_ART.size === 7, `${BUILDING_ART.size}`);
+check('registry dresses exactly 8 footprints', BUILDING_ART.size === 8, `${BUILDING_ART.size}`);
 
 // --- WO-4 cards: files + clear ground ---
 const allBounds = DTES_BUILDINGS.map(b => boundsOf(b.points));

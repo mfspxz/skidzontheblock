@@ -61,8 +61,9 @@ export async function buildScorecards({ build, summaries, targets }) {
 
   card('effects/powerups', { reached: false, evidence: 'No persona consumed an effect item through input in the baseline run-set (effects.active never observed non-empty in a summary).' });
 
-  const ride = metrics('S7-the-courts').ride;
-  card('vehicles/transit', { reached: !!(ride || metrics('S6-death-and-after').deathCause), worked: ride ? !!ride.wasMoving : null, evidence: `S7 bus ride: ${JSON.stringify(ride || null)}; S6 traffic death cause=${metrics('S6-death-and-after').deathCause}` });
+  const rideEnd = metrics('S7-the-courts').rideEnd;
+  const boarded = !!(rideEnd && rideEnd.ride);
+  card('vehicles/transit', { reached: stepAny('S7-the-courts', /transit-board/) || !!metrics('S6-death-and-after').deathCause, worked: boarded, evidence: `S7 funded wait at Cambie stop: rideEnd=${JSON.stringify(rideEnd || null)} stopSnapPx=${metrics('S7-the-courts').stopSnapPx} purseAfterJob=${metrics('S7-the-courts').purseAfterJob}; S6 traffic death cause=${metrics('S6-death-and-after').deathCause}` });
 
   card('witnesses', { reached: false, evidence: 'No landed/travelling witness report observed in any baseline summary (witness system never fired visibly during embodied play).' });
   card('stealth', { reached: false, evidence: 'Exposure band is computed (tap reads it) but no session produced a stealth-relevant event (witness reaction / hidden-at-night evidence).' });

@@ -124,7 +124,11 @@ export async function eatSomewhere(pilot, { places = [], timeoutMs = 240000 } = 
   // bar, but the log still testifies.
   const rose = async (from) => { const s = await pilot.snap(); return (s && ((from != null && s.hunger > from + 2) || (s.effectsLog ?? 0) > log0)) ? s : null; };
   if ((s0?.cash ?? 0) >= 3) {
-    const sp = { x: 1206.777 + 100, y: 2718.774 - 28 };
+    // Mira's dealt spot: v1.js places her at spawn + (100, -28)
+    // raw px from spawnPoints[0] — derived from the live map,
+    // not the retired 8 px/m frame constants.
+    const base = WORLD.spawnPoints[0] || { x: 0, y: 0 };
+    const sp = { x: base.x + 100, y: base.y - 28 };
     await pilot.goto(sp.x, sp.y, { timeoutMs: 120000, arriveRadius: 22, sprint: true, label: 'eat:mira' });
     await pilot.action('buy-soup-at-mira');
     await pilot.goto(sp.x - 130, sp.y + 70, { timeoutMs: 60000, arriveRadius: 24, sprint: true, label: 'eat:step-away' });

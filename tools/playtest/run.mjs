@@ -65,7 +65,7 @@ if (!args['only-scorecards']) {
       }
       let result;
       try {
-        result = await def.run(session, { soakMinutes: Number(args['soak-minutes'] || 15), exploreMinutes: Number(args['explore-minutes'] || 12) });
+        result = await def.run(session, { soakMinutes: Number(args['soak-minutes'] || 15), exploreMinutes: Number(args['explore-minutes'] || 12), nightWindowMinutes: Number(args['night-window-minutes'] || 25) });
       } catch (e) {
         result = { verdict: 'FAIL', steps: [{ name: 'session-body', ok: false, detail: 'threw: ' + e.message }], metrics: {} };
       }

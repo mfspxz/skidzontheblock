@@ -12,6 +12,7 @@ export const WORLD = {
   spawnPoints: Map.spawnPoints,
   busStops: Map.busStops,
   places: Map.places,
+  streets: Map.streets || [],
   width: Map.width, height: Map.height,
 };
 export const nodePos = (nodeId) => {

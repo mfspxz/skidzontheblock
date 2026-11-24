@@ -176,6 +176,11 @@ export class Session {
     await page.goto(server.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForFunction(() => !!window.__eastVanGame, null, { timeout: 45000 });
     s.bootWallMs = Date.now() - t0;
+    // v13: the Machine 001 start screen stands in front of a
+    // fresh boot. Record whether it showed; sessions dismiss
+    // it with a real key (see dismissStartScreen) — the tap
+    // never touches it.
+    s.startScreenSeen = await page.evaluate(() => { const el = document.getElementById('start-screen'); return !!el && !el.hidden; }).catch(() => false);
     if (offlineAfterBoot) await s.context.setOffline(true);
     // Frame-time recorder (read-only): rAF deltas for the REAL perf lane.
     await page.evaluate(() => {
@@ -186,6 +191,19 @@ export class Session {
     });
     s.tapTimer = setInterval(() => { s.tapOnce().catch(() => {}); }, 250);
     return s;
+  }
+
+  // Dismiss the v13 start screen the way a player does: one
+  // Enter press. Returns true if the screen was showing and is
+  // now hidden. Later gestures are the game's own no-ops.
+  async dismissStartScreen() {
+    const el = await this.page.evaluate(() => { const e = document.getElementById('start-screen'); return e ? { hidden: e.hidden } : null; }).catch(() => null);
+    if (!el || el.hidden) return false;
+    await this.input('key', 'dismiss-start-screen');
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(500);
+    const after = await this.page.evaluate(() => { const e = document.getElementById('start-screen'); return e ? e.hidden : true; }).catch(() => true);
+    return !!after;
   }
 
   now() { return Math.round((Date.now() - this.t0real || 0)); }

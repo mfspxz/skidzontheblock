@@ -4,14 +4,20 @@
 // reason — never silently skipped, never walked around.
 import { PERSONAS, makePilot, runJob, talkTo, eatSomewhere, sleepAtSpot, WORLD, nodePos } from './personas.mjs';
 
-function ctx(session, personaName) {
+function ctx(session, personaName, opts = {}) {
   const pilot = makePilot(session, personaName);
   const steps = [];
   const metrics = {};
   const t0 = Date.now();
+  // v13: a fresh boot stands behind the Machine 001 start
+  // screen. Every session except the one that tests the
+  // screen itself dismisses it with a real Enter press
+  // before its first step — what a player does.
+  const ready = opts.keepStartScreen ? Promise.resolve(false) : session.dismissStartScreen().catch(() => false);
   return {
-    pilot, steps, metrics,
+    pilot, steps, metrics, ready,
     async step(name, fn) {
+      await ready;
       const s0 = Date.now();
       try {
         const r = await fn();
@@ -42,7 +48,8 @@ export const SESSIONS = [
       await session.shot('spawn-dawn');
       await session.shot('hud-purse');
       c.metrics.bootState = boot?.state; c.metrics.bootHour = boot?.hour;
-      c.metrics.characterCreationSeen = false; // boot goes straight to play; no creation surface appeared
+      c.metrics.startScreenSeen = !!session.startScreenSeen; // v13: Machine 001 screen stands at boot (dismissed by ctx)
+      c.metrics.characterCreationSeen = false; // no creation surface appeared (the start screen is a title, not creation)
       await c.step('first-movement', async () => {
         const a = await p.pos(); await p.hold(['KeyD'], 1500); const b = await p.pos();
         const moved = Math.hypot(b.x - a.x, b.y - a.y);
@@ -172,8 +179,9 @@ export const SESSIONS = [
   },
   {
     id: 'S5-the-night', title: 'THE NIGHT (watch to 03:00, then sleep)', persona: 'survivor', clock: 'SIM', seeds: 1,
-    async run(session) {
+    async run(session, opts = {}) {
       const c = ctx(session, 'survivor'); const p = c.pilot;
+      const nightWindowMs = (opts.nightWindowMinutes || 25) * 60000;
       const t0 = Date.now();
       let shot21 = false, shot03 = false, maxHour = 0;
       c.metrics.hourTrail = [];
@@ -184,7 +192,7 @@ export const SESSIONS = [
         return { ok: r.ok, reason: r.reason, detail: r.via || '' };
       });
       await c.step('reach-nightfall-awake', async () => {
-        while (Date.now() - t0 < 1500000) {
+        while (Date.now() - t0 < nightWindowMs) {
           const s = await p.snap();
           if (!s) break;
           maxHour = Math.max(maxHour, s.hour + (s.day > 1 ? 24 : 0));
@@ -215,8 +223,12 @@ export const SESSIONS = [
       const c = ctx(session, 'survivor'); const p = c.pilot;
       await c.step('die-by-traffic (stand in the Hastings roadway)', async () => {
         const stop = WORLD.busStops[0];
-        // Hastings road band centre (Map.streets: y 2622..2702, centre 2662).
-        await p.goto(stop.x, 2662, { timeoutMs: 120000, arriveRadius: 18, sprint: true, label: 'roadway' });
+        // Hastings road band centre from the live street data
+        // (v13 frame: band y 136950..137270, centre ~137110).
+        const hast = WORLD.streets.find(s => /hastings/i.test(s.name || ''));
+        const roadY = hast ? (hast.centerY ?? (hast.y + hast.height / 2)) : stop.y;
+        c.metrics.roadY = Math.round(roadY);
+        await p.goto(stop.x, roadY, { timeoutMs: 180000, arriveRadius: 18, sprint: true, label: 'roadway' });
         let minHealth = 100;
         const w = await p.waitFor(s => { if (typeof s.health === 'number') minHealth = Math.min(minHealth, s.health); return s.state === 'dead'; }, { timeoutMs: 720000, pollMs: 600, label: 'traffic-death' });
         const s = await p.snap();
@@ -378,14 +390,189 @@ export const SESSIONS = [
     },
   },
   {
+    id: 'S11-v13-systems', title: 'V13 NEW SYSTEMS (start screen, labels, slope, density ebb/flow, 03:00)', persona: 'hustler', clock: 'SIM', seeds: 1, gating: false,
+    async run(session) {
+      const c = ctx(session, 'hustler', { keepStartScreen: true }); const p = c.pilot;
+      const page = session.page;
+      // Zone classification mirroring dist/js/systems/density.js
+      // (DENSITY_ZONES precedence + the Hastings corridor band;
+      // projection from DTES_DATA.meta: origin 49.320/-123.170,
+      // 32 px/m). Kept local so a data-module import failure
+      // can never take the whole battery down.
+      const PPM = 32, OLAT = 49.320, OLON = -123.170, MPD = 111320, LONS = MPD * Math.cos(OLAT * Math.PI / 180);
+      const px = lon => (lon - OLON) * LONS * PPM;
+      const py = lat => (OLAT - lat) * MPD * PPM;
+      const ZONES = [
+        { id: 'main-hastings-crossroads', lat: 49.28151, lon: -123.09998, rM: 110 },
+        { id: 'oppenheimer', lat: 49.282765, lon: -123.09495, rM: 80 },
+        { id: 'chinatown', lat: 49.28030, lon: -123.10050, rM: 280 },
+        { id: 'gastown', lat: 49.28470, lon: -123.10600, rM: 300 },
+        { id: 'dtes-core', lat: 49.28240, lon: -123.09680, rM: 330 },
+      ];
+      const zoneAt = (x, y) => {
+        for (const z of ZONES) if (Math.hypot(x - px(z.lon), y - py(z.lat)) <= z.rM * PPM) return z.id;
+        const lat = OLAT - y / (MPD * PPM), lon = OLON + x / (LONS * PPM);
+        if (Math.abs(lat - 49.28151) <= 0.0006 && lon >= -123.10984 && lon <= -123.07850) return 'hastings-corridor';
+        return null;
+      };
+      const census = (snap) => {
+        const counts = {};
+        for (const b of snap?.bodies || []) { const z = zoneAt(b.x, b.y); if (z) counts[z] = (counts[z] || 0) + 1; }
+        return counts;
+      };
+      const DTES = { x: px(-123.09998), y: py(49.28151) };   // Main & Hastings crossroads centre
+      const GASTOWN = { x: px(-123.10600), y: py(49.28470) };
+      // Cross-town travel at the life-size frame: one goto
+      // gives up after 15 stuck-recoveries against a building
+      // wall (observed at x~142.5k on Hastings). The baseline's
+      // own pattern (runJob) is to re-plan and re-issue — do
+      // the same, and keep the stuck count as friction
+      // evidence instead of hiding it.
+      const travel = async (x, y, { budgetMs = 600000, arriveRadius = 300, label = 'travel' } = {}) => {
+        const t0 = Date.now();
+        let stucks = 0, attempts = 0;
+        while (Date.now() - t0 < budgetMs) {
+          attempts++;
+          const go = await p.goto(x, y, { timeoutMs: 180000, arriveRadius, sprint: true, label });
+          stucks += go.stucks || 0;
+          if (go.arrived) { c.metrics['travel_' + label] = { attempts, stucks, ms: Date.now() - t0 }; return { arrived: true, stucks, attempts }; }
+          if (go.reason === 'died') { c.metrics['travel_' + label] = { attempts, stucks, died: true }; return { arrived: false, reason: 'died', stucks, attempts }; }
+          const s = await p.snap();
+          if (s && Math.hypot(x - s.x, y - s.y) <= arriveRadius) { c.metrics['travel_' + label] = { attempts, stucks, ms: Date.now() - t0 }; return { arrived: true, stucks, attempts }; }
+        }
+        c.metrics['travel_' + label] = { attempts, stucks, ms: Date.now() - t0, budgetExhausted: true };
+        return { arrived: false, reason: 'budget-exhausted', stucks, attempts };
+      };
+      const waitHour = async (pred, capMs, label) => {
+        const t0 = Date.now();
+        while (Date.now() - t0 < capMs) {
+          const s = await p.snap();
+          if (s && pred(s)) return { ok: true, snap: s };
+          if (s && s.state === 'dead') return { ok: false, snap: s, reason: 'died waiting for ' + label };
+          // Survivor discipline: the v13 hunger clock empties
+          // in ~7 game-hours and then health drains — a body
+          // that waits hungry starves before 03:00 (proven by
+          // S1 seed 2's 'starved' death). Refuel at the nearest
+          // food place whenever hunger runs low.
+          if (s && typeof s.hunger === 'number' && s.hunger < 30) {
+            await eatSomewhere(p, { places: foodPlacesNear(s.x, s.y, 4), timeoutMs: 240000 });
+          }
+          await p.hold(['KeyA'], 250); await p.hold(['KeyD'], 250);
+          await page.waitForTimeout(1200);
+        }
+        const s = await p.snap();
+        return { ok: false, snap: s, reason: `cap hit waiting for ${label}; at day ${s?.day} ${s?.hour?.toFixed?.(1)}` };
+      };
+
+      await c.step('start-screen shows once, dismisses exactly once', async () => {
+        const seen = !!session.startScreenSeen;
+        await session.shot('start-screen');
+        const dismissed = await session.dismissStartScreen();
+        const hiddenAfter = await page.evaluate(() => document.getElementById('start-screen')?.hidden);
+        // Second and third gestures must be no-ops: screen stays
+        // hidden, no error, game still in play.
+        await p.key('Enter', 'second-gesture');
+        await p.interact('third-gesture');
+        const stillHidden = await page.evaluate(() => document.getElementById('start-screen')?.hidden);
+        await p.key('Escape', 'pause'); await page.waitForTimeout(500);
+        await p.key('Escape', 'resume'); await page.waitForTimeout(500);
+        const afterPause = await page.evaluate(() => document.getElementById('start-screen')?.hidden);
+        const s = await p.snap();
+        c.metrics.startScreen = { seen, dismissed, hiddenAfter, stillHidden, afterPause, state: s?.state };
+        return { ok: seen && dismissed && hiddenAfter === true && stillHidden === true && afterPause === true && s?.state === 'play', detail: JSON.stringify(c.metrics.startScreen) };
+      });
+      await c.step('density census — midday DTES (Main & Hastings)', async () => {
+        const w = await waitHour(s => s.hour >= 11.5, 1800000, 'midday');
+        if (!w.ok) return { ok: false, reason: w.reason };
+        const go = await travel(DTES.x, DTES.y, { budgetMs: 720000, arriveRadius: 300, label: 'census-dtes-midday' });
+        await page.waitForTimeout(2500);
+        const s = await p.snap();
+        c.metrics.censusMiddayDTES = census(s); c.metrics.censusMiddayDTESHour = s?.hour;
+        return { ok: go.arrived, detail: `hour=${s?.hour?.toFixed?.(1)} counts=${JSON.stringify(c.metrics.censusMiddayDTES)} totalBodies=${(s?.bodies || []).length}` };
+      });
+      await c.step('density census — midday Gastown', async () => {
+        const go = await travel(GASTOWN.x, GASTOWN.y, { budgetMs: 720000, arriveRadius: 300, label: 'census-gastown-midday' });
+        await page.waitForTimeout(2500);
+        const s = await p.snap();
+        c.metrics.censusMiddayGastown = census(s); c.metrics.censusMiddayGastownHour = s?.hour;
+        return { ok: go.arrived, detail: `hour=${s?.hour?.toFixed?.(1)} counts=${JSON.stringify(c.metrics.censusMiddayGastown)} totalBodies=${(s?.bodies || []).length}` };
+      });
+      await c.step('labels — present at their ground, no floating field', async () => {
+        const park = WORLD.spawnPoints[4]; // Pigeon Park
+        const go = await travel(park.x, park.y, { budgetMs: 720000, arriveRadius: 60, label: 'labels-park' });
+        await page.waitForTimeout(1200);
+        await session.shot('labels-at-park');
+        // ~100 m west: the park (and its name) leave the 30 m
+        // view entirely — the v12 complaint was names floating
+        // over ground the player is nowhere near.
+        await travel(park.x - 3200, park.y, { budgetMs: 480000, arriveRadius: 80, label: 'labels-far' });
+        await page.waitForTimeout(1200);
+        await session.shot('labels-far-view');
+        const s = await p.snap();
+        c.metrics.labelCheck = { atPark: go.arrived, farPos: s ? { x: Math.round(s.x), y: Math.round(s.y) } : null, viewWorldM: '30x17 (960x540 @32px/m)', gateM: 'full <=37.5m, gone >=67.5m from view centre (LABEL_DIALS)' };
+        return { ok: go.arrived, detail: 'shots: labels-at-park (name on its ground), labels-far-view (~100 m off, no park name in frame)' };
+      });
+      await c.step('slope physics — the bluff (uphill slower than downhill)', async () => {
+        // Steepest sampled grid ground near the DTES (grade
+        // ~0.31-0.37, gradient dir ~(-0.8,-0.55): uphill = A+W,
+        // downhill = D+S), from client/data/elevation.json.
+        const candidates = [{ x: 140250, y: 146250 }, { x: 140000, y: 145000 }, { x: 140500, y: 147000 }];
+        let anchor = null;
+        for (const cand of candidates) {
+          const go = await travel(cand.x, cand.y, { budgetMs: 600000, arriveRadius: 120, label: 'bluff' });
+          if (go.arrived) { anchor = cand; break; }
+        }
+        if (!anchor) return { ok: false, reason: 'no bluff candidate reachable on foot' };
+        const measure = async (keys) => {
+          const a = await p.pos();
+          await p.hold(keys, 4000);
+          const b = await p.pos();
+          // displacement projected on the gradient axis (-0.81,-0.59)
+          return Math.round((b.x - a.x) * -0.81 + (b.y - a.y) * -0.59);
+        };
+        const up = await measure(['KeyA', 'KeyW']);       // +projection = uphill metres-px
+        await travel(anchor.x, anchor.y, { budgetMs: 300000, arriveRadius: 60, label: 'bluff-reset' });
+        const downRaw = await measure(['KeyD', 'KeyS']);  // projection negative = downhill
+        const down = -downRaw;
+        c.metrics.slope = { anchor, uphillPxIn4s: up, downhillPxIn4s: down };
+        return { ok: down > up * 1.15 && down > 100, detail: `uphill ${up}px/4s vs downhill ${down}px/4s along the gradient (SLOPE_PHYSICS gain 2.2, clamp [0.5,1.35])` };
+      });
+      await c.step('density census — 03:00 DTES + Gastown, darkness capture', async () => {
+        const s0 = await p.snap();
+        if ((s0?.hunger ?? 100) < 80) await eatSomewhere(p, { places: foodPlacesNear(s0.x, s0.y, 4), timeoutMs: 240000 });
+        const w = await waitHour(s => s.day >= 2 && s.hour >= 3, 4500000, '03:00');
+        const sAt = await p.snap();
+        await session.shot('night-0300');
+        c.metrics.shot0300Hour = sAt ? { day: sAt.day, hour: sAt.hour } : null;
+        if (!w.ok) return { ok: false, reason: w.reason, detail: 'night-0300 shot taken at whatever hour the cap ended' };
+        const go = await travel(DTES.x, DTES.y, { budgetMs: 720000, arriveRadius: 300, label: 'census-dtes-0300' });
+        await page.waitForTimeout(2500);
+        const s = await p.snap();
+        c.metrics.census0300DTES = census(s); c.metrics.census0300DTESHour = s?.hour;
+        let gastown = null;
+        if (s && s.hour < 4.6) {
+          const go2 = await travel(GASTOWN.x, GASTOWN.y, { budgetMs: 720000, arriveRadius: 300, label: 'census-gastown-0300' });
+          await page.waitForTimeout(2500);
+          const s2 = await p.snap();
+          if (go2.arrived) { gastown = census(s2); c.metrics.census0300Gastown = gastown; c.metrics.census0300GastownHour = s2?.hour; }
+        }
+        return { ok: go.arrived, detail: `DTES@03:00=${JSON.stringify(c.metrics.census0300DTES)} Gastown@03:00=${JSON.stringify(gastown)} (midday DTES=${JSON.stringify(c.metrics.censusMiddayDTES)} Gastown=${JSON.stringify(c.metrics.censusMiddayGastown)})` };
+      });
+      const pass = c.steps[0].ok && c.steps[4].ok && !!c.metrics.census0300DTES;
+      return { verdict: pass ? 'PASS' : 'FAIL', steps: c.steps, metrics: c.metrics };
+    },
+  },
+  {
     id: 'X1-explorer-coverage', title: 'EXPLORER COVERAGE (not a P2 gate)', persona: 'explorer', clock: 'SIM', seeds: 1, gating: false,
     async run(session, opts = {}) {
       const c = ctx(session, 'explorer'); const p = c.pilot;
       const minutes = opts.exploreMinutes || 12;
       // Waypoints: named places in the DTES band + job nodes + spots.
       const s0 = await p.snap();
+      const hastC = WORLD.streets.find(s => /hastings/i.test(s.name || ''));
+      const bandC = hastC ? (hastC.centerY ?? (hastC.y + hastC.height / 2)) : 0;
       const waypoints = [
-        ...WORLD.places.filter(pl => Number.isFinite(pl.x) && pl.y > 1500 && pl.y < 4500).map(pl => ({ name: pl.name, kind: pl.kind, x: pl.x, y: pl.y })),
+        ...WORLD.places.filter(pl => Number.isFinite(pl.x) && Math.abs(pl.y - bandC) < 12000).map(pl => ({ name: pl.name, kind: pl.kind, x: pl.x, y: pl.y })),
         ...WORLD.spawnPoints.map(sp => ({ name: 'node:' + sp.name, kind: 'node', x: sp.x, y: sp.y })),
         ...((s0?.spots) || []).map(sp => ({ name: 'spot:' + sp.id, kind: 'spot', x: sp.x, y: sp.y })),
       ];

@@ -1,0 +1,4201 @@
+{
+  "meta": {
+    "source": "WO-14 (docs/WORK-ORDER-WORLD-EXPANSION.md) + RFC-004 SS1. Geometry derived from the dealt street network specs in client/js/map.js (AVENUE_SPECS/CROSS_SPECS) through the DTES_DATA.meta projection (origin 49.320/-123.170, 32 px/m). Pipe layout, depths and diameters are fictionalized design data laid on the real grid; the underground washrooms are verified (RFC-004 SS1). Generator: ~/workspace/skidz-sewers-scratch/build_sewers.mjs.",
+    "pixelsPerMeter": 32,
+    "originLat": 49.32,
+    "originLon": -123.17,
+    "frame": "client world pixels, same frame as map.js"
+  },
+  "pipeClasses": {
+    "trunk": {
+      "diameterM": 2.4,
+      "depthM": 6.5,
+      "dryFlowM": 0.55,
+      "rainFlowM": 1.15,
+      "stormFlowM": 2.05
+    },
+    "collector": {
+      "diameterM": 1.5,
+      "depthM": 4.5,
+      "dryFlowM": 0.35,
+      "rainFlowM": 0.75,
+      "stormFlowM": 1.3
+    },
+    "local": {
+      "diameterM": 0.9,
+      "depthM": 3.5,
+      "dryFlowM": 0.18,
+      "rainFlowM": 0.42,
+      "stormFlowM": 0.8
+    }
+  },
+  "nodes": [
+    {
+      "id": "j-powell-cambie",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Cambie Street",
+      "lat": 49.28333,
+      "lon": -123.10984,
+      "x": 139690.8,
+      "y": 130627.3,
+      "drainageIndexM": 1624.9,
+      "drainsTo": "j-powell-abbott"
+    },
+    {
+      "id": "j-powell-abbott",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Abbott Street",
+      "lat": 49.28333,
+      "lon": -123.1078,
+      "x": 144427.7,
+      "y": 130627.3,
+      "drainageIndexM": 1476.9,
+      "drainsTo": "j-powell-carrall"
+    },
+    {
+      "id": "j-powell-carrall",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Carrall Street",
+      "lat": 49.28333,
+      "lon": -123.10415,
+      "x": 152902.9,
+      "y": 130627.3,
+      "drainageIndexM": 1212.1,
+      "drainsTo": "j-powell-columbia"
+    },
+    {
+      "id": "j-powell-columbia",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Columbia Street",
+      "lat": 49.28333,
+      "lon": -123.10245,
+      "x": 156850.3,
+      "y": 130627.3,
+      "drainageIndexM": 1088.7,
+      "drainsTo": "j-powell-main"
+    },
+    {
+      "id": "j-powell-main",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Main Street",
+      "lat": 49.28333,
+      "lon": -123.09998,
+      "x": 162585.6,
+      "y": 130627.3,
+      "drainageIndexM": 909.5,
+      "drainsTo": "outfall-burrard-inlet"
+    },
+    {
+      "id": "j-powell-gore",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Gore Avenue",
+      "lat": 49.28333,
+      "lon": -123.0975,
+      "x": 168344.1,
+      "y": 130627.3,
+      "drainageIndexM": 1089.5,
+      "drainsTo": "j-powell-main"
+    },
+    {
+      "id": "j-powell-jackson",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Jackson Avenue",
+      "lat": 49.28333,
+      "lon": -123.09555,
+      "x": 172872,
+      "y": 130627.3,
+      "drainageIndexM": 968.7,
+      "drainsTo": "j-powell-heatley"
+    },
+    {
+      "id": "j-powell-heatley",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Heatley Avenue",
+      "lat": 49.28333,
+      "lon": -123.0932,
+      "x": 178328.7,
+      "y": 130627.3,
+      "drainageIndexM": 798.2,
+      "drainsTo": "cso-heatley"
+    },
+    {
+      "id": "j-powell-hawks",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Hawks Avenue",
+      "lat": 49.28333,
+      "lon": -123.0912,
+      "x": 182972.7,
+      "y": 130627.3,
+      "drainageIndexM": 943.3,
+      "drainsTo": "j-powell-heatley"
+    },
+    {
+      "id": "j-powell-campbell",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Campbell Avenue",
+      "lat": 49.28333,
+      "lon": -123.0893,
+      "x": 187384.4,
+      "y": 130627.3,
+      "drainageIndexM": 1081.2,
+      "drainsTo": "j-powell-hawks"
+    },
+    {
+      "id": "j-powell-raymur",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Raymur Avenue",
+      "lat": 49.28333,
+      "lon": -123.0874,
+      "x": 191796.2,
+      "y": 130627.3,
+      "drainageIndexM": 1219.1,
+      "drainsTo": "j-powell-campbell"
+    },
+    {
+      "id": "j-powell-glen",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Glen Drive",
+      "lat": 49.28333,
+      "lon": -123.0848,
+      "x": 197833.4,
+      "y": 130627.3,
+      "drainageIndexM": 1407.8,
+      "drainsTo": "j-powell-raymur"
+    },
+    {
+      "id": "j-powell-clark",
+      "kind": "junction",
+      "avenue": "Powell Street",
+      "cross": "Clark Drive",
+      "lat": 49.28333,
+      "lon": -123.0785,
+      "x": 212461.9,
+      "y": 130627.3,
+      "drainageIndexM": 1864.9,
+      "drainsTo": "j-powell-glen"
+    },
+    {
+      "id": "j-cordova-cambie",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Cambie Street",
+      "lat": 49.2822,
+      "lon": -123.10984,
+      "x": 139690.8,
+      "y": 134652.7,
+      "drainageIndexM": 1750.7,
+      "drainsTo": "j-cordova-abbott"
+    },
+    {
+      "id": "j-cordova-abbott",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Abbott Street",
+      "lat": 49.2822,
+      "lon": -123.1078,
+      "x": 144427.7,
+      "y": 134652.7,
+      "drainageIndexM": 1602.7,
+      "drainsTo": "j-cordova-carrall"
+    },
+    {
+      "id": "j-cordova-carrall",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Carrall Street",
+      "lat": 49.2822,
+      "lon": -123.10415,
+      "x": 152902.9,
+      "y": 134652.7,
+      "drainageIndexM": 1337.9,
+      "drainsTo": "j-powell-carrall"
+    },
+    {
+      "id": "j-cordova-columbia",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Columbia Street",
+      "lat": 49.2822,
+      "lon": -123.10245,
+      "x": 156850.3,
+      "y": 134652.7,
+      "drainageIndexM": 1214.5,
+      "drainsTo": "j-cordova-main"
+    },
+    {
+      "id": "j-cordova-main",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Main Street",
+      "lat": 49.2822,
+      "lon": -123.09998,
+      "x": 162585.6,
+      "y": 134652.7,
+      "drainageIndexM": 1035.3,
+      "drainsTo": "j-powell-main"
+    },
+    {
+      "id": "j-cordova-gore",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Gore Avenue",
+      "lat": 49.2822,
+      "lon": -123.0975,
+      "x": 168344.1,
+      "y": 134652.7,
+      "drainageIndexM": 1215.3,
+      "drainsTo": "j-cordova-main"
+    },
+    {
+      "id": "j-cordova-jackson",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Jackson Avenue",
+      "lat": 49.2822,
+      "lon": -123.09555,
+      "x": 172872,
+      "y": 134652.7,
+      "drainageIndexM": 1094.5,
+      "drainsTo": "j-cordova-heatley"
+    },
+    {
+      "id": "j-cordova-heatley",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Heatley Avenue",
+      "lat": 49.2822,
+      "lon": -123.0932,
+      "x": 178328.7,
+      "y": 134652.7,
+      "drainageIndexM": 924,
+      "drainsTo": "j-powell-heatley"
+    },
+    {
+      "id": "j-cordova-hawks",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Hawks Avenue",
+      "lat": 49.2822,
+      "lon": -123.0912,
+      "x": 182972.7,
+      "y": 134652.7,
+      "drainageIndexM": 1069.1,
+      "drainsTo": "j-cordova-heatley"
+    },
+    {
+      "id": "j-cordova-campbell",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Campbell Avenue",
+      "lat": 49.2822,
+      "lon": -123.0893,
+      "x": 187384.4,
+      "y": 134652.7,
+      "drainageIndexM": 1207,
+      "drainsTo": "j-cordova-hawks"
+    },
+    {
+      "id": "j-cordova-raymur",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Raymur Avenue",
+      "lat": 49.2822,
+      "lon": -123.0874,
+      "x": 191796.2,
+      "y": 134652.7,
+      "drainageIndexM": 1344.9,
+      "drainsTo": "j-cordova-campbell"
+    },
+    {
+      "id": "j-cordova-glen",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Glen Drive",
+      "lat": 49.2822,
+      "lon": -123.0848,
+      "x": 197833.4,
+      "y": 134652.7,
+      "drainageIndexM": 1533.6,
+      "drainsTo": "j-cordova-raymur"
+    },
+    {
+      "id": "j-cordova-clark",
+      "kind": "junction",
+      "avenue": "Cordova Street",
+      "cross": "Clark Drive",
+      "lat": 49.2822,
+      "lon": -123.0785,
+      "x": 212461.9,
+      "y": 134652.7,
+      "drainageIndexM": 1990.7,
+      "drainsTo": "j-powell-clark"
+    },
+    {
+      "id": "j-hastings-cambie",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Cambie Street",
+      "lat": 49.28151,
+      "lon": -123.10984,
+      "x": 139690.8,
+      "y": 137110.6,
+      "drainageIndexM": 1827.5,
+      "drainsTo": "j-hastings-abbott"
+    },
+    {
+      "id": "j-hastings-abbott",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Abbott Street",
+      "lat": 49.28151,
+      "lon": -123.1078,
+      "x": 144427.7,
+      "y": 137110.6,
+      "drainageIndexM": 1679.5,
+      "drainsTo": "j-hastings-carrall"
+    },
+    {
+      "id": "j-hastings-carrall",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Carrall Street",
+      "lat": 49.28151,
+      "lon": -123.10415,
+      "x": 152902.9,
+      "y": 137110.6,
+      "drainageIndexM": 1414.7,
+      "drainsTo": "j-hastings-columbia"
+    },
+    {
+      "id": "j-hastings-columbia",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Columbia Street",
+      "lat": 49.28151,
+      "lon": -123.10245,
+      "x": 156850.3,
+      "y": 137110.6,
+      "drainageIndexM": 1291.3,
+      "drainsTo": "j-hastings-main"
+    },
+    {
+      "id": "j-hastings-main",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Main Street",
+      "lat": 49.28151,
+      "lon": -123.09998,
+      "x": 162585.6,
+      "y": 137110.6,
+      "drainageIndexM": 1112.1,
+      "drainsTo": "j-cordova-main"
+    },
+    {
+      "id": "j-hastings-gore",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Gore Avenue",
+      "lat": 49.28151,
+      "lon": -123.0975,
+      "x": 168344.1,
+      "y": 137110.6,
+      "drainageIndexM": 1292.1,
+      "drainsTo": "j-hastings-main"
+    },
+    {
+      "id": "j-hastings-jackson",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Jackson Avenue",
+      "lat": 49.28151,
+      "lon": -123.09555,
+      "x": 172872,
+      "y": 137110.6,
+      "drainageIndexM": 1171.3,
+      "drainsTo": "j-hastings-heatley"
+    },
+    {
+      "id": "j-hastings-heatley",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Heatley Avenue",
+      "lat": 49.28151,
+      "lon": -123.0932,
+      "x": 178328.7,
+      "y": 137110.6,
+      "drainageIndexM": 1000.8,
+      "drainsTo": "j-cordova-heatley"
+    },
+    {
+      "id": "j-hastings-hawks",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Hawks Avenue",
+      "lat": 49.28151,
+      "lon": -123.0912,
+      "x": 182972.7,
+      "y": 137110.6,
+      "drainageIndexM": 1145.9,
+      "drainsTo": "j-hastings-heatley"
+    },
+    {
+      "id": "j-hastings-campbell",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Campbell Avenue",
+      "lat": 49.28151,
+      "lon": -123.0893,
+      "x": 187384.4,
+      "y": 137110.6,
+      "drainageIndexM": 1283.8,
+      "drainsTo": "j-hastings-hawks"
+    },
+    {
+      "id": "j-hastings-raymur",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Raymur Avenue",
+      "lat": 49.28151,
+      "lon": -123.0874,
+      "x": 191796.2,
+      "y": 137110.6,
+      "drainageIndexM": 1421.7,
+      "drainsTo": "j-hastings-campbell"
+    },
+    {
+      "id": "j-hastings-glen",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Glen Drive",
+      "lat": 49.28151,
+      "lon": -123.0848,
+      "x": 197833.4,
+      "y": 137110.6,
+      "drainageIndexM": 1610.4,
+      "drainsTo": "j-hastings-raymur"
+    },
+    {
+      "id": "j-hastings-clark",
+      "kind": "junction",
+      "avenue": "Hastings Street",
+      "cross": "Clark Drive",
+      "lat": 49.28151,
+      "lon": -123.0785,
+      "x": 212461.9,
+      "y": 137110.6,
+      "drainageIndexM": 2067.5,
+      "drainsTo": "j-hastings-glen"
+    },
+    {
+      "id": "j-pender-cambie",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Cambie Street",
+      "lat": 49.2808,
+      "lon": -123.10984,
+      "x": 139690.8,
+      "y": 139639.8,
+      "drainageIndexM": 1906.5,
+      "drainsTo": "j-pender-abbott"
+    },
+    {
+      "id": "j-pender-abbott",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Abbott Street",
+      "lat": 49.2808,
+      "lon": -123.1078,
+      "x": 144427.7,
+      "y": 139639.8,
+      "drainageIndexM": 1758.5,
+      "drainsTo": "j-pender-carrall"
+    },
+    {
+      "id": "j-pender-carrall",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Carrall Street",
+      "lat": 49.2808,
+      "lon": -123.10415,
+      "x": 152902.9,
+      "y": 139639.8,
+      "drainageIndexM": 1493.7,
+      "drainsTo": "j-pender-columbia"
+    },
+    {
+      "id": "j-pender-columbia",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Columbia Street",
+      "lat": 49.2808,
+      "lon": -123.10245,
+      "x": 156850.3,
+      "y": 139639.8,
+      "drainageIndexM": 1370.3,
+      "drainsTo": "j-pender-main"
+    },
+    {
+      "id": "j-pender-main",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Main Street",
+      "lat": 49.2808,
+      "lon": -123.09998,
+      "x": 162585.6,
+      "y": 139639.8,
+      "drainageIndexM": 1191.1,
+      "drainsTo": "j-hastings-main"
+    },
+    {
+      "id": "j-pender-gore",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Gore Avenue",
+      "lat": 49.2808,
+      "lon": -123.0975,
+      "x": 168344.1,
+      "y": 139639.8,
+      "drainageIndexM": 1371.1,
+      "drainsTo": "j-pender-main"
+    },
+    {
+      "id": "j-pender-jackson",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Jackson Avenue",
+      "lat": 49.2808,
+      "lon": -123.09555,
+      "x": 172872,
+      "y": 139639.8,
+      "drainageIndexM": 1250.3,
+      "drainsTo": "j-pender-heatley"
+    },
+    {
+      "id": "j-pender-heatley",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Heatley Avenue",
+      "lat": 49.2808,
+      "lon": -123.0932,
+      "x": 178328.7,
+      "y": 139639.8,
+      "drainageIndexM": 1079.8,
+      "drainsTo": "j-hastings-heatley"
+    },
+    {
+      "id": "j-pender-hawks",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Hawks Avenue",
+      "lat": 49.2808,
+      "lon": -123.0912,
+      "x": 182972.7,
+      "y": 139639.8,
+      "drainageIndexM": 1224.9,
+      "drainsTo": "j-pender-heatley"
+    },
+    {
+      "id": "j-pender-campbell",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Campbell Avenue",
+      "lat": 49.2808,
+      "lon": -123.0893,
+      "x": 187384.4,
+      "y": 139639.8,
+      "drainageIndexM": 1362.8,
+      "drainsTo": "j-pender-hawks"
+    },
+    {
+      "id": "j-pender-raymur",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Raymur Avenue",
+      "lat": 49.2808,
+      "lon": -123.0874,
+      "x": 191796.2,
+      "y": 139639.8,
+      "drainageIndexM": 1500.7,
+      "drainsTo": "j-pender-campbell"
+    },
+    {
+      "id": "j-pender-glen",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Glen Drive",
+      "lat": 49.2808,
+      "lon": -123.0848,
+      "x": 197833.4,
+      "y": 139639.8,
+      "drainageIndexM": 1689.4,
+      "drainsTo": "j-pender-raymur"
+    },
+    {
+      "id": "j-pender-clark",
+      "kind": "junction",
+      "avenue": "Pender Street",
+      "cross": "Clark Drive",
+      "lat": 49.2808,
+      "lon": -123.0785,
+      "x": 212461.9,
+      "y": 139639.8,
+      "drainageIndexM": 2146.5,
+      "drainsTo": "j-pender-glen"
+    },
+    {
+      "id": "j-keefer-cambie",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Cambie Street",
+      "lat": 49.27935,
+      "lon": -123.10984,
+      "x": 139690.8,
+      "y": 144805.1,
+      "drainageIndexM": 2067.9,
+      "drainsTo": "j-pender-cambie"
+    },
+    {
+      "id": "j-keefer-abbott",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Abbott Street",
+      "lat": 49.27935,
+      "lon": -123.1078,
+      "x": 144427.7,
+      "y": 144805.1,
+      "drainageIndexM": 1919.9,
+      "drainsTo": "j-keefer-carrall"
+    },
+    {
+      "id": "j-keefer-carrall",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Carrall Street",
+      "lat": 49.27935,
+      "lon": -123.10415,
+      "x": 152902.9,
+      "y": 144805.1,
+      "drainageIndexM": 1655.1,
+      "drainsTo": "j-pender-carrall"
+    },
+    {
+      "id": "j-keefer-columbia",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Columbia Street",
+      "lat": 49.27935,
+      "lon": -123.10245,
+      "x": 156850.3,
+      "y": 144805.1,
+      "drainageIndexM": 1531.7,
+      "drainsTo": "j-keefer-main"
+    },
+    {
+      "id": "j-keefer-main",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Main Street",
+      "lat": 49.27935,
+      "lon": -123.09998,
+      "x": 162585.6,
+      "y": 144805.1,
+      "drainageIndexM": 1352.5,
+      "drainsTo": "j-pender-main"
+    },
+    {
+      "id": "j-keefer-gore",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Gore Avenue",
+      "lat": 49.27935,
+      "lon": -123.0975,
+      "x": 168344.1,
+      "y": 144805.1,
+      "drainageIndexM": 1532.5,
+      "drainsTo": "j-keefer-main"
+    },
+    {
+      "id": "j-keefer-jackson",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Jackson Avenue",
+      "lat": 49.27935,
+      "lon": -123.09555,
+      "x": 172872,
+      "y": 144805.1,
+      "drainageIndexM": 1411.7,
+      "drainsTo": "j-keefer-heatley"
+    },
+    {
+      "id": "j-keefer-heatley",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Heatley Avenue",
+      "lat": 49.27935,
+      "lon": -123.0932,
+      "x": 178328.7,
+      "y": 144805.1,
+      "drainageIndexM": 1241.2,
+      "drainsTo": "j-pender-heatley"
+    },
+    {
+      "id": "j-keefer-hawks",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Hawks Avenue",
+      "lat": 49.27935,
+      "lon": -123.0912,
+      "x": 182972.7,
+      "y": 144805.1,
+      "drainageIndexM": 1386.3,
+      "drainsTo": "j-pender-hawks"
+    },
+    {
+      "id": "j-keefer-campbell",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Campbell Avenue",
+      "lat": 49.27935,
+      "lon": -123.0893,
+      "x": 187384.4,
+      "y": 144805.1,
+      "drainageIndexM": 1524.2,
+      "drainsTo": "j-pender-campbell"
+    },
+    {
+      "id": "j-keefer-raymur",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Raymur Avenue",
+      "lat": 49.27935,
+      "lon": -123.0874,
+      "x": 191796.2,
+      "y": 144805.1,
+      "drainageIndexM": 1662.1,
+      "drainsTo": "j-pender-raymur"
+    },
+    {
+      "id": "j-keefer-glen",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Glen Drive",
+      "lat": 49.27935,
+      "lon": -123.0848,
+      "x": 197833.4,
+      "y": 144805.1,
+      "drainageIndexM": 1850.8,
+      "drainsTo": "j-keefer-raymur"
+    },
+    {
+      "id": "j-keefer-clark",
+      "kind": "junction",
+      "avenue": "Keefer Street",
+      "cross": "Clark Drive",
+      "lat": 49.27935,
+      "lon": -123.0785,
+      "x": 212461.9,
+      "y": 144805.1,
+      "drainageIndexM": 2307.9,
+      "drainsTo": "j-keefer-glen"
+    },
+    {
+      "id": "j-georgia-cambie",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Cambie Street",
+      "lat": 49.27843,
+      "lon": -123.10984,
+      "x": 139690.8,
+      "y": 148082.3,
+      "drainageIndexM": 2170.3,
+      "drainsTo": "j-georgia-abbott"
+    },
+    {
+      "id": "j-georgia-abbott",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Abbott Street",
+      "lat": 49.27843,
+      "lon": -123.1078,
+      "x": 144427.7,
+      "y": 148082.3,
+      "drainageIndexM": 2022.3,
+      "drainsTo": "j-georgia-carrall"
+    },
+    {
+      "id": "j-georgia-carrall",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Carrall Street",
+      "lat": 49.27843,
+      "lon": -123.10415,
+      "x": 152902.9,
+      "y": 148082.3,
+      "drainageIndexM": 1757.5,
+      "drainsTo": "j-georgia-columbia"
+    },
+    {
+      "id": "j-georgia-columbia",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Columbia Street",
+      "lat": 49.27843,
+      "lon": -123.10245,
+      "x": 156850.3,
+      "y": 148082.3,
+      "drainageIndexM": 1634.1,
+      "drainsTo": "j-georgia-main"
+    },
+    {
+      "id": "j-georgia-main",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Main Street",
+      "lat": 49.27843,
+      "lon": -123.09998,
+      "x": 162585.6,
+      "y": 148082.3,
+      "drainageIndexM": 1454.9,
+      "drainsTo": "j-keefer-main"
+    },
+    {
+      "id": "j-georgia-gore",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Gore Avenue",
+      "lat": 49.27843,
+      "lon": -123.0975,
+      "x": 168344.1,
+      "y": 148082.3,
+      "drainageIndexM": 1634.9,
+      "drainsTo": "j-georgia-main"
+    },
+    {
+      "id": "j-georgia-jackson",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Jackson Avenue",
+      "lat": 49.27843,
+      "lon": -123.09555,
+      "x": 172872,
+      "y": 148082.3,
+      "drainageIndexM": 1514.1,
+      "drainsTo": "j-georgia-heatley"
+    },
+    {
+      "id": "j-georgia-heatley",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Heatley Avenue",
+      "lat": 49.27843,
+      "lon": -123.0932,
+      "x": 178328.7,
+      "y": 148082.3,
+      "drainageIndexM": 1343.6,
+      "drainsTo": "j-keefer-heatley"
+    },
+    {
+      "id": "j-georgia-hawks",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Hawks Avenue",
+      "lat": 49.27843,
+      "lon": -123.0912,
+      "x": 182972.7,
+      "y": 148082.3,
+      "drainageIndexM": 1488.7,
+      "drainsTo": "j-georgia-heatley"
+    },
+    {
+      "id": "j-georgia-campbell",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Campbell Avenue",
+      "lat": 49.27843,
+      "lon": -123.0893,
+      "x": 187384.4,
+      "y": 148082.3,
+      "drainageIndexM": 1626.6,
+      "drainsTo": "j-georgia-hawks"
+    },
+    {
+      "id": "j-georgia-raymur",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Raymur Avenue",
+      "lat": 49.27843,
+      "lon": -123.0874,
+      "x": 191796.2,
+      "y": 148082.3,
+      "drainageIndexM": 1764.5,
+      "drainsTo": "j-georgia-campbell"
+    },
+    {
+      "id": "j-georgia-glen",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Glen Drive",
+      "lat": 49.27843,
+      "lon": -123.0848,
+      "x": 197833.4,
+      "y": 148082.3,
+      "drainageIndexM": 1953.2,
+      "drainsTo": "j-georgia-raymur"
+    },
+    {
+      "id": "j-georgia-clark",
+      "kind": "junction",
+      "avenue": "Georgia Street",
+      "cross": "Clark Drive",
+      "lat": 49.27843,
+      "lon": -123.0785,
+      "x": 212461.9,
+      "y": 148082.3,
+      "drainageIndexM": 2410.3,
+      "drainsTo": "j-georgia-glen"
+    },
+    {
+      "id": "j-prior-cambie",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Cambie Street",
+      "lat": 49.273,
+      "lon": -123.10984,
+      "x": 139690.8,
+      "y": 167425.3,
+      "drainageIndexM": 2774.8,
+      "drainsTo": "j-georgia-cambie"
+    },
+    {
+      "id": "j-prior-abbott",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Abbott Street",
+      "lat": 49.273,
+      "lon": -123.1078,
+      "x": 144427.7,
+      "y": 167425.3,
+      "drainageIndexM": 2626.8,
+      "drainsTo": "j-georgia-abbott"
+    },
+    {
+      "id": "j-prior-carrall",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Carrall Street",
+      "lat": 49.273,
+      "lon": -123.10415,
+      "x": 152902.9,
+      "y": 167425.3,
+      "drainageIndexM": 2362,
+      "drainsTo": "j-georgia-carrall"
+    },
+    {
+      "id": "j-prior-columbia",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Columbia Street",
+      "lat": 49.273,
+      "lon": -123.10245,
+      "x": 156850.3,
+      "y": 167425.3,
+      "drainageIndexM": 2238.6,
+      "drainsTo": "j-prior-main"
+    },
+    {
+      "id": "j-prior-main",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Main Street",
+      "lat": 49.273,
+      "lon": -123.09998,
+      "x": 162585.6,
+      "y": 167425.3,
+      "drainageIndexM": 2059.4,
+      "drainsTo": "j-georgia-main"
+    },
+    {
+      "id": "j-prior-gore",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Gore Avenue",
+      "lat": 49.273,
+      "lon": -123.0975,
+      "x": 168344.1,
+      "y": 167425.3,
+      "drainageIndexM": 2239.4,
+      "drainsTo": "j-georgia-gore"
+    },
+    {
+      "id": "j-prior-jackson",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Jackson Avenue",
+      "lat": 49.273,
+      "lon": -123.09555,
+      "x": 172872,
+      "y": 167425.3,
+      "drainageIndexM": 2118.6,
+      "drainsTo": "j-georgia-jackson"
+    },
+    {
+      "id": "j-prior-heatley",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Heatley Avenue",
+      "lat": 49.273,
+      "lon": -123.0932,
+      "x": 178328.7,
+      "y": 167425.3,
+      "drainageIndexM": 1948.1,
+      "drainsTo": "j-georgia-heatley"
+    },
+    {
+      "id": "j-prior-hawks",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Hawks Avenue",
+      "lat": 49.273,
+      "lon": -123.0912,
+      "x": 182972.7,
+      "y": 167425.3,
+      "drainageIndexM": 2093.2,
+      "drainsTo": "j-georgia-hawks"
+    },
+    {
+      "id": "j-prior-campbell",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Campbell Avenue",
+      "lat": 49.273,
+      "lon": -123.0893,
+      "x": 187384.4,
+      "y": 167425.3,
+      "drainageIndexM": 2231.1,
+      "drainsTo": "j-prior-hawks"
+    },
+    {
+      "id": "j-prior-raymur",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Raymur Avenue",
+      "lat": 49.273,
+      "lon": -123.0874,
+      "x": 191796.2,
+      "y": 167425.3,
+      "drainageIndexM": 2369,
+      "drainsTo": "j-georgia-raymur"
+    },
+    {
+      "id": "j-prior-glen",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Glen Drive",
+      "lat": 49.273,
+      "lon": -123.0848,
+      "x": 197833.4,
+      "y": 167425.3,
+      "drainageIndexM": 2557.7,
+      "drainsTo": "j-prior-raymur"
+    },
+    {
+      "id": "j-prior-clark",
+      "kind": "junction",
+      "avenue": "Prior Street / Terminal Avenue",
+      "cross": "Clark Drive",
+      "lat": 49.273,
+      "lon": -123.0785,
+      "x": 212461.9,
+      "y": 167425.3,
+      "drainageIndexM": 3014.8,
+      "drainsTo": "j-prior-glen"
+    },
+    {
+      "id": "outfall-burrard-inlet",
+      "kind": "outfall",
+      "name": "Burrard Inlet outfall",
+      "lat": 49.2915,
+      "lon": -123.09998,
+      "x": 162585.6,
+      "y": 101523.8,
+      "drainageIndexM": 0,
+      "drainsTo": null
+    },
+    {
+      "id": "cso-heatley",
+      "kind": "cso",
+      "name": "Heatley CSO gate",
+      "lat": 49.2905,
+      "lon": -123.0932,
+      "x": 178328.7,
+      "y": 105086.1,
+      "drainageIndexM": 0,
+      "drainsTo": null
+    }
+  ],
+  "pipes": [
+    {
+      "id": "pipe-0",
+      "a": "j-powell-cambie",
+      "b": "j-powell-abbott",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 148,
+      "downstream": "j-powell-abbott"
+    },
+    {
+      "id": "pipe-1",
+      "a": "j-powell-abbott",
+      "b": "j-powell-carrall",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 264.8,
+      "downstream": "j-powell-carrall"
+    },
+    {
+      "id": "pipe-2",
+      "a": "j-powell-carrall",
+      "b": "j-powell-columbia",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 123.4,
+      "downstream": "j-powell-columbia"
+    },
+    {
+      "id": "pipe-3",
+      "a": "j-powell-columbia",
+      "b": "j-powell-main",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 179.2,
+      "downstream": "j-powell-main"
+    },
+    {
+      "id": "pipe-4",
+      "a": "j-powell-main",
+      "b": "j-powell-gore",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 180,
+      "downstream": "j-powell-main"
+    },
+    {
+      "id": "pipe-5",
+      "a": "j-powell-gore",
+      "b": "j-powell-jackson",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 141.5,
+      "downstream": "j-powell-jackson"
+    },
+    {
+      "id": "pipe-6",
+      "a": "j-powell-jackson",
+      "b": "j-powell-heatley",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 170.5,
+      "downstream": "j-powell-heatley"
+    },
+    {
+      "id": "pipe-7",
+      "a": "j-powell-heatley",
+      "b": "j-powell-hawks",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 145.1,
+      "downstream": "j-powell-heatley"
+    },
+    {
+      "id": "pipe-8",
+      "a": "j-powell-hawks",
+      "b": "j-powell-campbell",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 137.9,
+      "downstream": "j-powell-hawks"
+    },
+    {
+      "id": "pipe-9",
+      "a": "j-powell-campbell",
+      "b": "j-powell-raymur",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 137.9,
+      "downstream": "j-powell-campbell"
+    },
+    {
+      "id": "pipe-10",
+      "a": "j-powell-raymur",
+      "b": "j-powell-glen",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 188.7,
+      "downstream": "j-powell-raymur"
+    },
+    {
+      "id": "pipe-11",
+      "a": "j-powell-glen",
+      "b": "j-powell-clark",
+      "class": "trunk",
+      "name": "Powell Street main",
+      "lengthM": 457.1,
+      "downstream": "j-powell-glen"
+    },
+    {
+      "id": "pipe-12",
+      "a": "j-cordova-cambie",
+      "b": "j-cordova-abbott",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 148,
+      "downstream": "j-cordova-abbott"
+    },
+    {
+      "id": "pipe-13",
+      "a": "j-cordova-abbott",
+      "b": "j-cordova-carrall",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 264.8,
+      "downstream": "j-cordova-carrall"
+    },
+    {
+      "id": "pipe-14",
+      "a": "j-cordova-carrall",
+      "b": "j-cordova-columbia",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 123.4,
+      "downstream": "j-cordova-columbia"
+    },
+    {
+      "id": "pipe-15",
+      "a": "j-cordova-columbia",
+      "b": "j-cordova-main",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 179.2,
+      "downstream": "j-cordova-main"
+    },
+    {
+      "id": "pipe-16",
+      "a": "j-cordova-main",
+      "b": "j-cordova-gore",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 180,
+      "downstream": "j-cordova-main"
+    },
+    {
+      "id": "pipe-17",
+      "a": "j-cordova-gore",
+      "b": "j-cordova-jackson",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 141.5,
+      "downstream": "j-cordova-jackson"
+    },
+    {
+      "id": "pipe-18",
+      "a": "j-cordova-jackson",
+      "b": "j-cordova-heatley",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 170.5,
+      "downstream": "j-cordova-heatley"
+    },
+    {
+      "id": "pipe-19",
+      "a": "j-cordova-heatley",
+      "b": "j-cordova-hawks",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 145.1,
+      "downstream": "j-cordova-heatley"
+    },
+    {
+      "id": "pipe-20",
+      "a": "j-cordova-hawks",
+      "b": "j-cordova-campbell",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 137.9,
+      "downstream": "j-cordova-hawks"
+    },
+    {
+      "id": "pipe-21",
+      "a": "j-cordova-campbell",
+      "b": "j-cordova-raymur",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 137.9,
+      "downstream": "j-cordova-campbell"
+    },
+    {
+      "id": "pipe-22",
+      "a": "j-cordova-raymur",
+      "b": "j-cordova-glen",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 188.7,
+      "downstream": "j-cordova-raymur"
+    },
+    {
+      "id": "pipe-23",
+      "a": "j-cordova-glen",
+      "b": "j-cordova-clark",
+      "class": "local",
+      "name": "Cordova Street main",
+      "lengthM": 457.1,
+      "downstream": "j-cordova-glen"
+    },
+    {
+      "id": "pipe-24",
+      "a": "j-hastings-cambie",
+      "b": "j-hastings-abbott",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 148,
+      "downstream": "j-hastings-abbott"
+    },
+    {
+      "id": "pipe-25",
+      "a": "j-hastings-abbott",
+      "b": "j-hastings-carrall",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 264.8,
+      "downstream": "j-hastings-carrall"
+    },
+    {
+      "id": "pipe-26",
+      "a": "j-hastings-carrall",
+      "b": "j-hastings-columbia",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 123.4,
+      "downstream": "j-hastings-columbia"
+    },
+    {
+      "id": "pipe-27",
+      "a": "j-hastings-columbia",
+      "b": "j-hastings-main",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 179.2,
+      "downstream": "j-hastings-main"
+    },
+    {
+      "id": "pipe-28",
+      "a": "j-hastings-main",
+      "b": "j-hastings-gore",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 180,
+      "downstream": "j-hastings-main"
+    },
+    {
+      "id": "pipe-29",
+      "a": "j-hastings-gore",
+      "b": "j-hastings-jackson",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 141.5,
+      "downstream": "j-hastings-jackson"
+    },
+    {
+      "id": "pipe-30",
+      "a": "j-hastings-jackson",
+      "b": "j-hastings-heatley",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 170.5,
+      "downstream": "j-hastings-heatley"
+    },
+    {
+      "id": "pipe-31",
+      "a": "j-hastings-heatley",
+      "b": "j-hastings-hawks",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 145.1,
+      "downstream": "j-hastings-heatley"
+    },
+    {
+      "id": "pipe-32",
+      "a": "j-hastings-hawks",
+      "b": "j-hastings-campbell",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 137.9,
+      "downstream": "j-hastings-hawks"
+    },
+    {
+      "id": "pipe-33",
+      "a": "j-hastings-campbell",
+      "b": "j-hastings-raymur",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 137.9,
+      "downstream": "j-hastings-campbell"
+    },
+    {
+      "id": "pipe-34",
+      "a": "j-hastings-raymur",
+      "b": "j-hastings-glen",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 188.7,
+      "downstream": "j-hastings-raymur"
+    },
+    {
+      "id": "pipe-35",
+      "a": "j-hastings-glen",
+      "b": "j-hastings-clark",
+      "class": "collector",
+      "name": "Hastings Street main",
+      "lengthM": 457.1,
+      "downstream": "j-hastings-glen"
+    },
+    {
+      "id": "pipe-36",
+      "a": "j-pender-cambie",
+      "b": "j-pender-abbott",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 148,
+      "downstream": "j-pender-abbott"
+    },
+    {
+      "id": "pipe-37",
+      "a": "j-pender-abbott",
+      "b": "j-pender-carrall",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 264.8,
+      "downstream": "j-pender-carrall"
+    },
+    {
+      "id": "pipe-38",
+      "a": "j-pender-carrall",
+      "b": "j-pender-columbia",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 123.4,
+      "downstream": "j-pender-columbia"
+    },
+    {
+      "id": "pipe-39",
+      "a": "j-pender-columbia",
+      "b": "j-pender-main",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 179.2,
+      "downstream": "j-pender-main"
+    },
+    {
+      "id": "pipe-40",
+      "a": "j-pender-main",
+      "b": "j-pender-gore",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 180,
+      "downstream": "j-pender-main"
+    },
+    {
+      "id": "pipe-41",
+      "a": "j-pender-gore",
+      "b": "j-pender-jackson",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 141.5,
+      "downstream": "j-pender-jackson"
+    },
+    {
+      "id": "pipe-42",
+      "a": "j-pender-jackson",
+      "b": "j-pender-heatley",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 170.5,
+      "downstream": "j-pender-heatley"
+    },
+    {
+      "id": "pipe-43",
+      "a": "j-pender-heatley",
+      "b": "j-pender-hawks",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 145.1,
+      "downstream": "j-pender-heatley"
+    },
+    {
+      "id": "pipe-44",
+      "a": "j-pender-hawks",
+      "b": "j-pender-campbell",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 137.9,
+      "downstream": "j-pender-hawks"
+    },
+    {
+      "id": "pipe-45",
+      "a": "j-pender-campbell",
+      "b": "j-pender-raymur",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 137.9,
+      "downstream": "j-pender-campbell"
+    },
+    {
+      "id": "pipe-46",
+      "a": "j-pender-raymur",
+      "b": "j-pender-glen",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 188.7,
+      "downstream": "j-pender-raymur"
+    },
+    {
+      "id": "pipe-47",
+      "a": "j-pender-glen",
+      "b": "j-pender-clark",
+      "class": "local",
+      "name": "Pender Street main",
+      "lengthM": 457.1,
+      "downstream": "j-pender-glen"
+    },
+    {
+      "id": "pipe-48",
+      "a": "j-keefer-cambie",
+      "b": "j-keefer-abbott",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 148,
+      "downstream": "j-keefer-abbott"
+    },
+    {
+      "id": "pipe-49",
+      "a": "j-keefer-abbott",
+      "b": "j-keefer-carrall",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 264.8,
+      "downstream": "j-keefer-carrall"
+    },
+    {
+      "id": "pipe-50",
+      "a": "j-keefer-carrall",
+      "b": "j-keefer-columbia",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 123.4,
+      "downstream": "j-keefer-columbia"
+    },
+    {
+      "id": "pipe-51",
+      "a": "j-keefer-columbia",
+      "b": "j-keefer-main",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 179.2,
+      "downstream": "j-keefer-main"
+    },
+    {
+      "id": "pipe-52",
+      "a": "j-keefer-main",
+      "b": "j-keefer-gore",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 180,
+      "downstream": "j-keefer-main"
+    },
+    {
+      "id": "pipe-53",
+      "a": "j-keefer-gore",
+      "b": "j-keefer-jackson",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 141.5,
+      "downstream": "j-keefer-jackson"
+    },
+    {
+      "id": "pipe-54",
+      "a": "j-keefer-jackson",
+      "b": "j-keefer-heatley",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 170.5,
+      "downstream": "j-keefer-heatley"
+    },
+    {
+      "id": "pipe-55",
+      "a": "j-keefer-heatley",
+      "b": "j-keefer-hawks",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 145.1,
+      "downstream": "j-keefer-heatley"
+    },
+    {
+      "id": "pipe-56",
+      "a": "j-keefer-hawks",
+      "b": "j-keefer-campbell",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 137.9,
+      "downstream": "j-keefer-hawks"
+    },
+    {
+      "id": "pipe-57",
+      "a": "j-keefer-campbell",
+      "b": "j-keefer-raymur",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 137.9,
+      "downstream": "j-keefer-campbell"
+    },
+    {
+      "id": "pipe-58",
+      "a": "j-keefer-raymur",
+      "b": "j-keefer-glen",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 188.7,
+      "downstream": "j-keefer-raymur"
+    },
+    {
+      "id": "pipe-59",
+      "a": "j-keefer-glen",
+      "b": "j-keefer-clark",
+      "class": "local",
+      "name": "Keefer Street main",
+      "lengthM": 457.1,
+      "downstream": "j-keefer-glen"
+    },
+    {
+      "id": "pipe-60",
+      "a": "j-georgia-cambie",
+      "b": "j-georgia-abbott",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 148,
+      "downstream": "j-georgia-abbott"
+    },
+    {
+      "id": "pipe-61",
+      "a": "j-georgia-abbott",
+      "b": "j-georgia-carrall",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 264.8,
+      "downstream": "j-georgia-carrall"
+    },
+    {
+      "id": "pipe-62",
+      "a": "j-georgia-carrall",
+      "b": "j-georgia-columbia",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 123.4,
+      "downstream": "j-georgia-columbia"
+    },
+    {
+      "id": "pipe-63",
+      "a": "j-georgia-columbia",
+      "b": "j-georgia-main",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 179.2,
+      "downstream": "j-georgia-main"
+    },
+    {
+      "id": "pipe-64",
+      "a": "j-georgia-main",
+      "b": "j-georgia-gore",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 180,
+      "downstream": "j-georgia-main"
+    },
+    {
+      "id": "pipe-65",
+      "a": "j-georgia-gore",
+      "b": "j-georgia-jackson",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 141.5,
+      "downstream": "j-georgia-jackson"
+    },
+    {
+      "id": "pipe-66",
+      "a": "j-georgia-jackson",
+      "b": "j-georgia-heatley",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 170.5,
+      "downstream": "j-georgia-heatley"
+    },
+    {
+      "id": "pipe-67",
+      "a": "j-georgia-heatley",
+      "b": "j-georgia-hawks",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 145.1,
+      "downstream": "j-georgia-heatley"
+    },
+    {
+      "id": "pipe-68",
+      "a": "j-georgia-hawks",
+      "b": "j-georgia-campbell",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 137.9,
+      "downstream": "j-georgia-hawks"
+    },
+    {
+      "id": "pipe-69",
+      "a": "j-georgia-campbell",
+      "b": "j-georgia-raymur",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 137.9,
+      "downstream": "j-georgia-campbell"
+    },
+    {
+      "id": "pipe-70",
+      "a": "j-georgia-raymur",
+      "b": "j-georgia-glen",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 188.7,
+      "downstream": "j-georgia-raymur"
+    },
+    {
+      "id": "pipe-71",
+      "a": "j-georgia-glen",
+      "b": "j-georgia-clark",
+      "class": "local",
+      "name": "Georgia Street main",
+      "lengthM": 457.1,
+      "downstream": "j-georgia-glen"
+    },
+    {
+      "id": "pipe-72",
+      "a": "j-prior-cambie",
+      "b": "j-prior-abbott",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 148,
+      "downstream": "j-prior-abbott"
+    },
+    {
+      "id": "pipe-73",
+      "a": "j-prior-abbott",
+      "b": "j-prior-carrall",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 264.8,
+      "downstream": "j-prior-carrall"
+    },
+    {
+      "id": "pipe-74",
+      "a": "j-prior-carrall",
+      "b": "j-prior-columbia",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 123.4,
+      "downstream": "j-prior-columbia"
+    },
+    {
+      "id": "pipe-75",
+      "a": "j-prior-columbia",
+      "b": "j-prior-main",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 179.2,
+      "downstream": "j-prior-main"
+    },
+    {
+      "id": "pipe-76",
+      "a": "j-prior-main",
+      "b": "j-prior-gore",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 180,
+      "downstream": "j-prior-main"
+    },
+    {
+      "id": "pipe-77",
+      "a": "j-prior-gore",
+      "b": "j-prior-jackson",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 141.5,
+      "downstream": "j-prior-jackson"
+    },
+    {
+      "id": "pipe-78",
+      "a": "j-prior-jackson",
+      "b": "j-prior-heatley",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 170.5,
+      "downstream": "j-prior-heatley"
+    },
+    {
+      "id": "pipe-79",
+      "a": "j-prior-heatley",
+      "b": "j-prior-hawks",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 145.1,
+      "downstream": "j-prior-heatley"
+    },
+    {
+      "id": "pipe-80",
+      "a": "j-prior-hawks",
+      "b": "j-prior-campbell",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 137.9,
+      "downstream": "j-prior-hawks"
+    },
+    {
+      "id": "pipe-81",
+      "a": "j-prior-campbell",
+      "b": "j-prior-raymur",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 137.9,
+      "downstream": "j-prior-campbell"
+    },
+    {
+      "id": "pipe-82",
+      "a": "j-prior-raymur",
+      "b": "j-prior-glen",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 188.7,
+      "downstream": "j-prior-raymur"
+    },
+    {
+      "id": "pipe-83",
+      "a": "j-prior-glen",
+      "b": "j-prior-clark",
+      "class": "local",
+      "name": "Prior Street / Terminal Avenue main",
+      "lengthM": 457.1,
+      "downstream": "j-prior-glen"
+    },
+    {
+      "id": "pipe-84",
+      "a": "j-powell-cambie",
+      "b": "j-cordova-cambie",
+      "class": "collector",
+      "name": "Cambie Street main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-cambie"
+    },
+    {
+      "id": "pipe-85",
+      "a": "j-cordova-cambie",
+      "b": "j-hastings-cambie",
+      "class": "collector",
+      "name": "Cambie Street main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-cambie"
+    },
+    {
+      "id": "pipe-86",
+      "a": "j-hastings-cambie",
+      "b": "j-pender-cambie",
+      "class": "collector",
+      "name": "Cambie Street main",
+      "lengthM": 79,
+      "downstream": "j-hastings-cambie"
+    },
+    {
+      "id": "pipe-87",
+      "a": "j-pender-cambie",
+      "b": "j-keefer-cambie",
+      "class": "collector",
+      "name": "Cambie Street main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-cambie"
+    },
+    {
+      "id": "pipe-88",
+      "a": "j-keefer-cambie",
+      "b": "j-georgia-cambie",
+      "class": "collector",
+      "name": "Cambie Street main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-cambie"
+    },
+    {
+      "id": "pipe-89",
+      "a": "j-georgia-cambie",
+      "b": "j-prior-cambie",
+      "class": "collector",
+      "name": "Cambie Street main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-cambie"
+    },
+    {
+      "id": "pipe-90",
+      "a": "j-powell-abbott",
+      "b": "j-cordova-abbott",
+      "class": "local",
+      "name": "Abbott Street main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-abbott"
+    },
+    {
+      "id": "pipe-91",
+      "a": "j-cordova-abbott",
+      "b": "j-hastings-abbott",
+      "class": "local",
+      "name": "Abbott Street main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-abbott"
+    },
+    {
+      "id": "pipe-92",
+      "a": "j-hastings-abbott",
+      "b": "j-pender-abbott",
+      "class": "local",
+      "name": "Abbott Street main",
+      "lengthM": 79,
+      "downstream": "j-hastings-abbott"
+    },
+    {
+      "id": "pipe-93",
+      "a": "j-pender-abbott",
+      "b": "j-keefer-abbott",
+      "class": "local",
+      "name": "Abbott Street main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-abbott"
+    },
+    {
+      "id": "pipe-94",
+      "a": "j-keefer-abbott",
+      "b": "j-georgia-abbott",
+      "class": "local",
+      "name": "Abbott Street main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-abbott"
+    },
+    {
+      "id": "pipe-95",
+      "a": "j-georgia-abbott",
+      "b": "j-prior-abbott",
+      "class": "local",
+      "name": "Abbott Street main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-abbott"
+    },
+    {
+      "id": "pipe-96",
+      "a": "j-powell-carrall",
+      "b": "j-cordova-carrall",
+      "class": "local",
+      "name": "Carrall Street main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-carrall"
+    },
+    {
+      "id": "pipe-97",
+      "a": "j-cordova-carrall",
+      "b": "j-hastings-carrall",
+      "class": "local",
+      "name": "Carrall Street main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-carrall"
+    },
+    {
+      "id": "pipe-98",
+      "a": "j-hastings-carrall",
+      "b": "j-pender-carrall",
+      "class": "local",
+      "name": "Carrall Street main",
+      "lengthM": 79,
+      "downstream": "j-hastings-carrall"
+    },
+    {
+      "id": "pipe-99",
+      "a": "j-pender-carrall",
+      "b": "j-keefer-carrall",
+      "class": "local",
+      "name": "Carrall Street main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-carrall"
+    },
+    {
+      "id": "pipe-100",
+      "a": "j-keefer-carrall",
+      "b": "j-georgia-carrall",
+      "class": "local",
+      "name": "Carrall Street main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-carrall"
+    },
+    {
+      "id": "pipe-101",
+      "a": "j-georgia-carrall",
+      "b": "j-prior-carrall",
+      "class": "local",
+      "name": "Carrall Street main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-carrall"
+    },
+    {
+      "id": "pipe-102",
+      "a": "j-powell-columbia",
+      "b": "j-cordova-columbia",
+      "class": "local",
+      "name": "Columbia Street main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-columbia"
+    },
+    {
+      "id": "pipe-103",
+      "a": "j-cordova-columbia",
+      "b": "j-hastings-columbia",
+      "class": "local",
+      "name": "Columbia Street main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-columbia"
+    },
+    {
+      "id": "pipe-104",
+      "a": "j-hastings-columbia",
+      "b": "j-pender-columbia",
+      "class": "local",
+      "name": "Columbia Street main",
+      "lengthM": 79,
+      "downstream": "j-hastings-columbia"
+    },
+    {
+      "id": "pipe-105",
+      "a": "j-pender-columbia",
+      "b": "j-keefer-columbia",
+      "class": "local",
+      "name": "Columbia Street main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-columbia"
+    },
+    {
+      "id": "pipe-106",
+      "a": "j-keefer-columbia",
+      "b": "j-georgia-columbia",
+      "class": "local",
+      "name": "Columbia Street main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-columbia"
+    },
+    {
+      "id": "pipe-107",
+      "a": "j-georgia-columbia",
+      "b": "j-prior-columbia",
+      "class": "local",
+      "name": "Columbia Street main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-columbia"
+    },
+    {
+      "id": "pipe-108",
+      "a": "j-powell-main",
+      "b": "j-cordova-main",
+      "class": "trunk",
+      "name": "Main Street main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-main"
+    },
+    {
+      "id": "pipe-109",
+      "a": "j-cordova-main",
+      "b": "j-hastings-main",
+      "class": "trunk",
+      "name": "Main Street main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-main"
+    },
+    {
+      "id": "pipe-110",
+      "a": "j-hastings-main",
+      "b": "j-pender-main",
+      "class": "trunk",
+      "name": "Main Street main",
+      "lengthM": 79,
+      "downstream": "j-hastings-main"
+    },
+    {
+      "id": "pipe-111",
+      "a": "j-pender-main",
+      "b": "j-keefer-main",
+      "class": "trunk",
+      "name": "Main Street main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-main"
+    },
+    {
+      "id": "pipe-112",
+      "a": "j-keefer-main",
+      "b": "j-georgia-main",
+      "class": "trunk",
+      "name": "Main Street main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-main"
+    },
+    {
+      "id": "pipe-113",
+      "a": "j-georgia-main",
+      "b": "j-prior-main",
+      "class": "trunk",
+      "name": "Main Street main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-main"
+    },
+    {
+      "id": "pipe-114",
+      "a": "j-powell-gore",
+      "b": "j-cordova-gore",
+      "class": "local",
+      "name": "Gore Avenue main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-gore"
+    },
+    {
+      "id": "pipe-115",
+      "a": "j-cordova-gore",
+      "b": "j-hastings-gore",
+      "class": "local",
+      "name": "Gore Avenue main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-gore"
+    },
+    {
+      "id": "pipe-116",
+      "a": "j-hastings-gore",
+      "b": "j-pender-gore",
+      "class": "local",
+      "name": "Gore Avenue main",
+      "lengthM": 79,
+      "downstream": "j-hastings-gore"
+    },
+    {
+      "id": "pipe-117",
+      "a": "j-pender-gore",
+      "b": "j-keefer-gore",
+      "class": "local",
+      "name": "Gore Avenue main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-gore"
+    },
+    {
+      "id": "pipe-118",
+      "a": "j-keefer-gore",
+      "b": "j-georgia-gore",
+      "class": "local",
+      "name": "Gore Avenue main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-gore"
+    },
+    {
+      "id": "pipe-119",
+      "a": "j-georgia-gore",
+      "b": "j-prior-gore",
+      "class": "local",
+      "name": "Gore Avenue main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-gore"
+    },
+    {
+      "id": "pipe-120",
+      "a": "j-powell-jackson",
+      "b": "j-cordova-jackson",
+      "class": "local",
+      "name": "Jackson Avenue main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-jackson"
+    },
+    {
+      "id": "pipe-121",
+      "a": "j-cordova-jackson",
+      "b": "j-hastings-jackson",
+      "class": "local",
+      "name": "Jackson Avenue main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-jackson"
+    },
+    {
+      "id": "pipe-122",
+      "a": "j-hastings-jackson",
+      "b": "j-pender-jackson",
+      "class": "local",
+      "name": "Jackson Avenue main",
+      "lengthM": 79,
+      "downstream": "j-hastings-jackson"
+    },
+    {
+      "id": "pipe-123",
+      "a": "j-pender-jackson",
+      "b": "j-keefer-jackson",
+      "class": "local",
+      "name": "Jackson Avenue main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-jackson"
+    },
+    {
+      "id": "pipe-124",
+      "a": "j-keefer-jackson",
+      "b": "j-georgia-jackson",
+      "class": "local",
+      "name": "Jackson Avenue main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-jackson"
+    },
+    {
+      "id": "pipe-125",
+      "a": "j-georgia-jackson",
+      "b": "j-prior-jackson",
+      "class": "local",
+      "name": "Jackson Avenue main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-jackson"
+    },
+    {
+      "id": "pipe-126",
+      "a": "j-powell-heatley",
+      "b": "j-cordova-heatley",
+      "class": "local",
+      "name": "Heatley Avenue main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-heatley"
+    },
+    {
+      "id": "pipe-127",
+      "a": "j-cordova-heatley",
+      "b": "j-hastings-heatley",
+      "class": "local",
+      "name": "Heatley Avenue main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-heatley"
+    },
+    {
+      "id": "pipe-128",
+      "a": "j-hastings-heatley",
+      "b": "j-pender-heatley",
+      "class": "local",
+      "name": "Heatley Avenue main",
+      "lengthM": 79,
+      "downstream": "j-hastings-heatley"
+    },
+    {
+      "id": "pipe-129",
+      "a": "j-pender-heatley",
+      "b": "j-keefer-heatley",
+      "class": "local",
+      "name": "Heatley Avenue main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-heatley"
+    },
+    {
+      "id": "pipe-130",
+      "a": "j-keefer-heatley",
+      "b": "j-georgia-heatley",
+      "class": "local",
+      "name": "Heatley Avenue main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-heatley"
+    },
+    {
+      "id": "pipe-131",
+      "a": "j-georgia-heatley",
+      "b": "j-prior-heatley",
+      "class": "local",
+      "name": "Heatley Avenue main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-heatley"
+    },
+    {
+      "id": "pipe-132",
+      "a": "j-powell-hawks",
+      "b": "j-cordova-hawks",
+      "class": "local",
+      "name": "Hawks Avenue main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-hawks"
+    },
+    {
+      "id": "pipe-133",
+      "a": "j-cordova-hawks",
+      "b": "j-hastings-hawks",
+      "class": "local",
+      "name": "Hawks Avenue main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-hawks"
+    },
+    {
+      "id": "pipe-134",
+      "a": "j-hastings-hawks",
+      "b": "j-pender-hawks",
+      "class": "local",
+      "name": "Hawks Avenue main",
+      "lengthM": 79,
+      "downstream": "j-hastings-hawks"
+    },
+    {
+      "id": "pipe-135",
+      "a": "j-pender-hawks",
+      "b": "j-keefer-hawks",
+      "class": "local",
+      "name": "Hawks Avenue main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-hawks"
+    },
+    {
+      "id": "pipe-136",
+      "a": "j-keefer-hawks",
+      "b": "j-georgia-hawks",
+      "class": "local",
+      "name": "Hawks Avenue main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-hawks"
+    },
+    {
+      "id": "pipe-137",
+      "a": "j-georgia-hawks",
+      "b": "j-prior-hawks",
+      "class": "local",
+      "name": "Hawks Avenue main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-hawks"
+    },
+    {
+      "id": "pipe-138",
+      "a": "j-powell-campbell",
+      "b": "j-cordova-campbell",
+      "class": "local",
+      "name": "Campbell Avenue main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-campbell"
+    },
+    {
+      "id": "pipe-139",
+      "a": "j-cordova-campbell",
+      "b": "j-hastings-campbell",
+      "class": "local",
+      "name": "Campbell Avenue main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-campbell"
+    },
+    {
+      "id": "pipe-140",
+      "a": "j-hastings-campbell",
+      "b": "j-pender-campbell",
+      "class": "local",
+      "name": "Campbell Avenue main",
+      "lengthM": 79,
+      "downstream": "j-hastings-campbell"
+    },
+    {
+      "id": "pipe-141",
+      "a": "j-pender-campbell",
+      "b": "j-keefer-campbell",
+      "class": "local",
+      "name": "Campbell Avenue main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-campbell"
+    },
+    {
+      "id": "pipe-142",
+      "a": "j-keefer-campbell",
+      "b": "j-georgia-campbell",
+      "class": "local",
+      "name": "Campbell Avenue main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-campbell"
+    },
+    {
+      "id": "pipe-143",
+      "a": "j-georgia-campbell",
+      "b": "j-prior-campbell",
+      "class": "local",
+      "name": "Campbell Avenue main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-campbell"
+    },
+    {
+      "id": "pipe-144",
+      "a": "j-powell-raymur",
+      "b": "j-cordova-raymur",
+      "class": "local",
+      "name": "Raymur Avenue main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-raymur"
+    },
+    {
+      "id": "pipe-145",
+      "a": "j-cordova-raymur",
+      "b": "j-hastings-raymur",
+      "class": "local",
+      "name": "Raymur Avenue main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-raymur"
+    },
+    {
+      "id": "pipe-146",
+      "a": "j-hastings-raymur",
+      "b": "j-pender-raymur",
+      "class": "local",
+      "name": "Raymur Avenue main",
+      "lengthM": 79,
+      "downstream": "j-hastings-raymur"
+    },
+    {
+      "id": "pipe-147",
+      "a": "j-pender-raymur",
+      "b": "j-keefer-raymur",
+      "class": "local",
+      "name": "Raymur Avenue main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-raymur"
+    },
+    {
+      "id": "pipe-148",
+      "a": "j-keefer-raymur",
+      "b": "j-georgia-raymur",
+      "class": "local",
+      "name": "Raymur Avenue main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-raymur"
+    },
+    {
+      "id": "pipe-149",
+      "a": "j-georgia-raymur",
+      "b": "j-prior-raymur",
+      "class": "local",
+      "name": "Raymur Avenue main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-raymur"
+    },
+    {
+      "id": "pipe-150",
+      "a": "j-powell-glen",
+      "b": "j-cordova-glen",
+      "class": "local",
+      "name": "Glen Drive main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-glen"
+    },
+    {
+      "id": "pipe-151",
+      "a": "j-cordova-glen",
+      "b": "j-hastings-glen",
+      "class": "local",
+      "name": "Glen Drive main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-glen"
+    },
+    {
+      "id": "pipe-152",
+      "a": "j-hastings-glen",
+      "b": "j-pender-glen",
+      "class": "local",
+      "name": "Glen Drive main",
+      "lengthM": 79,
+      "downstream": "j-hastings-glen"
+    },
+    {
+      "id": "pipe-153",
+      "a": "j-pender-glen",
+      "b": "j-keefer-glen",
+      "class": "local",
+      "name": "Glen Drive main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-glen"
+    },
+    {
+      "id": "pipe-154",
+      "a": "j-keefer-glen",
+      "b": "j-georgia-glen",
+      "class": "local",
+      "name": "Glen Drive main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-glen"
+    },
+    {
+      "id": "pipe-155",
+      "a": "j-georgia-glen",
+      "b": "j-prior-glen",
+      "class": "local",
+      "name": "Glen Drive main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-glen"
+    },
+    {
+      "id": "pipe-156",
+      "a": "j-powell-clark",
+      "b": "j-cordova-clark",
+      "class": "collector",
+      "name": "Clark Drive main",
+      "lengthM": 125.8,
+      "downstream": "j-powell-clark"
+    },
+    {
+      "id": "pipe-157",
+      "a": "j-cordova-clark",
+      "b": "j-hastings-clark",
+      "class": "collector",
+      "name": "Clark Drive main",
+      "lengthM": 76.8,
+      "downstream": "j-cordova-clark"
+    },
+    {
+      "id": "pipe-158",
+      "a": "j-hastings-clark",
+      "b": "j-pender-clark",
+      "class": "collector",
+      "name": "Clark Drive main",
+      "lengthM": 79,
+      "downstream": "j-hastings-clark"
+    },
+    {
+      "id": "pipe-159",
+      "a": "j-pender-clark",
+      "b": "j-keefer-clark",
+      "class": "collector",
+      "name": "Clark Drive main",
+      "lengthM": 161.4,
+      "downstream": "j-pender-clark"
+    },
+    {
+      "id": "pipe-160",
+      "a": "j-keefer-clark",
+      "b": "j-georgia-clark",
+      "class": "collector",
+      "name": "Clark Drive main",
+      "lengthM": 102.4,
+      "downstream": "j-keefer-clark"
+    },
+    {
+      "id": "pipe-161",
+      "a": "j-georgia-clark",
+      "b": "j-prior-clark",
+      "class": "collector",
+      "name": "Clark Drive main",
+      "lengthM": 604.5,
+      "downstream": "j-georgia-clark"
+    },
+    {
+      "id": "pipe-162",
+      "a": "j-powell-main",
+      "b": "outfall-burrard-inlet",
+      "class": "trunk",
+      "name": "Outfall trunk",
+      "lengthM": 909.5,
+      "downstream": "outfall-burrard-inlet"
+    },
+    {
+      "id": "pipe-163",
+      "a": "j-powell-heatley",
+      "b": "cso-heatley",
+      "class": "trunk",
+      "name": "CSO trunk",
+      "lengthM": 798.2,
+      "downstream": "cso-heatley"
+    }
+  ],
+  "accessPoints": [
+    {
+      "id": "mh-powell-cambie",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Cambie Street",
+      "x": 139690.8,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.10984,
+      "nodeId": "j-powell-cambie",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-abbott",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Abbott Street",
+      "x": 144427.7,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.1078,
+      "nodeId": "j-powell-abbott",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-carrall",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Carrall Street",
+      "x": 152902.9,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.10415,
+      "nodeId": "j-powell-carrall",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-columbia",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Columbia Street",
+      "x": 156850.3,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.10245,
+      "nodeId": "j-powell-columbia",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-main",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Main Street",
+      "x": 162585.6,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.09998,
+      "nodeId": "j-powell-main",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-gore",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Gore Avenue",
+      "x": 168344.1,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.0975,
+      "nodeId": "j-powell-gore",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-jackson",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Jackson Avenue",
+      "x": 172872,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.09555,
+      "nodeId": "j-powell-jackson",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-heatley",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Heatley Avenue",
+      "x": 178328.7,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.0932,
+      "nodeId": "j-powell-heatley",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-hawks",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Hawks Avenue",
+      "x": 182972.7,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.0912,
+      "nodeId": "j-powell-hawks",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-campbell",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Campbell Avenue",
+      "x": 187384.4,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.0893,
+      "nodeId": "j-powell-campbell",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-raymur",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Raymur Avenue",
+      "x": 191796.2,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.0874,
+      "nodeId": "j-powell-raymur",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-glen",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Glen Drive",
+      "x": 197833.4,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.0848,
+      "nodeId": "j-powell-glen",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-powell-clark",
+      "kind": "manhole",
+      "name": "Manhole — Powell Street & Clark Drive",
+      "x": 212461.9,
+      "y": 130627.3,
+      "lat": 49.28333,
+      "lon": -123.0785,
+      "nodeId": "j-powell-clark",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-cambie",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Cambie Street",
+      "x": 139690.8,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.10984,
+      "nodeId": "j-cordova-cambie",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-abbott",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Abbott Street",
+      "x": 144427.7,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.1078,
+      "nodeId": "j-cordova-abbott",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-carrall",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Carrall Street",
+      "x": 152902.9,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.10415,
+      "nodeId": "j-cordova-carrall",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-columbia",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Columbia Street",
+      "x": 156850.3,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.10245,
+      "nodeId": "j-cordova-columbia",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-main",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Main Street",
+      "x": 162585.6,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.09998,
+      "nodeId": "j-cordova-main",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-gore",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Gore Avenue",
+      "x": 168344.1,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.0975,
+      "nodeId": "j-cordova-gore",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-jackson",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Jackson Avenue",
+      "x": 172872,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.09555,
+      "nodeId": "j-cordova-jackson",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-heatley",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Heatley Avenue",
+      "x": 178328.7,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.0932,
+      "nodeId": "j-cordova-heatley",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-hawks",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Hawks Avenue",
+      "x": 182972.7,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.0912,
+      "nodeId": "j-cordova-hawks",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-campbell",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Campbell Avenue",
+      "x": 187384.4,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.0893,
+      "nodeId": "j-cordova-campbell",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-raymur",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Raymur Avenue",
+      "x": 191796.2,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.0874,
+      "nodeId": "j-cordova-raymur",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-glen",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Glen Drive",
+      "x": 197833.4,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.0848,
+      "nodeId": "j-cordova-glen",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-cordova-clark",
+      "kind": "manhole",
+      "name": "Manhole — Cordova Street & Clark Drive",
+      "x": 212461.9,
+      "y": 134652.7,
+      "lat": 49.2822,
+      "lon": -123.0785,
+      "nodeId": "j-cordova-clark",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-cambie",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Cambie Street",
+      "x": 139690.8,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.10984,
+      "nodeId": "j-hastings-cambie",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-abbott",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Abbott Street",
+      "x": 144427.7,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.1078,
+      "nodeId": "j-hastings-abbott",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-carrall",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Carrall Street",
+      "x": 152902.9,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.10415,
+      "nodeId": "j-hastings-carrall",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-columbia",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Columbia Street",
+      "x": 156850.3,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.10245,
+      "nodeId": "j-hastings-columbia",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-main",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Main Street",
+      "x": 162585.6,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.09998,
+      "nodeId": "j-hastings-main",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-gore",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Gore Avenue",
+      "x": 168344.1,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.0975,
+      "nodeId": "j-hastings-gore",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-jackson",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Jackson Avenue",
+      "x": 172872,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.09555,
+      "nodeId": "j-hastings-jackson",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-heatley",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Heatley Avenue",
+      "x": 178328.7,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.0932,
+      "nodeId": "j-hastings-heatley",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-hawks",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Hawks Avenue",
+      "x": 182972.7,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.0912,
+      "nodeId": "j-hastings-hawks",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-campbell",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Campbell Avenue",
+      "x": 187384.4,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.0893,
+      "nodeId": "j-hastings-campbell",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-raymur",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Raymur Avenue",
+      "x": 191796.2,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.0874,
+      "nodeId": "j-hastings-raymur",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-glen",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Glen Drive",
+      "x": 197833.4,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.0848,
+      "nodeId": "j-hastings-glen",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-hastings-clark",
+      "kind": "manhole",
+      "name": "Manhole — Hastings Street & Clark Drive",
+      "x": 212461.9,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.0785,
+      "nodeId": "j-hastings-clark",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-cambie",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Cambie Street",
+      "x": 139690.8,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.10984,
+      "nodeId": "j-pender-cambie",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-abbott",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Abbott Street",
+      "x": 144427.7,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.1078,
+      "nodeId": "j-pender-abbott",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-carrall",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Carrall Street",
+      "x": 152902.9,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.10415,
+      "nodeId": "j-pender-carrall",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-columbia",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Columbia Street",
+      "x": 156850.3,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.10245,
+      "nodeId": "j-pender-columbia",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-main",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Main Street",
+      "x": 162585.6,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.09998,
+      "nodeId": "j-pender-main",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-gore",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Gore Avenue",
+      "x": 168344.1,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.0975,
+      "nodeId": "j-pender-gore",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-jackson",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Jackson Avenue",
+      "x": 172872,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.09555,
+      "nodeId": "j-pender-jackson",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-heatley",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Heatley Avenue",
+      "x": 178328.7,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.0932,
+      "nodeId": "j-pender-heatley",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-hawks",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Hawks Avenue",
+      "x": 182972.7,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.0912,
+      "nodeId": "j-pender-hawks",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-campbell",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Campbell Avenue",
+      "x": 187384.4,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.0893,
+      "nodeId": "j-pender-campbell",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-raymur",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Raymur Avenue",
+      "x": 191796.2,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.0874,
+      "nodeId": "j-pender-raymur",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-glen",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Glen Drive",
+      "x": 197833.4,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.0848,
+      "nodeId": "j-pender-glen",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-pender-clark",
+      "kind": "manhole",
+      "name": "Manhole — Pender Street & Clark Drive",
+      "x": 212461.9,
+      "y": 139639.8,
+      "lat": 49.2808,
+      "lon": -123.0785,
+      "nodeId": "j-pender-clark",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-cambie",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Cambie Street",
+      "x": 139690.8,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.10984,
+      "nodeId": "j-keefer-cambie",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-abbott",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Abbott Street",
+      "x": 144427.7,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.1078,
+      "nodeId": "j-keefer-abbott",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-carrall",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Carrall Street",
+      "x": 152902.9,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.10415,
+      "nodeId": "j-keefer-carrall",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-columbia",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Columbia Street",
+      "x": 156850.3,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.10245,
+      "nodeId": "j-keefer-columbia",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-main",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Main Street",
+      "x": 162585.6,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.09998,
+      "nodeId": "j-keefer-main",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-gore",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Gore Avenue",
+      "x": 168344.1,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.0975,
+      "nodeId": "j-keefer-gore",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-jackson",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Jackson Avenue",
+      "x": 172872,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.09555,
+      "nodeId": "j-keefer-jackson",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-heatley",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Heatley Avenue",
+      "x": 178328.7,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.0932,
+      "nodeId": "j-keefer-heatley",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-hawks",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Hawks Avenue",
+      "x": 182972.7,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.0912,
+      "nodeId": "j-keefer-hawks",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-campbell",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Campbell Avenue",
+      "x": 187384.4,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.0893,
+      "nodeId": "j-keefer-campbell",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-raymur",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Raymur Avenue",
+      "x": 191796.2,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.0874,
+      "nodeId": "j-keefer-raymur",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-glen",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Glen Drive",
+      "x": 197833.4,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.0848,
+      "nodeId": "j-keefer-glen",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-keefer-clark",
+      "kind": "manhole",
+      "name": "Manhole — Keefer Street & Clark Drive",
+      "x": 212461.9,
+      "y": 144805.1,
+      "lat": 49.27935,
+      "lon": -123.0785,
+      "nodeId": "j-keefer-clark",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-cambie",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Cambie Street",
+      "x": 139690.8,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.10984,
+      "nodeId": "j-georgia-cambie",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-abbott",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Abbott Street",
+      "x": 144427.7,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.1078,
+      "nodeId": "j-georgia-abbott",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-carrall",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Carrall Street",
+      "x": 152902.9,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.10415,
+      "nodeId": "j-georgia-carrall",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-columbia",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Columbia Street",
+      "x": 156850.3,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.10245,
+      "nodeId": "j-georgia-columbia",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-main",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Main Street",
+      "x": 162585.6,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.09998,
+      "nodeId": "j-georgia-main",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-gore",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Gore Avenue",
+      "x": 168344.1,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.0975,
+      "nodeId": "j-georgia-gore",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-jackson",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Jackson Avenue",
+      "x": 172872,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.09555,
+      "nodeId": "j-georgia-jackson",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-heatley",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Heatley Avenue",
+      "x": 178328.7,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.0932,
+      "nodeId": "j-georgia-heatley",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-hawks",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Hawks Avenue",
+      "x": 182972.7,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.0912,
+      "nodeId": "j-georgia-hawks",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-campbell",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Campbell Avenue",
+      "x": 187384.4,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.0893,
+      "nodeId": "j-georgia-campbell",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-raymur",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Raymur Avenue",
+      "x": 191796.2,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.0874,
+      "nodeId": "j-georgia-raymur",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-glen",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Glen Drive",
+      "x": 197833.4,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.0848,
+      "nodeId": "j-georgia-glen",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-georgia-clark",
+      "kind": "manhole",
+      "name": "Manhole — Georgia Street & Clark Drive",
+      "x": 212461.9,
+      "y": 148082.3,
+      "lat": 49.27843,
+      "lon": -123.0785,
+      "nodeId": "j-georgia-clark",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-cambie",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Cambie Street",
+      "x": 139690.8,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.10984,
+      "nodeId": "j-prior-cambie",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-abbott",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Abbott Street",
+      "x": 144427.7,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.1078,
+      "nodeId": "j-prior-abbott",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-carrall",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Carrall Street",
+      "x": 152902.9,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.10415,
+      "nodeId": "j-prior-carrall",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-columbia",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Columbia Street",
+      "x": 156850.3,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.10245,
+      "nodeId": "j-prior-columbia",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-main",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Main Street",
+      "x": 162585.6,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.09998,
+      "nodeId": "j-prior-main",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-gore",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Gore Avenue",
+      "x": 168344.1,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.0975,
+      "nodeId": "j-prior-gore",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-jackson",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Jackson Avenue",
+      "x": 172872,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.09555,
+      "nodeId": "j-prior-jackson",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-heatley",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Heatley Avenue",
+      "x": 178328.7,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.0932,
+      "nodeId": "j-prior-heatley",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-hawks",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Hawks Avenue",
+      "x": 182972.7,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.0912,
+      "nodeId": "j-prior-hawks",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-campbell",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Campbell Avenue",
+      "x": 187384.4,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.0893,
+      "nodeId": "j-prior-campbell",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-raymur",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Raymur Avenue",
+      "x": 191796.2,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.0874,
+      "nodeId": "j-prior-raymur",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-glen",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Glen Drive",
+      "x": 197833.4,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.0848,
+      "nodeId": "j-prior-glen",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "mh-prior-clark",
+      "kind": "manhole",
+      "name": "Manhole — Prior Street / Terminal Avenue & Clark Drive",
+      "x": 212461.9,
+      "y": 167425.3,
+      "lat": 49.273,
+      "lon": -123.0785,
+      "nodeId": "j-prior-clark",
+      "provenance": "derived: one per dealt street junction (map.js specs)"
+    },
+    {
+      "id": "grate-hastings-cambie-abbott",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Cambie Street–Abbott Street",
+      "x": 142059.2,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.10882,
+      "nodeId": "j-hastings-cambie",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-hastings-abbott-carrall",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Abbott Street–Carrall Street",
+      "x": 148665.3,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.105975,
+      "nodeId": "j-hastings-abbott",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-hastings-carrall-columbia",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Carrall Street–Columbia Street",
+      "x": 154876.6,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.1033,
+      "nodeId": "j-hastings-carrall",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-hastings-columbia-main",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Columbia Street–Main Street",
+      "x": 159718,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.101215,
+      "nodeId": "j-hastings-columbia",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-hastings-main-gore",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Main Street–Gore Avenue",
+      "x": 165464.9,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.09874,
+      "nodeId": "j-hastings-main",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-hastings-gore-jackson",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Gore Avenue–Jackson Avenue",
+      "x": 170608.1,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.096525,
+      "nodeId": "j-hastings-gore",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-hastings-jackson-heatley",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Jackson Avenue–Heatley Avenue",
+      "x": 175600.4,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.094375,
+      "nodeId": "j-hastings-jackson",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-hastings-heatley-hawks",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Heatley Avenue–Hawks Avenue",
+      "x": 180650.7,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.0922,
+      "nodeId": "j-hastings-heatley",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-hastings-hawks-campbell",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Hawks Avenue–Campbell Avenue",
+      "x": 185178.6,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.09025,
+      "nodeId": "j-hastings-hawks",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-hastings-campbell-raymur",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Campbell Avenue–Raymur Avenue",
+      "x": 189590.3,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.08835,
+      "nodeId": "j-hastings-campbell",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-hastings-raymur-glen",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Raymur Avenue–Glen Drive",
+      "x": 194814.8,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.0861,
+      "nodeId": "j-hastings-raymur",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-hastings-glen-clark",
+      "kind": "grate",
+      "name": "Storm grate — hastings mid-block Glen Drive–Clark Drive",
+      "x": 205147.7,
+      "y": 137302.6,
+      "lat": 49.281456,
+      "lon": -123.08165,
+      "nodeId": "j-hastings-glen",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-cambie-abbott",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Cambie Street–Abbott Street",
+      "x": 142059.2,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.10882,
+      "nodeId": "j-pender-cambie",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-abbott-carrall",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Abbott Street–Carrall Street",
+      "x": 148665.3,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.105975,
+      "nodeId": "j-pender-abbott",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-carrall-columbia",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Carrall Street–Columbia Street",
+      "x": 154876.6,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.1033,
+      "nodeId": "j-pender-carrall",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-columbia-main",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Columbia Street–Main Street",
+      "x": 159718,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.101215,
+      "nodeId": "j-pender-columbia",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-main-gore",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Main Street–Gore Avenue",
+      "x": 165464.9,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.09874,
+      "nodeId": "j-pender-main",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-gore-jackson",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Gore Avenue–Jackson Avenue",
+      "x": 170608.1,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.096525,
+      "nodeId": "j-pender-gore",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-jackson-heatley",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Jackson Avenue–Heatley Avenue",
+      "x": 175600.4,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.094375,
+      "nodeId": "j-pender-jackson",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-heatley-hawks",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Heatley Avenue–Hawks Avenue",
+      "x": 180650.7,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.0922,
+      "nodeId": "j-pender-heatley",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-hawks-campbell",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Hawks Avenue–Campbell Avenue",
+      "x": 185178.6,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.09025,
+      "nodeId": "j-pender-hawks",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-campbell-raymur",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Campbell Avenue–Raymur Avenue",
+      "x": 189590.3,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.08835,
+      "nodeId": "j-pender-campbell",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-raymur-glen",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Raymur Avenue–Glen Drive",
+      "x": 194814.8,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.0861,
+      "nodeId": "j-pender-raymur",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-pender-glen-clark",
+      "kind": "grate",
+      "name": "Storm grate — pender mid-block Glen Drive–Clark Drive",
+      "x": 205147.7,
+      "y": 139831.8,
+      "lat": 49.280746,
+      "lon": -123.08165,
+      "nodeId": "j-pender-glen",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-main-powell-cordova",
+      "kind": "grate",
+      "name": "Storm grate — Main mid-block Powell Street–Cordova Street",
+      "x": 162777.6,
+      "y": 132640,
+      "lat": 49.282765,
+      "lon": -123.099897,
+      "nodeId": "j-powell-main",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-main-cordova-hastings",
+      "kind": "grate",
+      "name": "Storm grate — Main mid-block Cordova Street–Hastings Street",
+      "x": 162777.6,
+      "y": 135881.6,
+      "lat": 49.281855,
+      "lon": -123.099897,
+      "nodeId": "j-cordova-main",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-main-hastings-pender",
+      "kind": "grate",
+      "name": "Storm grate — Main mid-block Hastings Street–Pender Street",
+      "x": 162777.6,
+      "y": 138375.2,
+      "lat": 49.281155,
+      "lon": -123.099897,
+      "nodeId": "j-hastings-main",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-main-pender-keefer",
+      "kind": "grate",
+      "name": "Storm grate — Main mid-block Pender Street–Keefer Street",
+      "x": 162777.6,
+      "y": 142222.4,
+      "lat": 49.280075,
+      "lon": -123.099897,
+      "nodeId": "j-pender-main",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-main-keefer-georgia",
+      "kind": "grate",
+      "name": "Storm grate — Main mid-block Keefer Street–Georgia Street",
+      "x": 162777.6,
+      "y": 146443.7,
+      "lat": 49.27889,
+      "lon": -123.099897,
+      "nodeId": "j-keefer-main",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "grate-main-georgia-prior",
+      "kind": "grate",
+      "name": "Storm grate — Main mid-block Georgia Street–Prior Street / Terminal Avenue",
+      "x": 162777.6,
+      "y": 157753.8,
+      "lat": 49.275715,
+      "lon": -123.099897,
+      "nodeId": "j-georgia-main",
+      "provenance": "derived: block midpoint of the dealt grid, curb offset 6 m"
+    },
+    {
+      "id": "washroom-main-hastings",
+      "kind": "washroom",
+      "name": "Underground washroom — Main & Hastings",
+      "x": 162585.6,
+      "y": 137110.6,
+      "lat": 49.28151,
+      "lon": -123.09998,
+      "nodeId": "j-hastings-main",
+      "provenance": "verified: RFC-004 SS1 — underground public washroom at Main & Hastings"
+    },
+    {
+      "id": "washroom-victory-square",
+      "kind": "washroom",
+      "name": "Underground washroom — Victory Square",
+      "x": 138410.8,
+      "y": 138550.6,
+      "lat": 49.281106,
+      "lon": -123.110391,
+      "nodeId": "j-hastings-cambie",
+      "provenance": "verified: RFC-004 SS1 — underground public washroom at Victory Square (SW corner Cambie & Hastings, offset 45 m S / 40 m W of the junction)"
+    },
+    {
+      "id": "access-outfall-burrard-inlet",
+      "kind": "outfall",
+      "name": "Burrard Inlet outfall — shore access",
+      "x": 162585.6,
+      "y": 101523.8,
+      "lat": 49.2915,
+      "lon": -123.09998,
+      "nodeId": "outfall-burrard-inlet",
+      "provenance": "fictionalized: outfall placement on the Main/Heatley alignments, Burrard Inlet shore"
+    },
+    {
+      "id": "access-cso-heatley",
+      "kind": "cso",
+      "name": "Heatley CSO gate — shore access",
+      "x": 178328.7,
+      "y": 105086.1,
+      "lat": 49.2905,
+      "lon": -123.0932,
+      "nodeId": "cso-heatley",
+      "provenance": "fictionalized: outfall placement on the Main/Heatley alignments, Burrard Inlet shore"
+    }
+  ],
+  "chambers": [
+    {
+      "id": "chamber-main-keefer",
+      "nodeId": "j-keefer-main",
+      "name": "Dry chamber off Main & Keefer",
+      "x": 162585.6,
+      "y": 144805.1,
+      "capacity": 6,
+      "provenance": "fictionalized: side chambers on real junctions"
+    },
+    {
+      "id": "chamber-carrall-cordova",
+      "nodeId": "j-cordova-carrall",
+      "name": "Brick side chamber off Carrall & Cordova",
+      "x": 152902.9,
+      "y": 134652.7,
+      "capacity": 4,
+      "provenance": "fictionalized: side chambers on real junctions"
+    },
+    {
+      "id": "chamber-gore-pender",
+      "nodeId": "j-pender-gore",
+      "name": "Dry chamber off Gore & Pender",
+      "x": 168344.1,
+      "y": 139639.8,
+      "capacity": 5,
+      "provenance": "fictionalized: side chambers on real junctions"
+    },
+    {
+      "id": "chamber-abbott-georgia",
+      "nodeId": "j-georgia-abbott",
+      "name": "Dry chamber off Abbott & Georgia",
+      "x": 144427.7,
+      "y": 148082.3,
+      "capacity": 3,
+      "provenance": "fictionalized: side chambers on real junctions"
+    }
+  ],
+  "rules": {
+    "light": {
+      "belowGradeAmbient": 0,
+      "note": "Below grade there is no ambient light. Light exists only as sources: daylight shafts at open access points (strongest at noon, gone at night), carried lights, crew work lights, the washroom stairwells (lit whenever the washroom above is open).",
+      "sources": [
+        {
+          "kind": "access-shaft-day",
+          "radiusM": 9,
+          "dayOnly": true,
+          "peakHour": 13
+        },
+        {
+          "kind": "washroom-stairwell",
+          "radiusM": 8,
+          "dayOnly": false
+        },
+        {
+          "kind": "crew-work-light",
+          "radiusM": 12,
+          "dayOnly": false
+        },
+        {
+          "kind": "headlamp",
+          "radiusM": 6,
+          "dayOnly": false
+        }
+      ],
+      "grateShaftFalloffPerHour": 0.18
+    },
+    "water": {
+      "note": "Flow depth per pipe class per weather state lives in pipeClasses (dryFlowM/rainFlowM/stormFlowM). A pipe whose flow depth exceeds passableMaxM is flooded: no foot passage, and its cryptid/dweller dealing moves to chambers.",
+      "passableMaxM": 0.85,
+      "csoRule": "On storm weather the Heatley CSO gate discharges: the cso-heatley trunk runs at stormFlowM and an overflow event is dealt for the night.",
+      "tidalRule": "The Burrard Inlet outfall is tide-gated: at high tide its last 30 m are impassable regardless of weather."
+    },
+    "placement": {
+      "corridorMarginM": 2.2,
+      "note": "A below-grade placement is legal inside a chamber, or within corridorMarginM of a pipe centreline. Anywhere else under the block is soil, brick and other people's basements."
+    }
+  },
+  "crews": [
+    {
+      "id": "crew-sewer-3",
+      "name": "City Sewer Crew 3",
+      "vests": "orange",
+      "window": {
+        "startMinute": 420,
+        "endMinute": 900
+      },
+      "manholesPerShift": 3
+    },
+    {
+      "id": "crew-sewer-7",
+      "name": "City Sewer Crew 7 (nights)",
+      "vests": "orange",
+      "window": {
+        "startMinute": 1320,
+        "endMinute": 360
+      },
+      "manholesPerShift": 2
+    },
+    {
+      "id": "crew-washroom",
+      "name": "Washroom attendants (orange vests)",
+      "vests": "orange",
+      "window": {
+        "startMinute": 480,
+        "endMinute": 1200
+      },
+      "manholesPerShift": 0
+    }
+  ],
+  "dwellers": [
+    {
+      "id": "dweller-marnie",
+      "name": "Marnie",
+      "note": "Keeps the Main & Keefer chamber swept. Trades surface news for batteries."
+    },
+    {
+      "id": "dweller-tobe",
+      "name": "Tobe",
+      "note": "Runs messages between chambers. Knows every pipe by its sound."
+    },
+    {
+      "id": "dweller-ansel",
+      "name": "Ansel",
+      "note": "Sleeps Carrall & Cordova. Carves tallies of high-water marks."
+    },
+    {
+      "id": "dweller-pru",
+      "name": "Pru",
+      "note": "Gore & Pender. Keeps a garden of exactly one mushroom, allegedly."
+    },
+    {
+      "id": "dweller-iko",
+      "name": "Iko",
+      "note": "Abbott & Georgia. Surfaces only through the Victory Square washroom stairs."
+    },
+    {
+      "id": "dweller-sam-reyes",
+      "name": "Sam Reyes",
+      "note": "Newest under. Still maps the collectors on a paper chart."
+    }
+  ],
+  "cryptids": [
+    {
+      "id": "reptilian",
+      "name": "The Reptilian",
+      "homePipeClass": "trunk",
+      "evidence": {
+        "tracks": "Three-toed prints in the silt, pressed deep, widely spaced.",
+        "sounds": "A slow scraping along the trunk main — then stillness, held too long.",
+        "glimpse": "A scaled forearm, unhurried, withdrawing into a side pipe.",
+        "body": "The tall one, standing in the trunk main, polite as a landlord."
+      }
+    },
+    {
+      "id": "grey-alien",
+      "name": "The Grey",
+      "homePipeClass": "collector",
+      "evidence": {
+        "tracks": "Grey dust handprints at grate height. Too many fingers, every time.",
+        "sounds": "A tone like a struck pipe, felt in the teeth more than heard.",
+        "glimpse": "Two black lenses at grate height, level with yours, gone.",
+        "body": "It was only ever borrowing the dark. It gives it back."
+      }
+    },
+    {
+      "id": "illuminati-cultist",
+      "name": "The Robed Ones",
+      "homePipeClass": "collector",
+      "evidence": {
+        "tracks": "Chalk eye sigils on the Cordova main, freshly drawn, still dusty.",
+        "sounds": "Chanting in an unknown meter, many voices, from the Cordova main.",
+        "glimpse": "A robe hem. A gold ring. Gone around the bend, silently.",
+        "body": "They were holding a meeting. Minutes were being taken."
+      }
+    },
+    {
+      "id": "mole-elder",
+      "name": "The Mole Elder",
+      "homePipeClass": "local",
+      "evidence": {
+        "tracks": "Careful stacked offerings of bottle caps along a local main.",
+        "sounds": "Knocking code on the pipe: three, three, two. Then an answer.",
+        "glimpse": "A headlamp switching off, instantly, the moment yours finds it.",
+        "body": "The eldest of the under-people, who remembers the surface streets from before the surface did."
+      }
+    }
+  ],
+  "dials": {
+    "cryptid": {
+      "evidenceChancePerTypePerNight": 0.06,
+      "glimpseChanceGivenEvidence": 0.18,
+      "bodyChanceGivenGlimpse": 0.045,
+      "stormMultiplier": 1.8,
+      "maxBodyEncountersPerNight": 1,
+      "note": "Evidence first, always: a body is only dealt on a night that already dealt a glimpse for that type, and a glimpse only on a night with evidence. Unconditional body rate = 0.06 x 0.18 x 0.045 = 0.000486 per type per night (x1.8 on storm nights), before the one-body-per-night cap."
+    }
+  }
+}

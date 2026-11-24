@@ -1,0 +1,202 @@
+{
+  "castle": {
+    "anchoredTo": "Waterfront Station apron (GTFS stop 12034), resolved at runtime from waterfront.js WATERFRONT_STATION.apron",
+    "note": "WO-7: 'Waterfront Station done up real good \u2014 literally the Disney castle. Zack's words, Zack's joke, build exactly that.' Dressing data for the renderer: pieces are footprints (wM x dM) + heightM, offset in metres from the apron centre. Art itself is the renderer's; the geography underneath stays the feed's.",
+    "pieces": [
+      {
+        "dM": 26,
+        "dxM": 0,
+        "dyM": 6,
+        "hM": 30,
+        "id": "main-keep",
+        "kind": "keep",
+        "palette": "rose-stone",
+        "wM": 44
+      },
+      {
+        "dM": 8,
+        "dxM": 0,
+        "dyM": 6,
+        "hM": 52,
+        "id": "centre-spire",
+        "kind": "spire",
+        "palette": "gold-tip",
+        "wM": 8
+      },
+      {
+        "dM": 11,
+        "dxM": -26,
+        "dyM": 2,
+        "hM": 38,
+        "id": "turret-west",
+        "kind": "turret",
+        "palette": "blue-cone",
+        "wM": 11
+      },
+      {
+        "dM": 11,
+        "dxM": 26,
+        "dyM": 2,
+        "hM": 38,
+        "id": "turret-east",
+        "kind": "turret",
+        "palette": "blue-cone",
+        "wM": 11
+      },
+      {
+        "dM": 7,
+        "dxM": -16,
+        "dyM": 12,
+        "hM": 30,
+        "id": "turret-west-small",
+        "kind": "turret",
+        "palette": "blue-cone",
+        "wM": 7
+      },
+      {
+        "dM": 7,
+        "dxM": 16,
+        "dyM": 12,
+        "hM": 30,
+        "id": "turret-east-small",
+        "kind": "turret",
+        "palette": "blue-cone",
+        "wM": 7
+      },
+      {
+        "dM": 10,
+        "dxM": 0,
+        "dyM": -12,
+        "hM": 44,
+        "id": "clock-tower",
+        "kind": "clock-tower",
+        "palette": "rose-stone",
+        "wM": 10
+      },
+      {
+        "dM": 8,
+        "dxM": 0,
+        "dyM": 20,
+        "hM": 16,
+        "id": "gatehouse",
+        "kind": "gatehouse",
+        "palette": "rose-stone",
+        "wM": 16
+      },
+      {
+        "dM": 1,
+        "dxM": 0,
+        "dyM": 19,
+        "hM": 10,
+        "id": "banner-row",
+        "kind": "banners",
+        "palette": "heraldic",
+        "wM": 40
+      },
+      {
+        "dM": 28,
+        "dxM": 0,
+        "dyM": 6,
+        "hM": 31,
+        "id": "gold-trim",
+        "kind": "trim",
+        "palette": "gold",
+        "wM": 46
+      }
+    ],
+    "style": "disney-castle"
+  },
+  "death": {
+    "cause": "crabs",
+    "condition": "A boarded northbound SeaBus ride from Waterfront Station completing its crossing at Lonsdale Quay. No other condition in this module kills: not standing on either apron, not a sailing passing unboarded, not a southbound plan (refused \u2014 there is no living boarding at Lonsdale), not a missed last sailing.",
+    "message": "the people of north van paid them to feed you to the crabs.",
+    "provenance": "WO-7 verbatim. Carried as data in waterfront.js (WO7_DEATH_MESSAGE); this copy is the data record \u2014 tools/lonsdale_test.mjs proves the two byte-identical. The module returns waterfront.js's constant, never this copy.",
+    "vocabularyNote": "stain.js DEATH_CAUSES is a closed vocabulary and does not carry 'crabs'; adding it (one line, next to WO-5's 'shipped'/'crushed') is the wiring lane's call \u2014 this lane is new-files-only and does not touch stain.js."
+  },
+  "landing": {
+    "anchoredTo": "Lonsdale Quay apron (GTFS stop 99958), resolved at runtime from waterfront.js LONSDALE_TERMINAL.apron",
+    "note": "The far shore is the dressed landing only: the apron, what stands on it, and the ride back that never happens. Beyond the apron is open water in every answer this module gives.",
+    "pieces": [
+      {
+        "dM": 1,
+        "dxM": 0,
+        "dyM": -14,
+        "hM": 6,
+        "id": "quay-sign",
+        "kind": "sign",
+        "palette": "quay-teal",
+        "text": "LONSDALE QUAY",
+        "wM": 14
+      },
+      {
+        "dM": 6,
+        "dxM": -24,
+        "dyM": 8,
+        "hM": 2,
+        "id": "crab-pots",
+        "kind": "crab-pots",
+        "palette": "rust-wire",
+        "wM": 10
+      },
+      {
+        "dM": 5,
+        "dxM": 22,
+        "dyM": 10,
+        "hM": 2,
+        "id": "crab-pots-2",
+        "kind": "crab-pots",
+        "palette": "rust-wire",
+        "wM": 8
+      },
+      {
+        "dM": 1,
+        "dxM": 0,
+        "dyM": 0,
+        "hM": 5,
+        "id": "lamp-row",
+        "kind": "lamps",
+        "palette": "warm-lamp",
+        "wM": 60
+      },
+      {
+        "dM": 6,
+        "dxM": 0,
+        "dyM": -6,
+        "hM": 2,
+        "id": "the-people-of-north-van",
+        "kind": "crowd",
+        "palette": "north-shore-best",
+        "text": "They are waiting on the landing. They paid for this.",
+        "wM": 30
+      },
+      {
+        "dM": 4,
+        "dxM": 10,
+        "dyM": -15,
+        "hM": 12,
+        "id": "gulls",
+        "kind": "gulls",
+        "palette": "gull-white",
+        "wM": 20
+      },
+      {
+        "dM": 1,
+        "dxM": -14,
+        "dyM": -12,
+        "hM": 3,
+        "id": "notice-board",
+        "kind": "notice",
+        "palette": "municipal",
+        "text": "BY ORDER OF THE DISTRICT: NO RETURN SAILINGS FOR SKIDS.",
+        "wM": 4
+      }
+    ]
+  },
+  "meta": {
+    "boundary": "North Shore ground is NOT compiled (WO-2). The far side is the dressed Lonsdale landing on the WO-2 apron + the ride. Nothing in this file invents North Shore geography.",
+    "consumes": "client/js/systems/waterfront.js (WO-2): terminals, aprons, SeaBus timetable + shapes, WO7_DEATH_MESSAGE",
+    "frame": "32 px/m, origin 49.320/-123.170 (via waterfront.js / DTES_DATA.meta \u2014 not restated here)",
+    "source": "docs/WORK-ORDER-WORLD-EXPANSION.md WO-7, Zack's words",
+    "workOrder": "WO-7 \u2014 Waterfront Station + the SeaBus (the off-map ride)"
+  }
+}

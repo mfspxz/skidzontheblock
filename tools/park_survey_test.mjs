@@ -20,14 +20,15 @@
 // build_park_survey_050.mjs (050),
 // build_park_survey_051.mjs (051),
 // build_park_survey_052.mjs (052),
-// build_park_survey_053.mjs (053) and
-// build_park_survey_054.mjs (054).
+// build_park_survey_053.mjs (053),
+// build_park_survey_054.mjs (054) and
+// build_park_survey_055.mjs (055).
 // Orders covered: 041 harbour-green, 042 coal-harbour,
 // 043 cathedral-square, 044 devonian-harbour, 045 nelson-park,
 // 046 barclay-heritage-square, 047 sunset-beach,
 // 048 alexandra-park, 049 morton-park, 050 david-lam-park,
 // 051 george-wainborn-park, 052 emery-barnes-park,
-// 053 coopers-park, 054 creekside-park.
+// 053 coopers-park, 054 creekside-park, 055 vanier-park.
 // The first two close gap-patch bounds (gap point + dealt
 // washroom as containment anchors); 043, 044, 045 and 046 are
 // census parks — no gap patch, no washroom — so their
@@ -173,7 +174,38 @@
 // boundaries at 0 m recompute in the shoreRelation
 // block (which for a two-parcel entry runs over BOTH
 // parcels) and in the twoParcels block's per-parcel
-// split.
+// split. 055 shares 044–054's dest-inside shape (the
+// point stands in the PRIMARY parcel, named in its
+// record, as 049/054 named it) and carries the
+// survey's THIRD two-parcel boundary and its first
+// RELATION boundary: OSM maps the park as one
+// multipolygon relation (17511676, wikidata
+// Q7914902 — the park's own) whose two outer ways are
+// each closed rings (23198536 primary, 124 vertices,
+// 198,785 m²; 1275791647 second, 40 vertices,
+// 12,118 m²; disjoint, 6.9 m apart; the area figure
+// the COMBINED 210,903 m², ratio 1.24 — agreement) —
+// its twoParcels block recomputes both rings, their
+// disjointness, the gap and the combined area, as
+// 049/054's did, with the parcels[0] identity check
+// generalized to the primary ring's way id (the
+// entry's boundary provenance is the relation's, so
+// 055's facts carry parcelOsmId beside osmId). It
+// repeats 050's washroom combination —
+// washroomFlagDivergence WITH cityWashroomSiteInside
+// (flag "Y", dealt layer zero, the City's own
+// "Burrard Civic Marina" site — match: null — inside
+// the primary ring; the City's halves checked
+// against each other per 053's lesson, recomputed in
+// the two standing blocks). And its shoreRelation is
+// the survey's fifth TOUCH, on the primary ring
+// only, spanning two coastline ways (12 points
+// inside: 6 of way 174556220, 6 of way 849900151;
+// the second ring holds none and stands 218.1 m
+// clear, recomputed in the twoParcels block's
+// per-parcel split). With 055 the thirteen-park
+// census set is CLOSED — no census park remains
+// unsurveyed.
 // Run: node tools/park_survey_test.mjs
 import SURVEY from '../client/data/park-survey.json' with { type: 'json' };
 import GAP from '../client/data/parks-gap.json' with { type: 'json' };
@@ -241,7 +273,7 @@ function segSegDistM(a, b, c, d) {
 
 // ---- the file's own shape ---------------------------------------
 ok(SURVEY.format === 'skidz-park-survey/1', 'format tag is skidz-park-survey/1');
-ok(SURVEY.entries.length === 14, 'exactly fourteen surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048 + 049 + 050 + 051 + 052 + 053 + 054)');
+ok(SURVEY.entries.length === 15, 'exactly fifteen surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048 + 049 + 050 + 051 + 052 + 053 + 054 + 055)');
 
 // Per-park facts, each traceable to a named source: the gap
 // patch (address, point), the dealt washroom (id, parkId), the
@@ -343,7 +375,32 @@ ok(SURVEY.entries.length === 14, 'exactly fourteen surveyed entries (041 + 042 +
 // secondCoastlinePointsInside / secondCoastlineWayIds,
 // and 049's facts carry the same fields at 0 / [] so
 // the twoParcels block's coastline check is one
-// shape for both two-parcel parks).
+// shape for both two-parcel parks). 055 shares the
+// 'city-dest-inside' shape (the dest point stands in
+// the PRIMARY parcel) and takes its address from the
+// City record alone (1000 Chestnut Street — the
+// relation carries no addr tags and its member ways
+// are untagged); it carries twoParcels, the survey's
+// third (23198536 primary ring, 124 vertices,
+// 198,785 m²; 1275791647 second ring, 40 vertices,
+// 12,118 m²; disjoint, 6.9 m apart; the area figure
+// the COMBINED 210,903 m², ratio 1.24 — agreement),
+// with parcelOsmId naming the primary ring's way
+// because the entry's boundary provenance (osmId)
+// is the RELATION's (17511676, wikidata Q7914902,
+// the park's own); it repeats 050's
+// washroomFlagDivergence WITH cityWashroomSiteInside
+// (flag "Y", dealt layer zero, the City's own
+// "Burrard Civic Marina" site inside the primary
+// ring — the City's halves agreeing with each other,
+// per 053's lesson); it carries a shoreRelation
+// TOUCH on the primary ring only (12 points inside
+// spanning two coastline ways — 174556220 +
+// 849900151; the second ring's split rides in
+// twoParcels as secondCoastlinePointsInside /
+// secondCoastlineWayIds at 0 / [], as 049's did);
+// and it CLOSES the census set — the thirteenth of
+// the thirteen.
 const FACTS = [
   {
     id: 'harbour-green', name: 'Harbour Green Park',
@@ -473,6 +530,18 @@ const FACTS = [
     washroomId: null, washroomLabel: null,
     osmId: 37058199, wikidata: null, vertices: 36,
     parkid: 15, cityHectare: 2.53, cityM2: 25300,
+  },
+  {
+    id: 'vanier-park', name: 'Vanier Park',
+    address: '1000 Chestnut Street, Vancouver, BC', addressSource: 'the City record',
+    anchors: 'city-dest-inside',
+    parcelOsmId: 23198536,
+    twoParcels: { secondOsmId: 1275791647, secondVertices: 40, primaryAreaM2: 198785, secondAreaM2: 12118, gapM: 6.9, secondCoastlinePointsInside: 0, secondCoastlineWayIds: [] },
+    washroomFlagDivergence: true, cityWashroomSiteInside: true,
+    shoreRelation: { pointsInside: 12, wayIds: [174556220, 849900151] },
+    washroomId: null, washroomLabel: null,
+    osmId: 17511676, wikidata: 'Q7914902', vertices: 124,
+    parkid: 120, cityHectare: 16.95, cityM2: 169500,
   },
 ];
 
@@ -802,7 +871,7 @@ for (const f of FACTS) {
     ok(Math.abs(area1 - f.twoParcels.primaryAreaM2) <= 1 && Math.abs(area2 - f.twoParcels.secondAreaM2) <= 1,
       `${f.id}: both parcels' areas recompute (primary ${area1} m2, second ${area2} m2)`);
     ok(tp && tp.disjoint === true && tp.registerBoundsAreUnionBbox === true &&
-       tp.parcels[0].osmId === f.osmId && tp.parcels[1].osmId === f.twoParcels.secondOsmId &&
+       tp.parcels[0].osmId === (f.parcelOsmId ?? f.osmId) && tp.parcels[1].osmId === f.twoParcels.secondOsmId &&
        Math.abs(tp.parcels[0].areaM2 - area1) <= 1 && Math.abs(tp.parcels[1].areaM2 - area2) <= 1 &&
        tp.combinedAreaM2 === e.area.osmPolygonM2 && Math.abs(tp.combinedAreaM2 - (area1 + area2)) <= 1,
       `${f.id}: the file's own twoParcels record carries the recomputed parcel figures and the combined area`);
@@ -950,16 +1019,16 @@ ok(chEntry.provenance.cityRecord.streetnumber === '480' &&
   'coal-harbour: City address (480 Broughton St) carried verbatim beside the gap patch\'s 323 Jervis St — divergence recorded, not smoothed');
 
 // ---- the module surface ---------------------------------------------
-ok(surveyedParks().length === 14 && surveySummary().count === 14 &&
-   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park,morton-park,david-lam-park,george-wainborn-park,emery-barnes-park,coopers-park,creekside-park',
-  'module lists the survey (all fourteen orders, data order)');
+ok(surveyedParks().length === 15 && surveySummary().count === 15 &&
+   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park,morton-park,david-lam-park,george-wainborn-park,emery-barnes-park,coopers-park,creekside-park,vanier-park',
+  'module lists the survey (all fifteen orders, data order)');
 for (const f of FACTS) {
   const e = entriesById.get(f.id);
   ok(surveyedPark(f.id) === e, `surveyedPark('${f.id}') returns the entry by identity`);
   ok(JSON.stringify(registerEntry(f.id)) === JSON.stringify(e.registerEntry), `registerEntry('${f.id}') matches the data file`);
   ok(parkPolygon(f.id) === e.polygon, `parkPolygon('${f.id}') returns the polygon by identity`);
 }
-ok(surveyedPark('vanier-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
-  'unsurveyed ids read null, never a forked guess (vanier-park is order 055, not this file)');
+ok(surveyedPark('english-bay-beach-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
+  'unsurveyed ids read null, never a forked guess (english-bay-beach-park — 047\'s neighbour — has no survey entry; with 055 the census set is closed and no census park remains unsurveyed)');
 
 console.log(`\npark_survey_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

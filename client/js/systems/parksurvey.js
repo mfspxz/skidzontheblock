@@ -1,7 +1,7 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
 // illustrations), orders 041 + 042 + 043 + 044 + 045 + 046 +
-// 047 + 048 + 049 + 050 + 051 + 052 + 053 + 054: SURVEYED
-// BOUNDS for the park register's gaps.
+// 047 + 048 + 049 + 050 + 051 + 052 + 053 + 054 + 055:
+// SURVEYED BOUNDS for the park register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
 // export PARKS) carries real property-line bounds for its 11
@@ -300,6 +300,46 @@
 //       first touch spanning four ways, and the first
 //       on a two-parcel park. All recorded in the data
 //       file as measured, not adjudicated.
+//   055 Vanier Park — OpenStreetMap RELATION 17511676
+//       (leisure=park multipolygon, wikidata Q7914902 —
+//       the park's own), cross-checked against the City
+//       parks dataset (parkid 120: 1000 Chestnut Street,
+//       16.95 ha). Thirteenth and LAST of the thirteen
+//       census parks — with this entry the census set is
+//       CLOSED: every real in-frame park the PARKS-GAP
+//       name census recorded with no estate source now
+//       has surveyed bounds in this file. No gap patch
+//       and no washroom; its entry address is the City
+//       record's alone (the relation carries no addr
+//       tags and its member ways are untagged). The
+//       survey's first RELATION boundary and its third
+//       TWO-PARCEL structure: the relation's two outer
+//       member ways are each closed rings — the primary
+//       (way 23198536, 124 vertices, 198,785 m², the
+//       City googlemapdest standing inside it) and a
+//       second ring (way 1275791647, 40 vertices,
+//       12,118 m²) standing in a concavity of the
+//       primary's outline, disjoint, 6.9 m apart; the
+//       register bounds are the rings' union bbox. The
+//       name's only other OSM bearer is a Mobi bike
+//       docking station way (1410217314, ref 0077), a
+//       namesake, not the park (050's lesson). Its area
+//       sources AGREE on the COMBINED figure
+//       (210,903 m² vs 169,500 m², ratio 1.24 — neither
+//       ring alone is the park's area). Its washrooms
+//       repeat 050's combination: flag "Y", dealt layer
+//       zero, and the City's own washroom site
+//       ("Burrard Civic Marina", match: null) standing
+//       inside the primary ring — the City's halves
+//       agreeing with each other, per 053's lesson.
+//       And its shore relation is a TOUCH on the
+//       primary ring only, the survey's fifth: the
+//       boundary touches the true coastline at the
+//       mouth of False Creek and 12 coastline points
+//       fall inside, spanning two ways (6 of 174556220,
+//       6 of 849900151); the second ring holds none and
+//       stands 218.1 m clear. All recorded in the data
+//       file as measured, not adjudicated.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
@@ -310,8 +350,9 @@
 // build_park_survey_050.mjs,
 // build_park_survey_051.mjs,
 // build_park_survey_052.mjs,
-// build_park_survey_053.mjs and
-// build_park_survey_054.mjs).
+// build_park_survey_053.mjs,
+// build_park_survey_054.mjs and
+// build_park_survey_055.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -408,6 +449,23 @@
 // 236020242, 3 of way 1223181903; 9 in the second — 1
 // of way 850173145, 8 of way 1182582796 —
 // checks.shoreRelation, split in checks.twoParcels).
+// Vanier Park's areas agree on the combined figure of
+// its relation's two outer rings (210,903 m² vs
+// 169,500 m², ratio 1.24 — neither ring alone is the
+// park's area); its washroom record is 050's
+// combination — flag "Y" and an empty dealt layer,
+// with the City's own "Burrard Civic Marina" washroom
+// site standing inside the primary ring unmatched, the
+// City's halves agreeing with each other
+// (checks.washroomFlag); its two-ring structure is on
+// record with both rings' figures, their disjointness
+// and their 6.9 m gap (checks.twoParcels); and its
+// shore relation is the survey's fifth touch, on the
+// primary ring only: boundary touching the true
+// coastline, 12 coastline points inside spanning two
+// ways (6 of way 174556220, 6 of way 849900151), the
+// second ring holding none and standing 218.1 m clear
+// (checks.shoreRelation, split in checks.twoParcels).
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
@@ -415,7 +473,7 @@
 // RFC004-044.md + RFC004-045.md + RFC004-046.md +
 // RFC004-047.md + RFC004-048.md + RFC004-049.md +
 // RFC004-050.md + RFC004-051.md + RFC004-052.md +
-// RFC004-053.md + RFC004-054.md,
+// RFC004-053.md + RFC004-054.md + RFC004-055.md,
 // "Owed to integration").
 // Nothing here edits
 // parks.js, and unknown ids read null, never a forked guess.
@@ -443,8 +501,10 @@ export function registerEntry(id) {
 
 /// The surveyed boundary polygon ([lon, lat] pairs, closed —
 /// first pair repeats last), or null. For the two-parcel
-/// parks (morton-park 049, creekside-park 054) this is the
-/// PRIMARY parcel; the second parcel ships in the entry's
+/// parks (morton-park 049, creekside-park 054, vanier-park
+/// 055 — the third's parcels are the two outer rings of
+/// OSM relation 17511676) this is the PRIMARY parcel; the
+/// second parcel ships in the entry's
 /// additionalParcels[0].polygon.
 export function parkPolygon(id) {
   return BY_ID.get(id)?.polygon ?? null;

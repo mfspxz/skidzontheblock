@@ -4378,3 +4378,1145 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 3): this pass signs the updated
   file and commits BOTH FACTORY-QUEUE.md and
   FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 4 SCOPE NOTE
+  2026-11-24: this pass records the MAX-push
+  completions not yet on the books — ART-023
+  through ART-025, surveys 043 through 048, and
+  the CONSOLIDATION-60 regression, below. One
+  item in the same range is NOT duplicated
+  here: CENSUS DETERMINISM (receipts/
+  CENSUS-DETERMINISM.md, commit 65b9392) was
+  already entered in closure pass 3 — see its
+  entry above. Boundaries stand as each receipt
+  states them: TEST-VERIFIED in-tree is not
+  deployed, and no entry below promotes a
+  boundary its receipt did not.
+- RFC-004 ART 023 — UNITED ROOMS DONE 2026-11-24
+  (receipts/RFC004-ART-023.md): subproject
+  021–040 (Bespoke architectural art), third
+  advance. United Rooms, OSM way 299346078,
+  139 E Cordova St — centre 62 m from the
+  Main & Hastings anchor, the next unbuilt
+  entry in ART-021's §6 slice order. BUILT:
+  client/assets/buildings/united-rooms.png —
+  527×2410 opaque RGB, sha256 2e7d9b80…,
+  EXACTLY 2× its draw rect (263×1205: footprint
+  bounds 263×1171 + heightPx 34 under the WO34
+  replication) + one registry entry
+  [299346078, 'united-rooms'] in
+  client/js/building-art.js — registration IS
+  the placement. Portrayed straight from the
+  real building's identity (web-grounded:
+  Canadian Register of Historic Places — built
+  c.1912 as the Harbour Rooms, renamed United
+  Rooms sometime 1925–1950; four-storey brick,
+  rooms upstairs, cafe on the ground floor,
+  still SRO housing today, 44 units): white
+  glazed brick, continuous piers with
+  decorative brick spandrels, moulded glazed
+  terra-cotta stringcourses in Greek-inspired
+  patterns, sash windows with divided upper
+  panes in two symmetrical columns — the
+  heritage statement's own front; the later
+  ground floor (black terrazzo tile, large
+  single-pane windows, utilitarian door) kept
+  as built. Production per WO34-REGEN
+  discipline: TWO generated masters preserved
+  in scratch, the choice disclosed — master 1
+  (1120×2240, a faithful front at 1:2 aspect)
+  REJECTED on inspection (reaching 527×2410
+  from it would cut window columns at both
+  frame edges or add a fifth floor the real
+  building does not have); master 2 (800×3200,
+  the game frame's own 1:4, the heritage
+  statement's two symmetrical columns)
+  composited with NATIVE PIXELS ONLY, zero
+  resampling, ART-022's removal shape: width
+  654 → 527 by a straight crop centred on the
+  building's own axis — the entire cut falls in
+  the plain white-brick outer piers (64 px off
+  the left, 63 off the right; both window
+  columns, the central pier, every arch, sill
+  and spandrel whole); height 2962 → 2410 by
+  removing one whole floor unit (rows
+  942–1489, bright brick to bright brick under
+  the spandrels, every remaining window keeping
+  its arch band, sill and spandrel) + 5
+  plain-brick rows machine-verified plain
+  before the cut (0 terra-cotta, 0 lit amber
+  across the band). The master drew five
+  levels; the real building is four storeys, so
+  the portrait lands at the real count — three
+  window rows over the ground floor, the same
+  correction ART-022 made. DISCLOSED ARTIFACTS:
+  the middle row's right window has a solid
+  boarded lower sash — the master's own
+  drawing, kept (reads as a covered window,
+  which on a working SRO is the block's truth);
+  the parapet's crest row touches the
+  portrait's top edge (the building's own
+  crown, not surround); light green weathering
+  streaks on the white brick are the master's,
+  kept — they sit where the real front's
+  staining sits. The floor-unit seam and the
+  brick-strip seam are both invisible at native
+  resolution. Proof: tools/rfc004_art023_test
+  .mjs 15/15 (audit invariants recomputed —
+  WO-4's eight all resolve, 353 named polygons,
+  exactly 7 dressed; name match; exact 2×; full
+  decode; 68.4% painted / 8.7% lit-window warm
+  — the painted share runs lower than its two
+  siblings because this front's tall ground
+  floor is black terrazzo and dark storefront
+  glass, which the painted test counts as
+  surround-dark; it is the building's own face,
+  not a frame); ART-021 15/15, ART-022 15/15,
+  WO34 49/49 with expectations superseded in
+  place per convention (dressed count 6 → 7,
+  registry 9 → 10, EXPECTED_NAMES gains United
+  Rooms, the unregistered/next-unbuilt examples
+  moved to the Dawson Building — disclosed in
+  the receipt, not smoothed); boot OK. Next in
+  slice order: Dawson Building (way 295876029,
+  80 m) — closed by the ART 024 entry below.
+  Commit a60c123. TEST-VERIFIED at the data
+  level + the lane's visual inspection of the
+  full portrait and native-resolution seam
+  crops; in-browser appearance NOT claimed.
+  NOT deployed; nothing deleted, no other asset
+  modified.
+
+- RFC-004 ART 024 — DAWSON BUILDING DONE
+  2026-11-24 (receipts/RFC004-ART-024.md):
+  subproject 021–040, fourth advance. Dawson
+  Building, OSM way 295876029, 375 Main St —
+  centre 80 m from the anchor, the next unbuilt
+  entry in the slice order; its art rect is the
+  WIDE shape, a first for this subproject.
+  BUILT: client/assets/buildings/
+  dawson-building.png — 2470×1367 opaque RGB,
+  sha256 b6b48965…, EXACTLY 2× its draw rect
+  (1235×684: footprint bounds 1235×634 +
+  heightPx 50 under the WO34 replication) + one
+  registry entry [295876029, 'dawson-building']
+  in client/js/building-art.js — registration
+  IS the placement. Portrayed straight from
+  the real building's identity (web-grounded:
+  Canadian Register of Historic Places — the
+  Dawson Building, also the Ford Building /
+  G.W. Dawson Building, on the NW corner of
+  Main and Hastings, designed and built
+  1911–1912 by architect Bedford Davidson for
+  George W. Dawson; an eight-storey masonry
+  block, a large example of Chicago-style
+  Edwardian commercial development: gridded
+  façade with two light wells on the Hastings
+  façade (sandstone balustrades), overhanging
+  cornice with dentils, corbelling over the
+  window openings, ground-floor retail built
+  right to the lot line — the Owl Drug Company
+  occupied the corner storefront at 199 E
+  Hastings from 1912 until very recently;
+  converted 1984 to social housing, which it
+  remains). Production: one generated master
+  (1920×1280, preserved in scratch) composited
+  with NATIVE PIXELS ONLY, zero resampling —
+  ART-021's EXTENSION shape (the master smaller
+  than the target in both dimensions): width
+  1752 → 2470 (+718), building cols [80, 1832),
+  by window-bay unit repeats, each unit cut at
+  pier midpoints (build-script asserted: both
+  edge columns plain brick, each unit carries
+  exactly one window span) and inserted beside
+  its source, running the full height at the
+  same columns in every band so the light wells
+  stay vertical — left mass +240, centre mass
+  +237, right mass +193; each light well
+  widened +24 by a repeat of its own recess
+  strip (asserted dark, warm-free, bright-
+  free). The front goes from 12 bays to 18 —
+  the shipped footprint is the whole
+  Main-to-Hastings block parcel, ~38.6 m of
+  frontage. The OWL DRUGS sign (cols ~1563+) is
+  crossed by no cut and is the master's own,
+  untouched. Height 1206 → 1367 (+161) by one
+  whole floor unit (rows 260–421) inserted
+  between floors 2 and 3 — plain brick to plain
+  brick at both seams, no glass cut (build-
+  script asserted). The master drew six window
+  rows; the real Dawson Building is eight
+  storeys, so the portrait lands at the real
+  count — seven window rows over the ground
+  floor, the same correction ART-022/023 made
+  in the opposite direction. DISCLOSED
+  ARTIFACTS: the inserted bay units are
+  pixel-identical to their source bays,
+  lit-window patterns included — the ART-021
+  repeat class; on this building's strict
+  Chicago-style grid the repetition reads as
+  the front's own regularity, and no seam is
+  visible at any of the six copy/source
+  boundaries. Left unit B carries the left
+  mass's shaded edge pier (the master's own
+  side-wall shading next to light well 1), so a
+  shaded pier stands mid-mass as well as at the
+  well — at native resolution it reads as a
+  pilaster shadow; recorded, not retouched.
+  Left unit A's ground-band slice carries the
+  right jamb of the left storefront door;
+  duplicated, it reads as a dark recessed pier
+  between two shop windows. Both floor-unit
+  seams invisible at native resolution; the
+  cornice dentil rhythm crosses the insert
+  seams without a visible jog. Proof:
+  tools/rfc004_art024_test.mjs 15/15 (audit
+  invariants recomputed — 353 named polygons,
+  exactly 8 dressed; name match; exact 2×; full
+  decode; 83.6% painted / 14.3% lit-window
+  warm); ART-021 15/15, ART-022 15/15, ART-023
+  15/15, WO34 53/53 with expectations
+  superseded in place per convention (dressed
+  count 7 → 8, registry 10 → 11, EXPECTED_NAMES
+  gains the Dawson Building, the sibling
+  suites' unregistered examples moved to
+  Jubilee Rooms); boot OK. Next in slice order:
+  Jubilee Rooms (way 295880553, 97 m) — closed
+  by the ART 025 entry below. Commit 20a6889.
+  TEST-VERIFIED at the data level + the lane's
+  visual inspection of the full portrait and
+  native-resolution seam, ground, sign and
+  cornice crops; in-browser appearance NOT
+  claimed. NOT deployed; nothing deleted, no
+  other asset modified.
+- RFC-004 ART 025 — JUBILEE ROOMS DONE
+  2026-11-24 (receipts/RFC004-ART-025.md):
+  subproject 021–040, fifth advance — built by
+  a COMPLETION lane after the first ART-025
+  lane died without landing anything. Jubilee
+  Rooms, OSM way 295880553, 235 Main St —
+  centre 97 m from the anchor, the next unbuilt
+  entry in the slice order; its art rect is the
+  flattest shape this subproject has taken.
+  BUILT: client/assets/buildings/
+  jubilee-rooms.png — 2383×621 opaque RGB,
+  sha256 9d66cd5b…, EXACTLY 2× its draw rect
+  (1191×310: footprint bounds 1191×260 +
+  heightPx 50 under the WO34 replication) + one
+  registry entry [295880553, 'jubilee-rooms']
+  in client/js/building-art.js — registration
+  IS the placement. Portrayed straight from
+  the real building's identity (the OSM way's
+  own tags name it: 235 Main Street,
+  building:levels 4, operator RainCity
+  Housing): the Jubilee Rooms is TWO combined
+  four-storey SRO hotels at 233/235 and 237/239
+  Main Street, 80 rooms; the Province purchased
+  both in 2018 for $12.5 million to house
+  residents of the closing Regent Hotel (BC Gov
+  News 2018MAH0076-001246; RainCity's program
+  page and the City's Non-Market Housing
+  Inventory agree), and RainCity reopened them
+  in August 2018 as supportive housing with
+  24/7 staffing. The portrait shows the two
+  halves' slightly different brick tones
+  meeting at the centre seam, three rows of
+  small sash windows over a ground floor of
+  storefronts, one entrance under a small
+  JUBILEE ROOMS sign. THE NAME COLLISION, on
+  record: HistoricPlaces.ca's F. Morgan
+  Building (242 East Hastings, built 1910)
+  lists "Jubilee Rooms" among its other names
+  (New Asia Rooms, Morgan Hotel, Vernon Rooms)
+  — a DIFFERENT building (three storeys, glazed
+  white brick, bull-nosed corner), NOT way
+  295880553. The completion lane's first job
+  was an audit of the dead lane's scratch, and
+  its verdict stands in the receipt: the first
+  lane's five generated masters ALL portray the
+  F. Morgan Building — "F. MORGAN BUILDING"
+  across the frieze, its documented ground-
+  floor trades (pool hall, café, barber shop,
+  tobacconist) and, in master2, its three
+  storeys. The first lane grounded "Jubilee
+  Rooms" to the heritage register's alternate
+  name and built the wrong building. The
+  masters are preserved in scratch untouched
+  (nothing deleted); they are evidence, not
+  material. This lane generated fresh: its
+  first fresh master carried the right identity
+  but mirrored itself (two JUBILEE ROOMS signs,
+  two entrances, two 233/235 number sets) and
+  was rejected on inspection; the second
+  (master-fresh2.png, 2736×912, preserved in
+  scratch with the build script) drew one
+  continuous building as a low panoramic strip
+  and is the master composited here, with
+  NATIVE PIXELS ONLY, zero resampling: the
+  generator had clipped a partial window bay at
+  each end of the façade, so the crop (cols
+  529–2283 of the building's 455–2313) starts
+  and ends at pier midpoints, both partial bays
+  excluded; width 1754 → 2383 (+629) by two
+  full-height pier-to-pier segment repeats
+  inserted at their own right edges (S1
+  [988, 1236] +248, S2 [1715, 2096] +381 —
+  neither crosses the two-building seam at col
+  1361, the sign, or the door; S2's right edge
+  joins mid-glass through a uniform storefront
+  panel, asserted frame-free, so that panel
+  reads as one wider storefront) — the front
+  goes from 15 upper windows per row to 20, and
+  the two halves no longer read as equal
+  parcels though the seam and brick-tone change
+  still mark the join of the two real
+  buildings; height 412 → 512 (+100) by
+  plain-brick strip repeats in the two
+  spandrels (strip rows ×5 in each, brick-to-
+  brick at every seam, build-script asserted
+  ≥0.946 plain brick across the full widened
+  width) — the master's four storeys stay four,
+  the deepening is spandrel brick, not a floor;
+  the building is pasted bottom-aligned into
+  the black surround (109 rows above the
+  cornice). DISCLOSED ARTIFACTS: the two
+  inserted segments are pixel-identical to
+  their sources, lit-window patterns included
+  (the ART-021 repeat class; no seam visible at
+  any of the four joins); the spandrel strip
+  repeats elongate two of the master's
+  scattered brick-ornament marks into
+  ladder-like patches (they read as brick
+  repair patching; recorded, not retouched);
+  S2's mid-glass join widens one ground-floor
+  storefront panel; the right end pier is 8 px
+  — the crop took the end pier near its
+  midpoint to exclude the clipped partial bay,
+  so the last full window stands close to the
+  portrait's right edge (its frame and sill are
+  whole); the master's own plain lit storefront
+  panels and small sign were kept, not
+  decorated away. The centre seam runs unbroken
+  from cornice to storefront band; the dentil
+  cornice crosses both width joins without a
+  visible jog. Proof: tools/rfc004_art025_test
+  .mjs 15/15 (audit invariants recomputed —
+  353 named polygons, exactly 9 dressed; name
+  match; exact 2×; full decode; 73.5% painted /
+  6.9% lit-window warm); ART-021 15/15, ART-022
+  15/15, ART-023 15/15, ART-024 15/15, WO34
+  57/57 with expectations superseded in place
+  per convention (dressed count 8 → 9, registry
+  11 → 12, EXPECTED_NAMES gains Jubilee Rooms,
+  the sibling suites' next-unbuilt examples
+  moved to Sequel 138); boot OK. Next in slice
+  order: Sequel 138 (OSM way 298465053, 104 m).
+  Commit 3721fa7. TEST-VERIFIED at the data
+  level + the lane's visual inspection of the
+  full portrait and native-resolution left,
+  centre, right, right-edge and spandrel crops;
+  in-browser appearance NOT claimed. NOT
+  deployed; nothing deleted (the rejected
+  masters — the first lane's five F. Morgan
+  portraits and this lane's mirrored first
+  master — all remain in the scratch dir), no
+  other asset modified.
+
+- RFC-004 043 — CATHEDRAL SQUARE SURVEYED
+  BOUNDS DONE 2026-11-24 (receipts/
+  RFC004-043.md): subproject 041–060 (Parks and
+  illustrations), order 043 — the FIRST of the
+  thirteen source-less in-frame parks (orders
+  043–055 in PARKS-GAP census order: Cathedral
+  Square, Devonian Harbour, Nelson Park,
+  Barclay Heritage Square, Sunset Beach,
+  Alexandra Park, Morton Park, David Lam Park,
+  George Wainborn Park, Emery Barnes Park,
+  Coopers' Park, Creekside Park, Vanier Park).
+  How this order differs from 041/042: those
+  closed a gap patch — each park already held
+  an estate point and a dealt washroom, and the
+  survey's job was the missing property lines.
+  Cathedral Square has NEITHER: the PARKS-GAP
+  audit's name census is the only estate
+  evidence for it (zero hits across every
+  estate source searched — "absence of a
+  source, not absence of the parks"), so this
+  register entry is NEW, not a patch closure,
+  and every fact in it carries its own
+  provenance. EXISTENCE CHECK FIRST: probe
+  preserved in scratch, run with the shore-pull
+  discipline (overpass-api.de, real User-Agent,
+  retry with backoff — the build run absorbed a
+  502 first): OpenStreetMap way 37056022 EXISTS
+  (leisure=park, name "Cathedral Square", addr
+  tags 566 Richards Street), 15 vertices,
+  closed. The City of Vancouver parks dataset
+  holds exactly one record for the name:
+  parkid 12, 0.27 ha, 566 Richards Street. No
+  fallback source was needed; nothing was
+  invented. client/data/park-survey.json: third
+  entry appended in the 041 format; the
+  harbour-green and coal-harbour entries are
+  BYTE-IDENTICAL to their pre-043 state
+  (verified by diff against the pre-change copy
+  in scratch — the only other change is the
+  purpose line's order list). The boundary is
+  carried VERBATIM (ODbL; retrieved 2026-11-24)
+  with the City record verbatim as the
+  independent cross-check. Bounds = the
+  surveyed polygon's OWN bbox (lonW
+  −123.1142932, lonE −123.1131424, latS
+  49.282114, latN 49.2828703), in exact PARKS
+  field shape; projected rect x 129351,
+  y 132265, 2672 × 2694 px — fully inside the
+  world frame, intersecting none of the 11
+  registered parks and none of the other
+  surveyed bounds. parksurvey.js: reader
+  surface unchanged (it reads the survey
+  generically); header extended to state all
+  three orders and the dest-point near-miss;
+  still deliberately NO *DIALS export.
+  tools/park_survey_test.mjs extended to a
+  per-entry recomputation over all three parks:
+  85/85 (was 56/56); neighbours unregressed
+  (parks_gap 49/49, washrooms 247/247,
+  city_records 23/23, dial_sheet 203/203, boot
+  OK). THE ADDRESS AGREES: 566 Richards St —
+  the City record's, corroborated exactly by
+  the OSM way's own addr tags; two live
+  sources, one address, no divergence to
+  record. HONEST EDGES: NO CONTAINMENT CLAIM —
+  THE NEAR-MISS SHIPS INSTEAD. 041/042 proved
+  their gap points and washroom anchors inside
+  their polygons; this order has no such
+  anchors, and the one independent named point
+  it does have — the City record's
+  googlemapdest (−123.113877, 49.282084) —
+  falls OUTSIDE the polygon: 3.3 m SOUTH of the
+  southern edge, within the bbox's longitude
+  span — a routing point at the Dunsmuir Street
+  edge, not a point in the parcel. The data
+  file records it as the outside it is
+  (cityDestPointInsidePolygon: false, the
+  offset carried beside it), and the test
+  recomputes the offset (3.3 m) and asserts the
+  flag is false — the near-miss is measured,
+  never smoothed into an "inside" (the
+  generator's first run hard-failed on it; the
+  check was rewritten to assert the measured
+  near-miss). AREA: the OSM polygon measures
+  3,300 m² vs the City's published 0.27 ha
+  (2,700 m²) — ratio 1.22, the polygon the
+  larger (041's ran the other way); both
+  figures ship side by side, the test asserts
+  only magnitude agreement (ratio in
+  [0.5, 1.5]), no adjudication. The City
+  record's washrooms flag is "N" for parkid 12
+  and no washroom stands dealt for this park —
+  the two agree. The City dataset publishes no
+  polygon; its googlemapdest is carried
+  verbatim as a routing destination, never
+  dressed as a boundary or a centroid.
+  "Surveyed" = real boundary geometry from a
+  named source, not a legal survey. This order
+  is bounds, not illustration. Owed to
+  integration: merge registerEntry
+  ('cathedral-square') into PARKS and register
+  park:cathedral-square art (bespoke or
+  labelled fallback). Next: 044 Devonian
+  Harbour Park. Commit 8cd1f93. TEST-VERIFIED
+  in-tree, NOT wired, NOT deployed.
+- RFC-004 044 — DEVONIAN HARBOUR PARK SURVEYED
+  BOUNDS DONE 2026-11-24 (receipts/
+  RFC004-044.md): order 044, the second of the
+  thirteen census parks. How this order differs
+  from 043: its starting evidence is TWO
+  records, not one — the census names it with
+  zero estate sources, AND PARKS-GAP's
+  "Examined and excluded" section names it
+  again, explicitly: the register's Stanley
+  Park bounds geometrically cover the shore
+  strip east of the park entrance where it
+  sits, "so that ground is already painted as
+  Stanley Park… recorded as covered-by-bounds,
+  not carried." So this order carried a FLAGGED
+  RECONCILIATION from the start (041's lane
+  already owed it): its surveyed bounds were
+  EXPECTED to trip the intersects-the-register
+  check on stanley-park, and the job was to
+  measure that overlap exactly and ship it —
+  not to treat it as a failure, and not to
+  silently exclude the park. EXISTENCE CHECK
+  FIRST: OpenStreetMap way 37056115 EXISTS
+  (leisure=park, name "Devonian Harbour Park",
+  wikidata Q22626664), 79 vertices, closed. The
+  City parks dataset holds exactly one record
+  for the name: parkid 18, 4.42 ha, 1929 W
+  Georgia Street. No fallback needed; nothing
+  invented. client/data/park-survey.json:
+  fourth entry appended (the prior three
+  entries BYTE-IDENTICAL, verified against the
+  pre-change copy; the only other change is the
+  purpose line's order list); the boundary
+  carried VERBATIM (ODbL; retrieved 2026-11-24)
+  with the City record verbatim as cross-check.
+  Generator preserved in scratch (its City fetch
+  carries the same backoff as its Overpass
+  fetch — the first 044 generator run died on a
+  proxy socket close at that fetch, after
+  Overpass had succeeded). Bounds = the
+  polygon's own bbox (lonW −123.136572, lonE
+  −123.1323407, latS 49.2927516, latN
+  49.295333), in the PARKS field shape;
+  projected rect x 77619, y 87870, 9825 × 9196
+  px — fully inside the world frame.
+  parksurvey.js surface unchanged (header
+  extended to state all four orders, 044's
+  inside point and its measured register
+  overlap); still NO *DIALS export.
+  tools/park_survey_test.mjs: per-entry
+  recomputation over all four parks, with 044's
+  no-collision check REPLACED by the overlap
+  recomputation: 117/117 (was 85/85); neighbours
+  unregressed (parks_gap 49/49, washrooms
+  247/247, city_records 23/23, dial_sheet
+  203/203, boot OK). THE ADDRESS rests on ONE
+  source: 1929 W Georgia St is the City
+  record's — the OSM way carries NO addr tags
+  (leisure, name, wikidata only), so unlike 043
+  there is no second source to corroborate it,
+  and the data file says so. THE CITY POINT
+  STANDS INSIDE: googlemapdest (−123.134654,
+  49.294353) falls INSIDE the surveyed polygon
+  by ray-cast, recomputed in the test — the
+  mirror of 043, whose dest point fell 3.3 m
+  outside; recorded as the inside it is
+  (cityDestPointInsidePolygon: true). THE
+  FLAGGED RECONCILIATION, MEASURED AND SHIPPED:
+  the surveyed bbox intersects precisely ONE of
+  the 11 registered parks' bounds —
+  stanley-park, the trip PARKS-GAP predicted;
+  no other register entry is touched, and none
+  of the other surveyed bounds intersect this
+  one. The intersection bbox is the surveyed
+  bbox's whole longitude span against the
+  register's latS 49.29300 up to the surveyed
+  latN: intersection rect 79,739 m² of the
+  surveyed bbox rect's 88,229 m² — a share of
+  0.904; the test recomputes the intersection
+  bbox exactly and both areas, and asserts the
+  file's record agrees. THE COVERAGE IS PARTIAL
+  — PARKS-GAP's prose overstates it, and the
+  record says so: a southern strip of the
+  surveyed bbox, from its latS 49.2927516 up to
+  the register's latS 49.29300 — 27.7 m — falls
+  SOUTH of Stanley Park's register bounds; the
+  register covers 90.4% of this park's bbox,
+  not all of it. Both figures ship in
+  checks.registerOverlap. HOW THE TWO ENTRIES
+  COEXIST IS INTEGRATION'S CALL — this survey
+  records the geometry; it does not merge,
+  shrink or subordinate either entry. AREA: the
+  OSM polygon measures 43,277 m² vs the City's
+  4.42 ha (44,200 m²) — ratio 0.98, the sources
+  nearly agree; both ship side by side, test
+  asserts only magnitude agreement. The City
+  record's washrooms flag is "N" for parkid 18
+  and no washroom stands dealt — the two agree.
+  Owed to integration: merge registerEntry
+  ('devonian-harbour') into PARKS + register
+  park:devonian-harbour art, and DECIDE how
+  devonian-harbour and stanley-park coexist on
+  the register (90.4% of the surveyed bbox;
+  27.7 m of its southern edge outside the
+  register's Stanley bounds) — the survey takes
+  no side. Next: 045 Nelson Park. Commit
+  9701d52. TEST-VERIFIED in-tree, NOT wired,
+  NOT deployed.
+- RFC-004 045 — NELSON PARK SURVEYED BOUNDS
+  DONE 2026-11-24 (receipts/RFC004-045.md):
+  order 045, the third of the thirteen census
+  parks. How this order differs from 043/044:
+  each carried one surprise the record had to
+  hold (043 a dest point that missed its
+  polygon, 044 a register overlap the audit
+  predicted); 045 carries a third kind — its
+  two sources agree on the park and DISAGREE ON
+  ITS SIZE, by more than any earlier order's
+  did. EXISTENCE CHECK FIRST: OpenStreetMap way
+  37056025 EXISTS (leisure=park, name "Nelson
+  Park", wikidata Q28232802), 31 vertices,
+  closed. The City parks dataset holds exactly
+  one record for the name: parkid 203, 1.16 ha,
+  1030 Bute Street. No fallback needed; nothing
+  invented. client/data/park-survey.json: fifth
+  entry appended (the prior four entries
+  BYTE-IDENTICAL, verified against the
+  pre-change copy; the only other change is the
+  purpose line's order list); the boundary
+  carried VERBATIM (ODbL; retrieved 2026-11-24)
+  with the City record verbatim as cross-check.
+  Generator preserved in scratch. Bounds = the
+  polygon's own bbox (lonW −123.1311708, lonE
+  −123.128137, latS 49.2818516, latN
+  49.2838359), in the PARKS field shape;
+  projected rect x 90161, y 128825, 7044 × 7069
+  px — fully inside the world frame,
+  intersecting none of the 11 registered parks'
+  bounds (measured against the whole register,
+  not assumed) and none of the other surveyed
+  bounds. parksurvey.js surface unchanged
+  (header extended to state all five orders and
+  045's area divergence); still NO *DIALS
+  export. tools/park_survey_test.mjs: per-entry
+  recomputation over all five parks, with 045's
+  area check proving the recorded divergence is
+  the measured one: 146/146 (was 117/117);
+  neighbours unregressed (parks_gap 49/49,
+  washrooms 247/247, city_records 23/23,
+  dial_sheet 203/203, boot OK). THE ADDRESS
+  rests on ONE source: 1030 Bute St is the City
+  record's — the OSM way carries NO addr tags,
+  as with 044, and the data file says so. THE
+  CITY POINT STANDS INSIDE: googlemapdest
+  (−123.129558, 49.282855) falls INSIDE the
+  surveyed polygon by ray-cast, recomputed in
+  the test — the same inside 044 recorded, the
+  mirror of 043's near-miss. AREA — THE
+  DIVERGENCE IS THE RECORD (041's rule, both
+  figures side by side): the OSM polygon
+  measures 21,663 m²; the City's published
+  figure is 1.16 ha (11,600 m²) — ratio 1.87,
+  OUTSIDE the magnitude band (0.5–1.5) the
+  other four orders' sources fell inside (041:
+  0.76, 042: 0.97, 043: 1.22, 044: 0.98). Unlike
+  the earlier orders, the test does NOT assert
+  magnitude agreement for this entry; it
+  asserts the divergence itself recomputes
+  exactly (both figures, the ratio, and the
+  data file's own checks.areaDivergence record
+  agreeing). This lane does not adjudicate —
+  it does not shrink the polygon toward the
+  City figure or inflate the City figure toward
+  the polygon. The City record's washrooms flag
+  is "N" for parkid 203 and no washroom stands
+  dealt — the two agree. Owed to integration:
+  merge registerEntry('nelson-park') into PARKS
+  + register park:nelson-park art, and DECIDE
+  which area figure integration trusts where
+  area matters (the polygon's 21,663 m² or the
+  City's 11,600 m², ratio 1.87, recorded in
+  checks.areaDivergence) — the survey takes no
+  side. Next: 046 Barclay Heritage Square.
+  Commit 2fa6dee. TEST-VERIFIED in-tree, NOT
+  wired, NOT deployed.
+
+- RFC-004 046 — BARCLAY HERITAGE SQUARE
+  SURVEYED BOUNDS DONE 2026-11-24 (receipts/
+  RFC004-046.md): order 046, the fourth of the
+  thirteen census parks. How this order differs
+  from 043/044/045: each of those carried one
+  surprise; 046 carries TWO disagreements at
+  once — its area sources diverge the way 045's
+  did, AND its City washrooms flag disagrees
+  with its dealt layer, a new kind. On one
+  point 046 sides with 043 instead: its OSM way
+  DOES carry addr tags, and they corroborate
+  the City record's address. EXISTENCE CHECK
+  FIRST: OpenStreetMap way 37056114 EXISTS
+  (leisure=park, name "Barclay Heritage
+  Square", addr 1433 Barclay Street, operator
+  Vancouver Board of Parks and Recreation), 55
+  vertices, closed (the successful probe run
+  absorbed four 502s first). The City parks
+  dataset holds exactly one record for the
+  name: parkid 200, 0.56 ha, 1433 Barclay
+  Street. No fallback needed; nothing invented.
+  client/data/park-survey.json: sixth entry
+  appended (the prior five entries
+  BYTE-IDENTICAL, verified against the
+  pre-change copy; the only other change is the
+  purpose line's order list); the boundary
+  carried VERBATIM (ODbL; retrieved 2026-11-24)
+  with the City record verbatim as cross-check.
+  Generator preserved in scratch. Bounds = the
+  polygon's own bbox (lonW −123.1331401, lonE
+  −123.1310819, latS 49.2865969, latN
+  49.2879155), in the PARKS field shape;
+  projected rect x 85588, y 114293, 4779 × 4697
+  px — fully inside the world frame,
+  intersecting none of the 11 registered parks'
+  bounds (measured against the whole register)
+  and none of the other surveyed bounds.
+  parksurvey.js surface unchanged (header
+  extended to state all six orders, 046's
+  inside point, its area divergence and its
+  washroom-flag disagreement); still NO *DIALS
+  export. tools/park_survey_test.mjs: per-entry
+  recomputation over all six parks, with 046's
+  area check proving the recorded divergence is
+  the measured one, an addr-corroboration check
+  in 043's shape, and a washroom-flag check
+  proving both halves of the disagreement
+  recompute: 179/179 (was 146/146); neighbours
+  unregressed (parks_gap 49/49, washrooms
+  247/247, city_records 23/23, dial_sheet
+  203/203, boot OK). THE ADDRESS IS
+  CORROBORATED: 1433 Barclay St — the City
+  record's, corroborated by the OSM way's own
+  addr tags (addr:housenumber "1433",
+  addr:street "Barclay Street"), as 043's was.
+  Two sources, one address. THE CITY POINT
+  STANDS INSIDE: googlemapdest (−123.132167,
+  49.28718) falls INSIDE the surveyed polygon
+  by ray-cast, recomputed in the test — the
+  same inside 044/045 recorded, the mirror of
+  043's near-miss. DIVERGENCE 1 — AREA, THE
+  RECORD NOT SMOOTHED: the OSM polygon measures
+  9,207 m²; the City's published figure is
+  0.56 ha (5,600 m²) — ratio 1.64, outside the
+  magnitude band, as 045's was. As with 045,
+  the test does NOT assert magnitude agreement
+  for this entry; it asserts the divergence
+  itself recomputes exactly (both figures, the
+  ratio, checks.areaDivergence agreeing).
+  DIVERGENCE 2 — THE WASHROOM FLAG, ON RECORD,
+  NOT ADJUDICATED: the City record's washrooms
+  flag is "Y" for parkid 200, yet the dealt
+  washroom layer (client/data/washrooms.json)
+  names this park ZERO times and no dealt
+  washroom anchor falls inside the surveyed
+  polygon — both halves recomputed in the test
+  and carried in checks.washroomFlag. The
+  earlier census orders' flags ("N" for
+  043/044/045) all agreed with their empty
+  dealt layers; this one does not, and the
+  record says so rather than smoothing either
+  side. Owed to integration: merge
+  registerEntry('barclay-heritage-square') into
+  PARKS + register park:barclay-heritage-square
+  art; DECIDE which area figure integration
+  trusts where area matters (9,207 m² or
+  5,600 m², ratio 1.64); and RECONCILE the
+  washroom question at merge — the City record
+  says this park has washrooms ("Y", parkid
+  200), the dealt layer has none for it;
+  whether a dealt washroom stands here is
+  integration's §B call, on this entry's
+  checks.washroomFlag record. Next: 047 Sunset
+  Beach. Commit 3051f93. TEST-VERIFIED in-tree,
+  NOT wired, NOT deployed.
+- RFC-004 047 — SUNSET BEACH SURVEYED BOUNDS
+  DONE 2026-11-24 (receipts/RFC004-047.md):
+  order 047, the fifth of the thirteen census
+  parks. How this order differs from
+  043/044/045/046: every census order has
+  carried a surprise, and 047 carries THREE at
+  once — plus a first. Its two area sources
+  AGREE (the first census park since 044 inside
+  the magnitude band); its City routing point
+  MISSES THE PARCEL ENTIRELY — not 043's 3.3 m
+  near-miss but a quarter-kilometre, on two
+  axes, landing in the neighbouring park's
+  ground; its washroom disagreement is 046's
+  PLUS A THIRD HALF (the City's own washroom
+  dataset carries a site for this park,
+  unmatched, standing inside the surveyed
+  polygon); and it is the survey's first
+  WATERFRONT census park, carrying a measured
+  shore relation none of the others could.
+  EXISTENCE CHECK FIRST, WITH A NAME WRINKLE
+  THE RECORD KEEPS: the first probe found NO
+  leisure=park way named "Sunset Beach" in OSM,
+  and no City parks record carries that exact
+  name — what "Sunset Beach" names in OSM is
+  the BEACH itself, way 86340766 (natural=
+  beach, surface sand, wikidata Q22445781). The
+  second probe searched wider and found the
+  park under the name both sources actually
+  carry: OpenStreetMap way 37063035
+  (leisure=park, name "Sunset Beach Park"), 54
+  vertices, closed — the only leisure=park
+  element bearing the Sunset name in frame. The
+  City dataset holds exactly one Sunset record:
+  parkid 207, "Sunset Beach Park", 3.61 ha,
+  1204 Beach Avenue. No fallback source was
+  needed; the name relation is recorded in the
+  data file's provenance (the entry is
+  sunset-beach, NAMED "Sunset Beach Park" — the
+  name both sources carry; the census's shorter
+  "Sunset Beach" is the beach's own OSM name),
+  not smoothed into a rename, and nothing was
+  invented. client/data/park-survey.json:
+  seventh entry appended (the prior six entries
+  BYTE-IDENTICAL, verified against the
+  pre-change copy; the only other change is the
+  purpose line's order list); the boundary
+  carried VERBATIM (ODbL; retrieved 2026-11-24)
+  with the City record verbatim as cross-check.
+  Generator preserved in scratch. Bounds = the
+  polygon's own bbox (lonW −123.1384217, lonE
+  −123.1345431, latS 49.276026, latN
+  49.2793398), in the PARKS field shape;
+  projected rect x 73324, y 144841, 9006 ×
+  11805 px — fully inside the world frame,
+  intersecting none of the 11 registered parks'
+  bounds (measured against the whole register)
+  and none of the other surveyed bounds.
+  parksurvey.js surface unchanged (header
+  extended to state all seven orders, 047's
+  name relation, area agreement, dest-point
+  miss, three-half washroom disagreement and
+  shore relation); still NO *DIALS export.
+  tools/park_survey_test.mjs: per-entry
+  recomputation over all seven parks, with 047
+  taking the new anchor shape
+  'city-dest-outside', its washroom check
+  proving all three halves recompute (the third
+  from client/data/city-records.json), and a
+  shore check recomputing the coastline
+  relation from client/data/
+  coal-harbour-shore.json: 219/219 (was
+  179/179); neighbours unregressed (parks_gap
+  49/49, washrooms 247/247, city_records 23/23,
+  dial_sheet 203/203, boot OK). THE ADDRESS
+  rests on ONE source: 1204 Beach Ave is the
+  City record's — the OSM way carries NO addr
+  tags, as with 044/045, and the data file says
+  so. AREA — AGREEMENT, STATED AT THE SAME
+  STRENGTH AS THE DIVERGENCES WERE: the OSM
+  polygon measures 39,300 m²; the City's
+  published figure is 3.61 ha (36,100 m²) —
+  ratio 1.09, inside the magnitude band
+  (0.5–1.5). No areaDivergence record is
+  carried, because there is none to carry; the
+  test asserts the agreement recomputes. (041:
+  0.76, 042: 0.97, 043: 1.22, 044: 0.98, 045:
+  1.87 divergent, 046: 1.64 divergent.) THE
+  CITY POINT MISSES THE PARCEL — ON RECORD, NO
+  CONTAINMENT CLAIMED: googlemapdest
+  (−123.139681, 49.281211) falls OUTSIDE the
+  surveyed polygon AND outside its bounding
+  box: 91.4 m west of the west edge, 208.3 m
+  north of the north edge, 270.6 m from the
+  nearest boundary point — and INSIDE the bbox
+  of the neighbouring English Bay Beach Park
+  (OSM way 37063024; the generator fetched that
+  way live to prove the landing). Recorded in
+  checks.cityDestPointOutside with every offset
+  recomputed in the test; the point is carried
+  verbatim as a routing destination, never
+  dressed as a boundary or centroid, and never
+  pulled toward the parcel — integration should
+  not "correct" it; the record is the miss. THE
+  WASHROOM DISAGREEMENT HAS THREE HALVES — ON
+  RECORD, NOT ADJUDICATED: the City parks
+  record flags washrooms "Y" for parkid 207;
+  the dealt washroom layer names this park ZERO
+  times and no dealt anchor falls inside the
+  polygon (046's disagreement exactly); and the
+  third half is new — the City's own washroom
+  dataset, as dealt into city-records.json,
+  carries a washroom site for this park,
+  "Concession" (Park - Field House, −123.13795,
+  49.27884) with match: null, one of that lane's
+  46 unmatched City sites, and its point falls
+  INSIDE the surveyed polygon. The City says
+  washrooms stand here twice over; the dealt
+  layer has none. All three halves are
+  recomputed in the test and carried in
+  checks.washroomFlag. THE TRUE SHORE RUNS
+  THROUGH THE PARCEL'S EDGE — MEASURED, ON
+  RECORD: against the estate's true coastline
+  (client/data/coal-harbour-shore.json — the
+  SHORE-PULL lane's verbatim OSM
+  natural=coastline ways), the surveyed
+  boundary TOUCHES the coastline (minimum
+  boundary-to-coastline distance 0 m) and 31
+  coastline points — all of OSM way 591277597,
+  the English Bay shore — fall INSIDE the park
+  polygon: the parcel's seaward edge runs along
+  and across the mapped waterline, as a beach
+  park's should. Recorded in
+  checks.shoreRelation, recomputed in the test
+  from the shipped shore file. The
+  waterline-correction polyline spans only the
+  Burrard Inlet south shore (lon
+  −123.12072..−123.075) and does not reach
+  English Bay; it says nothing here — the shore
+  file does. Whether the merged register's
+  ground should stop at the waterline is
+  INTEGRATION'S CALL; this survey ships the
+  boundary as OSM maps it. Owed to integration:
+  merge registerEntry('sunset-beach') into
+  PARKS + register park:sunset-beach art;
+  RECONCILE the washroom question at merge (the
+  City parks record "Y" + the City's washroom
+  dataset's site inside the parcel vs the dealt
+  layer's none — integration's §B call, on
+  checks.washroomFlag); DECIDE the ground at
+  the waterline (checks.shoreRelation). Next:
+  048 Alexandra Park (047's second probe
+  already sighted a leisure=park way named
+  "Alexandra Park" in its bbox sweep — way
+  117240645 — but 048 re-probes from the census
+  name as every order here has). Commit
+  20f4210. TEST-VERIFIED in-tree, NOT wired,
+  NOT deployed.
+- RFC-004 048 — ALEXANDRA PARK SURVEYED BOUNDS
+  DONE 2026-11-24 (receipts/RFC004-048.md):
+  order 048, the sixth of the thirteen census
+  parks. How this order differs from 043–047:
+  those each carried a surprise the record had
+  to hold (043 a dest point that missed, 044 a
+  register overlap, 045/046 area divergences,
+  047 a miss, a three-half washroom
+  disagreement and a shoreline running through
+  the parcel); 048's record is mostly
+  AGREEMENTS — and they are stated at the same
+  strength as the divergences were. The one
+  measured relation that is new here is a shore
+  relation of the OPPOSITE SIGN to 047's: this
+  Beach Ave parcel stands near the true
+  coastline but does not touch it, and the
+  record carries the clearance instead of
+  leaving the question unasked. EXISTENCE CHECK
+  FIRST: probe preserved in scratch, run with
+  the shore-pull discipline — re-probed FROM
+  THE CENSUS NAME, as every order here has (047
+  had sighted way 117240645 in its bbox sweep;
+  the sighting is confirmed as the park itself
+  by the name query, not taken on the earlier
+  lane's say-so): the name query returned
+  exactly one leisure=park element in frame —
+  OpenStreetMap way 117240645 (leisure=park,
+  name "Alexandra Park"), 25 vertices, closed.
+  The City parks dataset holds exactly one
+  record for the name: parkid 199, 0.55 ha,
+  1755 Beach Avenue. No fallback needed;
+  nothing invented. client/data/park-survey
+  .json: eighth entry appended (the prior seven
+  entries BYTE-IDENTICAL, verified against the
+  pre-change copy; the only other change is the
+  purpose line's order list); the boundary
+  carried VERBATIM (ODbL; retrieved 2026-11-24)
+  with the City record verbatim as cross-check.
+  Generator preserved in scratch. Bounds = the
+  polygon's own bbox (lonW −123.1427214, lonE
+  −123.1414321, latS 49.2847227, latN
+  49.2861397), in the PARKS field shape;
+  projected rect x 63341, y 120619, 2994 × 5048
+  px — fully inside the world frame,
+  intersecting none of the 11 registered parks'
+  bounds (measured against the whole register)
+  and none of the other surveyed bounds.
+  parksurvey.js surface unchanged (header
+  extended to state all eight orders, 048's
+  inside point, area agreement, washroom
+  agreement and shore clearance); still NO
+  *DIALS export. tools/park_survey_test.mjs:
+  per-entry recomputation over all eight parks,
+  with 048 taking the anchor shape
+  'city-dest-inside' (as 044/045/046), an
+  addr-corroboration check in 043/046's shape, a
+  shore-CLEARANCE recomputation (no coastline
+  point inside; nearest approach 79.7 m), and a
+  third-source washroom check proving no City
+  washroom site names this park: 254/254 (was
+  219/219); neighbours unregressed (parks_gap
+  49/49, washrooms 247/247, city_records 23/23,
+  dial_sheet 203/203, boot OK). THE ADDRESS IS
+  CORROBORATED: 1755 Beach Ave — the City
+  record's, corroborated by the OSM way's own
+  addr tags (addr:housenumber "1755",
+  addr:street "Beach Avenue"), as 043/046's
+  were. Two sources, one address. THE CITY
+  POINT STANDS INSIDE: googlemapdest
+  (−123.14223, 49.28546) falls INSIDE the
+  surveyed polygon by ray-cast (25.5 m from the
+  nearest boundary point), recomputed in the
+  test — the same inside 044/045/046 recorded,
+  the mirror of 043's near-miss and 047's
+  quarter-kilometre miss. AREA — AGREEMENT,
+  STATED AT THE SAME STRENGTH: the OSM polygon
+  measures 7,244 m²; the City's published
+  figure is 0.55 ha (5,500 m²) — ratio 1.32,
+  inside the magnitude band. No areaDivergence
+  record is carried, because there is none to
+  carry; the test asserts the agreement
+  recomputes. (041: 0.76, 042: 0.97, 043: 1.22,
+  044: 0.98, 045: 1.87 divergent, 046: 1.64
+  divergent, 047: 1.09.) THE WASHROOM SOURCES
+  AGREE — ALL THREE OF THEM: the City parks
+  record flags washrooms "N" for parkid 199 (as
+  043/044/045 carried); the dealt washroom
+  layer names this park ZERO times and no dealt
+  anchor falls inside the polygon; and the
+  third half — the one that disagreed in 047 —
+  agrees here too: the City's own washroom
+  dataset, as dealt into city-records.json,
+  carries NO washroom site for this park. No
+  washroomFlag record is carried, because there
+  is no disagreement to carry; all three halves
+  are recomputed in the test. THE TRUE SHORE IS
+  NEAR, NOT TOUCHING — MEASURED, ON RECORD:
+  against the estate's true coastline, NO
+  coastline point falls inside the park polygon
+  and the surveyed boundary's nearest approach
+  to the coastline is 79.7 m — the parcel stands
+  across Beach Avenue from the English Bay
+  water. 047's boundary touched the coastline
+  (0 m) and held 31 of its points inside; this
+  park does neither. Recorded in
+  checks.shoreRelation, recomputed in the test
+  from the shipped shore file. Owed to
+  integration: merge registerEntry
+  ('alexandra-park') into PARKS + register
+  park:alexandra-park art — with NO washroom,
+  area or waterline decision owed on this entry
+  (all sources agree; 79.7 m clear of the
+  shore). Next: 049 Morton Park, the seventh of
+  the thirteen census parks. Commit ec50bb5.
+  TEST-VERIFIED in-tree, NOT wired, NOT
+  deployed.
+
+- CONSOLIDATION-60 — SKIDZ FULL REGRESSION DONE
+  2026-11-24 (receipts/CONSOLIDATION-60-SKIDZ
+  .md): the MAX push's verification batch — a
+  READ-ONLY regression lane (nothing fixed,
+  nothing repaired; reds are reported, not
+  touched). Every suite in tools/ — all
+  *_test.mjs, all *_live_smoke.mjs, plus
+  integration_acceptance.mjs and
+  replay_regression.mjs — run SEQUENTIALLY with
+  node, one process per suite, 600 s per-suite
+  cap (replay_regression re-run at a 2400 s cap
+  after hitting the 600 s cap on its first
+  attempt; it completed in 1345 s). 155 SUITES:
+  144 GREEN / 11 RED. HEADLINE: boot_test BOOT
+  OK; dial_sheet_test 203/203, 65 registries;
+  55 commits since the v13 integration commit
+  99127c8 at receipt time. Suites green include
+  EVERY MAX-push surface: park_survey,
+  parks_gap, city_records, washrooms (247
+  checks, 0 failures), waterline_correction,
+  shore, aggro_fallback, census determinism
+  (wave4_census_determinism), wave3/wave4 cast,
+  rfc004_art021, rfc004_art022, wo34_art. THE
+  TREE WAS LIVE DURING THE PASS — sibling lanes
+  committed on top while suites ran (RFC-004
+  045 2fa6dee, ART-024 20a6889, RFC-004 046
+  3051f93 landed mid-pass); counts are as-run,
+  in run order, against the tree as it stood
+  when each suite started. Working tree: no
+  modified tracked files; untracked = the
+  P0/playtest lane's run outputs +
+  traffic-probe.mjs + operator-kit/__pycache__
+  (owner not identifiable from the path —
+  flagged unknown). THE 11 REDS, ATTRIBUTED:
+  (1) bundle_test — exit 1, 61/63: the suite
+  still expects 74 DERIVED ZONES; the tree
+  carries 73 (6 set + 73 derived + 184 open vs
+  the expected 6 + 74 + 184; runtime derived=73,
+  all=79). The derived-zone merge the V13
+  integration receipt documents — dialogue_test
+  WAS restated 74 → 73 there; this expectation
+  was NOT. (2) credits_test — exit 1, 91
+  checks, 4 wall-hash FAILs (every organelle
+  hash on the wall verifies against the
+  manifest; sleep: wall hash == the file on
+  disk; jobs: wall hash == latest manifest hash
+  AND == the file on disk — the wall's recorded
+  hashes for sleep.js/jobs.js no longer match
+  the manifest/disk; the files moved after the
+  wall was written; reported, not adjudicated),
+  then the process died at the start-screen
+  surface: start-screen.js:124,
+  root.classList.add on undefined (the harness
+  stub lacks classList — the P0 lane's surface).
+  (3–7) THE START-SCREEN DISMISS CRASH — ONE
+  DEFECT, FIVE SUITES: integration_acceptance,
+  integration_closure_test, respawn_body_test,
+  secret_loop_test and unwired_world_loop_test
+  all die at the IDENTICAL site after their
+  earlier checks pass (integration_closure
+  passes 16/16 of its printed checks first;
+  integration_acceptance's sub-suites (a)–(e)
+  and F-probe (f1) all PASS first):
+  start-screen.js:108, root.setAttribute is not
+  a function, at onDismiss via dismiss /
+  dismissKey / onKey — the headless harness's
+  dismiss path hands onDismiss a root with no
+  setAttribute. This is the start-screen surface
+  already flagged as the P0 LANE'S surface (with
+  the credits_test :124 crash). One shared
+  cause, five suite deaths — NOT a MAX-push
+  regression. (8) last_remainders_test — exit 1,
+  35/39, 4 failures: the bus/car DEATH-CAUSE
+  chain into stain.js does not land — a real bus
+  hit landed by the loop's own step deals no
+  bus-kill stain across attempts; the stain's
+  cause is not 'bus' (cause=undefined); the
+  death screen does not speak the bus epitaph
+  ("The block took you. It does not say why.");
+  a car kill through the damage door still does
+  not read 'traffic' (cause=undefined). The
+  death-cause wiring is GATED ON THE P0 FIX
+  (the refill queue's crabs death cause into
+  stain.js DEATH_CAUSES rides the same gate);
+  this red is that surface. (9)
+  replay_regression — exit 1, 1345 s: 24/26
+  scenario checks, 112/120 suites (6642/6654
+  checks). Its MANIFEST IS 26 SUITES STALE
+  against the current tools/ tree — the manifest
+  guard names the 26 unlisted suites (the
+  MAX-push suites: aggro_fallback, bathhouse,
+  charactergen, city_records, dial, furniture,
+  gender, helijet, lonsdale, manuals_wavec,
+  park_survey, parks_gap, pigs, rfc004_art021–
+  024, sewers, shore, spritegen, teamjerks,
+  trainyards, washrooms, waterfront,
+  waterline_correction,
+  wave4_census_determinism); it re-detects the
+  other reds above (bundle corners 73-vs-74,
+  the credits wall hashes, the bus/car stain
+  chain); and transit_live_test is RED inside
+  replay (27/28 — "rider ends at stop B, a
+  different stop than the origin") while the
+  DIRECT run of transit_live_test in this same
+  pass was GREEN (exit 0) — a live-data/timing
+  disagreement between the two runs, recorded,
+  NOT adjudicated. (10) wo104_wo105_live_smoke —
+  exit 1, GOVERNOR SYNC FAIL against the LIVE
+  backend: health, registration, cross-world
+  note READ, rating and grant mint all passed;
+  the note WRITE ("A leaves a note live"), the
+  exactly +1 rep trickle and the governor sync
+  FAILED, then the smoke died reading totals
+  (totals.body.totals undefined). A live-state
+  result, recorded as observed. (11)
+  wo107_cognition_test — exit 1, 22/23, ONE
+  failure: "the world does not stall: 60
+  degraded serves in 5907ms (frame budget)" — a
+  WALL-CLOCK budget check, run while this pass
+  was executing suites sequentially on a shared
+  box with sibling lanes active;
+  load-dependence is plausible and NOT
+  adjudicated. Runner scripts, per-suite logs
+  and the counts extract are preserved at
+  ~/workspace/skidz-consolidation-scratch/
+  (the first runner process was killed by
+  SIGTERM at ~54 min with 111 suites complete;
+  the remainder ran in a second process to
+  completion — every one of the 155 suites has
+  exactly one recorded result). BOUNDARY:
+  TEST-VERIFIED in-tree at the commits above;
+  NOTHING deployed by this lane — live still
+  serves bundle v13, and everything the MAX
+  push produced remains in-tree. Commit
+  6a6ce16 (the receipt + its signature; the
+  lane modified no other repo file).
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 4): this pass signs the updated
+  file and commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig.

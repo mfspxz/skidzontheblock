@@ -255,6 +255,19 @@ export const BUILDING_ART = new Map([
   // 172 m from the anchor and the slice's twenty-first
   // unbuilt entry. Receipts/RFC004-ART-041.md.
   [297417368, 'phoenix-hotel'],
+  // Vancouver Police Annex, 236 E Cordova St: the 1978
+  // Cordova Annex of the 312 Main complex — four floors
+  // of pale precast concrete opened in 1978 to augment
+  // the 1953 headquarters across the lane (joined to it
+  // by a skywalk), dark ribbon windows between broad
+  // concrete spandrel bands, the raised VANCOUVER POLICE
+  // letters and the department crest across the top
+  // band, the entrance up concrete steps under a flat
+  // canopy slab; the DTES units' house since the 2011
+  // relocation. 173 m from the anchor and the slice's
+  // twenty-second unbuilt entry. Receipts/
+  // RFC004-ART-042.md.
+  [297829048, 'vancouver-police-annex'],
 ]);
 
 export function buildingArtKey(building) {

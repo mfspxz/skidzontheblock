@@ -223,6 +223,136 @@ const { departureSeriesMin, scheduledHeadwayMin } = await import(`${root}bus-sch
     longestClear >= 240, `${longestClear}s`);
 }
 
+// ---- §D: WO-1 — the real GTFS timetable, dealt ------------------
+// The data of record is client/data/bus-timetables.json, imported
+// from TransLink's published static GTFS (feed 26SEP_20261120,
+// cycle 2026-09-07..2027-01-03) by tools/build_bus_timetables.mjs.
+// Tolerance for dealt-vs-published arrivals: ±2 service-minutes
+// (projection + dwell granularity; the sim interpolates the
+// timetable itself, so arrivals should land near-exact).
+{
+  const data = JSON.parse(await readFile(new URL('../client/data/bus-timetables.json', import.meta.url), 'utf8'));
+  check('§D feed: version 26SEP_20261120, cycle 2026-09-07..2027-01-03 (RFC-004)',
+    data.meta.feedVersion === '26SEP_20261120' && data.meta.feedStart === '20260907' && data.meta.feedEnd === '20270103',
+    `${data.meta.feedVersion} ${data.meta.feedStart}..${data.meta.feedEnd}`);
+  const NIGHTBUS = ['N8', 'N9', 'N10', 'N15', 'N17', 'N19', 'N20', 'N22', 'N24', 'N35'];
+  check('§D all ten NightBus routes are imported', NIGHTBUS.every((id) => data.routes[id]?.night),
+    NIGHTBUS.filter((id) => !data.routes[id]).join(','));
+  check('§D N19 weekday eastbound series is the published one (8 trips, 25:39..28:25)',
+    JSON.stringify(data.routes.N19.dirs.a.series.weekday) === JSON.stringify([1539, 1566, 1587, 1615, 1630.25, 1649, 1680, 1705]),
+    JSON.stringify(data.routes.N19.dirs.a.series.weekday));
+  check('§D R5 weekday eastbound first/last match the v12 headway table (04:51 / 25:36)',
+    data.routes.R5.dirs.a.series.weekday[0] === 291 && data.routes.R5.dirs.a.series.weekday.at(-1) === 1536);
+  check('§D N22 is data-only (longest in-world shape run ~399px < 600px wiring threshold)',
+    Boolean(data.routes.N22) && !data.routes.N22.sim);
+
+  const baseRoutes = GameMap.transit.sim.routes.map((r) => ({ id: r.id, path: r.path, speedPxS: r.speedPxS, schedule: true }));
+  const installed = () => {
+    const c = Transit.createTransitClient({ simRoutes: baseRoutes.map((r) => ({ ...r })) });
+    Transit.installTimetables(c, data);
+    return c;
+  };
+  {
+    const c = installed();
+    const ids = c.sim.routes.map((r) => r.id);
+    check('§D install wires the NightBus routes whose shapes cross the world (N8/N15/N19/N20/N24/N35)',
+      ['N8', 'N15', 'N19', 'N20', 'N24', 'N35'].every((id) => ids.includes(id)), ids.join(','));
+    check('§D install does NOT wire the routes that never enter the world (N9/N10/N17/N22)',
+      !['N9', 'N10', 'N17', 'N22'].some((id) => ids.includes(id)), ids.join(','));
+    check('§D R5/19/3 are marked timetable-driven on install',
+      ['R5', '19', '3'].every((id) => c.sim.routes.find((r) => r.id === id)?.timetable === true));
+  }
+
+  // Dealt arrivals at a named stop vs the published timetable:
+  // run a sim window, collect first-dwell times per vehicle at a
+  // path stop, convert to service minutes, compare ±2.
+  function dealtArrivals(client, routeId, dirWanted, stopIndex, startHourAbs, hours, weekday, stepS = 1) {
+    const got = [];
+    const prev = new Map();
+    const steps = Math.round(hours * 3600 / stepS);
+    for (let t = 0; t <= steps; t += 1) {
+      const vs = Transit.updateSimulation(client.sim, stepS, client.cfg, startHourAbs + (t * stepS) / 3600, weekday);
+      for (const v of vs) {
+        if (v.routeId !== routeId) continue;
+        if (v.id.split(':')[2] !== dirWanted) continue;
+        const was = prev.get(v.id);
+        if (v.dwelling && v.atStopIndex === stopIndex && !was) {
+          got.push((startHourAbs + (t * stepS) / 3600) * 60);
+        }
+        prev.set(v.id, v.dwelling && v.atStopIndex === stopIndex);
+      }
+    }
+    return got;
+  }
+  const nearAll = (got, expected, tol = 2) => expected.every((e) => got.some((g) => Math.abs(g - e) <= tol));
+
+  // N19 eastbound at Pender @ Carrall, Friday service (clock:
+  // Saturday 01:30-03:10). Published arrivals: 1546.03, 1573.03,
+  // 1594.03, 1622.03 service-minutes (GTFS stop_times, stop 21).
+  {
+    const c = installed();
+    c.sim.routes = c.sim.routes.filter((r) => r.id === 'N19');
+    const carrallIdx = data.routes.N19.sim.a.stops.find((s) => /Carrall/.test(s.name)).at;
+    const got = dealtArrivals(c, 'N19', 'a', carrallIdx, 25.5, 100 / 60, 'saturday');
+    check(`§D N19 dealt arrivals at Pender @ Carrall match the published timetable ±2 min (got ${got.map((g) => g.toFixed(1)).join(', ')})`,
+      nearAll(got, [1546.03, 1573.03, 1594.03, 1622.03]), `got=${got.map((g) => g.toFixed(2)).join(',')}`);
+  }
+
+  // R5 eastbound at Hastings @ Main (path stop 2 via the GTFS
+  // stop match), weekday midday. Published: 727.62, 742.62,
+  // 756.62, 771.62 (GTFS stop 2738).
+  {
+    const c = installed();
+    c.sim.routes = c.sim.routes.filter((r) => r.id === 'R5');
+    const got = dealtArrivals(c, 'R5', 'a', 2, 12, 1, 'tuesday');
+    check(`§D R5 dealt arrivals at Hastings @ Main match the published timetable ±2 min (got ${got.map((g) => g.toFixed(1)).join(', ')})`,
+      nearAll(got, [727.62, 742.62, 756.62, 771.62]), `got=${got.map((g) => g.toFixed(2)).join(',')}`);
+  }
+
+  // An hour with no scheduled service deals zero buses: the
+  // N19 does not run at Wednesday midday.
+  {
+    const c = installed();
+    c.sim.routes = c.sim.routes.filter((r) => r.id === 'N19');
+    let present = 0;
+    for (let t = 0; t <= 360; t += 1) {
+      present += Transit.updateSimulation(c.sim, 5, c.cfg, 12 + (t * 5) / 3600, 'wednesday').length;
+    }
+    check('§D N19 at Wednesday midday: no scheduled service, zero buses dealt', present === 0, `${present}`);
+  }
+
+  // The night truth at 03:15-03:45 (Friday service): the day
+  // routes are done; the NightBus is on the street.
+  {
+    const c = installed();
+    let daySeen = 0;
+    let n19Seen = 0;
+    for (let t = 0; t <= 360; t += 1) {
+      const vs = Transit.updateSimulation(c.sim, 5, c.cfg, 27.25 + (t * 5) / 3600, 'saturday');
+      daySeen += vs.filter((v) => ['R5', '19', '3'].includes(v.routeId)).length;
+      n19Seen += vs.filter((v) => v.routeId === 'N19').length;
+    }
+    check('§D at 03:15-03:45 the day routes deal zero buses (their last trips are gone)', daySeen === 0, `${daySeen}`);
+    check('§D at 03:15-03:45 the N19 is on the street (NightBus hours are real)', n19Seen > 0, `${n19Seen}`);
+  }
+
+  // The rest of the wired NightBus network actually deals
+  // vehicles inside its published window (first weekday trip,
+  // direction a, from the data itself).
+  for (const id of ['N35', 'N20', 'N8']) {
+    const c = installed();
+    c.sim.routes = c.sim.routes.filter((r) => r.id === id);
+    const first = data.routes[id].dirs.a.trips.weekday[0];
+    const firstArr = Math.min(...first.pts.map((p) => p[1]));
+    let seen = 0;
+    for (let t = 0; t <= 150; t += 1) {
+      seen += Transit.updateSimulation(c.sim, 5, c.cfg, (firstArr - 6) / 60 + (t * 5) / 3600, 'saturday')
+        .filter((v) => v.routeId === id).length;
+    }
+    check(`§D ${id} deals vehicles in its published Friday-service window (from ${firstArr.toFixed(1)})`, seen > 0, `${seen}`);
+  }
+}
+
 // ---- §C: the shipped loop ---------------------------------------
 const { vancouverNow } = await import(`${root}weather.js`);
 function msForVancouver(hour, minute) {

@@ -1,12 +1,15 @@
 // bus-schedule.js — THE REAL SCHEDULE (Zack's ruling, 2026-11-23).
 //
 // Buses run when buses run: according to the real TransLink
-// schedule for the block's routes. This table is the schedule of
-// record for the bundled simulation (transit.js), which is what
-// runs whenever the live feed is down. When the repeater's
-// GTFS-RT feed IS live, the vehicles on the street are the real
-// vehicles at their real positions — the schedule by construction
-// — and this table is not consulted.
+// schedule for the block's routes. The schedule of record is the
+// GTFS timetable (client/data/bus-timetables.json, dealt by
+// transit.js via bus-timetable.js — WO-1); this headway table is
+// the FALLBACK deck for the bundled simulation (transit.js),
+// consulted only when the timetable data has not loaded or a
+// route is not in it. When the repeater's GTFS-RT feed IS live,
+// the vehicles on the street are the real vehicles at their
+// real positions — the schedule by construction — and neither
+// table is consulted.
 //
 // Why a table at all: the repeater serves GTFS-RT snapshots only
 // (/v1/vehicles, /v1/trips, /v1/alerts — probed 2026-11-23; there

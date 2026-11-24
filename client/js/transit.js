@@ -16,9 +16,14 @@
 // config, never buried constants).
 
 // The simulation's scheduled routes depart on the real
-// published TransLink headways (bus-schedule.js — the repeater
-// serves GTFS-RT snapshots only, no schedule endpoint exists).
+// published TransLink timetable (bus-timetable.js over
+// client/data/bus-timetables.json, imported from the static
+// GTFS — WO-1). When the timetable data has not loaded (or a
+// route is not in it), the published-headway series in
+// bus-schedule.js is the fallback deck — the repeater serves
+// GTFS-RT snapshots only, no schedule endpoint exists.
 import { departureSeriesMin } from './bus-schedule.js';
+import { dayTypeForWeekday, previousWeekday, timetableTrips, timetableStops, vancouverWeekday } from './bus-timetable.js';
 
 export const TRANSIT_CONFIG = {
   baseUrl: 'https://translink-repeater.cutecity.workers.dev',
@@ -77,6 +82,11 @@ export function createTransitClient(options = {}) {
     alerts: [],
     sim: createSimulation(cfg, options.simRoutes || []),
     boarding: createBoarding(cfg),
+    // WO-1 timetable load state: 'pending' | 'loaded' |
+    // 'unavailable' (the headway deck keeps dealing honestly).
+    timetableStatus: 'pending',
+    timetableLoadAttempted: false,
+    timetableError: null,
   };
 }
 
@@ -214,7 +224,11 @@ export function createSimulation(cfg, routes) {
     // Schedule-model state: the game hour anchored to elapsed 0
     // (absolute hours; day = floor(abs/24)), re-anchored if the
     // caller's clock drifts (a sleep, a stubbed hour in a rig).
-    sched: { anchorAbs: null, series: new Map() },
+    sched: { anchorAbs: null, series: new Map(), weekday: null },
+    // WO-1: installed GTFS timetable data (installTimetables)
+    // and the per-trip timing-polyline cache built from it.
+    timetables: null,
+    ttCache: new Map(),
   };
 }
 
@@ -303,6 +317,224 @@ function seriesFor(sim, routeId, direction) {
   return sim.sched.series.get(key);
 }
 
+// ---------------------------------------------------------------------
+// WO-1: the real timetable, dealt. installTimetables() takes the
+// GTFS-imported data (client/data/bus-timetables.json) and wires
+// it into the simulation: hand-path routes (R5/19/3) are marked
+// timetable-driven with their stop matches; NightBus routes with
+// imported geometry join the sim as routes with per-direction
+// paths built from their real shapes. loadTimetables() fetches
+// the data file (the v1-merch pattern: fire-and-forget, and on
+// failure the published-headway deck keeps dealing — named in
+// state.timetableStatus, never silent).
+// ---------------------------------------------------------------------
+function pathMetrics(path) {
+  const cum = [0];
+  for (let i = 1; i < path.length; i += 1) {
+    cum.push(cum[i - 1] + Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y));
+  }
+  const stopIndexByStopId = new Map();
+  path.forEach((p, i) => { if (p.stopId) stopIndexByStopId.set(p.stopId, i); });
+  return { path, cum, len: cum[cum.length - 1], stopIndexByStopId };
+}
+
+export function installTimetables(state, data) {
+  const sim = state.sim;
+  sim.timetables = data;
+  sim.ttCache = new Map();
+  for (const [routeId, rec] of Object.entries(data?.routes || {})) {
+    if (!rec?.sim) continue;
+    if (rec.sim.handPath) {
+      const route = sim.routes.find((r) => r.id === routeId);
+      if (route) {
+        route.timetable = true;
+        route.stopMatch = rec.sim.stopMatch || { a: {}, b: {} };
+      }
+      continue;
+    }
+    const toPath = (simDir) => simDir.path.map(([x, y], i) => {
+      const stop = (simDir.stops || []).find((s) => s.at === i);
+      return stop ? { x, y, stop: stop.name, stopId: stop.id } : { x, y };
+    });
+    const tt = { a: null, b: null };
+    if (rec.sim.a) tt.a = pathMetrics(toPath(rec.sim.a));
+    if (rec.sim.b) tt.b = pathMetrics(toPath(rec.sim.b));
+    if (!tt.a && !tt.b) continue;
+    const primary = rec.sim.a || rec.sim.b;
+    const route = {
+      id: routeId,
+      kind: 'bus',
+      path: tt.a ? tt.a.path : tt.b.path,
+      speedPxS: primary.speedPxS || state.cfg.simDefaultSpeedPxS,
+      headwayS: state.cfg.simDefaultHeadwayS,
+      schedule: true,
+      timetable: true,
+      color: null,
+      tt,
+    };
+    const existing = sim.routes.findIndex((r) => r.id === routeId);
+    if (existing >= 0) sim.routes.splice(existing, 1, route);
+    else sim.routes.push(route);
+  }
+  state.timetableStatus = 'loaded';
+  return state;
+}
+
+export async function loadTimetables(state, fetchFn = fetch) {
+  try {
+    const res = await fetchFn('data/bus-timetables.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    installTimetables(state, await res.json());
+  } catch (e) {
+    state.timetableStatus = 'unavailable';
+    state.timetableError = String(e?.message || e);
+  }
+  return state;
+}
+
+// Path metrics for one direction of a timetable route: its own
+// imported path when it has one, else the other direction's
+// path travelled in reverse, else (hand routes) the shared
+// street-lane path, reversed for 'b'.
+function ttMetricsFor(sim, route, direction) {
+  const key = `metrics:${route.id}:${direction}`;
+  if (sim.ttCache.has(key)) return sim.ttCache.get(key);
+  let metrics = null;
+  if (route.tt) {
+    if (route.tt[direction]) metrics = { ...route.tt[direction], reverse: false };
+    else {
+      const other = direction === 'a' ? 'b' : 'a';
+      if (route.tt[other]) metrics = { ...route.tt[other], reverse: true };
+    }
+  } else {
+    metrics = { ...pathMetrics(route.path), reverse: direction === 'b' };
+  }
+  sim.ttCache.set(key, metrics);
+  return metrics;
+}
+
+// A trip's timing polyline in path-distance space: each
+// scheduled stop time paired with the distance along the path
+// where that stop stands (projected from the stop's real
+// coordinates). Cached per route/direction/day-type/trip.
+function ttPolyline(sim, route, direction, dayType, tripIndex, cfg) {
+  const key = `trip:${route.id}:${direction}:${dayType}:${tripIndex}`;
+  if (sim.ttCache.has(key)) return sim.ttCache.get(key);
+  const data = sim.timetables;
+  const trips = timetableTrips(data, route.id, direction, dayType);
+  const stops = timetableStops(data, route.id, direction);
+  const trip = trips[tripIndex];
+  const metrics = ttMetricsFor(sim, route, direction);
+  let points = [];
+  if (trip && metrics) {
+    points = trip.pts.map(([stopIdx, arr, dep]) => {
+      const st = stops[stopIdx];
+      if (!st) return null;
+      const p = project(st.lat, st.lon, cfg);
+      // Nearest along-path distance of the stop's projection.
+      let bestDist = 0;
+      let bestGap = Infinity;
+      for (let i = 1; i < metrics.path.length; i += 1) {
+        const a = metrics.path[i - 1];
+        const b = metrics.path[i];
+        const segLen2 = (b.x - a.x) ** 2 + (b.y - a.y) ** 2 || 1;
+        const t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / segLen2));
+        const gap = Math.hypot(p.x - (a.x + (b.x - a.x) * t), p.y - (a.y + (b.y - a.y) * t));
+        if (gap < bestGap) { bestGap = gap; bestDist = metrics.cum[i - 1] + Math.hypot((b.x - a.x) * t, (b.y - a.y) * t); }
+      }
+      let stopIndex = null;
+      if (!metrics.reverse && route.stopMatch?.[direction]?.[st.id] !== undefined) {
+        stopIndex = route.stopMatch[direction][st.id];
+      } else if (!metrics.reverse && metrics.stopIndexByStopId.has(st.id)) {
+        stopIndex = metrics.stopIndexByStopId.get(st.id);
+      }
+      return { dist: metrics.reverse ? metrics.len - bestDist : bestDist, arr, dep, stopIndex };
+    }).filter(Boolean);
+  }
+  const polyline = { points, metrics };
+  sim.ttCache.set(key, polyline);
+  return polyline;
+}
+
+// Timetable service: every trip is a real trip from the feed —
+// it leaves its real terminus at its real time, is at each
+// scheduled stop at its scheduled minute (the position between
+// stops interpolates the timetable, so dealt arrivals ARE the
+// published arrivals), and runs off the far edge of the map.
+// Service days follow the GTFS convention: the candidates are
+// today's service day and yesterday's (whose after-midnight
+// trips, timed 24:00+, are still on the street before dawn).
+function timetableVehicles(sim, route, cfg) {
+  const out = [];
+  const data = sim.timetables;
+  if (!data) return out;
+  const simHourAbs = sim.sched.anchorAbs + sim.elapsed / 3600;
+  const curIdx = Math.floor(simHourAbs / 24);
+  const weekday = sim.sched.weekday;
+  const candidates = [
+    { dayIdx: curIdx, dayType: dayTypeForWeekday(weekday) },
+    { dayIdx: curIdx - 1, dayType: dayTypeForWeekday(previousWeekday(weekday)) },
+  ];
+  const dwellMin = cfg.dwellS / 60;
+  for (const direction of ['a', 'b']) {
+    const metrics = ttMetricsFor(sim, route, direction);
+    if (!metrics) continue;
+    const speedMin = route.speedPxS * 60; // px per service-minute, for the off-window tails
+    for (const { dayIdx, dayType } of candidates) {
+      const serviceMin = (simHourAbs - dayIdx * 24) * 60;
+      const trips = timetableTrips(data, route.id, direction, dayType);
+      for (let k = 0; k < trips.length; k += 1) {
+        const trip = trips[k];
+        if (serviceMin < trip.dep - 30 || serviceMin > trip.end + 30) continue;
+        const { points } = ttPolyline(sim, route, direction, dayType, k, cfg);
+        let dist = null;
+        let dwelling = false;
+        let atStopIndex = null;
+        if (!points.length) {
+          // No timing points bracket the map for this trip:
+          // dead-reckon the run across the path by time share.
+          const span = Math.max(1, trip.end - trip.dep);
+          const frac = (serviceMin - trip.dep) / span;
+          if (frac < 0 || frac > 1) continue;
+          dist = metrics.len * frac;
+        } else {
+          const first = points[0];
+          const last = points[points.length - 1];
+          if (serviceMin < first.arr) {
+            dist = first.dist - (first.arr - serviceMin) * speedMin;
+            if (dist < 0 || dist > metrics.len) continue;
+          } else if (serviceMin > last.dep + dwellMin) {
+            dist = last.dist + (serviceMin - (last.dep + dwellMin)) * speedMin;
+            if (dist < 0 || dist > metrics.len) continue;
+          } else {
+            for (let i = 0; i < points.length; i += 1) {
+              const p = points[i];
+              if (serviceMin < p.arr) break;
+              if (serviceMin <= p.dep + dwellMin) {
+                dist = p.dist; dwelling = true; atStopIndex = p.stopIndex;
+                break;
+              }
+              const next = points[i + 1];
+              if (!next) { dist = p.dist; dwelling = true; atStopIndex = p.stopIndex; break; }
+              if (serviceMin < next.arr) {
+                const span = Math.max(1e-9, next.arr - (p.dep + dwellMin));
+                const frac = Math.max(0, Math.min(1, (serviceMin - (p.dep + dwellMin)) / span));
+                dist = p.dist + (next.dist - p.dist) * frac;
+                break;
+              }
+            }
+            if (dist === null) continue;
+          }
+        }
+        const pos = pointAlong(metrics.path, Math.max(0, Math.min(metrics.len, dist)));
+        const bearing = metrics.reverse ? (pos.bearing + 180) % 360 : pos.bearing;
+        out.push(simVehicle(route, `sim:${route.id}:${direction}:${dayIdx}:${k}`, pos, bearing, dwelling, atStopIndex, cfg));
+      }
+    }
+  }
+  return out;
+}
+
 // Scheduled service (Zack's ruling, 2026-11-23): buses depart
 // their termini at the real published times and run the path
 // once — no ping-pong, no constant cadence. Between departures
@@ -332,8 +564,9 @@ function scheduledVehicles(sim, route, len, cycle, cfg) {
   return out;
 }
 
-export function updateSimulation(sim, dt, cfg = TRANSIT_CONFIG, hourFloat = null) {
+export function updateSimulation(sim, dt, cfg = TRANSIT_CONFIG, hourFloat = null, weekday = null) {
   sim.elapsed += dt;
+  if (weekday !== null && weekday !== undefined) sim.sched.weekday = weekday;
   // Anchor (or re-anchor) the schedule clock to the caller's
   // game hour. Without an hour the schedule model cannot run:
   // scheduled routes then stand empty rather than inventing a
@@ -353,7 +586,13 @@ export function updateSimulation(sim, dt, cfg = TRANSIT_CONFIG, hourFloat = null
     const len = pathLength(route.path);
     const cycle = len / route.speedPxS + route.path.filter((p) => p.stop).length * cfg.dwellS;
     if (route.schedule) {
-      if (sim.sched.anchorAbs !== null) out.push(...scheduledVehicles(sim, route, len, cycle, cfg));
+      if (sim.sched.anchorAbs !== null) {
+        // WO-1: with the GTFS timetable installed, a timetable
+        // route deals its real trips; without it (or for routes
+        // the data doesn't carry), the published-headway series.
+        if (route.timetable && sim.timetables) out.push(...timetableVehicles(sim, route, cfg));
+        else out.push(...scheduledVehicles(sim, route, len, cycle, cfg));
+      }
       continue;
     }
     const count = Math.max(1, Math.floor(cycle / route.headwayS));
@@ -549,6 +788,14 @@ export function updateTransit(state, dt, nowMs = Date.now(), hourFloat = null) {
     // Fire-and-forget: refreshTransit never throws.
     refreshTransit(state).catch(() => {});
   }
+  if (!state.timetableLoadAttempted) {
+    // WO-1: one fire-and-forget attempt to load the real
+    // timetable; loadTimetables never throws, and failure
+    // leaves the published-headway deck dealing (named in
+    // state.timetableStatus).
+    state.timetableLoadAttempted = true;
+    loadTimetables(state).catch(() => {});
+  }
   let vehicles;
   if (state.mode === 'live') {
     vehicles = [...state.vehicles.values()].map((v) => {
@@ -556,7 +803,9 @@ export function updateTransit(state, dt, nowMs = Date.now(), hourFloat = null) {
       return { ...v, x: p.x, y: p.y, moving: p.moving };
     });
   } else {
-    vehicles = updateSimulation(state.sim, dt, cfg, hourFloat);
+    // The service calendar keys off the real Vancouver weekday
+    // of the caller's clock — the same clock weather.js reads.
+    vehicles = updateSimulation(state.sim, dt, cfg, hourFloat, vancouverWeekday(nowMs));
   }
   return { vehicles, mode: state.mode, label: statusLine(state), alerts: state.alerts };
 }

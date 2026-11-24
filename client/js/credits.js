@@ -58,7 +58,8 @@ import { NOTE_DIALS } from './systems/notes-grammar.js';
 import { PRESS_DIALS } from './systems/papers.js';
 import { WALL_DIALS } from './systems/walls.js';
 import { COGNITION_DIALS } from './systems/cognition.js';
-import { NPC_SPAWN_DIALS, NPC_ROUTINE_DIALS, NPC_WEATHER_DIALS, BAR_CROWD_DIALS } from './npc.js';
+import { NPC_SPAWN_DIALS, NPC_ROUTINE_DIALS, NPC_WEATHER_DIALS, BAR_CROWD_DIALS, STREET_LIFE_DIALS } from './npc.js';
+import { STREETLIFE_DIALS } from './systems/streetlife.js';
 import { ZONE_STATUS_DIALS } from './v1-corners.js';
 import { MAP_RENDER_DIALS } from './map.js';
 import { STORE_DIALS } from './systems/store-catalog.js';
@@ -72,6 +73,7 @@ import { DEALING_DIALS } from './systems/dealing.js';
 import { HEAT_DIALS } from './systems/trust.js';
 import { QUEST_DIALS } from './systems/quests.js';
 import { LIGHTING_DIALS } from './ui.js';
+import { PORT_DIALS } from './systems/port.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -99,7 +101,7 @@ export const CREDITS_WALL = [
   { kind: 'organelle', artifact: 'client/js/replay.js', name: 'replay', role: 'hash-sealed input logs; your last 30 seconds (WO-010)', sha256: '1c35d06e6ddc9cc49aaa7cd63ddbb37c6a940e51c9c17c1ae02723d5a4a98ab7' },
   { kind: 'organelle', artifact: 'client/js/sleep.js', name: 'sleep', role: 'sleep spots, scripted diggers, the night sim (WO-009)', sha256: '4dd7d1045c063550eeb28626a2713be2a313d669d939732c4ed50c0af4e8d683' },
   { kind: 'organelle', artifact: 'client/js/buff.js', name: 'buff', role: 'the dawn buff crew and the life of pieces (U-013)', sha256: 'a840631951b4f2ba93116703b91a13d46b4031f6ccee777bbf0ad5d4eaa5be9e' },
-  { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010)', sha256: '76095bc9b55eacc1f25f3af7b48a6a026b8f7c9bcbd8416696fa62b056c580a1' },
+  { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010); WO-1: deals the real GTFS timetable (bus-timetable.js)', sha256: '48931788d98eb972fffa4265c62ecb6d7f2da65cc8ad88e6d84770e4db78b8fe' },
   { kind: 'organelle', artifact: 'client/js/weather.js', name: 'weather', role: 'real Vancouver weather and the world clock (WO-004)', sha256: '7da87729e48543b4f2c885b4f727dab11dbcbb5d5e18e323d312d9cf90ea4fbb' },
   { kind: 'organelle', artifact: 'client/js/jobs.js', name: 'jobs', role: 'the full job system: errands, depot, trike, paper routes, commissions, crew jobs (WO-007 + Closure A)', sha256: '580558b40a22d2cd6b7002b16744cceecf43c9fdea80bfe832875881ef389f43' },
   // data sources, with their licences
@@ -249,6 +251,21 @@ export const DIAL_REGISTRIES = {
   heat: HEAT_DIALS,
   lighting: LIGHTING_DIALS,
   quests: QUEST_DIALS,
+  // WO-5 door wiring: PORT_DIALS (systems/port.js — the
+  // port set piece: shore bands, the pile field, the cranes,
+  // the sleep hazard bag) arrives doored by its creating
+  // unit under the key port, the U-045 precedent — the
+  // missing list stays EMPTY.
+  port: PORT_DIALS,
+  // WO-10 door wiring: STREET_LIFE_DIALS (npc.js — the
+  // corners'/conga's prices, counts, spacing) and
+  // STREETLIFE_DIALS (systems/streetlife.js — the ambient
+  // event bags, durations, fall/respond numbers) arrive
+  // doored by their creating unit under the keys
+  // streetLife / streetlife, the U-045 precedent — the
+  // missing list stays EMPTY.
+  streetLife: STREET_LIFE_DIALS,
+  streetlife: STREETLIFE_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   car: CAR_TUNING,

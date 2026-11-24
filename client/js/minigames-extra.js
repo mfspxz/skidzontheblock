@@ -44,6 +44,9 @@ export const BUS_ROUTES = [
   { id: '19', street: 'pender', weight: 2, speed: 182, length: 96, color: '#79a9c9' },
   { id: '22', street: 'pender', weight: 2, speed: 176, length: 96, color: '#c98c79' },
   { id: 'N19', street: 'pender', weight: 1, speed: 142, length: 96, color: '#6d628f', night: true },
+  { id: 'N8', street: 'main', weight: 1, speed: 140, length: 96, color: '#5f5585', night: true },
+  { id: 'N15', street: 'hastings', weight: 1, speed: 140, length: 96, color: '#71639b', night: true },
+  { id: 'N24', street: 'cordova', weight: 1, speed: 140, length: 96, color: '#5a4f82', night: true },
   { id: '3', street: 'main', weight: 2, speed: 172, length: 96, color: '#72b3a6' },
   { id: '8', street: 'main', weight: 2, speed: 168, length: 96, color: '#c39b68' },
 ];

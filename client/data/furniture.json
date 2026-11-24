@@ -1,0 +1,3520 @@
+{
+ "model": "skidz-street-furniture",
+ "version": 1,
+ "generated": "2026-11-24",
+ "workOrder": "WO-16 (docs/WORK-ORDER-WORLD-EXPANSION.md) + RFC-004 street structures and furniture (061-080)",
+ "provenance": {
+  "anchors": "Real coordinates extracted from the estate-held OpenStreetMap extract data/osm-dtes-core-raw.json (the same source client/js/dtes-places.js was generated from). (c) OpenStreetMap contributors, ODbL. Every anchor carries its OSM node id.",
+  "namedAnchors": "Hand-carried records with their source named per record (the VANDU record is the WO-10 record in client/js/map.js, real coordinates).",
+  "dealt": "Types with no estate-held coordinate source (hydrants, pay phones, newspaper boxes, planters, needle drops, memorials, supplemental benches) are DEALT on the street network by client/js/systems/furniture.js under the dealing rules below — deterministic, hash-seeded, never rolled. Dealt placement is game placement, not surveyed fact, and says so on every item (source: \"dealt\").",
+  "openDataNote": "The City of Vancouver open-data catalogue publishes no street-furniture point layer the estate holds; the estate-held real-coordinate source for furniture is the OSM extract above. City datasets the estate does hold (via the density model) carry no furniture points. Unknown stays unknown: no coordinate in this file is invented."
+ },
+ "projection": {
+  "note": "Anchors carry real lat/lon. Projection to world pixels is the game projection (client/js/systems/furniture.js, from DTES_DATA.meta): originLat 49.32, originLon -123.17, 32 px/m, x = (lon - originLon) * 111320 * cos(originLat) * 32, y = (originLat - lat) * 111320 * 32."
+ },
+ "types": [
+  {
+   "id": "bench",
+   "label": "Bench",
+   "footprintM": {
+    "w": 1.8,
+    "h": 0.6
+   },
+   "solid": true,
+   "interactions": [
+    {
+     "hook": "sit"
+    }
+   ]
+  },
+  {
+   "id": "shelter",
+   "label": "Shelter",
+   "footprintM": {
+    "w": 3.5,
+    "h": 1.6
+   },
+   "solid": false,
+   "interactions": [
+    {
+     "hook": "shelter"
+    }
+   ]
+  },
+  {
+   "id": "bus-shelter",
+   "label": "Bus shelter",
+   "footprintM": {
+    "w": 4.2,
+    "h": 1.8
+   },
+   "solid": false,
+   "interactions": [
+    {
+     "hook": "shelter"
+    },
+    {
+     "hook": "wait"
+    }
+   ]
+  },
+  {
+   "id": "bike-rack",
+   "label": "Bike rack",
+   "footprintM": {
+    "w": 1.6,
+    "h": 0.8
+   },
+   "solid": true,
+   "interactions": [
+    {
+     "hook": "lock"
+    }
+   ]
+  },
+  {
+   "id": "newspaper-box",
+   "label": "Newspaper box",
+   "footprintM": {
+    "w": 0.7,
+    "h": 0.6
+   },
+   "solid": true,
+   "interactions": [
+    {
+     "hook": "read"
+    },
+    {
+     "hook": "publish"
+    }
+   ],
+   "note": "The vanity-press boxes (Zack, 2026-11-22): anyone can publish an entire paper of their own — the publish hook is the point of the type."
+  },
+  {
+   "id": "hydrant",
+   "label": "Fire hydrant",
+   "footprintM": {
+    "w": 0.5,
+    "h": 0.5
+   },
+   "solid": true,
+   "interactions": []
+  },
+  {
+   "id": "planter",
+   "label": "Planter",
+   "footprintM": {
+    "w": 2.4,
+    "h": 0.8
+   },
+   "solid": true,
+   "interactions": []
+  },
+  {
+   "id": "pay-phone",
+   "label": "Pay phone",
+   "footprintM": {
+    "w": 0.8,
+    "h": 0.8
+   },
+   "solid": true,
+   "interactions": [
+    {
+     "hook": "call"
+    }
+   ]
+  },
+  {
+   "id": "needle-drop",
+   "label": "Needle drop (sharps container)",
+   "footprintM": {
+    "w": 0.5,
+    "h": 0.5
+   },
+   "solid": true,
+   "interactions": [
+    {
+     "hook": "dispose",
+     "target": "sharps"
+    }
+   ]
+  },
+  {
+   "id": "memorial",
+   "label": "Memorial",
+   "footprintM": {
+    "w": 1.2,
+    "h": 0.4
+   },
+   "solid": true,
+   "interactions": [
+    {
+     "hook": "read",
+     "target": "plaque"
+    }
+   ]
+  },
+  {
+   "id": "trash-can",
+   "label": "Trash can",
+   "footprintM": {
+    "w": 0.7,
+    "h": 0.7
+   },
+   "solid": true,
+   "interactions": [
+    {
+     "hook": "dispose",
+     "target": "trash"
+    }
+   ]
+  },
+  {
+   "id": "dumpster",
+   "label": "Dumpster",
+   "footprintM": {
+    "w": 2,
+    "h": 1.1
+   },
+   "solid": true,
+   "interactions": [
+    {
+     "hook": "search"
+    }
+   ]
+  },
+  {
+   "id": "post-box",
+   "label": "Post box",
+   "footprintM": {
+    "w": 0.6,
+    "h": 0.6
+   },
+   "solid": true,
+   "interactions": [
+    {
+     "hook": "mail"
+    }
+   ]
+  },
+  {
+   "id": "drinking-fountain",
+   "label": "Drinking fountain",
+   "footprintM": {
+    "w": 0.8,
+    "h": 0.8
+   },
+   "solid": true,
+   "interactions": [
+    {
+     "hook": "drink"
+    }
+   ]
+  },
+  {
+   "id": "washroom",
+   "label": "Public washroom",
+   "footprintM": {
+    "w": 3,
+    "h": 3
+   },
+   "solid": true,
+   "interactions": [
+    {
+     "hook": "use"
+    }
+   ],
+   "note": "Placement data only — the washroom system (out-of-service, occupation) is WO-15 territory."
+  }
+ ],
+ "rules": {
+  "spawnClearanceM": 4,
+  "spawnCornerClearanceM": 2,
+  "worldMarginM": 2,
+  "minSeparationM": 1.5,
+  "nudgeReachM": 26,
+  "bandOffsetM": 1.1,
+  "bandStepM": 4,
+  "densityFloorFactor": 0.3,
+  "densityOffModelFactor": 0.12
+ },
+ "dealRules": [
+  {
+   "type": "bench",
+   "mode": "band",
+   "baseSpacingM": 60,
+   "note": "Supplemental dealt benches on top of the 106 real OSM benches — the DTES reads bench-dense on satellite; the anchors alone cluster where OSM mappers walked."
+  },
+  {
+   "type": "planter",
+   "mode": "band",
+   "baseSpacingM": 110,
+   "zones": [
+    "gastown",
+    "chinatown"
+   ]
+  },
+  {
+   "type": "hydrant",
+   "mode": "corners",
+   "gate": 0.5,
+   "cornerOffsetM": 1.3
+  },
+  {
+   "type": "pay-phone",
+   "mode": "corners",
+   "gate": 0.22,
+   "max": 6
+  },
+  {
+   "type": "newspaper-box",
+   "mode": "corners",
+   "gate": 0.55,
+   "avenues": [
+    "Hastings Street",
+    "Pender Street"
+   ]
+  },
+  {
+   "type": "needle-drop",
+   "mode": "band",
+   "baseSpacingM": 130,
+   "zones": [
+    "dtes-core",
+    "oppenheimer",
+    "main-hastings-crossroads"
+   ]
+  },
+  {
+   "type": "needle-drop",
+   "mode": "alleys"
+  },
+  {
+   "type": "bus-shelter",
+   "mode": "bus-stops"
+  },
+  {
+   "type": "shelter",
+   "mode": "park-shelters",
+   "note": "One shelter per park ground — the park shelters on the real property lines (parks.js). The single OSM shelter node in the extract is a bus shelter (shelter_type public_transport) and is anchored as one."
+  },
+  {
+   "type": "memorial",
+   "mode": "memorials"
+  }
+ ],
+ "namedAnchors": [
+  {
+   "type": "needle-drop",
+   "name": "VANDU sharps drop — 380 E Hastings",
+   "lat": 49.28162,
+   "lon": -123.09435,
+   "source": "WO-10 record in client/js/map.js (VANDU, Vancouver Area Network of Drug Users, 380 E Hastings — real coordinates carried there)."
+  }
+ ],
+ "anchors": [
+  {
+   "type": "bench",
+   "lat": 49.2823898,
+   "lon": -123.1103137,
+   "osmId": 3728575592,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2823356,
+   "lon": -123.1104041,
+   "osmId": 3728575593,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2821943,
+   "lon": -123.110653,
+   "osmId": 3728575594,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2818425,
+   "lon": -123.110039,
+   "osmId": 3743635234,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2820207,
+   "lon": -123.1099851,
+   "osmId": 3743637086,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2819709,
+   "lon": -123.110002,
+   "osmId": 3743637087,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.28192,
+   "lon": -123.1100256,
+   "osmId": 3743637088,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2822458,
+   "lon": -123.1098936,
+   "osmId": 3743637734,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.282219,
+   "lon": -123.1100012,
+   "osmId": 3743637735,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2820844,
+   "lon": -123.1099827,
+   "osmId": 3743637736,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2764244,
+   "lon": -123.0845138,
+   "osmId": 3771324576,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.281825,
+   "lon": -123.1101385,
+   "osmId": 3789883045,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2818965,
+   "lon": -123.1102469,
+   "osmId": 3789883046,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2819789,
+   "lon": -123.1103698,
+   "osmId": 3789883047,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2820217,
+   "lon": -123.1104396,
+   "osmId": 3789883048,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2818484,
+   "lon": -123.1101752,
+   "osmId": 3789883477,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2818696,
+   "lon": -123.1102114,
+   "osmId": 3789883854,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2819216,
+   "lon": -123.1102807,
+   "osmId": 3789883855,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2819996,
+   "lon": -123.1104034,
+   "osmId": 3789883856,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2805854,
+   "lon": -123.1059908,
+   "osmId": 3957621980,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2806152,
+   "lon": -123.1060352,
+   "osmId": 3957622068,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2802226,
+   "lon": -123.1066918,
+   "osmId": 4731534366
+  },
+  {
+   "type": "bench",
+   "lat": 49.2797324,
+   "lon": -123.1072293,
+   "osmId": 4731543605,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.280191,
+   "lon": -123.1067396,
+   "osmId": 4731543615
+  },
+  {
+   "type": "bench",
+   "lat": 49.2802113,
+   "lon": -123.1067608,
+   "osmId": 4731543616
+  },
+  {
+   "type": "bench",
+   "lat": 49.2802329,
+   "lon": -123.106775,
+   "osmId": 4731543617
+  },
+  {
+   "type": "bench",
+   "lat": 49.2802749,
+   "lon": -123.1067812,
+   "osmId": 4731543618
+  },
+  {
+   "type": "bench",
+   "lat": 49.2802059,
+   "lon": -123.1067168,
+   "osmId": 4731544037
+  },
+  {
+   "type": "bench",
+   "lat": 49.2802529,
+   "lon": -123.1067808,
+   "osmId": 4731544038
+  },
+  {
+   "type": "bench",
+   "lat": 49.2802938,
+   "lon": -123.1067688,
+   "osmId": 4731553432
+  },
+  {
+   "type": "bench",
+   "lat": 49.2780998,
+   "lon": -123.1059081,
+   "osmId": 4804867223,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2844273,
+   "lon": -123.1104713,
+   "osmId": 5137149898,
+   "tags": {
+    "backrest": "no",
+    "bin": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2841412,
+   "lon": -123.0980833,
+   "osmId": 5753023416,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2841285,
+   "lon": -123.0951771,
+   "osmId": 5753023417,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2791833,
+   "lon": -123.1110082,
+   "osmId": 5840801769,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2791416,
+   "lon": -123.1112943,
+   "osmId": 5840801770,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2790302,
+   "lon": -123.1111194,
+   "osmId": 5840801771,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2792201,
+   "lon": -123.1110681,
+   "osmId": 5840801772,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2791041,
+   "lon": -123.1112321,
+   "osmId": 5840801773,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.279146,
+   "lon": -123.1109513,
+   "osmId": 5840801774,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2792586,
+   "lon": -123.111127,
+   "osmId": 5840801775,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.279065,
+   "lon": -123.1111768,
+   "osmId": 5840801776,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2786014,
+   "lon": -123.0874303,
+   "osmId": 6824097007,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.276006,
+   "lon": -123.0896731,
+   "osmId": 7668118913
+  },
+  {
+   "type": "bench",
+   "lat": 49.2777061,
+   "lon": -123.0833122,
+   "osmId": 7742351390
+  },
+  {
+   "type": "bench",
+   "lat": 49.2790626,
+   "lon": -123.0797618,
+   "osmId": 7781944554
+  },
+  {
+   "type": "bench",
+   "lat": 49.2842545,
+   "lon": -123.0991494,
+   "osmId": 8200522956,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2842477,
+   "lon": -123.099714,
+   "osmId": 8200522957,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2842825,
+   "lon": -123.0996396,
+   "osmId": 8200522958,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2775773,
+   "lon": -123.0996134,
+   "osmId": 8672919217,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2829004,
+   "lon": -123.0944663,
+   "osmId": 10007192728
+  },
+  {
+   "type": "bench",
+   "lat": 49.282858,
+   "lon": -123.0943451,
+   "osmId": 10007192729
+  },
+  {
+   "type": "bench",
+   "lat": 49.2828197,
+   "lon": -123.0942443,
+   "osmId": 10007192730
+  },
+  {
+   "type": "bench",
+   "lat": 49.2824968,
+   "lon": -123.0941295,
+   "osmId": 10007192731
+  },
+  {
+   "type": "bench",
+   "lat": 49.282342,
+   "lon": -123.0939483,
+   "osmId": 10007192732,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2824527,
+   "lon": -123.0943426,
+   "osmId": 10007192733
+  },
+  {
+   "type": "bench",
+   "lat": 49.2824385,
+   "lon": -123.0944013,
+   "osmId": 10007192734
+  },
+  {
+   "type": "bench",
+   "lat": 49.2824052,
+   "lon": -123.0945518,
+   "osmId": 10007192735
+  },
+  {
+   "type": "bench",
+   "lat": 49.2823961,
+   "lon": -123.0946054,
+   "osmId": 10007192736
+  },
+  {
+   "type": "bench",
+   "lat": 49.2823894,
+   "lon": -123.0952038,
+   "osmId": 10007192737
+  },
+  {
+   "type": "bench",
+   "lat": 49.2823153,
+   "lon": -123.094992,
+   "osmId": 10007192738
+  },
+  {
+   "type": "bench",
+   "lat": 49.2823228,
+   "lon": -123.0949422,
+   "osmId": 10007192739
+  },
+  {
+   "type": "bench",
+   "lat": 49.2795477,
+   "lon": -123.107437,
+   "osmId": 11270545402,
+   "tags": {
+    "backrest": "no"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2791161,
+   "lon": -123.1033818,
+   "osmId": 11286421021,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2790983,
+   "lon": -123.1033368,
+   "osmId": 11286421022,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2790982,
+   "lon": -123.1034295,
+   "osmId": 11286421023,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2777223,
+   "lon": -123.1023713,
+   "osmId": 11333658713,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2777391,
+   "lon": -123.1023713,
+   "osmId": 11333658714,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2778896,
+   "lon": -123.1024375,
+   "osmId": 11333658715,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2779328,
+   "lon": -123.1024299,
+   "osmId": 11333658716,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2778942,
+   "lon": -123.1028788,
+   "osmId": 11333658717,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2778928,
+   "lon": -123.1029241,
+   "osmId": 11333658718,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2782921,
+   "lon": -123.1022821,
+   "osmId": 11333658719,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2783076,
+   "lon": -123.1023072,
+   "osmId": 11333658720,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2782666,
+   "lon": -123.1023044,
+   "osmId": 11333658721,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2784731,
+   "lon": -123.1023083,
+   "osmId": 11333658722,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2784946,
+   "lon": -123.1022867,
+   "osmId": 11333658723,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2785126,
+   "lon": -123.1023077,
+   "osmId": 11333658724,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2787538,
+   "lon": -123.1023023,
+   "osmId": 11333658725,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2787205,
+   "lon": -123.1023035,
+   "osmId": 11333658726,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2787413,
+   "lon": -123.1022819,
+   "osmId": 11333658727,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2791016,
+   "lon": -123.1029745,
+   "osmId": 11333658728,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2791049,
+   "lon": -123.1028806,
+   "osmId": 11333658729,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2791264,
+   "lon": -123.1029301,
+   "osmId": 11333658730,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2790933,
+   "lon": -123.103803,
+   "osmId": 11333658731,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2790958,
+   "lon": -123.1038804,
+   "osmId": 11333658732,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2791149,
+   "lon": -123.1038373,
+   "osmId": 11333658733,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2791836,
+   "lon": -123.101986,
+   "osmId": 11333658734,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2793777,
+   "lon": -123.1045328,
+   "osmId": 12213407985,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2826276,
+   "lon": -123.1043948,
+   "osmId": 12214884789,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2826157,
+   "lon": -123.1043817,
+   "osmId": 12214884790,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2826157,
+   "lon": -123.1044047,
+   "osmId": 12214884791,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.280713,
+   "lon": -123.0955572,
+   "osmId": 12627556478,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2806693,
+   "lon": -123.0955564,
+   "osmId": 12627556479,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2820466,
+   "lon": -123.1104828,
+   "osmId": 12695567091,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2823822,
+   "lon": -123.1101682,
+   "osmId": 12695567098,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2824446,
+   "lon": -123.1102061,
+   "osmId": 12695567099,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2824827,
+   "lon": -123.1102104,
+   "osmId": 12695567100,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2793037,
+   "lon": -123.10398,
+   "osmId": 12749099386
+  },
+  {
+   "type": "bench",
+   "lat": 49.2786741,
+   "lon": -123.0888409,
+   "osmId": 12920521088,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2786999,
+   "lon": -123.0888525,
+   "osmId": 12920521089,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2836868,
+   "lon": -123.1049898,
+   "osmId": 13531300538,
+   "tags": {
+    "backrest": "no"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2837845,
+   "lon": -123.1055482,
+   "osmId": 13531300539,
+   "tags": {
+    "backrest": "no"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2787965,
+   "lon": -123.1006822,
+   "osmId": 13898068996,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2787584,
+   "lon": -123.1006829,
+   "osmId": 13898068997,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bench",
+   "lat": 49.2787177,
+   "lon": -123.1006855,
+   "osmId": 13898068998,
+   "tags": {
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2824894,
+   "lon": -123.1093318,
+   "osmId": 3945214758,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2817273,
+   "lon": -123.1097894,
+   "osmId": 3957330670,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2797864,
+   "lon": -123.1062046,
+   "osmId": 3957621978
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2800265,
+   "lon": -123.1057349,
+   "osmId": 3957622066
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2803369,
+   "lon": -123.1109727,
+   "osmId": 4163889517,
+   "tags": {
+    "capacity": "5",
+    "covered": "yes"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2827091,
+   "lon": -123.1117161,
+   "osmId": 4176887279,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.282782,
+   "lon": -123.1098175,
+   "osmId": 4176887280,
+   "tags": {
+    "capacity": "11",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2823168,
+   "lon": -123.1094319,
+   "osmId": 4176887281,
+   "tags": {
+    "capacity": "3",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2823698,
+   "lon": -123.1112686,
+   "osmId": 4176888614,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2825135,
+   "lon": -123.111389,
+   "osmId": 4176888971,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2831532,
+   "lon": -123.1103926,
+   "osmId": 4314684073,
+   "tags": {
+    "capacity": "3",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.283999,
+   "lon": -123.1116902,
+   "osmId": 4314685789,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2837046,
+   "lon": -123.1111836,
+   "osmId": 4314685790,
+   "tags": {
+    "capacity": "2",
+    "covered": "yes"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2828105,
+   "lon": -123.1102014,
+   "osmId": 4314685791,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2828279,
+   "lon": -123.110277,
+   "osmId": 4314685792,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2809029,
+   "lon": -123.1089303,
+   "osmId": 4322761899,
+   "tags": {
+    "capacity": "12",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.282184,
+   "lon": -123.0762227,
+   "osmId": 4349329292
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2812192,
+   "lon": -123.1078608,
+   "osmId": 4404884148,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2811332,
+   "lon": -123.1083003,
+   "osmId": 4404884150,
+   "tags": {
+    "capacity": "3",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2822828,
+   "lon": -123.109564,
+   "osmId": 4404884151,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2818471,
+   "lon": -123.1097547,
+   "osmId": 4404884613,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2822043,
+   "lon": -123.1095947,
+   "osmId": 4404884614,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2806679,
+   "lon": -123.1110903,
+   "osmId": 4482540794,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2809295,
+   "lon": -123.1109665,
+   "osmId": 4482540796,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2810322,
+   "lon": -123.11081,
+   "osmId": 4482542972,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2813777,
+   "lon": -123.1103276,
+   "osmId": 4482542973,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2814339,
+   "lon": -123.1102403,
+   "osmId": 4482543290,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2805751,
+   "lon": -123.1112438,
+   "osmId": 4482543594,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2809051,
+   "lon": -123.1107698,
+   "osmId": 4482543595,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2797351,
+   "lon": -123.1071991,
+   "osmId": 4731543606,
+   "tags": {
+    "capacity": "5",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.282603,
+   "lon": -123.109427,
+   "osmId": 4777859031,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2824325,
+   "lon": -123.1091243,
+   "osmId": 4777859032,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2827373,
+   "lon": -123.1095714,
+   "osmId": 4777859626,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2810712,
+   "lon": -123.1079261,
+   "osmId": 4792580521,
+   "tags": {
+    "capacity": "3",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.279987,
+   "lon": -123.1101485,
+   "osmId": 4844898121,
+   "tags": {
+    "capacity": "3",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2815706,
+   "lon": -123.1103667,
+   "osmId": 5070088121,
+   "tags": {
+    "capacity": "16"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2819079,
+   "lon": -123.1109094,
+   "osmId": 5113936021,
+   "tags": {
+    "capacity": "16",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2822603,
+   "lon": -123.1077072,
+   "osmId": 5133654221,
+   "tags": {
+    "capacity": "12",
+    "covered": "yes"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.282437,
+   "lon": -123.109193,
+   "osmId": 5136542423,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2809476,
+   "lon": -123.1088031,
+   "osmId": 5137997422,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2806644,
+   "lon": -123.1092018,
+   "osmId": 5138049421,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2810175,
+   "lon": -123.108695,
+   "osmId": 5138049821,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2814226,
+   "lon": -123.1118494,
+   "osmId": 5145496536,
+   "tags": {
+    "capacity": "1",
+    "covered": "yes"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2823357,
+   "lon": -123.1084562,
+   "osmId": 5256761221,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2785875,
+   "lon": -123.1066266,
+   "osmId": 5476945022,
+   "tags": {
+    "capacity": "36",
+    "covered": "yes"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2819179,
+   "lon": -123.106357,
+   "osmId": 5606145223,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2799797,
+   "lon": -123.1054861,
+   "osmId": 5620925922
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2841716,
+   "lon": -123.100234,
+   "osmId": 5643058722,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2814274,
+   "lon": -123.0848743,
+   "osmId": 5895494986,
+   "tags": {
+    "capacity": "8",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2776536,
+   "lon": -123.1076202,
+   "osmId": 6829547924,
+   "tags": {
+    "capacity": "3",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.28285,
+   "lon": -123.1084466,
+   "osmId": 6852904203,
+   "tags": {
+    "capacity": "8",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2820387,
+   "lon": -123.1078986,
+   "osmId": 8295342901,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2820641,
+   "lon": -123.1080239,
+   "osmId": 8295342902,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2819958,
+   "lon": -123.1076594,
+   "osmId": 8295342903,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2819786,
+   "lon": -123.1075626,
+   "osmId": 8295342904,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2819594,
+   "lon": -123.1074526,
+   "osmId": 8295342906,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2823297,
+   "lon": -123.1038271,
+   "osmId": 8502151016,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2784611,
+   "lon": -123.0754852,
+   "osmId": 9111548542
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2788075,
+   "lon": -123.107466,
+   "osmId": 9217449315,
+   "tags": {
+    "capacity": "8",
+    "covered": "yes"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2822914,
+   "lon": -123.0950775,
+   "osmId": 9964632219
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2842306,
+   "lon": -123.0979746,
+   "osmId": 10202889028
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2800967,
+   "lon": -123.0772949,
+   "osmId": 10676546407
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2801487,
+   "lon": -123.0772934,
+   "osmId": 10676546408
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2801931,
+   "lon": -123.0772902,
+   "osmId": 10676546409
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2821208,
+   "lon": -123.1083493,
+   "osmId": 10698595528,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2820896,
+   "lon": -123.1081737,
+   "osmId": 10698595529,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2821893,
+   "lon": -123.1087237,
+   "osmId": 10698595531,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2821956,
+   "lon": -123.1087621,
+   "osmId": 10698595532,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2779784,
+   "lon": -123.1037793,
+   "osmId": 11047078507,
+   "tags": {
+    "capacity": "8",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2795639,
+   "lon": -123.107143,
+   "osmId": 11270545397,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2794915,
+   "lon": -123.1066912,
+   "osmId": 11270545398,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2791679,
+   "lon": -123.1075096,
+   "osmId": 11270545399,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2792459,
+   "lon": -123.1075087,
+   "osmId": 11270545400,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2841029,
+   "lon": -123.0950519,
+   "osmId": 11270586530,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2794433,
+   "lon": -123.1077468,
+   "osmId": 11272676523,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2816737,
+   "lon": -123.1072492,
+   "osmId": 11514535405,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2819404,
+   "lon": -123.1064607,
+   "osmId": 11514535411,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2818055,
+   "lon": -123.1057289,
+   "osmId": 11514535414,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2818289,
+   "lon": -123.1058637,
+   "osmId": 11514535415,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2834214,
+   "lon": -123.1092777,
+   "osmId": 11538738220,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2769556,
+   "lon": -123.0814848,
+   "osmId": 11541189301,
+   "tags": {
+    "capacity": "3",
+    "covered": "no",
+    "operator": "City of Vancouver"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2800974,
+   "lon": -123.1103488,
+   "osmId": 11661003994,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2801106,
+   "lon": -123.1103307,
+   "osmId": 11661003995,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2761301,
+   "lon": -123.0997188,
+   "osmId": 11746604308,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.276319,
+   "lon": -123.0997126,
+   "osmId": 11746604309,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2763747,
+   "lon": -123.0997126,
+   "osmId": 11746604310,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2784316,
+   "lon": -123.0996274,
+   "osmId": 11751561500,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2783898,
+   "lon": -123.0996284,
+   "osmId": 11751561501,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2793312,
+   "lon": -123.0996144,
+   "osmId": 11751561515,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2786127,
+   "lon": -123.0980445,
+   "osmId": 11943197502,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.278494,
+   "lon": -123.0990958,
+   "osmId": 11943197503,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2791051,
+   "lon": -123.1022799,
+   "osmId": 11943739687,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2776829,
+   "lon": -123.098976,
+   "osmId": 11946406135,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2777204,
+   "lon": -123.0989272,
+   "osmId": 11946406136,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2777196,
+   "lon": -123.0988934,
+   "osmId": 11946406137,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2777179,
+   "lon": -123.0987948,
+   "osmId": 11946406138,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2777178,
+   "lon": -123.0987681,
+   "osmId": 11946406139,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2777171,
+   "lon": -123.0987386,
+   "osmId": 11946406140,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2777166,
+   "lon": -123.0986555,
+   "osmId": 11946406141,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2777156,
+   "lon": -123.0986366,
+   "osmId": 11946406142,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2832137,
+   "lon": -123.1034474,
+   "osmId": 12104693482,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2821873,
+   "lon": -123.1111808,
+   "osmId": 12113869582,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2822163,
+   "lon": -123.1112263,
+   "osmId": 12113869583,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2825836,
+   "lon": -123.1117917,
+   "osmId": 12113869585,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2799207,
+   "lon": -123.1082365,
+   "osmId": 12117035101,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2830172,
+   "lon": -123.0863296,
+   "osmId": 12144507294,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2830292,
+   "lon": -123.0868552,
+   "osmId": 12144507297,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2830267,
+   "lon": -123.0867716,
+   "osmId": 12144507298,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2804467,
+   "lon": -123.1049654,
+   "osmId": 12150350301,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2778941,
+   "lon": -123.1043464,
+   "osmId": 12153970700,
+   "tags": {
+    "capacity": "16",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.278705,
+   "lon": -123.0999324,
+   "osmId": 12176994086,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2791185,
+   "lon": -123.1042966,
+   "osmId": 12213407987,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2763682,
+   "lon": -123.1065645,
+   "osmId": 12213407991,
+   "tags": {
+    "capacity": "10",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2837016,
+   "lon": -123.1023789,
+   "osmId": 12214884771,
+   "tags": {
+    "capacity": "12",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2835397,
+   "lon": -123.1037033,
+   "osmId": 12214884773,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2828117,
+   "lon": -123.1044006,
+   "osmId": 12214884788,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2824531,
+   "lon": -123.104494,
+   "osmId": 12214884792,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2822525,
+   "lon": -123.1044041,
+   "osmId": 12214887503,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2818329,
+   "lon": -123.1045057,
+   "osmId": 12214887504,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2822535,
+   "lon": -123.0787529,
+   "osmId": 12385528242,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2799532,
+   "lon": -123.1102302,
+   "osmId": 12540824989,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2813331,
+   "lon": -123.0937031,
+   "osmId": 12740335753,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2788526,
+   "lon": -123.1119368,
+   "osmId": 13062968167,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.278827,
+   "lon": -123.1119001,
+   "osmId": 13062968168,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2792288,
+   "lon": -123.111373,
+   "osmId": 13063724627,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2792833,
+   "lon": -123.1112939,
+   "osmId": 13063724628,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2797331,
+   "lon": -123.1106936,
+   "osmId": 13063724629,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2805525,
+   "lon": -123.1097309,
+   "osmId": 13064462408,
+   "tags": {
+    "name": "531 Beatty Entrance Bike Parking",
+    "capacity": "8",
+    "covered": "yes"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2802976,
+   "lon": -123.1097579,
+   "osmId": 13064462409,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.28057,
+   "lon": -123.1093413,
+   "osmId": 13064462410,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.280216,
+   "lon": -123.1098815,
+   "osmId": 13064462411,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2802588,
+   "lon": -123.1098201,
+   "osmId": 13064462412,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2807949,
+   "lon": -123.109011,
+   "osmId": 13064462413,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2799683,
+   "lon": -123.1088937,
+   "osmId": 13064503917,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2796698,
+   "lon": -123.1083587,
+   "osmId": 13064503918,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2797805,
+   "lon": -123.1102701,
+   "osmId": 13064528977,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2787146,
+   "lon": -123.1107044,
+   "osmId": 13064528978,
+   "tags": {
+    "capacity": "6",
+    "covered": "yes"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2787196,
+   "lon": -123.1099642,
+   "osmId": 13064528979,
+   "tags": {
+    "capacity": "7",
+    "covered": "yes"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2792694,
+   "lon": -123.1100977,
+   "osmId": 13064528980,
+   "tags": {
+    "capacity": "6",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2805616,
+   "lon": -123.111871,
+   "osmId": 13066972317,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2790321,
+   "lon": -123.1116702,
+   "osmId": 13067160713,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2771214,
+   "lon": -123.1101894,
+   "osmId": 13095311107,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.277095,
+   "lon": -123.1101859,
+   "osmId": 13095311108,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2768868,
+   "lon": -123.1101482,
+   "osmId": 13095311109,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2769132,
+   "lon": -123.1101518,
+   "osmId": 13095311110,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2769392,
+   "lon": -123.1101582,
+   "osmId": 13095311111,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.276967,
+   "lon": -123.1101624,
+   "osmId": 13095311112,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2769944,
+   "lon": -123.1101688,
+   "osmId": 13095311113,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2770227,
+   "lon": -123.1101724,
+   "osmId": 13095311114,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.281034,
+   "lon": -123.0887812,
+   "osmId": 13336561239,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2810359,
+   "lon": -123.0888902,
+   "osmId": 13336561240,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2810378,
+   "lon": -123.0889615,
+   "osmId": 13336561241,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2810392,
+   "lon": -123.0890562,
+   "osmId": 13336561242,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2835168,
+   "lon": -123.1045655,
+   "osmId": 13531300536,
+   "tags": {
+    "capacity": "8",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2836533,
+   "lon": -123.1047544,
+   "osmId": 13531300537,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.281453,
+   "lon": -123.0777918,
+   "osmId": 13759370193,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.278488,
+   "lon": -123.0982192,
+   "osmId": 13788105759,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2784885,
+   "lon": -123.0983574,
+   "osmId": 13788105760,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2784921,
+   "lon": -123.0984949,
+   "osmId": 13788105761,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2784978,
+   "lon": -123.0986783,
+   "osmId": 13788105762,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2784976,
+   "lon": -123.0988842,
+   "osmId": 13788105763,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2785056,
+   "lon": -123.0991405,
+   "osmId": 13788105764,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2787345,
+   "lon": -123.0999299,
+   "osmId": 13788105765,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.278627,
+   "lon": -123.0989803,
+   "osmId": 13788105767,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2786252,
+   "lon": -123.0989421,
+   "osmId": 13788105768,
+   "tags": {
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2786245,
+   "lon": -123.0987414,
+   "osmId": 13788140963,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2786214,
+   "lon": -123.0985523,
+   "osmId": 13788140964,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2767946,
+   "lon": -123.0751261,
+   "osmId": 13886048930,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2767965,
+   "lon": -123.0752942,
+   "osmId": 13886048932,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2766663,
+   "lon": -123.0754113,
+   "osmId": 13886048933,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2768776,
+   "lon": -123.0755343,
+   "osmId": 13886048934
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2785818,
+   "lon": -123.0934596,
+   "osmId": 14246896728
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2804278,
+   "lon": -123.0981153,
+   "osmId": 14363259576,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2808818,
+   "lon": -123.1060246,
+   "osmId": 14363273940,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2805341,
+   "lon": -123.1041615,
+   "osmId": 14363290470,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2822724,
+   "lon": -123.1019422,
+   "osmId": 14368918606,
+   "tags": {
+    "capacity": "2",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bike-rack",
+   "lat": 49.2822748,
+   "lon": -123.1020318,
+   "osmId": 14368938537,
+   "tags": {
+    "capacity": "4",
+    "covered": "no"
+   }
+  },
+  {
+   "type": "bus-shelter",
+   "lat": 49.2799482,
+   "lon": -123.1102477,
+   "osmId": 12674033088,
+   "tags": {
+    "shelter_type": "public_transport",
+    "bench": "yes",
+    "bin": "yes",
+    "note": "This bus shelter is not serviced by any bus routes"
+   }
+  },
+  {
+   "type": "drinking-fountain",
+   "lat": 49.278854,
+   "lon": -123.0893797,
+   "osmId": 8973089879
+  },
+  {
+   "type": "drinking-fountain",
+   "lat": 49.2829108,
+   "lon": -123.0940862,
+   "osmId": 10607025503
+  },
+  {
+   "type": "drinking-fountain",
+   "lat": 49.2779775,
+   "lon": -123.1037386,
+   "osmId": 11047078506
+  },
+  {
+   "type": "drinking-fountain",
+   "lat": 49.2816479,
+   "lon": -123.104509,
+   "osmId": 12214887509
+  },
+  {
+   "type": "drinking-fountain",
+   "lat": 49.2813967,
+   "lon": -123.0972408,
+   "osmId": 12967798212
+  },
+  {
+   "type": "drinking-fountain",
+   "lat": 49.2823739,
+   "lon": -123.1097388,
+   "osmId": 12967798216,
+   "tags": {
+    "capacity": "1"
+   }
+  },
+  {
+   "type": "drinking-fountain",
+   "lat": 49.2814938,
+   "lon": -123.0995039,
+   "osmId": 13312142217
+  },
+  {
+   "type": "drinking-fountain",
+   "lat": 49.2834741,
+   "lon": -123.1044575,
+   "osmId": 14084472501,
+   "tags": {
+    "name": "Drinking fountain station",
+    "operator": "City of Vancouver"
+   }
+  },
+  {
+   "type": "dumpster",
+   "lat": 49.2801285,
+   "lon": -123.106917,
+   "osmId": 4731543619
+  },
+  {
+   "type": "dumpster",
+   "lat": 49.2816892,
+   "lon": -123.0946869,
+   "osmId": 5740406096
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2831314,
+   "lon": -123.1103596,
+   "osmId": 3672181612,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2804287,
+   "lon": -123.11129,
+   "osmId": 3681008013,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2821882,
+   "lon": -123.108747,
+   "osmId": 3682846163,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2805161,
+   "lon": -123.1077367,
+   "osmId": 3707515356,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2805975,
+   "lon": -123.1092981,
+   "osmId": 3746847014,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2770368,
+   "lon": -123.0773708,
+   "osmId": 3771318446,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2766524,
+   "lon": -123.0899237,
+   "osmId": 3771324579,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2786916,
+   "lon": -123.0773071,
+   "osmId": 4350112896,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2840972,
+   "lon": -123.1101713,
+   "osmId": 4390232403,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2835926,
+   "lon": -123.1044434,
+   "osmId": 5188058703,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2840351,
+   "lon": -123.1068961,
+   "osmId": 5211496963,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2843035,
+   "lon": -123.1084755,
+   "osmId": 5417086021,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2840443,
+   "lon": -123.0998572,
+   "osmId": 5643047635,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.280414,
+   "lon": -123.097051,
+   "osmId": 5938112686,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2822308,
+   "lon": -123.0992758,
+   "osmId": 5938112690,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2809958,
+   "lon": -123.0864976,
+   "osmId": 6357387273,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2773075,
+   "lon": -123.083095,
+   "osmId": 7657733478,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2804755,
+   "lon": -123.1009116,
+   "osmId": 11746703362,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2784657,
+   "lon": -123.0974852,
+   "osmId": 11943197501,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2830865,
+   "lon": -123.0900055,
+   "osmId": 12065346354,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2815342,
+   "lon": -123.097616,
+   "osmId": 12644093175,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "post-box",
+   "lat": 49.2831836,
+   "lon": -123.0955327,
+   "osmId": 12996011535,
+   "tags": {
+    "operator": "Canada Post"
+   }
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.282507,
+   "lon": -123.1093714,
+   "osmId": 4773352637
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2827355,
+   "lon": -123.111751,
+   "osmId": 4781517421
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2821082,
+   "lon": -123.1107487,
+   "osmId": 4781517721
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2810886,
+   "lon": -123.1077925,
+   "osmId": 4792580522
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2797962,
+   "lon": -123.1075275,
+   "osmId": 4793620024
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.279634,
+   "lon": -123.1077447,
+   "osmId": 4793620324
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2835414,
+   "lon": -123.1109834,
+   "osmId": 4860815022
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2834152,
+   "lon": -123.1111277,
+   "osmId": 4860815121
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2787888,
+   "lon": -123.1077773,
+   "osmId": 5113966773
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.284022,
+   "lon": -123.1117342,
+   "osmId": 5131241026
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2841898,
+   "lon": -123.1119792,
+   "osmId": 5131257032
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2838847,
+   "lon": -123.111823,
+   "osmId": 5131257225
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2822641,
+   "lon": -123.1076098,
+   "osmId": 5133654222
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2823051,
+   "lon": -123.1093682,
+   "osmId": 5136542422
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2813031,
+   "lon": -123.1082515,
+   "osmId": 5138050021
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2839006,
+   "lon": -123.1062835,
+   "osmId": 5211496020
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2839767,
+   "lon": -123.1066445,
+   "osmId": 5211497321
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.284086,
+   "lon": -123.0950907,
+   "osmId": 5753023418
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2770519,
+   "lon": -123.0812375,
+   "osmId": 7196121673
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2819651,
+   "lon": -123.1074893,
+   "osmId": 8295342905
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2794908,
+   "lon": -123.1075181,
+   "osmId": 11270545401
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2818765,
+   "lon": -123.1069912,
+   "osmId": 11514535406
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2800244,
+   "lon": -123.1104781,
+   "osmId": 11661003993
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2812226,
+   "lon": -123.1088711,
+   "osmId": 11661003996
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2777781,
+   "lon": -123.0971002,
+   "osmId": 11946406129
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2826187,
+   "lon": -123.1118474,
+   "osmId": 12113869584
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2812904,
+   "lon": -123.1020614,
+   "osmId": 12639757394
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2814058,
+   "lon": -123.0977104,
+   "osmId": 12644093174
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2836675,
+   "lon": -123.1092414,
+   "osmId": 12660737159
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2834017,
+   "lon": -123.1107664,
+   "osmId": 12695567090
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2810551,
+   "lon": -123.0893693,
+   "osmId": 13336561243
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2841501,
+   "lon": -123.1087707,
+   "osmId": 13542277072
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2833278,
+   "lon": -123.1090049,
+   "osmId": 13946531901
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2804523,
+   "lon": -123.0994651,
+   "osmId": 14363263123
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2805302,
+   "lon": -123.1040803,
+   "osmId": 14363264986
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2805055,
+   "lon": -123.1025947,
+   "osmId": 14363285764
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2804636,
+   "lon": -123.1000479,
+   "osmId": 14363292059
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2804238,
+   "lon": -123.097922,
+   "osmId": 14363295005
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2801914,
+   "lon": -123.0974157,
+   "osmId": 14363299005
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2792701,
+   "lon": -123.0972951,
+   "osmId": 14363299704
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.2823806,
+   "lon": -123.1040819,
+   "osmId": 14368937677
+  },
+  {
+   "type": "trash-can",
+   "lat": 49.282462,
+   "lon": -123.1045563,
+   "osmId": 14368948317
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2825513,
+   "lon": -123.1101531,
+   "osmId": 652985133
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2826455,
+   "lon": -123.0937429,
+   "osmId": 1379500220
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2826203,
+   "lon": -123.0937778,
+   "osmId": 1379500234
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2789521,
+   "lon": -123.089312,
+   "osmId": 1509346116
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2824984,
+   "lon": -123.1102379,
+   "osmId": 3702012202
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2832731,
+   "lon": -123.0998487,
+   "osmId": 3781549004
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2798555,
+   "lon": -123.1067332,
+   "osmId": 4731553443
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2826289,
+   "lon": -123.0938552,
+   "osmId": 5660055037
+  },
+  {
+   "type": "washroom",
+   "lat": 49.281644,
+   "lon": -123.104594,
+   "osmId": 11163572698
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2778717,
+   "lon": -123.103559,
+   "osmId": 11333658711
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2778722,
+   "lon": -123.1036842,
+   "osmId": 11333658712
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2842954,
+   "lon": -123.1119638,
+   "osmId": 11965408721
+  },
+  {
+   "type": "washroom",
+   "lat": 49.2810384,
+   "lon": -123.0998855,
+   "osmId": 13953349078
+  },
+  {
+   "type": "washroom",
+   "lat": 49.279984,
+   "lon": -123.106642,
+   "osmId": 13980961769
+  }
+ ]
+}

@@ -6,6 +6,17 @@
 // client/js/map.js over DTES_DATA.meta. Every bound, area and
 // containment claim in the file is recomputed here from the
 // polygons it carries — nothing is taken on the file's word.
+// INTEGRATION SUPERSESSION (receipts/INTEGRATION-PARKS-041-
+// 054.md): the fourteen surveyed parks of orders 041–054
+// have since been merged into the register this suite
+// checks against. The register-collision block below
+// therefore excludes each entry's own merged register
+// entry from its overlap set — the check's substance is
+// unchanged: no OTHER registered park is intersected,
+// except 044's recorded stanley-park overlap, recomputed
+// exactly as before. (055 vanier-park, surveyed after the
+// merge set was fixed, is not yet registered; its check
+// runs against the merged register as-is.)
 // The fetches are not re-run (tests do not hit the network);
 // the generators are preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs
@@ -958,7 +969,7 @@ for (const f of FACTS) {
     `${f.id}: projected bounds sit fully inside the world frame`);
 
   // ---- collision with the existing register -----------------------
-  const overlaps = PARKS.filter((p) => bb.lonW < p.lonE && bb.lonE > p.lonW && bb.latS < p.latN && bb.latN > p.latS);
+  const overlaps = PARKS.filter((p) => p.id !== f.id && bb.lonW < p.lonE && bb.lonE > p.lonW && bb.latS < p.latN && bb.latN > p.latS);
   if (f.registerOverlap) {
     // 044's flagged reconciliation: PARKS-GAP recorded this
     // ground as covered by Stanley Park's register bbox, so
@@ -990,7 +1001,7 @@ for (const f of FACTS) {
        bb.lonW >= reg.lonW && bb.lonE <= reg.lonE,
       `${f.id}: southern strip beyond the register's latS recomputes (${stripM} m), longitude span fully inside the register span`);
   } else {
-    ok(overlaps.length === 0, `${f.id}: bounds intersect none of the ${PARKS.length} registered parks`);
+    ok(overlaps.length === 0, `${f.id}: bounds intersect none of the other ${PARKS.length - 1} registered parks`);
   }
 
   // ---- provenance ---------------------------------------------------

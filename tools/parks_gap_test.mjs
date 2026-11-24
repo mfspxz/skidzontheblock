@@ -17,6 +17,19 @@
 //   E. the audit's false positives stay out: no entry is a
 //      parking facility wearing 'park' in its name.
 //
+// INTEGRATION SUPERSESSION (receipts/INTEGRATION-PARKS-041-
+// 054.md): the register this patch audited has since merged
+// the fourteen surveyed parks (PARKS 11 → 25), including the
+// two patched parks themselves — harbour-green and
+// coal-harbour now stand in PARKS with surveyed bounds
+// (RFC-004 041/042). The patch file is unchanged (it is the
+// signed audit record); the checks that asserted the
+// pre-merge register now assert the merged state instead:
+// the audit count is the register AS FOUND (11), and §C's
+// no-duplication checks read as exactly-one-entry, carrying
+// the surveyed bounds, point inside its own entry and
+// outside every other.
+//
 // Run: node tools/parks_gap_test.mjs
 
 import { readFileSync } from 'node:fs';
@@ -26,6 +39,8 @@ const { PARKS } = await import('../client/js/parks.js');
 const { DTES_DATA } = await import('../client/js/dtes-places.js');
 
 const GAP = JSON.parse(readFileSync(new URL('../client/data/parks-gap.json', import.meta.url), 'utf8'));
+const SURVEY = JSON.parse(readFileSync(new URL('../client/data/park-survey.json', import.meta.url), 'utf8'));
+const SURVEY_ENTRIES = Object.fromEntries(SURVEY.entries.map((e) => [e.id, e.registerEntry]));
 
 let failures = 0;
 let total = 0;
@@ -65,9 +80,11 @@ const norm = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     JSON.stringify(GAP.frame));
   check('patch names the register it patches',
     GAP.register && GAP.register.file === 'client/js/parks.js' && GAP.register.export === 'PARKS');
-  check('register audit count matches the register as found',
-    GAP.register.entriesAudited === PARKS.length && PARKS.length === 11,
-    `patch says ${GAP.register.entriesAudited}, register holds ${PARKS.length}`);
+  check('register audit count is the register as found (11, pre-merge)',
+    GAP.register.entriesAudited === 11,
+    `patch says ${GAP.register.entriesAudited}`);
+  check('register now holds 25 after the integration merge (11 + fourteen surveyed)',
+    PARKS.length === 25, `register holds ${PARKS.length}`);
   check('patch carries at least one park', Array.isArray(GAP.parks) && GAP.parks.length >= 1, `${GAP.parks && GAP.parks.length}`);
 }
 
@@ -86,9 +103,24 @@ const norm = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const e = elevationAt(p.x, p.y);
     check(`${park.id}: above the inlet`, e !== null && e > 0.5, `elev ${e}`);
 
-    check(`${park.id}: id is not already registered`, !regIds.has(park.id));
-    check(`${park.id}: name is not already registered`, !regNames.has(norm(park.name)));
+    // Post-merge (see header): the patched park IS registered
+    // now, exactly once, under its surveyed bounds — the
+    // no-duplication substance, asserted against the merged
+    // register instead of the pre-merge absence.
+    const own = PARKS.filter((pk) => pk.id === park.id);
+    check(`${park.id}: registered exactly once after the merge`, own.length === 1, `${own.length} entries`);
+    check(`${park.id}: name registered exactly once after the merge`,
+      PARKS.filter((pk) => norm(pk.name) === norm(park.name)).length === 1);
+    if (own.length === 1) {
+      const se = SURVEY_ENTRIES[park.id];
+      check(`${park.id}: registered bounds are the surveyed bounds (RFC-004 041/042)`,
+        !!se && own[0].lonW === se.lonW && own[0].lonE === se.lonE && own[0].latS === se.latS && own[0].latN === se.latN);
+      check(`${park.id}: point stands inside its own registered bounds`,
+        park.point.lon >= own[0].lonW && park.point.lon <= own[0].lonE
+        && park.point.lat >= own[0].latS && park.point.lat <= own[0].latN);
+    }
     for (const reg of PARKS) {
+      if (reg.id === park.id) continue;
       check(`${park.id}: point stands outside ${reg.id}'s bounds`,
         !(park.point.lon >= reg.lonW && park.point.lon <= reg.lonE
           && park.point.lat >= reg.latS && park.point.lat <= reg.latN),

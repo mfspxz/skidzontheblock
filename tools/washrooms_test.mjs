@@ -42,6 +42,18 @@
 //      resolve against the register (client/js/parks.js)
 //      plus the signed gap patch (client/data/parks-gap.json)
 //      until integration merges the patch into the register.
+//   I. INTEGRATION (receipts/INTEGRATION-PARKS-041-054.md):
+//      the patch HAS been merged into the register — PARKS
+//      now holds the fourteen surveyed parks (041–054), so
+//      #24/#25 resolve against the register proper and §A
+//      proves their dealt points stand inside the surveyed
+//      bounds. The §B canon below was written over the WO-8
+//      register + gap patch; the survey programme measured
+//      NO washroom for the twelve census parks on any source
+//      and integration deals no facilities, so for those
+//      twelve §B pins the measured state (no washroom) —
+//      a future washroom lane supersedes that list with its
+//      own receipt, as G and H superseded their states.
 //
 // Run: node tools/washrooms_test.mjs
 
@@ -122,8 +134,23 @@ const distM = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / RAW.frame.pixelsPerMe
   const vs = washroomById('underground-victory-square');
   check('underground washroom at Main & Hastings exists', !!mh && mh.kind === 'underground' && mh.access.type === 'public');
   check('underground washroom at Victory Square exists', !!vs && vs.kind === 'underground' && vs.access.type === 'public');
+  // §B canon, post-integration scope (header item I): the
+  // WO-8 eleven + the two gap parks hold their washrooms;
+  // the twelve surveyed census parks carry the dealt layer
+  // exactly as the surveys measured it — none.
+  const SURVEYED_WITHOUT_WASHROOM = [
+    'cathedral-square', 'devonian-harbour', 'nelson-park',
+    'barclay-heritage-square', 'sunset-beach', 'alexandra-park',
+    'morton-park', 'david-lam-park', 'george-wainborn-park',
+    'emery-barnes-park', 'coopers-park', 'creekside-park',
+  ];
   for (const park of PARKS) {
-    check(`park ${park.id} has a washroom`, WASHROOMS.some((w) => w.parkId === park.id));
+    if (SURVEYED_WITHOUT_WASHROOM.includes(park.id)) {
+      check(`surveyed park ${park.id} carries the dealt layer as measured (no washroom — RFC-004 survey)`,
+        !WASHROOMS.some((w) => w.parkId === park.id));
+    } else {
+      check(`park ${park.id} has a washroom`, WASHROOMS.some((w) => w.parkId === park.id));
+    }
   }
   const kinds = new Set(WASHROOMS.map((w) => w.access.type));
   check('all four access types are dealt', ['public', 'customers', 'key', 'attendant'].every((t) => kinds.has(t)),

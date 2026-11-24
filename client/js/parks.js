@@ -101,6 +101,108 @@ export const PARKS = [
     lonW: -123.08975, lonE: -123.08765, latS: 49.27198, latN: 49.27272,
     note: 'Sports fields by the yards — pitches and a ball diamond.',
   },
+  // RFC-004 041–054 INTEGRATION (receipts/INTEGRATION-PARKS-
+  // 041-054.md): the fourteen surveyed parks, merged from
+  // client/data/park-survey.json (reader: systems/parksurvey.js)
+  // in survey order. Bounds are each surveyed polygon's own
+  // bbox; the two-parcel parks (Morton, Creekside) carry their
+  // parcels' union bbox as ONE entry — the shape the survey
+  // ships. Art: assets.js registers park:<id> per PARKS entry
+  // by construction; no bespoke dioramas exist for these yet,
+  // so they draw the labelled fallback (soft park green + the
+  // name, map.js's drawParkArt) until the diorama passes land.
+  // Washrooms: the dealt layer is carried exactly as measured
+  // — Harbour Green and Coal Harbour hold theirs (#24, #25);
+  // the census parks hold none, and the entries whose sources
+  // disagree say so in their notes instead of adjudicating.
+  {
+    id: 'harbour-green',
+    name: 'Harbour Green Park',
+    lonW: -123.1238371, lonE: -123.1187192, latS: 49.2891511, latN: 49.291232,
+    note: 'Coal Harbour\'s waterfront park at the foot of Bute — grand staircase, splash pad, seawall lawn.',
+  },
+  {
+    id: 'coal-harbour',
+    name: 'Coal Harbour Park',
+    lonW: -123.1258903, lonE: -123.1238565, latS: 49.2895299, latN: 49.2904688,
+    note: 'The smaller seawall park at the foot of Jervis St, west of Harbour Green along the Coal Harbour shore.',
+  },
+  {
+    id: 'cathedral-square',
+    name: 'Cathedral Square',
+    lonW: -123.1142932, lonE: -123.1131424, latS: 49.282114, latN: 49.2828703,
+    note: 'The small downtown square at Richards & Dunsmuir, named for Holy Rosary Cathedral across Richards St.',
+  },
+  // Devonian Harbour's surveyed bbox intersects stanley-park's
+  // register bbox (measured share 0.904 of the surveyed bbox,
+  // receipts/RFC004-044.md): it merges as its own entry exactly
+  // as surveyed — neither boundary moves.
+  {
+    id: 'devonian-harbour',
+    name: 'Devonian Harbour Park',
+    lonW: -123.136572, lonE: -123.1323407, latS: 49.2927516, latN: 49.295333,
+    note: 'The harbour-front park at W Georgia & Denman, at the Stanley Park entrance — lawns on the shore where Coal Harbour opens out.',
+  },
+  {
+    id: 'nelson-park',
+    name: 'Nelson Park',
+    lonW: -123.1311708, lonE: -123.128137, latS: 49.2818516, latN: 49.2838359,
+    note: 'The West End park at Bute & Nelson — a full city block of lawns. Area is on record as a divergence: the surveyed polygon measures 21,663 m² against the City\'s 11,600 m² (ratio 1.87) — carried as measured, not adjudicated (receipts/RFC004-045.md).',
+  },
+  {
+    id: 'barclay-heritage-square',
+    name: 'Barclay Heritage Square',
+    lonW: -123.1331401, lonE: -123.1310819, latS: 49.2865969, latN: 49.2879155,
+    note: 'The West End heritage square at Barclay & Nicola — a lawn block among the old houses. Area is on record as a divergence: surveyed polygon 9,207 m² against the City\'s 5,600 m² (ratio 1.64). Washrooms are on record as a disagreement: the City flags "Y" while the dealt washroom layer names the park zero times. Both carried as measured, not adjudicated (receipts/RFC004-046.md).',
+  },
+  {
+    id: 'sunset-beach',
+    name: 'Sunset Beach Park',
+    lonW: -123.1384217, lonE: -123.1345431, latS: 49.276026, latN: 49.2793398,
+    note: 'The West End beach park on English Bay — sand, seawall lawn and the concession along Beach Ave at Bute. Washrooms are on record as a three-half disagreement: the City flags "Y", the dealt layer names the park zero times, and the City\'s own washroom dataset carries a "Concession" site (match: null) inside the surveyed polygon — carried as measured, not adjudicated (receipts/RFC004-047.md).',
+  },
+  {
+    id: 'alexandra-park',
+    name: 'Alexandra Park',
+    lonW: -123.1427214, lonE: -123.1414321, latS: 49.2847227, latN: 49.2861397,
+    note: 'The West End park on Beach Ave at Bidwell, across the street from English Bay — lawn and big trees above the seawall.',
+  },
+  {
+    id: 'morton-park',
+    name: 'Morton Park',
+    lonW: -123.1423831, lonE: -123.1414808, latS: 49.287106, latN: 49.2881199,
+    note: 'The English Bay park at Davie and Denman — the A-maze-ing Laughter laughing-men statues on the lawn, in two parcels either side of Morton Ave.',
+  },
+  {
+    id: 'david-lam-park',
+    name: 'David Lam Park',
+    lonW: -123.1268642, lonE: -123.1221358, latS: 49.2706334, latN: 49.2733044,
+    note: 'The Yaletown waterfront park on False Creek at the foot of Drake — seawall, big lawn and the dragon-boat shore. Washrooms are on record as a disagreement: the City flags "Y" and its own washroom dataset carries a "West side" site (match: null) inside the surveyed polygon, while the dealt layer names the park zero times — carried as measured, not adjudicated (receipts/RFC004-050.md).',
+  },
+  {
+    id: 'george-wainborn-park',
+    name: 'George Wainborn Park',
+    lonW: -123.1306987, lonE: -123.1279982, latS: 49.2716995, latN: 49.2733283,
+    note: 'The False Creek waterfront park on Beach Crescent at the foot of Richards — lawn, waterfall and seawall, west of David Lam Park along the shore.',
+  },
+  {
+    id: 'emery-barnes-park',
+    name: 'Emery Barnes Park',
+    lonW: -123.125079, lonE: -123.123215, latS: 49.2759796, latN: 49.2773531,
+    note: 'The Downtown park at Richards and Davie — a full city block of lawn and trees at 1170 Richards, inland from both shores.',
+  },
+  {
+    id: 'coopers-park',
+    name: 'Coopers\' Park',
+    lonW: -123.1167518, lonE: -123.1120359, latS: 49.2725749, latN: 49.2740913,
+    note: 'The False Creek north-shore park under the Cambie Bridge at 1020 Marinaside Crescent — courts and lawn between Marinaside Crescent and the seawall. Washrooms are on record as a disagreement between the City\'s own halves: its parks flag is "N" and the dealt layer agrees (no washroom), while its washroom dataset carries a Portland Loo site (match: null) inside the surveyed polygon — carried as measured, not adjudicated (receipts/RFC004-053.md).',
+  },
+  {
+    id: 'creekside-park',
+    name: 'Creekside Park',
+    lonW: -123.1043834, lonE: -123.1021586, latS: 49.2720069, latN: 49.2755749,
+    note: 'The park at the east end of False Creek at 1455 Quebec Street, beside Science World — lawns, a playground and the seawall at the head of the creek, in two parcels.',
+  },
 ];
 
 // Blood Alley is the widened square of Trounce Alley, between

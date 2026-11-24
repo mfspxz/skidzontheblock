@@ -80,6 +80,17 @@ export const BUILDING_ART = new Map([
   // the slice's sixth unbuilt entry. Receipts/
   // RFC004-ART-026.md.
   [298465053, 'sequel-138'],
+  // Regent Hotel, 160 E Hastings: the 1913 eight-storey
+  // Chicago-style brick hotel built for Art Clemes to Emil
+  // G. Guenther's design — symmetrical grid facade,
+  // full-height stone pilasters, Sullivan-inspired
+  // decorated spandrels, round-arched top-floor windows,
+  // vertical REGENT blade sign, cigar store and cafe at
+  // grade; an SRO for decades, closed by the city in 2018
+  // and city-owned since. 105 m from the anchor and the
+  // slice's seventh unbuilt entry. Receipts/
+  // RFC004-ART-027.md.
+  [298465051, 'regent-hotel'],
 ]);
 
 export function buildingArtKey(building) {

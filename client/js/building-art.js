@@ -91,6 +91,16 @@ export const BUILDING_ART = new Map([
   // slice's seventh unbuilt entry. Receipts/
   // RFC004-ART-027.md.
   [298465051, 'regent-hotel'],
+  // Columbia Hotel, 303 Columbia St: the two-stage brick
+  // hotel at the southwest corner of Cordova and Columbia —
+  // three-storey south part (1910-1920) standing beside the
+  // six-storey north section (1925-1950), brick with stone
+  // trim, sash windows, the ground-floor beer parlour behind
+  // the COLUMBIA HOTEL board; SRA rooms above for decades,
+  // the New Columbia Hotel (hostel) today. 109 m from the
+  // anchor and the slice's eighth unbuilt entry. Receipts/
+  // RFC004-ART-028.md.
+  [299585390, 'columbia-hotel'],
 ]);
 
 export function buildingArtKey(building) {

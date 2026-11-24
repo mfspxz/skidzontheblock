@@ -114,6 +114,26 @@ cause's path are exactly as shipped.
   DEATH_CAUSES normalizes to itself (no pre-existing cause
   disturbed); ghostSkin('crabs') = drip.
 
+## Addendum — commit sweep-in, disclosed and repaired
+
+This lane's first commit (43ce4e4) chained `git add && git
+commit` in one command and carried the shared index's staged
+residue with it: 18 files instead of 6, including the
+DELETION of ART-028's just-committed columbia-hotel.png,
+receipts/RFC004-ART-028.md and tools/rfc004_art028_test.mjs,
+and the reversion of its building-art.js registration and
+art021–027/wo34 supersessions (the chronic staged-reversion
+residue fu18/fu21/fu22 recorded). The staged set was printed
+in the same command that committed it and was not reviewed
+before the commit fired — this lane's error, on record.
+Repair (append-only, no history rewritten): the 12 swept
+paths' worktree content was verified byte-identical to
+ART-028's commit 0b980ac (sha256 on the three deleted files,
+empty diff on the nine reverted ones) and restored to HEAD
+in a follow-up commit built through a temporary index
+holding only those paths plus this receipt. After repair,
+`git diff 0b980ac HEAD` shows exactly this lane's six files.
+
 ## Boundary
 
 TEST-VERIFIED in-tree. NOT deployed, no dist/ rebuild —

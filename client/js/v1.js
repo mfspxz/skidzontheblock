@@ -1339,7 +1339,19 @@ function drawRival(ctx) {
 function drawRides(ctx) {
   for (const ride of rides) {
     if (state.mounted && state.rideEntity === ride) continue;
-    drawRideGlyph(ctx, ride, ride.x, ride.y);
+    // WO-18: a parked ride leans at its dealt angle — locked to
+    // the frontage, never squared up like stock on a shelf.
+    // The mounted ride below rides at the player's own angle
+    // (none: it draws at the player's feet, as it always has).
+    if (ride.angle) {
+      ctx.save();
+      ctx.translate(ride.x, ride.y);
+      ctx.rotate(ride.angle);
+      drawRideGlyph(ctx, ride, 0, 0);
+      ctx.restore();
+    } else {
+      drawRideGlyph(ctx, ride, ride.x, ride.y);
+    }
     if (distance(Player, ride) <= 140) label(ctx, String(ride.name).toUpperCase(), ride.x, ride.y - 14, '#aeb6b3');
   }
   if (state.mounted && state.rideEntity) {

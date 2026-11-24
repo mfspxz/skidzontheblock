@@ -583,13 +583,166 @@ function nearestWalkable(x, y) {
   return Map.spawnPoints[0];
 }
 
+// --- WO-18: PARKED RIDES, THE WAY THE BLOCK PARKS THEM --------
+// The roster used to stand in ONE straight row west of spawn —
+// every ride on the same baseline, 40px apart, colours cycling
+// in roster order: a sprite sheet, not a street (Zack, playing
+// the shipped game: "lined up like a fucking sprite sheet").
+// Now placement is DEALT onto block frontages — the sidewalk
+// lines where things actually get locked up — under rules that
+// make a row impossible by construction:
+//   · anchors are block-edge points ≥170px apart, so no two
+//     clusters can ever read as one line;
+//   · an anchor holds ONE ride, or TWO locked to the same
+//     frontage — never three;
+//   · a pair never shares a pose family or a colour;
+//   · no two rides within 130px share a colour (the colour is
+//     dealt from a shuffled bag with the neighbourhood excluded);
+//   · every ride leans at its own dealt angle off the frontage.
+// Pose family mirrors the draw branches in v1.js's glyph
+// renderer, so "pose" here is the pose on the glass.
+export function ridePoseFamily(id) {
+  if (id === 'bicycle' || id.startsWith('vendor-bike')) return 'bike';
+  if (id.includes('wheelchair') || id.includes('scooter')) return 'chair';
+  if (id.includes('skate') || id === 'rollerblades' || id === 'crutches') return 'board';
+  return 'generic';
+}
+
+// Candidate lock-up points: along each block's edges, inset to
+// the building line. North/south edges run along the avenues
+// (base angle 0); east/west edges along the cross streets (π/2).
+export function rideParkingAnchors() {
+  const anchors = [];
+  for (const block of Map.blocks) {
+    if (block.width < 120 || block.height < 120) continue;
+    for (const frac of [0.28, 0.55, 0.82]) {
+      anchors.push({ x: block.x + block.width * frac, y: block.y + 12, baseAngle: 0, along: 'x' });
+      anchors.push({ x: block.x + block.width * frac, y: block.y + block.height - 12, baseAngle: 0, along: 'x' });
+    }
+    anchors.push({ x: block.x + 12, y: block.y + block.height * 0.5, baseAngle: Math.PI / 2, along: 'y' });
+    anchors.push({ x: block.x + block.width - 12, y: block.y + block.height * 0.5, baseAngle: Math.PI / 2, along: 'y' });
+  }
+  return anchors;
+}
+
+// A point can sit on a walkable tile yet inside a footprint
+// polygon's sliver (the collision grid is coarser than the
+// outline). A parked ride must clear the outline itself.
+function insideFootprint(x, y) {
+  for (const building of Map.buildings) {
+    const b = building.bounds;
+    if (x < b.x || x > b.x + b.width || y < b.y || y > b.y + b.height) continue;
+    let inside = false;
+    const pts = building.points;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i, i += 1) {
+      const [xi, yi] = pts[i];
+      const [xj, yj] = pts[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    if (inside) return true;
+  }
+  return false;
+}
+
+function parkingSpot(x, y) {
+  const first = nearestWalkable(x, y);
+  if (!insideFootprint(first.x, first.y)) return first;
+  for (let radius = 16; radius <= 128; radius += 16) {
+    for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 4) {
+      const candidate = { x: x + Math.cos(angle) * radius, y: y + Math.sin(angle) * radius };
+      if (walkable(candidate.x, candidate.y) && !insideFootprint(candidate.x, candidate.y)) return candidate;
+    }
+  }
+  return first;
+}
+
+export function planRideParking(specs = RIDE_SPECS) {
+  let dealStep = 0;
+  const deal = () => random(9182 + (dealStep += 1) * 131);
+  // Deterministic shuffle of the anchor candidates, then a
+  // greedy pick under the separation rule — the picked set is
+  // the dealt geography, same every boot.
+  const candidates = rideParkingAnchors()
+    .map((anchor, index) => ({ anchor, key: random(5511 + index * 77) }))
+    .sort((a, b) => a.key - b.key)
+    .map((entry) => entry.anchor);
+  const picked = [];
+  for (const anchor of candidates) {
+    if (picked.length >= specs.length + 4) break;
+    if (picked.every((other) => Math.hypot(other.x - anchor.x, other.y - anchor.y) >= 170)) picked.push(anchor);
+  }
+  // Colour bag: dealt without replacement, reshuffled when out.
+  let bag = [];
+  const dealColor = (forbidden) => {
+    for (let attempt = 0; attempt < 14; attempt += 1) {
+      if (!bag.length) {
+        bag = COLORS.map((color, index) => ({ color, key: random(3311 + index * 41 + attempt * 977 + picked.length) }))
+          .sort((a, b) => a.key - b.key).map((entry) => entry.color);
+      }
+      const color = bag.pop();
+      if (!forbidden.has(color)) return color;
+      bag.unshift(color); // wrong colour for this spot: back to the bottom of the bag
+    }
+    return COLORS.find((color) => !forbidden.has(color)) || COLORS[0];
+  };
+  const placed = [];
+  const remaining = specs.map(([id, name, speed]) => ({ id, name, speed, pose: ridePoseFamily(id) }));
+  const placeAt = (anchor, spec, slot) => {
+    const alongJitter = (deal() - 0.5) * 30;
+    const lean = (deal() - 0.5) * 0.6;
+    let x = anchor.x + (anchor.along === 'x' ? alongJitter : 0);
+    let y = anchor.y + (anchor.along === 'y' ? alongJitter : 0);
+    let angle = anchor.baseAngle + lean;
+    if (slot === 2) {
+      // The second ride on a frontage locks across the rack from
+      // the first: stepped along, pushed to the other side of
+      // the line, and leaned the other way by construction
+      // (≥0.55 rad from its partner, whatever the deal gave).
+      const first = placed[placed.length - 1];
+      x += anchor.along === 'x' ? 14 : 9;
+      y += anchor.along === 'y' ? 14 : 9;
+      const away = deal() < 0.5 ? -1 : 1;
+      angle = first.angle + away * (0.55 + deal() * 0.4);
+    }
+    const spot = parkingSpot(x, y);
+    const forbidden = new Set();
+    for (const other of placed) {
+      if (Math.hypot(other.x - spot.x, other.y - spot.y) <= 130) forbidden.add(other.color);
+    }
+    placed.push({
+      id: spec.id, name: spec.name, speed: spec.speed, pose: spec.pose,
+      color: dealColor(forbidden), x: spot.x, y: spot.y, angle,
+      anchor: { x: anchor.x, y: anchor.y },
+    });
+  };
+  for (const anchor of picked) {
+    if (!remaining.length) break;
+    placeAt(anchor, remaining.shift(), 1);
+    // A pair only when the deal asks AND a remaining ride can
+    // stand there without matching the first's pose — if none
+    // can, the anchor stays a single, honestly.
+    if (remaining.length > 1 && deal() < 0.55) {
+      const first = placed[placed.length - 1];
+      const partnerIndex = remaining.findIndex((spec) => spec.pose !== first.pose);
+      if (partnerIndex >= 0) placeAt(anchor, remaining.splice(partnerIndex, 1)[0], 2);
+    }
+  }
+  // Capacity guard: the separation pick always yields at least
+  // specs.length anchors on this map; if a future map shrank,
+  // leftover rides fall back to their own anchors rather than
+  // ever re-forming a row.
+  for (const spec of remaining) {
+    const corner = Map.spawnPoints[placed.length % Map.spawnPoints.length];
+    placeAt({ x: corner.x + 26, y: corner.y + 18, baseAngle: 0, along: 'x' }, spec, 1);
+  }
+  return placed;
+}
+
 function init(entityContext) {
   context = entityContext;
   const spawn = Map.spawnPoints[0];
   const hastings = Map.streets[2];
-  rides = RIDE_SPECS.map(([id, name, speed], index) => ({
-    id, name, speed, color: COLORS[index % COLORS.length], x: spawn.x - 80 - index * 40, y: spawn.y - 15,
-  }));
+  rides = planRideParking();
   const policeBase = { x: spawn.x - 450, y: spawn.y - 40 };
   const medicalBase = { x: spawn.x - 600, y: spawn.y + 120 };
   const fireBase = { x: spawn.x - 750, y: spawn.y + 160 };

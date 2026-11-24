@@ -101,6 +101,16 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's eighth unbuilt entry. Receipts/
   // RFC004-ART-028.md.
   [299585390, 'columbia-hotel'],
+  // Hampton Hotel, 124 Powell St: the 1912 Edgar Baynes
+  // brick rooming house (the Hampton Rooms) — three storeys,
+  // dark brick facade in four recessed bays between
+  // rusticated pilasters with corbelled heads, metal
+  // cornice, centre-pivot sash windows, retail with a
+  // clerestory at grade; Japantown's lodging-house era,
+  // MPA supportive housing today. 110 m from the anchor and
+  // the slice's ninth unbuilt entry. Receipts/
+  // RFC004-ART-029.md.
+  [299348074, 'hampton-hotel'],
 ]);
 
 export function buildingArtKey(building) {

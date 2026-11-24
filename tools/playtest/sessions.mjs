@@ -3,6 +3,7 @@
 // A step that cannot be reached is recorded UNREACHED with its
 // reason — never silently skipped, never walked around.
 import { PERSONAS, makePilot, runJob, talkTo, eatSomewhere, sleepAtSpot, WORLD, nodePos } from './personas.mjs';
+import { planExplorerRoute } from './explorer.mjs';
 
 function ctx(session, personaName, opts = {}) {
   const pilot = makePilot(session, personaName);
@@ -578,20 +579,48 @@ export const SESSIONS = [
       ];
       const visited = new Set(); const touchedSystems = new Set();
       const t0 = Date.now();
-      let i = 0;
-      // Deterministic shuffle by pilot rng so runs are comparable.
-      const order = [...waypoints].sort(() => p.rng() - 0.5);
-      while (Date.now() - t0 < minutes * 60000 && i < order.length) {
-        const wp = order[i++];
-        const go = await p.goto(wp.x, wp.y, { timeoutMs: 100000, arriveRadius: 60, sprint: true, label: 'explore:' + wp.name });
+      // F-13 (receipts/F13-EXPLORER.md): the dealt points are
+      // lat/lon centroids — a third of them sit >160px from any
+      // ground the body can occupy, so the visit check below
+      // could never fire for them, and the old global rng shuffle
+      // made the median leg 17,417px against a 100s leg budget,
+      // so a session attempted ~10 cross-band legs and visited
+      // none. The plan (explorer.mjs) aims each leg at the
+      // waypoint's stand-point — the nearest ground the body can
+      // occupy, the same "verbs from the edge" lesson
+      // eatSomewhere/sleepAtSpot already carry — tours the
+      // reachable set nearest-neighbour from where the body
+      // stands, and names the unreachable-in-principle set in
+      // the metrics instead of silently touring it. The visit
+      // check itself is unchanged: within 160px of the dealt
+      // point is a visit, exactly as v12/v13 measured it.
+      const plan = planExplorerRoute(waypoints, s0 ? { x: s0.x, y: s0.y } : WORLD.spawnPoints[0]);
+      // Consume the reachable set nearest-first, re-picked after
+      // every leg from where the body actually ended it (a wedged
+      // leg leaves the body somewhere the static tour did not
+      // expect; measured in the F-13 receipt: dynamic re-pick
+      // visits 35 vs the static tour's 27 in the headless mirror).
+      const pool = [...plan.route];
+      let anchor = s0 ? { x: s0.x, y: s0.y } : WORLD.spawnPoints[0];
+      while (Date.now() - t0 < minutes * 60000 && pool.length) {
+        let bi = 0, bd = Infinity;
+        pool.forEach((w, j) => { const d = Math.hypot(w.stand.x - anchor.x, w.stand.y - anchor.y); if (d < bd) { bd = d; bi = j; } });
+        const wp = pool.splice(bi, 1)[0];
+        const go = await p.goto(wp.stand.x, wp.stand.y, { arriveRadius: 60, sprint: true, label: 'explore:' + wp.name });
         const s = await p.snap();
-        if (s && Math.hypot(wp.x - s.x, wp.y - s.y) < 160) { visited.add(wp.name); if (wp.kind) touchedSystems.add(wp.kind); }
-        if (s && s.state === 'dead') break;
+        if (s) {
+          anchor = { x: s.x, y: s.y };
+          if (Math.hypot(wp.x - s.x, wp.y - s.y) < 160) { visited.add(wp.name); if (wp.kind) touchedSystems.add(wp.kind); }
+          if (s.state === 'dead') break;
+        }
         if (go.arrived && p.rng() < 0.5) await p.interact('explore-touch');
       }
       c.metrics.waypointsTotal = waypoints.length;
       c.metrics.waypointsVisited = visited.size;
       c.metrics.visited = [...visited].slice(0, 80);
+      c.metrics.waypointsReachable = plan.route.length;
+      c.metrics.waypointsUnreachable = plan.unreachable.length;
+      c.metrics.unreachableSample = plan.unreachable.slice(0, 40).map(w => w.name);
       c.metrics.coverageRatio = Math.round((visited.size / Math.max(1, waypoints.length)) * 1000) / 1000;
       return { verdict: visited.size > 0 ? 'PASS' : 'FAIL', steps: c.steps, metrics: c.metrics };
     },

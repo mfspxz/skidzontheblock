@@ -70,6 +70,16 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's fifth unbuilt entry. Receipts/
   // RFC004-ART-025.md.
   [295880553, 'jubilee-rooms'],
+  // Sequel 138, 138 E Hastings: the six-storey mixed-use
+  // block on the old Pantages Theatre site (Studio One
+  // Architecture, completed 2015) — light-gray panel facade,
+  // mustard-yellow accent panels on the west two-thirds,
+  // coral-red on the east third, dark centre bay under a
+  // wood canopy slab, glass storefronts at grade; 97 units
+  // over ground-floor commercial. 104 m from the anchor and
+  // the slice's sixth unbuilt entry. Receipts/
+  // RFC004-ART-026.md.
+  [298465053, 'sequel-138'],
 ]);
 
 export function buildingArtKey(building) {

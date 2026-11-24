@@ -20,7 +20,9 @@
 // Building, way 295876029); superseded in place again, same
 // convention. RFC004-ART-025 (2026-11-24) registered a twelfth
 // (Jubilee Rooms, way 295880553); superseded in place again,
-// same convention.
+// same convention. RFC004-ART-026 (2026-11-24) registered a
+// thirteenth (Sequel 138, way 298465053); superseded in place
+// again, same convention.
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,6 +71,7 @@ const EXPECTED_NAMES = new Map([
   [299346078, 'United Rooms'],
   [295876029, 'Dawson Building'],
   [295880553, 'Jubilee Rooms'],
+  [298465053, 'Sequel 138'],
 ]);
 for (const [id, key] of BUILDING_ART) {
   const src = byId.get(id);
@@ -88,7 +91,7 @@ for (const [id, key] of BUILDING_ART) {
       size ? `${size.width}x${size.height} vs rect ${Math.round(rect.width)}x${Math.round(rect.height)}` : 'unreadable png');
   }
 }
-check('registry dresses exactly 12 footprints', BUILDING_ART.size === 12, `${BUILDING_ART.size}`);
+check('registry dresses exactly 13 footprints', BUILDING_ART.size === 13, `${BUILDING_ART.size}`);
 
 // --- WO-4 cards: files + clear ground ---
 const allBounds = DTES_BUILDINGS.map(b => boundsOf(b.points));

@@ -49,6 +49,12 @@ export const BUILDING_ART = new Map([
   // the slice's second unbuilt entry. Receipts/
   // RFC004-ART-022.md.
   [299338913, 'maple-hotel'],
+  // United Rooms, 139 E Cordova: the c.1912 Harbour Rooms,
+  // renamed United Rooms 1925-1950 -- four-storey white
+  // glazed brick SRO, Greek-key terra-cotta stringcourses,
+  // 62 m from the anchor and the slice's third unbuilt
+  // entry. Receipts/RFC004-ART-023.md.
+  [299346078, 'united-rooms'],
 ]);
 
 export function buildingArtKey(building) {

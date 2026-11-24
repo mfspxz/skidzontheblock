@@ -211,6 +211,20 @@ export const BUILDING_ART = new Map([
   // 164 m from the anchor and the slice's eighteenth
   // unbuilt entry. Receipts/RFC004-ART-038.md.
   [297417367, 'hotel-empress'],
+  // RBC Royal Bank, 400 Main St: the Royal Bank of
+  // Canada's East End Branch, built c. 1907 to Howard
+  // Colton Stone's design — Beaux-Arts Classicism on an
+  // early reinforced-concrete frame, faced in cut ashlar
+  // stone: Ionic columns along Main, pilasters along
+  // Hastings, a continuous entablature whose frieze
+  // carries the bank's name, arched ground-floor windows
+  // and rectangular second-floor windows; extended east
+  // along Hastings in 1947 and south along Main in 1975;
+  // a bank on the Main & Hastings corner for over a
+  // century, and still one. 165 m from the anchor and
+  // the slice's nineteenth unbuilt entry.
+  // Receipts/RFC004-ART-039.md.
+  [295874234, 'rbc-royal-bank'],
 ]);
 
 export function buildingArtKey(building) {

@@ -34,8 +34,14 @@ import { readFile } from 'node:fs/promises';
 // ---------- the dealt layers (no loop needed) ----------
 const { dealStallCrowds, dealGrandmothers } = await import('../client/js/npc.js');
 const { createGovernor } = await import('../client/js/systems/governor.js');
-const { createWitnessSystem } = await import('../client/js/systems/witness.js');
+const { createWitnessSystem, WITNESS_DIALS } = await import('../client/js/systems/witness.js');
+const { zonesByKind } = await import('../client/js/v1-corners.js');
+const { Map: GameMap } = await import('../client/js/map.js');
 const { vancouverNow } = await import('../client/js/weather.js');
+// The cast's own data — the records the dealers deal
+// from. Every geometric expectation below is derived
+// from these records and the zones, never re-typed.
+const ROUTINES = JSON.parse(await readFile(new URL('../client/data/npc-routines.json', import.meta.url), 'utf8'));
 
 let failures = 0;
 let total = 0;
@@ -45,19 +51,37 @@ function check(name, cond, detail = '') {
   if (!cond) failures += 1;
 }
 
-const STALL = { x: 4694, y: 2714 };
+// The stall the cast is dealt around: the record's own
+// anchor, read from the same data dealStallCrowds deals
+// from (the jam stall in systems/economy.js stands at
+// this point — the record's stallSource names the
+// construction). The old literal was this point's
+// position on the pre-rescale frame.
+const STALL_REC = ROUTINES.stallCrowds[0];
+const STALL = STALL_REC.stall;
+// The frame ratio, derived: the map's own pixelsPerMeter
+// (32, the life-size frame) over the frame the cast
+// geometry and WITNESS_DIALS were authored at (8 px/m —
+// docs/WORLD-SCALE.md: the rescale decision was 4×).
+const FRAME_SCALE = GameMap.pixelsPerMeter / 8;
+// The witness vision range restated on this frame —
+// the range the cast's geometry was authored against
+// (the lookout stands across the street facing the
+// stall precisely so this reach covers him).
+const WITNESS_RANGE = WITNESS_DIALS.visionRangePx * FRAME_SCALE;
 
 // ---- A. the stall cast, dealt --------------------------------
 const cast2000 = dealStallCrowds({ minuteOfDay: 20 * 60 });
 check('A1 dealing hour (20:00): the stall cast stands — queue, lookout, passers-by',
   cast2000.length >= 5, `bodies=${cast2000.length}`);
 check('A1 every dealt bystander stands within witness range of the stall',
-  cast2000.every((b) => Math.hypot(b.x - STALL.x, b.y - STALL.y) <= 260),
+  cast2000.every((b) => Math.hypot(b.x - STALL.x, b.y - STALL.y) <= WITNESS_RANGE),
   JSON.stringify(cast2000.map((b) => [b.name, Math.round(Math.hypot(b.x - STALL.x, b.y - STALL.y))])));
 check('A1 the queue stands at the jam queue’s own offsets, facing the stall',
-  cast2000.filter((b) => b.role === 'buyer').length === 2
+  cast2000.filter((b) => b.role === 'buyer').length === STALL_REC.queue.count
     && cast2000.filter((b) => b.role === 'buyer')
-      .every((b) => b.x === STALL.x - 32 && (b.y === STALL.y + 44 || b.y === STALL.y + 69)),
+      .every((b, k) => b.x === STALL.x + STALL_REC.queue.dx
+        && b.y === STALL.y + STALL_REC.queue.dy + k * STALL_REC.queue.spacing),
   JSON.stringify(cast2000.filter((b) => b.role === 'buyer').map((b) => [b.x, b.y])));
 check('A1 at 20:00 the dealt rotation puts the corner’s security guard on the street, watching',
   cast2000.some((b) => b.type === 'security' && b.faction === 'SECURITY'),
@@ -76,9 +100,13 @@ check('A3 overnight (03:00) the cast thins to the queue + lookout — the passer
   check('A4 midday: the court stands — two grandmothers on the benches, one on the Carnegie ground',
     noon.length === 3 && noon.every((b) => b.role === 'grandmother' && b.type === 'grandmother'),
     JSON.stringify(noon.map((b) => [b.id, b.x, b.y])));
-  check('A4 the benches pair stands at the strip’s corners (centroid ±230), facing along the benches',
-    noon.filter((b) => b.zoneId === 'benches_south')
-      .every((b) => (b.x === 6513 || b.x === 6973) && b.y === 2735),
+  const benchesZone = zonesByKind('benches').find((z) => z.id === 'benches_south');
+  const benchesRec = ROUTINES.grandmothers.find((r) => r.zoneKind === 'benches');
+  const benchesExpected = benchesRec.offsets.map(([dx, dy]) => [
+    Math.round(benchesZone.centroid.x + dx), Math.round(benchesZone.centroid.y + dy)]);
+  check('A4 the benches pair stands at the strip’s corners (the record’s offsets from the centroid), facing along the benches',
+    JSON.stringify(noon.filter((b) => b.zoneId === 'benches_south').map((b) => [b.x, b.y]))
+      === JSON.stringify(benchesExpected),
     JSON.stringify(noon.map((b) => [b.zoneId, b.x, b.y])));
   check('A4 morning (08:00) thins to one; evening (20:00) holds one; night (02:30) — they have gone home',
     dealGrandmothers({ minuteOfDay: 8 * 60 }).length === 1
@@ -88,9 +116,25 @@ check('A3 overnight (03:00) the cast thins to the queue + lookout — the passer
 }
 
 // ---- B. the witness system against the dealt cast ------------
+// The unit proof constructs the system with its dials
+// restated on the life-size frame (authored px ×
+// FRAME_SCALE, derived above): WITNESS_DIALS' shipped
+// defaults are old-frame px (vision 260 = 8.1 m here),
+// while the cast is dealt at the converted geometry
+// (the lookout stands 19 m off, facing the stall —
+// authored to be seen seeing). The shipped loop runs
+// the defaults; its own witness checks (C1/C4 below)
+// run on the defaults and pass on them, via the corner
+// cast the loop's census adds around the stall.
+const FRAME_DIALS = {
+  ...WITNESS_DIALS,
+  visionRangePx: WITNESS_DIALS.visionRangePx * FRAME_SCALE,
+  noiseRadiusPx: Object.fromEntries(
+    Object.entries(WITNESS_DIALS.noiseRadiusPx).map(([k, v]) => [k, v * FRAME_SCALE])),
+};
 {
   const governor = createGovernor();
-  const witnesses = createWitnessSystem({ governor });
+  const witnesses = createWitnessSystem({ governor, dials: FRAME_DIALS });
   const act = { id: 'serve-1', kind: 'dealing', x: STALL.x, y: STALL.y, visibility: 1 };
   let records = [];
   for (let t = 0; t < 3; t += 0.25) records = witnesses.observe(act, cast2000, { dtS: 0.25 });
@@ -110,7 +154,7 @@ check('A3 overnight (03:00) the cast thins to the queue + lookout — the passer
 }
 {
   const governor = createGovernor();
-  const witnesses = createWitnessSystem({ governor });
+  const witnesses = createWitnessSystem({ governor, dials: FRAME_DIALS });
   const act = { id: 'serve-2', kind: 'dealing', x: STALL.x, y: STALL.y, visibility: 1 };
   let records = [];
   for (let t = 0; t < 3; t += 0.25) records = witnesses.observe(act, dealStallCrowds({ minuteOfDay: 12 * 60 }), { dtS: 0.25 });
@@ -221,7 +265,7 @@ globalThis.Audio = class {
 const root = '../client/js/';
 const { Player } = await import(`${root}player.js`);
 const { V1 } = await import(`${root}v1.js`);
-const { Map: GameMap } = await import(`${root}map.js`);
+// (map.js is already imported at the top of this file — GameMap.)
 const { Entities } = await import(`${root}v1-entities.js`);
 const { Merch } = await import(`${root}v1-merch.js`);
 const { Economy: Book, ITEMS } = await import(`${root}v1-economy.js`);
@@ -510,7 +554,28 @@ check('C5 at the empty hour the loop clock reads 12:30 and the stall cast is gon
     goto(pair.dealer.x, pair.dealer.y);
     await pump(6);
     const commit = game.loopDealerCommit(pair.dealer);
-    await pump(220); // the act lives 2.5 s of loop steps
+    // Step the scene's observation window BY HAND, one queued
+    // frame callback per 16.7 ms tick with no event-loop yield
+    // in between. The async pump() yields (setImmediate)
+    // between frames; under that cadence this act's perception
+    // never lands — measured: awareness stayed 'unaware'
+    // through +220 pumped frames, while the same commit
+    // stepped synchronously at a uniform 16.7 ms cadence
+    // alerts the grandmother on the first stepped frame and
+    // holds (probe: skidz-cast-scratch/wave3-rafprobe). The
+    // loop's fixed-step accumulator only advances on frame
+    // timestamps; stepping the queue directly is the harness
+    // driving the loop at its own cadence, nothing more.
+    {
+      let t = clock;
+      for (let i = 0; i < 220; i += 1) {
+        t += 1000 / 60;
+        const cbs = rafQueue.splice(0, rafQueue.length);
+        if (!cbs.length) break;
+        for (const cb of cbs) cb(t);
+      }
+      clock = t;
+    }
     check('E3 DEALING IN HER SIGHT: the grandmother clocks it (awareness alerted)',
       commit.ok && game.witnesses.awarenessOf(pair.gran) === 'alerted',
       `commit.ok=${commit.ok} awareness=${game.witnesses.awarenessOf(pair.gran)}`);

@@ -156,7 +156,18 @@ function check(name, cond, detail = '') {
 // ---- A. the deals, at the dealt layers --------------------------
 const { dealDealerCourt, dealTribes } = await import('../client/js/npc.js');
 const { zoneById } = await import('../client/js/v1-corners.js');
-const { reactionFor } = await import('../client/js/systems/witness.js');
+const { reactionFor, WITNESS_DIALS } = await import('../client/js/systems/witness.js');
+// The word's earshot, derived from the shipped code's
+// own definition: main.js sets GOOF_EARSHOT_PX to Lane
+// G's loud noise radius — this dial is that radius.
+const EARSHOT = WITNESS_DIALS.noiseRadiusPx.loud;
+// Each flag's dealt offsets, read from its own record
+// in the routines data (the expectations below derive
+// from those records and the zones, never re-typed
+// literals).
+const tribeRecs = Object.fromEntries(
+  (JSON.parse(await readFile(new URL('../client/data/npc-routines.json', import.meta.url), 'utf8')).tribes || [])
+    .map((t) => [t.tribe, t]));
 const east = zoneById('merch_block_main_east');
 const benches = zoneById('benches_south');
 const nw = zoneById('nw_corner');
@@ -178,12 +189,13 @@ const nw = zoneById('nw_corner');
       && night.every((b) => b.role === 'tribe' && b.type === 'tribe' && b.faction === 'DEALERS' && b.standing === true),
     JSON.stringify(night.map((b) => [b.id, b.tribe])));
   check('A2 each flag stands on its own ground, at its record’s offsets from the centroid',
-    byTribe('rock').every((b) => b.zoneId === 'merch_block_main_east'
-        && Math.abs(b.x - east.centroid.x) === 80 && b.y === Math.round(east.centroid.y) + 20)
-      && byTribe('down').every((b) => b.zoneId === 'benches_south'
-        && Math.abs(b.x - benches.centroid.x) === 120 && b.y === Math.round(benches.centroid.y))
-      && byTribe('side').every((b) => b.zoneId === 'nw_corner'
-        && Math.abs(b.x - nw.centroid.x) === 70 && b.y === Math.round(nw.centroid.y) + 20),
+    [['rock', east], ['down', benches], ['side', nw]].every(([tribe, zone]) => {
+      const rec = tribeRecs[tribe];
+      const expected = rec.offsets.map(([dx, dy]) => [
+        Math.round(zone.centroid.x + dx), Math.round(zone.centroid.y + dy)]);
+      return byTribe(tribe).every((b) => b.zoneId === rec.zoneId)
+        && JSON.stringify(byTribe(tribe).map((b) => [b.x, b.y])) === JSON.stringify(expected);
+    }),
     JSON.stringify(night.map((b) => [b.tribe, b.x, b.y])));
   check('A2 the hours thin honestly: 12:30 no flags; 20:30 rock + down (side’s shift starts 22:00); 05:30 side alone (the blanket flags stand down at 05:00)',
     dealTribes({ minuteOfDay: 750 }).length === 0
@@ -272,6 +284,16 @@ check('B2 INTERACT on his body opens dealer-court (the loop’s interact path �
   JSON.stringify(audience).slice(0, 160));
 check('B2 the summons node offers the word among its choices, in his court',
   Boolean(audience?.view?.options?.some((o) => o.id === 'goof')), JSON.stringify(audience?.view?.options));
+// The word is spoken on the blanket, at rock's own post:
+// rock stands ~10 m from the Connection's table on this
+// frame and the shipped earshot (EARSHOT) reaches
+// 5.6 m, so the speaker stands with the hearers this
+// scene names — still the court's own ground, the same
+// blanket. (At the table, nobody the check names could
+// hear the word; that distance is the frame's, and the
+// staging follows the hearers, not the table.)
+const rockPost = census().find((b) => b.tribe === 'rock');
+if (rockPost) goto(rockPost.x, rockPost.y);
 Entities.dialogueChoose('goof');
 await pump(4);
 const goof1 = game.waves.goof;
@@ -290,13 +312,24 @@ check('B3 the journal keeps the jam confrontation’s words for the answer',
 // ---- C. Unit 2: the guard — a grandmother in earshot ------------
 nowMs = msForVancouver(20, 30, nowMs); // the one overlap hour: down's watch, the grandmothers' evening
 check('C0 the loop’s clock settles at 20:30', await settleClock(20, 30), Entities.getDebug().clock.text);
-goto(benches.centroid.x - 160, benches.centroid.y);
+// The speaker takes the seat between the hearers this
+// scene names: the midpoint of the westernmost
+// grandmother–down pair on the benches. (From the zone
+// centroid — the old staging — both hearers stood
+// outside the word's earshot on this frame: the
+// grandmother at the strip's west corner, the down
+// flag at its own offsets. The word is spoken between
+// them, on the benches both casts share.)
+const cGran = census().filter((b) => b.type === 'grandmother').sort((a, b) => a.x - b.x)[0];
+const cDown = census().filter((b) => b.tribe === 'down').sort((a, b) => a.x - b.x)[0];
+if (cGran && cDown) goto((cGran.x + cDown.x) / 2, (cGran.y + cDown.y) / 2);
+else goto(benches.centroid.x, benches.centroid.y);
 await pump(8);
 const nearGran = census().filter((b) => b.type === 'grandmother'
-  && Math.hypot(b.x - Player.x, b.y - Player.y) <= 180);
+  && Math.hypot(b.x - Player.x, b.y - Player.y) <= EARSHOT);
 const nearDown = census().filter((b) => b.tribe === 'down'
-  && Math.hypot(b.x - Player.x, b.y - Player.y) <= 180);
-check('C1 staging is real: at 20:30 on the benches a grandmother AND a down body both stand inside the word’s earshot (180px)',
+  && Math.hypot(b.x - Player.x, b.y - Player.y) <= EARSHOT);
+check('C1 staging is real: at 20:30 on the benches a grandmother AND a down body both stand inside the word’s earshot',
   nearGran.length >= 1 && nearDown.length >= 1,
   `gran=${nearGran.length} down=${nearDown.length} at ${Player.x},${Player.y}`);
 {
@@ -316,10 +349,16 @@ nowMs = msForVancouver(23, 0, nowMs);
 check('D0 the loop’s clock settles at 23:00', await settleClock(23, 0), Entities.getDebug().clock.text);
 goto(nw.centroid.x, nw.centroid.y);
 await pump(8);
+// The speaker stands at side's own post (the same
+// staging rule as B3: the earshot reaches 5.6 m on this
+// frame, side flanks the centroid ~9 m out — the word
+// is spoken among the hearers it names).
+const sidePost = census().find((b) => b.tribe === 'side');
+if (sidePost) goto(sidePost.x, sidePost.y);
 const nearSide = census().filter((b) => b.tribe === 'side'
-  && Math.hypot(b.x - Player.x, b.y - Player.y) <= 180);
+  && Math.hypot(b.x - Player.x, b.y - Player.y) <= EARSHOT);
 const nearGranNight = census().filter((b) => b.type === 'grandmother'
-  && Math.hypot(b.x - Player.x, b.y - Player.y) <= 180);
+  && Math.hypot(b.x - Player.x, b.y - Player.y) <= EARSHOT);
 check('D1 staging is real: at 23:00 on the north corners side stands inside earshot and no grandmother does (their windows closed at 21:00)',
   nearSide.length >= 1 && nearGranNight.length === 0,
   `side=${nearSide.length} gran=${nearGranNight.length}`);

@@ -18,13 +18,15 @@
 // build_park_survey_048.mjs (048),
 // build_park_survey_049.mjs (049),
 // build_park_survey_050.mjs (050),
-// build_park_survey_051.mjs (051) and
-// build_park_survey_052.mjs (052).
+// build_park_survey_051.mjs (051),
+// build_park_survey_052.mjs (052) and
+// build_park_survey_053.mjs (053).
 // Orders covered: 041 harbour-green, 042 coal-harbour,
 // 043 cathedral-square, 044 devonian-harbour, 045 nelson-park,
 // 046 barclay-heritage-square, 047 sunset-beach,
 // 048 alexandra-park, 049 morton-park, 050 david-lam-park,
-// 051 george-wainborn-park, 052 emery-barnes-park.
+// 051 george-wainborn-park, 052 emery-barnes-park,
+// 053 coopers-park.
 // The first two close gap-patch bounds (gap point + dealt
 // washroom as containment anchors); 043, 044, 045 and 046 are
 // census parks — no gap patch, no washroom — so their
@@ -125,7 +127,27 @@
 // widest clearance in the survey, a downtown parcel's
 // distance across the grid to the nearest mapped
 // waterline, taking the shoreClearance shape (its
-// >50 m band fits a clearance this wide).
+// >50 m band fits a clearance this wide). 053 shares
+// 044–052's dest-inside shape and 043/046/048/050's
+// addr corroboration (1020 Marinaside Crescent, both
+// sources); its areas AGREE (ratio 1.38, inside the
+// band); its washroom record is a combination no
+// earlier order carried — the City flag is "N" and
+// the dealt layer names it zero times (those two
+// agree, as 048/049/051/052's did), yet the City's
+// own washroom dataset carries a site for it (a
+// Portland Loo, match: null) standing INSIDE the
+// polygon, so 047's third half is present without
+// 046/047/050's flag disagreement and the City's two
+// halves disagree with each other — its
+// cityWashroomSiteInside block below therefore runs
+// WITHOUT the washroomFlagDivergence block; and its
+// shoreRelation is the survey's third TOUCH (047
+// English Bay, 050 False Creek) and its first touch
+// spanning TWO coastline ways: the boundary touches
+// the true coastline and 10 coastline points fall
+// inside — 1 of way 5455076 and 9 of way 850028420,
+// recomputed from the shore file here.
 // Run: node tools/park_survey_test.mjs
 import SURVEY from '../client/data/park-survey.json' with { type: 'json' };
 import GAP from '../client/data/parks-gap.json' with { type: 'json' };
@@ -193,7 +215,7 @@ function segSegDistM(a, b, c, d) {
 
 // ---- the file's own shape ---------------------------------------
 ok(SURVEY.format === 'skidz-park-survey/1', 'format tag is skidz-park-survey/1');
-ok(SURVEY.entries.length === 12, 'exactly twelve surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048 + 049 + 050 + 051 + 052)');
+ok(SURVEY.entries.length === 13, 'exactly thirteen surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048 + 049 + 050 + 051 + 052 + 053)');
 
 // Per-park facts, each traceable to a named source: the gap
 // patch (address, point), the dealt washroom (id, parkId), the
@@ -263,7 +285,19 @@ ok(SURVEY.entries.length === 12, 'exactly twelve surveyed entries (041 + 042 + 0
 // boundary's nearest approach is 450.4 m — the
 // widest clearance in the survey, because the parcel
 // is INLAND (Richards at Davie, Downtown), recomputed
-// in the shoreClearance block below.
+// in the shoreClearance block below. 053 shares the
+// 'city-dest-inside' shape and addrCorroborated (1020
+// Marinaside Crescent, the way's addr tags matching
+// the City record, as 043/046/048/050's do); it
+// agrees on area (ratio 1.38); it carries
+// cityWashroomSiteInside WITHOUT
+// washroomFlagDivergence — its City flag is "N" and
+// its dealt layer is empty, yet the City's own
+// washroom site (a Portland Loo, match: null) stands
+// inside the polygon, the City's halves disagreeing
+// with each other; and it carries a shoreRelation
+// TOUCH spanning two coastline ways (10 points
+// inside: 1 of way 5455076, 9 of way 850028420).
 const FACTS = [
   {
     id: 'harbour-green', name: 'Harbour Green Park',
@@ -372,6 +406,16 @@ const FACTS = [
     washroomId: null, washroomLabel: null,
     osmId: 37055818, wikidata: null, vertices: 21,
     parkid: 20, cityHectare: 0.85, cityM2: 8500,
+  },
+  {
+    id: 'coopers-park', name: "Coopers' Park",
+    address: '1020 Marinaside Crescent, Vancouver, BC', addressSource: 'the City record',
+    anchors: 'city-dest-inside',
+    addrCorroborated: '1020', cityWashroomSiteInside: true,
+    shoreRelation: { pointsInside: 10, wayIds: [5455076, 850028420] },
+    washroomId: null, washroomLabel: null,
+    osmId: 37058200, wikidata: null, vertices: 65,
+    parkid: 14, cityHectare: 1.71, cityM2: 17100,
   },
 ];
 
@@ -540,7 +584,7 @@ for (const f of FACTS) {
       `${f.id}: exactly one City washroom site names this park in city-records.json, unmatched (one of the 46 gaps)`);
     ok(sites.length === 1 && pointInPolygon(sites[0].lon, sites[0].lat, poly) &&
        e.checks.washroomFlag.cityWashroomSiteInsidePolygon === true,
-      `${f.id}: the City washroom site's point falls INSIDE the surveyed polygon (recomputed) — the City's two halves agree with each other, the dealt layer is the empty one`);
+      `${f.id}: the City washroom site's point falls INSIDE the surveyed polygon (recomputed) — the site and the flag's relation to it are on record in checks.washroomFlag, not adjudicated`);
   }
   if (f.shoreRelation) {
     // 047's shore relation, the survey's first: against
@@ -805,16 +849,16 @@ ok(chEntry.provenance.cityRecord.streetnumber === '480' &&
   'coal-harbour: City address (480 Broughton St) carried verbatim beside the gap patch\'s 323 Jervis St — divergence recorded, not smoothed');
 
 // ---- the module surface ---------------------------------------------
-ok(surveyedParks().length === 12 && surveySummary().count === 12 &&
-   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park,morton-park,david-lam-park,george-wainborn-park,emery-barnes-park',
-  'module lists the survey (all twelve orders, data order)');
+ok(surveyedParks().length === 13 && surveySummary().count === 13 &&
+   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park,morton-park,david-lam-park,george-wainborn-park,emery-barnes-park,coopers-park',
+  'module lists the survey (all thirteen orders, data order)');
 for (const f of FACTS) {
   const e = entriesById.get(f.id);
   ok(surveyedPark(f.id) === e, `surveyedPark('${f.id}') returns the entry by identity`);
   ok(JSON.stringify(registerEntry(f.id)) === JSON.stringify(e.registerEntry), `registerEntry('${f.id}') matches the data file`);
   ok(parkPolygon(f.id) === e.polygon, `parkPolygon('${f.id}') returns the polygon by identity`);
 }
-ok(surveyedPark('coopers-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
-  'unsurveyed ids read null, never a forked guess (coopers-park is order 053, not this file)');
+ok(surveyedPark('creekside-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
+  'unsurveyed ids read null, never a forked guess (creekside-park is order 054, not this file)');
 
 console.log(`\npark_survey_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

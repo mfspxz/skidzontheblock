@@ -1,6 +1,6 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
 // illustrations), orders 041 + 042 + 043 + 044 + 045 + 046 +
-// 047 + 048 + 049 + 050 + 051 + 052: SURVEYED BOUNDS for
+// 047 + 048 + 049 + 050 + 051 + 052 + 053: SURVEYED BOUNDS for
 // the park register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
@@ -231,6 +231,41 @@
 //       recorded anyway rather than left unasked
 //       because the park is inland. All recorded in
 //       the data file as measured, not adjudicated.
+//   053 Coopers' Park — OpenStreetMap way 37058200
+//       (leisure=park), cross-checked against the City
+//       parks dataset (parkid 14: 1020 Marinaside
+//       Crescent, 1.71 ha). Eleventh of the thirteen
+//       census parks; no gap patch and no washroom; its
+//       entry address is CORROBORATED — the City
+//       record's and the way's own addr tags (1020 /
+//       Marinaside Crescent) agree, as 043/046/048/
+//       050's did. The name was counted before the
+//       entry was shaped (049's lesson) and the count
+//       is as clean as 051/052's: exactly one element
+//       of any kind in frame bears the name — the way
+//       itself (no second parcel as 049 had, no
+//       namesake node as 050 had, no wikidata; its
+//       website tag points at the City's own ParkFinder
+//       page for this park). Its City googlemapdest
+//       point falls INSIDE the surveyed polygon, as
+//       044–052's did. Its area sources AGREE
+//       (23,543 m² vs 17,100 m², ratio 1.38). Its
+//       washrooms carry a combination no earlier order
+//       had: the City flag is "N" and the dealt layer
+//       names it zero times — those two agree — but
+//       the City's own washroom dataset carries a site
+//       for it (a Portland Loo, match: null) standing
+//       INSIDE the polygon, so the City's two halves
+//       disagree with each other while the dealt layer
+//       sides with the flag. And its shore relation is
+//       a TOUCH, the survey's third: the boundary
+//       touches the true coastline and 10 coastline
+//       points fall inside — 1 of way 5455076 and 9 of
+//       way 850028420, the False Creek shore — the
+//       first touch spanning two coastline ways, on
+//       the parcel that runs beneath the Cambie
+//       Bridge. All recorded in the data file as
+//       measured, not adjudicated.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
@@ -239,8 +274,9 @@
 // build_park_survey_046.mjs, build_park_survey_047.mjs,
 // build_park_survey_048.mjs, build_park_survey_049.mjs,
 // build_park_survey_050.mjs,
-// build_park_survey_051.mjs and
-// build_park_survey_052.mjs).
+// build_park_survey_051.mjs,
+// build_park_survey_052.mjs and
+// build_park_survey_053.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -311,14 +347,25 @@
 // inland kind: no coastline point inside, nearest
 // approach 450.4 m — the parcel stands across the
 // Downtown grid from the nearest water
-// (checks.shoreRelation).
+// (checks.shoreRelation). Coopers' Park's areas agree
+// (23,543 m² vs 17,100 m², ratio 1.38); its washroom
+// record is the survey's new combination — flag "N"
+// and an empty dealt layer agreeing, while the City's
+// own washroom dataset stands a Portland Loo inside
+// the polygon unmatched, the City's halves disagreeing
+// with each other (checks.washroomFlag); and its shore
+// relation is the survey's third touch, its first on
+// two coastline ways: boundary touching the true
+// coastline, 10 coastline points inside (1 of way
+// 5455076, 9 of way 850028420 — checks.shoreRelation).
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
 // (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md +
 // RFC004-044.md + RFC004-045.md + RFC004-046.md +
 // RFC004-047.md + RFC004-048.md + RFC004-049.md +
-// RFC004-050.md + RFC004-051.md + RFC004-052.md,
+// RFC004-050.md + RFC004-051.md + RFC004-052.md +
+// RFC004-053.md,
 // "Owed to integration").
 // Nothing here edits
 // parks.js, and unknown ids read null, never a forked guess.

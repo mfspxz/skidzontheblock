@@ -1,0 +1,113 @@
+// WO-3 + WO-4 (World Expansion): bespoke art wiring, proven at
+// the data level. Every registered building id exists in the
+// shipped geometry; every asset file exists at exactly 2x the
+// rect the renderer draws it into (footprint bounds raised by
+// heightPx, map.js BUILDING_RENDER); the storefront cards stand
+// on ground clear of every footprint and road band; the gate
+// spans the Pender road band with its ground line on the south
+// sidewalk. The raster-level draw-order proof (behind -> under
+// -> in front) lives in the playtest harness run recorded in
+// receipts/WO34-ART.md — this suite is the deterministic half.
+import { readFileSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { DTES_BUILDINGS } from '../client/js/dtes-geometry.js';
+import { BUILDING_ART, STOREFRONT_CARDS, buildingArtRect } from '../client/js/building-art.js';
+import { MILLENNIUM_GATE, gateRect, gateDepthCap } from '../client/js/landmarks.js';
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+let pass = 0, fail = 0;
+function check(name, ok, detail = '') {
+  if (ok) { pass += 1; console.log(`PASS  ${name}${detail ? ' — ' + detail : ''}`); }
+  else { fail += 1; console.log(`FAIL  ${name}${detail ? ' — ' + detail : ''}`); }
+}
+
+function pngSize(file) {
+  const buf = readFileSync(file);
+  if (buf.length < 26 || buf.toString('ascii', 1, 4) !== 'PNG') return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), colorType: buf[25] };
+}
+
+function boundsOf(points) {
+  let a = 1e18, b = 1e18, c = -1e18, d = -1e18;
+  for (const [x, y] of points) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }
+  return { x: a, y: b, width: c - a, height: d - b };
+}
+
+// heightPx, replicated from map.js BUILDING_RENDER (FNV-1a over
+// the OSM id; named buildings stand taller).
+function heightPx(id, named) {
+  let h = 2166136261;
+  for (const ch of String(id)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  h >>>= 0;
+  return 18 + (h % 5) * 8 + (named ? 8 : 0);
+}
+
+const byId = new Map(DTES_BUILDINGS.map(b => [Number(b.id), b]));
+
+// --- WO-4 registry: ids real, files exact ---
+const EXPECTED_NAMES = new Map([
+  [295874910, 'Carnegie Library'],
+  [295882770, 'RIckshaw Theatre'],
+  [297638010, 'Astoria Hotel'],
+  [297417369, 'Belmont Building'],
+]);
+for (const [id, key] of BUILDING_ART) {
+  const src = byId.get(id);
+  check(`registry id ${id} exists in geometry`, Boolean(src));
+  if (!src) continue;
+  if (EXPECTED_NAMES.has(id)) check(`id ${id} is ${EXPECTED_NAMES.get(id)}`, src.name === EXPECTED_NAMES.get(id), `got ${src.name}`);
+  const named = src.name !== undefined && src.name !== null;
+  const building = { id, bounds: boundsOf(src.points), heightPx: heightPx(id, named) };
+  const rect = buildingArtRect(building);
+  const file = path.join(repoRoot, 'client', 'assets', 'buildings', `${key}.png`);
+  check(`asset ${key}.png exists`, existsSync(file));
+  if (existsSync(file)) {
+    const size = pngSize(file);
+    // The geometry's bounds are fractional; assets are produced
+    // at 2x the rounded rect, so allow the rounding (<=2px).
+    check(`asset ${key}.png is 2x its draw rect (±rounding)`, size && Math.abs(size.width - rect.width * 2) <= 2 && Math.abs(size.height - rect.height * 2) <= 2,
+      size ? `${size.width}x${size.height} vs rect ${Math.round(rect.width)}x${Math.round(rect.height)}` : 'unreadable png');
+  }
+}
+check('registry dresses exactly 7 footprints', BUILDING_ART.size === 7, `${BUILDING_ART.size}`);
+
+// --- WO-4 cards: files + clear ground ---
+const allBounds = DTES_BUILDINGS.map(b => boundsOf(b.points));
+// Road bands from map.js AVENUE_SPECS + cross streets (world px).
+const LAT0 = 49.2845, LON0 = -123.112, PPM = 8;
+const hBands = [[49.28333, 64], [49.28220, 64], [49.28151, 80], [49.28080, 64], [49.27935, 64], [49.27843, 64], [49.27300, 80]]
+  .map(([lat, h]) => { const cy = Math.round((LAT0 - lat) * 111320 * PPM); return [cy - h / 2 - 14, cy + h / 2 + 14]; });
+// Longitude scale at the map origin (DTES_DATA.meta: 49.2845,
+// -123.112, 8 px/m): 111320 m/deg * cos(lat) — Main St lands at
+// x 6981 by this scale vs 6983 in the shipped street data.
+const MPDEG_LON = 111320 * Math.cos(49.2845 * Math.PI / 180);
+const vBands = [[-123.10984, 64], [-123.10780, 64], [-123.10415, 64], [-123.10245, 64], [-123.09998, 80], [-123.09750, 64], [-123.09562, 64], [-123.09280, 64], [-123.09090, 64], [-123.08860, 64], [-123.08630, 64], [-123.08360, 80]]
+  .map(([lon, w]) => { const cx = Math.round((lon - LON0) * MPDEG_LON * PPM); return [cx - w / 2 - 14, cx + w / 2 + 14]; });
+for (const card of STOREFRONT_CARDS) {
+  const file = path.join(repoRoot, 'client', 'assets', 'buildings', `${card.key}.png`);
+  check(`card asset ${card.key}.png exists at 2x`, existsSync(file) && (() => { const s = pngSize(file); return s && s.width === card.width * 2 && s.height === card.height * 2; })());
+  const hitBuilding = allBounds.some(b => card.x < b.x + b.width + 6 && card.x + card.width > b.x - 6 && card.y < b.y + b.height + 6 && card.y + card.height > b.y - 6);
+  const hitRoad = hBands.some(([a, b]) => card.y < b && card.y + card.height > a) || vBands.some(([a, b]) => card.x < b && card.x + card.width > a);
+  check(`card ${card.key} stands clear of buildings and roads`, !hitBuilding && !hitRoad);
+}
+check('exactly two storefront cards', STOREFRONT_CARDS.length === 2);
+
+// --- WO-3 gate: file, span, registry shape ---
+const gateFile = path.join(repoRoot, 'client', 'assets', 'landmarks', 'millennium-gate.png');
+check('gate asset exists', existsSync(gateFile));
+if (existsSync(gateFile)) {
+  const s = pngSize(gateFile);
+  check('gate asset is 264x300 RGBA', s && s.width === 264 && s.height === 300 && s.colorType === 6, s ? `${s.width}x${s.height} type ${s.colorType}` : 'unreadable');
+}
+const rect = gateRect();
+const PENDER = [3263, 3327]; // road band in the shipped geometry
+check('gate sprite spans the Pender road band', rect.y < PENDER[0] && MILLENNIUM_GATE.groundY >= PENDER[1],
+  `sprite y ${rect.y}..${MILLENNIUM_GATE.groundY} vs road ${PENDER[0]}..${PENDER[1]}`);
+check('gate ground line sits on the south sidewalk (within 20px of the road edge)',
+  MILLENNIUM_GATE.groundY - PENDER[1] >= 0 && MILLENNIUM_GATE.groundY - PENDER[1] <= 20);
+check('gate base strip is a thin feet line, not the whole sprite', MILLENNIUM_GATE.basePx > 0 && MILLENNIUM_GATE.basePx < MILLENNIUM_GATE.height / 4);
+check('gate depth cap is the full/unclipped kind', gateDepthCap.id === 'millennium-gate' && gateDepthCap.clip === 'full' && typeof gateDepthCap.draw === 'function');
+
+console.log(`\nWO34 ART ${fail ? 'FAILED' : 'OK'}: ${pass}/${pass + fail} checks pass`);
+process.exit(fail ? 1 : 0);

@@ -1,0 +1,64 @@
+// WO-4 (World Expansion work order, docs/WORK-ORDER-WORLD-
+// EXPANSION.md): bespoke building art. Every building the work
+// order names gets ONE generated portrait — FFVI pixel-town detail
+// x Hey Arnold chunky forms x the real building's photographed
+// identity (style law, WO-4) — drawn by the renderer into the
+// building's silhouette rect (footprint bounds raised by its
+// heightPx, the same rect buildingSilhouette culls by), clipped
+// to footprint ∪ raised roof so no painted pixel leaves the lot.
+// Until an image loads — and if one ever fails — the building
+// keeps the procedural façade pass. No art, no error, no hole.
+//
+// Keys are OSM way ids from client/js/dtes-geometry.js, verified
+// against the shipped geometry (receipts/WO34-ART.md carries the
+// per-building reference/asset/screenshot table). Two of the eight
+// have no footprint in the shipped geometry at all — Funky Winker
+// Beans (its place point stands on open ground south of the Hotel
+// Metropole footprint) and The 44 (fictional-legacy in game canon,
+// docs/KIMI-V1-SCOPE.md: no address, never presented as real) —
+// so they stand as storefront cards on verified open ground
+// instead of dressing a stranger's building.
+
+export const BUILDING_ART = new Map([
+  // Carnegie Centre, 401 Main St: the Main St lot the place point
+  // stands in (portico crop) and the OSM-named library polygon.
+  [299338917, 'carnegie-portico'],
+  [295874910, 'carnegie-wide'],
+  // Rickshaw Theatre, 254 E Hastings (OSM spells it 'RIckshaw').
+  [295882770, 'rickshaw'],
+  // Astoria Hotel, 769 E Hastings.
+  [297638010, 'astoria'],
+  // Balmoral Hotel, 159 E Hastings: the unnamed lot the real
+  // building's point stands in.
+  [299585388, 'balmoral'],
+  // Belmont Building (OSM-named).
+  [297417369, 'belmont'],
+  // Save-On-Meats, 43 W Hastings: the unnamed lot its point
+  // stands in.
+  [620738803, 'save-on-meats'],
+]);
+
+export function buildingArtKey(building) {
+  if (!building) return null;
+  return BUILDING_ART.get(Number(building.id)) || null;
+}
+
+// The rect the portrait fills: the footprint bounds extended up
+// by the building's dealt height — the raised-roof silhouette.
+export function buildingArtRect(building) {
+  const b = building.bounds;
+  return {
+    x: b.x,
+    y: b.y - building.heightPx,
+    width: b.width,
+    height: b.height + building.heightPx,
+  };
+}
+
+// Storefront cards for the two named buildings with no footprint
+// of their own. Rects verified clear of every building footprint
+// and every road band in the shipped geometry (WO34 receipt).
+export const STOREFRONT_CARDS = [
+  { key: 'funky-winker-beans', name: 'FUNKY WINKER BEANS', x: 3416, y: 2308, width: 168, height: 120 },
+  { key: 'the-44', name: 'THE 44', x: 1776, y: 2484, width: 168, height: 120 },
+];

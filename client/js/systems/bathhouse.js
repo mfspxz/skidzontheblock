@@ -43,13 +43,18 @@
 // job): data + pure functions, safe to import anywhere.
 
 import BATHHOUSE_DATA from '../../data/bathhouse.json' with { type: 'json' };
+import { DTES_DATA } from '../dtes-places.js';
 import {
   ESCALATION, heatAfter, escalationLevel, goodwillOf, interactionFor,
 } from './teamjerks.js';
 import { presentationOf } from './gender.js';
 
 export const BATHHOUSE_DIALS = Object.freeze({
-  pixelsPerMeter: 32,
+  // The world's one scale, read from DTES_DATA.meta like
+  // jobs.js/density.js; no second constant lives here.
+  // Only the DEFAULT: a host passing its own dials still
+  // overrides it.
+  pixelsPerMeter: DTES_DATA.meta.pixelsPerMeter,
   // A dealt body (protester, doorman) never lands within
   // this many px of a player spawn point (teamjerks.js's
   // own dial, same figure).

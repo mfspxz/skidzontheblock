@@ -38,11 +38,13 @@
 // Run: node tools/bathhouse_test.mjs
 
 const {
+  BATHHOUSE_DIALS,
   VENUE, DOOR_POLICY, SERVICES, PROTEST, STAFF, STAT_KEYS,
   serviceById, staffByRole, isAllGendersWindow, isOpen, doorFor, serviceFor,
   priceFor, applyVisit, protestSize, dealProtest, odysseyRundown, bathhouseAt,
 } = await import('../client/js/systems/bathhouse.js');
 const { crewById } = await import('../client/js/systems/teamjerks.js');
+const { DTES_DATA } = await import('../client/js/dtes-places.js');
 const { generateResident, residentKey } = await import('../client/js/systems/charactergen.js');
 const { Map } = await import('../client/js/map.js');
 
@@ -65,6 +67,11 @@ const unproject = (x, y) => ({
   lon: OLON + x / (LON_SCALE * PPM),
   lat: OLAT - y / (MPD * PPM),
 });
+
+// ------------------------------------------------ the scale pin
+check('the dial default reads the world\'s own scale (DTES_DATA.meta.pixelsPerMeter = 32) — no second scale lives in the dials',
+  BATHHOUSE_DIALS.pixelsPerMeter === DTES_DATA.meta.pixelsPerMeter && BATHHOUSE_DIALS.pixelsPerMeter === 32,
+  `default is ${BATHHOUSE_DIALS.pixelsPerMeter}, DTES_DATA.meta is ${DTES_DATA.meta.pixelsPerMeter}`);
 
 // ------------------------------------------------ A — real ground
 console.log('A — placement on real ground');

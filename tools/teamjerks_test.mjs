@@ -49,6 +49,7 @@ const {
   dealCast, interactionFor, dealResidentInteraction, teamjerksAt, crewById,
 } = await import('../client/js/systems/teamjerks.js');
 const { densityFactorAt } = await import('../client/js/systems/density.js');
+const { DTES_DATA } = await import('../client/js/dtes-places.js');
 const { Map } = await import('../client/js/map.js');
 
 let failures = 0;
@@ -66,6 +67,11 @@ const ground = {
   spawnPoints: Map.spawnPoints,
 };
 const mainEvent = crewById('main-event');
+
+// ------------------------------------------------ the scale pin
+check('the dial default reads the world\'s own scale (DTES_DATA.meta.pixelsPerMeter = 32) — no second scale lives in the dials',
+  TEAMJERKS_DIALS.pixelsPerMeter === DTES_DATA.meta.pixelsPerMeter && TEAMJERKS_DIALS.pixelsPerMeter === 32,
+  `default is ${TEAMJERKS_DIALS.pixelsPerMeter}, DTES_DATA.meta is ${DTES_DATA.meta.pixelsPerMeter}`);
 
 // ------------------------------------------------ A — determinism
 console.log('A — dealing determinism');

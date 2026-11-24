@@ -39,14 +39,17 @@
 // the same shape streetlife feeds the witness system.
 
 import TEAMJERKS_DATA from '../../data/teamjerks.json' with { type: 'json' };
+import { DTES_DATA } from '../dtes-places.js';
 
 export const TEAMJERKS_DIALS = Object.freeze({
   // One interaction slot per crew per this many
   // game-minutes (streetlife's slot discipline).
   slotMinutes: 3,
-  // The v13 life-size frame (density.js reads the same
-  // figure from DTES_DATA.meta).
-  pixelsPerMeter: 32,
+  // The v13 life-size frame — the world's one scale, read
+  // from DTES_DATA.meta like density.js/jobs.js; no second
+  // constant lives here. This is only the DEFAULT: a host
+  // passing its own dials still overrides it.
+  pixelsPerMeter: DTES_DATA.meta.pixelsPerMeter,
   // A dealt body never lands within this many px of a
   // player spawn point.
   spawnClearPx: 64,

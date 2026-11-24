@@ -9,14 +9,19 @@
 // The fetches are not re-run (tests do not hit the network);
 // the generators are preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs
-// (041), build_park_survey_042.mjs (042) and
-// build_park_survey_043.mjs (043).
+// (041), build_park_survey_042.mjs (042),
+// build_park_survey_043.mjs (043) and
+// build_park_survey_044.mjs (044).
 // Orders covered: 041 harbour-green, 042 coal-harbour,
-// 043 cathedral-square. The first two close gap-patch bounds
-// (gap point + dealt washroom as containment anchors); 043 is
-// the first of the thirteen census parks — no gap patch, no
-// washroom — so its per-entry recomputation takes the shape
-// its data supports (see the 043 block below).
+// 043 cathedral-square, 044 devonian-harbour. The first two
+// close gap-patch bounds (gap point + dealt washroom as
+// containment anchors); 043 and 044 are census parks — no gap
+// patch, no washroom — so their per-entry recomputations take
+// the shapes their data supports (see the 043/044 blocks
+// below). 044 additionally carries the flagged register
+// overlap PARKS-GAP predicted: its surveyed bbox intersects
+// stanley-park's register bbox, measured and recorded, so
+// its no-collision check is the overlap recomputation.
 // Run: node tools/park_survey_test.mjs
 import SURVEY from '../client/data/park-survey.json' with { type: 'json' };
 import GAP from '../client/data/parks-gap.json' with { type: 'json' };
@@ -59,15 +64,24 @@ function polygonAreaM2(poly) {
   return Math.round(Math.abs(twice) / 2 / (PPM * PPM));
 }
 
+function rectAreaM2(b) {
+  return Math.round(Math.abs(
+    (projectLon(b.lonE) - projectLon(b.lonW)) *
+    (projectLat(b.latS) - projectLat(b.latN))) / (PPM * PPM));
+}
+
 // ---- the file's own shape ---------------------------------------
 ok(SURVEY.format === 'skidz-park-survey/1', 'format tag is skidz-park-survey/1');
-ok(SURVEY.entries.length === 3, 'exactly three surveyed entries (041 + 042 + 043)');
+ok(SURVEY.entries.length === 4, 'exactly four surveyed entries (041 + 042 + 043 + 044)');
 
 // Per-park facts, each traceable to a named source: the gap
 // patch (address, point), the dealt washroom (id, parkId), the
 // OSM way (id, vertices), the City parks record (parkid, ha).
 // 043 has no gap patch and no washroom — its address source is
-// the City record and its anchor shape is 'city-dest'.
+// the City record and its anchor shape is 'city-dest' (the
+// dest point falls OUTSIDE its polygon). 044's shape is
+// 'city-dest-inside' (the point falls inside) plus the flagged
+// registerOverlap PARKS-GAP predicted for it.
 const FACTS = [
   {
     id: 'harbour-green', name: 'Harbour Green Park',
@@ -92,6 +106,14 @@ const FACTS = [
     washroomId: null, washroomLabel: null,
     osmId: 37056022, wikidata: null, vertices: 15,
     parkid: 12, cityHectare: 0.27, cityM2: 2700,
+  },
+  {
+    id: 'devonian-harbour', name: 'Devonian Harbour Park',
+    address: '1929 W Georgia St, Vancouver, BC', addressSource: 'the City record',
+    anchors: 'city-dest-inside', registerOverlap: 'stanley-park',
+    washroomId: null, washroomLabel: null,
+    osmId: 37056115, wikidata: 'Q22626664', vertices: 79,
+    parkid: 18, cityHectare: 4.42, cityM2: 44200,
   },
 ];
 
@@ -135,6 +157,21 @@ for (const f of FACTS) {
     ok(pointInPolygon(wash.anchor.lon, wash.anchor.lat, poly), `${f.id}: washroom ${f.washroomLabel} anchor inside the surveyed polygon`);
     ok(e.checks.gapPointInsidePolygon === true && e.checks.washroomAnchorInsidePolygon === true,
       `${f.id}: the file's own containment flags agree with the recomputation`);
+  } else if (f.anchors === 'city-dest-inside') {
+    // 044's shape: no gap point, no washroom. The City
+    // record's googlemapdest falls INSIDE the polygon — the
+    // mirror of 043's near-miss — and the file records the
+    // inside as the inside it is. The register overlap this
+    // park carries is recomputed in the collision block
+    // below, not here.
+    const dest = e.provenance.cityRecord.googlemapdest;
+    ok(pointInPolygon(dest.lon, dest.lat, poly), `${f.id}: City dest point IS inside the polygon (recomputed)`);
+    ok(e.checks.cityDestPointInsidePolygon === true,
+      `${f.id}: the file's own flag records the point as inside, agreeing with the recomputation`);
+    ok(!GAP.parks.some((p) => p.id === f.id) && !DEALT.washrooms.some((w) => w.parkId === f.id),
+      `${f.id}: no gap patch and no dealt washroom name this park (the census-only starting evidence)`);
+    ok(typeof e.provenance.census === 'string' && e.provenance.census.includes('PARKS-GAP'),
+      `${f.id}: provenance names the PARKS-GAP census as the starting evidence`);
   } else {
     // 043's shape: no gap point, no washroom. The one
     // independent named point — the City record's
@@ -174,9 +211,41 @@ for (const f of FACTS) {
      projectLon(bb.lonE) <= WORLD_W && projectLat(bb.latS) <= WORLD_H,
     `${f.id}: projected bounds sit fully inside the world frame`);
 
-  // ---- no collision with the existing register --------------------
+  // ---- collision with the existing register -----------------------
   const overlaps = PARKS.filter((p) => bb.lonW < p.lonE && bb.lonE > p.lonW && bb.latS < p.latN && bb.latN > p.latS);
-  ok(overlaps.length === 0, `${f.id}: bounds intersect none of the ${PARKS.length} registered parks`);
+  if (f.registerOverlap) {
+    // 044's flagged reconciliation: PARKS-GAP recorded this
+    // ground as covered by Stanley Park's register bbox, so
+    // the overlap is EXPECTED — exactly one register entry,
+    // stanley-park — and the data file's measured record of
+    // it must recompute exactly. Not a defect, not excluded:
+    // measured, named, shipped.
+    const reg = PARKS.find((p) => p.id === f.registerOverlap);
+    ok(overlaps.length === 1 && overlaps[0] === reg,
+      `${f.id}: bounds intersect exactly one registered park — ${f.registerOverlap}, as PARKS-GAP recorded`);
+    const ro = e.checks.registerOverlap;
+    ok(ro && ro.parkId === f.registerOverlap && ro.overlaps === true,
+      `${f.id}: the file's own registerOverlap record names ${f.registerOverlap}`);
+    const ix = {
+      lonW: Math.max(bb.lonW, reg.lonW), lonE: Math.min(bb.lonE, reg.lonE),
+      latS: Math.max(bb.latS, reg.latS), latN: Math.min(bb.latN, reg.latN),
+    };
+    ok(ro.intersectionBbox.lonW === ix.lonW && ro.intersectionBbox.lonE === ix.lonE &&
+       ro.intersectionBbox.latS === ix.latS && ro.intersectionBbox.latN === ix.latN,
+      `${f.id}: recorded intersection bbox recomputes exactly from the two bboxes`);
+    ok(Math.abs(rectAreaM2(ix) - ro.intersectionAreaM2) <= 1 &&
+       Math.abs(rectAreaM2(bb) - ro.surveyedBboxAreaM2) <= 1,
+      `${f.id}: overlap areas recompute (intersection ${ro.intersectionAreaM2} m2 of surveyed bbox ${ro.surveyedBboxAreaM2} m2)`);
+    const share = Math.round((ro.intersectionAreaM2 / ro.surveyedBboxAreaM2) * 1000) / 1000;
+    ok(Math.abs(share - ro.surveyedBboxShareInside) <= 0.001 && share > 0.5 && share < 1,
+      `${f.id}: the register covers a measured share of the surveyed bbox (share ${share} — partial, not the full containment the audit's prose implies)`);
+    const stripM = Math.round((reg.latS - bb.latS) * 111320 * 10) / 10;
+    ok(stripM > 0 && Math.abs(stripM - ro.southStripBeyondRegisterM) <= 0.1 &&
+       bb.lonW >= reg.lonW && bb.lonE <= reg.lonE,
+      `${f.id}: southern strip beyond the register's latS recomputes (${stripM} m), longitude span fully inside the register span`);
+  } else {
+    ok(overlaps.length === 0, `${f.id}: bounds intersect none of the ${PARKS.length} registered parks`);
+  }
 
   // ---- provenance ---------------------------------------------------
   ok(e.provenance.boundary.osmId === f.osmId &&
@@ -204,16 +273,16 @@ ok(chEntry.provenance.cityRecord.streetnumber === '480' &&
   'coal-harbour: City address (480 Broughton St) carried verbatim beside the gap patch\'s 323 Jervis St — divergence recorded, not smoothed');
 
 // ---- the module surface ---------------------------------------------
-ok(surveyedParks().length === 3 && surveySummary().count === 3 &&
-   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square',
-  'module lists the survey (all three orders, data order)');
+ok(surveyedParks().length === 4 && surveySummary().count === 4 &&
+   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour',
+  'module lists the survey (all four orders, data order)');
 for (const f of FACTS) {
   const e = entriesById.get(f.id);
   ok(surveyedPark(f.id) === e, `surveyedPark('${f.id}') returns the entry by identity`);
   ok(JSON.stringify(registerEntry(f.id)) === JSON.stringify(e.registerEntry), `registerEntry('${f.id}') matches the data file`);
   ok(parkPolygon(f.id) === e.polygon, `parkPolygon('${f.id}') returns the polygon by identity`);
 }
-ok(surveyedPark('devonian-harbour') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
-  'unsurveyed ids read null, never a forked guess (devonian-harbour is order 044, not this file)');
+ok(surveyedPark('nelson-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
+  'unsurveyed ids read null, never a forked guess (nelson-park is order 045, not this file)');
 
 console.log(`\npark_survey_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

@@ -1,6 +1,6 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
-// illustrations), orders 041 + 042 + 043: SURVEYED BOUNDS for
-// the park register's gaps.
+// illustrations), orders 041 + 042 + 043 + 044: SURVEYED
+// BOUNDS for the park register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
 // export PARKS) carries real property-line bounds for its 11
@@ -30,10 +30,25 @@
 //       point at the Dunsmuir St edge, not in the parcel — so
 //       this entry carries NO containment claim; the measured
 //       near-miss is recorded in the data file instead.
+//   044 Devonian Harbour Park — OpenStreetMap way 37056115
+//       (leisure=park, wikidata Q22626664), cross-checked
+//       against the City parks dataset (parkid 18: 1929 W
+//       Georgia St, 4.42 ha). No gap patch and no washroom;
+//       its entry address is the City record's (the way
+//       carries no addr tags). Its City googlemapdest point
+//       falls INSIDE the surveyed polygon — the mirror of
+//       043's near-miss. FLAGGED RECONCILIATION: PARKS-GAP
+//       recorded this ground as covered by Stanley Park's
+//       register bbox, and the surveyed bbox does intersect
+//       stanley-park's — measured in the data file (90.4% of
+//       the surveyed bbox rect; a 27.7 m southern strip falls
+//       south of the register's latS), recorded as the
+//       expected overlap it is, not a defect.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
-// build_park_survey_042.mjs and build_park_survey_043.mjs).
+// build_park_survey_042.mjs, build_park_survey_043.mjs and
+// build_park_survey_044.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -46,7 +61,8 @@
 // figures ship side by side, this lane does not adjudicate):
 // Harbour Green's OSM polygon is 23,545 m² vs the City's
 // 31,000 m² (76%). Coal Harbour's is 9,228 m² vs the City's
-// 9,500 m² (97%) — the sources nearly agree there. Coal
+// 9,500 m² (97%) — the sources nearly agree there. Devonian
+// Harbour's is 43,277 m² vs the City's 44,200 m² (98%). Coal
 // Harbour also carries an ADDRESS divergence: the gap patch
 // gives 323 Jervis St, the City record 480 Broughton Street;
 // the park sits between the two streets and both are carried
@@ -55,9 +71,9 @@
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
-// (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md,
-// "Owed to integration"). Nothing here edits parks.js, and
-// unknown ids read null, never a forked guess.
+// (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md +
+// RFC004-044.md, "Owed to integration"). Nothing here edits
+// parks.js, and unknown ids read null, never a forked guess.
 
 import PARK_SURVEY from '../../data/park-survey.json' with { type: 'json' };
 

@@ -1,6 +1,6 @@
 {
   "format": "skidz-park-survey/1",
-  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square).",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour).",
   "frame": {
     "originLat": 49.32,
     "originLon": -123.17,
@@ -479,6 +479,399 @@
           "retrieved": "2026-11-24"
         },
         "census": "receipts/PARKS-GAP.md name census — the ONLY estate evidence for this park before this order: the census names Cathedral Square among the real in-frame parks and records zero estate sources for it (absence of a source, not of the park). No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's, corroborated by the OSM way's own addr tags (566 Richards Street)."
+      }
+    },
+    {
+      "id": "devonian-harbour",
+      "name": "Devonian Harbour Park",
+      "address": "1929 W Georgia St, Vancouver, BC",
+      "registerEntry": {
+        "id": "devonian-harbour",
+        "name": "Devonian Harbour Park",
+        "lonW": -123.136572,
+        "lonE": -123.1323407,
+        "latS": 49.2927516,
+        "latN": 49.295333,
+        "note": "The harbour-front park at W Georgia & Denman, at the Stanley Park entrance — lawns on the shore where Coal Harbour opens out."
+      },
+      "polygon": [
+        [
+          -123.1358001,
+          49.295333
+        ],
+        [
+          -123.1358062,
+          49.2953203
+        ],
+        [
+          -123.1358182,
+          49.2952696
+        ],
+        [
+          -123.1358222,
+          49.2952235
+        ],
+        [
+          -123.1360721,
+          49.2950211
+        ],
+        [
+          -123.136572,
+          49.294743
+        ],
+        [
+          -123.1365471,
+          49.2946983
+        ],
+        [
+          -123.1365096,
+          49.2946516
+        ],
+        [
+          -123.1364783,
+          49.2946162
+        ],
+        [
+          -123.1364442,
+          49.2945857
+        ],
+        [
+          -123.1364037,
+          49.2945548
+        ],
+        [
+          -123.1356916,
+          49.2940456
+        ],
+        [
+          -123.135357,
+          49.2938153
+        ],
+        [
+          -123.133745,
+          49.2927695
+        ],
+        [
+          -123.1337233,
+          49.292759
+        ],
+        [
+          -123.1337017,
+          49.2927527
+        ],
+        [
+          -123.1336795,
+          49.2927516
+        ],
+        [
+          -123.1336547,
+          49.2927549
+        ],
+        [
+          -123.1336324,
+          49.2927605
+        ],
+        [
+          -123.1336107,
+          49.2927728
+        ],
+        [
+          -123.1330568,
+          49.2931408
+        ],
+        [
+          -123.1327175,
+          49.2933628
+        ],
+        [
+          -123.1325257,
+          49.2935239
+        ],
+        [
+          -123.1323407,
+          49.2936183
+        ],
+        [
+          -123.1325123,
+          49.2937235
+        ],
+        [
+          -123.132588,
+          49.2938043
+        ],
+        [
+          -123.1326303,
+          49.293858
+        ],
+        [
+          -123.1327222,
+          49.2939511
+        ],
+        [
+          -123.1328208,
+          49.2940102
+        ],
+        [
+          -123.1330505,
+          49.2941143
+        ],
+        [
+          -123.133435,
+          49.2942883
+        ],
+        [
+          -123.1335431,
+          49.2943513
+        ],
+        [
+          -123.1335891,
+          49.2943707
+        ],
+        [
+          -123.1336365,
+          49.2944016
+        ],
+        [
+          -123.1336976,
+          49.2944361
+        ],
+        [
+          -123.1337238,
+          49.2945243
+        ],
+        [
+          -123.1337521,
+          49.2945643
+        ],
+        [
+          -123.1337486,
+          49.2945673
+        ],
+        [
+          -123.1336494,
+          49.294667
+        ],
+        [
+          -123.1336394,
+          49.2946785
+        ],
+        [
+          -123.1336359,
+          49.2946925
+        ],
+        [
+          -123.1336344,
+          49.2947131
+        ],
+        [
+          -123.1336371,
+          49.2947321
+        ],
+        [
+          -123.1336475,
+          49.2947614
+        ],
+        [
+          -123.133664,
+          49.2947945
+        ],
+        [
+          -123.1336942,
+          49.294834
+        ],
+        [
+          -123.1337534,
+          49.2949195
+        ],
+        [
+          -123.1337957,
+          49.29496
+        ],
+        [
+          -123.1338396,
+          49.2949946
+        ],
+        [
+          -123.1338815,
+          49.2950211
+        ],
+        [
+          -123.1339616,
+          49.2950681
+        ],
+        [
+          -123.1340776,
+          49.2951251
+        ],
+        [
+          -123.1341822,
+          49.2951717
+        ],
+        [
+          -123.1343435,
+          49.2952419
+        ],
+        [
+          -123.1344424,
+          49.2952865
+        ],
+        [
+          -123.1344943,
+          49.2953043
+        ],
+        [
+          -123.1345377,
+          49.295313
+        ],
+        [
+          -123.1345712,
+          49.2953165
+        ],
+        [
+          -123.1346007,
+          49.2953173
+        ],
+        [
+          -123.1346381,
+          49.2953155
+        ],
+        [
+          -123.1346755,
+          49.2953117
+        ],
+        [
+          -123.1347115,
+          49.2953059
+        ],
+        [
+          -123.1347455,
+          49.2952987
+        ],
+        [
+          -123.1348058,
+          49.2952805
+        ],
+        [
+          -123.1348525,
+          49.2952643
+        ],
+        [
+          -123.1348997,
+          49.2952424
+        ],
+        [
+          -123.1349527,
+          49.2952125
+        ],
+        [
+          -123.135062,
+          49.2951562
+        ],
+        [
+          -123.1351272,
+          49.2951295
+        ],
+        [
+          -123.1351765,
+          49.2951214
+        ],
+        [
+          -123.1352298,
+          49.295118
+        ],
+        [
+          -123.1353697,
+          49.2951257
+        ],
+        [
+          -123.1355566,
+          49.2951769
+        ],
+        [
+          -123.135619,
+          49.2952062
+        ],
+        [
+          -123.1356633,
+          49.295242
+        ],
+        [
+          -123.135704,
+          49.2952822
+        ],
+        [
+          -123.135726,
+          49.295306
+        ],
+        [
+          -123.1357531,
+          49.2953212
+        ],
+        [
+          -123.1358001,
+          49.295333
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 43277,
+        "cityHectare": 4.42,
+        "cityM2": 44200
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "registerOverlap": {
+          "parkId": "stanley-park",
+          "overlaps": true,
+          "intersectionBbox": {
+            "lonW": -123.136572,
+            "lonE": -123.1323407,
+            "latS": 49.293,
+            "latN": 49.295333
+          },
+          "intersectionAreaM2": 79739,
+          "surveyedBboxAreaM2": 88229,
+          "surveyedBboxShareInside": 0.904,
+          "southStripBeyondRegisterM": 27.7,
+          "note": "EXPECTED overlap, on record since receipts/PARKS-GAP.md (\"Examined and excluded\"): the register's Stanley Park bounds cover the shore strip where this park sits, so this surveyed bbox intersects stanley-park's register bbox — measured here, not treated as a defect and not silently excluded. The surveyed bbox's whole longitude span lies inside the register span; 27.7 m of its southern edge falls SOUTH of the register's latS, so the register covers 90% of the surveyed bbox rect, not all of it. How the two entries coexist on merge is integration's decision; this survey records the geometry."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37056115,
+          "tags": {
+            "leisure": "park",
+            "name": "Devonian Harbour Park",
+            "wikidata": "Q22626664"
+          },
+          "vertices": 79,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T13:04:06Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 18,
+          "name": "Devonian Harbour Park",
+          "official": 1,
+          "hectare": 4.42,
+          "streetnumber": "1929",
+          "streetname": "W Georgia Street",
+          "ewstreet": "W Georgia Street",
+          "nsstreet": "Denman Street",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.134654,
+            "lat": 49.294353
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, recomputed in the test) — recorded as the inside it is; the mirror of 043, whose dest point fell 3.3 m outside.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — two records are this park's starting evidence: the name census (Devonian Harbour among the real in-frame parks with zero estate sources — absence of a source, not of the park) and the \"Examined and excluded\" note, which recorded its ground as covered by the register's Stanley Park bounds (lonE −123.11944, latS 49.29300) and so already painted as Stanley Park. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's (the OSM way carries no addr tags, so no second source corroborates it). The overlap the audit predicted is measured in checks.registerOverlap."
       }
     }
   ]

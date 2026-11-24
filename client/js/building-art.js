@@ -198,6 +198,19 @@ export const BUILDING_ART = new Map([
   // 162 m from the anchor and the slice's seventeenth
   // unbuilt entry. Receipts/RFC004-ART-037.md.
   [136259209, 'vancouver-criminal-court'],
+  // Hotel Empress, 235 E Hastings St: the 1912-13
+  // eight-storey Edwardian hotel F. N. Bender built for
+  // L. L. Mills — the tallest building on the north side
+  // of the block on a roughly ten-metre frontage, the
+  // purported "world's narrowest tallest hotel":
+  // imported pressed brick with alternating smooth and
+  // rusticated stone bands, paired sash windows, a very
+  // wide overhanging metal cornice, and the painted
+  // HOTEL EMPRESS sign down the west corner of the
+  // facade; an SRO today, beside the Phoenix Hotel.
+  // 164 m from the anchor and the slice's eighteenth
+  // unbuilt entry. Receipts/RFC004-ART-038.md.
+  [297417367, 'hotel-empress'],
 ]);
 
 export function buildingArtKey(building) {

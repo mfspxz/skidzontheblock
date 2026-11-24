@@ -1,6 +1,6 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
 // illustrations), orders 041 + 042 + 043 + 044 + 045 + 046 +
-// 047 + 048: SURVEYED BOUNDS for the park register's gaps.
+// 047 + 048 + 049: SURVEYED BOUNDS for the park register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
 // export PARKS) carries real property-line bounds for its 11
@@ -123,13 +123,37 @@
 //       falls inside and the nearest approach is 79.7 m,
 //       the parcel standing across Beach Ave from the
 //       water.
+//   049 Morton Park — OpenStreetMap ways 362291266
+//       (leisure=park, name:en/name:ko) and 363907229
+//       (leisure=park), cross-checked against the City
+//       parks dataset (parkid 202: 1800 Morton Ave,
+//       0.22 ha). Seventh of the thirteen census parks;
+//       no gap patch and no washroom; its entry address
+//       is the City record's alone (NEITHER way carries
+//       addr tags). The survey's first TWO-PARCEL
+//       boundary: OSM maps the park as two disjoint
+//       leisure=park ways bearing its name — the
+//       primary parcel (29 vertices, 2,754 m², the City
+//       googlemapdest standing inside it) and a second
+//       parcel south of it (19 vertices, 422 m²),
+//       14.3 m apart at nearest approach. The entry's
+//       polygon is the primary parcel; the second ships
+//       in additionalParcels; the register bounds are
+//       the parcels' union bbox. Its area sources AGREE
+//       on the COMBINED figure (3,176 m² vs 2,200 m²,
+//       ratio 1.44). Its washrooms flag is "N" and
+//       every source agrees the dealt layer is empty,
+//       as 048's did. And its shore relation is 048's
+//       clearance over both parcels: no coastline point
+//       inside either, nearest approach 71 m.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
 // build_park_survey_042.mjs, build_park_survey_043.mjs,
 // build_park_survey_044.mjs, build_park_survey_045.mjs,
-// build_park_survey_046.mjs, build_park_survey_047.mjs and
-// build_park_survey_048.mjs).
+// build_park_survey_046.mjs, build_park_survey_047.mjs,
+// build_park_survey_048.mjs and
+// build_park_survey_049.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -169,13 +193,23 @@
 // "N" agrees with its empty dealt layer on every source;
 // and its shore relation is the clearance, not the touch:
 // no coastline point inside, nearest approach 79.7 m
-// (checks.shoreRelation).
+// (checks.shoreRelation). Morton Park's areas agree on
+// the combined figure of its two parcels (3,176 m² vs
+// 2,200 m², ratio 1.44 — neither parcel alone is the
+// park's area); its washrooms flag "N" agrees with its
+// empty dealt layer on every source; its shore relation
+// is the clearance over both parcels (no coastline point
+// inside either, nearest approach 71 m); and its
+// two-parcel structure is on record with both parcels'
+// figures, their disjointness and their 14.3 m gap
+// (checks.twoParcels).
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
 // (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md +
 // RFC004-044.md + RFC004-045.md + RFC004-046.md +
-// RFC004-047.md + RFC004-048.md, "Owed to integration").
+// RFC004-047.md + RFC004-048.md + RFC004-049.md,
+// "Owed to integration").
 // Nothing here edits
 // parks.js, and unknown ids read null, never a forked guess.
 
@@ -201,7 +235,9 @@ export function registerEntry(id) {
 }
 
 /// The surveyed boundary polygon ([lon, lat] pairs, closed —
-/// first pair repeats last), or null.
+/// first pair repeats last), or null. For morton-park (049)
+/// this is the PRIMARY parcel; its second parcel ships in
+/// the entry's additionalParcels[0].polygon.
 export function parkPolygon(id) {
   return BY_ID.get(id)?.polygon ?? null;
 }

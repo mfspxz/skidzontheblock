@@ -1,6 +1,6 @@
 {
   "format": "skidz-park-survey/1",
-  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square), receipts/RFC004-047.md (sunset-beach), receipts/RFC004-048.md (alexandra-park).",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square), receipts/RFC004-047.md (sunset-beach), receipts/RFC004-048.md (alexandra-park), receipts/RFC004-049.md (morton-park).",
   "frame": {
     "originLat": 49.32,
     "originLon": -123.17,
@@ -1832,6 +1832,310 @@
           "retrieved": "2026-11-24"
         },
         "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Alexandra Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. 047's second probe sighted a leisure=park way named \"Alexandra Park\" in its Sunset Beach bbox sweep (way 117240645, 25 points); this order re-probed from the census name as every order here has (probe alexandra-park-probe.json) and the name query returned exactly that way — the sighting confirmed as the park itself, not taken on the earlier lane's say-so. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's, corroborated by the OSM way's own addr tags (1755 Beach Avenue), as with 043/046."
+      }
+    },
+    {
+      "id": "morton-park",
+      "name": "Morton Park",
+      "address": "1800 Morton Ave, Vancouver, BC",
+      "registerEntry": {
+        "id": "morton-park",
+        "name": "Morton Park",
+        "lonW": -123.1423831,
+        "lonE": -123.1414808,
+        "latS": 49.287106,
+        "latN": 49.2881199,
+        "note": "The English Bay park at Davie and Denman — the A-maze-ing Laughter laughing-men statues on the lawn, in two parcels either side of Morton Ave."
+      },
+      "polygon": [
+        [
+          -123.1414881,
+          49.2875717
+        ],
+        [
+          -123.141482,
+          49.2875802
+        ],
+        [
+          -123.1414808,
+          49.2875895
+        ],
+        [
+          -123.1414849,
+          49.2875987
+        ],
+        [
+          -123.1414959,
+          49.287609
+        ],
+        [
+          -123.1422624,
+          49.2881054
+        ],
+        [
+          -123.1422879,
+          49.2881172
+        ],
+        [
+          -123.142313,
+          49.2881199
+        ],
+        [
+          -123.142338,
+          49.2881178
+        ],
+        [
+          -123.142352,
+          49.2881131
+        ],
+        [
+          -123.1423632,
+          49.2881084
+        ],
+        [
+          -123.142378,
+          49.2880955
+        ],
+        [
+          -123.1423831,
+          49.288085
+        ],
+        [
+          -123.1423495,
+          49.2876974
+        ],
+        [
+          -123.1423433,
+          49.2876827
+        ],
+        [
+          -123.1423333,
+          49.2876722
+        ],
+        [
+          -123.1423188,
+          49.2876623
+        ],
+        [
+          -123.1422087,
+          49.2875931
+        ],
+        [
+          -123.1420188,
+          49.2874692
+        ],
+        [
+          -123.1419746,
+          49.2874406
+        ],
+        [
+          -123.1419388,
+          49.2874194
+        ],
+        [
+          -123.1418512,
+          49.2873672
+        ],
+        [
+          -123.1418396,
+          49.2873623
+        ],
+        [
+          -123.1418267,
+          49.2873597
+        ],
+        [
+          -123.1418112,
+          49.2873607
+        ],
+        [
+          -123.1417953,
+          49.287369
+        ],
+        [
+          -123.1416955,
+          49.2874354
+        ],
+        [
+          -123.1416003,
+          49.2874957
+        ],
+        [
+          -123.1414881,
+          49.2875717
+        ]
+      ],
+      "additionalParcels": [
+        {
+          "osmId": 363907229,
+          "polygon": [
+            [
+              -123.1421281,
+              49.2871642
+            ],
+            [
+              -123.1420873,
+              49.2871915
+            ],
+            [
+              -123.1420066,
+              49.2872463
+            ],
+            [
+              -123.1419969,
+              49.2872571
+            ],
+            [
+              -123.1420003,
+              49.2872709
+            ],
+            [
+              -123.1420782,
+              49.2873205
+            ],
+            [
+              -123.1421513,
+              49.2873701
+            ],
+            [
+              -123.1422479,
+              49.2874363
+            ],
+            [
+              -123.1422608,
+              49.2874361
+            ],
+            [
+              -123.1422772,
+              49.2874327
+            ],
+            [
+              -123.1422784,
+              49.2874226
+            ],
+            [
+              -123.1422764,
+              49.2873302
+            ],
+            [
+              -123.142265,
+              49.2872156
+            ],
+            [
+              -123.1422546,
+              49.2871157
+            ],
+            [
+              -123.1422466,
+              49.2871106
+            ],
+            [
+              -123.1422374,
+              49.2871071
+            ],
+            [
+              -123.1422261,
+              49.287106
+            ],
+            [
+              -123.1422178,
+              49.2871084
+            ],
+            [
+              -123.1421281,
+              49.2871642
+            ]
+          ]
+        }
+      ],
+      "area": {
+        "osmPolygonM2": 3176,
+        "cityHectare": 0.22,
+        "cityM2": 2200
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "twoParcels": {
+          "parcels": [
+            {
+              "osmId": 362291266,
+              "vertices": 29,
+              "areaM2": 2754,
+              "role": "primary — the larger parcel; the City dest point stands inside it"
+            },
+            {
+              "osmId": 363907229,
+              "vertices": 19,
+              "areaM2": 422,
+              "role": "second parcel, south of the primary"
+            }
+          ],
+          "disjoint": true,
+          "minBoundaryGapM": 14.3,
+          "combinedAreaM2": 3176,
+          "registerBoundsAreUnionBbox": true,
+          "note": "MEASURED, on record: OpenStreetMap maps Morton Park as TWO disjoint leisure=park ways bearing the park's name — way 362291266 (29 vertices, 2754 m2) and way 363907229 (19 vertices, 422 m2) — no vertex of either inside the other, 14.3 m apart at nearest approach; the City of Vancouver parks dataset holds ONE record for the name (parkid 202). The entry's polygon is the primary parcel verbatim; the second parcel ships verbatim in additionalParcels (parkPolygon('morton-park') returns the primary parcel — the second is additionalParcels[0].polygon). The register entry's bounds are the UNION bbox of the two parcels: the register is bbox-shaped and the union bbox is the surveyed boundary's own bbox, derived from the boundary geometry, never padded — the 14.3 m of ground between the parcels (the Morton Ave corridor the City record names as the park's ewstreet) falls inside the register rect, as the concavities of any single-ring park fall inside its bbox. The combined mapped area (3176 m2) is the figure cross-checked against the City's hectare in the area block; neither parcel alone is the park's area (primary alone 2754 m2, second alone 422 m2). Whether the merged register should hold one entry spanning both parcels or two is integration's call; this survey ships both geometries and the measured relation."
+        },
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 0,
+          "coastlineWayIdsInside": [],
+          "minBoundaryDistanceM": 71,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), NEITHER parcel's boundary touches the coastline — NO coastline point falls inside either parcel and the boundaries' nearest approach to the coastline is 71 m (the primary parcel's; the second parcel stands further clear): the park stands across Beach Avenue from the English Bay water. 047's boundary TOUCHED the shore (0 m) and held 31 coastline points inside; 048's stood 79.7 m clear; this park does neither touch nor hold, and the record carries the clearance as measured rather than leaving the shore question unasked for an English Bay park. No ground-at-the-waterline decision is owed on this entry; the survey ships the boundaries as OSM maps them and the relation as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 362291266,
+          "tags": {
+            "leisure": "park",
+            "name": "Morton Park",
+            "name:en": "Morton Park",
+            "name:ko": "모튼 파크"
+          },
+          "vertices": 29,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T14:59:02Z",
+          "note": "The PRIMARY parcel. Morton Park's OSM boundary is two ways; the second is provenance.secondParcel. Both are carried verbatim; neither was merged into a ring the sources do not draw."
+        },
+        "secondParcel": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 363907229,
+          "tags": {
+            "leisure": "park",
+            "name": "Morton Park"
+          },
+          "vertices": 19,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T14:59:02Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 202,
+          "name": "Morton Park",
+          "official": 1,
+          "hectare": 0.22,
+          "streetnumber": "1800",
+          "streetname": "Morton Avenue",
+          "ewstreet": "Morton Avenue",
+          "nsstreet": "Denman Street",
+          "neighbourhoodname": "West End",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.141955,
+            "lat": 49.28768
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed primary parcel (ray-cast, 17.9 m from its nearest boundary point, recomputed in the test) and NOT inside the second parcel — recorded as the inside it is, with the parcel named, as with 044/045/046/048; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Morton Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes morton-park-probe.json, morton-park-probe-b.json, morton-park-probe2.json) and the name query returned TWO leisure=park ways bearing the name — the first two-parcel boundary in this subproject; both are carried, and the measured relation between them is checks.twoParcels. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (1800 Morton Avenue) — NEITHER way carries addr tags, so unlike 043/046/048 there is no second source to corroborate it, as with 044/045/047."
       }
     }
   ]

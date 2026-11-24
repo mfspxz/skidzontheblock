@@ -14,12 +14,13 @@
 // build_park_survey_044.mjs (044),
 // build_park_survey_045.mjs (045),
 // build_park_survey_046.mjs (046),
-// build_park_survey_047.mjs (047) and
-// build_park_survey_048.mjs (048).
+// build_park_survey_047.mjs (047),
+// build_park_survey_048.mjs (048) and
+// build_park_survey_049.mjs (049).
 // Orders covered: 041 harbour-green, 042 coal-harbour,
 // 043 cathedral-square, 044 devonian-harbour, 045 nelson-park,
 // 046 barclay-heritage-square, 047 sunset-beach,
-// 048 alexandra-park.
+// 048 alexandra-park, 049 morton-park.
 // The first two close gap-patch bounds (gap point + dealt
 // washroom as containment anchors); 043, 044, 045 and 046 are
 // census parks — no gap patch, no washroom — so their
@@ -59,7 +60,22 @@
 // shoreRelation is a CLEARANCE, not a touch: no
 // coastline point falls inside and the boundary's
 // nearest approach to the true coastline recomputes to
-// 79.7 m here.
+// 79.7 m here. 049 shares 044/045/046/048's dest-inside
+// shape (the point stands in the PRIMARY parcel, named
+// in its record) and 048's shoreClearance (no coastline
+// point inside, nearest approach 71 m — computed over
+// BOTH parcels' boundaries); its areas AGREE on the
+// COMBINED figure (3,176 m² vs 2,200 m², ratio 1.44,
+// inside the band); its washrooms flag "N" agrees with
+// its empty dealt layer on every source, as 048's did;
+// and it carries the survey's first TWO-PARCEL boundary:
+// OSM maps the park as two disjoint leisure=park ways
+// bearing its name (362291266 + 363907229, 14.3 m
+// apart), the second parcel shipping verbatim in
+// additionalParcels and the register bounds taken as
+// the parcels' union bbox — its twoParcels block
+// recomputes both parcels, their disjointness, the gap
+// and the combined area from the shipped polygons.
 // Run: node tools/park_survey_test.mjs
 import SURVEY from '../client/data/park-survey.json' with { type: 'json' };
 import GAP from '../client/data/parks-gap.json' with { type: 'json' };
@@ -127,7 +143,7 @@ function segSegDistM(a, b, c, d) {
 
 // ---- the file's own shape ---------------------------------------
 ok(SURVEY.format === 'skidz-park-survey/1', 'format tag is skidz-park-survey/1');
-ok(SURVEY.entries.length === 8, 'exactly eight surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048)');
+ok(SURVEY.entries.length === 9, 'exactly nine surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048 + 049)');
 
 // Per-park facts, each traceable to a named source: the gap
 // patch (address, point), the dealt washroom (id, parkId), the
@@ -156,7 +172,15 @@ ok(SURVEY.entries.length === 8, 'exactly eight surveyed entries (041 + 042 + 043
 // NO coastline point falls inside and the boundary's
 // nearest approach to the true coastline is 79.7 m —
 // the clearance recomputed, the opposite sign of 047's
-// touch.
+// touch. 049 shares the 'city-dest-inside' shape and
+// shoreClearance (71 m, over both parcels) and adds
+// twoParcels: OSM maps the park as TWO disjoint
+// leisure=park ways bearing its name — the entry's
+// polygon is the primary parcel (362291266, the dest
+// point's parcel), the second (363907229) ships in
+// additionalParcels, the register bounds are the union
+// bbox, and the area figure is the parcels' combined
+// area (3,176 m², ratio 1.44 — agreement).
 const FACTS = [
   {
     id: 'harbour-green', name: 'Harbour Green Park',
@@ -228,6 +252,16 @@ const FACTS = [
     osmId: 117240645, wikidata: null, vertices: 25,
     parkid: 199, cityHectare: 0.55, cityM2: 5500,
   },
+  {
+    id: 'morton-park', name: 'Morton Park',
+    address: '1800 Morton Ave, Vancouver, BC', addressSource: 'the City record',
+    anchors: 'city-dest-inside',
+    twoParcels: { secondOsmId: 363907229, secondVertices: 19, primaryAreaM2: 2754, secondAreaM2: 422, gapM: 14.3 },
+    shoreClearance: { pointsInside: 0, minDistanceM: 71 },
+    washroomId: null, washroomLabel: null,
+    osmId: 362291266, wikidata: null, vertices: 29,
+    parkid: 202, cityHectare: 0.22, cityM2: 2200,
+  },
 ];
 
 const registerKeys = Object.keys(PARKS[0]).sort().join(',');
@@ -251,10 +285,23 @@ for (const f of FACTS) {
 
   // ---- bounds are the polygon's own bbox -------------------------
   const lons = poly.map((p) => p[0]), lats = poly.map((p) => p[1]);
-  const bb = { lonW: Math.min(...lons), lonE: Math.max(...lons), latS: Math.min(...lats), latN: Math.max(...lats) };
+  let bb = { lonW: Math.min(...lons), lonE: Math.max(...lons), latS: Math.min(...lats), latN: Math.max(...lats) };
+  if (f.twoParcels) {
+    // 049's register bounds are the UNION bbox of its two
+    // surveyed parcels — the parcels' own bbox, derived
+    // from the boundary geometry, never padded.
+    const p2 = e.additionalParcels[0].polygon;
+    const l2 = p2.map((p) => p[0]), t2 = p2.map((p) => p[1]);
+    bb = {
+      lonW: Math.min(bb.lonW, ...l2), lonE: Math.max(bb.lonE, ...l2),
+      latS: Math.min(bb.latS, ...t2), latN: Math.max(bb.latN, ...t2),
+    };
+  }
   const re = e.registerEntry;
   ok(re.lonW === bb.lonW && re.lonE === bb.lonE && re.latS === bb.latS && re.latN === bb.latN,
-    `${f.id}: registerEntry bounds are exactly the polygon bbox (recomputed)`);
+    f.twoParcels
+      ? `${f.id}: registerEntry bounds are exactly the UNION bbox of the two surveyed parcels (recomputed)`
+      : `${f.id}: registerEntry bounds are exactly the polygon bbox (recomputed)`);
   ok(re.lonW < re.lonE && re.latS < re.latN, `${f.id}: bounds are well-ordered`);
   ok(Object.keys(re).sort().join(',') === registerKeys,
     `${f.id}: registerEntry carries exactly the PARKS field shape (${registerKeys})`);
@@ -452,10 +499,70 @@ for (const f of FACTS) {
     ok(sites.length === 0 && e.provenance.cityRecord.washrooms === 'N',
       `${f.id}: no City washroom site names this park in city-records.json and the City flag is "N" — the empty dealt layer agrees on every source`);
   }
+  if (f.twoParcels) {
+    // 049's structural first: the park's OSM boundary is
+    // TWO disjoint leisure=park ways bearing its name.
+    // The second parcel ships verbatim in
+    // additionalParcels; both parcels' figures, their
+    // disjointness, the gap between them and the dest
+    // point's parcel all recompute here from the shipped
+    // polygons — nothing is taken on the file's word.
+    const tp = e.checks.twoParcels;
+    ok(Array.isArray(e.additionalParcels) && e.additionalParcels.length === 1,
+      `${f.id}: exactly one additional parcel ships beside the primary polygon`);
+    const second = e.additionalParcels[0];
+    const p2 = second.polygon;
+    ok(second.osmId === f.twoParcels.secondOsmId && e.provenance.secondParcel.osmId === f.twoParcels.secondOsmId &&
+       e.provenance.secondParcel.vertices === p2.length,
+      `${f.id}: the additional parcel is OSM way ${f.twoParcels.secondOsmId}, in the data and in the provenance`);
+    ok(p2.length === f.twoParcels.secondVertices && p2[0][0] === p2[p2.length - 1][0] && p2[0][1] === p2[p2.length - 1][1],
+      `${f.id}: second parcel polygon is closed and carries its surveyed boundary (${p2.length} vertices)`);
+    ok(p2.every(([lon, lat]) => Number.isFinite(lon) && Number.isFinite(lat) &&
+      lon >= OLON && lon <= -123.075 && lat >= 49.269 && lat <= OLAT),
+      `${f.id}: every second-parcel vertex is finite and in frame`);
+    const area1 = polygonAreaM2(poly);
+    const area2 = polygonAreaM2(p2);
+    ok(Math.abs(area1 - f.twoParcels.primaryAreaM2) <= 1 && Math.abs(area2 - f.twoParcels.secondAreaM2) <= 1,
+      `${f.id}: both parcels' areas recompute (primary ${area1} m2, second ${area2} m2)`);
+    ok(tp && tp.disjoint === true && tp.registerBoundsAreUnionBbox === true &&
+       tp.parcels[0].osmId === f.osmId && tp.parcels[1].osmId === f.twoParcels.secondOsmId &&
+       Math.abs(tp.parcels[0].areaM2 - area1) <= 1 && Math.abs(tp.parcels[1].areaM2 - area2) <= 1 &&
+       tp.combinedAreaM2 === e.area.osmPolygonM2 && Math.abs(tp.combinedAreaM2 - (area1 + area2)) <= 1,
+      `${f.id}: the file's own twoParcels record carries the recomputed parcel figures and the combined area`);
+    ok(!p2.some((p) => pointInPolygon(p[0], p[1], poly)) && !poly.some((p) => pointInPolygon(p[0], p[1], p2)),
+      `${f.id}: the two parcels are DISJOINT — no vertex of either falls inside the other (recomputed)`);
+    let gapM = Infinity;
+    for (let i = 0; i < poly.length - 1; i++) {
+      for (let j = 0; j < p2.length - 1; j++) {
+        gapM = Math.min(gapM, segSegDistM(poly[i], poly[i + 1], p2[j], p2[j + 1]));
+      }
+    }
+    ok(Math.abs(gapM - tp.minBoundaryGapM) <= 0.5 && Math.abs(gapM - f.twoParcels.gapM) <= 0.5,
+      `${f.id}: the parcels' nearest approach recomputes (${Math.round(gapM * 10) / 10} m — the gap on record)`);
+    const dest = e.provenance.cityRecord.googlemapdest;
+    ok(!pointInPolygon(dest.lon, dest.lat, p2),
+      `${f.id}: the City dest point does NOT fall in the second parcel — it stands in the primary, as recorded`);
+    let inside2 = 0;
+    for (const pl of SHORE.polylines) {
+      for (const p of pl.points) {
+        if (pointInPolygon(p[0], p[1], p2)) inside2 += 1;
+      }
+    }
+    ok(inside2 === 0,
+      `${f.id}: no coastline point falls inside the second parcel either (recomputed — the recorded clearance is over both boundaries)`);
+  }
 
   // ---- area cross-check (City hectare vs polygon) -----------------
   const areaM2 = polygonAreaM2(poly);
-  ok(Math.abs(areaM2 - e.area.osmPolygonM2) <= 1, `${f.id}: polygon area recomputes (${areaM2} m2)`);
+  if (f.twoParcels) {
+    // 049's area figure is the two parcels' COMBINED
+    // area — neither parcel alone is the park's area.
+    const combined = areaM2 + polygonAreaM2(e.additionalParcels[0].polygon);
+    ok(Math.abs(combined - e.area.osmPolygonM2) <= 1,
+      `${f.id}: combined polygon area recomputes over both parcels (${combined} m2)`);
+  } else {
+    ok(Math.abs(areaM2 - e.area.osmPolygonM2) <= 1, `${f.id}: polygon area recomputes (${areaM2} m2)`);
+  }
   ok(e.area.cityHectare === f.cityHectare && e.area.cityM2 === f.cityM2,
     `${f.id}: City area carried verbatim (${f.cityHectare} ha)`);
   const ratio = e.area.osmPolygonM2 / e.area.cityM2;
@@ -542,16 +649,16 @@ ok(chEntry.provenance.cityRecord.streetnumber === '480' &&
   'coal-harbour: City address (480 Broughton St) carried verbatim beside the gap patch\'s 323 Jervis St — divergence recorded, not smoothed');
 
 // ---- the module surface ---------------------------------------------
-ok(surveyedParks().length === 8 && surveySummary().count === 8 &&
-   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park',
-  'module lists the survey (all eight orders, data order)');
+ok(surveyedParks().length === 9 && surveySummary().count === 9 &&
+   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park,morton-park',
+  'module lists the survey (all nine orders, data order)');
 for (const f of FACTS) {
   const e = entriesById.get(f.id);
   ok(surveyedPark(f.id) === e, `surveyedPark('${f.id}') returns the entry by identity`);
   ok(JSON.stringify(registerEntry(f.id)) === JSON.stringify(e.registerEntry), `registerEntry('${f.id}') matches the data file`);
   ok(parkPolygon(f.id) === e.polygon, `parkPolygon('${f.id}') returns the polygon by identity`);
 }
-ok(surveyedPark('morton-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
-  'unsurveyed ids read null, never a forked guess (morton-park is order 049, not this file)');
+ok(surveyedPark('david-lam-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
+  'unsurveyed ids read null, never a forked guess (david-lam-park is order 050, not this file)');
 
 console.log(`\npark_survey_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

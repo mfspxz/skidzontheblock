@@ -12,11 +12,12 @@
 // (041), build_park_survey_042.mjs (042),
 // build_park_survey_043.mjs (043),
 // build_park_survey_044.mjs (044),
-// build_park_survey_045.mjs (045) and
-// build_park_survey_046.mjs (046).
+// build_park_survey_045.mjs (045),
+// build_park_survey_046.mjs (046) and
+// build_park_survey_047.mjs (047).
 // Orders covered: 041 harbour-green, 042 coal-harbour,
 // 043 cathedral-square, 044 devonian-harbour, 045 nelson-park,
-// 046 barclay-heritage-square.
+// 046 barclay-heritage-square, 047 sunset-beach.
 // The first two close gap-patch bounds (gap point + dealt
 // washroom as containment anchors); 043, 044, 045 and 046 are
 // census parks — no gap patch, no washroom — so their
@@ -35,11 +36,24 @@
 // carried: its City washrooms flag is "Y" beside a dealt
 // washroom layer that names the park zero times — its check
 // proves both halves of that disagreement are the measured
-// ones.
+// ones. 047's areas AGREE (ratio 1.09, inside the band);
+// its dest point misses the parcel entirely — outside the
+// bbox on two axes, 270.6 m from the nearest boundary
+// point — taking its own 'city-dest-outside' anchor shape;
+// its washroom flag repeats 046's disagreement with a
+// third half (the City's own washroom site from
+// client/data/city-records.json stands inside the polygon,
+// match: null); and it carries the survey's first
+// shoreRelation — the boundary touches the true coastline
+// in client/data/coal-harbour-shore.json and 31 coastline
+// points fall inside the polygon, recomputed from that
+// file here.
 // Run: node tools/park_survey_test.mjs
 import SURVEY from '../client/data/park-survey.json' with { type: 'json' };
 import GAP from '../client/data/parks-gap.json' with { type: 'json' };
 import DEALT from '../client/data/washrooms.json' with { type: 'json' };
+import CITYREC from '../client/data/city-records.json' with { type: 'json' };
+import SHORE from '../client/data/coal-harbour-shore.json' with { type: 'json' };
 import { PARKS } from '../client/js/parks.js';
 import { DTES_DATA } from '../client/js/dtes-places.js';
 import {
@@ -84,9 +98,24 @@ function rectAreaM2(b) {
     (projectLat(b.latS) - projectLat(b.latN))) / (PPM * PPM));
 }
 
+function pointSegDistM(lon, lat, a, b) {
+  const X = projectLon(lon), Y = projectLat(lat);
+  const ax = projectLon(a[0]), ay = projectLat(a[1]);
+  const bx = projectLon(b[0]), by = projectLat(b[1]);
+  const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+  const t = L === 0 ? 0 : Math.max(0, Math.min(1, ((X - ax) * dx + (Y - ay) * dy) / L));
+  return Math.hypot(X - (ax + t * dx), Y - (ay + t * dy)) / PPM;
+}
+
+function segSegDistM(a, b, c, d) {
+  return Math.min(
+    pointSegDistM(a[0], a[1], c, d), pointSegDistM(b[0], b[1], c, d),
+    pointSegDistM(c[0], c[1], a, b), pointSegDistM(d[0], d[1], a, b));
+}
+
 // ---- the file's own shape ---------------------------------------
 ok(SURVEY.format === 'skidz-park-survey/1', 'format tag is skidz-park-survey/1');
-ok(SURVEY.entries.length === 6, 'exactly six surveyed entries (041 + 042 + 043 + 044 + 045 + 046)');
+ok(SURVEY.entries.length === 7, 'exactly seven surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047)');
 
 // Per-park facts, each traceable to a named source: the gap
 // patch (address, point), the dealt washroom (id, parkId), the
@@ -102,7 +131,14 @@ ok(SURVEY.entries.length === 6, 'exactly six surveyed entries (041 + 042 + 043 +
 // that shape and the divergence (1.64), is addrCorroborated
 // (the way's addr tags match the City record, as 043's do),
 // and carries washroomFlagDivergence: City flag "Y", dealt
-// layer naming the park zero times.
+// layer naming the park zero times. 047 takes the
+// 'city-dest-outside' shape (its dest point misses the
+// bbox entirely — destOutside carries the measured
+// offsets), repeats the washroomFlagDivergence with
+// cityWashroomSiteInside (the City's own washroom site
+// stands inside the polygon, unmatched), and adds
+// shoreRelation: the boundary touches the true coastline
+// and 31 of its points fall inside.
 const FACTS = [
   {
     id: 'harbour-green', name: 'Harbour Green Park',
@@ -152,6 +188,17 @@ const FACTS = [
     washroomId: null, washroomLabel: null,
     osmId: 37056114, wikidata: null, vertices: 55,
     parkid: 200, cityHectare: 0.56, cityM2: 5600,
+  },
+  {
+    id: 'sunset-beach', name: 'Sunset Beach Park',
+    address: '1204 Beach Ave, Vancouver, BC', addressSource: 'the City record',
+    anchors: 'city-dest-outside',
+    destOutside: { westM: 91.4, northM: 208.3, nearestM: 270.6 },
+    washroomFlagDivergence: true, cityWashroomSiteInside: true,
+    shoreRelation: { pointsInside: 31, wayIds: [591277597] },
+    washroomId: null, washroomLabel: null,
+    osmId: 37063035, wikidata: null, vertices: 54,
+    parkid: 207, cityHectare: 3.61, cityM2: 36100,
   },
 ];
 
@@ -210,6 +257,43 @@ for (const f of FACTS) {
       `${f.id}: no gap patch and no dealt washroom name this park (the census-only starting evidence)`);
     ok(typeof e.provenance.census === 'string' && e.provenance.census.includes('PARKS-GAP'),
       `${f.id}: provenance names the PARKS-GAP census as the starting evidence`);
+  } else if (f.anchors === 'city-dest-outside') {
+    // 047's shape: no gap point, no washroom. The City
+    // record's googlemapdest falls OUTSIDE the polygon and
+    // outside its bbox — west and north of the parcel —
+    // 270.6 m from the nearest boundary point, inside the
+    // neighbouring English Bay Beach Park's bbox (that half
+    // was proven live by the generator's fetch of way
+    // 37063024; the offsets and the miss itself recompute
+    // here from the shipped polygon). No containment is
+    // claimed; the file records the miss as measured.
+    const dest = e.provenance.cityRecord.googlemapdest;
+    ok(!pointInPolygon(dest.lon, dest.lat, poly), `${f.id}: City dest point is NOT inside the polygon (no containment claimed)`);
+    ok(dest.lon < bb.lonW && dest.lat > bb.latN,
+      `${f.id}: City dest point sits west AND north of the bbox, outside it on two axes`);
+    const westM = Math.round((bb.lonW - dest.lon) * LS * 10) / 10;
+    const northM = Math.round((dest.lat - bb.latN) * 111320 * 10) / 10;
+    ok(Math.abs(westM - e.checks.cityDestPointOutside.westOfBboxM) <= 0.2 &&
+       Math.abs(westM - f.destOutside.westM) <= 0.2,
+      `${f.id}: dest point's west offset recomputes (${westM} m beyond the west edge)`);
+    ok(Math.abs(northM - e.checks.cityDestPointOutside.northOfBboxM) <= 0.2 &&
+       Math.abs(northM - f.destOutside.northM) <= 0.2,
+      `${f.id}: dest point's north offset recomputes (${northM} m beyond the north edge)`);
+    let nearestM = Infinity;
+    for (let i = 0; i < poly.length - 1; i++) {
+      nearestM = Math.min(nearestM, pointSegDistM(dest.lon, dest.lat, poly[i], poly[i + 1]));
+    }
+    ok(Math.abs(nearestM - e.checks.cityDestPointOutside.nearestDistanceToPolygonM) <= 1.0 &&
+       Math.abs(nearestM - f.destOutside.nearestM) <= 1.0,
+      `${f.id}: dest point's nearest distance to the boundary recomputes (${Math.round(nearestM * 10) / 10} m — the miss on record)`);
+    ok(e.checks.cityDestPointInsidePolygon === false &&
+       e.checks.cityDestPointOutside.fallsInNeighbourBbox.includes('37063024'),
+      `${f.id}: the file's own record names the miss and the neighbouring bbox it lands in (English Bay Beach Park, way 37063024)`);
+    ok(!GAP.parks.some((p) => p.id === f.id) && !DEALT.washrooms.some((w) => w.parkId === f.id),
+      `${f.id}: no gap patch and no dealt washroom name this park (the census-only starting evidence)`);
+    ok(typeof e.provenance.census === 'string' && e.provenance.census.includes('PARKS-GAP') &&
+       e.provenance.census.includes('86340766'),
+      `${f.id}: provenance names the PARKS-GAP census as the starting evidence and the beach way (86340766) that carries the census name`);
   } else {
     // 043's shape: no gap point, no washroom. The one
     // independent named point — the City record's
@@ -236,7 +320,7 @@ for (const f of FACTS) {
       `${f.id}: provenance names the PARKS-GAP census as the starting evidence`);
   }
 
-  // ---- 046's extra measured relations ----------------------------
+  // ---- 046's + 047's extra measured relations -------------------
   if (f.addrCorroborated) {
     // Like 043: the OSM way carries addr tags and they agree
     // with the City record — the address has two sources.
@@ -257,6 +341,50 @@ for (const f of FACTS) {
        !DEALT.washrooms.some((w) => w.parkId === f.id) &&
        !DEALT.washrooms.some((w) => w.anchor && pointInPolygon(w.anchor.lon, w.anchor.lat, poly)),
       `${f.id}: dealt washroom layer names this park ZERO times and no dealt anchor falls inside (recomputed) — the flag disagreement is the record, not adjudicated`);
+  }
+  if (f.cityWashroomSiteInside) {
+    // 047's third half of the washroom disagreement: the
+    // City's own washroom dataset (city-records.json)
+    // carries a site for this park — "Concession",
+    // match: null, one of that lane's 46 gaps — and its
+    // point falls INSIDE the surveyed polygon. Recomputed
+    // here from the shipped city-records file.
+    const sites = CITYREC.washrooms.records.filter((r) => r.parkName === f.name);
+    ok(sites.length === 1 && sites[0].match === null,
+      `${f.id}: exactly one City washroom site names this park in city-records.json, unmatched (one of the 46 gaps)`);
+    ok(sites.length === 1 && pointInPolygon(sites[0].lon, sites[0].lat, poly) &&
+       e.checks.washroomFlag.cityWashroomSiteInsidePolygon === true,
+      `${f.id}: the City washroom site's point falls INSIDE the surveyed polygon (recomputed) — the City's two halves agree with each other, the dealt layer is the empty one`);
+  }
+  if (f.shoreRelation) {
+    // 047's shore relation, the survey's first: against
+    // the estate's true coastline (coal-harbour-shore.json,
+    // the SHORE-PULL lane's verbatim OSM coastline), the
+    // boundary TOUCHES the coastline and coastline points
+    // fall INSIDE the polygon. Both halves recomputed here
+    // from the shipped shore file.
+    let insideCount = 0;
+    const insideWays = new Set();
+    for (const pl of SHORE.polylines) {
+      for (const p of pl.points) {
+        if (pointInPolygon(p[0], p[1], poly)) { insideCount += 1; insideWays.add(pl.wayId); }
+      }
+    }
+    ok(insideCount === f.shoreRelation.pointsInside &&
+       [...insideWays].join(',') === f.shoreRelation.wayIds.join(',') &&
+       e.checks.shoreRelation.coastlinePointsInsidePolygon === insideCount &&
+       e.checks.shoreRelation.coastlineWayIdsInside.join(',') === [...insideWays].join(','),
+      `${f.id}: ${insideCount} coastline points fall inside the polygon (recomputed), all of way ${[...insideWays].join(',')} — the English Bay shore`);
+    let minDistM = Infinity;
+    for (let i = 0; i < poly.length - 1; i++) {
+      for (const pl of SHORE.polylines) {
+        for (let j = 0; j < pl.points.length - 1; j++) {
+          minDistM = Math.min(minDistM, segSegDistM(poly[i], poly[i + 1], pl.points[j], pl.points[j + 1]));
+        }
+      }
+    }
+    ok(minDistM <= 0.5 && Math.abs(minDistM - e.checks.shoreRelation.minBoundaryDistanceM) <= 0.5,
+      `${f.id}: the surveyed boundary TOUCHES the true coastline (min distance ${Math.round(minDistM * 10) / 10} m, recomputed)`);
   }
 
   // ---- area cross-check (City hectare vs polygon) -----------------
@@ -348,16 +476,16 @@ ok(chEntry.provenance.cityRecord.streetnumber === '480' &&
   'coal-harbour: City address (480 Broughton St) carried verbatim beside the gap patch\'s 323 Jervis St — divergence recorded, not smoothed');
 
 // ---- the module surface ---------------------------------------------
-ok(surveyedParks().length === 6 && surveySummary().count === 6 &&
-   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square',
-  'module lists the survey (all six orders, data order)');
+ok(surveyedParks().length === 7 && surveySummary().count === 7 &&
+   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach',
+  'module lists the survey (all seven orders, data order)');
 for (const f of FACTS) {
   const e = entriesById.get(f.id);
   ok(surveyedPark(f.id) === e, `surveyedPark('${f.id}') returns the entry by identity`);
   ok(JSON.stringify(registerEntry(f.id)) === JSON.stringify(e.registerEntry), `registerEntry('${f.id}') matches the data file`);
   ok(parkPolygon(f.id) === e.polygon, `parkPolygon('${f.id}') returns the polygon by identity`);
 }
-ok(surveyedPark('sunset-beach') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
-  'unsurveyed ids read null, never a forked guess (sunset-beach is order 047, not this file)');
+ok(surveyedPark('alexandra-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
+  'unsurveyed ids read null, never a forked guess (alexandra-park is order 048, not this file)');
 
 console.log(`\npark_survey_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

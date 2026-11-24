@@ -1,6 +1,6 @@
 {
   "format": "skidz-park-survey/1",
-  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square).",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square), receipts/RFC004-047.md (sunset-beach).",
   "frame": {
     "originLat": 49.32,
     "originLon": -123.17,
@@ -1362,6 +1362,305 @@
           "retrieved": "2026-11-24"
         },
         "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Barclay Heritage Square among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's, corroborated by the OSM way's own addr tags (1433 Barclay Street), as with 043."
+      }
+    },
+    {
+      "id": "sunset-beach",
+      "name": "Sunset Beach Park",
+      "address": "1204 Beach Ave, Vancouver, BC",
+      "registerEntry": {
+        "id": "sunset-beach",
+        "name": "Sunset Beach Park",
+        "lonW": -123.1384217,
+        "lonE": -123.1345431,
+        "latS": 49.276026,
+        "latN": 49.2793398,
+        "note": "The West End beach park on English Bay — sand, seawall lawn and the concession along Beach Ave at Bute."
+      },
+      "polygon": [
+        [
+          -123.1381685,
+          49.2788194
+        ],
+        [
+          -123.1383622,
+          49.2786976
+        ],
+        [
+          -123.1383314,
+          49.2786062
+        ],
+        [
+          -123.1383036,
+          49.2784826
+        ],
+        [
+          -123.1383175,
+          49.2782654
+        ],
+        [
+          -123.1383662,
+          49.278059
+        ],
+        [
+          -123.1384214,
+          49.2779219
+        ],
+        [
+          -123.1384217,
+          49.2778708
+        ],
+        [
+          -123.13838,
+          49.2778254
+        ],
+        [
+          -123.1379632,
+          49.2776683
+        ],
+        [
+          -123.1379107,
+          49.2775774
+        ],
+        [
+          -123.1378369,
+          49.2774859
+        ],
+        [
+          -123.1377894,
+          49.2774514
+        ],
+        [
+          -123.1377575,
+          49.2774366
+        ],
+        [
+          -123.1377243,
+          49.2774284
+        ],
+        [
+          -123.1377008,
+          49.2774264
+        ],
+        [
+          -123.1376809,
+          49.277429
+        ],
+        [
+          -123.1376628,
+          49.2774382
+        ],
+        [
+          -123.1376554,
+          49.2774509
+        ],
+        [
+          -123.1376645,
+          49.2775112
+        ],
+        [
+          -123.1376843,
+          49.2775532
+        ],
+        [
+          -123.1377134,
+          49.277577
+        ],
+        [
+          -123.1378365,
+          49.2776626
+        ],
+        [
+          -123.1377603,
+          49.2776935
+        ],
+        [
+          -123.137689,
+          49.277715
+        ],
+        [
+          -123.1376159,
+          49.2777277
+        ],
+        [
+          -123.1375357,
+          49.2777302
+        ],
+        [
+          -123.13741,
+          49.2777171
+        ],
+        [
+          -123.1372447,
+          49.2776849
+        ],
+        [
+          -123.1370958,
+          49.2776324
+        ],
+        [
+          -123.1369261,
+          49.2775512
+        ],
+        [
+          -123.1368072,
+          49.2774735
+        ],
+        [
+          -123.1366915,
+          49.2773843
+        ],
+        [
+          -123.1366014,
+          49.2772773
+        ],
+        [
+          -123.1365508,
+          49.2771946
+        ],
+        [
+          -123.1365084,
+          49.2770784
+        ],
+        [
+          -123.1364576,
+          49.2769083
+        ],
+        [
+          -123.1363775,
+          49.2767303
+        ],
+        [
+          -123.1363262,
+          49.2766467
+        ],
+        [
+          -123.1362186,
+          49.2765118
+        ],
+        [
+          -123.1360918,
+          49.2763387
+        ],
+        [
+          -123.1360425,
+          49.2762339
+        ],
+        [
+          -123.1360284,
+          49.2761472
+        ],
+        [
+          -123.1360295,
+          49.276026
+        ],
+        [
+          -123.1354835,
+          49.2762058
+        ],
+        [
+          -123.1354584,
+          49.2763655
+        ],
+        [
+          -123.1345431,
+          49.2766048
+        ],
+        [
+          -123.1354434,
+          49.2774922
+        ],
+        [
+          -123.136489,
+          49.2785467
+        ],
+        [
+          -123.1368786,
+          49.2789205
+        ],
+        [
+          -123.1370921,
+          49.2791359
+        ],
+        [
+          -123.1371947,
+          49.279236
+        ],
+        [
+          -123.1372999,
+          49.2793398
+        ],
+        [
+          -123.1381685,
+          49.2788194
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 39300,
+        "cityHectare": 3.61,
+        "cityM2": 36100
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": false,
+        "cityDestPointOutside": {
+          "westOfBboxM": 91.4,
+          "northOfBboxM": 208.3,
+          "nearestDistanceToPolygonM": 270.6,
+          "fallsInNeighbourBbox": "English Bay Beach Park (OSM way 37063024)",
+          "note": "MEASURED MISS, on record: the City record's googlemapdest (-123.139681, 49.281211) falls OUTSIDE the surveyed polygon and outside its bounding box — 91.4 m west of the west edge and 208.3 m north of the north edge, 270.6 m from the nearest boundary point — and inside the bbox of the neighbouring English Bay Beach Park (OSM way 37063024, fetched live by the generator). No containment is claimed. 043's dest point missed by 3.3 m due south, within its polygon's longitude span; this one misses on two axes by a quarter-kilometre and lands in the next park's ground. The point is carried verbatim in the provenance as the routing destination it is, not smoothed toward the parcel."
+        },
+        "washroomFlag": {
+          "cityRecordFlag": "Y",
+          "dealtWashroomsNamingPark": 0,
+          "dealtAnchorsInsidePolygon": 0,
+          "cityWashroomSiteInsidePolygon": true,
+          "note": "MEASURED DISAGREEMENT, on record: the City parks record flags washrooms \"Y\" for parkid 207, yet the dealt washroom layer (client/data/washrooms.json) names this park 0 times and no dealt washroom anchor falls inside the surveyed polygon — 046's disagreement. This order adds the third half 046 did not have: the City's own washroom dataset, as dealt into client/data/city-records.json, carries a washroom site for this park (\"Concession\", Park - Field House, -123.1379500438107, 49.27883701378158) with match: null — one of that lane's 46 unmatched City sites — and its point falls INSIDE the surveyed polygon. The City says washrooms stand here twice over (the parks flag and its own washroom point in the parcel); the dealt layer has none. All three halves ship as measured; this lane does not adjudicate — the dealt layer stands on its own sources, and integration's §B canon (a washroom for every registered park) speaks when the entry merges."
+        },
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 31,
+          "coastlineWayIdsInside": [
+            591277597
+          ],
+          "minBoundaryDistanceM": 0,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), the surveyed boundary TOUCHES the coastline (minimum boundary-to-coastline distance 0 m) and 31 coastline points — all of OSM way 591277597, the English Bay shore — fall INSIDE the park polygon: the parcel's seaward edge runs along and across the mapped waterline, as a beach park's should. The waterline-correction polyline (receipts/WATERLINE-CORRECTION.md) spans only the Burrard Inlet south shore (lon −123.12072..−123.075) and does not reach English Bay; it says nothing here — the shore file does. Whether the merged register's ground should stop at the waterline is integration's call; this survey ships the boundary as OSM maps it and the relation as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37063035,
+          "tags": {
+            "leisure": "park",
+            "name": "Sunset Beach Park"
+          },
+          "vertices": 54,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T14:20:29Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 207,
+          "name": "Sunset Beach Park",
+          "official": 1,
+          "hectare": 3.61,
+          "streetnumber": "1204",
+          "streetname": "Beach Avenue",
+          "ewstreet": "Beach Avenue",
+          "nsstreet": "Bute Street",
+          "neighbourhoodname": "West End",
+          "washrooms": "Y",
+          "googlemapdest": {
+            "lon": -123.139681,
+            "lat": 49.281211
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls OUTSIDE the surveyed polygon and outside its bbox — 91.4 m west of the west edge, 208.3 m north of the north edge, 270.6 m from the nearest boundary point, inside the neighbouring English Bay Beach Park's bbox (checks.cityDestPointOutside). No containment is claimed; the miss is recorded as measured.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: \"Sunset Beach\" among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. The census name is the BEACH's name: OSM way 86340766 (natural=beach, surface sand, wikidata Q22445781) carries \"Sunset Beach\"; the park itself is \"Sunset Beach Park\" in both sources — OSM way 37063035, the only leisure=park element bearing the Sunset name in frame (probe sunset-beach-probe2a.json), and City parks record parkid 207. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (1204 Beach Avenue — the way carries no addr tags), as with 044/045."
       }
     }
   ]

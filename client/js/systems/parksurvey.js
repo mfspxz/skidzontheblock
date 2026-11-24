@@ -1,6 +1,6 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
-// illustrations), orders 041 + 042 + 043 + 044 + 045 + 046:
-// SURVEYED BOUNDS for the park register's gaps.
+// illustrations), orders 041 + 042 + 043 + 044 + 045 + 046 +
+// 047: SURVEYED BOUNDS for the park register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
 // export PARKS) carries real property-line bounds for its 11
@@ -72,12 +72,40 @@
 //       044 and 045 all carried "N", agreeing with their
 //       empty dealt layers). Both are recorded in the data
 //       file as measured, not adjudicated.
+//   047 Sunset Beach Park — OpenStreetMap way 37063035
+//       (leisure=park), cross-checked against the City
+//       parks dataset (parkid 207: 1204 Beach Ave,
+//       3.61 ha). Fifth of the thirteen census parks; no
+//       gap patch and no washroom; its entry address is
+//       the City record's (the way carries no addr tags).
+//       The census name "Sunset Beach" is the BEACH's OSM
+//       name (way 86340766, natural=beach) — the park is
+//       "Sunset Beach Park" in both sources. THREE
+//       measured relations ride on this entry: its area
+//       sources AGREE in magnitude (39,300 m² vs
+//       36,100 m², ratio 1.09 — the first census park
+//       since 044 to agree); its City googlemapdest point
+//       falls OUTSIDE the polygon and its bbox (91.4 m
+//       west, 208.3 m north, 270.6 m from the boundary —
+//       inside the neighbouring English Bay Beach Park's
+//       bbox), so NO containment is claimed, a larger
+//       miss than 043's 3.3 m near-miss; and its City
+//       washrooms flag is "Y" beside a dealt layer naming
+//       it zero times, while the City's own washroom
+//       dataset carries a site for this park ("Concession",
+//       match: null) whose point falls INSIDE the
+//       polygon. It is also the first waterfront census
+//       park: against the estate's true coastline
+//       (client/data/coal-harbour-shore.json) its boundary
+//       TOUCHES the shore and 31 coastline points (way
+//       591277597) fall inside the polygon. All recorded
+//       in the data file as measured, not adjudicated.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
 // build_park_survey_042.mjs, build_park_survey_043.mjs,
-// build_park_survey_044.mjs, build_park_survey_045.mjs and
-// build_park_survey_046.mjs).
+// build_park_survey_044.mjs, build_park_survey_045.mjs,
+// build_park_survey_046.mjs and build_park_survey_047.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -104,13 +132,21 @@
 // WASHROOM-FLAG disagreement no earlier order carried: the
 // City record flags washrooms "Y" for parkid 200, the dealt
 // washroom layer names the park zero times
-// (checks.washroomFlag).
+// (checks.washroomFlag). Sunset Beach Park's areas agree
+// (39,300 m² vs 36,100 m², ratio 1.09); its disagreements
+// are the dest point (outside the bbox entirely —
+// checks.cityDestPointOutside) and the same washroom flag
+// at parkid 207, with the City's own washroom site standing
+// inside the polygon unmatched (checks.washroomFlag) — and
+// it carries the survey's first SHORE relation: boundary
+// touching the true coastline, 31 coastline points inside
+// (checks.shoreRelation).
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
 // (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md +
-// RFC004-044.md + RFC004-045.md + RFC004-046.md, "Owed to
-// integration").
+// RFC004-044.md + RFC004-045.md + RFC004-046.md +
+// RFC004-047.md, "Owed to integration").
 // Nothing here edits
 // parks.js, and unknown ids read null, never a forked guess.
 

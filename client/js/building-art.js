@@ -132,6 +132,17 @@ export const BUILDING_ART = new Map([
   // the anchor and the slice's eleventh unbuilt entry.
   // Receipts/RFC004-ART-031.md.
   [299348079, 'oppenheimer-building'],
+  // Bruce Eriksen Place, 380 Main St: the 1996 Gregory
+  // Henriquez concrete-frame social-housing block (35 units,
+  // Neighbourhood Housing Society) named for DERA founder
+  // Bruce Eriksen — five balcony rows carry Blake Williams'
+  // fifteen word panels (COMMIT DREAM SHARE VISION DIGNITY /
+  // HOPE VOTE HOME WORK RESPECT / CHANGE ELECT TRUST VOICE
+  // COURAGE), black-and-white ceramic photo murals above the
+  // first floor, a red drum at the entrance. 132 m from the
+  // anchor and the slice's twelfth unbuilt entry. Receipts/
+  // RFC004-ART-032.md.
+  [295876021, 'bruce-eriksen-place'],
 ]);
 
 export function buildingArtKey(building) {

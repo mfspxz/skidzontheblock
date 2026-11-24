@@ -5,9 +5,9 @@
 // imported module was truncated to `export const DTES_DATA = ;`.
 export const DTES_DATA = {
  "meta": {
-  "pixelsPerMeter": 8,
-  "originLat": 49.2845,
-  "originLon": -123.112
+  "pixelsPerMeter": 32,
+  "originLat": 49.32,
+  "originLon": -123.17
  },
  "places": [
   {
@@ -92,6 +92,12 @@ export const DTES_DATA = {
    "name": "Firehall Arts Centre",
    "lat": 49.2820693,
    "lon": -123.0979109,
+   "kind": "civic"
+  },
+  {
+   "name": "Fletcher Challenge Canada",
+   "lat": 49.2845495,
+   "lon": -123.111643,
    "kind": "civic"
   },
   {
@@ -4356,6 +4362,12 @@ export const DTES_DATA = {
   },
   {
    "name": "West 1st Avenue",
+   "lat": 49.2690183,
+   "lon": -123.1123243,
+   "kind": "place"
+  },
+  {
+   "name": "West 1st Avenue",
    "lat": 49.2702815,
    "lon": -123.1059361,
    "kind": "place"
@@ -4388,6 +4400,12 @@ export const DTES_DATA = {
    "name": "West 1st Avenue",
    "lat": 49.27002,
    "lon": -123.1100732,
+   "kind": "place"
+  },
+  {
+   "name": "West 1st Avenue",
+   "lat": 49.2690972,
+   "lon": -123.1124141,
    "kind": "place"
   },
   {
@@ -4488,6 +4506,12 @@ export const DTES_DATA = {
   },
   {
    "name": "West Cordova Street",
+   "lat": 49.2848249,
+   "lon": -123.1111499,
+   "kind": "place"
+  },
+  {
+   "name": "West Cordova Street",
    "lat": 49.2829773,
    "lon": -123.1070199,
    "kind": "place"
@@ -4496,6 +4520,12 @@ export const DTES_DATA = {
    "name": "West Cordova Street",
    "lat": 49.2837921,
    "lon": -123.1095547,
+   "kind": "place"
+  },
+  {
+   "name": "West Cordova Street",
+   "lat": 49.285098,
+   "lon": -123.1115266,
    "kind": "place"
   },
   {
@@ -4520,6 +4550,12 @@ export const DTES_DATA = {
    "name": "West Cordova Street (WB) at Abbott Street",
    "lat": 49.283076,
    "lon": -123.1071978,
+   "kind": "place"
+  },
+  {
+   "name": "West Georgia Street",
+   "lat": 49.2785823,
+   "lon": -123.1120265,
    "kind": "place"
   },
   {
@@ -4556,6 +4592,12 @@ export const DTES_DATA = {
    "name": "West Hastings St (WB) NS Abbott St",
    "lat": 49.2820244,
    "lon": -123.1068582,
+   "kind": "place"
+  },
+  {
+   "name": "West Hastings Street",
+   "lat": 49.284365,
+   "lon": -123.1124204,
    "kind": "place"
   },
   {
@@ -4656,6 +4698,12 @@ export const DTES_DATA = {
   },
   {
    "name": "West Pender Street",
+   "lat": 49.2830886,
+   "lon": -123.1124269,
+   "kind": "place"
+  },
+  {
+   "name": "West Pender Street",
    "lat": 49.2812251,
    "lon": -123.1083538,
    "kind": "place"
@@ -4736,6 +4784,18 @@ export const DTES_DATA = {
    "name": "West Point Cycles",
    "lat": 49.2692475,
    "lon": -123.100012,
+   "kind": "place"
+  },
+  {
+   "name": "West Waterfront Road",
+   "lat": 49.2858771,
+   "lon": -123.1067332,
+   "kind": "place"
+  },
+  {
+   "name": "West Waterfront Road",
+   "lat": 49.2845195,
+   "lon": -123.1006531,
    "kind": "place"
   },
   {
@@ -4886,6 +4946,12 @@ export const DTES_DATA = {
    "name": "Batch",
    "lat": 49.2747195,
    "lon": -123.1105186,
+   "kind": "pub"
+  },
+  {
+   "name": "Black Frog Eatery",
+   "lat": 49.2846074,
+   "lon": -123.1085113,
    "kind": "pub"
   },
   {
@@ -5054,6 +5120,12 @@ export const DTES_DATA = {
    "name": "Smith's Irish Pub",
    "lat": 49.28292,
    "lon": -123.1041226,
+   "kind": "pub"
+  },
+  {
+   "name": "Steamworks",
+   "lat": 49.2848692,
+   "lon": -123.110987,
    "kind": "pub"
   },
   {

@@ -1,93 +1,93 @@
 {
- "frame": "playable — client/js/map.js projection (DTES_DATA meta origin 49.2845,-123.112, 8 px/m); measured by tools/measure-playable-frame.mjs, never hand-placed",
- "scale_px_per_m": 8,
+ "frame": "playable — client/js/map.js projection (DTES_DATA meta origin 49.320,-123.170, 32 px/m); measured at the 8 px/m frame, converted by tools/rescale_world.mjs (docs/WORLD-SCALE.md)",
+ "scale_px_per_m": 32,
  "intersection_px": [
-  6983,
-  2663
+  162586,
+  137111
  ],
- "hastings_north_y": 2623,
- "hastings_south_y": 2703,
- "main_west_x": 6943,
- "main_east_x": 7023,
- "pender_center_y": 3295,
- "gore_center_x": 8423,
- "alley_midblock_x": 7337,
- "blanket_row_east_limit_px": 7703,
+ "hastings_north_y": 136951.52,
+ "hastings_south_y": 137271.52,
+ "main_west_x": 162427.31,
+ "main_east_x": 162747.08,
+ "pender_center_y": 139639.52,
+ "gore_center_x": 168343.05,
+ "alley_midblock_x": 164002.18,
+ "blanket_row_east_limit_px": 165465.12,
  "carnegie_at": [
-  6926.6,
-  3007.24
+  162361.76,
+  138488.48
  ],
  "stalls": [
   {
    "id": "blanket-main-01",
    "layout": "hastings-south",
    "at": [
-    7097.86,
-    2718.77
+    163046.31,
+    137334.6
    ]
   },
   {
    "id": "cardboard-main-02",
    "layout": "hastings-south",
    "at": [
-    7270.74,
-    2718.77
+    163737.33,
+    137334.6
    ]
   },
   {
    "id": "bag-main-03",
    "layout": "hastings-south",
    "at": [
-    7443.62,
-    2718.77
+    164428.35,
+    137334.6
    ]
   },
   {
    "id": "blanket-half-gore-04",
    "layout": "hastings-south",
    "at": [
-    7587.68,
-    2718.77
+    165004.18,
+    137334.6
    ]
   },
   {
    "id": "cardboard-half-gore-05",
    "layout": "hastings-south",
    "at": [
-    7688.53,
-    2718.77
+    165407.29,
+    137334.6
    ]
   },
   {
    "id": "bag-main-pender-06",
    "layout": "main-east",
    "at": [
-    7038.6,
-    2776.59
+    162809.44,
+    137565.88
    ]
   },
   {
    "id": "blanket-main-pender-07",
    "layout": "main-east",
    "at": [
-    7038.6,
-    2915.69
+    162809.44,
+    138122.28
    ]
   },
   {
    "id": "cardboard-main-pender-08",
    "layout": "main-east",
    "at": [
-    7038.6,
-    3061.12
+    162809.44,
+    138704
    ]
   },
   {
    "id": "bag-main-pender-09",
    "layout": "main-east",
    "at": [
-    7038.6,
-    3193.9
+    162809.44,
+    139235.12
    ]
   }
  ]

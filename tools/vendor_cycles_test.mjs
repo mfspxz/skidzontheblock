@@ -37,7 +37,7 @@ function eq(a, b, label) { ok(a === b, `${label} (got ${JSON.stringify(a)}, want
 const tina = NPC_IDENTITIES.find((i) => i.id === 'tina_2010');
 const dusty = NPC_IDENTITIES.find((i) => i.id === 'dusty_2023');
 const record = vendorRecordFor('tina_2010');
-const LANE_BAND = [2737, 2802]; // the E–W lane's measured bounds (DTES_ALLEYS), playable frame
+const LANE_BAND = [137408, 137668]; // the E–W lane's measured bounds (DTES_ALLEYS), playable frame at 32 px/m (was [2737, 2802] at 8 px/m — WORLD-SCALE)
 
 // ---------- the vendor is in the table, as data ----------
 console.log('U-034 vendor cycles: the identity');

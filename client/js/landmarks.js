@@ -22,11 +22,14 @@ import { Sprites } from './assets.js';
 
 export const MILLENNIUM_GATE = {
   id: 'millennium-gate',
-  cx: 3497, // Pender at Taylor St, projected into the shipped grid
-  groundY: 3340, // the south sidewalk edge of Pender
-  width: 264,
-  height: 300,
-  basePx: 34, // the feet + lions strip, in drawn px
+  // LIFE-SIZE (docs/WORLD-SCALE.md): the exact transform of the
+  // shipped constants (tools/rescale_world.mjs) — the same real
+  // gate (33 m wide, 37.5 m tall) at the 32 px/m frame.
+  cx: 148653, // Pender at Taylor St, projected into the shipped grid
+  groundY: 139820, // the south sidewalk edge of Pender
+  width: 1056,
+  height: 1200,
+  basePx: 136, // the feet + lions strip, in drawn px
 };
 
 export function gateRect(gate = MILLENNIUM_GATE) {

@@ -110,8 +110,12 @@ export const PARKS = [
 export const BLOOD_ALLEY = {
   id: 'blood-alley',
   name: 'Blood Alley',
-  from: { x: 2620, y: 1621 },
-  to: { x: 3508, y: 1885 },
-  width: 200,
+  // LIFE-SIZE (docs/WORLD-SCALE.md): endpoints are lat/lon like
+  // every park in this register — the exact inverse projection
+  // of the shipped px points, so the lane lands on the same
+  // real ground at any frame. Width is real metres (25 m).
+  from: { lat: 49.2826798, lon: -123.1074899 },
+  to: { lat: 49.2823834, lon: -123.1059613 },
+  widthM: 25,
   note: 'Cobblestones, cute trees in planters, string lights — sorta a park.',
 };

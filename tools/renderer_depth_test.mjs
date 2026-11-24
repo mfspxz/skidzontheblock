@@ -106,8 +106,13 @@ const { Player } = await import(new URL('../client/js/player.js', import.meta.ur
 const buildings = Map.buildings;
 check('the estate has buildings', buildings.length > 500, `${buildings.length} buildings`);
 
-// 1. Dealt heights + façade details.
-const legalHeights = new Set([18, 26, 34, 42, 50, 58]);
+// 1. Dealt heights + façade details. The dealt set derives
+// from BUILDING_RENDER's metre model at the shipped frame
+// (LIFE-SIZE, docs/WORLD-SCALE.md): 72..232 px at 32 px/m.
+const legalHeights = new Set([0, 1, 2, 3, 4].flatMap((step) => [
+  Math.round((BUILDING_RENDER.baseHeightM + step * BUILDING_RENDER.heightStepM) * Map.pixelsPerMeter),
+  Math.round((BUILDING_RENDER.baseHeightM + step * BUILDING_RENDER.heightStepM + BUILDING_RENDER.namedBonusM) * Map.pixelsPerMeter),
+]));
 check('every height is in the spec set', buildings.every((b) => legalHeights.has(b.heightPx)),
   `heights seen: ${[...new Set(buildings.map((b) => b.heightPx))].sort((a, b) => a - b).join(', ')}`);
 check('façade details precomputed', buildings.every((b) => Array.isArray(b.windows) && 'door' in b && typeof b.wallColor === 'string'));
@@ -121,7 +126,7 @@ check('windows dealt at estate scale', windowCount > 2000, `${windowCount} windo
 // every window is within H of the building's south edge and
 // not below the footprint's south edge.
 check('windows inside the façade band', buildings.every((b) => b.windows.every((w) => (
-  w.y >= b.bounds.y - 2 && w.y + 4 <= b.bounds.y + b.bounds.height + 1
+  w.y >= b.bounds.y - 2 && w.y + w.height <= b.bounds.y + b.bounds.height + 1
 ))));
 
 // 2 + 3. Caps: the clip bound, south safety, north occlusion.
@@ -148,13 +153,18 @@ for (const b of buildings) {
   // most roofs, so the honest occlusion claims are: the
   // TORSO point (10px above the centre) goes under the cap
   // for ordinary buildings, and the HEAD point (53px above
-  // the centre) only for the tallest dealt mass (58px).
+  // the centre) only for the tallest dealt mass.
   const northEdge = b.bounds.y;
-  if (b.bounds.height >= 30 && b.heightPx >= 26) {
+  // Eligibility gates are world quantities, in metres at the
+  // shipped frame: footprint depth >= 3.75 m, dealt height at
+  // least the second step, resp. the tallest dealt mass.
+  const secondStep = Math.round((BUILDING_RENDER.baseHeightM + BUILDING_RENDER.heightStepM) * Map.pixelsPerMeter);
+  const tallest = Math.round((BUILDING_RENDER.baseHeightM + 4 * BUILDING_RENDER.heightStepM + BUILDING_RENDER.namedBonusM) * Map.pixelsPerMeter);
+  if (b.bounds.height >= 3.75 * Map.pixelsPerMeter && b.heightPx >= secondStep) {
     torsoEligible += 1;
     if (pointInPolygon(cx, northEdge - 18, cap)) torsoOccluded += 1;
   }
-  if (b.heightPx === 58 && b.bounds.height >= 30) {
+  if (b.heightPx === tallest && b.bounds.height >= 3.75 * Map.pixelsPerMeter) {
     if (pointInPolygon(cx, northEdge - 53, cap)) headOccluded += 1;
   }
 }
@@ -163,7 +173,7 @@ check('the clip bound holds for every cap', boundHolds, `clip = southEdge - ${BU
 check('no in-front body is ever under a cap', southSafe);
 check('north bodies lose their torso to the cap', torsoOccluded >= 1000 && torsoOccluded / Math.max(1, torsoEligible) >= 0.8,
   `${torsoOccluded}/${torsoEligible} torso-occluded`);
-check('the tallest masses swallow the head too', headOccluded >= 25, `${headOccluded} head-occluded at H=58`);
+check('the tallest masses swallow the head too', headOccluded >= 25, `${headOccluded} head-occluded at H=232`);
 
 // 4. The player figure: 64px from the unchanged feet line,
 // the EV mark, the chest emblem.

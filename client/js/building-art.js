@@ -58,7 +58,10 @@ export function buildingArtRect(building) {
 // Storefront cards for the two named buildings with no footprint
 // of their own. Rects verified clear of every building footprint
 // and every road band in the shipped geometry (WO34 receipt).
+// LIFE-SIZE (docs/WORLD-SCALE.md): positions are the exact
+// transform of the shipped cards (tools/rescale_world.mjs) and
+// the cards keep their real size — 21 x 15 m fronts.
 export const STOREFRONT_CARDS = [
-  { key: 'funky-winker-beans', name: 'FUNKY WINKER BEANS', x: 3416, y: 2308, width: 168, height: 120 },
-  { key: 'the-44', name: 'THE 44', x: 1776, y: 2484, width: 168, height: 120 },
+  { key: 'funky-winker-beans', name: 'FUNKY WINKER BEANS', x: 148329, y: 135692, width: 672, height: 480 },
+  { key: 'the-44', name: 'THE 44', x: 141774, y: 136396, width: 672, height: 480 },
 ];

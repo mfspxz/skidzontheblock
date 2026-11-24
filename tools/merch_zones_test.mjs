@@ -215,7 +215,7 @@ console.log('U-029b merch zones: live presence where no rule bites');
   // OUTREACH 0 + 1 (meter) = light, LAW stays light — every
   // rule needs present/heavy, so nothing bites, traceably.
   for (let i = 0; i < 6; i += 1) Factions.perform(governor, 'outreach-work');
-  feed.update(7098, 2719, []);
+  feed.update(163047, 137336, []);
   const bought = Merch.buy('blanket-main-01', 'blanket');
   ok(bought.ok && bought.amount === 8, 'no-bite buy: catalog $8 where no rule bites');
   ok(bought.zone && bought.zone.id === 'merch_block_south'
@@ -237,7 +237,7 @@ console.log('U-029b merch zones: live faction control');
   // east sidewalk): the census is the third named part.
   // Composed truth: LAW = base 1 − meter 1 (LAW −30)
   // + patrol 1 (level 2) + bodies 3 = 4.
-  const STALL07 = [7039, 2916];
+  const STALL07 = [162811, 138124];
   const lawBodies = [0, 1, 2].map(() => ({ x: STALL07[0], y: STALL07[1], faction: 'LAW' }));
   feed.update(STALL07[0], STALL07[1], lawBodies);
   const status = Merch.getDebug().statusFor('blanket-main-pender-07');

@@ -11,9 +11,14 @@ export const BUS_TUNING = {
     main: { min: 15, max: 20 },
   },
   retrySeconds: 1,
-  offscreenMargin: 160,
-  busHeight: 24,
-  laneGap: 4,
+  // LIFE-SIZE (docs/WORLD-SCALE.md): the bus body is a real
+  // vehicle — 3 m wide, windows 1.5 x 0.75 m, wheels 0.625 m —
+  // so every world-space dimension below is the shipped value
+  // carried at the 32 px/m frame. Speeds, damage, fonts and
+  // body-space sizes (playerHalf*) do not scale.
+  offscreenMargin: 640, // 20 m past the edge
+  busHeight: 96, // the vehicle's 3 m width, across the road
+  laneGap: 16, // 0.5 m off the road edge
   spawnGap: CONFIG.TILE / 16,
   playerHalfWidth: 6,
   playerHalfHeight: 8,
@@ -23,32 +28,32 @@ export const BUS_TUNING = {
   nightEndHour: 5,
   labelSize: 13,
   verticalLabelSize: 12,
-  wheelSize: 5,
-  windowWidth: 12,
-  windowHeight: 6,
-  windowGap: 5,
-  windowInset: 9,
-  articulatedInset: 5,
+  wheelSize: 20,
+  windowWidth: 48,
+  windowHeight: 24,
+  windowGap: 20,
+  windowInset: 36,
+  articulatedInset: 20,
 };
 
 // DIALOGUE: route numbers are rendered on their buses.
 export const BUS_ROUTES = [
-  { id: 'R5', street: 'hastings', weight: 2, speed: 280, length: 156, color: '#e0f780', articulated: true },
-  { id: '14', street: 'hastings', weight: 2, speed: 198, length: 104, color: '#e8c85a', trolley: true },
-  { id: '16', street: 'hastings', weight: 2, speed: 204, length: 104, color: '#6ca6d9' },
-  { id: '20', street: 'hastings', weight: 2, speed: 210, length: 108, color: '#d97668' },
-  { id: '7', street: 'hastings', weight: 1, speed: 184, length: 96, color: '#82b4a0' },
-  { id: '160', street: 'hastings', weight: 1, speed: 190, length: 104, color: '#b28cc9' },
-  { id: 'N20', street: 'hastings', weight: 1, speed: 148, length: 104, color: '#7666a8', night: true },
-  { id: 'N35', street: 'hastings', weight: 1, speed: 144, length: 104, color: '#665b96', night: true },
-  { id: '19', street: 'pender', weight: 2, speed: 182, length: 96, color: '#79a9c9' },
-  { id: '22', street: 'pender', weight: 2, speed: 176, length: 96, color: '#c98c79' },
-  { id: 'N19', street: 'pender', weight: 1, speed: 142, length: 96, color: '#6d628f', night: true },
-  { id: 'N8', street: 'main', weight: 1, speed: 140, length: 96, color: '#5f5585', night: true },
-  { id: 'N15', street: 'hastings', weight: 1, speed: 140, length: 96, color: '#71639b', night: true },
-  { id: 'N24', street: 'cordova', weight: 1, speed: 140, length: 96, color: '#5a4f82', night: true },
-  { id: '3', street: 'main', weight: 2, speed: 172, length: 96, color: '#72b3a6' },
-  { id: '8', street: 'main', weight: 2, speed: 168, length: 96, color: '#c39b68' },
+  { id: 'R5', street: 'hastings', weight: 2, speed: 280, length: 624, color: '#e0f780', articulated: true },
+  { id: '14', street: 'hastings', weight: 2, speed: 198, length: 416, color: '#e8c85a', trolley: true },
+  { id: '16', street: 'hastings', weight: 2, speed: 204, length: 416, color: '#6ca6d9' },
+  { id: '20', street: 'hastings', weight: 2, speed: 210, length: 432, color: '#d97668' },
+  { id: '7', street: 'hastings', weight: 1, speed: 184, length: 384, color: '#82b4a0' },
+  { id: '160', street: 'hastings', weight: 1, speed: 190, length: 416, color: '#b28cc9' },
+  { id: 'N20', street: 'hastings', weight: 1, speed: 148, length: 416, color: '#7666a8', night: true },
+  { id: 'N35', street: 'hastings', weight: 1, speed: 144, length: 416, color: '#665b96', night: true },
+  { id: '19', street: 'pender', weight: 2, speed: 182, length: 384, color: '#79a9c9' },
+  { id: '22', street: 'pender', weight: 2, speed: 176, length: 384, color: '#c98c79' },
+  { id: 'N19', street: 'pender', weight: 1, speed: 142, length: 384, color: '#6d628f', night: true },
+  { id: 'N8', street: 'main', weight: 1, speed: 140, length: 384, color: '#5f5585', night: true },
+  { id: 'N15', street: 'hastings', weight: 1, speed: 140, length: 384, color: '#71639b', night: true },
+  { id: 'N24', street: 'cordova', weight: 1, speed: 140, length: 384, color: '#5a4f82', night: true },
+  { id: '3', street: 'main', weight: 2, speed: 172, length: 384, color: '#72b3a6' },
+  { id: '8', street: 'main', weight: 2, speed: 168, length: 384, color: '#c39b68' },
 ];
 
 function randomValue(state) {
@@ -262,11 +267,11 @@ function drawWindows(ctx, bus) {
   ctx.fillStyle = '#18232d';
   if (bus.axis === 'x') {
     for (let x = bus.x + BUS_TUNING.windowInset; x < bus.x + bus.width - BUS_TUNING.windowInset; x += BUS_TUNING.windowWidth + BUS_TUNING.windowGap) {
-      ctx.fillRect(x, bus.y + 4, BUS_TUNING.windowWidth, BUS_TUNING.windowHeight);
+      ctx.fillRect(x, bus.y + 16, BUS_TUNING.windowWidth, BUS_TUNING.windowHeight);
     }
   } else {
     for (let y = bus.y + BUS_TUNING.windowInset; y < bus.y + bus.height - BUS_TUNING.windowInset; y += BUS_TUNING.windowWidth + BUS_TUNING.windowGap) {
-      ctx.fillRect(bus.x + 4, y, BUS_TUNING.windowHeight, BUS_TUNING.windowWidth);
+      ctx.fillRect(bus.x + 16, y, BUS_TUNING.windowHeight, BUS_TUNING.windowWidth);
     }
   }
 }
@@ -275,15 +280,15 @@ function drawWheels(ctx, bus) {
   ctx.fillStyle = '#101217';
   const size = BUS_TUNING.wheelSize;
   if (bus.axis === 'x') {
-    ctx.fillRect(bus.x + 10, bus.y - 2, size, size);
-    ctx.fillRect(bus.x + bus.width - 15, bus.y - 2, size, size);
-    ctx.fillRect(bus.x + 10, bus.y + bus.height - 3, size, size);
-    ctx.fillRect(bus.x + bus.width - 15, bus.y + bus.height - 3, size, size);
+    ctx.fillRect(bus.x + 40, bus.y - 2, size, size);
+    ctx.fillRect(bus.x + bus.width - 60, bus.y - 2, size, size);
+    ctx.fillRect(bus.x + 40, bus.y + bus.height - 3, size, size);
+    ctx.fillRect(bus.x + bus.width - 60, bus.y + bus.height - 3, size, size);
   } else {
-    ctx.fillRect(bus.x - 2, bus.y + 10, size, size);
-    ctx.fillRect(bus.x - 2, bus.y + bus.height - 15, size, size);
-    ctx.fillRect(bus.x + bus.width - 3, bus.y + 10, size, size);
-    ctx.fillRect(bus.x + bus.width - 3, bus.y + bus.height - 15, size, size);
+    ctx.fillRect(bus.x - 2, bus.y + 40, size, size);
+    ctx.fillRect(bus.x - 2, bus.y + bus.height - 60, size, size);
+    ctx.fillRect(bus.x + bus.width - 3, bus.y + 40, size, size);
+    ctx.fillRect(bus.x + bus.width - 3, bus.y + bus.height - 60, size, size);
   }
 }
 

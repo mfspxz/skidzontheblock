@@ -114,7 +114,7 @@ const waresLine = bank.lines.find((l) => l.id === 'dlg-040').line;
 // (the spawner's active-entry shape, U-028).
 const dealer = {
   id: 'dusty_2023', npcId: 'dusty_2023', name: 'Dusty', type: 'dealer',
-  faction: 'DEALERS', x: 7100, y: 2750, zoneId: 'merch_block_south',
+  faction: 'DEALERS', x: 163055, y: 137460, zoneId: 'merch_block_south',
   because: ['loop test cast'],
 };
 const dealerB = { ...dealer, id: 'dealer-b', npcId: null, name: 'Marla' };
@@ -212,7 +212,7 @@ console.log('neighbours untouched');
   context.game.governor = fakeGovernor(80);
   const vendor = {
     id: 'vendor-1', npcId: null, name: 'Tina', type: 'vendor',
-    faction: null, x: 7120, y: 2760, zoneId: 'merch_block_south', because: [],
+    faction: null, x: 163135, y: 137500, zoneId: 'merch_block_south', because: [],
   };
   const res = Entities.encounterInteract(vendor);
   ok(res.kind === 'buy' && res.outcome === 'bought',

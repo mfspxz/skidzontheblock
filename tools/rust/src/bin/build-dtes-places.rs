@@ -24,9 +24,12 @@ use std::path::PathBuf;
 
 // META in the Python: pixelsPerMeter 8 (int), originLat 49.2845,
 // originLon -123.112. Bounds are checked against the RAW coordinates.
+// LIFE-SIZE frame (docs/WORLD-SCALE.md): pixelsPerMeter 32,
+// originLat 49.320, originLon -123.170; bounds widened to the new
+// frame so places across the full geography are included.
 const LAT_MIN: f64 = 49.269;
-const LAT_MAX: f64 = 49.2845;
-const LON_MIN: f64 = -123.112;
+const LAT_MAX: f64 = 49.320;
+const LON_MIN: f64 = -123.170;
 const LON_MAX: f64 = -123.075;
 
 // The header is reproduced verbatim from the Python generator —
@@ -328,9 +331,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         (
             "meta",
             Json::Obj(vec![
-                ("pixelsPerMeter", Json::Int(8)),
-                ("originLat", Json::Float(49.2845)),
-                ("originLon", Json::Float(-123.112)),
+                ("pixelsPerMeter", Json::Int(32)),
+                ("originLat", Json::Float(49.320)),
+                ("originLon", Json::Float(-123.170)),
             ]),
         ),
         ("places", Json::Arr(places)),

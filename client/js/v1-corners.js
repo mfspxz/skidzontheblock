@@ -9,7 +9,8 @@
 // Data: client/data/corners.json — geometry and rules are the
 // U-004 compiled record, recompiled in the playable frame
 // (ZONE-FRAME, Lane C Wave 10: build-corners over measured
-// playable anchors, Main × Hastings at px 6983,2663); the
+// playable anchors, Main × Hastings at px 162586,137111
+// at the LIFE-SIZE frame — docs/WORLD-SCALE.md); the
 // presentation layer (label, kind, style)
 // was merged in for this unit. Geometry is data, never code.
 //

@@ -108,10 +108,10 @@ Dials.reset();
 
 // Wave 10 ZONE-FRAME: playable-frame points (were compiled-
 // frame points standing inside buildings/roadways).
-const MERCH = [7343, 2767];
-const NATIVE = [7160, 2559];
-const BENCHES = [6743, 2735];
-const OPEN = [6983, 2663]; // the crossing: no corner's ground
+const MERCH = [164026, 137528];
+const NATIVE = [163295, 136696];
+const BENCHES = [161628, 137400];
+const OPEN = [162586, 137111]; // the crossing: no corner's ground
 
 function stateAt([x, y], extra = {}) {
   return {

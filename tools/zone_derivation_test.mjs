@@ -167,11 +167,11 @@ for (const s of anchors.sros) {
 
 // ---------- the set-piece frame assertions still hold ----------
 console.log('set pieces: the Wave 10 frame assertions still hold');
-ok(zoneAt(6927, 3007)?.id === 'carnegie_sw', 'the Carnegie Centre place stands in carnegie_sw');
-ok(zoneAt(6983, 2663) === null, 'the intersection itself belongs to no set piece');
-ok(zoneAt(7600, 2767)?.id === 'merch_block_south', 'the blanket row ground is merch_block_south');
-ok(pointInPolygon(7039, 2659, zoneById('hastings-street_e_cordova-street-hastings-street')?.poly || [])
-  || !!zoneAtAll(7039, 2659), 'Owl Drugs stands in zoned ground (its corner square is claimed)');
+ok(zoneAt(162363, 138488)?.id === 'carnegie_sw', 'the Carnegie Centre place stands in carnegie_sw');
+ok(zoneAt(162586, 137111) === null, 'the intersection itself belongs to no set piece');
+ok(zoneAt(165053, 137528)?.id === 'merch_block_south', 'the blanket row ground is merch_block_south');
+ok(pointInPolygon(162811, 137096, zoneById('hastings-street_e_cordova-street-hastings-street')?.poly || [])
+  || !!zoneAtAll(162811, 137096), 'Owl Drugs stands in zoned ground (its corner square is claimed)');
 
 // ---------- determinism ----------
 console.log('determinism: two compiles byte-identical');

@@ -1,8 +1,10 @@
 // Headless proof — S6b F1 (Session One finding F1): diggers can
 // never dig in the shipped loop. Digger routes live in sleep.js's
 // route frame (1000×920); the loop's placements live in map.js's
-// world pixels (21,494×13,804), >1,000 px from any route point —
-// Session One measured 0 digs in 2,400 dealt nights. The fix is
+// world pixels (220,589×181,675 at the 32 px/m life-size frame;
+// 21,494×13,804 when this suite was written), >1,000 px from any
+// route point — Session One measured 0 digs in 2,400 dealt
+// nights. The fix is
 // the seam in main.js's beginNightSleep: the placement is
 // projected into route space (projectPlacementToRouteSpace —
 // uniform scale, letterboxed, dig math untouched) for the

@@ -115,7 +115,13 @@ console.log('U-038 (a): Black Market by ground — $9 on the blanket, $12 off it
   const main = Map.crossStreets.find((s) => s.name === 'Main Street');
   ok(Boolean(pender && main), 'the playable map carries Pender and Main');
   const px = main.centerX + 220;
-  const py = pender.centerY;
+  // 1 m south of the centreline (32 px at the life-size frame):
+  // the centreline itself (y 139639.8) now sits 0.19 px inside
+  // merch_block_main_east's south edge (poly maxY 139640), so the
+  // probe stands on the blanket strip, not the open street. The
+  // move is the world-scale receipt's prescription; 1 m south is
+  // still on Pender's roadway. (receipts/SMALL-REMAINDERS-V13.md)
+  const py = pender.centerY + 32;
   eq(zoneAt(px, py), null, `the point (${px}, ${py}) on Pender east of Main stands in no zone`);
   eq(Merch.zoneGoodPrice('black_market', zoneAt(px, py)?.id ?? null).price, 12,
     'standing there, Black Market prices at $12 — the package’s Pender reset');

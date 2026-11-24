@@ -91,6 +91,7 @@ const TAP_FN = () => {
     health: S.health, sanity: S.sanity, sleepStat: S.sleep, battery: S.battery,
     cash: g.cash, globalRep: g.globalRep,
     tier: st.tier, rep: st.rep, cashHandled: st.cashHandled, meters: st.meters, unlocks: st.unlocks,
+    purse: ch.cash,
     charName: ch.name, alive: ch.alive, inventory: Array.isArray(ch.inventory) ? ch.inventory.map(i => (i && (i.id || i.name)) || String(i)) : ch.inventory,
     hunger: surv.hunger, wet: surv.wet, cold: surv.cold, exhaustion: surv.exhaustion, hazard: surv.hazard,
     downed: surv.downed, od: !!surv.od, lastHarmCause: surv.lastHarmCause, damageByCause: surv.damageByCause,

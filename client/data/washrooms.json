@@ -290,6 +290,29 @@
    }
   },
   {
+   "id": "harbour-green-park",
+   "name": "Harbour Green Park washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "In Harbour Green Park on the Coal Harbour waterfront."
+   },
+   "fixtures": 2,
+   "anchor": {
+    "lat": 49.289337,
+    "lon": -123.121779,
+    "precision": "park-level",
+    "source": "Public washroom within Harbour Green Park — typed feature in ~/workspace/gis/cute-city-geospatial/city/cute-city-geo.json (its source: harbour-green-geo.json); PARK-LEVEL precision — the anchor is the park's graph point, not a surveyed fixture location"
+   },
+   "point": {
+    "lat": 49.289337,
+    "lon": -123.121779,
+    "x": 111969,
+    "y": 109229,
+    "offsetM": 0
+   }
+  },
+  {
    "id": "carnegie-centre",
    "name": "Carnegie Community Centre washrooms",
    "kind": "community",

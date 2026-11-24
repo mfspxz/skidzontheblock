@@ -27,6 +27,11 @@
 //   F. the street soak deals public poops: a day of cast
 //      relief events is deterministic and contains both
 //      facility uses and public poops.
+//   G. washroom #24 (WO-15 addendum): the Harbour Green Park
+//      washroom from the cute-city geospatial graph is in the
+//      register — exactly 24 entries — public, on legal
+//      ground, with its park-level precision stated in its
+//      provenance rather than dressed up as surveyed fact.
 //
 // Run: node tools/washrooms_test.mjs
 
@@ -218,6 +223,29 @@ const distM = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / RAW.frame.pixelsPerMe
   check('the soak deals public poops (WO-15: a soak logs public poops)', publicPoops > 0, `${publicPoops}`);
   check('some public poops are witnessed', witnessedPoops > 0, `${witnessedPoops}`);
   check('npc need is a pure function', npcNeedAt('resident-1', 40) === npcNeedAt('resident-1', 40));
+}
+
+// ---------- G: washroom #24 — Harbour Green Park (addendum) ----------
+{
+  check('the register holds exactly 24 washrooms', WASHROOMS.length === 24, `${WASHROOMS.length}`);
+  const hg = washroomById('harbour-green-park');
+  check('washroom #24 exists: Harbour Green Park', !!hg && hg.kind === 'park');
+  if (hg) {
+    check('harbour-green: public access', hg.access.type === 'public');
+    check('harbour-green: provenance names the geospatial graph',
+      hg.anchor.source.includes('cute-city-geo.json') && hg.anchor.source.includes('harbour-green-geo.json'),
+      hg.anchor.source);
+    check('harbour-green: park-level precision stated, not surveyed',
+      hg.anchor.precision === 'park-level' && /park-level/i.test(hg.anchor.source));
+    const p = projectPoint(hg.point.lat, hg.point.lon);
+    check('harbour-green: on legal ground (no footprint, no water)', !solidAt(p.x, p.y));
+    const e = elevationAt(p.x, p.y);
+    check('harbour-green: above the inlet', e !== null && e > 0.5, `elev ${e}`);
+    const a = projectPoint(hg.anchor.lat, hg.anchor.lon);
+    check('harbour-green: dealt point stays at the re-anchored park point', distM(p, a) <= 60,
+      `${distM(p, a).toFixed(1)} m`);
+    check('harbour-green: a stranger can use it', accessFor({}, hg).allowed === true);
+  }
 }
 
 console.log(`\nWASHROOMS: ${total} checks, ${failures} failures`);

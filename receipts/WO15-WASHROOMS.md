@@ -41,3 +41,11 @@ No parallel stats invented. Need (0–100) fills at 14/game-hour (+7 while a dri
 - NOT wired into main.js / the loop — integration lane's job (the host feeds persons + cast in, reads events + receipts out, the streetlife shape).
 - NPC stands in the soak are dealt around the Main & Hastings crossing (±600 m) when the host supplies no positions; real cast positions supersede.
 - Site hours are not modelled (service windows stand in for closure); the city open-data washroom file, if it ever lands in the estate, should re-anchor the public sites against it.
+
+## Addendum — washroom #24: Harbour Green Park (2026-11-24)
+
+The WO-15 lane's late correction stands: one real site inside the world frame was missed by the original 23 — a public washroom "within Harbour Green Park" (Coal Harbour), recorded as a typed feature in `~/workspace/gis/cute-city-geospatial/city/cute-city-geo.json` (feature `washrooms`, access PUBLIC, its source `harbour-green-geo.json`). It is not a City of Vancouver washrooms dataset, so the provenance claim above stands as written.
+
+Added as entry #24 in `client/data/washrooms.json`: id `harbour-green-park`, kind `park`, access `public`. **Precision is park-level and is stated as such in the entry** (`anchor.precision: "park-level"` + the source text): the anchor (49.289337, −123.121779) is the park's graph point, not a surveyed fixture location, and no more precise point was invented. Re-anchored through the estate projection (32 px/m, origin 49.320/−123.170) with the WO-15 generator's own spiral walk — the anchor itself stands on open ground, so the dealt point is the anchor (offset 0 m; world px 111969, 109229; HRDEM elevation 10.5 m, above the inlet). Harbour Green is not in the `client/js/parks.js` register, so the entry carries no `parkId`.
+
+Proof extended, not replaced: `tools/washrooms_test.mjs` section G — exactly 24 entries; #24 exists, is public, stands on legal ground (non-solid on the collision grid, above the inlet), its provenance names the geospatial graph and states the park-level precision, and a stranger can use it. Full suite: **225 checks, 0 failures** (was 210/210). Boot test still OK. Still NOT wired into main.js, still NOT deployed.

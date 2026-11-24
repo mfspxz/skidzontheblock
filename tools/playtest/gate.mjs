@@ -22,7 +22,18 @@ import { fileURLToPath } from 'node:url';
 import { diffImages } from './visual.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
+const args = {};
+{
+  const argv = process.argv.slice(2);
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith('--')) continue;
+    const eq = a.indexOf('=');
+    if (eq > 0) args[a.slice(2, eq)] = a.slice(eq + 1);
+    else if (i + 1 < argv.length && !argv[i + 1].startsWith('--')) args[a.slice(2)] = argv[++i];
+    else args[a.slice(2)] = true;
+  }
+}
 const targets = JSON.parse(readFileSync(join(HERE, 'targets.json'), 'utf8'));
 const build = args.build || (() => { const m = readFileSync(join(HERE, '..', '..', 'dist', 'BUNDLE-MANIFEST.txt'), 'utf8'); return (m.match(/Build-Id:\s*(\S+)/) || [])[1]; })();
 const runsDir = join(HERE, 'runs', build);
@@ -50,9 +61,15 @@ if (sc && index) {
   check('death distribution', sc.deaths.total === 0 || sc.deaths.maxCauseShare <= targets.deaths.maxCauseShare, `max cause share ${sc.deaths.maxCauseShare} over ${sc.deaths.total} deaths`);
   check('spawn-area deaths == 0', sc.deaths.spawnAreaDeaths <= targets.deaths.maxSpawnAreaDeaths, `${sc.deaths.spawnAreaDeaths} spawn-area deaths`);
   check('zero UNPLAYED systems', sc.unplayed.length === 0, sc.unplayed.length ? 'UNPLAYED: ' + sc.unplayed.join(', ') : 'all systems reached');
-  // Perf from REAL sessions.
+  // Perf from REAL sessions: evidence present AND the number
+  // compared. On a software-rendered shared VM this FAILS —
+  // the gate reports the number; the release receipt carries
+  // the environment caveat, never a silent pass.
   const perfRuns = index.summaries.filter(s => s.clock === 'REAL');
   check('REAL perf evidence present', perfRuns.length > 0, `${perfRuns.length} REAL runs`);
+  const p95s = perfRuns.map(s => s.perf && s.perf.p95).filter(v => typeof v === 'number');
+  const worstP95 = p95s.length ? Math.max(...p95s) : null;
+  check('REAL frame p95 vs target', worstP95 != null && worstP95 <= targets.perf.p95FrameMsMax, worstP95 != null ? `worst REAL p95 ${worstP95}ms vs ≤${targets.perf.p95FrameMsMax}ms (this box: software rendering, shared CPU — see baseline doc)` : 'no perf numbers in REAL runs');
   // Coverage: not below previous release (previous = any other runs dir with scorecards).
   check('explorer coverage present', !!sc.coverage, sc.coverage ? `ratio ${sc.coverage.ratio} (${sc.coverage.visited}/${sc.coverage.total})` : 'no explorer run in set');
   // Visual baselines.
@@ -63,6 +80,16 @@ if (sc && index) {
       const cur = sc.visual[label];
       if (!cur || cur.mean == null) { check(`visual ${label}`, false, 'not captured in this run-set'); continue; }
       check(`visual ${label} luminance`, Math.abs(cur.mean - b.mean) <= 25, `mean ${cur.mean} vs baseline ${b.mean}`);
+      // Pixel diff when both a baseline PNG and a current shot
+      // exist: catches layout/art regressions luminance hides.
+      if (b.file) {
+        const sum = index.summaries.find(s => s.session === cur.fromSession);
+        const curPath = sum && cur.file ? join(sum.dir, 'shots', cur.file) : null;
+        if (curPath && existsSync(curPath) && existsSync(join(baseDir, b.file))) {
+          const d = await diffImages(join(baseDir, b.file), curPath);
+          check(`visual ${label} pixel-diff`, !!d && d.changedRatio <= targets.visual.baselineMaxChangedPixelRatio && d.meanAbsDiff <= targets.visual.baselineMaxMeanAbsDiff, d ? `changed ${(d.changedRatio * 100).toFixed(1)}% (≤${targets.visual.baselineMaxChangedPixelRatio * 100}%), meanAbsDiff ${d.meanAbsDiff} (≤${targets.visual.baselineMaxMeanAbsDiff})` : 'diff failed');
+        }
+      }
     }
     const night = sc.visual['night-0300'];
     check('visual night-0300 measurably dark', !!night && night.mean <= targets.visual.nightStreetMaxMeanLuminance, night ? `mean luminance ${night.mean} vs ≤${targets.visual.nightStreetMaxMeanLuminance}` : 'no 03:00 capture');

@@ -1,11 +1,14 @@
 // WO-P4 visual oracles — pixel evidence the state tree cannot
-// forge. PNGs are decoded to 8-bit gray with the Playwright-bundled
-// ffmpeg (no new native deps); luminance and diffs are plain math.
+// forge. PNGs are decoded to 8-bit gray with ffmpeg; luminance
+// and diffs are plain math. NOTE: the Playwright-bundled ffmpeg
+// cannot decode PNG ("Invalid data found when processing
+// input" — proven on this box), so the system ffmpeg is
+// preferred and the bundled one is only a fallback.
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const FFMPEG = join(process.env.HOME, '.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux');
+const FFMPEG = ['/usr/bin/ffmpeg', join(process.env.HOME, '.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux')].find(p => existsSync(p)) || 'ffmpeg';
 
 function decodeGray(pngPath, width = 480) {
   return new Promise((resolve, reject) => {

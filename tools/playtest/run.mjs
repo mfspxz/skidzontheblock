@@ -83,5 +83,5 @@ const summaries = await collectSummaries();
 const sc = await buildScorecards({ build, summaries, targets: TARGETS });
 await writeFile(join(outDir, 'scorecards.json'), JSON.stringify(sc, null, 1));
 await writeFile(join(outDir, 'scorecards.md'), scorecardsMarkdown(sc));
-await writeFile(join(outDir, 'runs-index.json'), JSON.stringify({ build, generatedAt: new Date().toISOString(), summaries: summaries.map(s => ({ session: s.session, persona: s.persona, seed: s.seed, clock: s.clock, verdict: s.verdict, stepsOk: (s.steps || []).filter(x => x.ok).length, stepsTotal: (s.steps || []).length, oracleHits: s.oracleHits, deaths: s.deaths, dir: s.dir })) }, null, 1));
+await writeFile(join(outDir, 'runs-index.json'), JSON.stringify({ build, generatedAt: new Date().toISOString(), summaries: summaries.map(s => ({ session: s.session, persona: s.persona, seed: s.seed, clock: s.clock, verdict: s.verdict, stepsOk: (s.steps || []).filter(x => x.ok).length, stepsTotal: (s.steps || []).length, oracleHits: s.oracleHits, deaths: s.deaths, dir: s.dir, perf: s.perf, metrics: s.metrics })) }, null, 1));
 console.log(`[playtest] scorecards -> ${outDir}/scorecards.md (${sc.unplayed.length} UNPLAYED: ${sc.unplayed.join(', ')})`);

@@ -153,6 +153,15 @@ export const BUILDING_ART = new Map([
   // hanging sign. 140 m from the anchor and the slice's
   // thirteenth unbuilt entry. Receipts/RFC004-ART-033.md.
   [136962414, 'four-corners-bank'],
+  // The Lux, 65 E Hastings: the 2009 Gomberoff Bell Lyon
+  // nine-storey supportive-housing block — a two-storey
+  // cream-brick cap with tall narrow window slots over five
+  // red-brick floors and a sage-green two-storey podium
+  // with an arched entrance; RainCity Housing's 92 studio
+  // units on the site of the old Lux Theatre. 145 m from
+  // the anchor and the slice's fourteenth unbuilt entry.
+  // Receipts/RFC004-ART-034.md.
+  [299584086, 'the-lux'],
 ]);
 
 export function buildingArtKey(building) {

@@ -1,5 +1,5 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
-// illustrations), orders 041 + 042 + 043 + 044: SURVEYED
+// illustrations), orders 041 + 042 + 043 + 044 + 045: SURVEYED
 // BOUNDS for the park register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
@@ -44,11 +44,23 @@
 //       the surveyed bbox rect; a 27.7 m southern strip falls
 //       south of the register's latS), recorded as the
 //       expected overlap it is, not a defect.
+//   045 Nelson Park — OpenStreetMap way 37056025
+//       (leisure=park, wikidata Q28232802), cross-checked
+//       against the City parks dataset (parkid 203: 1030
+//       Bute St, 1.16 ha). Third of the thirteen census
+//       parks; no gap patch and no washroom; its entry
+//       address is the City record's (the way carries no
+//       addr tags). Its City googlemapdest point falls
+//       INSIDE the surveyed polygon, as 044's did. Its two
+//       area sources DIVERGE — polygon 21,663 m² vs the
+//       City's 11,600 m², ratio 1.87, outside the band the
+//       other four orders fell inside — recorded in the
+//       data file as the divergence it is, not smoothed.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
-// build_park_survey_042.mjs, build_park_survey_043.mjs and
-// build_park_survey_044.mjs).
+// build_park_survey_042.mjs, build_park_survey_043.mjs,
+// build_park_survey_044.mjs and build_park_survey_045.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -67,12 +79,15 @@
 // gives 323 Jervis St, the City record 480 Broughton Street;
 // the park sits between the two streets and both are carried
 // (entry keeps the gap patch's; City's verbatim in the data
-// file's provenance).
+// file's provenance). Nelson Park's divergence is AREA, not
+// address: 21,663 m² vs 11,600 m² (ratio 1.87) — both figures
+// on record in the data file's checks.areaDivergence.
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
 // (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md +
-// RFC004-044.md, "Owed to integration"). Nothing here edits
+// RFC004-044.md + RFC004-045.md, "Owed to integration").
+// Nothing here edits
 // parks.js, and unknown ids read null, never a forked guess.
 
 import PARK_SURVEY from '../../data/park-survey.json' with { type: 'json' };

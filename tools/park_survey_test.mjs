@@ -10,18 +10,23 @@
 // the generators are preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs
 // (041), build_park_survey_042.mjs (042),
-// build_park_survey_043.mjs (043) and
-// build_park_survey_044.mjs (044).
+// build_park_survey_043.mjs (043),
+// build_park_survey_044.mjs (044) and
+// build_park_survey_045.mjs (045).
 // Orders covered: 041 harbour-green, 042 coal-harbour,
-// 043 cathedral-square, 044 devonian-harbour. The first two
-// close gap-patch bounds (gap point + dealt washroom as
-// containment anchors); 043 and 044 are census parks — no gap
-// patch, no washroom — so their per-entry recomputations take
-// the shapes their data supports (see the 043/044 blocks
-// below). 044 additionally carries the flagged register
-// overlap PARKS-GAP predicted: its surveyed bbox intersects
-// stanley-park's register bbox, measured and recorded, so
-// its no-collision check is the overlap recomputation.
+// 043 cathedral-square, 044 devonian-harbour, 045 nelson-park.
+// The first two close gap-patch bounds (gap point + dealt
+// washroom as containment anchors); 043, 044 and 045 are
+// census parks — no gap patch, no washroom — so their
+// per-entry recomputations take the shapes their data
+// supports (see the 043/044 blocks below). 044 additionally
+// carries the flagged register overlap PARKS-GAP predicted:
+// its surveyed bbox intersects stanley-park's register bbox,
+// measured and recorded, so its no-collision check is the
+// overlap recomputation. 045's two area sources DIVERGE
+// (ratio 1.87, outside the 0.5–1.5 band the other four fell
+// inside) — its area check proves the recorded divergence is
+// the measured one, not a smoothed agreement.
 // Run: node tools/park_survey_test.mjs
 import SURVEY from '../client/data/park-survey.json' with { type: 'json' };
 import GAP from '../client/data/parks-gap.json' with { type: 'json' };
@@ -72,7 +77,7 @@ function rectAreaM2(b) {
 
 // ---- the file's own shape ---------------------------------------
 ok(SURVEY.format === 'skidz-park-survey/1', 'format tag is skidz-park-survey/1');
-ok(SURVEY.entries.length === 4, 'exactly four surveyed entries (041 + 042 + 043 + 044)');
+ok(SURVEY.entries.length === 5, 'exactly five surveyed entries (041 + 042 + 043 + 044 + 045)');
 
 // Per-park facts, each traceable to a named source: the gap
 // patch (address, point), the dealt washroom (id, parkId), the
@@ -81,7 +86,10 @@ ok(SURVEY.entries.length === 4, 'exactly four surveyed entries (041 + 042 + 043 
 // the City record and its anchor shape is 'city-dest' (the
 // dest point falls OUTSIDE its polygon). 044's shape is
 // 'city-dest-inside' (the point falls inside) plus the flagged
-// registerOverlap PARKS-GAP predicted for it.
+// registerOverlap PARKS-GAP predicted for it. 045 shares
+// 044's 'city-dest-inside' shape (no register overlap) and
+// adds areaDivergence: its polygon/City area ratio (1.87)
+// falls OUTSIDE the magnitude band, on record.
 const FACTS = [
   {
     id: 'harbour-green', name: 'Harbour Green Park',
@@ -114,6 +122,14 @@ const FACTS = [
     washroomId: null, washroomLabel: null,
     osmId: 37056115, wikidata: 'Q22626664', vertices: 79,
     parkid: 18, cityHectare: 4.42, cityM2: 44200,
+  },
+  {
+    id: 'nelson-park', name: 'Nelson Park',
+    address: '1030 Bute St, Vancouver, BC', addressSource: 'the City record',
+    anchors: 'city-dest-inside', areaDivergence: 1.87,
+    washroomId: null, washroomLabel: null,
+    osmId: 37056025, wikidata: 'Q28232802', vertices: 31,
+    parkid: 203, cityHectare: 1.16, cityM2: 11600,
   },
 ];
 
@@ -158,7 +174,7 @@ for (const f of FACTS) {
     ok(e.checks.gapPointInsidePolygon === true && e.checks.washroomAnchorInsidePolygon === true,
       `${f.id}: the file's own containment flags agree with the recomputation`);
   } else if (f.anchors === 'city-dest-inside') {
-    // 044's shape: no gap point, no washroom. The City
+    // 044/045's shape: no gap point, no washroom. The City
     // record's googlemapdest falls INSIDE the polygon — the
     // mirror of 043's near-miss — and the file records the
     // inside as the inside it is. The register overlap this
@@ -204,7 +220,21 @@ for (const f of FACTS) {
   ok(e.area.cityHectare === f.cityHectare && e.area.cityM2 === f.cityM2,
     `${f.id}: City area carried verbatim (${f.cityHectare} ha)`);
   const ratio = e.area.osmPolygonM2 / e.area.cityM2;
-  ok(ratio >= 0.5 && ratio <= 1.5, `${f.id}: polygon and City areas agree in magnitude (ratio ${ratio.toFixed(2)} — both figures on record, not smoothed)`);
+  if (f.areaDivergence) {
+    // 045's measured divergence: the polygon measures 1.87×
+    // the City's published figure — OUTSIDE the magnitude
+    // band. The check proves the file's recorded divergence
+    // is the recomputed one (both figures exact, the ratio
+    // the ratio), not a typo and not smoothed toward agreement.
+    ok(Math.abs(ratio - f.areaDivergence) <= 0.01 && ratio > 1.5,
+      `${f.id}: polygon and City areas DIVERGE as recorded (ratio ${ratio.toFixed(2)} — outside the 0.5–1.5 band, both figures on record, not adjudicated)`);
+    ok(e.checks.areaDivergence && Math.abs(e.checks.areaDivergence.ratioOsmToCity - ratio) <= 0.01 &&
+       e.checks.areaDivergence.osmPolygonM2 === e.area.osmPolygonM2 &&
+       e.checks.areaDivergence.cityM2 === e.area.cityM2,
+      `${f.id}: the file's own areaDivergence record carries the recomputed figures`);
+  } else {
+    ok(ratio >= 0.5 && ratio <= 1.5, `${f.id}: polygon and City areas agree in magnitude (ratio ${ratio.toFixed(2)} — both figures on record, not smoothed)`);
+  }
 
   // ---- the projected rect lives in the world ----------------------
   ok(projectLon(bb.lonW) >= 0 && projectLat(bb.latN) >= 0 &&
@@ -273,16 +303,16 @@ ok(chEntry.provenance.cityRecord.streetnumber === '480' &&
   'coal-harbour: City address (480 Broughton St) carried verbatim beside the gap patch\'s 323 Jervis St — divergence recorded, not smoothed');
 
 // ---- the module surface ---------------------------------------------
-ok(surveyedParks().length === 4 && surveySummary().count === 4 &&
-   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour',
-  'module lists the survey (all four orders, data order)');
+ok(surveyedParks().length === 5 && surveySummary().count === 5 &&
+   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park',
+  'module lists the survey (all five orders, data order)');
 for (const f of FACTS) {
   const e = entriesById.get(f.id);
   ok(surveyedPark(f.id) === e, `surveyedPark('${f.id}') returns the entry by identity`);
   ok(JSON.stringify(registerEntry(f.id)) === JSON.stringify(e.registerEntry), `registerEntry('${f.id}') matches the data file`);
   ok(parkPolygon(f.id) === e.polygon, `parkPolygon('${f.id}') returns the polygon by identity`);
 }
-ok(surveyedPark('nelson-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
-  'unsurveyed ids read null, never a forked guess (nelson-park is order 045, not this file)');
+ok(surveyedPark('barclay-heritage-square') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
+  'unsurveyed ids read null, never a forked guess (barclay-heritage-square is order 046, not this file)');
 
 console.log(`\npark_survey_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

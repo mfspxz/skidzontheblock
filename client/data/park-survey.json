@@ -1,6 +1,6 @@
 {
   "format": "skidz-park-survey/1",
-  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour).",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park).",
   "frame": {
     "originLat": 49.32,
     "originLon": -123.17,
@@ -872,6 +872,198 @@
           "retrieved": "2026-11-24"
         },
         "census": "receipts/PARKS-GAP.md — two records are this park's starting evidence: the name census (Devonian Harbour among the real in-frame parks with zero estate sources — absence of a source, not of the park) and the \"Examined and excluded\" note, which recorded its ground as covered by the register's Stanley Park bounds (lonE −123.11944, latS 49.29300) and so already painted as Stanley Park. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's (the OSM way carries no addr tags, so no second source corroborates it). The overlap the audit predicted is measured in checks.registerOverlap."
+      }
+    },
+    {
+      "id": "nelson-park",
+      "name": "Nelson Park",
+      "address": "1030 Bute St, Vancouver, BC",
+      "registerEntry": {
+        "id": "nelson-park",
+        "name": "Nelson Park",
+        "lonW": -123.1311708,
+        "lonE": -123.128137,
+        "latS": 49.2818516,
+        "latN": 49.2838359,
+        "note": "The West End park at Bute & Nelson — a full city block of lawns."
+      },
+      "polygon": [
+        [
+          -123.1301935,
+          49.2838359
+        ],
+        [
+          -123.1302096,
+          49.2838318
+        ],
+        [
+          -123.130223,
+          49.2838267
+        ],
+        [
+          -123.1302335,
+          49.2838201
+        ],
+        [
+          -123.131138,
+          49.2832223
+        ],
+        [
+          -123.1311692,
+          49.2832017
+        ],
+        [
+          -123.1311708,
+          49.2831977
+        ],
+        [
+          -123.1311701,
+          49.2831936
+        ],
+        [
+          -123.1311355,
+          49.2831708
+        ],
+        [
+          -123.1291253,
+          49.2818686
+        ],
+        [
+          -123.1290995,
+          49.2818516
+        ],
+        [
+          -123.1290847,
+          49.2818536
+        ],
+        [
+          -123.1290573,
+          49.2818712
+        ],
+        [
+          -123.1290046,
+          49.2819072
+        ],
+        [
+          -123.1290002,
+          49.2819149
+        ],
+        [
+          -123.1289923,
+          49.2819417
+        ],
+        [
+          -123.1282611,
+          49.2824257
+        ],
+        [
+          -123.1282373,
+          49.2824346
+        ],
+        [
+          -123.128203,
+          49.2824385
+        ],
+        [
+          -123.1281908,
+          49.2824391
+        ],
+        [
+          -123.1281778,
+          49.2824449
+        ],
+        [
+          -123.1281559,
+          49.2824612
+        ],
+        [
+          -123.1281422,
+          49.2824804
+        ],
+        [
+          -123.128138,
+          49.2824911
+        ],
+        [
+          -123.128137,
+          49.2825118
+        ],
+        [
+          -123.1281445,
+          49.2825282
+        ],
+        [
+          -123.1281504,
+          49.282537
+        ],
+        [
+          -123.1301371,
+          49.283821
+        ],
+        [
+          -123.1301504,
+          49.2838274
+        ],
+        [
+          -123.1301676,
+          49.2838335
+        ],
+        [
+          -123.1301935,
+          49.2838359
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 21663,
+        "cityHectare": 1.16,
+        "cityM2": 11600
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "areaDivergence": {
+          "osmPolygonM2": 21663,
+          "cityM2": 11600,
+          "ratioOsmToCity": 1.87,
+          "note": "MEASURED DIVERGENCE, on record: the OSM polygon measures 21663 m² against the City's published 1.16 ha (11600 m²) — ratio 1.87, outside the magnitude band (0.5–1.5) every earlier order's two sources fell inside (041: 0.76, 042: 0.97, 043: 1.22, 044: 0.98). Both figures ship side by side per 041's rule; this lane does not adjudicate between its sources and does not shrink either figure toward the other."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37056025,
+          "tags": {
+            "leisure": "park",
+            "name": "Nelson Park",
+            "wikidata": "Q28232802"
+          },
+          "vertices": 31,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T13:28:35Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 203,
+          "name": "Nelson Park",
+          "official": 1,
+          "hectare": 1.16,
+          "streetnumber": "1030",
+          "streetname": "Bute Street",
+          "ewstreet": "Nelson Street",
+          "nsstreet": "Bute Street",
+          "neighbourhoodname": "West End",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.129558,
+            "lat": 49.282855
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, recomputed in the test) — recorded as the inside it is, as with 044; the mirror of 043, whose dest point fell 3.3 m outside.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Nelson Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's (the OSM way carries no addr tags, so no second source corroborates it)."
       }
     }
   ]

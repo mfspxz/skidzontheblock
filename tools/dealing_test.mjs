@@ -263,5 +263,47 @@ console.log('— the same night replays the same —');
   eq(run(), run(), 'same seeds → same sale, same fold');
 }
 
+// ------------------------------------------------------------------ the stall's reach
+console.log('— the stall interact radius: the authored 11 m —');
+{
+  const { Map } = await import('../client/js/map.js');
+  const ppm = Map.pixelsPerMeter;
+  eq(ppm, 32, 'the shipped frame is 32 px/m');
+  const radiusPx = Math.round(11 * ppm);
+  eq(radiusPx, 352, 'the authored 11 m restates to 352 px at the shipped frame');
+
+  // The serves below run the real update() path — the
+  // interact press is the only stubbed edge; the gate
+  // under test is isNearStall itself (receipts/
+  // STALL-RADIUS.md). The checker settles clean, so a
+  // passed gate receipts a 'served' event.
+  let rngState = 123456789;
+  const rng = () => {
+    rngState = (Math.imul(rngState, 1103515245) + 12345) & 0x7fffffff;
+    return rngState / 0x80000000;
+  };
+  const press = { isPressed: (action) => action === 'interact' };
+  const cleanChecker = (done) => done({ clean: true, fill: 1 });
+  const serveFrom = (dx) => {
+    JamEconomy.init({ x: 20000, y: 20000, rng, bagChecker: cleanChecker, day: 1 });
+    JamEconomy.consumeEvents();
+    const player = { x: 20000 + dx, y: 20000 };
+    const near = JamEconomy.isNearStall(player);
+    JamEconomy.update(0.016, { player, input: press, bagChecker: cleanChecker });
+    const served = JamEconomy.consumeEvents().some((event) => event.type === 'served');
+    return { near, served };
+  };
+
+  const atEdge = serveFrom(radiusPx);
+  eq(atEdge.near, true, 'the player at the authored 11 m edge is within reach of the stall');
+  eq(atEdge.served, true, 'the interact press at the edge serves the first waiting buyer');
+  const beyond = serveFrom(radiusPx + 1);
+  eq(beyond.near, false, 'one pixel past the authored edge is out of reach');
+  eq(beyond.served, false, 'no serve fires from beyond the edge');
+  const midBand = serveFrom(200);
+  eq(midBand.near, true, '200 px (6.25 m) reaches — the stale 88 px radius (2.75 m) refused this');
+  eq(midBand.served, true, 'the mid-band serve fires');
+}
+
 console.log(`\ndealing_test: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);

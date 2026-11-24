@@ -4,7 +4,15 @@ import { CONFIG } from '../config.js';
 import { Input } from '../input.js';
 import { Map } from '../map.js';
 
-const STALL_INTERACT_RADIUS = 88;
+// The stall's interact radius, in real metres off the
+// world's one scale — restated 2026-11-24
+// (receipts/STALL-RADIUS.md). It was a raw px constant
+// authored at the old 8 px/m frame: 88 px was 11 m
+// then; at the shipped 32 px/m it had shrunk to
+// 2.75 m, so the player had to stand implausibly
+// close to work the stall. The metres below restore
+// the authored 11 m.
+const STALL_INTERACT_RADIUS = Math.round(11 * Map.pixelsPerMeter);
 // The stall's and queue's standing geometry, in real
 // metres off Map.stallAnchor / the stall — restated
 // 2026-11-24 (receipts/A1-ANCHOR.md). These were raw px

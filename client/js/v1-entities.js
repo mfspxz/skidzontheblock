@@ -4,10 +4,13 @@ import { AudioSFX } from './audio.js';
 import { createWeatherClient, updateWeather, survivalEffects, vancouverNow } from './weather.js';
 import {
   createZoneSpawner, dealBarCrowds, dealStallCrowds, dealGrandmothers, dealDealerCourt, dealTribes, dialogueGroupFor,
+  dealStreetCorners, dealServiceDoors, dealCongaLines,
   vendorStateAt, vendorRecordFor, NPC_IDENTITIES,
 } from './npc.js';
+import { streetLifeAt } from './systems/streetlife.js';
+import { reverseOverdose } from './survival.js';
 import { Economy as V1Economy } from './v1-economy.js';
-import { zoneAtAll } from './v1-corners.js';
+import { zoneAtAll, ALL_ZONES } from './v1-corners.js';
 import { createEncounterRunner } from './minigames.js';
 import { createNpcExchange } from './npc-exchange.js';
 import { Factions } from './systems/factions.js';
@@ -40,6 +43,18 @@ export const CAR_TUNING = {
   playerHalfWidth: 6, // the bus hazard's body box (BUS_TUNING)
   playerHalfHeight: 8,
 };
+// Cybertruck warning discipline (LIVE-DEFECT fix, 2026-11-23):
+// the telegraph banner is a warning TO THE PLAYER. It used to
+// fire on every telegraph of every truck — with people dealt
+// all over the block, each truck re-telegraphed every ~2.2 s,
+// and the single notice slot became a permanent CYBERTRUCK
+// banner that clobbered every other notice in the game
+// (measured: 323 banners in 180 s of standing still, 80% of
+// all notices shown). The banner now fires only when a truck
+// is coming at the player, and this shared cooldown keeps two
+// trucks from chaining it.
+const CYBER_WARNING_COOLDOWN_S = 8;
+let cyberWarningCooldown = 0;
 // Drawn size is hit size: one table for drawTraffic and the
 // collision rect, so what you see is what runs you over.
 function vehicleSize(type) {
@@ -100,6 +115,24 @@ let stallCrowdBodies = [];
 let grandmotherBodies = [];
 let courtBodies = [];
 let tribeBodies = [];
+// WO-10: the street-alive layers (npc.js dealers over
+// street-life.json + systems/streetlife.js ambient events).
+let streetCornerBodies = [];
+let serviceDoorBodies = [];
+let congaBodies = [];
+let streetLifeNow = { events: [], bodies: [], acts: [] };
+let lastChantAt = -Infinity;
+let congaScatter = { at: -Infinity, index: 0, combo: 0 };
+// WO-10 density: the census used to sync ONLY the zone
+// under the player's feet, so the street held one face's
+// cast at a time and read empty. Spawners now cache per
+// zone and sync every zone whose centroid stands within
+// CENSUS_RADIUS_PX of the player — the surrounding faces
+// are populated too, and the witness census sees them.
+// (v13 integration: 1,500 px at the old frame = 187.5 m
+// → 6,000 on the life-size frame.)
+const CENSUS_RADIUS_PX = 6000;
+const zoneSpawners = new globalThis.Map();
 // WO-006 patrol pressure, blended into updatePolice. The
 // no-governor record is the identity blend (floor 0, scale
 // 1, the shipped 150 px observe distance).
@@ -114,6 +147,7 @@ function ensurePopulationSurfaces() {
   if (spawner && gov === spawnerGovernor) return;
   spawnerGovernor = gov;
   spawner = createZoneSpawner({ governor: gov, routines: true });
+  zoneSpawners.clear();
   encounterRunner = createEncounterRunner({
     governor: gov,
     // npc-exchange refuses to exist without a governor —
@@ -136,8 +170,39 @@ function updatePopulation() {
   // three honest shapes.
   const { active } = spawner.sync({
     zone, hour: clock.hour, minuteOfDay, weather: weather.effects,
+    // Population density (v13 integration): the date lets
+    // the sourced model pick the day type and fire its
+    // cheque-day pulse (systems/density.js).
+    date: new Date(),
   });
+  // WO-10 density: the player's own zone keeps the primary
+  // spawner (its sync above is the shipped behaviour); the
+  // SURROUNDING faces sync through cached per-zone spawners
+  // so the street around the player is populated too. A
+  // neighbouring spawner is created on first sight and its
+  // unchanged deals are no-ops, exactly like the primary's.
   population = active;
+  {
+    const near = [];
+    for (const z of ALL_ZONES) {
+      if (zone && z.id === zone.id) continue;
+      const d = Math.hypot(z.centroid.x - Player.x, z.centroid.y - Player.y);
+      if (d <= CENSUS_RADIUS_PX) near.push(z);
+    }
+    const nearIds = new Set(near.map((z) => z.id));
+    for (const id of [...zoneSpawners.keys()]) {
+      if (!nearIds.has(id)) zoneSpawners.delete(id);
+    }
+    for (const z of near) {
+      let zs = zoneSpawners.get(z.id);
+      if (!zs) {
+        zs = createZoneSpawner({ governor: gov, routines: true });
+        zoneSpawners.set(z.id, zs);
+      }
+      const res = zs.sync({ zone: z, hour: clock.hour, minuteOfDay, weather: weather.effects, date: new Date() });
+      population = population.concat(res.active);
+    }
+  }
   barCrowdBodies = dealBarCrowds({ weekday: clock.weekday, minuteOfDay });
   // Wave-3: the dealing stall's own street cast — the
   // stall stands in no zone, so this dealt layer (not the
@@ -160,6 +225,49 @@ function updatePopulation() {
   // north corners (npc.js dealTribes). The goof economy's
   // tribe rung resolves against these bodies.
   tribeBodies = dealTribes({ minuteOfDay });
+  // WO-10: the real corners (smokes sellers, the hustle
+  // strips), the crews and mutant clusters, the service
+  // doors' people, the conga line, and the ambient-life
+  // events — all dealt layers over street-life.json /
+  // systems/streetlife.js, merged into the census below so
+  // the witness system sees the street the player sees.
+  streetCornerBodies = dealStreetCorners({ minuteOfDay });
+  serviceDoorBodies = dealServiceDoors({ minuteOfDay });
+  const minuteFloat = (clock.hourFloat !== undefined ? clock.hourFloat : clock.hour + clock.minute / 60) * 60;
+  congaBodies = dealCongaLines({ day: context?.game?.day || 1, minuteFloat });
+  streetLifeNow = streetLifeAt({ day: context?.game?.day || 1, minuteFloat });
+  // WO-10: the conga, lived with. Near the line you can
+  // HEAR it (a notify on a cooldown, not a per-frame bark);
+  // walk THROUGH it and it scatters — the bodies behind
+  // the break jitter for a few game-seconds, the combo
+  // counter climbs, and the journal notes the potential,
+  // GTA 2 Elvis-line bookkeeping.
+  if (congaBodies.length && context?.notify) {
+    let nearest = Infinity;
+    let nearestBody = null;
+    for (const body of congaBodies) {
+      const d = distance(Player, body);
+      if (d < nearest) { nearest = d; nearestBody = body; }
+    }
+    // (v13 integration: the chant carries 21.25 m → 680 px;
+    // walking through the line is a 2 m contact → 64 px.)
+    if (nearest < 680 && minuteFloat - lastChantAt > 0.4) {
+      lastChantAt = minuteFloat;
+      context.notify('bro bro bro bro bro…');
+    }
+    if (nearest < 64 && minuteFloat - congaScatter.at > 0.2) {
+      congaScatter = { at: minuteFloat, index: nearestBody.congaIndex ?? 0, combo: congaScatter.combo + 1 };
+      if (context.game?.journal?.legit) {
+        context.game.journal.legit.push(`Conga scattered ×${congaScatter.combo} — ${congaBodies.length} Ken Sim guys, signs up, chanting. Combo potential, if you keep walking the line.`);
+      }
+      context.notify(`CONGA SCATTERED ×${congaScatter.combo}`);
+    }
+  }
+  if (congaScatter.at && minuteFloat - congaScatter.at < 0.15) {
+    congaBodies = congaBodies.map((body, i) => (i > congaScatter.index
+      ? { ...body, x: body.x + (((i * 37) % 41) - 20) * 4, y: body.y + (((i * 53) % 31) - 15) * 4, state: 'scattered' }
+      : body));
+  }
   // S6a: walking out of earshot walks from a pending dealer
   // offer — the walk half of check-first/trust-or-walk.
   if (pendingDealerOffer && distance(Player, pendingDealerOffer.body) > 140) {
@@ -223,6 +331,13 @@ function populationBodies() {
     ...grandmotherBodies.map((body) => stableBody(body, 'grandmother')),
     ...courtBodies.map((body) => stableBody(body, 'dealer-court')),
     ...tribeBodies.map((body) => stableBody(body, 'tribe')),
+    // WO-10 layers: corners, service doors, the conga
+    // line, and the ambient events' bodies — the street's
+    // life is census, so witnesses react to it.
+    ...streetCornerBodies.map((body) => stableBody(body, body.source || 'street-corner')),
+    ...serviceDoorBodies.map((body) => stableBody(body, 'service-door')),
+    ...congaBodies.map((body) => stableBody(body, 'conga-line')),
+    ...streetLifeNow.bodies.map((body) => stableBody(body, 'streetlife')),
   ];
   const seen = new Set(all.map((body) => body.id));
   for (const id of [...stableBodies.keys()]) {
@@ -260,6 +375,7 @@ let pendingDealerOffer = null;
 
 function populationPrompt(body) {
   if (!body) return '';
+  if (body.role === 'smokes-seller') return `E buy cheap smokes ($${body.smokesPrice ?? 4}) — ${body.named ? body.name : 'the corner'}, ${body.place || 'the corner'}`;
   if (body.populationSource === 'bar-crowd') return `E talk to ${body.name || 'the uni kids'}`;
   if (body.type === 'connection') return `E take the court's audience — ${body.name}`;
   if (pendingDealerOffer && pendingDealerOffer.body === body) {
@@ -285,6 +401,24 @@ function populationPrompt(body) {
 // engine (U-043 hookup, below): their deal closes
 // through the conversation's buy effect instead.
 function encounterInteract(body, opts = {}) {
+  // WO-10: the smokes corners sell smokes — cheap, at the
+  // corner price dealt on the body (STREET_LIFE_DIALS via
+  // npc.js), settled in cash against the economy book,
+  // the convenience-till pattern.
+  if (body.role === 'smokes-seller') {
+    const price = body.smokesPrice ?? 4;
+    if (context.getState().cash < price) {
+      context.notify(`${body.place || 'The corner'}: smokes are $${price}. The corner is cheap, not free.`);
+      return { kind: 'smokes', outcome: 'no-cash', npcName: body.name || null };
+    }
+    context.changeCash(-price);
+    V1Economy.addItem('cigarettes', 1, 'smokes-corner', body.id);
+    context.notify(body.voice
+      ? `"${body.voice}" — cheap smokes, $${price}, a pack in the book.`
+      : `Cheap smokes from ${body.place || 'the corner'} — $${price}, a pack in the book.`);
+    AudioSFX.play('cash');
+    return { kind: 'smokes', outcome: 'bought', npcName: body.name || null };
+  }
   if (body.populationSource === 'bar-crowd') {
     const group = dialogueGroupFor(body.dialogueTag);
     const lines = group ? group.resolvedLines : [];
@@ -489,6 +623,9 @@ function routeDialogueEffect(body, effect) {
 const POPULATION_COLORS = {
   vendor: '#ff941f', dealer: '#e927a9', outreach: '#28d6dc',
   security: '#f5e84a', law: '#aeb6b3', regular: '#77717b', student: '#d9a066',
+  // WO-10 roles: the mutant's sick green, the crew's rust,
+  // the conga's cardboard tan.
+  mutant: '#8bd450', crew: '#b0563a', conga: '#d9c08a',
 };
 
 // New per-frame draw, wired by the integration pass and
@@ -496,19 +633,85 @@ const POPULATION_COLORS = {
 // population only — Entities.draw/drawOverlay remain
 // uncalled, as shipped.
 function drawPopulation(ctx) {
-  for (const body of population) drawPopulationBody(ctx, body);
-  for (const body of barCrowdBodies) drawPopulationBody(ctx, body);
+  // RENDERER-SPEC §4.3: bodies draw in feet order across
+  // every census layer — in a crowd, the body in front
+  // (greater y) paints over the one behind. Draw order
+  // only; the census arrays themselves are untouched.
+  const bodies = [
+    ...population, ...barCrowdBodies,
+    // WO-10 layers draw with the census they belong to.
+    ...streetCornerBodies, ...serviceDoorBodies, ...congaBodies, ...streetLifeNow.bodies,
+  ].sort((a, b) => a.y - b.y);
+  for (const body of bodies) drawPopulationBody(ctx, body);
 }
 
 function drawPopulationBody(ctx, body) {
   const color = POPULATION_COLORS[body.type] || POPULATION_COLORS[body.role] || '#77717b';
+  // WO-10: the fall-down states (streetlife.js) — a body
+  // that is down is drawn DOWN: lying along the ground,
+  // GTA 2 knock-out flat, not standing at half height.
+  // (RENDERER-SPEC §4.2: the lying body is the standard
+  // body on its side, ~44px long.)
+  if (body.state === 'down' || body.state === 'falling' || body.state === 'recovering') {
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.fillRect(body.x - 20, body.y + 6, 40, 4);
+    ctx.fillStyle = color;
+    ctx.fillRect(body.x - 19, body.y + 1, 30, 8);
+    ctx.fillStyle = '#d9a066';
+    ctx.fillRect(body.x + 10, body.y + 1, 9, 8);
+    if (body.state === 'falling') {
+      ctx.fillStyle = 'rgba(233,39,169,0.8)';
+      ctx.fillRect(body.x - 2, body.y - 12, 3, 8);
+    }
+    return;
+  }
+  if (body.state === 'kneeling') {
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.fillRect(body.x - 13, body.y + 8, 26, 4);
+    ctx.fillStyle = color;
+    ctx.fillRect(body.x - 9, body.y - 8, 18, 16);
+    ctx.fillStyle = '#d9a066';
+    ctx.fillRect(body.x - 7, body.y - 20, 14, 12);
+    return;
+  }
+  // RENDERER-SPEC §4.2: the standard body — authored 64x96,
+  // displayed 32x48, feet line unchanged at body.y + 10.
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
-  ctx.fillRect(body.x - 9, body.y + 8, 18, 4);
+  ctx.fillRect(body.x - 13, body.y + 8, 26, 4);
+  ctx.fillStyle = '#17151f';
+  ctx.fillRect(body.x - 10, body.y + 5, 9, 5);
+  ctx.fillRect(body.x + 1, body.y + 5, 9, 5);
+  ctx.fillStyle = '#24202a';
+  ctx.fillRect(body.x - 9, body.y - 4, 8, 10);
+  ctx.fillRect(body.x + 1, body.y - 4, 8, 10);
+  ctx.fillStyle = '#17151f';
+  ctx.fillRect(body.x - 12, body.y - 24, 24, 19);
   ctx.fillStyle = color;
-  ctx.fillRect(body.x - 7, body.y - 6, 14, 16);
+  ctx.fillRect(body.x - 10, body.y - 24, 20, 17);
+  ctx.fillRect(body.x - 14, body.y - 22, 4, 12);
+  ctx.fillRect(body.x + 10, body.y - 22, 4, 12);
   ctx.fillStyle = '#d9a066';
-  ctx.fillRect(body.x - 6, body.y - 14, 12, 9);
-  if (body.name) label(ctx, String(body.name).toUpperCase(), body.x, body.y - 20, color);
+  ctx.fillRect(body.x - 14, body.y - 11, 4, 4);
+  ctx.fillRect(body.x + 10, body.y - 11, 4, 4);
+  ctx.fillRect(body.x - 8, body.y - 38, 16, 15);
+  ctx.fillStyle = '#d9a066';
+  ctx.fillRect(body.x - 7, body.y - 36, 14, 12);
+  ctx.fillStyle = '#24202a';
+  ctx.fillRect(body.x - 8, body.y - 38, 16, 6);
+  // WO-10: the conga line's cardboard — a sign board on
+  // the back, its text legible over the shoulder.
+  if (body.signBack) {
+    ctx.fillStyle = '#b08954';
+    ctx.fillRect(body.x - 17, body.y - 46, 34, 15);
+    ctx.strokeStyle = '#6e5327';
+    ctx.strokeRect(body.x - 17, body.y - 46, 34, 15);
+    ctx.fillStyle = '#2b1d08';
+    ctx.font = 'bold 6px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('KEN SIM!', body.x, body.y - 39);
+    ctx.fillText('PRZ HERP!', body.x, body.y - 33);
+  }
+  if (body.name) label(ctx, String(body.name).toUpperCase(), body.x, body.y - (body.signBack ? 52 : 44), color);
 }
 
 function weatherView() {
@@ -574,13 +777,85 @@ function walkable(x, y) {
 
 function nearestWalkable(x, y) {
   if (walkable(x, y)) return { x, y };
-  for (let radius = 16; radius <= 96; radius += 16) {
-    for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 4) {
-      const candidate = { x: x + Math.cos(angle) * radius, y: y + Math.sin(angle) * radius };
-      if (walkable(candidate.x, candidate.y)) return candidate;
+  // LIVE-DEFECT fix (2026-11-23): the old search probed 8 rays
+  // at 16px steps out to 96px — bodies dealt a few px from open
+  // ground fell between the rays, and the fallback teleported
+  // them to spawnPoints[0]. Measured: 8 of the 96 Hastings
+  // dealers landed exactly on the player's spawn, stacked in a
+  // pile the player spawns into. The search is now a dense
+  // expanding lattice that finds the CLOSEST open ground to
+  // where the body was dealt; a dealt spawn corner remains
+  // only as the last resort for a point with no open ground
+  // within 60 metres. The bound is
+  // in metres (Map.pixelsPerMeter) so the search covers the
+  // same ground whatever scale the world is compiled at.
+  const maxRadius = 60 * Map.pixelsPerMeter;
+  for (let radius = 4; radius <= maxRadius; radius += 4) {
+    let best = null;
+    let bestD = Infinity;
+    // (v13 integration: walk the ring's perimeter cells
+    // directly, in the same dx-then-dy order the old full-
+    // square scan visited them, so the winner is identical —
+    // the old scan visited (2r/4+1)^2 cells per ring to test
+    // the ~8r/4 on the ring, which at the life-size frame's
+    // 1,920px bound made a no-open-ground search ~37M probes:
+    // measured at 94% of all CPU in the loop harness, where
+    // snapServiceBase's off-world re-base targets exhausted
+    // it several times a second. Same candidates, same
+    // closest winner, ~40x less work.)
+    const test = (dx, dy) => {
+      const cx = x + dx;
+      const cy = y + dy;
+      if (walkable(cx, cy)) {
+        const d = dx * dx + dy * dy;
+        if (d < bestD) { bestD = d; best = { x: cx, y: cy }; }
+      }
+    };
+    for (let dx = -radius; dx <= radius; dx += 4) {
+      if (Math.abs(dx) === radius) {
+        for (let dy = -radius; dy <= radius; dy += 4) test(dx, dy);
+      } else {
+        test(dx, -radius);
+        test(dx, radius);
+      }
+    }
+    if (best) return best;
+  }
+  // Last resort (LIVE-DEFECT, 2026-11-23): never the player's
+  // own spawn by default — that default IS the pile-up. Take
+  // the nearest dealt spawn corner to the point instead (the
+  // spawn corners are verified sidewalk), so the rare body
+  // dealt over ground with nothing open within 60 m — e.g.
+  // territory the world compiler has not dealt yet — lands
+  // spread across the corners, not stacked on the player.
+  const corners = [...Map.spawnPoints].sort(
+    (a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y),
+  );
+  for (const corner of corners) if (walkable(corner.x, corner.y)) return { x: corner.x, y: corner.y };
+  return Map.spawnPoints[0];
+}
+
+// Service vehicles base on open street (LIVE-DEFECT fix,
+// 2026-11-23). Their dealt bases were raw spawn-relative
+// offsets, and 6 of the 8 landed inside building geometry —
+// and since the patrol line is the base's y, those vehicles
+// drove their whole shift along a line through the block. A
+// base now snaps to the nearest avenue's lane and walks the
+// lane to open ground (road bands carry solid blobs of their
+// own, so the lane alone is not proof enough).
+function snapServiceBase(point) {
+  let street = null;
+  for (const candidate of Map.streets) {
+    if (!street || Math.abs(point.y - candidate.centerY) < Math.abs(point.y - street.centerY)) street = candidate;
+  }
+  const side = point.y >= street.centerY ? 18 : -18;
+  for (const laneY of [street.centerY + side, street.centerY - side]) {
+    for (const dx of [0, -24, 24, -48, 48, -96, 96, -192, 192, -384, 384, -768, 768]) {
+      const x = point.x + dx;
+      if (walkable(x, laneY)) return { x, y: laneY };
     }
   }
-  return Map.spawnPoints[0];
+  return nearestWalkable(point.x, point.y);
 }
 
 // --- WO-18: PARKED RIDES, THE WAY THE BLOCK PARKS THEM --------
@@ -743,18 +1018,25 @@ function init(entityContext) {
   const spawn = Map.spawnPoints[0];
   const hastings = Map.streets[2];
   rides = planRideParking();
-  const policeBase = { x: spawn.x - 450, y: spawn.y - 40 };
-  const medicalBase = { x: spawn.x - 600, y: spawn.y + 120 };
-  const fireBase = { x: spawn.x - 750, y: spawn.y + 160 };
+  // Bases and start points snap to open street (snapServiceBase):
+  // the raw offsets put 6 of these 8 inside building geometry.
+  const policeBase = snapServiceBase({ x: spawn.x - 450, y: spawn.y - 40 });
+  const medicalBase = snapServiceBase({ x: spawn.x - 600, y: spawn.y + 120 });
+  const fireBase = snapServiceBase({ x: spawn.x - 750, y: spawn.y + 160 });
+  const garbageBase = snapServiceBase({ x: spawn.x + 700, y: spawn.y - 40 });
+  const engineeringBase = snapServiceBase({ x: spawn.x + 900, y: spawn.y - 40 });
+  const sweeperBase = snapServiceBase({ x: spawn.x + 1100, y: spawn.y - 40 });
+  const pig7Start = snapServiceBase({ x: policeBase.x - 60, y: policeBase.y + 25 });
+  const pigSashayStart = snapServiceBase({ x: policeBase.x - 120, y: policeBase.y + 50 });
   serviceVehicles = [
     { type: 'police', name: 'PIGGY 6UP', x: policeBase.x, y: policeBase.y, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: 125, direction: 1 },
-    { type: 'police', name: 'PIGGY 7UP', x: policeBase.x - 60, y: policeBase.y + 25, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: 125, direction: 1 },
-    { type: 'police', name: 'PIGGY SASHAY', x: policeBase.x - 120, y: policeBase.y + 50, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: 125, direction: 1 },
+    { type: 'police', name: 'PIGGY 7UP', x: pig7Start.x, y: pig7Start.y, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: 125, direction: 1 },
+    { type: 'police', name: 'PIGGY SASHAY', x: pigSashayStart.x, y: pigSashayStart.y, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: 125, direction: 1 },
     { type: 'ambulance', name: 'AMBULANCE', x: medicalBase.x, y: medicalBase.y, base: medicalBase, state: 'return', timer: 0, cooldown: 0, speed: 150, direction: 1 },
     { type: 'fire', name: 'FIRE TRUCK', x: fireBase.x, y: fireBase.y, base: fireBase, state: 'return', timer: 5, cooldown: 0, speed: 135, direction: 1 },
-    { type: 'garbage', name: 'CITY GARBAGE', x: spawn.x + 700, y: spawn.y - 40, base: { x: spawn.x + 700, y: spawn.y - 40 }, state: 'patrol', timer: 0, cooldown: 0, speed: 75, direction: 1 },
-    { type: 'engineering', name: 'WHITE CITY ENGINEERING', x: spawn.x + 900, y: spawn.y - 40, base: { x: spawn.x + 900, y: spawn.y - 40 }, state: 'patrol', timer: 0, cooldown: 0, speed: 85, direction: 1 },
-    { type: 'sweeper', name: 'STREET SWEEPER', x: spawn.x + 1100, y: spawn.y - 40, base: { x: spawn.x + 1100, y: spawn.y - 40 }, state: 'patrol', timer: 0, cooldown: 0, speed: 60, direction: 1 },
+    { type: 'garbage', name: 'CITY GARBAGE', x: garbageBase.x, y: garbageBase.y, base: garbageBase, state: 'patrol', timer: 0, cooldown: 0, speed: 75, direction: 1 },
+    { type: 'engineering', name: 'WHITE CITY ENGINEERING', x: engineeringBase.x, y: engineeringBase.y, base: engineeringBase, state: 'patrol', timer: 0, cooldown: 0, speed: 85, direction: 1 },
+    { type: 'sweeper', name: 'STREET SWEEPER', x: sweeperBase.x, y: sweeperBase.y, base: sweeperBase, state: 'patrol', timer: 0, cooldown: 0, speed: 60, direction: 1 },
   ];
   traffic = Array.from({ length: 84 }, (_, index) => {
     const horizontal = index % 4 !== 0;
@@ -765,6 +1047,7 @@ function init(entityContext) {
       type,
       road,
       horizontal,
+      laneOffset: index % 2 ? -(horizontal ? 18 : 15) : (horizontal ? 18 : 15),
       x: horizontal ? random(index * 31 + 7) * Map.width : road.centerX + (index % 2 ? -15 : 15),
       y: horizontal ? road.centerY + (index % 2 ? -18 : 18) : random(index * 37 + 9) * Map.height,
       direction: index % 2 ? 1 : -1,
@@ -799,8 +1082,30 @@ function init(entityContext) {
   syncWeather();
 }
 
+// Two bodies dealt into the same solid footprint (the
+// convenience-store pairs: both spots inside the store's own
+// ground) used to snap to the same open edge point and stand
+// inside each other, 2px apart. A dealt body settles on open
+// ground that is not already somebody's spot.
+function settleUncrowded(point) {
+  const crowded = (cx, cy) => people.some((other) => Math.hypot(other.x - cx, other.y - cy) < 14);
+  if (!crowded(point.x, point.y)) return point;
+  const maxRadius = 16 * Map.pixelsPerMeter;
+  for (let radius = 8; radius <= maxRadius; radius += 8) {
+    for (let dx = -radius; dx <= radius; dx += 8) {
+      for (let dy = -radius; dy <= radius; dy += 8) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== radius) continue;
+        const cx = point.x + dx;
+        const cy = point.y + dy;
+        if (walkable(cx, cy) && !crowded(cx, cy)) return { x: cx, y: cy };
+      }
+    }
+  }
+  return point;
+}
+
 function addPerson(role, x, y, seed) {
-  const point = nearestWalkable(x, y);
+  const point = settleUncrowded(nearestWalkable(x, y));
   const id = `person-${personSequence++}`;
   people.push({
     id, role, x: point.x, y: point.y, homeX: point.x, homeY: point.y,
@@ -814,6 +1119,7 @@ function addPerson(role, x, y, seed) {
 function updateClock() {
   const now = vancouverNow();
   clock.hour = now.hour;
+  clock.hourFloat = now.hourFloat;
   clock.minute = now.minute;
   clock.weekday = new Date(Date.UTC(now.year, now.month - 1, now.day)).getUTCDay();
   clock.text = now.text;
@@ -837,6 +1143,7 @@ function update(dt, state) {
 }
 
 function updateTraffic(dt, state) {
+  cyberWarningCooldown = Math.max(0, cyberWarningCooldown - dt);
   const activeCount = Math.min(traffic.length, Math.round((clock.rush ? 72 : (clock.hour < 6 || clock.hour > 22 ? 30 : 52)) * (1 + weather.rain * 0.25)));
   const speedScale = (clock.rush ? 0.42 : 0.85) * (1 - weather.rain * 0.3);
   for (const [index, vehicle] of traffic.entries()) {
@@ -892,7 +1199,20 @@ function updateCybertruck(vehicle, dt, state, speedScale) {
   }
   if (vehicle.state === 'swerve') {
     const target = nearestPerson(vehicle) || Player;
+    // The chase stops at building faces (LIVE-DEFECT fix,
+    // 2026-11-23): a step that would land inside solid geometry
+    // is refused — the truck mounts sidewalks after people, it
+    // does not drive through buildings. A truck already inside
+    // solid ground (a pre-fix swerve could leave it there) may
+    // still move, so it can get out.
+    const fromX = vehicle.x;
+    const fromY = vehicle.y;
+    const fromSolid = !walkable(fromX, fromY);
     moveToward(vehicle, target, 170 * speedScale, dt);
+    if (!fromSolid && !walkable(vehicle.x, vehicle.y)) {
+      vehicle.x = fromX;
+      vehicle.y = fromY;
+    }
     if (distance(vehicle, target) < 20 && vehicle.cooldown <= 0) {
       vehicle.cooldown = 4;
       // The swerve connects with whoever it aimed at — the
@@ -905,18 +1225,52 @@ function updateCybertruck(vehicle, dt, state, speedScale) {
         context.damage(12, 'Reckless Cybertruck swerve. Health -12. Its driver calls it innovation.', 'traffic');
       }
     }
-    if (vehicle.timer <= 0) vehicle.state = 'cruise';
+    if (vehicle.timer <= 0) {
+      vehicle.state = 'cruise';
+      // A rest after every swerve (LIVE-DEFECT fix, 2026-11-23):
+      // without it a truck beside a crowd re-telegraphs the
+      // frame its swerve ends and orbits the same bodies
+      // forever — before the fix, trucks spent 55% of their
+      // active time telegraphing or swerving.
+      vehicle.timer = 3;
+    }
     return;
   }
   const target = nearestPerson(vehicle);
-  if (target && distance(vehicle, target) < 240) {
+  if (target && vehicle.timer <= 0 && distance(vehicle, target) < 240) {
     vehicle.state = 'telegraph';
     vehicle.timer = 0.65;
-    context.notify('CYBERTRUCK SWERVING — MOVE, YOU BEAUTIFUL IDIOT.');
+    if (target === Player && cyberWarningCooldown <= 0) {
+      cyberWarningCooldown = CYBER_WARNING_COOLDOWN_S;
+      context.notify('CYBERTRUCK SWERVING — MOVE, YOU BEAUTIFUL IDIOT.');
+    }
     return;
   }
-  if (vehicle.horizontal) vehicle.x += vehicle.direction * vehicle.baseSpeed * speedScale * dt;
-  else vehicle.y += vehicle.direction * vehicle.baseSpeed * speedScale * dt;
+  // Cruise rejoins the dealt lane (LIVE-DEFECT fix, 2026-11-23):
+  // ease the cross-axis back onto the lane line the truck was
+  // dealt on, drive its axis, and wrap at the world edge like
+  // the rest of traffic. Before this, a post-swerve truck kept
+  // whatever line the chase left it on — through buildings,
+  // and off the east edge of the world for good (measured at
+  // x 24,781 and x 28,926 in a 21,494-wide world).
+  const step = vehicle.baseSpeed * speedScale * dt;
+  if (vehicle.horizontal) {
+    vehicle.x += vehicle.direction * step;
+    const laneY = vehicle.road.centerY + (vehicle.laneOffset || 0);
+    // Off the road band entirely, the truck cuts back at
+    // return speed; on its street it aligns gently.
+    const easeRate = Math.abs(vehicle.y - vehicle.road.centerY) > vehicle.road.height / 2 ? 90 : 40;
+    vehicle.y += Math.max(-easeRate * dt, Math.min(easeRate * dt, laneY - vehicle.y));
+    if (vehicle.x < -150) vehicle.x = Map.width + 150;
+    if (vehicle.x > Map.width + 150) vehicle.x = -150;
+  } else {
+    vehicle.y += vehicle.direction * step;
+    const laneX = vehicle.road.centerX + (vehicle.laneOffset || 0);
+    const easeRate = Math.abs(vehicle.x - vehicle.road.centerX) > vehicle.road.width / 2 ? 90 : 40;
+    vehicle.x += Math.max(-easeRate * dt, Math.min(easeRate * dt, laneX - vehicle.x));
+    if (vehicle.y < -150) vehicle.y = Map.height + 150;
+    if (vehicle.y > Map.height + 150) vehicle.y = -150;
+  }
 }
 
 function nearestPerson(vehicle) {
@@ -1002,18 +1356,43 @@ function updateMedical(vehicle, dt, state) {
     }
     return;
   }
-  if (vehicle.type === 'fire' && vehicle.timer <= 0) {
-    vehicle.state = 'jackknife';
-    vehicle.timer = 2.2;
-    context.notify('FIRE TRUCK JACKKNIFED ACROSS TRAFFIC. It returns to base theatrically.');
-  }
   if (vehicle.state === 'jackknife') {
     vehicle.angle = Math.PI / 2;
+    if (vehicle.timer <= 0) {
+      // The gag ends (LIVE-DEFECT fix, 2026-11-23): the expiry
+      // check used to sit ABOVE this state, so the frame the
+      // jackknife timer ran out it re-triggered itself —
+      // banner every 2.2 s, truck sideways forever, never
+      // returning to duty (measured: ~79 banners in 180 s, the
+      // whole non-cybertruck share of the notice slot). Now it
+      // un-jackknifes and stays quiet for a long stretch.
+      vehicle.state = 'return';
+      vehicle.angle = 0;
+      vehicle.timer = 45;
+    }
     return;
   }
   vehicle.angle = 0;
+  if (vehicle.type === 'fire' && vehicle.timer <= 0) {
+    vehicle.state = 'jackknife';
+    vehicle.timer = 2.2;
+    // A sight gag is announced only to someone who can see it.
+    if (distance(vehicle, Player) < 900) {
+      context.notify('FIRE TRUCK JACKKNIFED ACROSS TRAFFIC. It returns to base theatrically.');
+    }
+    return;
+  }
   if (moveToward(vehicle, vehicle.base, vehicle.speed * 0.85, dt)) {
-    vehicle.base = { x: vehicle.base.x + (vehicle.base.x < Map.width / 2 ? Map.width * 0.65 : -Map.width * 0.65), y: vehicle.base.y };
+    // (v13 integration: the far-side target is clamped into
+    // the world. Unclamped, at the life-size frame the
+    // ±0.65-width jump from a near-edge base lands up to
+    // ~143,000px off the map; snapServiceBase's fallback
+    // then returned a spawn corner beside the vehicle, so
+    // it "arrived" within frames and re-snapped — each cycle
+    // burning a full nearestWalkable exhaustion. The intent
+    // is unchanged: base on the far side of the map.)
+    const targetX = vehicle.base.x + (vehicle.base.x < Map.width / 2 ? Map.width * 0.65 : -Map.width * 0.65);
+    vehicle.base = snapServiceBase({ x: Math.max(64, Math.min(Map.width - 64, targetX)), y: vehicle.base.y });
     if (vehicle.type === 'fire') vehicle.timer = 8;
   }
 }
@@ -1150,6 +1529,32 @@ function interactPlace(place) {
     Player.stats.battery = Math.min(100, Player.stats.battery + 25);
     context.notify('Phone charged +25 for $1. The fairy phone approves of outlets.');
     AudioSFX.play('cash');
+    return;
+  }
+  // WO-10: InSite functions as itself — a supervised
+  // consumption site. Staff reverse an overdose on the
+  // spot (the loop's own survival state, reversed through
+  // survival.js's one door); anyone else gets a naloxone
+  // kit and the site's plain offer.
+  if (/^insite$/i.test(place.name || '')) {
+    const survival = context?.game?.survival;
+    if (survival && survival.od) {
+      reverseOverdose(survival);
+      context.showDialogue('INSITE', 'Staff are on you before the sentence ends — naloxone, oxygen, a chair. Supervised. You come back up in the site, not the alley.', null, 1);
+      AudioSFX.play('success');
+      return;
+    }
+    V1Economy.addItem('naloxone', 1, 'insite', place.id);
+    context.showDialogue('INSITE', 'Supervised consumption, sterile kit, staff who have seen everything twice. A naloxone kit for the book — free.', null, 1);
+    return;
+  }
+  // WO-10: VANDU functions as itself — the drug-user
+  // union's door hands out harm-reduction supplies, free,
+  // from the members to whoever asks.
+  if (/^vandu$/i.test(place.name || '')) {
+    V1Economy.addItem('naloxone', 1, 'vandu', place.id);
+    context.showDialogue('VANDU', 'The union of people who use drugs, run by people who use drugs. Naloxone for the book, works for the asking — solidarity is a supply chain.', null, 1);
+    AudioSFX.play('success');
     return;
   }
   // S6a / Lane C Unit 1: the Overdose Prevention Society
@@ -1397,6 +1802,9 @@ function getDebug() {
   return {
     rides, serviceVehicles, traffic, people, weather, clock, weatherClient,
     population, barCrowds: barCrowdBodies, stallCrowds: stallCrowdBodies, grandmothers: grandmotherBodies, court: courtBodies, tribes: tribeBodies, patrol: patrolPressureNow,
+    streetCorners: streetCornerBodies, serviceDoors: serviceDoorBodies, conga: congaBodies,
+    streetLife: { events: streetLifeNow.events, bodies: streetLifeNow.bodies, acts: streetLifeNow.acts },
+    congaScatter,
     zoneNow: zoneAtAll(Player.x, Player.y)?.id ?? null,
     encounterLedger: encounterRunner ? encounterRunner.ledger : [],
     dialogue: {
@@ -1409,6 +1817,10 @@ function getDebug() {
 export const Entities = {
   init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug,
   populationBodies, populationPrompt, encounterInteract, dialogueChoose, drawPopulation,
+  // WO-10: the ambient street's witness acts — the loop
+  // feeds these to the same witness system as the
+  // player's acts (main.js stepIntegration).
+  ambientActs: () => streetLifeNow.acts,
   // S6a seams: the host starts authored trees on bodies the
   // loop names (the grandmothers' court) and reads the
   // vendor state a body deals (Lane B Unit 5.4's shape).

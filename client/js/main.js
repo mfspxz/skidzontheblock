@@ -46,6 +46,10 @@ import {
   placementFor, createSleeperStore, beginSleep, drawSleeper, createSeededRng,
   projectPlacementToRouteSpace,
 } from './sleep.js';
+import {
+  PORT_GEO, PORT_SPOT, createPortState, updatePort, dealPortSleepCard,
+  drawPortGround, drawPortCranes, drawPortLights,
+} from './systems/port.js';
 import { createDawnLedger, settlementHeadline } from './dawn.js';
 import { createPieceStore, createBuffCrewStore, runDawnBuff } from './buff.js';
 import { createDepotLedger } from './depot.js';
@@ -61,6 +65,12 @@ import {
   snapshotPlayerState, applyPlayerState,
 } from './player.js';
 import * as Manuals from './systems/manuals.js';
+import { gateDepthCap } from './landmarks.js';
+
+// WO-3: the Millennium Gate's canopy is a registered depth cap
+// (spec §5) — drawn over the bodies by Map.drawDepthCaps, so the
+// player walks behind, under, and in front of it by position.
+Map.addDepthCap(gateDepthCap);
 
 const FIXED_DT = 1 / 60;
 const MAX_FRAME_DELTA = 0.05;
@@ -417,8 +427,32 @@ const spotRegistry = createSpotRegistry([
   createSpot({ id: 'spot-doorway-main', zone: ZONE, x: Map.spawnPoints[1].x, y: Map.spawnPoints[1].y, tier: 'doorway', label: 'Main St doorway' }),
   createSpot({ id: 'spot-couch-cordova', zone: ZONE, x: Map.spawnPoints[2].x, y: Map.spawnPoints[2].y, tier: 'couch', label: 'Cordova couch (a favour owed)' }),
   createSpot({ id: 'spot-squat-pigeon', zone: ZONE, x: Map.spawnPoints[4].x, y: Map.spawnPoints[4].y, tier: 'squat', label: 'Pigeon Park squat' }),
+  // WO-5: the port yard spot — street tier by the ladder, but
+  // the piles are a barrier and a blind: custom physics, and
+  // a hazard all its own (see beginNightSleep).
+  createSpot({
+    id: PORT_SPOT.id, zone: ZONE, x: PORT_SPOT.x, y: PORT_SPOT.y, tier: 'street',
+    label: PORT_SPOT.label,
+    physics: { concealment: 0.75, light: 0.55, noise: 0.45, barrierMin: 15 },
+  }),
 ]);
 game.spotRegistry = spotRegistry;
+
+// --- WO-5: the port -------------------------------------------------
+// The set piece north of the block. The pile field is dealt
+// per in-game day (the day cycle's key is the seed); cranes
+// work it continuously. Blocked slots are the real warehouse
+// footprints inside the fence — Map.isSolid is the judge.
+const portSlotBlocked = (slot) => {
+  const T = CONFIG.TILE;
+  const solid = (x, y) => Map.isSolid(Math.floor(x / T), Math.floor(y / T));
+  return solid(slot.x + slot.width / 2, slot.y + slot.height / 2)
+    || solid(slot.x + 8, slot.y + 8) || solid(slot.x + slot.width - 8, slot.y + 8)
+    || solid(slot.x + 8, slot.y + slot.height - 8) || solid(slot.x + slot.width - 8, slot.y + slot.height - 8);
+};
+let portState = createPortState({ dateKey: dayCycle.dayKey() || 'day', slotBlocked: portSlotBlocked });
+game.portState = portState;
+game.portGeo = PORT_GEO;
 
 function beginNightSleep() {
   sleeping = true;
@@ -453,6 +487,35 @@ function beginNightSleep() {
   } else if (report.movedOn) {
     UI.showPrompt(`Moved on in the night. ${report.movedOn.cause}`);
   }
+  // WO-5: sleeping at the port deals the port's own card —
+  // from the night's seed, out of the public hazard bag
+  // (systems/port.js PORT_DIALS.sleepHazardBag). The card is
+  // receipted on the night report. A death card is processed
+  // through the standing death door itself — v1's own
+  // composition (game.onDeath + a fresh body at spawn):
+  // a death merely SET here (health 0) would strand, because
+  // this runs in stepIntegration, after V1.update, and
+  // update()'s end-of-frame check would flip state to 'dead'
+  // before v1's health check could ever collect the body —
+  // no stain, no tithe, the sleeper left in the store.
+  if (placement.spotId === PORT_SPOT.id) {
+    const card = dealPortSleepCard(nightSeed);
+    report.portHazard = card;
+    if (card.death) {
+      report.cashBankedTowardStatus = 0; // cargo banks nothing
+      game.lastDeathCause = card.cause;
+      UI.showPrompt(card.text);
+      game.onDeath?.();
+      // respawn()'s placement half (v1.js): the new life
+      // stands up at a sidewalk spawn, full health.
+      Player.stats.health = 100;
+      const spawn = Map.spawnPoints[0];
+      if (spawn) { Player.x = spawn.x; Player.y = spawn.y; Player.vx = 0; Player.vy = 0; }
+    } else if (card.movedOn) {
+      report.movedOn = report.movedOn || { cause: card.text, portRoust: true };
+      UI.showPrompt(card.text);
+    }
+  }
 }
 
 function endNightSleep() {
@@ -475,6 +538,14 @@ function stepIntegration(dt) {
   if (nearSpot && Math.hypot(nearSpot.x - Player.x, nearSpot.y - Player.y) <= 30) {
     character.sleepSpotId = nearSpot.id;
   }
+
+  // WO-5: the cranes work, and a new day re-deals the yard.
+  const portDayKey = dayCycle.dayKey() || 'day';
+  if (portState.dateKey !== portDayKey) {
+    portState = createPortState({ dateKey: portDayKey, slotBlocked: portSlotBlocked });
+    game.portState = portState;
+  }
+  updatePort(portState, dt);
 
   const snap = dayCycle.snapshot();
   const result = updateSurvival(survival, dt, {
@@ -596,6 +667,22 @@ function stepIntegration(dt) {
     }
     act.left -= dt;
     if (act.left <= 0) liveActs.splice(i, 1);
+  }
+  // WO-10: the street's own acts — ODs, fights, arrests,
+  // hustles dealt by systems/streetlife.js — are observed
+  // against the same census by the same witness system.
+  // The block reacts to itself, not only to the player:
+  // a grandmother watches a hustle, the law hears a fight,
+  // and the records land exactly where player-act records
+  // land.
+  if (Entities.ambientActs) {
+    for (const act of Entities.ambientActs()) {
+      witnesses.observe(
+        { id: act.id, kind: act.kind, x: act.x, y: act.y, noise: act.noise, visibility: act.visibility },
+        game.npcBodies,
+        { dtS: dt },
+      );
+    }
   }
   for (const landed of witnesses.update(dt)) {
     UI.showPrompt(`${landed.cause} — the LAW meter moves.`);
@@ -1764,7 +1851,13 @@ function draw() {
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   Juice.applyShake(ctx);
-  Map.draw(ctx, camera);
+  // RENDERER-SPEC §2: ground pass here, bodies next, and the
+  // depth caps after the player (below).
+  Map.drawGround(ctx, camera);
+  // WO-5: the port's ground paints over the twin's blank
+  // north band — water, Crab Park, the dock, the yard, the
+  // piles — under everything that walks.
+  drawPortGround(ctx, camera, portState);
   V1.draw(ctx, camera);
   // S6a: the dealing stall and its queue stand in the world
   // (the jam engine draws them; nobody called its draw).
@@ -1805,6 +1898,13 @@ function draw() {
   }
   for (const sleeper of sleeperStore.list(ZONE)) drawSleeper(ctx, sleeper, camera);
   Player.draw(ctx, camera);
+  // Depth caps (RENDERER-SPEC §3.3): the far caps of tall
+  // buildings — and any registered overhead structure — draw
+  // over the bodies, before the night and the juice.
+  Map.drawDepthCaps(ctx, camera);
+  // WO-5: the cranes go OVER things — bridges, hooks, and
+  // whatever pile is currently airborne.
+  drawPortCranes(ctx, camera, portState);
   Juice.drawWorld(ctx, camera);
   Juice.restoreShake(ctx);
   // U-088 night lighting (Closure Lane F): one overlay pass
@@ -1813,8 +1913,18 @@ function draw() {
   // The screen juice and HUD draw over it, as they should:
   // the night is the world's, the frame is the shell's.
   UI.drawLighting(ctx, { hour: game.hour, camera, width: canvas.width, height: canvas.height });
+  // WO-5: the port's lights are on all the time — they draw
+  // over the night, not under it.
+  drawPortLights(ctx, camera);
   Juice.drawScreen(ctx, canvas.width, canvas.height);
   UI.setHUD(game);
+  // WO-17: everything under the HUD stacks off the stack the
+  // UI just drew — HUD + zone plate, measured this frame. The
+  // fixed y's these lines used to sit at (70/90/130) were
+  // guesses against a 66px HUD; the grid HUD is taller and
+  // grows with text scale, and the guesses collided with the
+  // plate, the V1 panel, and each other.
+  const topStack = UI.getTopStackHeight();
   // U-010 transit honesty label, drawn under the HUD exactly as
   // statusLine() worded it — the sim/live truth is never rephrased here.
   if (game.transitLabel) {
@@ -1822,9 +1932,9 @@ function draw() {
     ctx.font = 'bold 11px monospace';
     ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(10, 12, 14, 0.55)';
-    ctx.fillRect(6, 70, ctx.measureText(game.transitLabel).width + 12, 16);
+    ctx.fillRect(6, topStack + 2, ctx.measureText(game.transitLabel).width + 12, 16);
     ctx.fillStyle = '#e8e4c8';
-    ctx.fillText(game.transitLabel, 12, 82);
+    ctx.fillText(game.transitLabel, 12, topStack + 14);
     ctx.restore();
   }
   // F2 status line: the player's standing, folded from
@@ -1846,12 +1956,12 @@ function draw() {
     ctx.font = 'bold 11px monospace';
     ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(10, 12, 14, 0.55)';
-    ctx.fillRect(6, 90, Math.max(ctx.measureText(line).width, ctx.measureText(gloss).width * 0.82) + 12, 30);
+    ctx.fillRect(6, topStack + 20, Math.max(ctx.measureText(line).width, ctx.measureText(gloss).width * 0.82) + 12, 30);
     ctx.fillStyle = '#e8e4c8';
-    ctx.fillText(line, 12, 102);
+    ctx.fillText(line, 12, topStack + 32);
     ctx.font = '9px monospace';
     ctx.fillStyle = 'rgba(232, 228, 200, 0.75)';
-    ctx.fillText(gloss, 12, 114);
+    ctx.fillText(gloss, 12, topStack + 44);
     ctx.restore();
   }
   // F5 haunt pointer (Integration S4): drawn on the canvas
@@ -1878,12 +1988,13 @@ function draw() {
       ctx.textAlign = 'center';
       const w = ctx.measureText(hauntPointer.text).width + 24;
       ctx.fillStyle = 'rgba(40, 6, 8, 0.78)';
-      // y 130, not 114 (Closure Lane F): the F2 status box
-      // above grew a gloss line; the pointer keeps its own
-      // air. Text and lifetime are untouched.
-      ctx.fillRect((canvas.width - w) / 2, 130, w, 22);
+      // Below the status box's slot in the top stack
+      // (WO-17): the pointer keeps its own air under the
+      // stack, wherever the stack's bottom fell this frame.
+      // Text and lifetime are untouched.
+      ctx.fillRect((canvas.width - w) / 2, topStack + 54, w, 22);
       ctx.fillStyle = '#ff9a8a';
-      ctx.fillText(hauntPointer.text, canvas.width / 2, 146);
+      ctx.fillText(hauntPointer.text, canvas.width / 2, topStack + 70);
       ctx.restore();
       hauntPointer.drawnFrames += 1;
     }

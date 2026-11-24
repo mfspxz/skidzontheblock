@@ -9,10 +9,18 @@ import { contentHash } from './systems/sync.js';
 import { gameBus, BUS_EVENTS } from './systems/bus.js';
 import { simulateNight } from './sleep.js';
 import { currentAppearance } from './systems/appearance.js';
+import { slopeSpeedFactor } from './elevation.js'; // TOPOGRAPHY (2026-11-23): slope physics
 
 const HALF_WIDTH = 6;
 const HALF_HEIGHT = 8;
 const EDGE_EPSILON = 0.0001;
+
+// The 'EV' cap mark (RENDERER-SPEC §4.2): two 3x5 pixel
+// letters, E at x 0..2 and V at x 4..6, as [x, y] lit pixels.
+const EV_MARK = [
+  [0, 0], [1, 0], [2, 0], [0, 1], [0, 2], [1, 2], [0, 3], [0, 4], [1, 4], [2, 4],
+  [4, 0], [6, 0], [4, 1], [6, 1], [4, 2], [6, 2], [4, 3], [6, 3], [5, 4],
+];
 
 function canOccupy(x, y) {
   const left = Math.floor((x - HALF_WIDTH) / CONFIG.TILE);
@@ -125,6 +133,13 @@ export const Player = {
       moveY /= magnitude;
     }
 
+    // TOPOGRAPHY (2026-11-23): the ground pushes back — moving
+    // uphill costs speed, downhill pays it back, bounded in
+    // elevation.js (0.5x..1.35x). One factor for feet and rides
+    // alike, sampled from the real elevation grid at the body's
+    // position; 1 (no effect) until the grid loads.
+    const slopeF = slopeSpeedFactor(this.x, this.y, moveX, moveY);
+
     if (this.ride) {
       // U-047 RIDES PHYSICS: the mounted ride's own numbers
       // move the body — velocity APPROACHES the desired
@@ -139,8 +154,8 @@ export const Player = {
       // same motion (chance doctrine — physics is input).
       const stats = this.ride.stats;
       const weather = this.ride.wheeled === false ? 1 : this.rideWeatherFactor;
-      const wantX = moveX * stats.topSpeedPxS * weather;
-      const wantY = moveY * stats.topSpeedPxS * weather;
+      const wantX = moveX * stats.topSpeedPxS * weather * slopeF;
+      const wantY = moveY * stats.topSpeedPxS * weather * slopeF;
       const gapX = wantX - this.vx;
       const gapY = wantY - this.vy;
       const gap = Math.hypot(gapX, gapY);
@@ -153,8 +168,8 @@ export const Player = {
         this.vy += (gapY / gap) * step;
       }
     } else {
-      this.vx = moveX * CONFIG.PLAYER.speed;
-      this.vy = moveY * CONFIG.PLAYER.speed;
+      this.vx = moveX * CONFIG.PLAYER.speed * slopeF;
+      this.vy = moveY * CONFIG.PLAYER.speed * slopeF;
     }
 
     if (moveX !== 0 || moveY !== 0) {
@@ -211,51 +226,83 @@ export const Player = {
     const outfitTrim = outfit && outfit.render ? outfit.render.trim : null;
     const outfitTitle = outfit && outfit.render ? outfit.render.title : null;
 
+    // RENDERER-SPEC §4.2: the detailed figure — authored
+    // 96x128, displayed 48x64. The feet line is unchanged
+    // (boot soles at +11, the collision centre's own mark);
+    // the figure grows UP from it. The cap carries the 'EV'
+    // mark in 3x5 pixel letters and the torso a chest emblem:
+    // at this scale the merch reads at street distance, which
+    // is the entire point of the canvas.
+    const trim = outfitTrim || look.trim;
     ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
-    ctx.fillRect(-8, 10, 16, 3);
+    ctx.fillRect(-17, 9, 34, 5);
 
     ctx.fillStyle = look.boots;
-    ctx.fillRect(-7, 6, 6, 5);
-    ctx.fillRect(1, 6, 6, 5);
+    ctx.fillRect(-14, 5, 12, 6);
+    ctx.fillRect(2, 5, 12, 6);
 
     ctx.fillStyle = look.pants;
-    ctx.fillRect(-6, 1, 5, 7);
-    ctx.fillRect(1, 1, 5, 7);
+    ctx.fillRect(-12, -8, 10, 14);
+    ctx.fillRect(2, -8, 10, 14);
 
     ctx.fillStyle = '#17151f';
-    ctx.fillRect(-8, -5, 16, 9);
+    ctx.fillRect(-16, -30, 32, 24);
     ctx.fillStyle = outfitBody || look.torso;
-    ctx.fillRect(-6, -5, 12, 8);
-    ctx.fillStyle = outfitTrim || look.trim;
-    ctx.fillRect(-5, -4, 3, 6);
+    ctx.fillRect(-14, -30, 28, 22);
+    ctx.fillStyle = trim;
+    ctx.fillRect(-12, -28, 5, 18);
+    // The chest emblem (front only — the back gets the panel).
+    if (this.facing !== 'up') {
+      ctx.fillStyle = '#17151f';
+      ctx.fillRect(3, -26, 9, 9);
+      ctx.fillStyle = trim;
+      ctx.fillRect(5, -24, 2, 2);
+      ctx.fillRect(8, -24, 2, 2);
+      ctx.fillRect(6, -21, 3, 2);
+    } else {
+      ctx.fillStyle = trim;
+      ctx.fillRect(-2, -28, 4, 18);
+    }
+    ctx.fillStyle = outfitBody || look.torso;
+    ctx.fillRect(-19, -27, 5, 15);
+    ctx.fillRect(14, -27, 5, 15);
     ctx.fillStyle = look.skin;
-    ctx.fillRect(-8, 2, 3, 3);
-    ctx.fillRect(5, 2, 3, 3);
+    ctx.fillRect(-19, -13, 5, 5);
+    ctx.fillRect(14, -13, 5, 5);
 
     ctx.fillStyle = '#17151f';
-    ctx.fillRect(-6, -13, 12, 9);
+    ctx.fillRect(-12, -53, 24, 21);
     ctx.fillStyle = look.skin;
-    ctx.fillRect(-5, -10, 10, 6);
+    ctx.fillRect(-10, -50, 20, 16);
+    // The cap: crown in the look's hair slot, brim by facing.
     ctx.fillStyle = look.hair;
-    ctx.fillRect(-6, -13, 12, 4);
-    ctx.fillRect(-6, -10, 2, 3);
-    ctx.fillRect(4, -10, 2, 3);
+    ctx.fillRect(-12, -53, 24, 9);
+    if (this.facing === 'down') ctx.fillRect(-14, -45, 28, 4);
+    else if (this.facing === 'left') ctx.fillRect(-16, -45, 10, 4);
+    else if (this.facing === 'right') ctx.fillRect(6, -45, 10, 4);
 
     ctx.fillStyle = '#24202a';
     if (this.facing === 'up') {
-      ctx.fillRect(-5, -10, 10, 5);
+      ctx.fillStyle = look.hair;
+      ctx.fillRect(-10, -50, 20, 16);
       ctx.fillStyle = '#56353a';
-      ctx.fillRect(-3, -9, 6, 2);
+      ctx.fillRect(-4, -38, 8, 3);
     } else if (this.facing === 'left') {
-      ctx.fillRect(-4, -8, 2, 2);
-      ctx.fillRect(-5, -5, 3, 1);
+      ctx.fillRect(-8, -44, 3, 3);
+      ctx.fillRect(-9, -39, 4, 2);
     } else if (this.facing === 'right') {
-      ctx.fillRect(2, -8, 2, 2);
-      ctx.fillRect(2, -5, 3, 1);
+      ctx.fillRect(5, -44, 3, 3);
+      ctx.fillRect(5, -39, 4, 2);
     } else {
-      ctx.fillRect(-3, -8, 2, 2);
-      ctx.fillRect(1, -8, 2, 2);
-      ctx.fillRect(-1, -5, 3, 1);
+      ctx.fillRect(-6, -44, 3, 3);
+      ctx.fillRect(3, -44, 3, 3);
+      ctx.fillRect(-2, -38, 5, 2);
+      // The 'EV' mark on the cap's front panel, in the trim —
+      // the store's retrim re-skins the mark with the outfit.
+      ctx.fillStyle = '#17151f';
+      ctx.fillRect(-6, -52, 12, 7);
+      ctx.fillStyle = trim;
+      for (const [px, py] of EV_MARK) ctx.fillRect(-4 + px, -51 + py, 1, 1);
     }
 
     // The store fold, worn: an owned title rides over the
@@ -267,18 +314,18 @@ export const Player = {
       || (appearance.cosmetics.title && appearance.cosmetics.title.render
         ? appearance.cosmetics.title.render.title : null);
     if (wornTitle) {
-      ctx.font = 'bold 7px monospace';
+      ctx.font = 'bold 9px monospace';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#f5d76e';
-      ctx.fillText(wornTitle, 0, -19);
+      ctx.fillText(wornTitle, 0, -60);
     }
     if (appearance.cosmetics.companion) {
       ctx.fillStyle = '#8d9299';
-      ctx.fillRect(8, -10, 6, 4);
+      ctx.fillRect(15, -38, 11, 7);
       ctx.fillStyle = '#c0c6cc';
-      ctx.fillRect(12, -12, 3, 3);
+      ctx.fillRect(24, -41, 5, 5);
       ctx.fillStyle = '#e8871e';
-      ctx.fillRect(15, -11, 2, 1);
+      ctx.fillRect(29, -39, 3, 2);
     }
 
     ctx.restore();

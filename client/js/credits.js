@@ -61,7 +61,8 @@ import { COGNITION_DIALS } from './systems/cognition.js';
 import { NPC_SPAWN_DIALS, NPC_ROUTINE_DIALS, NPC_WEATHER_DIALS, BAR_CROWD_DIALS, STREET_LIFE_DIALS } from './npc.js';
 import { STREETLIFE_DIALS } from './systems/streetlife.js';
 import { ZONE_STATUS_DIALS } from './v1-corners.js';
-import { MAP_RENDER_DIALS } from './map.js';
+import { MAP_RENDER_DIALS, LABEL_DIALS } from './map.js';
+import { START_SCREEN_DIALS } from './start-screen.js';
 import { STORE_DIALS } from './systems/store-catalog.js';
 import { EPISODE_DIALS } from './systems/episodes.js';
 import { ZONE_DIALS } from './systems/zone-net.js';
@@ -97,11 +98,11 @@ export const CREDITS_WALL = [
   { kind: 'contributor', name: 'Kimi', role: 'the jam build and the east-van production baseline' },
   { kind: 'contributor', name: 'The factory lanes (A · B · C · D)', role: 'builders of record, one receipt per unit' },
   // organelles — the estate, running the game (RFC-002)
-  { kind: 'organelle', artifact: 'client/js/stain.js', name: 'stain', role: 'death, the locker, first hauntings (WO-010, U-014)', sha256: '8a7a8b6c91b30709a5bcabf619a4cf827fb34e2b2ce9059000e127795f2a0690' },
+  { kind: 'organelle', artifact: 'client/js/stain.js', name: 'stain', role: 'death, the locker, first hauntings (WO-010, U-014)', sha256: '9ebcf33c627fad8d7e524fafafee6bf73f391863ecf8f27c3f2102b394bcf4a8' },
   { kind: 'organelle', artifact: 'client/js/replay.js', name: 'replay', role: 'hash-sealed input logs; your last 30 seconds (WO-010)', sha256: '1c35d06e6ddc9cc49aaa7cd63ddbb37c6a940e51c9c17c1ae02723d5a4a98ab7' },
-  { kind: 'organelle', artifact: 'client/js/sleep.js', name: 'sleep', role: 'sleep spots, scripted diggers, the night sim (WO-009)', sha256: '4dd7d1045c063550eeb28626a2713be2a313d669d939732c4ed50c0af4e8d683' },
+  { kind: 'organelle', artifact: 'client/js/sleep.js', name: 'sleep', role: 'sleep spots, scripted diggers, the night sim (WO-009)', sha256: 'f715e1209e77ba2dbdc5de8e58c1674742b2ec32a96a89bd8c67fd1e16ad8285' },
   { kind: 'organelle', artifact: 'client/js/buff.js', name: 'buff', role: 'the dawn buff crew and the life of pieces (U-013)', sha256: 'a840631951b4f2ba93116703b91a13d46b4031f6ccee777bbf0ad5d4eaa5be9e' },
-  { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010); WO-1: deals the real GTFS timetable (bus-timetable.js)', sha256: '48931788d98eb972fffa4265c62ecb6d7f2da65cc8ad88e6d84770e4db78b8fe' },
+  { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010); WO-1: deals the real GTFS timetable (bus-timetable.js)', sha256: 'c0a524e6be365bcda838648514f66457b2675ab056950fa4bf1c8d01b886bbb3' },
   { kind: 'organelle', artifact: 'client/js/weather.js', name: 'weather', role: 'real Vancouver weather and the world clock (WO-004)', sha256: '7da87729e48543b4f2c885b4f727dab11dbcbb5d5e18e323d312d9cf90ea4fbb' },
   { kind: 'organelle', artifact: 'client/js/jobs.js', name: 'jobs', role: 'the full job system: errands, depot, trike, paper routes, commissions, crew jobs (WO-007 + Closure A)', sha256: '580558b40a22d2cd6b7002b16744cceecf43c9fdea80bfe832875881ef389f43' },
   // data sources, with their licences
@@ -266,6 +267,14 @@ export const DIAL_REGISTRIES = {
   // missing list stays EMPTY.
   streetLife: STREET_LIFE_DIALS,
   streetlife: STREETLIFE_DIALS,
+  // v13 integration door wiring: LABEL_DIALS (map.js — the
+  // floating-label distance dials, LIVE-DEFECTS 2026-11-23)
+  // and START_SCREEN_DIALS (start-screen.js — Machine 001's
+  // start screen, WO-START) landed in the tree undoored;
+  // wired here under the keys label / startScreen, the
+  // U-045 precedent — the missing list stays EMPTY.
+  label: LABEL_DIALS,
+  startScreen: START_SCREEN_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   car: CAR_TUNING,

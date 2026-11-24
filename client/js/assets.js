@@ -1,4 +1,6 @@
 // Loads optional artwork with a five-second cap and null fallbacks.
+import { PARKS, BLOOD_ALLEY } from './parks.js';
+import { BUILDING_ART, STOREFRONT_CARDS } from './building-art.js';
 
 const LOAD_TIMEOUT_MS = 5000;
 const DIRECTIONS = ['down', 'up', 'left', 'right'];
@@ -24,6 +26,21 @@ function expectedFiles() {
   }
   for (const name of STATIC_SPRITES) files.push({ key: name, url: `assets/sprites/${name}.png` });
   for (const name of TILES) files.push({ key: name, url: `assets/tiles/${name}.png` });
+  // WO-8: the illustrative park renders (Cute City proper style).
+  for (const park of PARKS) files.push({ key: `park:${park.id}`, url: `assets/parks/${park.id}.png` });
+  files.push({ key: `park:${BLOOD_ALLEY.id}`, url: `assets/parks/${BLOOD_ALLEY.id}.png` });
+  // WO-8 (Zack's official art): the named alleys' ground textures.
+  files.push({ key: 'alley:piss-alley', url: 'assets/parks/official/piss-alley.png' });
+  files.push({ key: 'alley:ashtrey-alley', url: 'assets/parks/official/ashtray-alley.png' });
+  // WO-4: the bespoke building portraits + storefront cards
+  // (registry: building-art.js).
+  for (const key of BUILDING_ART.values()) files.push({ key: `building:${key}`, url: `assets/buildings/${key}.png` });
+  for (const card of STOREFRONT_CARDS) files.push({ key: `building:${card.key}`, url: `assets/buildings/${card.key}.png` });
+  // WO-3: the Millennium Gate (geometry: landmarks.js).
+  files.push({ key: 'landmark:millennium-gate', url: 'assets/landmarks/millennium-gate.png' });
+  // WO-START (v13 integration): Machine 001's cabinet sprite
+  // for the in-world draw at the arcade's ground (map.js).
+  files.push({ key: 'machine-001:sprite', url: 'assets/machine-001/sprite.jpg' });
   for (const name of BENCHMARKS) files.push({ key: `benchmark:${name}`, url: `assets/benchmark/${name}.png` });
   return files;
 }
@@ -81,3 +98,10 @@ function status() {
 }
 
 export const Sprites = { load, get, status };
+
+// WO-8 fix: nothing in the estate ever called Sprites.load() — the
+// whole art system (tiles, building art, the gate, these parks) sat
+// dark in-game while every consumer drew its null fallback. The
+// loader is idempotent (one cached promise), so it starts itself
+// on import; every host that imports this module gets the art.
+load();

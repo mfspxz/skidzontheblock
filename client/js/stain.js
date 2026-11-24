@@ -293,6 +293,11 @@ export function mergeStains(playerStains, curated = CURATED_HAUNTINGS) {
 // ghostSkin renders it. Aliases fold onto the canonical set.
 export const DEATH_CAUSES = Object.freeze([
   'bus', 'cold', 'starved', 'exhaustion', 'collapse', 'dug', 'rival', 'od', 'traffic', 'puddle', 'dead',
+  // WO-5: the port's two ways of taking a sleeper — shipped off
+  // in a drug box (or a sealed can, or as cargo), and crushed
+  // under a relocated pile. The vocabulary stays closed; the
+  // port's outcomes normalize into it like everything else.
+  'shipped', 'crushed',
 ]);
 
 const CAUSE_ALIASES = Object.freeze({
@@ -309,7 +314,8 @@ export function normalizeCause(cause) {
 export function ghostSkin(cause, tier, dials = STAIN_DIALS) {
   if (tier === 'T4') return { style: 'golden', alpha: dials.ghostAlphaGolden, scaleY: 1, drip: false, clutch: false };
   switch (normalizeCause(cause)) {
-    case 'bus': return { style: 'flat', alpha: dials.ghostAlphaFlat, scaleY: dials.ghostScaleYFlat, drip: false, clutch: false };
+    case 'bus':
+    case 'crushed': return { style: 'flat', alpha: dials.ghostAlphaFlat, scaleY: dials.ghostScaleYFlat, drip: false, clutch: false };
     case 'cold': return { style: 'drip', alpha: dials.ghostAlphaDrip, scaleY: 1, drip: true, clutch: false };
     case 'dug': return { style: 'clutch', alpha: dials.ghostAlphaClutch, scaleY: 1, drip: false, clutch: true };
     case 'od': return { style: 'ashen', alpha: dials.ghostAlphaPale, scaleY: 1, drip: false, clutch: false };
@@ -379,7 +385,11 @@ export function drawGhost(ctx, state, skin, camera = { x: 0, y: 0 }) {
   ctx.translate(-camera.x, -camera.y);
   ctx.translate(Math.round(state.x), Math.round(state.y));
   ctx.globalAlpha = skin.alpha;
-  ctx.scale(1, skin.scaleY);
+  // RENDERER-SPEC §4.2: a ghost is the dead player's
+  // silhouette — it scales with the living figure (x2.4 of
+  // the old 26px ghost = 62px, the player's 64 at 0.97).
+  // skin.scaleY keeps its squash semantics on top.
+  ctx.scale(2.4, 2.4 * skin.scaleY);
   const body = skin.style === 'golden' ? '#ffd94a' : '#cfe8ff';
   ctx.fillStyle = body;
   ctx.fillRect(-6, -13, 12, 9);   // head block
@@ -396,8 +406,8 @@ export function drawGhost(ctx, state, skin, camera = { x: 0, y: 0 }) {
     ctx.translate(-camera.x, -camera.y);
     ctx.globalAlpha = skin.alpha * STAIN_DIALS.ghostDripAlphaFactor;
     ctx.fillStyle = '#9fd0ff';
-    ctx.fillRect(Math.round(state.x) - 4, Math.round(state.y) + 14, 1, 3);
-    ctx.fillRect(Math.round(state.x) + 3, Math.round(state.y) + 15, 1, 2);
+    ctx.fillRect(Math.round(state.x) - 9, Math.round(state.y) + 32, 2, 6);
+    ctx.fillRect(Math.round(state.x) + 7, Math.round(state.y) + 34, 2, 5);
     ctx.restore();
   }
 }

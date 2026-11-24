@@ -103,9 +103,11 @@
 
 import { SHIPPED_NPCS } from './npc-exchange.js';
 import { Factions } from './systems/factions.js';
+import { densityFactorAt } from './systems/density.js';
 import { zoneById, zonesByKind, pointInPolygon } from './v1-corners.js';
 import { ITEMS, blanketPriceFor } from './v1-economy.js';
 import ROUTINE_DATA from '../data/npc-routines.json' with { type: 'json' };
+import STREET_DATA from '../data/street-life.json' with { type: 'json' };
 import MERCH_DATA from '../data/merch-block.json' with { type: 'json' };
 import STREET_DIALOGUE from '../data/dialogue-street.json' with { type: 'json' };
 
@@ -113,7 +115,9 @@ import STREET_DIALOGUE from '../data/dialogue-street.json' with { type: 'json' }
 
 export const NPC_SPAWN_DIALS = {
   // hard cap on bodies per zone, whatever the table deals
-  maxPerZone: 12,
+  // (WO-10: raised 12 → 30 — the street was a sprinkle; the
+  // cap now binds only the thickest derived faces at peak)
+  maxPerZone: 30,
   // faction-state modifiers (dealt inputs, read at sync time)
   dealerMeterBonusAt: 30,    // DEALERS meter ≥ this → +1 dealer where dealers stand
   dealerMeterPenaltyAt: -30, // DEALERS meter ≤ this → −1 dealer
@@ -205,10 +209,10 @@ export const NPC_SPAWN_DIALS = {
   // are exactly as U-028 dealt them. Bands ascend by
   // minPlaces; the last band at/under the count applies.
   densityBands: [
-    { minPlaces: 0, mult: 1 },
-    { minPlaces: 5, mult: 1.5 },
-    { minPlaces: 10, mult: 2 },
-    { minPlaces: 18, mult: 2.5 },
+    { minPlaces: 0, mult: 1.5 },
+    { minPlaces: 5, mult: 2.25 },
+    { minPlaces: 10, mult: 3 },
+    { minPlaces: 18, mult: 4 },
   ],
 };
 
@@ -266,6 +270,20 @@ function rowCount(row, ctx) {
     const band = densityBand(ctx.memberCount, dials);
     const scaled = Math.floor(row.base * band.mult);
     because.push(`density: ${ctx.memberCount} member places → band ×${band.mult} (≥ ${band.minPlaces} places) → base ${row.base} dealt as ${scaled}`);
+    count = scaled;
+  }
+  // Population density (v13 integration): the SOURCED model
+  // (systems/density.js over client/data/population-density
+  // .json — receipts/DENSITY.md) ebbs and flows the derived
+  // zones by hour of day: the spawner, which knows the
+  // zone's ground and the date, rides the hour's factor on
+  // the dials. Same rule as the band above — derived zones
+  // only, so set-piece casts stay byte-identical — and
+  // absent a factor (off the model's ground, or a direct
+  // dealCast call) the deal is exactly as it was.
+  if (Number.isFinite(ctx.memberCount) && Number.isFinite(dials.densityFactor)) {
+    const scaled = Math.floor(count * dials.densityFactor);
+    because.push(`population density: ${dials.densityNote || 'sourced model'} → ×${dials.densityFactor} → ${count} dealt as ${scaled}`);
     count = scaled;
   }
   if (meters) {
@@ -1419,6 +1437,266 @@ export function dealTribes(input = {}, data = ROUTINE_DATA) {
   return bodies;
 }
 
+// ------------------------------------------- the street, alive (WO-10)
+//
+// Density + the real corners. The records live in
+// client/data/street-life.json and deal like every other
+// place-anchored cast in this file: finite, hour-scoped,
+// no rolls, every body carrying its because. RFC-004 as
+// corrected by its GOVERNING addendum ("portray the block
+// specifically", 2026-11-23) rules the whole section: the
+// block is portrayed SPECIFICALLY — Zack's firsthand
+// corner directions are authored design input, and the
+// people standing the corners are NAMED, VARIED
+// individuals (each record's `people` roster: name,
+// community, languages, look, voice, goal). Identity
+// informs self-presentation, community ties, language and
+// context ONLY — it never determines criminality,
+// hostility, intelligence, equipment or moral worth:
+// windows, counts, prices, roles and reactions are dealt
+// from the record's place/role data exactly as if the
+// people were unnamed (the wo10 suite proves it by
+// dealing against people-stripped data).
+
+export const STREET_LIFE_DIALS = {
+  // The corner price of a pack of smokes at the smokes
+  // corners — cheap is the corner's whole point (the
+  // catalog's cigarettes carry buyPrice 7 in v1-economy).
+  smokesPrice: 4,
+  smokesItem: 'cigarettes',
+  // The conga line (data: street-life.json congaLines):
+  // count dealt by the day from a finite range, spacing
+  // and speed as dials. 13 + (daySeed mod 13) → 13..25.
+  congaCountBase: 13,
+  congaCountRange: 13,
+  // (v13 integration: restated on the life-size frame —
+  // 30 px spacing = 3.75 m → 120; 1,200 px/min = 150 m/min
+  // → 4,797. Same real line, same real pace.)
+  congaSpacingPx: 120,
+  congaSpeedPxPerMin: 4797,
+};
+
+export const STREET_CORNERS = STREET_DATA.streetCorners || [];
+export const SERVICE_DOORS = STREET_DATA.serviceDoors || [];
+export const STREET_CREWS = STREET_DATA.streetCrews || [];
+export const CONGA_LINES = STREET_DATA.congaLines || [];
+
+// A record window may wrap midnight (endMinute > 1440:
+// the tail after midnight belongs to the start day).
+function streetWindowAt(rec, minute) {
+  return (rec.windows || []).find((w) => (w.endMinute > 1440
+    ? minute >= w.startMinute || minute < w.endMinute - 1440
+    : minute >= w.startMinute && minute < w.endMinute)) || null;
+}
+
+function streetMinuteOf(input) {
+  if (input.minuteOfDay !== undefined) return Math.floor(input.minuteOfDay);
+  if (input.now) return input.now.hour * 60 + input.now.minute;
+  return null;
+}
+
+// Deal the corner casts (smokes sellers, hustlers) and the
+// crew/mutant presences: one record shape, one dealer.
+// Pure: same minute in → same street out.
+export function dealStreetCorners(input = {}, data = STREET_DATA) {
+  const minute = streetMinuteOf(input);
+  if (minute === null || !Number.isFinite(minute)) return [];
+  const bodies = [];
+  const dealRecord = (rec, source) => {
+    const win = streetWindowAt(rec, minute);
+    if (!win) return;
+    const count = Math.min(win.count, rec.offsets.length);
+    for (let k = 0; k < count; k += 1) {
+      const [dx, dy] = rec.offsets[k];
+      const x = Math.round(rec.anchor.x + dx);
+      const y = Math.round(rec.anchor.y + dy);
+      // The person is attached AFTER every mechanical
+      // field above is settled — name, community,
+      // languages, look, voice, goal are who is standing
+      // there, never why the corner deals them.
+      const person = (rec.people || [])[k] || null;
+      bodies.push({
+        id: `${rec.id}:${k + 1}`,
+        crowdId: rec.id,
+        source,
+        place: rec.place,
+        role: rec.role,
+        type: rec.type,
+        name: person ? person.name : `${rec.role}-${k + 1}`,
+        named: Boolean(person),
+        ...(person ? {
+          community: person.community, languages: person.languages,
+          look: person.look, voice: person.voice, goal: person.goal,
+        } : {}),
+        faction: rec.faction ?? null,
+        standing: true,
+        x, y,
+        facing: 'down',
+        ...(rec.goods ? { goods: rec.goods, smokesPrice: STREET_LIFE_DIALS.smokesPrice } : {}),
+        because: [
+          `street record ${rec.id}: ${rec.place} deals ${win.count} ${rec.role}(s) from minute ${win.startMinute} to ${win.endMinute}; minute ${minute} is inside the window`,
+          `${rec.role} ${k + 1} stands at (${dx >= 0 ? '+' : ''}${dx}, ${dy >= 0 ? '+' : ''}${dy}) from the corner's anchor — dealt by place and role`,
+          ...(person ? [`${person.name} stands this slot — ${person.community}. Their community, language and look are who they are (RFC-004 addendum); the corner's dealing never reads them`] : []),
+        ],
+      });
+    }
+  };
+  for (const rec of data.streetCorners || []) dealRecord(rec, 'street-corner');
+  for (const rec of data.streetCrews || []) dealRecord(rec, 'street-crew');
+  return bodies;
+}
+
+// Deal the service doors' people: staff and the queue at
+// InSite, the OPS, and VANDU. The services themselves
+// function in the loop's place interactions (naloxone at
+// the OPS, reversal at InSite, supplies at VANDU —
+// v1-entities interactPlace); this dealer stands their
+// people at their doors.
+export function dealServiceDoors(input = {}, data = STREET_DATA) {
+  const minute = streetMinuteOf(input);
+  if (minute === null || !Number.isFinite(minute)) return [];
+  const bodies = [];
+  for (const rec of data.serviceDoors || []) {
+    const win = streetWindowAt(rec, minute);
+    if (!win) continue;
+    const windowLine = `service door ${rec.id}: ${rec.place} deals its people from minute ${win.startMinute} to ${win.endMinute}; minute ${minute} is inside the window`;
+    const staffCount = Math.min(win.staff || 0, (rec.offsets.staff || []).length);
+    for (let k = 0; k < staffCount; k += 1) {
+      const [dx, dy] = rec.offsets.staff[k];
+      const person = (rec.people?.staff || [])[k] || null;
+      bodies.push({
+        id: `${rec.id}:staff:${k + 1}`,
+        crowdId: rec.id,
+        source: 'service-door',
+        place: rec.place,
+        service: rec.service,
+        role: rec.service === 'vandu' ? 'vandu-member' : 'staff',
+        type: 'outreach',
+        name: person ? person.name : (rec.service === 'vandu' ? `vandu-member-${k + 1}` : `${rec.service}-staff-${k + 1}`),
+        named: Boolean(person),
+        ...(person ? {
+          community: person.community, languages: person.languages,
+          look: person.look, voice: person.voice, goal: person.goal,
+        } : {}),
+        faction: 'OUTREACH',
+        standing: true,
+        x: Math.round(rec.anchor.x + dx),
+        y: Math.round(rec.anchor.y + dy),
+        facing: 'down',
+        because: [
+          windowLine,
+          `${rec.place} is staffed by its own people — the door's cast is part of the service functioning as itself`,
+          ...(person ? [`${person.name} works this door — ${person.community}`] : []),
+        ],
+      });
+    }
+    const queueCount = Math.min(win.queue || 0, (rec.offsets.queue || []).length);
+    for (let k = 0; k < queueCount; k += 1) {
+      const [dx, dy] = rec.offsets.queue[k];
+      const person = (rec.people?.queue || [])[k] || null;
+      bodies.push({
+        id: `${rec.id}:queue:${k + 1}`,
+        crowdId: rec.id,
+        source: 'service-door',
+        place: rec.place,
+        service: rec.service,
+        role: 'client',
+        type: 'regular',
+        name: person ? person.name : `waiting-${k + 1}`,
+        named: Boolean(person),
+        ...(person ? {
+          community: person.community, languages: person.languages,
+          look: person.look, voice: person.voice, goal: person.goal,
+        } : {}),
+        faction: null,
+        standing: true,
+        x: Math.round(rec.anchor.x + dx),
+        y: Math.round(rec.anchor.y + dy),
+        facing: 'down',
+        because: [
+          windowLine,
+          `a queue is people: ${person ? person.name : `client ${k + 1}`} waits at the door of ${rec.place}`,
+        ],
+      });
+    }
+  }
+  return bodies;
+}
+
+// FNV-1a over a string — the block's dealt-hash (the same
+// shape sleep.js's night deal uses): a day seed that is
+// data, never a roll.
+function streetHash(text) {
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+// The conga line's dealt count for a day (1-based day
+// number, the loop's own count): 13..25, finite range,
+// same day → same line.
+export function congaCountFor(day = 1, dials = STREET_LIFE_DIALS) {
+  return dials.congaCountBase + (streetHash(`conga:day-${day}`) % dials.congaCountRange);
+}
+
+// Deal the Ken Sim conga line at a minute of a day. The
+// line walks its route east at the dial speed; body k
+// trails the head by k spacings. Positions are a pure
+// function of (day, minuteFloat) — the line is where the
+// minute says it is, like every routine in this file.
+// input: { day, minuteOfDay } or { day, minuteFloat }.
+export function dealCongaLines(input = {}, data = STREET_DATA, dials = STREET_LIFE_DIALS) {
+  const day = input.day !== undefined ? input.day : 1;
+  const minuteFloat = input.minuteFloat !== undefined
+    ? input.minuteFloat
+    : (input.minuteOfDay !== undefined ? input.minuteOfDay : (input.now ? input.now.hour * 60 + input.now.minute : null));
+  if (minuteFloat === null || !Number.isFinite(minuteFloat)) return [];
+  const minute = Math.floor(minuteFloat);
+  const bodies = [];
+  for (const rec of data.congaLines || []) {
+    if (minute < rec.startMinute || minute >= rec.endMinute) continue;
+    const count = congaCountFor(day, dials);
+    const route = rec.route;
+    const routeLen = route.x2 - route.x1;
+    const lineLen = count * dials.congaSpacingPx;
+    const travel = (minuteFloat - rec.startMinute) * dials.congaSpeedPxPerMin;
+    const head = route.x1 + (travel % (routeLen + lineLen)) - lineLen;
+    for (let k = 0; k < count; k += 1) {
+      const x = Math.round(head + k * dials.congaSpacingPx);
+      if (x < route.x1 || x > route.x2) continue;
+      const broName = (rec.names || [])[k % (rec.names || []).length] || null;
+      bodies.push({
+        id: `${rec.id}:${day}:${k + 1}`,
+        crowdId: rec.id,
+        source: 'conga-line',
+        place: rec.place,
+        role: 'conga',
+        type: 'conga',
+        name: broName || `ken-sim-guy-${k + 1}`,
+        named: Boolean(broName),
+        ...(rec.look ? { look: rec.look } : {}),
+        faction: null,
+        standing: true,
+        x,
+        y: route.y + (k % 3) * 16 - 16,
+        facing: 0,
+        signBack: 'Ken Sim! Prz herp!',
+        chant: 'bro bro bro bro',
+        congaIndex: k,
+        congaCount: count,
+        because: [
+          `conga record ${rec.id}: day ${day} deals ${count} sign guys (13 + day-seed mod 13); minute ${minute} is inside the walk window ${rec.startMinute}-${rec.endMinute}`,
+          `${broName || `guy ${k + 1}`} walks the Hastings south sidewalk at the line's dealt pace, sign on his back, chanting with the line`,
+        ],
+      });
+    }
+  }
+  return bodies;
+}
+
 // Resolve a dialogue tag (anchor#slug) against the street
 // dialogue sheet: a group tag like dialogue-street.json#
 // uni-group returns the group with its lines resolved —
@@ -1479,7 +1757,26 @@ export function createZoneSpawner(options = {}) {
     // exactly U-028/U-031 — the layer is opt-in by input.
     const wx = weatherStateOf(input.weather);
     const raining = Boolean(wx && wx.raining);
-    let specs = dealCast(zone, hour, governor, dials);
+    // Population density (v13 integration): the zone's
+    // ground + the hour + the calendar read the sourced
+    // model's ebb/flow factor, ridden into the deal on the
+    // dials. The factor fires only when the host supplies
+    // the calendar (a date or a timestamp — the loop always
+    // does): a dateless sync deals the cast exactly as
+    // dealCast does, so the two surfaces cannot drift.
+    // Off the model's ground → no factor at all.
+    const density = zone && zone.centroid && (input.date || input.nowMs !== undefined)
+      ? densityFactorAt(zone.centroid.x, zone.centroid.y, {
+        hour,
+        weekend: input.weekend,
+        date: input.date || null,
+        nowMs: input.nowMs,
+      })
+      : null;
+    const castDials = density
+      ? { ...dials, densityFactor: density.factor, densityNote: density.note }
+      : dials;
+    let specs = dealCast(zone, hour, governor, castDials);
     if (raining && zone) {
       specs = overrideCastSpecs(zone, specs, input.weather, wDials)
         .filter((spec) => spec.weatherOverride.standsHere);

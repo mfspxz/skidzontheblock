@@ -616,11 +616,13 @@ export function drawSleeper(ctx, sleeper, camera = { x: 0, y: 0 }) {
   ctx.save();
   ctx.translate(-camera.x, -camera.y);
   ctx.translate(Math.round(sleeper.x), Math.round(sleeper.y));
+  // RENDERER-SPEC §4.2: the sleeper is the standard body
+  // lying down — ~56px long, the standing figure on its side.
   ctx.fillStyle = '#5a6270';
-  ctx.fillRect(-11, -3, 16, 6);  // body, lying down
-  ctx.fillRect(5, -4, 6, 6);     // head
+  ctx.fillRect(-26, -4, 40, 9);  // body, lying down
+  ctx.fillRect(13, -5, 11, 11);  // head
   ctx.fillStyle = '#cfe8ff';
-  ctx.fillRect(8, -12, 2, 2);    // the first Z
-  ctx.fillRect(11, -16, 3, 3);   // the second Z, drifting off
+  ctx.fillRect(17, -16, 3, 3);   // the first Z
+  ctx.fillRect(22, -22, 4, 4);   // the second Z, drifting off
   ctx.restore();
 }

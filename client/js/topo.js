@@ -31,7 +31,14 @@ function buildRelief() {
   canvas.width = cols;
   canvas.height = rows;
   const ctx = canvas.getContext('2d');
+  // Harness guard (v13 integration): headless canvas stubs may
+  // lack createImageData (or return undefined from it) — the
+  // relief pass then stays unbuilt and drawRelief no-ops, the
+  // same honest shape as the grid never loading. A real canvas
+  // always provides it.
+  if (!ctx || typeof ctx.createImageData !== 'function') return;
   const img = ctx.createImageData(cols, rows);
+  if (!img || !img.data) return;
   const cellPx = cellM * pixelsPerMeter;
   // Sun from the north-west, up: shade 0.56 on flat ground.
   const L = [-0.55, -0.62, 0.56];
@@ -94,6 +101,7 @@ export function drawRelief(ctx, view) {
   if (!reliefCanvas) {
     if (typeof document === 'undefined') return;
     buildRelief();
+    if (!reliefCanvas) return; // the build declined (harness stub) — no-op
   }
   const meta = elevationMeta();
   const cellPx = meta.cellM * meta.pixelsPerMeter;

@@ -30,7 +30,7 @@ export const TRANSIT_CONFIG = {
   refreshMs: 20000,        // dial: min age of a snapshot before update() refetches
   maxExtrapolateS: 120,    // dial: dead-reckoning horizon past the last fix
   staleAfterS: 90,         // dial: feed age past which live data is flagged stale
-  boardRadiusPx: 56,       // dial: how close a vehicle must be to a stop to board
+  boardRadiusM: 7,         // dial (metres, v13 integration): how close a vehicle must be to a stop to board — 56 px at the old 8 px/m frame; resolved to px from the config's own pixelsPerMeter in createTransitClient (cfg.boardRadiusPx)
   fareCents: 310,          // dial (U-065): the bus fare, charged from the purse at the boarding moment
   evasionHeat: 25,         // dial (U-065): the fixed, named heat a dealt evasion adds — never rolled
   dwellS: 4,               // dial: sim vehicles pause this long at each stop
@@ -38,11 +38,22 @@ export const TRANSIT_CONFIG = {
   simDefaultSpeedPxS: 140, // dial: sim route speed when a route omits speedPxS
   simDefaultHeadwayS: 300, // dial: sim headway when a route omits headwayS
   // World projection dials — MUST match map.js (DTES_DATA.meta). Passed in
-  // by the wiring; defaults are the compiled-world values.
-  originLat: 49.2845,
-  originLon: -123.112,
-  pixelsPerMeter: 8,
+  // by the wiring; defaults are the compiled-world values (the
+  // life-size frame, docs/WORLD-SCALE.md: 32 px/m, origin NW).
+  originLat: 49.320,
+  originLon: -123.170,
+  pixelsPerMeter: 32,
 };
+
+// The boarding radius in px for a config: an explicit
+// boardRadiusPx wins; otherwise the metre dial resolves
+// against the config's own scale.
+export function boardRadiusPx(cfg = TRANSIT_CONFIG) {
+  if (Number.isFinite(cfg.boardRadiusPx)) return cfg.boardRadiusPx;
+  const m = Number.isFinite(cfg.boardRadiusM) ? cfg.boardRadiusM : 7;
+  const ppm = Number.isFinite(cfg.pixelsPerMeter) ? cfg.pixelsPerMeter : 32;
+  return m * ppm;
+}
 
 const METERS_PER_DEGREE = 111320;
 const SKYTRAIN_ROUTES = new Set(['EXPO', 'MLNR', 'MILL', 'CANADA', 'EXPO LINE', 'MILLENNIUM LINE', 'CANADA LINE']);
@@ -67,6 +78,10 @@ export function project(lat, lon, cfg = TRANSIT_CONFIG) {
 
 export function createTransitClient(options = {}) {
   const cfg = { ...TRANSIT_CONFIG, ...options };
+  // Resolve the metre boarding dial against this client's
+  // scale once, so every consumer (and the live suite, which
+  // reads Map.transit.cfg.boardRadiusPx) sees px.
+  cfg.boardRadiusPx = boardRadiusPx(cfg);
   return {
     cfg,
     mode: 'simulation',       // 'live' | 'simulation'
@@ -718,11 +733,12 @@ export function cancelRide(boarding) {
 // vehicle's position while phase === 'riding' (see ridePosition).
 export function updateBoarding(boarding, vehicles, stops, cfg = TRANSIT_CONFIG) {
   const events = [];
+  const radiusPx = boardRadiusPx(cfg);
   if (boarding.phase === 'waiting' && boarding.stop) {
     for (const v of vehicles) {
       if (v.x === null || v.y === null) continue;
       if (boarding.stop.routes && !boarding.stop.routes.includes(v.routeId)) continue;
-      const near = Math.hypot(v.x - boarding.stop.x, v.y - boarding.stop.y) <= cfg.boardRadiusPx;
+      const near = Math.hypot(v.x - boarding.stop.x, v.y - boarding.stop.y) <= radiusPx;
       const dwelling = v.dwelling === true || (v.speed !== null && v.speed !== undefined && v.speed < cfg.dwellSpeedMaxMps);
       if (near && dwelling) {
         // U-065: the fare settles BEFORE the body boards.
@@ -756,7 +772,7 @@ export function updateBoarding(boarding, vehicles, stops, cfg = TRANSIT_CONFIG) 
         for (const stop of stops) {
           if (stop.id === boarding.stop?.id) continue;
           if (stop.routes && !stop.routes.includes(v.routeId)) continue;
-          if (Math.hypot(v.x - stop.x, v.y - stop.y) <= cfg.boardRadiusPx) {
+          if (Math.hypot(v.x - stop.x, v.y - stop.y) <= radiusPx) {
             if (!boarding.targetStopId || boarding.targetStopId === stop.id) {
               events.push({ type: 'alighted', vehicleId: v.id, routeId: v.routeId, stopId: stop.id, simulated: !!v.simulated });
               cancelRide(boarding);

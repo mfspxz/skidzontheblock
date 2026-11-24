@@ -1310,24 +1310,61 @@ function drawPerson(ctx, npc) {
   if (image?.complete && image.naturalWidth > 0) {
     ctx.drawImage(image, Math.round(npc.x - 16), Math.round(npc.y - 40), 32, 48);
   } else {
+    // RENDERER-SPEC §4.2: the fallback figure fills the
+    // same 32x48 box the sprite path draws — a missing
+    // sprite must not shrink the person.
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
-    ctx.fillRect(npc.x - 9, npc.y + 8, 18, 4);
+    ctx.fillRect(npc.x - 13, npc.y + 6, 26, 4);
+    ctx.fillStyle = '#17151f';
+    ctx.fillRect(npc.x - 10, npc.y + 3, 9, 5);
+    ctx.fillRect(npc.x + 1, npc.y + 3, 9, 5);
+    ctx.fillStyle = '#24202a';
+    ctx.fillRect(npc.x - 9, npc.y - 6, 8, 10);
+    ctx.fillRect(npc.x + 1, npc.y - 6, 8, 10);
+    ctx.fillStyle = '#17151f';
+    ctx.fillRect(npc.x - 12, npc.y - 26, 24, 19);
     ctx.fillStyle = npc.color;
-    ctx.fillRect(npc.x - 7, npc.y - 6, 14, 16);
+    ctx.fillRect(npc.x - 10, npc.y - 26, 20, 17);
+    ctx.fillRect(npc.x - 14, npc.y - 24, 4, 12);
+    ctx.fillRect(npc.x + 10, npc.y - 24, 4, 12);
     ctx.fillStyle = '#d9a066';
-    ctx.fillRect(npc.x - 6, npc.y - 14, 12, 9);
+    ctx.fillRect(npc.x - 14, npc.y - 13, 4, 4);
+    ctx.fillRect(npc.x + 10, npc.y - 13, 4, 4);
+    ctx.fillRect(npc.x - 8, npc.y - 40, 16, 15);
+    ctx.fillStyle = '#d9a066';
+    ctx.fillRect(npc.x - 7, npc.y - 38, 14, 12);
     ctx.fillStyle = '#171426';
-    ctx.fillRect(npc.x - 6, npc.y - 16, 12, 4);
+    ctx.fillRect(npc.x - 8, npc.y - 40, 16, 6);
   }
   label(ctx, npc.name, npc.x, npc.y - 50, '#f5e84a');
 }
 
 function drawRival(ctx) {
-  ctx.fillStyle = state.suspicion > 20 ? '#df6b5f' : '#77717b';
-  ctx.fillRect(rival.x - 8, rival.y - 8, 16, 18);
+  // RENDERER-SPEC §4.2: the rival is a standard body too.
+  const color = state.suspicion > 20 ? '#df6b5f' : '#77717b';
+  ctx.fillStyle = 'rgba(0,0,0,0.3)';
+  ctx.fillRect(rival.x - 13, rival.y + 8, 26, 4);
+  ctx.fillStyle = '#17151f';
+  ctx.fillRect(rival.x - 10, rival.y + 5, 9, 5);
+  ctx.fillRect(rival.x + 1, rival.y + 5, 9, 5);
+  ctx.fillStyle = '#24202a';
+  ctx.fillRect(rival.x - 9, rival.y - 4, 8, 10);
+  ctx.fillRect(rival.x + 1, rival.y - 4, 8, 10);
+  ctx.fillStyle = '#17151f';
+  ctx.fillRect(rival.x - 12, rival.y - 24, 24, 19);
+  ctx.fillStyle = color;
+  ctx.fillRect(rival.x - 10, rival.y - 24, 20, 17);
+  ctx.fillRect(rival.x - 14, rival.y - 22, 4, 12);
+  ctx.fillRect(rival.x + 10, rival.y - 22, 4, 12);
+  ctx.fillStyle = '#d9a066';
+  ctx.fillRect(rival.x - 14, rival.y - 11, 4, 4);
+  ctx.fillRect(rival.x + 10, rival.y - 11, 4, 4);
+  ctx.fillRect(rival.x - 8, rival.y - 38, 16, 15);
+  ctx.fillStyle = '#d9a066';
+  ctx.fillRect(rival.x - 7, rival.y - 36, 14, 12);
   ctx.fillStyle = '#171426';
-  ctx.fillRect(rival.x - 7, rival.y - 16, 14, 8);
-  label(ctx, 'RIVAL', rival.x, rival.y - 26, '#df6b5f');
+  ctx.fillRect(rival.x - 8, rival.y - 38, 16, 6);
+  label(ctx, 'RIVAL', rival.x, rival.y - 44, '#df6b5f');
 }
 
 // U-047: the parked roster is VISIBLE — until now only
@@ -1352,8 +1389,18 @@ function drawRides(ctx) {
     } else {
       drawRideGlyph(ctx, ride, ride.x, ride.y);
     }
-    if (distance(Player, ride) <= 140) label(ctx, String(ride.name).toUpperCase(), ride.x, ride.y - 14, '#aeb6b3');
   }
+  // Name labels after the glyphs, staggered: a locked pair
+  // (WO-18) stands ~17px apart, so two labels at the same
+  // height print through each other — each label that would
+  // collide with an earlier one lifts a line instead.
+  const labelled = rides.filter((ride) => !(state.mounted && state.rideEntity === ride)
+    && distance(Player, ride) <= 140);
+  labelled.forEach((ride, index) => {
+    const lift = labelled.slice(0, index)
+      .filter((other) => Math.abs(other.x - ride.x) < 76 && Math.abs(other.y - ride.y) < 24).length * 12;
+    label(ctx, String(ride.name).toUpperCase(), ride.x, ride.y - 14 - lift, '#aeb6b3');
+  });
   if (state.mounted && state.rideEntity) {
     drawRideGlyph(ctx, state.rideEntity, Player.x, Player.y);
   }
@@ -1441,30 +1488,41 @@ function drawOverlay(ctx) {
     ctx.lineTo(x - 5, y + 13);
     ctx.stroke();
   }
-  panel(ctx, 12, 76, 300, 62);
+  // WO-17: this panel used to sit at a fixed y=76 — under a
+  // 66px HUD that worked; under the grid HUD plus the zone
+  // plate it landed ON the transit label and the F2 status
+  // box, and their text bled around its edges. Now the whole
+  // under-HUD stack is slotted off the UI's measured top
+  // stack (last completed draw — the heights change rarely
+  // and discretely): transit +2, status +20, haunt +54
+  // (main.js's slots), this panel +84, party +152, notice
+  // +198. No slot can touch another.
+  const stackBase = Math.max(UI.getTopStackHeight(), 96);
+  const panelY = stackBase + 84;
+  panel(ctx, 12, panelY, 300, 62);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#e0f780';
   ctx.font = 'bold 12px monospace';
-  ctx.fillText(`V1 · ${missionText()}`, 24, 96);
+  ctx.fillText(`V1 · ${missionText()}`, 24, panelY + 20);
   ctx.fillStyle = '#f1f0d8';
-  ctx.fillText(`Soup ${state.inventory.soup} · Phones ${state.inventory.phone} · Brisket ${state.dogTrust}`, 24, 116);
+  ctx.fillText(`Soup ${state.inventory.soup} · Phones ${state.inventory.phone} · Brisket ${state.dogTrust}`, 24, panelY + 40);
   if (state.suspicion > 1) {
     ctx.fillStyle = '#df6b5f';
-    ctx.fillText(`SUSPICION ${Math.round(state.suspicion)}%`, 24, 134);
+    ctx.fillText(`SUSPICION ${Math.round(state.suspicion)}%`, 24, panelY + 58);
   } else {
     ctx.fillStyle = '#aeb6b3';
-    ctx.fillText('M mute · Esc pause', 24, 134);
+    ctx.fillText('M mute · Esc pause', 24, panelY + 58);
   }
   // WO-302's badge, consumed (Unit 3b): the player's zone
   // is throwing a block party — the mode the DO reports,
   // in the player's face, while it lasts.
   if (zoneStatusCache?.mode === 'party') {
-    panel(ctx, width - 262, 76, 250, 34);
-    centered(ctx, `BLOCK PARTY · ${(zoneStatusCache.zone || '').replaceAll('-', ' ').toUpperCase()}`, width - 137, 98, '#e0f780', 'bold 12px monospace');
+    panel(ctx, 12, stackBase + 152, 300, 34);
+    centered(ctx, `BLOCK PARTY · ${(zoneStatusCache.zone || '').replaceAll('-', ' ').toUpperCase()}`, 162, stackBase + 174, '#e0f780', 'bold 12px monospace');
   }
   if (state.notice) {
-    panel(ctx, width / 2 - 280, 148, 560, 44);
-    centered(ctx, state.notice.text, width / 2, 176, '#f5e84a', 'bold 14px monospace');
+    panel(ctx, width / 2 - 280, stackBase + 198, 560, 44);
+    centered(ctx, state.notice.text, width / 2, stackBase + 226, '#f5e84a', 'bold 14px monospace');
   }
   if (state.dialogue) {
     panel(ctx, 110, height - 152, width - 220, 116);

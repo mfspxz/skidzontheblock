@@ -218,7 +218,8 @@ const WIN_TITLE = 'THE BLOCK IS YOURS';
 const RESPAWN_LINE = 'Press ACTION — the block gives you another body. It keeps the rest.';
 // What took you, per cause (Lane C owns the cause vocabulary
 // in stain.js — closed set: bus, cold, starved, exhaustion,
-// dug, rival, od, traffic, puddle, dead. The epitaphs live
+// dug, rival, od, traffic, puddle, shipped, crushed, dead.
+// The epitaphs live
 // here, where the screen does; an unmapped cause falls back
 // to the standing line, never to silence).
 const DEATH_CAUSE_LINES = {
@@ -231,6 +232,8 @@ const DEATH_CAUSE_LINES = {
   od: 'The bag was lying. It is always the quiet ones.',
   traffic: 'The street collects its tolls in person.',
   puddle: 'Face down in two inches of Main Street.',
+  shipped: 'Shipped off in a drug box. The manifest just said CONTENTS: ONE (1) GUY.',
+  crushed: 'The night crane stacked a pile on your spot. It was very efficient.',
   dead: 'The block took you. It does not say why.',
 };
 
@@ -473,6 +476,12 @@ let lastHUD = null;
 // tooling read this to prove nothing overflows at any scale.
 let layoutBoxes = [];
 let lastHudHeight = HUD_HEIGHT;
+// WO-17: the full top stack — HUD + zone plate — as drawn by
+// the last draw() pass. Everything else that paints under the
+// HUD (the host's transit/status lines, the V1 overlay panel)
+// stacks below THIS, never at a fixed y guessed against a
+// HUD height that changes with text scale and survival state.
+let lastTopStackHeight = 0;
 
 // --- shell state (Closure Lane F) ---------------------------------
 // The front door's own memory: whether the account has been
@@ -727,88 +736,142 @@ function drawHUD(ctx, state, width) {
   lastHUD = hud;
   const px13 = scaledFontPx(13);
   const px10 = scaledFontPx(10);
-  const barWidth = Math.round(STAT_BAR_WIDTH * a11y.textScale);
-  const statH = px10 + 5 + STAT_BAR_HEIGHT;
+  const pad = HUD_PADDING;
+  const gap = a11y.layoutGapPx;
+  const rowGap = a11y.layoutRowGapPx;
+  // WO-17: the bar is 7px, not 6 — a glance needs a bar, not a
+  // hairline. Label row sits above it, value right-aligned on
+  // the label's own baseline, inside the same column.
+  const barH = STAT_BAR_HEIGHT + 1;
+  const barBandH = px10 + 5 + barH;
 
-  // Flow items: each knows its content box and how to draw
-  // itself at a placed (x, top). The layout pass below wraps
-  // items onto fresh rows when they would pass the right edge,
-  // so at high text scale the HUD grows rows instead of
-  // overflowing (WO-X04 follow-through).
-  const textItem = (id, text, px, bold, color) => ({
-    id, w: estTextWidth(text, px), h: px,
-    draw(x, top) {
-      ctx.font = font(px, bold);
-      drawText(ctx, text, x, top + px, color);
-    },
-  });
-  const statItem = (id, label, value) => ({
-    id, w: barWidth, h: statH,
-    draw(x, top) {
-      ctx.font = font(10);
-      drawStat(ctx, label, value, x, top + px10, barWidth);
-    },
-  });
-  // A LOAD bar (wet/cold): the fill is the burden, so the
-  // colour ramp runs the other way — low is dry/warm
-  // (good), high is soaked/frozen (bad). Same geometry as
-  // drawStat, opposite meaning, named so nobody reads a
-  // full WET bar as a good night.
-  const loadItem = (id, label, value) => ({
-    id, w: barWidth, h: statH,
-    draw(x, top) {
-      ctx.font = font(10);
-      const v = clamp(finite(value, 0), 0, 100);
-      drawText(ctx, label, x, top + px10, COLORS.muted);
-      ctx.fillStyle = COLORS.track;
-      ctx.fillRect(x, top + px10 + 5, barWidth, STAT_BAR_HEIGHT);
-      ctx.fillStyle = v >= 70 ? COLORS.bad : v >= 40 ? COLORS.warn : COLORS.good;
-      ctx.fillRect(x, top + px10 + 5, barWidth * v / 100, STAT_BAR_HEIGHT);
-      drawText(ctx, Math.ceil(v), x + barWidth - 2, top + px10, COLORS.text, 'right');
-    },
-  });
-  // The second purse (Closure Lane F, Unit 5): the governor's
-  // book rides the state as character.cash (cents). When the
-  // host state carries it, the HUD shows it next to the jam
-  // cash — labelled, so nobody mistakes the book for the hand.
+  // WO-17 — THE GRID. The old HUD was one long flow: five text
+  // items and seven bars shoulder-to-shoulder in whatever order
+  // they wrapped, widths from a character-count ESTIMATE, so
+  // the drawn text outran its box and the bars read as one
+  // green smear (Zack, playing the shipped game: "the status
+  // bars are very busy and overlapping each other visually").
+  // Now: three bands with separate jobs, every width taken
+  // from the canvas's own measureText under the exact font
+  // that will draw it, and columns wide enough to read at a
+  // glance. The recorded boxes are the drawn boxes.
+  const measure = (text, px, bold = false) => {
+    ctx.font = font(px, bold);
+    try {
+      const w = ctx.measureText(text)?.width;
+      if (Number.isFinite(w) && w > 0) return w;
+    } catch { /* a stubbed ctx in tests: fall through */ }
+    return estTextWidth(text, px);
+  };
+
+  const placed = [];
+  let cursorY = pad;
+
+  // --- Band A: the hand and the hour — money, product, clock,
+  // standing. Measured text items, flowing with wrap.
   const purseCents = finite(state.character?.cash, NaN);
-  const items = [
-    textItem('cash', `${CASH_LABEL} $${Math.floor(hud.cash)}`, 13, true, COLORS.cash),
+  const bandA = [
+    { id: 'cash', text: `${CASH_LABEL} $${Math.floor(hud.cash)}`, color: COLORS.cash },
     ...(Number.isFinite(purseCents)
-      ? [textItem('purse', `${PURSE_LABEL} ${Math.floor(purseCents)}¢`, 13, true, COLORS.good)]
+      ? [{ id: 'purse', text: `${PURSE_LABEL} ${Math.floor(purseCents)}¢`, color: COLORS.good }]
       : []),
-    textItem('product', `${PRODUCT_LABEL} ${Math.floor(hud.product)}/${CONFIG.ECONOMY.productCap}`, 13, true, COLORS.product),
-    textItem('clock', `${DAY_LABEL} ${hud.day}  ${hud.clock}`, 13, true, COLORS.text),
-    textItem('globalRep', `${GLOBAL_REP_LABEL} ${Math.floor(hud.globalRep)}`, 13, true, COLORS.good),
-    statItem('health', HEALTH_LABEL, hud.health),
-    statItem('sanity', SANITY_LABEL, hud.sanity),
-    statItem('sleep', SLEEP_LABEL, hud.sleep),
-    statItem('battery', BATTERY_LABEL, hud.battery),
-    ...(Number.isFinite(hud.hunger) ? [statItem('hunger', HUNGER_LABEL, hud.hunger)] : []),
-    ...(Number.isFinite(hud.wet) ? [loadItem('wet', WET_LABEL, hud.wet)] : []),
-    ...(Number.isFinite(hud.cold) ? [loadItem('cold', COLD_LABEL, hud.cold)] : []),
-    // Faction rep is glyph + colour + label, never colour-only (WO-X04).
-    textItem('rep-rock', `${factionTag('rock')} ${Math.floor(hud.rock)}`, 10, false, FACTION_CODING.rock.color),
-    textItem('rep-down', `${factionTag('down')} ${Math.floor(hud.down)}`, 10, false, FACTION_CODING.down.color),
-    textItem('rep-side', `${factionTag('side')} ${Math.floor(hud.side)}`, 10, false, FACTION_CODING.side.color),
+    { id: 'product', text: `${PRODUCT_LABEL} ${Math.floor(hud.product)}/${CONFIG.ECONOMY.productCap}`, color: COLORS.product },
+    { id: 'clock', text: `${DAY_LABEL} ${hud.day}  ${hud.clock}`, color: COLORS.text },
+    { id: 'globalRep', text: `${GLOBAL_REP_LABEL} ${Math.floor(hud.globalRep)}`, color: COLORS.good },
   ];
-
-  // Layout pass: place left→right, wrap at the right edge.
-  let cursorX = HUD_PADDING;
-  let rowTop = HUD_PADDING;
-  let rowH = 0;
-  for (const item of items) {
-    if (cursorX > HUD_PADDING && cursorX + item.w > width - HUD_PADDING) {
-      rowTop += rowH + a11y.layoutRowGapPx;
-      cursorX = HUD_PADDING;
-      rowH = 0;
+  {
+    let cx = pad;
+    let rowH = px13;
+    for (const cell of bandA) {
+      const w = measure(cell.text, 13, true);
+      if (cx > pad && cx + w > width - pad) {
+        cursorY += rowH + rowGap;
+        cx = pad;
+      }
+      placed.push({
+        ...cell, x: cx, y: cursorY, w, h: px13,
+        draw(x, top) {
+          ctx.font = font(13, true);
+          drawText(ctx, cell.text, x, top + px13, cell.color);
+        },
+      });
+      cx += w + gap + 4;
     }
-    item.x = cursorX;
-    item.y = rowTop;
-    cursorX += item.w + a11y.layoutGapPx;
-    rowH = Math.max(rowH, item.h);
+    cursorY += rowH + rowGap;
   }
-  const hudHeight = rowTop + rowH + HUD_PADDING;
+
+  // --- The bar grid: bands B and C share one column layout,
+  // so every bar on the glass lines up under the same columns
+  // and no bar ever touches another.
+  const bodyBars = [
+    { id: 'health', label: HEALTH_LABEL, value: hud.health, load: false },
+    { id: 'sanity', label: SANITY_LABEL, value: hud.sanity, load: false },
+    { id: 'sleep', label: SLEEP_LABEL, value: hud.sleep, load: false },
+    { id: 'battery', label: BATTERY_LABEL, value: hud.battery, load: false },
+    ...(Number.isFinite(hud.hunger) ? [{ id: 'hunger', label: HUNGER_LABEL, value: hud.hunger, load: false }] : []),
+  ];
+  const loadBars = [
+    ...(Number.isFinite(hud.wet) ? [{ id: 'wet', label: WET_LABEL, value: hud.wet, load: true }] : []),
+    ...(Number.isFinite(hud.cold) ? [{ id: 'cold', label: COLD_LABEL, value: hud.cold, load: true }] : []),
+  ];
+  const nCols = bodyBars.length;
+  const colW = (width - pad * 2 - gap * (nCols - 1)) / nCols;
+  const barCell = (cell, col, top) => ({
+    id: cell.id, x: pad + col * (colW + gap), y: top, w: colW, h: barBandH,
+    draw(x, y) {
+      ctx.font = font(10);
+      const v = clamp(finite(cell.value, 0), 0, 100);
+      drawText(ctx, cell.label, x, y + px10, COLORS.muted);
+      drawText(ctx, Math.ceil(v), x + colW - 2, y + px10, COLORS.text, 'right');
+      ctx.fillStyle = COLORS.track;
+      ctx.fillRect(x, y + px10 + 5, colW, barH);
+      // A LOAD bar (wet/cold) runs the ramp the other way: the
+      // fill is the burden — low is dry/warm (good), high is
+      // soaked/frozen (bad). Same geometry, opposite meaning,
+      // so nobody reads a full WET bar as a good night.
+      ctx.fillStyle = cell.load
+        ? (v >= 70 ? COLORS.bad : v >= 40 ? COLORS.warn : COLORS.good)
+        : (v <= 25 ? COLORS.bad : v <= 50 ? COLORS.warn : COLORS.good);
+      ctx.fillRect(x, y + px10 + 5, colW * v / 100, barH);
+    },
+  });
+
+  // --- Band B: the body — health, sanity, sleep, battery,
+  // hunger. One bar per column, nothing else on the row.
+  bodyBars.forEach((cell, col) => placed.push(barCell(cell, col, cursorY)));
+  cursorY += barBandH + rowGap;
+
+  // --- Band C: the burdens (wet, cold) in the first columns,
+  // then the faction reps as measured chips on the same label
+  // row — glyph + colour + number, never colour-only (WO-X04).
+  loadBars.forEach((cell, col) => placed.push(barCell(cell, col, cursorY)));
+  {
+    let cx = pad + loadBars.length * (colW + gap);
+    const chips = ['rock', 'down', 'side'].map((faction) => ({
+      id: `rep-${faction}`,
+      text: `${factionTag(faction)} ${Math.floor(hud[faction])}`,
+      color: FACTION_CODING[faction].color,
+    }));
+    let chipRowY = cursorY;
+    for (const chip of chips) {
+      const w = measure(chip.text, 10, false);
+      if (cx > pad && cx + w > width - pad) {
+        chipRowY += px10 + rowGap;
+        cx = pad;
+      }
+      placed.push({
+        ...chip, x: cx, y: chipRowY, w, h: px10,
+        draw(x, top) {
+          ctx.font = font(10);
+          drawText(ctx, chip.text, x, top + px10, chip.color);
+        },
+      });
+      cx += w + gap;
+    }
+    cursorY += Math.max(loadBars.length ? barBandH : 0, (chipRowY - cursorY) + px10);
+  }
+
+  const hudHeight = cursorY + pad;
   lastHudHeight = hudHeight;
 
   ctx.fillStyle = COLORS.shade;
@@ -820,13 +883,12 @@ function drawHUD(ctx, state, width) {
   ctx.fillStyle = COLORS.panelEdge;
   ctx.fillRect(0, hudHeight - 2, width, 2);
   recordBox('hud', 0, 0, width, hudHeight);
-  for (const item of items) {
+  for (const item of placed) {
     item.draw(item.x, item.y);
     recordBox(item.id, item.x, item.y, item.w, item.h);
   }
   return hudHeight;
 }
-
 // The zone status record the plate shows, by precedence: a
 // record the host put on the state wins; then the wired feed's
 // current zone (the host feeds it the player's position per
@@ -855,8 +917,19 @@ function drawZonePlate(ctx, state, width, top) {
   const tagPx = scaledFontPx(ZONE_UI_DIALS.tagPx);
   const gap = a11y.layoutGapPx;
 
+  // WO-17: widths come from the canvas's own measureText
+  // under the exact drawing font, same as the HUD grid — the
+  // estimator's boxes let drawn text outrun its slot.
+  const plateMeasure = (text, px, bold = false) => {
+    ctx.font = font(px, bold);
+    try {
+      const w = ctx.measureText(text)?.width;
+      if (Number.isFinite(w) && w > 0) return w;
+    } catch { /* stubbed ctx: fall through */ }
+    return estTextWidth(text, px);
+  };
   const nameItem = {
-    id: 'zone-name', w: estTextWidth(status.label, ZONE_UI_DIALS.namePx), h: namePx,
+    id: 'zone-name', w: plateMeasure(status.label, ZONE_UI_DIALS.namePx, true), h: namePx,
     draw(x, rowTop) {
       ctx.font = font(ZONE_UI_DIALS.namePx, true);
       drawText(ctx, status.label, x, rowTop + namePx, COLORS.text);
@@ -866,7 +939,7 @@ function drawZonePlate(ctx, state, width, top) {
     const level = status.presence[faction]?.level || 'absent';
     const text = `${factionTag(faction)} ${level}`;
     return {
-      id: `zone-presence-${faction}`, w: estTextWidth(text, ZONE_UI_DIALS.tagPx), h: tagPx,
+      id: `zone-presence-${faction}`, w: plateMeasure(text, ZONE_UI_DIALS.tagPx), h: tagPx,
       draw(x, rowTop) {
         ctx.font = font(ZONE_UI_DIALS.tagPx);
         drawText(ctx, text, x, rowTop + tagPx, FACTION_CODING[faction].color);
@@ -1712,6 +1785,7 @@ function draw(ctx, state = latestState) {
   unregisterHitTarget('menu-action');
   const hudHeight = drawHUD(ctx, latestState, width);
   const plateHeight = drawZonePlate(ctx, latestState, width, hudHeight);
+  lastTopStackHeight = hudHeight + plateHeight;
   drawMinimap(ctx, latestState, width, hudHeight + plateHeight);
   drawPrompt(ctx, width, height);
   drawDialogueBox(ctx, width, height);
@@ -1780,6 +1854,9 @@ export const UI = {
   drawFactionMarker,
   getA11yDials: () => ({ ...a11y }),
   getLayoutBoxes,
+  // WO-17: HUD + zone plate height from the last draw pass —
+  // the one stack every under-HUD surface must clear.
+  getTopStackHeight: () => lastTopStackHeight,
   // U-030 zone plate surface.
   setZoneFeed,
   getZoneFeed: () => zoneFeed,

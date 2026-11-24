@@ -243,18 +243,39 @@ export const SESSIONS = [
     id: 'S7-the-courts', title: 'THE COURTS', persona: 'completionist', clock: 'SIM', seeds: 1,
     async run(session) {
       const c = ctx(session, 'completionist'); const p = c.pilot;
+      await c.step('transit-board (fund the purse with a job, then wait at Cambie)', async () => {
+        // The probe evidence: a fresh body (purse 0¢) pressing E
+        // at the stop for 6 min / 4 game-hours never boards, and
+        // the first E snaps the player ~45px into the roadway.
+        // This step funds the purse first (fare is 310¢ from the
+        // purse), stands exactly on the stop point, presses E
+        // ONCE (the prompt says "E wait for the bus"), and then
+        // only watches.
+        const job = await runJob(p, { timeoutMs: 420000 });
+        const sJ = await p.snap();
+        c.metrics.purseAfterJob = sJ?.purse;
+        const stop = WORLD.busStops[0];
+        await p.goto(stop.x, stop.y, { timeoutMs: 90000, arriveRadius: 8, sprint: true, label: 'exact-stop' });
+        const posBefore = await p.pos();
+        await p.interact('wait-for-bus');
+        await p.page.waitForTimeout(1500);
+        const posAfterE = await p.pos();
+        c.metrics.stopSnapPx = Math.round(Math.hypot(posAfterE.x - posBefore.x, posAfterE.y - posBefore.y));
+        const w = await p.waitFor(sn => !!sn.ride || Math.hypot(sn.vx || 0, sn.vy || 0) > 40, { timeoutMs: 360000, pollMs: 500, label: 'bus-boards' });
+        const end = await p.snap();
+        c.metrics.rideEnd = { ride: end?.ride ?? null, purse: end?.purse, hour: end?.hour };
+        return { ok: w.ok, reason: w.ok ? '' : 'no boarding within 6 min of waiting (purse after job: ' + sJ?.purse + '¢)', detail: 'jobOk=' + job.ok + ' stopSnapPx=' + c.metrics.stopSnapPx };
+      });
       await c.step('grandmother-at-the-benches', async () => {
         const s = await p.snap();
         const gran = (s?.bodies || []).find(b => b.type === 'grandmother');
         if (!gran) return { ok: false, reason: 'no grandmother body in census tap' };
-        // The benches are ~5,800px east: bus to Main (stop 2), then walk.
-        await p.goto(WORLD.busStops[0].x, WORLD.busStops[0].y, { timeoutMs: 90000, arriveRadius: 40, sprint: true, label: 'to-bus-stop' });
-        const ride = await p.rideBusTo(2, { timeoutMs: 240000 });
-        c.metrics.ride = { wasMoving: ride.wasMoving, arrivedNear: ride.arrivedNear };
-        const r = await talkTo(p, b => b.type === 'grandmother', { timeoutMs: 180000 });
+        // On foot: the benches are ~5,800px east of spawn; the
+        // courts evidence does not ride on the transit verdict.
+        const r = await talkTo(p, b => b.type === 'grandmother', { timeoutMs: 420000 });
         const end = await p.snap();
         c.metrics.summonsAfter = end?.waves?.summons;
-        return { ok: r.ok, reason: r.reason || '', detail: 'interactChanged=' + r.interactChanged };
+        return { ok: r.ok, reason: r.reason || '', detail: 'interactChanged=' + r.interactChanged + ' choices=' + r.choices };
       });
       await c.step('goof-to-law (needs a law body)', async () => {
         const s = await p.snap();
@@ -266,7 +287,7 @@ export const SESSIONS = [
       });
       c.unreached('dealer-court (the Connection, midnight)', 'Court sits 23:00-01:00; this session window starts 07:00 and the embodied clock on this hardware reaches evening at best — midnight court not attempted in baseline (see S5 hour trail).');
       c.unreached('night-depot endings', 'Requires the full favour ladder + night hours; beyond baseline session windows. UNPLAYED.');
-      const pass = c.steps[0].ok;
+      const pass = c.steps[1].ok;
       return { verdict: pass ? 'PASS' : 'FAIL', steps: c.steps, metrics: c.metrics };
     },
   },

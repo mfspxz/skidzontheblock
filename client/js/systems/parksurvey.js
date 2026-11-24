@@ -1,7 +1,7 @@
 // parksurvey.js — RFC-004 subproject 041–060 (Parks and
 // illustrations), orders 041 + 042 + 043 + 044 + 045 + 046 +
-// 047 + 048 + 049 + 050 + 051: SURVEYED BOUNDS for the park
-// register's gaps.
+// 047 + 048 + 049 + 050 + 051 + 052: SURVEYED BOUNDS for
+// the park register's gaps.
 //
 // THE GAP THIS CLOSES: the park register (client/js/parks.js,
 // export PARKS) carries real property-line bounds for its 11
@@ -202,6 +202,35 @@
 //       (0 m) nor 048/049's wide clearances (79.7 m /
 //       71 m). All recorded in the data file as
 //       measured, not adjudicated.
+//   052 Emery Barnes Park — OpenStreetMap way 37055818
+//       (leisure=park), cross-checked against the City
+//       parks dataset (parkid 20: 1170 Richards Street,
+//       0.85 ha). Tenth of the thirteen census parks; no
+//       gap patch and no washroom; its entry address is
+//       the City record's alone (the way carries no addr
+//       tags, as 044/045/047/051's did not). The name
+//       was counted before the entry was shaped (049's
+//       lesson) and the count is as clean as 051's:
+//       exactly one element of any kind in frame bears
+//       the name — the way itself (no second parcel as
+//       049 had, no namesake node as 050 had, no
+//       wikidata). Its City googlemapdest point falls
+//       INSIDE the surveyed polygon, as 044–051's did.
+//       Its area sources AGREE (10,357 m² vs 8,500 m²,
+//       ratio 1.22, as 043's did). Its washrooms flag is
+//       "N" and every source agrees the dealt layer is
+//       empty — no dealt washroom, and no City washroom
+//       site either (047's third half is absent), as
+//       048/049/051 recorded. And its shore relation is
+//       the survey's first INLAND clearance: against
+//       the estate's true coastline no coastline point
+//       falls inside, and the boundary's nearest
+//       approach is 450.4 m — the widest clearance in
+//       the survey, a Downtown parcel's distance across
+//       the grid to the nearest mapped waterline,
+//       recorded anyway rather than left unasked
+//       because the park is inland. All recorded in
+//       the data file as measured, not adjudicated.
 // Boundaries are carried VERBATIM in
 // client/data/park-survey.json (generators preserved at
 // ~/workspace/skidz-parksurvey-scratch/build_park_survey.mjs,
@@ -209,8 +238,9 @@
 // build_park_survey_044.mjs, build_park_survey_045.mjs,
 // build_park_survey_046.mjs, build_park_survey_047.mjs,
 // build_park_survey_048.mjs, build_park_survey_049.mjs,
-// build_park_survey_050.mjs and
-// build_park_survey_051.mjs).
+// build_park_survey_050.mjs,
+// build_park_survey_051.mjs and
+// build_park_survey_052.mjs).
 //
 // Each registerEntry is in the PARKS field shape exactly
 // (id, name, lonW, lonE, latS, latN, note) and its bounds are
@@ -273,14 +303,23 @@
 // dealt layer on every source; and its shore relation
 // is the survey's closest clearance: no coastline point
 // inside, nearest approach 8.5 m — the parcel stands
-// just off the water (checks.shoreRelation).
+// just off the water (checks.shoreRelation). Emery
+// Barnes Park's areas agree (10,357 m² vs 8,500 m²,
+// ratio 1.22); its washrooms flag "N" agrees with its
+// empty dealt layer on every source; and its shore
+// relation is the survey's widest clearance, of the
+// inland kind: no coastline point inside, nearest
+// approach 450.4 m — the parcel stands across the
+// Downtown grid from the nearest water
+// (checks.shoreRelation).
 //
 // NOT wired into the register — integration merges each
 // registerEntry into PARKS and registers its art
 // (receipts/RFC004-041.md + RFC004-042.md + RFC004-043.md +
 // RFC004-044.md + RFC004-045.md + RFC004-046.md +
 // RFC004-047.md + RFC004-048.md + RFC004-049.md +
-// RFC004-050.md + RFC004-051.md, "Owed to integration").
+// RFC004-050.md + RFC004-051.md + RFC004-052.md,
+// "Owed to integration").
 // Nothing here edits
 // parks.js, and unknown ids read null, never a forked guess.
 

@@ -17,13 +17,14 @@
 // build_park_survey_047.mjs (047),
 // build_park_survey_048.mjs (048),
 // build_park_survey_049.mjs (049),
-// build_park_survey_050.mjs (050) and
-// build_park_survey_051.mjs (051).
+// build_park_survey_050.mjs (050),
+// build_park_survey_051.mjs (051) and
+// build_park_survey_052.mjs (052).
 // Orders covered: 041 harbour-green, 042 coal-harbour,
 // 043 cathedral-square, 044 devonian-harbour, 045 nelson-park,
 // 046 barclay-heritage-square, 047 sunset-beach,
 // 048 alexandra-park, 049 morton-park, 050 david-lam-park,
-// 051 george-wainborn-park.
+// 051 george-wainborn-park, 052 emery-barnes-park.
 // The first two close gap-patch bounds (gap point + dealt
 // washroom as containment anchors); 043, 044, 045 and 046 are
 // census parks — no gap patch, no washroom — so their
@@ -108,6 +109,23 @@
 // 047/050's touch (0 m) nor 048/049's wide clearances
 // (79.7 m / 71 m), so it takes its own shoreNearMiss
 // shape below rather than shoreClearance's >50 m band.
+// 052 shares 044/045/046/048/049/050/051's dest-inside
+// shape; its address rests on the City record alone
+// (1170 Richards Street — the way carries no addr
+// tags, as 044/045/047/051's did not); its areas AGREE
+// (ratio 1.22 — 10,357 m² vs 8,500 m²); its washrooms
+// flag "N" agrees with its empty dealt layer on every
+// source, as 048/049/051's did (no dealt washroom AND
+// no City washroom site); the name count is as clean
+// as 051's (exactly one bearer of any kind — the way
+// itself, no wikidata); and its shore relation is the
+// survey's first INLAND clearance: NO coastline point
+// falls inside and the boundary's nearest approach to
+// the true coastline recomputes to 450.4 m here — the
+// widest clearance in the survey, a downtown parcel's
+// distance across the grid to the nearest mapped
+// waterline, taking the shoreClearance shape (its
+// >50 m band fits a clearance this wide).
 // Run: node tools/park_survey_test.mjs
 import SURVEY from '../client/data/park-survey.json' with { type: 'json' };
 import GAP from '../client/data/parks-gap.json' with { type: 'json' };
@@ -175,7 +193,7 @@ function segSegDistM(a, b, c, d) {
 
 // ---- the file's own shape ---------------------------------------
 ok(SURVEY.format === 'skidz-park-survey/1', 'format tag is skidz-park-survey/1');
-ok(SURVEY.entries.length === 11, 'exactly eleven surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048 + 049 + 050 + 051)');
+ok(SURVEY.entries.length === 12, 'exactly twelve surveyed entries (041 + 042 + 043 + 044 + 045 + 046 + 047 + 048 + 049 + 050 + 051 + 052)');
 
 // Per-park facts, each traceable to a named source: the gap
 // patch (address, point), the dealt washroom (id, parkId), the
@@ -234,6 +252,18 @@ ok(SURVEY.entries.length === 11, 'exactly eleven surveyed entries (041 + 042 + 0
 // an order of magnitude nearer than 048/049's, so the
 // shoreClearance block's >50 m band does not fit it
 // and its recomputation takes its own block below.
+// 052 shares the 'city-dest-inside' shape and takes
+// its address from the City record alone (the way
+// carries no addr tags); it agrees on area (ratio
+// 1.22) and on washrooms on every source (flag "N",
+// dealt layer zero, no City washroom site — the
+// agreement 048/049/051 recorded); and it takes
+// shoreClearance at the opposite extreme from 051's
+// near miss: NO coastline point falls inside and the
+// boundary's nearest approach is 450.4 m — the
+// widest clearance in the survey, because the parcel
+// is INLAND (Richards at Davie, Downtown), recomputed
+// in the shoreClearance block below.
 const FACTS = [
   {
     id: 'harbour-green', name: 'Harbour Green Park',
@@ -333,6 +363,15 @@ const FACTS = [
     washroomId: null, washroomLabel: null,
     osmId: 37055593, wikidata: 'Q5545799', vertices: 61,
     parkid: 225, cityHectare: 2.49, cityM2: 24900,
+  },
+  {
+    id: 'emery-barnes-park', name: 'Emery Barnes Park',
+    address: '1170 Richards Street, Vancouver, BC', addressSource: 'the City record',
+    anchors: 'city-dest-inside',
+    shoreClearance: { pointsInside: 0, minDistanceM: 450.4 },
+    washroomId: null, washroomLabel: null,
+    osmId: 37055818, wikidata: null, vertices: 21,
+    parkid: 20, cityHectare: 0.85, cityM2: 8500,
   },
 ];
 
@@ -766,16 +805,16 @@ ok(chEntry.provenance.cityRecord.streetnumber === '480' &&
   'coal-harbour: City address (480 Broughton St) carried verbatim beside the gap patch\'s 323 Jervis St — divergence recorded, not smoothed');
 
 // ---- the module surface ---------------------------------------------
-ok(surveyedParks().length === 11 && surveySummary().count === 11 &&
-   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park,morton-park,david-lam-park,george-wainborn-park',
-  'module lists the survey (all eleven orders, data order)');
+ok(surveyedParks().length === 12 && surveySummary().count === 12 &&
+   surveySummary().ids.join(',') === 'harbour-green,coal-harbour,cathedral-square,devonian-harbour,nelson-park,barclay-heritage-square,sunset-beach,alexandra-park,morton-park,david-lam-park,george-wainborn-park,emery-barnes-park',
+  'module lists the survey (all twelve orders, data order)');
 for (const f of FACTS) {
   const e = entriesById.get(f.id);
   ok(surveyedPark(f.id) === e, `surveyedPark('${f.id}') returns the entry by identity`);
   ok(JSON.stringify(registerEntry(f.id)) === JSON.stringify(e.registerEntry), `registerEntry('${f.id}') matches the data file`);
   ok(parkPolygon(f.id) === e.polygon, `parkPolygon('${f.id}') returns the polygon by identity`);
 }
-ok(surveyedPark('emery-barnes-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
-  'unsurveyed ids read null, never a forked guess (emery-barnes-park is order 052, not this file)');
+ok(surveyedPark('coopers-park') === null && registerEntry('nope') === null && parkPolygon('nope') === null,
+  'unsurveyed ids read null, never a forked guess (coopers-park is order 053, not this file)');
 
 console.log(`\npark_survey_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

@@ -1,6 +1,6 @@
 {
   "format": "skidz-park-survey/1",
-  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square), receipts/RFC004-047.md (sunset-beach), receipts/RFC004-048.md (alexandra-park), receipts/RFC004-049.md (morton-park), receipts/RFC004-050.md (david-lam-park), receipts/RFC004-051.md (george-wainborn-park).",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square), receipts/RFC004-047.md (sunset-beach), receipts/RFC004-048.md (alexandra-park), receipts/RFC004-049.md (morton-park), receipts/RFC004-050.md (david-lam-park), receipts/RFC004-051.md (george-wainborn-park), receipts/RFC004-052.md (emery-barnes-park).",
   "frame": {
     "originLat": 49.32,
     "originLon": -123.17,
@@ -2904,6 +2904,162 @@
           "retrieved": "2026-11-24"
         },
         "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: George Wainborn Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, David Lam Park, George Wainborn Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes george-wainborn-park-probe.json, george-wainborn-park-probe-b.json — the probe ran in two stages after the first stage's any-kind query died on five straight Overpass 502s, the second stage loading the landed leisure=park result from the saved file), counting the ways that bear the name before shaping the entry (049's lesson): the count is the cleanest in the survey — exactly ONE element of any kind in frame bears the name, OSM way 37055593 itself; no second parcel (049), no relation, and no namesake point (050's bike station) rides on it. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (450 Beach Crescent — the way carries no addr tags, as with 044/045/047). The way carries wikidata Q5545799 — the park's own wikidata, shipped verbatim in the boundary tags (the mirror of 050, whose way carried only an etymology wikidata for the man, not the park)."
+      }
+    },
+    {
+      "id": "emery-barnes-park",
+      "name": "Emery Barnes Park",
+      "address": "1170 Richards Street, Vancouver, BC",
+      "registerEntry": {
+        "id": "emery-barnes-park",
+        "name": "Emery Barnes Park",
+        "lonW": -123.125079,
+        "lonE": -123.123215,
+        "latS": 49.2759796,
+        "latN": 49.2773531,
+        "note": "The Downtown park at Richards and Davie — a full city block of lawn and trees at 1170 Richards, inland from both shores."
+      },
+      "polygon": [
+        [
+          -123.1236408,
+          49.2769222
+        ],
+        [
+          -123.1234035,
+          49.2770795
+        ],
+        [
+          -123.1238366,
+          49.2773531
+        ],
+        [
+          -123.1250713,
+          49.2765328
+        ],
+        [
+          -123.1250783,
+          49.2765226
+        ],
+        [
+          -123.125079,
+          49.276512
+        ],
+        [
+          -123.1250763,
+          49.2765014
+        ],
+        [
+          -123.125061,
+          49.2764868
+        ],
+        [
+          -123.1242991,
+          49.2759941
+        ],
+        [
+          -123.1242778,
+          49.2759826
+        ],
+        [
+          -123.1242568,
+          49.2759796
+        ],
+        [
+          -123.1242344,
+          49.2759806
+        ],
+        [
+          -123.1242216,
+          49.2759837
+        ],
+        [
+          -123.1241983,
+          49.2759943
+        ],
+        [
+          -123.1240319,
+          49.2761043
+        ],
+        [
+          -123.1239087,
+          49.2761923
+        ],
+        [
+          -123.123215,
+          49.2766573
+        ],
+        [
+          -123.1232339,
+          49.2766695
+        ],
+        [
+          -123.123239,
+          49.2766732
+        ],
+        [
+          -123.1234159,
+          49.2767819
+        ],
+        [
+          -123.1236408,
+          49.2769222
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 10357,
+        "cityHectare": 0.85,
+        "cityM2": 8500
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 0,
+          "coastlineWayIdsInside": [],
+          "minBoundaryDistanceM": 450.4,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), NO coastline point falls inside the park polygon and the surveyed boundary's nearest approach to the coastline is 450.4 m: this is an INLAND parcel (Richards at Davie, Downtown), and 450.4 m is the widest clearance in the survey — the waterfront orders measured a touch (047/050: 0 m, coastline points inside) or a shore-side clearance (048: 79.7 m, 049: 71 m, 051: 8.5 m); this entry's relation is of a different kind, distance across the downtown grid to the nearest mapped waterline, run anyway and recorded as the clearance it is rather than left unasked because the park is inland. The waterline-correction polyline (receipts/WATERLINE-CORRECTION.md) spans only the Burrard Inlet south shore (lon −123.12072..−123.075), east of this parcel; it says nothing here — the shore file does. No ground-at-the-waterline decision is owed on this entry (no coastline point is inside, no boundary point touches); what integration decides for the register generally, it decides with this entry's record as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37055818,
+          "tags": {
+            "check_date:opening_hours": "2025-09-29",
+            "dog": "leashed",
+            "leisure": "park",
+            "name": "Emery Barnes Park",
+            "note": "No Skateboarding or Rollerblading",
+            "opening_hours": "06:00-22:00",
+            "smoking": "no"
+          },
+          "vertices": 21,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T16:04:07Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 20,
+          "name": "Emery Barnes Park",
+          "official": 1,
+          "hectare": 0.85,
+          "streetnumber": "1170",
+          "streetname": "Richards Street",
+          "ewstreet": "Davie Street",
+          "nsstreet": "Richards Street",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.123995,
+            "lat": 49.276458
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, 25.1 m from the nearest boundary point, recomputed in the test) — recorded as the inside it is, as with 044/045/046/048/049/050/051; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Emery Barnes Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, David Lam Park, George Wainborn Park, Emery Barnes Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes emery-barnes-park-probe.json, emery-barnes-park-probe-b.json, emery-barnes-park-city.json — the first 052 lane died after the probe stage and this completion lane built from its saved outputs; the leisure=park query landed first try, the any-kind query absorbed four Overpass 502s in backoff before landing), counting the ways that bear the name before shaping the entry (049's lesson): exactly ONE element of any kind in frame bears the name, OSM way 37055818 itself — as clean a count as 051's; no second parcel (049), no relation, and no namesake point (050's bike station) rides on it. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (1170 Richards Street — the way carries no addr tags, as with 044/045/047/051). The way carries no wikidata tag either — its tags are the park's working tags (leisure, name, dog, opening_hours, smoking, and a note: \"No Skateboarding or Rollerblading\"), shipped verbatim."
       }
     }
   ]

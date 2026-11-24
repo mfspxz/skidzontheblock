@@ -1,3 +1,5 @@
+import { DTES_DATA } from '../dtes-places.js';
+
 // Owns the dial sheet: every tunable number for status,
 // factions, and character shape (spec section 3.1-3.3).
 //
@@ -71,11 +73,17 @@ const SHIPPED_DIALS = {
     // LAW attention as patrol pressure (spec 3.3): bands on
     // the LAW meter, best band first. Lower LAW respect ->
     // higher pressure level -> patrols lean on you harder.
+    // DEAD-FRAME SWEEP (2026-11-24): aggroRadiusPx was
+    // authored as px at the old 8 px/m frame (150/220/300
+    // px = 18.75/27.5/37.5 m); at 32 px/m patrols aggroed
+    // inside 4.7–9.4 m. Restated in metres × the world's
+    // one scale (DTES_DATA.meta.pixelsPerMeter — never a
+    // second constant). Receipt: receipts/DEAD-FRAME-SWEEP.md.
     lawBands: [
       { min: 20, level: 0, suspicionFloor: 0, patrolSpeedScale: 0.65, aggroRadiusPx: 0 },
-      { min: -19, level: 1, suspicionFloor: 10, patrolSpeedScale: 0.8, aggroRadiusPx: 150 },
-      { min: -49, level: 2, suspicionFloor: 35, patrolSpeedScale: 1.0, aggroRadiusPx: 220 },
-      { min: -100, level: 3, suspicionFloor: 60, patrolSpeedScale: 1.15, aggroRadiusPx: 300 },
+      { min: -19, level: 1, suspicionFloor: 10, patrolSpeedScale: 0.8, aggroRadiusPx: 18.75 * DTES_DATA.meta.pixelsPerMeter },
+      { min: -49, level: 2, suspicionFloor: 35, patrolSpeedScale: 1.0, aggroRadiusPx: 27.5 * DTES_DATA.meta.pixelsPerMeter },
+      { min: -100, level: 3, suspicionFloor: 60, patrolSpeedScale: 1.15, aggroRadiusPx: 37.5 * DTES_DATA.meta.pixelsPerMeter },
     ],
   },
 };

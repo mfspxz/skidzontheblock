@@ -49,10 +49,21 @@
 
 import { Factions } from './factions.js';
 import { visibilityOfBody } from './stealth.js';
+import { DTES_DATA } from '../dtes-places.js';
+
+// DEAD-FRAME SWEEP (2026-11-24): the radii below were
+// authored as px at the old 8 px/m frame (vision 260 px =
+// 32.5 m; noise 40/90/180/320 px = 5/11.25/22.5/40 m). The
+// life-size recompile (32 px/m) shrank every one of them
+// 4× — a shout carried 5.6 m, a witness saw 8.1 m. They are
+// restated here in metres × the world's one scale, the
+// jobs.js way: read DTES_DATA.meta.pixelsPerMeter, never a
+// second constant. Receipt: receipts/DEAD-FRAME-SWEEP.md.
+const PPM = DTES_DATA.meta.pixelsPerMeter;
 
 export const WITNESS_DIALS = Object.freeze({
   // --- vision -------------------------------------------------
-  visionRangePx: 260,          // cone reach at visibility 1
+  visionRangePx: 32.5 * PPM,   // cone reach at visibility 1 (32.5 m)
   visionMinRangeScale: 0.35,   // reach scale at visibility 0
   visionHalfAngleDeg: 55,      // cone half-angle on facing
   perceptionPerS: 1.6,         // attention/s at point blank, vis 1
@@ -67,10 +78,10 @@ export const WITNESS_DIALS = Object.freeze({
   // act is chosen (doctrine rule 4); the loop reads these
   // to draw the radius before the player commits.
   noiseRadiusPx: Object.freeze({
-    quiet: 40,                 // a dug sleeper, a pocketed pass
-    street: 90,                // a sale, a spray can
-    loud: 180,                 // a shout, a scuffle
-    crash: 320,                // a fall, a bus, breaking glass
+    quiet: 5 * PPM,            // 5 m — a dug sleeper, a pocketed pass
+    street: 11.25 * PPM,       // 11.25 m — a sale, a spray can
+    loud: 22.5 * PPM,          // 22.5 m — a shout, a scuffle
+    crash: 40 * PPM,           // 40 m — a fall, a bus, breaking glass
   }),
   // --- acts ---------------------------------------------------
   // Severity orders the reaction table; the noise class is

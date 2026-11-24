@@ -24,7 +24,7 @@ import { Trust } from './systems/trust.js';
 import { createDealing } from './systems/dealing.js';
 import { Economy as JamEconomy } from './systems/economy.js';
 import { Economy as V1Economy } from './v1-economy.js';
-import { createWitnessSystem } from './systems/witness.js';
+import { createWitnessSystem, WITNESS_DIALS } from './systems/witness.js';
 import { visibilityOfBody } from './systems/stealth.js';
 import {
   createEffectState, useItem, tickEffects, createFoodLine, receiveDamage,
@@ -1329,7 +1329,7 @@ gameBus.on(DIALOGUE_EVENTS.ENDED, (record) => {
 //       arrest as rescue (dlg-065), confiscation as usual.
 // The word is never rolled and never expires on its own:
 // it cannot be unspoken, only adjudicated.
-const GOOF_EARSHOT_PX = 180; // Lane G's loud noise radius — a shouted word carries like a shout
+const GOOF_EARSHOT_PX = WITNESS_DIALS.noiseRadiusPx.loud; // Lane G's loud noise radius — a shouted word carries like a shout (DEAD-FRAME SWEEP 2026-11-24: read from WITNESS_DIALS, restated there in metres × the world's one scale — never a second literal)
 function speakGoof(treeId) {
   const bodies = Array.isArray(game.npcBodies) ? game.npcBodies : [];
   const heardBy = { dealer: treeId === 'dealer-court', grandmother: false, tribe: false, law: treeId === 'law-stop' };

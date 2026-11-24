@@ -48,13 +48,20 @@ console.log('stealth visibility');
 // ---------- scene 1: a deal in a crowd ----------
 console.log('crowd deal');
 const ACT = { id: 'deal-1', kind: 'dealing', x: 1000, y: 1000, visibility: 1 };
+// DEAD-FRAME SWEEP (2026-11-24): scene offsets below were
+// authored as px at the old 8 px/m frame (Marla 60 px =
+// 7.5 m from the act; Dusty 100 px = 12.5 m, just past the
+// 11.25 m street-noise radius). WITNESS_DIALS are now
+// restated in metres × the world's one scale (32 px/m), so
+// every offset here is ×4 — the same authored metres, the
+// same verdicts. Facing angles are scale-invariant.
 function crowd() {
   return [
-    { name: 'Marla', type: 'regular', faction: null, x: 1060, y: 1000, facing: 'left' },
-    { name: 'Doyle', type: 'security', faction: 'SECURITY', x: 950, y: 1040, facing: Math.atan2(-40, 50) },
-    { name: 'Ana', type: 'outreach', faction: 'OUTREACH', x: 940, y: 960, facing: Math.atan2(40, 60) },
-    { name: 'Dusty', type: 'dealer', faction: 'DEALERS', x: 900, y: 1000, facing: 'left' },
-    { name: 'Pru', type: 'regular', faction: null, x: 1000, y: 1085, facing: 'down' },
+    { name: 'Marla', type: 'regular', faction: null, x: 1240, y: 1000, facing: 'left' },
+    { name: 'Doyle', type: 'security', faction: 'SECURITY', x: 800, y: 1160, facing: Math.atan2(-40, 50) },
+    { name: 'Ana', type: 'outreach', faction: 'OUTREACH', x: 760, y: 840, facing: Math.atan2(40, 60) },
+    { name: 'Dusty', type: 'dealer', faction: 'DEALERS', x: 600, y: 1000, facing: 'left' },
+    { name: 'Pru', type: 'regular', faction: null, x: 1000, y: 1340, facing: 'down' },
   ];
 }
 {
@@ -71,7 +78,7 @@ function crowd() {
   for (let i = 0; i < 4; i += 1) records = w.observe(ACT, bodies, { dtS: 0.5 });
   const byName = Object.fromEntries(records.map((r) => [r.name, r]));
 
-  eq(byName.Marla.verdict, 'saw', 'Marla, facing the deal at 60px, sees it');
+  eq(byName.Marla.verdict, 'saw', 'Marla, facing the deal at 240px (7.5 m), sees it');
   eq(byName.Marla.via, 'vision', 'Marla saw by vision');
   ok(byName.Marla.exposureS >= 1.5, 'Marla\'s exposure time accumulated across ticks');
   ok(/saw dealing/.test(byName.Marla.cause), 'Marla\'s record names who, what, how (cause)');
@@ -114,8 +121,8 @@ console.log('empty alley');
   const g = createGovernor();
   const w = createWitnessSystem({ governor: g });
   const alley = [
-    { name: 'Far', type: 'regular', faction: null, x: 1600, y: 1000, facing: 'left' },
-    { name: 'Deaf', type: 'regular', faction: null, x: 1000, y: 1300, facing: 'down' },
+    { name: 'Far', type: 'regular', faction: null, x: 3400, y: 1000, facing: 'left' },
+    { name: 'Deaf', type: 'regular', faction: null, x: 1000, y: 2200, facing: 'down' },
   ];
   let records = [];
   for (let i = 0; i < 4; i += 1) records = w.observe(ACT, alley, { dtS: 0.5 });
@@ -130,7 +137,7 @@ console.log('empty alley');
 console.log('grandmother');
 {
   const w = createWitnessSystem({});
-  const gran = [{ name: 'Gran', type: 'grandmother', faction: null, x: 1050, y: 1000, facing: 'left' }];
+  const gran = [{ name: 'Gran', type: 'grandmother', faction: null, x: 1200, y: 1000, facing: 'left' }];
   let records = [];
   for (let i = 0; i < 4; i += 1) records = w.observe(ACT, gran, { dtS: 0.5 });
   eq(records[0].verdict, 'saw', 'Gran sees the deal');
@@ -161,7 +168,7 @@ console.log('interrupt');
 console.log('darkness');
 {
   const w = createWitnessSystem({});
-  const watcher = [{ name: 'Marla', type: 'regular', faction: null, x: 1060, y: 1000, facing: 'left' }];
+  const watcher = [{ name: 'Marla', type: 'regular', faction: null, x: 1240, y: 1000, facing: 'left' }];
   const darkAct = { id: 'deal-dark', kind: 'dealing', x: 1000, y: 1000, visibility: visibilityOf({ light: 0, speedPxS: 0 }).visibility };
   let records = [];
   for (let i = 0; i < 4; i += 1) records = w.observe(darkAct, watcher, { dtS: 0.5 });
@@ -176,8 +183,8 @@ console.log('law witness');
   const g = createGovernor();
   const w = createWitnessSystem({ governor: g });
   const beat = [
-    { name: 'Park', type: 'law', faction: 'LAW', x: 1050, y: 1000, facing: 'left' },
-    { name: 'Doyle', type: 'security', faction: 'SECURITY', x: 950, y: 1040, facing: Math.atan2(-40, 50) },
+    { name: 'Park', type: 'law', faction: 'LAW', x: 1200, y: 1000, facing: 'left' },
+    { name: 'Doyle', type: 'security', faction: 'SECURITY', x: 800, y: 1160, facing: Math.atan2(-40, 50) },
   ];
   for (let i = 0; i < 4; i += 1) w.observe(ACT, beat, { dtS: 0.5 });
   const targets = w.travellingReports().map((r) => r.target);

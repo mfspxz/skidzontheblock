@@ -168,7 +168,7 @@ function openGround(pos) {
   if (!solidAt(pos.x, pos.y)) return pos;
   // Bound in metres (Map.pixelsPerMeter) so the search covers
   // the same ground whatever scale the world is compiled at.
-  const maxRadius = 24 * (Map.pixelsPerMeter || 8);
+  const maxRadius = 24 * Map.pixelsPerMeter;
   for (let radius = 4; radius <= maxRadius; radius += 4) {
     let best = null;
     let bestD = Infinity;

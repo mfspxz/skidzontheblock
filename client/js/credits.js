@@ -111,9 +111,9 @@ export const CREDITS_WALL = [
   { kind: 'contributor', name: 'Kimi', role: 'the jam build and the east-van production baseline' },
   { kind: 'contributor', name: 'The factory lanes (A · B · C · D)', role: 'builders of record, one receipt per unit' },
   // organelles — the estate, running the game (RFC-002)
-  { kind: 'organelle', artifact: 'client/js/stain.js', name: 'stain', role: 'death, the locker, first hauntings (WO-010, U-014)', sha256: '9ebcf33c627fad8d7e524fafafee6bf73f391863ecf8f27c3f2102b394bcf4a8' },
+  { kind: 'organelle', artifact: 'client/js/stain.js', name: 'stain', role: 'death, the locker, first hauntings (WO-010, U-014)', sha256: 'f99418b969ffe8f0a7f8df50da3545a79522ae71fcd4b35cca39a1e29d4cd0a0' },
   { kind: 'organelle', artifact: 'client/js/replay.js', name: 'replay', role: 'hash-sealed input logs; your last 30 seconds (WO-010)', sha256: '1c35d06e6ddc9cc49aaa7cd63ddbb37c6a940e51c9c17c1ae02723d5a4a98ab7' },
-  { kind: 'organelle', artifact: 'client/js/sleep.js', name: 'sleep', role: 'sleep spots, scripted diggers, the night sim (WO-009)', sha256: 'f715e1209e77ba2dbdc5de8e58c1674742b2ec32a96a89bd8c67fd1e16ad8285' },
+  { kind: 'organelle', artifact: 'client/js/sleep.js', name: 'sleep', role: 'sleep spots, scripted diggers, the night sim (WO-009)', sha256: '854286ad6620a8e83ed7e9e2b467cea3d7056c4f5baf0a3e992b0a0951ab54fa' },
   { kind: 'organelle', artifact: 'client/js/buff.js', name: 'buff', role: 'the dawn buff crew and the life of pieces (U-013)', sha256: 'a840631951b4f2ba93116703b91a13d46b4031f6ccee777bbf0ad5d4eaa5be9e' },
   { kind: 'organelle', artifact: 'client/js/transit.js', name: 'transit', role: 'live TransLink GTFS-RT off the estate repeater (U-010); WO-1: deals the real GTFS timetable (bus-timetable.js)', sha256: 'c0a524e6be365bcda838648514f66457b2675ab056950fa4bf1c8d01b886bbb3' },
   { kind: 'organelle', artifact: 'client/js/weather.js', name: 'weather', role: 'real Vancouver weather and the world clock (WO-004)', sha256: '7da87729e48543b4f2c885b4f727dab11dbcbb5d5e18e323d312d9cf90ea4fbb' },

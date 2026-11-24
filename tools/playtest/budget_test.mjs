@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DTES_DATA } from '../../dist/js/dtes-places.js';
+import { JOBS_DIALS } from '../../dist/js/jobs.js';
 import { Map } from '../../dist/js/map.js';
 import { PPM, FOOT_SPEED_M_S, WALK_PX_S, MARGIN, FLOOR_MS, DWELL_MS, REPLANS, legBudgetMs, jobLegBudgetMs, JOB_LEG_SPEED_PX_S, phaseBudgetMs } from './budget.mjs';
 
@@ -45,11 +46,14 @@ check('derived single-leg budget > old 420 s budget', legBudgetMs(maxLeg) > 4200
 check('derived two-leg job allowance covers the observed ~720 s completion', 2 * jobLegBudgetMs(maxLeg) > 720000, `allowance=${Math.round(2 * jobLegBudgetMs(maxLeg) / 1000)} s`);
 
 // The job machine's own clock (F-15's second half): a job
-// completes when its marker rides every phase route at
-// jobs.js dials.walkPxPerSec = 111 px/s. One longest-leg
-// phase at that speed takes 444 s of pure ride — over the
-// old 420 s whole-job budget on its own.
-check('job leg speed is the shipped jobs.js dial', JOB_LEG_SPEED_PX_S === 111, `${JOB_LEG_SPEED_PX_S} px/s`);
+// completes when its marker rides every phase route at the
+// tested tree's jobs.js dial, JOBS_DIALS.walkPxPerSec —
+// budget.mjs READS that dial from dist/js/jobs.js (111 px/s
+// in the bundle as shipped today; 44.44 once dist is
+// assembled from client — receipts/BUDGET-DIAL-READ.md).
+// One longest-leg phase at the shipped speed takes 444 s of
+// pure ride — over the old 420 s whole-job budget on its own.
+check('job leg speed is read from the tested tree\'s jobs.js dial', JOB_LEG_SPEED_PX_S === JOBS_DIALS.walkPxPerSec, `${JOB_LEG_SPEED_PX_S} px/s === JOBS_DIALS.walkPxPerSec ${JOBS_DIALS.walkPxPerSec} px/s`);
 const pureRideMaxLegMs = (maxLeg / JOB_LEG_SPEED_PX_S) * 1000;
 check('longest phase pure ride > old 420 s budget', pureRideMaxLegMs > 420000, `ride=${Math.round(pureRideMaxLegMs / 1000)} s`);
 check('derived phase budget covers the ride x MARGIN', phaseBudgetMs(maxLeg, 0) > pureRideMaxLegMs * MARGIN, `phase=${Math.round(phaseBudgetMs(maxLeg, 0) / 1000)} s`);

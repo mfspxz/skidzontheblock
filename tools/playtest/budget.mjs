@@ -33,6 +33,7 @@
 // node has ~0 px to travel while the marker still has the
 // whole carry route to ride).
 import { DTES_DATA } from '../../dist/js/dtes-places.js';
+import { JOBS_DIALS } from '../../dist/js/jobs.js';
 
 export const PPM = DTES_DATA.meta.pixelsPerMeter;
 export const FOOT_SPEED_M_S = 5.625;
@@ -70,12 +71,19 @@ export function jobLegBudgetMs(distPx) {
   return legBudgetMs(distPx) + DWELL_MS;
 }
 
-// The job machine's leg speed: dist/js/jobs.js
-// dials.walkPxPerSec, the shipped value. (Its own comment
-// reads "§3.4 walk 5 km/h at 8 px/m" — an 8 px/m-era dial;
-// at 32 px/m the marker rides at 111 px/s regardless, and
-// the harness budgets against the game as shipped.)
-export const JOB_LEG_SPEED_PX_S = 111;
+// The job machine's leg speed: READ from the jobs module of
+// the tree under test — dist/js/jobs.js JOBS_DIALS.
+// walkPxPerSec — the same derivation point as the scale
+// above (DTES_DATA.meta out of dist's data module), no
+// second constant. The harness tests the shipped bundle in
+// dist/, so dist's dial is the truth it budgets against:
+// 111 px/s in the bundle as shipped today. When dist is
+// next assembled from client — whose dial is 44.44, §3.4's
+// 5 km/h expressed in the shipped 32 px/m frame
+// (receipts/JOBS-DIALS-FRAME.md) — this derivation follows
+// the assembly on its own; nothing here is restated by hand
+// (receipts/BUDGET-DIAL-READ.md).
+export const JOB_LEG_SPEED_PX_S = JOBS_DIALS.walkPxPerSec;
 
 // One job phase: its route ridden at the job's leg speed (or
 // its dwell seconds, for a dwell phase), x MARGIN, floored,

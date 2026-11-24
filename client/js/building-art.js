@@ -143,6 +143,16 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's twelfth unbuilt entry. Receipts/
   // RFC004-ART-032.md.
   [295876021, 'bruce-eriksen-place'],
+  // Four Corners Community Bank, 390 Main St: the 1927
+  // Bank of Montreal temple bank on the NE corner of Main
+  // & Hastings — a one-storey stone banking hall behind a
+  // giant Ionic colonnade, arched windows, BANK OF
+  // MONTREAL carved in the frieze; bought by the Province
+  // and renovated as Four Corners Community Savings, the
+  // DTES's own community bank (1996–2004), its name on the
+  // hanging sign. 140 m from the anchor and the slice's
+  // thirteenth unbuilt entry. Receipts/RFC004-ART-033.md.
+  [136962414, 'four-corners-bank'],
 ]);
 
 export function buildingArtKey(building) {

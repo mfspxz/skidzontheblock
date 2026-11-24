@@ -71,6 +71,49 @@ const SERVICE_PX_PER_M = 32; // the shipped frame (map.js)
 function serviceSpeedPx(type) {
   return SERVICE_SPEED_MPS[type] * SERVICE_PX_PER_M;
 }
+// General-traffic speeds (traffic estate remainder, flagged in
+// receipts/SERVICE-SPEEDS.md): the init() literal was the same
+// old-frame class — 60 + random × 75 px/s reads as 1.9–4.2 m/s
+// at the shipped 32 px/m frame, slower than the 180 px/s foot
+// baseline (5.6 m/s): ambient cars crawled slower than the
+// player walks. Speeds are now stated in metres/second from
+// real urban driving speeds and converted at the shipped frame.
+// The band follows the road's own cross-section — map.js deals
+// 10 m of asphalt on the arterials (Hastings, Prior/Terminal,
+// Main, Clark) and 8 m on the rest of the downtown grid:
+//   arterial      13.9 m/s (50 km/h) — Vancouver's posted
+//                 arterial limit; the update loop's 0.85×
+//                 cruise scale flows it at ~42 km/h, its 0.42×
+//                 rush scale at ~21 km/h
+//   downtown-core 11.1 m/s (40 km/h) — the 8 m DTES grid;
+//                 flows ~34 km/h at cruise, ~17 km/h at rush
+//   residential    8.3 m/s (30 km/h) — no residential street is
+//                 dealt in the DTES slice yet (the WO-2
+//                 compiler's west side will bring them); this
+//                 band is also the fallback for a road whose
+//                 cross-section is unknown — unknown ground
+//                 gets the slowest band, never the fastest
+// Per-car variation survives as a band fraction: ±10% around
+// the band centre, drawn from the same seeded random the old
+// literal used (same seed per car, so a car's identity in the
+// deal is unchanged). The old spread spanned a 2.25× factor —
+// parked-crawl to freeway on the same street; real traffic on
+// one street varies by a few km/h, not by a multiple.
+export const TRAFFIC_SPEED_MPS = {
+  arterial: 13.9,
+  'downtown-core': 11.1,
+  residential: 8.3,
+};
+const TRAFFIC_PX_PER_M = 32; // the shipped frame (map.js)
+function trafficBandFor(road) {
+  const crossSectionPx = road ? (road.height ?? road.width) : undefined;
+  if (!crossSectionPx) return 'residential';
+  return crossSectionPx / TRAFFIC_PX_PER_M >= 10 ? 'arterial' : 'downtown-core';
+}
+function trafficSpeedPx(road, seed) {
+  const centre = TRAFFIC_SPEED_MPS[trafficBandFor(road)] * TRAFFIC_PX_PER_M;
+  return centre * (0.9 + random(seed) * 0.2);
+}
 // Cybertruck warning discipline (LIVE-DEFECT fix, 2026-11-23):
 // the telegraph banner is a warning TO THE PLAYER. It used to
 // fire on every telegraph of every truck — with people dealt
@@ -1125,7 +1168,7 @@ function init(entityContext) {
       x: horizontal ? random(index * 31 + 7) * Map.width : road.centerX + (index % 2 ? -15 : 15),
       y: horizontal ? road.centerY + (index % 2 ? -18 : 18) : random(index * 37 + 9) * Map.height,
       direction: index % 2 ? 1 : -1,
-      baseSpeed: 60 + random(index * 43 + 11) * 75,
+      baseSpeed: trafficSpeedPx(road, index * 43 + 11),
       ...vehicleSize(type),
       active: true,
       state: 'cruise',

@@ -43,6 +43,34 @@ export const CAR_TUNING = {
   playerHalfWidth: 6, // the bus hazard's body box (BUS_TUNING)
   playerHalfHeight: 8,
 };
+// Service-vehicle speeds (traffic estate remainder, named in
+// receipts/V13-INTEGRATION.md): the literals in init() were
+// authored at the old 8 px/m frame — ambulance 150 px/s read as
+// 18.8 m/s there, but at the shipped 32 px/m frame the same
+// literal crawls at 4.7 m/s, and a cross-map re-base (the
+// ±0.65-width jump in updateMedical, ~143,000 px) took ~19
+// game-minutes at the return leg's 0.85×. Speeds are now stated
+// in metres/second from real urban operating speeds and
+// converted at the shipped frame (map.js PIXELS_PER_METER = 32):
+//   ambulance   17 m/s (61 km/h) — urban lights-and-sirens response
+//   fire        14 m/s (50 km/h) — heavy apparatus, urban response
+//   police      15 m/s (54 km/h) — response pace; patrol()
+//               cruises at 0.65× (~35 km/h), LAW band scales on top
+//   garbage      9 m/s (32 km/h) — collection truck working a route
+//   engineering 11 m/s (40 km/h) — utility truck in city traffic
+//   sweeper      6 m/s (22 km/h) — sweeping pace
+export const SERVICE_SPEED_MPS = {
+  police: 15,
+  ambulance: 17,
+  fire: 14,
+  garbage: 9,
+  engineering: 11,
+  sweeper: 6,
+};
+const SERVICE_PX_PER_M = 32; // the shipped frame (map.js)
+function serviceSpeedPx(type) {
+  return SERVICE_SPEED_MPS[type] * SERVICE_PX_PER_M;
+}
 // Cybertruck warning discipline (LIVE-DEFECT fix, 2026-11-23):
 // the telegraph banner is a warning TO THE PLAYER. It used to
 // fire on every telegraph of every truck — with people dealt
@@ -1075,14 +1103,14 @@ function init(entityContext) {
   const pig7Start = snapServiceBase({ x: policeBase.x - 60, y: policeBase.y + 25 });
   const pigSashayStart = snapServiceBase({ x: policeBase.x - 120, y: policeBase.y + 50 });
   serviceVehicles = [
-    { type: 'police', name: 'PIGGY 6UP', x: policeBase.x, y: policeBase.y, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: 125, direction: 1 },
-    { type: 'police', name: 'PIGGY 7UP', x: pig7Start.x, y: pig7Start.y, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: 125, direction: 1 },
-    { type: 'police', name: 'PIGGY SASHAY', x: pigSashayStart.x, y: pigSashayStart.y, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: 125, direction: 1 },
-    { type: 'ambulance', name: 'AMBULANCE', x: medicalBase.x, y: medicalBase.y, base: medicalBase, state: 'return', timer: 0, cooldown: 0, speed: 150, direction: 1 },
-    { type: 'fire', name: 'FIRE TRUCK', x: fireBase.x, y: fireBase.y, base: fireBase, state: 'return', timer: 5, cooldown: 0, speed: 135, direction: 1 },
-    { type: 'garbage', name: 'CITY GARBAGE', x: garbageBase.x, y: garbageBase.y, base: garbageBase, state: 'patrol', timer: 0, cooldown: 0, speed: 75, direction: 1 },
-    { type: 'engineering', name: 'WHITE CITY ENGINEERING', x: engineeringBase.x, y: engineeringBase.y, base: engineeringBase, state: 'patrol', timer: 0, cooldown: 0, speed: 85, direction: 1 },
-    { type: 'sweeper', name: 'STREET SWEEPER', x: sweeperBase.x, y: sweeperBase.y, base: sweeperBase, state: 'patrol', timer: 0, cooldown: 0, speed: 60, direction: 1 },
+    { type: 'police', name: 'PIGGY 6UP', x: policeBase.x, y: policeBase.y, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: serviceSpeedPx('police'), direction: 1 },
+    { type: 'police', name: 'PIGGY 7UP', x: pig7Start.x, y: pig7Start.y, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: serviceSpeedPx('police'), direction: 1 },
+    { type: 'police', name: 'PIGGY SASHAY', x: pigSashayStart.x, y: pigSashayStart.y, base: policeBase, state: 'patrol', timer: 0, cooldown: 0, speed: serviceSpeedPx('police'), direction: 1 },
+    { type: 'ambulance', name: 'AMBULANCE', x: medicalBase.x, y: medicalBase.y, base: medicalBase, state: 'return', timer: 0, cooldown: 0, speed: serviceSpeedPx('ambulance'), direction: 1 },
+    { type: 'fire', name: 'FIRE TRUCK', x: fireBase.x, y: fireBase.y, base: fireBase, state: 'return', timer: 5, cooldown: 0, speed: serviceSpeedPx('fire'), direction: 1 },
+    { type: 'garbage', name: 'CITY GARBAGE', x: garbageBase.x, y: garbageBase.y, base: garbageBase, state: 'patrol', timer: 0, cooldown: 0, speed: serviceSpeedPx('garbage'), direction: 1 },
+    { type: 'engineering', name: 'WHITE CITY ENGINEERING', x: engineeringBase.x, y: engineeringBase.y, base: engineeringBase, state: 'patrol', timer: 0, cooldown: 0, speed: serviceSpeedPx('engineering'), direction: 1 },
+    { type: 'sweeper', name: 'STREET SWEEPER', x: sweeperBase.x, y: sweeperBase.y, base: sweeperBase, state: 'patrol', timer: 0, cooldown: 0, speed: serviceSpeedPx('sweeper'), direction: 1 },
   ];
   traffic = Array.from({ length: 84 }, (_, index) => {
     const horizontal = index % 4 !== 0;

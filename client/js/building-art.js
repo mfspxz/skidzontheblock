@@ -174,6 +174,18 @@ export const BUILDING_ART = new Map([
   // the anchor and the slice's fifteenth unbuilt entry.
   // Receipts/RFC004-ART-035.md.
   [136251336, 'mclennan-mcfeely'],
+  // The Commercial Block, 211 Columbia Street at Powell in
+  // Gastown: two storeys and nine bays of red brick with
+  // horizontal bands of split-faced stone and a classical
+  // colonnade of projecting brick-and-stone pilasters
+  // (William Blackmore, 1893), the parapet carrying the
+  // building's name panel; a plainer three-storey, four-bay
+  // addition at the north end (c. 1905-08) under a matching
+  // cornice; among the first electric elevators in the city;
+  // Vancouver Heritage Register C. 161 m from the anchor and
+  // the slice's sixteenth unbuilt entry.
+  // Receipts/RFC004-ART-036.md.
+  [136251332, 'commercial-block'],
 ]);
 
 export function buildingArtKey(building) {

@@ -5,13 +5,24 @@ import { Input } from '../input.js';
 import { Map } from '../map.js';
 
 const STALL_INTERACT_RADIUS = 88;
-const STALL_X_OFFSET = 44;
-const STALL_Y_OFFSET = -34;
+// The stall's and queue's standing geometry, in real
+// metres off Map.stallAnchor / the stall — restated
+// 2026-11-24 (receipts/A1-ANCHOR.md). These were raw px
+// constants authored at the old 8 px/m frame (44/−34 and
+// −32/44/25 px); at the shipped 32 px/m they stood the
+// stall 5.16 m from the point the census record
+// (npc-routines.json stallCrowds, converted exactly at
+// the rescale) deals the stall's cast around, and the
+// queue at a quarter of its dealt offsets. The record's
+// own queue geometry (−128, +176, spacing 100) is these
+// same values ×4 — the metres below reproduce both.
+const STALL_X_OFFSET = Math.round(5.5 * Map.pixelsPerMeter);
+const STALL_Y_OFFSET = Math.round(-4.25 * Map.pixelsPerMeter);
 const QUEUE_INITIAL_SIZE = 3;
 const QUEUE_MAX_SIZE = 5;
-const QUEUE_SPACING = 25;
-const QUEUE_X_OFFSET = -32;
-const QUEUE_Y_OFFSET = 44;
+const QUEUE_SPACING = Math.round(3.125 * Map.pixelsPerMeter);
+const QUEUE_X_OFFSET = Math.round(-4 * Map.pixelsPerMeter);
+const QUEUE_Y_OFFSET = Math.round(5.5 * Map.pixelsPerMeter);
 const SPAWN_MIN_SEC = 4;
 const SPAWN_MAX_SEC = 8;
 const SPAWN_DAY_STEP_SEC = 0.35;

@@ -67,6 +67,20 @@ import { densityZoneAt, peoplePresent } from './density.js';
 
 export { FURNITURE_DATA };
 
+// The dial-sheet registry (the tree scan's contract in
+// tools/dial_sheet_test.mjs: an exported *DIALS const). The
+// module's dials are the data file's own tables — the
+// placement rules every legality test reads, the deal
+// rules, and the type table — held here by reference, never
+// copied, so the sheet can never drift from the data the
+// dealer runs on. (The anchors are placement data, not
+// dials, and stay out.)
+export const FURNITURE_DIALS = Object.freeze({
+  rules: FURNITURE_DATA.rules,
+  dealRules: FURNITURE_DATA.dealRules,
+  types: FURNITURE_DATA.types,
+});
+
 const PIXELS_PER_METER = DTES_DATA.meta.pixelsPerMeter;
 const ORIGIN_LAT = DTES_DATA.meta.originLat;
 const ORIGIN_LON = DTES_DATA.meta.originLon;

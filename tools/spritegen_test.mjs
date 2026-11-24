@@ -32,7 +32,7 @@ import { dirname, join } from 'node:path';
 import {
   dealCitizen, citizenKey, composeSheet,
   SPRITE_LAYER_TABLE, WO11_ARTICLES, BUILDS, SKIN_TONES,
-  CELL, DETAIL_CELL, SHEET_DIRS,
+  CELL, DETAIL_CELL, SHEET_DIRS, COMPOSE_ORDER, SPRITEGEN_DIALS,
 } from '../client/js/systems/spritegen.js';
 import { PRESENTATIONS } from '../client/js/systems/gender.js';
 import { decodePNG, encodePNG } from './png_codec.mjs';
@@ -253,6 +253,18 @@ console.log('presentation-only invariant:');
   const hits = banned.filter((w) => src.toLowerCase().includes(w));
   check('spritegen source carries no behaviour vocabulary', hits.length === 0, `found: ${hits.join(', ')}`);
 }
+
+// ---- 8. the registry: the sheet holds the module's own tables
+console.log('the registry (SPRITEGEN_DIALS):');
+check('SPRITEGEN_DIALS holds the composition tables by reference, not copies',
+  SPRITEGEN_DIALS.builds === BUILDS &&
+  SPRITEGEN_DIALS.skinTones === SKIN_TONES &&
+  SPRITEGEN_DIALS.layerTable === SPRITE_LAYER_TABLE &&
+  SPRITEGEN_DIALS.articles === WO11_ARTICLES &&
+  SPRITEGEN_DIALS.cell === CELL &&
+  SPRITEGEN_DIALS.detailCell === DETAIL_CELL &&
+  SPRITEGEN_DIALS.sheetDirs === SHEET_DIRS &&
+  SPRITEGEN_DIALS.composeOrder === COMPOSE_ORDER);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

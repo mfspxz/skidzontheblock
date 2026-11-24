@@ -245,3 +245,20 @@ export function harasserStep(pig, state, event, history = []) {
   if (!row) return null;
   return row[event] ?? null;
 }
+
+// ---------------------------------------------------------------- registry
+// The dial-sheet registry (the tree scan's contract in
+// tools/dial_sheet_test.mjs: an exported *DIALS const). This
+// module's parameters ARE the roster and the two behaviour
+// machines — there are no loose tuning numbers to gather —
+// so the registry holds those very objects, by reference:
+// the roster array the dealers read and the state/transition
+// tables the step functions above walk. Nothing is copied,
+// so nothing here can drift from the machines it names.
+export const PIGS_DIALS = Object.freeze({
+  roster: PIGS,
+  authorityStates: AUTHORITY_STATES,
+  authorityTransitions: AUTHORITY_TRANSITIONS,
+  harasserStates: HARASSER_STATES,
+  harasserTransitions: HARASSER_TRANSITIONS,
+});

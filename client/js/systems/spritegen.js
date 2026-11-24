@@ -209,6 +209,24 @@ export const COMPOSE_ORDER = Object.freeze([
   'base', 'bottom', 'feet', 'top', 'acc', 'gloves', 'glasses', 'head',
 ]);
 
+// The dial-sheet registry (the tree scan's contract in
+// tools/dial_sheet_test.mjs: an exported *DIALS const). The
+// module's parameters are its composition tables — the
+// axes, the layer table, the article map, the cell geometry
+// and the composition order — held here by reference to the
+// very exports the dealer and the composer read. Nothing is
+// copied, so nothing here can drift from them.
+export const SPRITEGEN_DIALS = Object.freeze({
+  builds: BUILDS,
+  skinTones: SKIN_TONES,
+  layerTable: SPRITE_LAYER_TABLE,
+  articles: WO11_ARTICLES,
+  cell: CELL,
+  detailCell: DETAIL_CELL,
+  sheetDirs: SHEET_DIRS,
+  composeOrder: COMPOSE_ORDER,
+});
+
 const DETAIL_FILES = Object.freeze({
   'head_cap_ev_down.png': 'head_cap_ev_detail_down.png',
   'head_cap_ev_up.png': 'head_cap_ev_detail_up.png',

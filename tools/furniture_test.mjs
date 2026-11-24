@@ -119,7 +119,7 @@ function check(name, cond, detail = '') {
 }
 
 const { Map: GameMap } = await import('../client/js/map.js');
-const { Furniture, FURNITURE_DATA } = await import('../client/js/systems/furniture.js');
+const { Furniture, FURNITURE_DATA, FURNITURE_DIALS } = await import('../client/js/systems/furniture.js');
 const { densityZoneAt, peoplePresent } = await import('../client/js/systems/density.js');
 
 const PPM = GameMap.pixelsPerMeter;
@@ -313,6 +313,17 @@ function inRoad(x, y) {
   console.log(`  zone totals: ${JSON.stringify(byZone)}`);
   console.log(`  type totals: ${JSON.stringify(deal1.report.totals.byType)}`);
   console.log(`  anchors: ${JSON.stringify(deal1.report.anchors)}`);
+}
+
+// ---------- §F the registry ----------
+{
+  check("§F FURNITURE_DIALS holds the data file's own rules, deal rules and types by reference",
+    FURNITURE_DIALS.rules === FURNITURE_DATA.rules &&
+    FURNITURE_DIALS.dealRules === FURNITURE_DATA.dealRules &&
+    FURNITURE_DIALS.types === FURNITURE_DATA.types);
+  check('§F the registry tables are the ones the dealer runs on',
+    FURNITURE_DIALS.types.length === Furniture.FURNITURE_TYPES.size &&
+    FURNITURE_DIALS.dealRules.every((rule) => Furniture.FURNITURE_TYPES.has(rule.type)));
 }
 
 console.log(`\nfurniture_test: ${total} checks, ${failures} failures`);

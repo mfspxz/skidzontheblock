@@ -28,7 +28,7 @@ import { readFileSync } from 'node:fs';
 
 const {
   institutionalResponse, dialLevel, listDialLevels,
-  NEUTRAL_DIAL_ID, DIAL_FRAMING, DIAL_DOCUMENTATION,
+  NEUTRAL_DIAL_ID, DIAL_FRAMING, DIAL_DOCUMENTATION, DIAL_DIALS,
 } = await import('../client/js/systems/dial.js');
 const DIAL_DATA = JSON.parse(readFileSync(new URL('../client/data/dial.json', import.meta.url), 'utf8'));
 
@@ -168,6 +168,18 @@ console.log('E. source scan — the response function reads no identity field');
   // are the dial, behaviour, history and rolls.
   check(moduleSource.includes('institutionalresponse({ dial, behaviour, history, rolls }'),
     'the response signature is exactly { dial, behaviour, history, rolls }');
+}
+
+console.log('F. the registry — DIAL_DIALS holds the loaded levels themselves');
+{
+  check(DIAL_DIALS.levels.length === DIAL_DATA.levels.length &&
+    DIAL_DIALS.levels.every((level, i) => level === dialLevel(i)),
+    'every registry level is the very record dialLevel resolves');
+  check(DIAL_DIALS.neutralLevel === NEUTRAL_DIAL_ID &&
+    dialLevel() === DIAL_DIALS.levels.find((level) => level.id === NEUTRAL_DIAL_ID),
+    'the registry neutral id names the record an omitted dial resolves to');
+  check(JSON.stringify(DIAL_DIALS.baseRates) === JSON.stringify(DIAL_DATA.baseRates),
+    "the registry base rates are the data file's stated formulas");
 }
 
 console.log(`\nDIAL: ${total} checks, ${failures} failures`);

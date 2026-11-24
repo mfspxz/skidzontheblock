@@ -24,6 +24,7 @@ import {
   pigsInDomain, escalationChain, canAct,
   authorityStep, harasserStep,
   AUTHORITY_STATES, HARASSER_STATES,
+  AUTHORITY_TRANSITIONS, HARASSER_TRANSITIONS, PIGS_DIALS,
 } from '../client/js/systems/pigs.js';
 
 let pass = 0, fail = 0;
@@ -143,6 +144,15 @@ check('purity: identical inputs give identical states on repeat calls',
 check('escalation differences are role data only (same event, different powers → different answer)',
   authorityStep(pigById('biipig'), 'PATROL', 'detain-order') === null &&
   authorityStep(pigById('greenpig'), 'CHALLENGE', 'detain-order') === 'DETAIN');
+
+// ---- 5. the registry: the sheet holds the module's own objects
+console.log('the registry (PIGS_DIALS):');
+check('PIGS_DIALS holds the roster and both machines by reference, not copies',
+  PIGS_DIALS.roster === PIGS &&
+  PIGS_DIALS.authorityStates === AUTHORITY_STATES &&
+  PIGS_DIALS.authorityTransitions === AUTHORITY_TRANSITIONS &&
+  PIGS_DIALS.harasserStates === HARASSER_STATES &&
+  PIGS_DIALS.harasserTransitions === HARASSER_TRANSITIONS);
 
 console.log(`\npigs: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -51,6 +51,20 @@ export const NEUTRAL_DIAL_ID = DIAL_DATA.neutralLevel;
 const LEVELS = DIAL_DATA.levels;
 const LEVELS_BY_ID = new Map(LEVELS.map((level) => [level.id, level]));
 
+// The dial-sheet registry (the tree scan's contract in
+// tools/dial_sheet_test.mjs: an exported *DIALS const). The
+// dial's values live in the data file; this holds the loaded
+// level records themselves — the same array dialLevel()
+// resolves from — plus the neutral level's id and the
+// data's stated base-rate formulas, all by reference.
+// Nothing is copied, so the sheet can never drift from the
+// model it names.
+export const DIAL_DIALS = Object.freeze({
+  levels: LEVELS,
+  neutralLevel: NEUTRAL_DIAL_ID,
+  baseRates: DIAL_DATA.baseRates,
+});
+
 export function listDialLevels() {
   return LEVELS.map((level) => ({ ...level }));
 }

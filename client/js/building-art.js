@@ -55,6 +55,14 @@ export const BUILDING_ART = new Map([
   // 62 m from the anchor and the slice's third unbuilt
   // entry. Receipts/RFC004-ART-023.md.
   [299346078, 'united-rooms'],
+  // Dawson Building, 375 Main St: the 1911-12 Ford/Dawson
+  // Building -- eight-storey Chicago-style buff-brick block
+  // on the Main & Hastings corner, gridded facade with two
+  // light wells, dentil cornice, Owl Drugs at the corner
+  // storefront; social housing since 1984. 80 m from the
+  // anchor and the slice's fourth unbuilt entry. Receipts/
+  // RFC004-ART-024.md.
+  [295876029, 'dawson-building'],
 ]);
 
 export function buildingArtKey(building) {

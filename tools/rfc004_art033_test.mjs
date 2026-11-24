@@ -60,7 +60,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 23 named polygons dressed after ART-039', dressedNamed.length === 23,
+check('audit: exactly 24 named polygons dressed after ART-040', dressedNamed.length === 24,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Four Corners Community Bank: registry, geometry, asset, placement ---
@@ -69,8 +69,8 @@ const src = byId.get(ID);
 check('geometry carries way 136962414', Boolean(src));
 check('way 136962414 is Four Corners Community Bank', src && src.name === 'Four Corners Community Bank', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to four-corners-bank', buildingArtKey({ id: ID }) === 'four-corners-bank');
-check('buildingArtKey stays null for the next unbuilt slice entry (Columbia House)',
-  buildingArtKey({ id: 136259219 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Phoenix Hotel)',
+  buildingArtKey({ id: 297417368 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'four-corners-bank.png');
 check('asset four-corners-bank.png exists', existsSync(file));

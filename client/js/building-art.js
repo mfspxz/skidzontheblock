@@ -225,6 +225,22 @@ export const BUILDING_ART = new Map([
   // the slice's nineteenth unbuilt entry.
   // Receipts/RFC004-ART-039.md.
   [295874234, 'rbc-royal-bank'],
+  // Columbia House, 103 Powell St: the Fleck Brothers
+  // Building, built 1910-11 to James Macfarlane
+  // McLuckie's design for Boyd and Fordham — a
+  // six-storey Edwardian warehouse in red brick over
+  // rusticated stone ground-floor piers, brick
+  // pilasters dividing the facade into window groups,
+  // a corbelled brick cornice, and the painted
+  // Gordon & Belyea trade bands down the Powell
+  // elevation (ship chandlery; engineering and
+  // mining; mill and logging supplies; iron pipe
+  // and fittings; waterworks supplies) whose remains
+  // the heritage register lists as character-
+  // defining; an 85-unit singles residence today.
+  // 172 m from the anchor and the slice's twentieth
+  // unbuilt entry. Receipts/RFC004-ART-040.md.
+  [136259219, 'columbia-house'],
 ]);
 
 export function buildingArtKey(building) {

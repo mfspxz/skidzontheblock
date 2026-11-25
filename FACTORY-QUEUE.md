@@ -12969,3 +12969,143 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 33): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 34 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 33 —
+  ART-087 (Kwong Man Sang Co.), noted in
+  flight at pass 33 and landed as 33bbba7.
+  The entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt blob's
+  sha256 matching the signed file
+  (0289945d… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 33. ART-088 (One Ninety
+  Five Alexander, way 136259210) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did not.
+- RFC004 ART-087 — KWONG MAN SANG CO.
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-087.md, commit
+  33bbba7): the sixty-seventh advance of
+  the RFC-004 art slice, dressed 71 of 353
+  named polygons. IDENTITY PROVEN FROM THE
+  WAY'S OWN EVIDENCE BEFORE ANY PHOTOGRAPH
+  WAS TRUSTED: shipped geometry (way
+  297618712, bounds, 266.3 m from the
+  anchor); OSM way read live (236 East
+  Pender Street, building:levels 2,
+  start_date 1932, a heritage:website tag
+  pointing at the Vancouver Heritage
+  Foundation's Heritage Site Finder page
+  for this address); the Site Finder page
+  read in full (built 1932, commercial,
+  protection "M: Municipal Protection";
+  the main retail space used in the early
+  years by Yuen Fat Wah Jung Ltd and Kwong
+  Man Sing Co. Chinese grocery; 221A and
+  UNIT/PITT Projects took operation in
+  2013; Or Gallery is the current tenant
+  of record); the company's own spelling
+  from the Landscapes of Injustice record
+  (Kwong Man Sang Company Limited). THE
+  NAME: the geometry's name is the
+  historic grocery company's — an early
+  occupant of the 1932 building, not the
+  building's registered name and not a
+  current tenant; the Site Finder's "Sing"
+  spelling is disclosed as a variant of
+  the company's name, not corrected away.
+  NAME TRAPS AVOIDED: 509 Carrall Street
+  (Canadian Register id 7899, probably
+  built for the same merchants in 1901 —
+  the company's earlier Carrall premises,
+  a different building); the Wing Sang
+  Building at 51 E Pender (Yip Sang's, a
+  different company); and the Chinatown
+  Storytelling Centre's recreated "KWONG
+  MAN SANG 236 PENDER ST EAST" shopfront
+  (a museum fabrication, not this facade).
+  HERITAGE STATUS STATED PRECISELY: the
+  building stands on the Vancouver
+  Heritage Register as a recognized part
+  of the Chinatown Historic Area (HA-1,
+  the historic-area O marker) with
+  municipal protection; there is NO
+  Canadian Register entry — a disclosed
+  negative, the full Vancouver CRHP list
+  checked. FACADE GROUNDING: the facade is
+  grounded in the Site Finder's own
+  photograph of this building (Christine
+  Leviczky Riek), judged against the proof
+  and agreeing in every testable
+  particular, including the UNIT/PITT
+  window vinyl naming this address: five
+  fluted piers rising above the parapet
+  into pointed stepped finials, four tall
+  upper windows with transom bars, the
+  wide blank sign band, the full-width
+  dark-framed storefront between fluted
+  edge pilasters. ELEVATION: the East
+  Pender (south, address) elevation in map
+  orientation. SIGN AUDIT: NO lettering
+  portrayed — the sign band stands blank
+  (painted over) in the photograph of the
+  building itself; no historic photograph
+  of this storefront with legible
+  lettering exists in the hunt (the
+  archival results returned neighbours
+  only); the museum recreation's lettering
+  is not the building and is not portrayed;
+  no Chinese characters are portrayed for
+  the same reason — no character is
+  legible on the building itself in the
+  record; the photographed civic number is
+  not legible at the record's resolution
+  and is not portrayed; tenant vinyl is
+  dressing, not transcribed. MASTERS:
+  master-a ACCEPTED (exactly one lit
+  window, third bay, no ornament in the
+  glass) with disclosed defects (the
+  finials more tiered than the
+  photograph's, the entry centred where
+  the photograph's present-day boarded
+  entry sits left of centre); master-b
+  REJECTED (cartoon star-glints in the lit
+  window, squatter windows, oversaturated
+  palette); master-c REJECTED (short
+  cross-mullioned windows contradicting
+  the tall sashes, finials reduced to arch
+  caps, invented shield ornament). BUILD:
+  native pixels only, zero resampling,
+  composite 545×2435 (PNG sha256
+  c2e06afd…; content box 1054 × 1742 by
+  the painted-fraction rule), installed by
+  the chunked-append writer, readback
+  verified; columns shed 1054 → 545 by
+  uniform stride (the ART-078 form), every
+  source column at most once; rows grown
+  1742 → 2435 by block-proportional
+  lowest-detail repeat, every source row
+  at most twice; the one lit window,
+  third bay, asserted lit before and after
+  mapping on its measured warm colour
+  family. PROOF: suite 18/18;
+  ART-021..086 + WO34 superseded in place
+  and green (WO34 304/304, registry 74
+  footprints); boot test OK. Boundary:
+  TEST-VERIFIED at the data level
+  (headless import only, the family
+  standard). The portrait is NOT in the
+  live v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: One Ninety Five Alexander (way
+  136259210) — ART-088, in flight, not
+  booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 34): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

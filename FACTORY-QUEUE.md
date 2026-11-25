@@ -10778,3 +10778,113 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 20): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 21 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 20 —
+  ART-074 (Vancouver Film School), noted in
+  flight at pass 20 and landed as a454115.
+  The entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed file
+  (81823ce6… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 20. ART-075 (Hotel
+  Europe, way 363651940) is IN FLIGHT at
+  the time of this pass and is NOT booked.
+  Boundaries stand as the receipt states
+  them: no entry below promotes a boundary
+  its receipt did not.
+- RFC004 ART-074 — VANCOUVER FILM SCHOOL
+  BESPOKE ART 2026-11-24
+  (receipts/RFC004-ART-074.md, commit
+  a454115): the fifty-fourth advance of
+  the RFC-004 art slice, dressed 58 of
+  353 named polygons. IDENTITY VERIFIED
+  FOUR WAYS (shipped geometry; OSM way
+  298855107 fetched live; the City of
+  Vancouver CHAPC agenda and minutes for
+  DP-2025-00950 read in full; the CRTC /
+  broadcast record and the August 2010
+  Commons photograph): 88 East Pender
+  Street — a five-storey dark red-brown
+  brick building, built 1984, operator
+  Prospero (the way's operator tag).
+  Built as a television centre: Multivan
+  Broadcast's Channel M Centre (CHNM-TV,
+  CRTC notices 2005–2010), then Rogers
+  OMNI BC until Labour Day 2010, then the
+  Vancouver Film School Game Design
+  campus from 2011. The school has since
+  vacated; a 57-suite hotel conversion
+  was approved March 4, 2026, with
+  minimal exterior changes. HERITAGE
+  STATUS DISCLOSED AS A NEGATIVE: the
+  site is designated in HA-1 but the
+  building is NOT on the Vancouver
+  Heritage Register, and no Canadian
+  Register entry exists; no register
+  description of the facade exists, so
+  the portrait rests on the photograph.
+  The Pender (north, address) facade is
+  drawn; the footprint is a plain
+  26.2 × 35.0 m rectangle and Pender is
+  the short face. SIGN AUDIT: NO
+  permanent facade lettering exists on
+  this building and none is portrayed —
+  the round OMNI disc, the cube signs
+  and the awning text in the photograph
+  are tenant signage, not transcribed;
+  the portrait's only warm disc is the
+  pediment's unlettered round medallion.
+  MASTERS: master2 rejected (a wide
+  symmetrical three-part eight-bay
+  composition, projecting balconies, a
+  stray column, three lit windows);
+  master1 accepted with disclosed defects
+  and two precedent remedies — the
+  surplus fifth upper floor unit deleted
+  from the build frame (ART-064
+  precedent; the master drew six storeys
+  against the documented five), and the
+  lit ground-floor storefront replaced
+  with the same floor's own dark
+  storefront glass (ART-068 precedent;
+  the paste expanded 7 px past the
+  strict amber bbox to take the warm
+  frame fringe, 15,207 px in the one
+  cell). Further disclosed, not
+  repainted: tall-rectangle windows
+  against the photograph's near-square
+  panes, the loggia stack at floors
+  five, three and two, the brick a shade
+  brighter, the pediment centred. BUILD:
+  native pixels only, composite
+  1674×2357 (sha256 47a1ddab…); columns
+  grow by block-proportional repeat over
+  twelve measured window-centred
+  segments, rows over six floor blocks,
+  every source row and column at most
+  twice; the frame is tight edge to
+  edge, no black surround padding;
+  exactly two lit windows asserted by
+  cell grid pre/post (amber shares 0.138
+  and 0.132, every other cell 0.000; the
+  medallion's warm stone trips 64 source
+  px and is not a window). PROOF: suite
+  18/18; ART-021..073 + WO34 superseded
+  in place and green (WO34 252/252,
+  registry 61); the full sweep
+  ART-021..074 + WO34 + boot test is
+  green on the final tree. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15 bundle
+  (which carries through ART-072); it
+  rides the next deploy. Next: Hotel
+  Europe (way 363651940) — ART-075, in
+  flight, not booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 21): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

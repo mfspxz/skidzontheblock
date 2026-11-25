@@ -11137,3 +11137,156 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 23): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 24 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 23 —
+  ART-077 (Chinatown Manor III), noted in
+  flight at pass 23 and landed as 03ecb55.
+  The entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed file
+  (dd724117… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 23. ART-078 (Desrosiers
+  Block, way 299582432) is IN FLIGHT at
+  the time of this pass and is NOT booked.
+  Boundaries stand as the receipt states
+  them: no entry below promotes a boundary
+  its receipt did not.
+- RFC004 ART-077 — CHINATOWN MANOR III
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-077.md, commit
+  03ecb55): the fifty-seventh advance of
+  the RFC-004 art slice, dressed 61 of
+  353 named polygons. IDENTITY VERIFIED
+  FOUR WAYS (shipped geometry; OSM way
+  295880559 fetched live; the City of
+  Vancouver Non-Market Housing dataset,
+  IndexNum 223; BC Housing Zone 6 listing,
+  City business licence and reverse
+  geocode concurring): Chinatown Manor
+  III, 102 Main Street — a four-level
+  residential building on the east side
+  of Main in the 100 block, L-plan (a
+  full-width northern bar with a western
+  wing descending along Main; the
+  south-east quadrant absent as a
+  courtyard notch), occupied April 7,
+  1989 by the Vancouver Chinatown Housing
+  Society, 54 seniors' units (48
+  one-bedroom + 6 studio). NAME
+  DISCLOSED: OSM shortens the registered
+  name, dropping "Lions" — the registered
+  name is Chinatown Lions Manor III; the
+  registry carries the registered identity
+  and notes the shortening, and the
+  geometry name stands as OSM gives it.
+  NO HERITAGE REGISTER ENTRY FOUND: no
+  entry for the address was found in the
+  searches run (a 1989 non-market
+  building; the negative is stated with
+  its scope, the ART-074 pattern). An
+  architect attribution circulating for
+  the society's buildings was investigated
+  and is NOT PROVEN for this building;
+  none is claimed. MATERIALS ARE
+  DOCUMENTARY: City of Vancouver FOI
+  proactive release 2024-589 is graffiti
+  compliance order CF-2024-005155 (July
+  15, 2024), whose inspector records the
+  substrates per elevation — west (front)
+  metal door, wood panels and plastic
+  covering; north brick; south concrete
+  block; east (rear) concrete — and names
+  the west elevation as the front,
+  confirming Main Street as the address
+  elevation. DISCLOSED NEGATIVE — NO
+  PHOTOGRAPH EXISTS IN THE RECORD FOUND:
+  the hunt was exhausted (Wikimedia
+  Commons title searches and geosearch at
+  250 m and 400 m; Panoramio, Panoramax
+  and KartaView coverage; the 2023
+  Vancouver Chinatown Affordable Seniors
+  Housing Inventory read in full; Flickr,
+  Bing Images, news and web search), and
+  three photographs were downloaded,
+  viewed and rejected with reasons and
+  hashes (a Panoramio view toward Canada
+  Place with the building out of frame;
+  an alley view east toward Gore with the
+  building behind the camera; a night
+  skyline from Alexander/Main). The
+  portrait is therefore grounded in the
+  documented facts alone, under the
+  ART-070/074 disclosed-negative pattern:
+  four levels and the L-plan (OSM), the
+  per-elevation materials (the inspector's
+  order), 1989 occupation and 54 units
+  (the City record). Its regular eight-bay
+  fenestration rhythm, the front
+  elevation's brick and the entrance's
+  placement are DISCLOSED JUDGEMENT, never
+  fact. ELEVATION: the Main Street
+  (address, front) elevation is drawn; by
+  the series' map-orientation rule the
+  north end stands at the portrait's
+  right. SIGN AUDIT: NO lettering is
+  portrayed — no permanent facade
+  lettering is documented in any source
+  (no register entry exists, no photograph
+  was found, and the society's name exists
+  only in documents); under the
+  never-invent rule the portrait carries
+  no lettering, no sign and no civic
+  number. MASTERS: generated from the
+  documented facts (a disclosed deviation
+  from the series' usual
+  photograph-grounded generation, forced
+  by the exhausted hunt — there is no
+  photograph to generate from). Master1
+  rejected (five upper window rows,
+  twelve bays), master3 rejected (five
+  upper rows, four lit windows, a slatted
+  loading-door panel the record does not
+  support), master2 accepted with two
+  disclosed corrections — the ART-068 lit
+  correction (second-floor bay-7 lit cell
+  replaced by the dark bay-8 cell of the
+  same floor and master, 118×220 px pasted
+  once, three lit windows to two) and the
+  three invented string-course bands
+  flattened with plain brick rows sampled
+  from the adjacent wall of the same
+  master (each source row at most twice);
+  the entrance carries a plain lintel bar
+  where the brief asked a small canopy,
+  accepted as the plainer reading,
+  disclosed. BUILD: native pixels only,
+  composite 2255×2202 (PNG sha256
+  3e87e240…); the content box by the
+  painted-fraction rule; columns grow by
+  block-proportional repeat over eight
+  measured bay segments, rows over five
+  blocks; every source column and every
+  source row used at most twice
+  (asserted); exactly two lit cells
+  asserted by the window-cell grid before
+  and after compositing (top floor bay 2,
+  middle floor bay 6). PROOF: suite
+  19/19; ART-021..076 + WO34 superseded
+  in place and green (WO34 264/264,
+  registry 64); the full sweep
+  ART-021..077 + WO34 + boot test is
+  green on the final tree. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15 bundle
+  (which carries through ART-072); it
+  rides the next deploy. Next: Desrosiers
+  Block (way 299582432) — ART-078, in
+  flight, not booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 24): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

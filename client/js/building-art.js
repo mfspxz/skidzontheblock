@@ -2440,6 +2440,35 @@ export const BUILDING_ART = new Map([
   // the anchor, the slice's eighty-first unbuilt
   // entry. Receipts/RFC004-ART-101.md.
   [136251329, 'dunn-block'],
+  // May Wah Hotel, 258 East Pender St: the 1913
+  // four-storey Neo-Classical brick hotel (Canadian
+  // Register id 7861, DhRs-152; Vancouver Heritage
+  // Register class B, municipally designated),
+  // William Frederick Gardiner for Barrett and Deane;
+  // opened 1915 as the Loyal Hotel (the Register's
+  // other name), renamed May Wah in 1980 after four
+  // name changes. The portrait draws the East Pender
+  // Street (south, address) elevation: dark red-brown
+  // brick, six white fluted pilasters with Ionic
+  // capitals dividing a symmetrical facade into five
+  // bays, a deep red dentilled pressed-metal cornice
+  // and medallion frieze, white lintel bands, modern
+  // replacement window units (the Register's own
+  // caveat), dark storefronts under a red fascia band;
+  // the three lightwells of the deep lot stand behind
+  // this elevation and are not drawn. SIGN AUDIT: the
+  // building's two red name panels in the centre bay
+  // ARE portrayed, glyph-verified against the
+  // building's own 2024 photograph: MAY WAH HOTEL in
+  // white capitals and the hotel's Chinese name (four
+  // characters) in white; tenant awnings and signage
+  // and the 'MAY WAH HOTEL 258' entrance door glass
+  // are recorded, not transcribed (the ART-083 rule).
+  // Exactly one lit window ships: the third floor's
+  // second-bay pair's right pane, warm amber. 290.2 m
+  // from the anchor, the slice's eighty-second
+  // unbuilt entry. Receipts/RFC004-ART-102.md.
+  [297618716, 'may-wah-hotel'],
 ]);
 
 export function buildingArtKey(building) {

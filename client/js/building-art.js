@@ -1355,6 +1355,36 @@ export const BUILDING_ART = new Map([
   // sixtieth unbuilt entry.
   // Receipts/RFC004-ART-080.md.
   [1364673705, 'keefer-house'],
+  // Pennsylvania Hotel, 412 Carrall Street: the
+  // five-storey-plus-basement masonry hotel
+  // built in 1906 as the Woods Hotel for J.S.
+  // and Eliza Woods, architect William Tuff
+  // Whiteway (Canadian Register id 5095,
+  // DhRs-111; later the Portland and Rainbow
+  // hotels; restored 2008 by Merrick
+  // Architecture for the Portland Hotel
+  // Society, 44 studio apartments, the corner
+  // turret rebuilt). Drawn on its Carrall
+  // Street (address) elevation in map
+  // orientation (the polygonal corner bay and
+  // its turret at the portrait's left, the
+  // north end): tan iron-spot brick piers and
+  // four tiers of dark metal-clad bay windows
+  // with pale panels, flat sections with
+  // wrought-iron balconies between them,
+  // continuous sill bands, a sheet-metal
+  // cornice, the WOODS HOTEL sign plate in the
+  // frieze and the 1906 tablet on the parapet
+  // above the principal bay, and a dark
+  // storefront ground floor with the entrance
+  // at the corner end. The HOTEL PENNSYLVANIA
+  // blade sign is a projecting sign,
+  // perpendicular to this elevation -- not
+  // portrayed (the ART-080 precedent).
+  // 252.2 m from the anchor and the slice's
+  // sixty-first unbuilt entry.
+  // Receipts/RFC004-ART-081.md.
+  [299582431, 'pennsylvania-hotel'],
 ]);
 
 export function buildingArtKey(building) {

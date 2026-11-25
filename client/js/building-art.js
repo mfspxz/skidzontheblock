@@ -398,6 +398,25 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's thirtieth unbuilt entry.
   // Receipts/RFC004-ART-050.md.
   [136571591, 'the-vanhorne'],
+  // East (The East), 71 E Pender St: the six-
+  // storey boutique concrete condominium built in
+  // 2008 (strata BCS2949, Walter Francl Architecture
+  // for Jameson Development Corp) on the burnt
+  // 1908 Gim Lee Yuen building's site in the
+  // Chinatown Historic Area — vivid orange-red
+  // terracotta panel piers and spandrels, very
+  // large floor-to-ceiling glass windows in wide
+  // bays, dark charcoal spandrel bands, recessed
+  // balconies with glass railings, and a ground
+  // floor of charcoal storefronts under flat metal
+  // canopies with a grey grille entry gate. The
+  // facade carries no name sign; the small 71
+  // address plaque beside the gate is portrayed
+  // and protected. Six storeys in every building
+  // record. 201 m from the anchor and the slice's
+  // thirty-first unbuilt entry.
+  // Receipts/RFC004-ART-051.md.
+  [299568583, 'the-east'],
 ]);
 
 export function buildingArtKey(building) {

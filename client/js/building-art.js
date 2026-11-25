@@ -488,6 +488,31 @@ export const BUILDING_ART = new Map([
   // thirty-fifth unbuilt entry. Receipts/
   // RFC004-ART-055.md.
   [136962434, 'bank-of-commerce'],
+  // Alexander House, 176 Alexander St: the
+  // eight-storey concrete seniors' apartment block
+  // at the eastern end of Gastown (OSM: 81 flats,
+  // building:levels 8, flat roof), operated by
+  // Affordable Housing Societies — 81 seniors' homes
+  // with two amenity rooms and a rooftop deck. NOT
+  // the Alexander Residence at 58 Alexander (way
+  // 136251344, ART-052): the BC Housing directory
+  // lists the two as separate buildings, and the
+  // OSM way's own tags (176 Alexander Street, its
+  // website tag pointing at the operator's
+  // Alexander House page) settle this way's
+  // identity. The portrait draws the Alexander
+  // Street elevation the operator's own photograph
+  // shows: a two-storey pale concrete podium of
+  // grid windows over a dark green base band, and
+  // six tower floors of warm red-brown brick piers
+  // and recessed balcony bays with teal-green
+  // X-brace railings, the west end bay pale concrete
+  // and glass with teal tile spandrels. The facade
+  // carries no permanent name sign, and none was
+  // portrayed. 208.5 m from the anchor and the
+  // slice's thirty-sixth unbuilt entry. Receipts/
+  // RFC004-ART-056.md.
+  [136259216, 'alexander-house'],
 ]);
 
 export function buildingArtKey(building) {

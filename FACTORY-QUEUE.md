@@ -18869,3 +18869,208 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 67 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  66 — ART-120 (Water Street Garage),
+  noted in flight at pass 66 and landed
+  as eef7078. The entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file. ART-121
+  (China Maple Hall, way 298855113) is
+  IN FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as
+  the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-120 — WATER STREET GARAGE
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-120.md, commit
+  eef7078): the hundredth advance of
+  the RFC-004 art slice, dressed 104 of
+  353 named polygons. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (13,571 bytes, .sig 152
+  bytes), wsign verify OK, present
+  inside eef7078, and the committed
+  receipt blob sha256 f9a99230…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  IDENTITY PROVEN BEFORE ANY MASTER WAS
+  TRUSTED — the ART-110 pattern again:
+  way 136571589 (12 Water Street, OSM
+  levels 5) is ONE 2009 development
+  amalgamating TWO separately listed
+  buildings, proven from the two
+  building:part ways inside it, each
+  verified against its own register:
+  building:part way 1381037747, Nagle
+  Brothers Garage (1930, McCarter and
+  Nairne, CRHP 2524, wikidata
+  Q102362130 verified as THIS building
+  — EAST portion), and building:part
+  way 1381037748, Roberts Building,
+  alt_name Cordage Building (1911,
+  Hugh Braunton, CRHP 2344, wikidata
+  Q102361884 verified — WEST portion),
+  joined under Acton Ostry/Salient's
+  six-storey "Garage" (City HBRP
+  DE408878, 34 live/work units,
+  Gaoler's Mews courtyard). CONFLICTS
+  DISCLOSED, not settled: storeys 5
+  (OSM levels; a booking page "Levels
+  5") vs 6 (Council HRA, developer,
+  strata "34 homes over 6 storeys",
+  penthouse PH 602) — the portrait
+  follows SIX; suites 34 vs 35 (booking
+  page); the Cordage date 1911
+  (register + part way) vs the
+  developer's own page saying both
+  "1889" and "1890"; addresses 12 Water
+  (development/outline) vs 10-12 Water
+  (garage, VHF) vs 18-20 Water (Roberts
+  register). PHOTOGRAPHS judged
+  SEQUENTIALLY (ART-105 rule), downloads
+  SHA-1-verified against the Commons
+  API: "Nagle Brothers Garage 01" (the
+  building's own photo: pale blue-grey
+  concrete facade, painted sign, one
+  row of tall sashes, addition behind
+  trees) grounds the Garage facade;
+  "18 Water Street yvr" (EXIF-rotated,
+  read upright: the Roberts Building's
+  white glazed brick facade + set-back
+  penthouse) grounds the Roberts
+  facade, its 28 Water red-brick
+  neighbour and far-edge grey building
+  fenced off; "Nagle Brothers Garage
+  02" is the Gaoler's Mews courtyard
+  INTERIOR (its rooftop GARAGE letters
+  recorded, not transcribed); "Nagle
+  Brothers Garage R", the register's
+  own front-elevation image, shows a
+  wide-squat sash rhythm irreconcilable
+  with the building's own photograph —
+  grounded NOTHING. ELEVATION DRAWN:
+  the WATER STREET (north, address)
+  elevation, natural street view,
+  Garage (east) at LEFT, Roberts (west)
+  at RIGHT, bases aligned on the
+  storefront grade, the 2009 addition
+  above both. SIGN AUDIT: the painted
+  WATER STREET GARAGE band with 12
+  centred beneath IS portrayed —
+  permanent painted facade lettering,
+  glyph-verified on native crops of
+  the photograph, the accepted master
+  and the shipped asset; DISCLOSED: the
+  only sign photograph's tree occludes
+  GARAGE's first G and clips its final
+  E — WATER STREET and the 12 fully
+  legible, the word completed from the
+  DOCUMENTED NAME (VHF: "it became the
+  Water Street Garage"), never a
+  guessed letterform; tenant lettering
+  is changeable dressing, recorded not
+  transcribed; the Roberts door numeral
+  18 is door glass, recorded not
+  transcribed (ART-083 rule). MASTERS
+  (sequential audit): panel-g REJECTED
+  (two lit windows, the sash row split
+  into two stacked rows, narrow arched
+  ground openings); panel-g2 ACCEPTED
+  (1344×1792, d84cac25…: one sash row,
+  exactly one lit, wide openings,
+  glyph-perfect sign, four addition
+  floors); panel-r ACCEPTED (1120×2240,
+  c84ad8f5…: white brick, pilasters,
+  cornice, black storefront with
+  projecting centre bay, set-back
+  penthouse, no lit windows). BUILD
+  (native pixels only, zero
+  resampling): ART-110 panel join by
+  integer translation only — contents
+  1153×1574 + 969×1785 at dist>45 from
+  each panel's plum, background
+  flattening dist<=30 (231,304 +
+  234,762 px), INTERIOR-SLOT CORRECTION
+  (the ART-116 class: the first build's
+  visual audit caught the masters'
+  background leaking through the
+  addition's band courses as plum
+  slots; 10,282 + 3 interior px filled
+  from each column's nearest facade
+  pixel; the first build b7636cf4… was
+  lit-exact and deterministic and was
+  discarded for this defect alone, the
+  ART-119 rule), join bases-aligned to
+  2122×1785, column-repeat +277 and
+  row-repeat +1348 plans (every source
+  line at most twice, usage ledger
+  asserted; lit lines and the measured
+  sign-band rows protected at exactly
+  once) to 2399×3133 = exactly 2× the
+  draw rect (1199.54 × 1566.64).
+  DISCLOSED JOIN DEFECTS: panels dealt
+  at different scales (Roberts ~13%
+  taller against the real near-equal
+  rooflines), a plum party slot at the
+  seam, roofline steps at the join. LIT
+  INVARIANT EXACT: the tight box
+  isolates exactly 8,094 px on the
+  shipped asset (one Garage sash
+  window, field x 494..586, y
+  2073..2303), zero strays, no
+  amber-family fabric competing. Asset
+  2399×3133, sha256 282b5bd1… (2,107,072
+  bytes), installed by the
+  chunked-append writer with readback
+  verify; build DETERMINISTIC (re-runs
+  byte-identical). SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), manifest entries
+  exactly 1 each, every .sig 152 bytes,
+  all committed inside eef7078,
+  committed blobs byte-identical to the
+  signed files (asset blob re-verified
+  by this pass from eef7078 at
+  282b5bd1…); the lane's 108 paths
+  status-clean after its post-commit
+  restore, a concurrent lane's staged
+  credits/ui work untouched. PROOF:
+  suite 26/26 (measured palette: 76.4%
+  painted, 9.2% white brick, 9.1%
+  blue-grey concrete, 64.5% dark; lit
+  exactly 8094); supersede run ONCE
+  with counted assertions (395
+  substitutions + History ×10 in
+  021–030 + WO34 registry 106→107 and
+  EXPECTED_NAMES gain) and grep-verified
+  (100 suites carry "exactly 104" and
+  the China Maple Hall null id
+  298855113, 0 stale, "id: 136571589"
+  remaining only in suite 120's subject
+  checks); full sweep ART-021..120 =
+  100/100 green, WO34 436/436 (registry
+  107), boot test OK. Ledger entry
+  03bd3a13d774746c. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: China Maple Hall (way
+  298855113), ART-121, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 67): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

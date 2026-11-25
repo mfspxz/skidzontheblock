@@ -1850,6 +1850,17 @@ function draw() {
   const camera = Map.camera || fallbackCamera;
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // VIEW SCALE (phone playtest fix, 2026-11-24): the camera
+  // view (MAP_RENDER_DIALS: 1200x675 world px) is wider than
+  // the 960x540 canvas, so one scale at this seam maps the
+  // whole world pass onto the canvas — every pass inside
+  // draws in world space or in world-minus-camera space, so
+  // the single transform carries them all. Screen-space
+  // passes (Juice.drawScreen, the HUD, the status lines)
+  // stay outside the scale, unscaled, below.
+  const viewScale = canvas.width / (camera.width || canvas.width);
+  ctx.save();
+  ctx.scale(viewScale, viewScale);
   Juice.applyShake(ctx);
   // RENDERER-SPEC §2: ground pass here, bodies next, and the
   // depth caps after the player (below).
@@ -1912,10 +1923,15 @@ function draw() {
   // streetlight pools on the lit streets, interiors lit.
   // The screen juice and HUD draw over it, as they should:
   // the night is the world's, the frame is the shell's.
-  UI.drawLighting(ctx, { hour: game.hour, camera, width: canvas.width, height: canvas.height });
+  // The lighting overlay works in view units (it fills the
+  // view and pools lamps at world-minus-camera), so it takes
+  // the camera's dims, not the canvas's — under the view
+  // scale the two differ.
+  UI.drawLighting(ctx, { hour: game.hour, camera, width: camera.width || canvas.width, height: camera.height || canvas.height });
   // WO-5: the port's lights are on all the time — they draw
   // over the night, not under it.
   drawPortLights(ctx, camera);
+  ctx.restore();
   Juice.drawScreen(ctx, canvas.width, canvas.height);
   UI.setHUD(game);
   // WO-17: everything under the HUD stacks off the stack the

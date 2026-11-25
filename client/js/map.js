@@ -47,6 +47,14 @@ const CELL = DTES_DATA.meta.pixelsPerMeter;
 // Equivalence is enforced by tools/map_render_test.mjs.
 export const MAP_RENDER_DIALS = {
   cullMarginPx: 0, // dial: px beyond the view edge culled ops may approach
+  // The camera view, in world px (the culling above measures
+  // from this view). 1200x675 = 37.5 x 21.1 m at the shipped
+  // 32 px/m, 16:9 like the canvas. Was 960x540 (30 x 16.9 m)
+  // until Zack's phone playtest (2026-11-24: "map should be
+  // zoomed out a bit") — the canvas stays 960x540 and main.js
+  // maps this view onto it with one scale at the draw seam.
+  viewWidthPx: 1200, // dial: world px across the camera view
+  viewHeightPx: 675, // dial: world px down the camera view
 };
 const PIXELS_PER_METER = DTES_DATA.meta.pixelsPerMeter;
 const ORIGIN_LAT = DTES_DATA.meta.originLat;
@@ -780,7 +788,7 @@ function rideBus(target) {
   return { type: 'wait', from: from.name, route: from.route, simulated: transitClient.mode !== 'live' };
 }
 
-const camera = { x: 0, y: 0, width: 960, height: 540 };
+const camera = { x: 0, y: 0, width: MAP_RENDER_DIALS.viewWidthPx, height: MAP_RENDER_DIALS.viewHeightPx };
 let cameraReady = false;
 
 function clamp(value, minimum, maximum) {

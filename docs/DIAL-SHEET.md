@@ -851,7 +851,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "LABEL_DIALS": {"farPx":2160,"nearPx":1200},
   "LIGHTING_DIALS": {"dawnEndHour":7.5,"dayAlpha":0,"duskStartHour":16.5,"interiorAlpha":0.1,"lampAlpha":0.5,"lampRadiusPx":64,"lampSpacingPx":170,"lampWarmth":"255, 196, 110","maxLamps":64,"nightAlpha":0.74,"nightEndHour":5,"nightStartHour":19.5,"playerAlpha":0.32,"playerRadiusPx":46},
   "LONSDALE_DIALS": {"boardRadiusM":12},
-  "MAP_RENDER_DIALS": {"cullMarginPx":0},
+  "MAP_RENDER_DIALS": {"cullMarginPx":0,"viewHeightPx":675,"viewWidthPx":1200},
   "MERCH_DIALS": {"bobRatePerSec":2,"browseNotifySec":2.5,"interactRangePx":72,"maxSalesRecords":120,"phaseStep":0.73,"sidewalkOffsetPx":16},
   "MERCH_ZONE_DIALS": {"buyDiscountLawHeavy":0.1,"buyDiscountLawPresent":0.05,"buyDiscountOutreachHeavy":0.05,"heatBuybackRefusalLevel":"heavy","sellBonusDealersHeavy":0.15,"sellBonusDealersPresent":0.05},
   "NOTE_DIALS": {"maxParts":5,"maxRepPerNote":10,"ratingRep":1},
@@ -908,6 +908,8 @@ now carries **35 registries** (34 named exports + systems
 | Dial | Value | Meaning |
 |---|---|---|
 | cullMarginPx | 0 | px beyond the view edge a draw op may approach before culling drops it; ops are dropped only when strictly disjoint from the margin-expanded view, so at 0 every dropped op is provably off-screen |
+| viewWidthPx | 1200 | world px across the camera view (37.5 m at 32 px/m); was 960 until Zack's phone playtest 2026-11-24 ("map should be zoomed out a bit") — the 960x540 canvas now draws this wider view under one scale at main.js's draw seam (receipts/PLAYTEST-CAMERA-ROADS.md) |
+| viewHeightPx | 675 | world px down the camera view (21.1 m); 16:9 with viewWidthPx, the canvas's own aspect |
 
 ### STORE_DIALS — client/js/systems/store-catalog.js (WO-201, Lane B)
 

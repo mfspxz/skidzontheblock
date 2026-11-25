@@ -151,7 +151,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 98 named polygons dressed after ART-080', dressedNamed.length === 98,
+check('audit: exactly 99 named polygons dressed after ART-080', dressedNamed.length === 99,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Vancouver Gas Company Warehouse: registry, geometry, asset, placement ---
@@ -160,8 +160,8 @@ const src = byId.get(ID);
 check('geometry carries way 136962416', Boolean(src));
 check('way 136962416 is Vancouver Gas Company Warehouse', src && src.name === 'Vancouver Gas Company Warehouse', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to vancouver-gas-company-warehouse', buildingArtKey({ id: ID }) === 'vancouver-gas-company-warehouse');
-check('buildingArtKey stays null for the next unbuilt slice entry (Saint James Place)',
-  buildingArtKey({ id: 1356080984 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Chinese Nationalist League Building)',
+  buildingArtKey({ id: 297618721 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'vancouver-gas-company-warehouse.png');
 check('asset vancouver-gas-company-warehouse.png exists', existsSync(file));

@@ -2891,6 +2891,51 @@ export const BUILDING_ART = new Map([
   // anchor, the slice's ninety-fourth
   // unbuilt entry. Receipts/RFC004-ART-114.md.
   [136962402, '188-keefer'],
+  // Saint James Place (340 East Cordova
+  // Street): a 1999 non-profit seniors'
+  // apartment building -- 27 units (17
+  // one-bedroom + 10 two-bedroom; the City's
+  // Non-Market Housing inventory, index
+  // 368), operated by St. Luke's Home
+  // Society (the OSM way tags the operator
+  // as BC Housing; BC Housing's own Zone 6
+  // listing classes it NP -- non-profit --
+  // with codes D,M,R,W: people with
+  // disabilities accepted, market units,
+  // residency requirement, wheelchair
+  // accessible). NO storey count is stated
+  // in any source (the OSM way carries no
+  // building:levels tag); the portrait
+  // deals FOUR storeys as JUDGEMENT from
+  // the documented footprint and unit
+  // count, and the red-brown brick and
+  // punched-window grid are likewise dealt
+  // judgement -- NO photograph of this
+  // building could be inspected (the hunt
+  // is on the receipt). HERITAGE
+  // NEGATIVES, stated plainly: NO CRHP
+  // entry and NO Vancouver Heritage
+  // Foundation entry exist for 340 East
+  // Cordova; the heritage-listed St.
+  // Luke's Home at 309 East Cordova
+  // (Heritage By-law Schedule B; now St
+  // Luke's Court) is a DIFFERENT building
+  // across the street, fenced off, as are
+  // St. James' Anglican Church (303 East
+  // Cordova -- the church whose photograph
+  // is attached to this way's Mapcarta
+  // page) and Cordova House (368 East
+  // Cordova). The CORDOVA (north, address)
+  // elevation, west at LEFT. SIGN AUDIT:
+  // NO lettering is portrayed -- no
+  // photograph proves any permanent sign
+  // or numerals on this building, so none
+  // is invented. Exactly one lit window
+  // ships: a third-floor window, warm
+  // amber. 317.1 m from the anchor, the
+  // slice's ninety-fifth unbuilt entry.
+  // Receipts/RFC004-ART-115.md.
+  [1356080984, 'saint-james-place'],
 ]);
 
 export function buildingArtKey(building) {

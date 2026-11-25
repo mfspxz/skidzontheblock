@@ -15440,3 +15440,171 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 48 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  47 — ART-101 (Dunn Block), noted in
+  flight at pass 47 and landed as
+  f67b6c1. The entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file. ART-102
+  (May Wah Hotel, way 297618716) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as
+  the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-101 — DUNN BLOCK
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-101.md, commit
+  f67b6c1): the eighty-first advance of
+  the RFC-004 art slice, dressed 85 of
+  353 named polygons. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (13,636 bytes, .sig 152
+  bytes), wsign verify OK, present
+  inside f67b6c1, and the committed
+  receipt blob sha256 8420484f…
+  matching the signed file. IDENTITY
+  PROVEN BEFORE ANY MASTER WAS TRUSTED:
+  way 136251329 is the Dunn Block MAIN
+  block, 1 Alexander Street / 110
+  Carrall Street — live OSM: building=
+  office, building:levels 3, start_date
+  1899, heritage link to Canadian
+  Register id 2506. Register id 2506
+  read in full (110 Carrall Street;
+  other names Thomas Dunn Building /
+  Thomas Dunn Warehouse / Boyd Burns &
+  Co. Building; formally recognized
+  2003/01/14; Fed/Prov/Terr identifier
+  DhRs-90; construction 1899–1900,
+  significant dates 1907–1908;
+  architect Noble Stonestreet Hoffar;
+  three storeys plus lower level and
+  attic, masonry, NE corner of Maple
+  Tree Square; built for Thomas Dunn
+  as a hardware and ship chandlery
+  warehouse, Union Steamship Company
+  offices for decades; character-
+  defining: patterned red brickwork,
+  corbelled cornice, continuous granite
+  sill and lintel courses, massive
+  sandstone ground-floor columns,
+  double-assembly 1-over-1 windows
+  with transoms, semi-circular attic
+  windows). THE SHARED-LISTING TRAP,
+  disclosed (the ART-100 case):
+  Register id 2506 treats main block +
+  subsidiary block + the 1907-08 Parr
+  & Fee ADDITION to the east as ONE
+  listing; this way is the MAIN BLOCK
+  only — proven by OSM (3 levels /
+  1899 against the addition's four
+  storeys), the address, and geography:
+  the addition (four storeys,
+  continuous ribbon windows, quintuple
+  banks) stands east under the separate
+  unnamed way 136251318; the Vancouver
+  Heritage Register likewise carries
+  'Dunn Block (1900), 1 Alexander' and
+  'Dunn Block (1908), 7 Alexander' as
+  two entries. PHOTOGRAPHS: the facade
+  grounds in the building's own Commons
+  photographs (Xiao23 2012: 'Dunn Block
+  5.jpg' the Carrall ornate section,
+  '6.jpg' the plain northern section
+  with the ornate behind, '3.jpg' the
+  corner; Ymblanter 2019 Alexander
+  elevation corroborating). 'Dunn
+  Block 4.jpg' REJECTED — it depicts
+  the ADDITION's ribbon-window
+  frontage; 7/8 are rear faces; the
+  photographer's '#1 Alexander vs #110
+  Carrall' captions set aside as
+  editorial (one building, two
+  addresses). ELEVATION DRAWN: Carrall
+  Street (west, Register-address),
+  ornate south end at the portrait's
+  LEFT, plain north end at the RIGHT.
+  SIGN AUDIT: NO lettering portrayed —
+  no photograph shows permanent facade
+  lettering on the main block; tenant
+  signage (the LOCAL fascia; the
+  Portside neon, which stands on the
+  ADDITION's fabric) recorded, not
+  transcribed (the ART-083 rule).
+  MASTERS — five generated: E ACCEPTED
+  (three window rows, granite courses,
+  fanlights over the top row only, ONE
+  slate spandrel band in the documented
+  position between top and middle rows,
+  plain section exactly three single
+  windows, exactly one lit unit — the
+  first floor's left pair's left sash;
+  the strict band isolates 5,205 px,
+  ALL inside that sash, exact mask
+  equality pre/post build). A REJECTED
+  on measure (content 1120 wide > 1068
+  asset; arches on all rows). B/C/D
+  REJECTED (four window rows; D's lit
+  sprawl 30,293 px). Disclosed
+  master-E defects (no correction
+  applied): the middle row is dealt
+  arched heads; the top row deals four
+  pairs against three below; the lit
+  unit is one sash; the plain ground
+  floor is dealt rusticated; the brick
+  is dealt bright. BUILD: content
+  1047×1998 grown to the asset
+  1068×2359 (2× the draw rect) by
+  block-proportional repeat of the
+  lowest-detail lines, native pixels
+  only, zero resampling; the lit mask
+  is exact-equality through the index
+  maps (5,205 px as shipped). Asset
+  sha256 28fd0d8b…, installed by the
+  chunked-append writer with readback
+  verify. SIGNATURES VERIFIED FOR REAL
+  by the lane: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), every .sig 152
+  bytes, all four manifest entries
+  confirmed by artifact sha256, and
+  the committed blobs byte-identical
+  to the signed files; the lane's 89
+  committed paths were status-clean
+  after its post-commit git restore
+  --staged. PROOF: suite 21/21 (audit
+  recomputed: 353 named, exactly 85
+  dressed; null example superseded to
+  May Wah Hotel, way 297618716);
+  supersede run ONCE with counted
+  assertions (332 substitutions: 80
+  suites counts 84 → 85, null id
+  136251329 → 297618716, ART-101
+  History blocks in 021–030 only, WO34
+  registry count 87 → 88) and
+  grep-verified; full sweep
+  ART-021..101 all green, WO34
+  360/360, boot test OK, re-confirmed
+  at HEAD post-commit. Ledger entry
+  286e5d6781f7b1a0. Boundary:
+  TEST-VERIFIED at the data level.
+  The portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: May Wah Hotel (way 297618716),
+  ART-102, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 48): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

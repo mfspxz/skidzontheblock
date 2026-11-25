@@ -11461,3 +11461,185 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 25): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 26 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 25 —
+  ART-079 (Vancouver Gas Company
+  Warehouse), noted in flight at pass 25
+  and landed as 49bd106. The entry below
+  was verified against its receipt on disk
+  (wsign verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file (f9bcdb08… on both
+  sides), before writing — the pass 7
+  standard, held at passes 8 through 25.
+  ART-080 (Keefer House, way 1364673705)
+  is IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand as
+  the receipt states them: no entry below
+  promotes a boundary its receipt did not.
+- RFC004 ART-079 — VANCOUVER GAS COMPANY
+  WAREHOUSE BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-079.md, commit
+  49bd106): the fifty-ninth advance of
+  the RFC-004 art slice, dressed 63 of
+  353 named polygons. IDENTITY VERIFIED
+  FOUR WAYS (shipped geometry; OSM way
+  136962416 fetched live: addr 135 Keefer
+  Street, levels 4, start_date 1910,
+  architect Sharp and Thompson; Canadian
+  Register id 2049 read in full,
+  DhRs-470, listed 2004; the photographic
+  record incl. the Register's own
+  photograph hpimages 25405 and the two
+  2022 Commons photographs naming
+  heritage site 2049): the narrow
+  four-storey brick warehouse and meter
+  repair shop built 1910 for the
+  Vancouver Gas Company (by then part of
+  the British Columbia Electric Company),
+  occupying the entire lot at the
+  southern edge of Chinatown near the
+  former False Creek shoreline — the only
+  extant building remaining from the
+  first coal gas manufacturing complex of
+  that utility (established 1886).
+  Character-defining elements: coverage
+  of the entire site (other than by the
+  light well on the east elevation); the
+  Keefer Street elevation's glazed brick,
+  raised parapet, cornice, vertical
+  window separations and spandrels;
+  six-over-six double-hung wood sash on
+  the two upper floors and one-over-one
+  on the second floor; the brick lane
+  elevation with large windows on the
+  upper three floors; window openings in
+  the light well; heavy timber beams on
+  the upper floors. ADDRESS DISCLOSED,
+  NOT SETTLED: the Register and OSM give
+  135 Keefer Street; the Heritage Site
+  Finder files the same building (its
+  text is the Register's own) under 133
+  Keefer Street; the portrait carries no
+  number. THE 2009–10 REHABILITATION,
+  DISCLOSED: the rehabilitation (Gair
+  Williamson Architect for Cam Watt; the
+  building reopened as The Keefer
+  boutique hotel and bar) renewed the
+  facade's spandrels, doors and mullions
+  as contemporary dark insertions — the
+  City insisted the new work read as new
+  — and added a penthouse and roof
+  terrace behind the parapet, visible
+  from the street only as a glass railing
+  above it, plus the ground-floor bar
+  storefront. The portrait follows the
+  2022 photographs for the facade's
+  current form; the penthouse is NOT
+  portrayed. SASH WORDING DISCLOSED: the
+  Register specifies six-over-six sash on
+  the two upper floors and one-over-one
+  on the second floor; in both the
+  Register's photograph and the 2022
+  photographs all three window floors
+  read as small-paned grids — the
+  portrait follows the photographs.
+  ELEVATION AND ORIENTATION: the Keefer
+  Street (address) elevation is drawn —
+  the building's only ornamental
+  elevation and its documented front. The
+  first Commons photograph's EXIF GPS
+  (49.27944, −123.10194) places its
+  camera southwest of the footprint,
+  settling that the glazed facade is the
+  building's north face and the long
+  blank wall its west elevation; by the
+  series' map-orientation rule the east
+  end stands at the portrait's right, and
+  the recessed storefront entrance with
+  it. SIGN AUDIT: NO permanent facade
+  lettering exists — the Register names
+  no inscription among the
+  character-defining elements and no
+  lettering stands on the Keefer
+  elevation in any photograph; the
+  portrait carries no lettering and no
+  number. Not transcribed: the current
+  hotel's small wall plaque beside the
+  door (its "K" mark and the number 135 —
+  a screwed-on tenant plaque, not facade
+  lettering), the EXIT sign over the
+  door, the street parking signs, and, on
+  the west lane wall — a different
+  elevation the portrait does not draw —
+  the painted sign "let's heal the
+  divide" and the graffiti at the wall's
+  base. MASTERS: master2 rejected (three
+  wide bay groups against the documented
+  four bays, the parapet squeezed to a
+  sliver above the cornice, three lit
+  windows), master3 rejected (glazed-
+  brick piers between the windows — the
+  pre-rehabilitation reading, against the
+  current photographs' dark window wall —
+  an invented brick pier dividing the
+  storefront from the door, a dentilled
+  cornice the record does not name),
+  master1 accepted with the ART-068 lit
+  correction (it lit three window bays —
+  fourth floor bays 1 and 3, third floor
+  bay 4 → the fourth floor's lit bay 3
+  cell replaced by the same floor's dark
+  bay 2 cell, frame, glass and piers,
+  143×205 px, 29,315 px pasted once,
+  leaving exactly two lit bays: fourth
+  floor bay 1, third floor bay 4) and
+  disclosed defects (the dark windows
+  read as four large panes against the
+  documented small-paned sash — the lit
+  windows show the finer grid; a third
+  panelled spandrel band above the
+  storefront where the photographs show a
+  plain dark band; the parapet band reads
+  full-width above the cornice). BUILD:
+  native pixels only, composite 524×2429
+  (PNG sha256 86fec83e…; 375,988 bytes),
+  installed to
+  client/assets/buildings/vancouver-gas-company-warehouse.png
+  by the chunked-append writer (64 KB
+  appends), readback hash verified
+  byte-identical; the content box by the
+  painted-fraction rule; columns shed
+  855 → 524 by UNIFORM STRIDE over four
+  bay-centred segments (quotas
+  154/109/109/152); rows grow 1616 → 2429
+  by block-proportional repeat over nine
+  measured blocks; every source column is
+  used at most once and every source row
+  at most twice (asserted); exactly two
+  lit cells asserted by the window-cell
+  grid before and after compositing. A
+  FIRST BUILD WAS REJECTED AT VIEW AND
+  REBUILT, DISCLOSED: shedding the
+  columns by lowest detail ate the window
+  wall's dark piers and mullions — they
+  score as plain wall — and merged the
+  four bays into one glass sheet; the
+  stride build replaced it (the ART-078
+  sign-span form). PROOF: suite 17/17;
+  ART-021..078 + WO34 superseded in place
+  and green (WO34 272/272, registry 66);
+  the full sweep ART-021..079 + WO34 +
+  boot test is green on the final tree.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the live
+  v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Keefer House (way 1364673705) —
+  ART-080, in flight, not booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 26): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

@@ -2636,6 +2636,40 @@ export const BUILDING_ART = new Map([
   // slice's eighty-seventh unbuilt entry.
   // Receipts/RFC004-ART-107.md.
   [136251327, 'byrnes-block'],
+  // Chinese Freemasons Building, 5 West Pender St:
+  // the 1906-07 Chee Kung Tong (later Chinese
+  // Freemasons) building at the NORTHWEST corner of
+  // Carrall x Pender (Canadian Register id 1511,
+  // DhRs-217 — construction 'probably for the Chee
+  // Kung Tong'; Samuel Buttrey Birds is named for
+  // the 1913 ALTERATIONS, not the original design).
+  // The facades were retained in 1975 around a
+  // modern glass and concrete core. The portrait
+  // draws the PENDER STREET (south) elevation flat,
+  // west end at the LEFT, terminated at the RIGHT
+  // by the chamfered corner bay dealt face-on:
+  // buff brick under a dark dentilled sheet-metal
+  // cornice, two recessed balcony floors with
+  // X-lattice balustrades and sage-green columns
+  // over dark glazed balcony backs — west section
+  // four bays on the top floor, two wide bays
+  // below; centre brick pier with one tall arched
+  // sash per balcony floor and the black barred
+  // lane gate at grade; east section two bays per
+  // floor; tall dark shopfronts the full width.
+  // SIGN AUDIT: NO lettering is portrayed — the
+  // Pender elevation carries no permanent facade
+  // lettering in any photograph; the PEKIN CHOP
+  // SUEY HOUSE ghost sign (Carrall face), the
+  // historic Pekin fascia/blade signs, the gate's
+  // painted '5 WEST PENDER' and the 'CHINESE FREE
+  // MASONS' balcony arc sign are recorded, not
+  // transcribed. Exactly one lit window ships: the
+  // east section's top-floor narrower bay, warm
+  // amber. 303.7 m from the anchor, the slice's
+  // eighty-eighth unbuilt entry.
+  // Receipts/RFC004-ART-108.md.
+  [292483660, 'chinese-freemasons-building'],
 ]);
 
 export function buildingArtKey(building) {

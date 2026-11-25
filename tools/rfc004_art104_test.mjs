@@ -258,7 +258,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 91 named polygons dressed after ART-104', dressedNamed.length === 91,
+check('audit: exactly 92 named polygons dressed after ART-104', dressedNamed.length === 92,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- BC Electric Railway Company Terminal: registry, geometry, asset, placement ---
@@ -269,8 +269,8 @@ check('way 224056914 is British Columbia Electric Railway Company Terminal',
   src && src.name === 'British Columbia Electric Railway Company Terminal', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to british-columbia-electric-railway-company-terminal',
   buildingArtKey({ id: ID }) === 'british-columbia-electric-railway-company-terminal');
-check('buildingArtKey stays null for the next unbuilt slice entry (Chinese Freemasons Building)',
-  buildingArtKey({ id: 292483660 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Rice World)',
+  buildingArtKey({ id: 297830098 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'british-columbia-electric-railway-company-terminal.png');
 check('asset british-columbia-electric-railway-company-terminal.png exists', existsSync(file));

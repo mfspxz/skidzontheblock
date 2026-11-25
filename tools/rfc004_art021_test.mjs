@@ -326,6 +326,10 @@
 // polygon (Byrnes Block, way 136251327); the audit invariant
 // moves 90 -> 91 and the null example moves to Chinese
 // Freemasons Building (way 292483660).
+// History: ART-108 (2026-11-25) dressed the ninety-second named
+// polygon (Chinese Freemasons Building, way 292483660); the audit
+// invariant moves 91 -> 92 and the null example moves to Rice
+// World (way 297830098).
 // History: RFC004-ART-067 (2026-11-24) registered a
 // fifty-first dressed named polygon (The View,
 // way 482919232); the audit count and the
@@ -549,7 +553,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 91 named polygons dressed after ART-080', dressedNamed.length === 91,
+check('audit: exactly 92 named polygons dressed after ART-080', dressedNamed.length === 92,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Harbour Light: registry, geometry, asset, placement ---
@@ -558,7 +562,7 @@ const src = byId.get(ID);
 check('geometry carries way 299339678', Boolean(src));
 check('way 299339678 is The Salvation Army - Harbour Light', src && src.name === 'The Salvation Army - Harbour Light', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to harbour-light', buildingArtKey({ id: ID }) === 'harbour-light');
-check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 292483660 }) === null);
+check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 297830098 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'harbour-light.png');
 check('asset harbour-light.png exists', existsSync(file));

@@ -53,6 +53,8 @@ const elStub = () => ({
   appendChild() {}, remove() {}, focus() {},
   querySelector: () => elStub(), querySelectorAll: () => [],
   getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
+  // every real Element carries these; start-screen's boot entry uses them
+  setAttribute() {}, getAttribute: () => null,
   setPointerCapture() {},
 });
 globalThis.document = {

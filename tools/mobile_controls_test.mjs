@@ -81,6 +81,8 @@ const elStub = () => ({
   appendChild() {}, remove() {}, focus() {},
   querySelector: () => elStub(), querySelectorAll: () => [],
   getBoundingClientRect: () => ({ left: 0, top: 0, width: 112, height: 112 }),
+  // every real Element carries these; start-screen's boot entry uses them
+  setAttribute() {}, getAttribute: () => null,
   setPointerCapture() {}, hasPointerCapture: () => false,
   clientWidth: 112, offsetWidth: 46,
 });

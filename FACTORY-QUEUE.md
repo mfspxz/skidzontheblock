@@ -17869,3 +17869,187 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 62 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  61 — ART-115 (Saint James Place), noted
+  in flight at pass 61 and landed as
+  21b08b8. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-116
+  (Chinese Nationalist League Building,
+  way 297618721) is IN FLIGHT at the time
+  of this pass and is NOT booked.
+  Boundaries stand as the receipt states
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-115 — SAINT JAMES PLACE
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-115.md, commit
+  21b08b8): the ninety-fifth advance
+  of the RFC-004 art slice, dressed 99
+  of 353 named polygons. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (9,570 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside 21b08b8, and the
+  committed receipt blob sha256
+  069cec99… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  1356080984 is ONE building — Saint
+  James Place, 340 East Cordova Street,
+  a non-profit seniors' apartment
+  building, occupancy year 1999,
+  operated by St. Luke's Home Society
+  (City of Vancouver Non-Market Housing
+  inventory index 368: 27 seniors'
+  units = 17 one-bedroom + 10
+  two-bedroom; the City sponsor search
+  agrees); live OSM: apartments, flats
+  27, operator BC Housing,
+  wheelchair=yes, NO building:levels
+  tag; BC Housing's Zone 6 listing
+  classes it NP with codes D,M,R,W.
+  CONFLICTS DISCLOSED, never harmonized:
+  the way's 'operator BC Housing' vs
+  the City's sponsor of record; and the
+  name variant — City 'St. James Place'
+  vs geometry/OSM 'Saint James Place'
+  (the registry keeps the geometry's
+  spelling). FOOTPRINT: 22.9 m Cordova
+  frontage, main block ~19 m deep + a
+  rear wing reaching 35.5 m under the
+  eastern two-thirds. HERITAGE
+  NEGATIVES stated plainly: NO CRHP
+  entry for 340 East Cordova, NO VHF
+  Site Finder entry (the location
+  pattern that resolves for 309 returns
+  404 for 340), NOT in the Heritage
+  By-law Schedule B. FENCED OFF:
+  St. Luke's Home, 309 East Cordova
+  (Schedule B-listed 1923 Sharp &
+  Thompson, now St Luke's Court — a
+  different building across the street
+  sharing the operator's name);
+  St. James' Anglican Church, 303 East
+  Cordova (its Commons photograph is
+  the image attached to this way's
+  Mapcarta page and the top image-search
+  hit for the way — the ART-113/114
+  trap in image-attachment form);
+  Cordova House, 368 East Cordova;
+  340 Cambie Street; St. James House
+  (UBC); the Tweedale Block; the James
+  McCready Residence, 129 East Cordova.
+  PHOTOGRAPHS — the disclosed negative
+  (the ART-077/112 pattern): NO
+  photograph of this building could be
+  inspected after an exhausted hunt —
+  Commons geosearch within 300 m
+  returned 50 files, none depicting it;
+  the two nearest candidates judged
+  SEQUENTIALLY (the ART-105 hazard rule)
+  depict the church's CHAPEL (incised
+  'CHAPEL' lettering, sha256 2170f24c…)
+  and the Tweedale Block on East
+  Hastings (0a78a8f1…); the BC Housing
+  details page (building 865, the way's
+  own website tag) could not be fetched
+  and has no Wayback snapshot; the City
+  Archives and the vancouver.ca project
+  page are Cloudflare-gated (403,
+  confirmed live); OpenStreetCam
+  returned no coverage. The portrait is
+  therefore dealt from DOCUMENTED FACTS
+  (1999 build, 22.9 m Cordova frontage,
+  27 seniors' units over the documented
+  footprint, wheelchair access) with
+  every dealt feature labelled
+  JUDGEMENT: FOUR storeys (no source
+  states a count), red-brown brick, a
+  six-across punched-window grid, a
+  central entrance. Site history
+  recorded: Japanese-Canadian residents
+  1930, 'Vacant' 1942 (the uprooting),
+  'Occupied' 1943, W.L. Brewer 1949.
+  ELEVATION DRAWN: the CORDOVA (north,
+  address) elevation, west end at the
+  portrait's LEFT. SIGN AUDIT: NO
+  lettering is portrayed — none is
+  proven, so none is invented. MASTERS
+  (two generations, sequential audit):
+  master-a ACCEPTED (1120×2240, sha256
+  ddbc564f…: four brick storeys, string
+  courses, exactly ONE lit window, no
+  lettering); master-b REJECTED
+  (1280×1920, d73a6950…: FIVE dealt
+  storeys, stucco finish, storefront
+  ground floor). BUILD (native pixels
+  only, zero resampling): content
+  984×1522 → asset 1468×2338 (exactly
+  2× the draw rect) by a COLUMN REPEAT
+  PLAN (+416 lowest-detail unprotected
+  columns) and a ROW REPEAT PLAN (+748
+  lowest-detail unprotected rows), lit
+  lines protected at exactly once in
+  both plans (the ART-046 rule), every
+  source line used at most twice (usage
+  ledger asserted), pasted centred on
+  the master's plum (72,22,64). LIT
+  WINDOW: exactly one ships; the tight
+  box isolates exactly 8,162 px
+  asserted EXACTLY pre/post plans (asset
+  x 1218..1288, y 875..1032), zero
+  strays — no amber-family fabric
+  competes (no lettering portrayed), so
+  no ART-111 scoping is needed. Asset
+  sha256 cb18774e…, installed by the
+  chunked-append writer with readback
+  verify; build DETERMINISTIC (a re-run
+  reproduced the asset byte-for-byte).
+  SIGNATURES VERIFIED FOR REAL by the
+  lane and re-verified by this pass:
+  op=verify OK on all four deliverables
+  (receipt, asset, suite, registry),
+  manifest entries by artifact sha256
+  exactly 1 each, every .sig 152 bytes,
+  all committed inside 21b08b8,
+  committed blobs byte-identical to the
+  signed files (asset blob re-verified
+  by this pass from HEAD at cb18774e…);
+  the lane's 103 paths status-clean
+  after its post-commit restore. PROOF:
+  suite 18/18; supersede run ONCE with
+  counted assertions (375 substitutions
+  + History ×10 in 021–030 + WO34
+  registry count 101→102 and
+  EXPECTED_NAMES gain) and grep-verified
+  (95 files carry the new count + null
+  check, null example superseded to
+  Chinese Nationalist League Building,
+  way 297618721; 0 stale, exactly 10
+  ART-115 History blocks); full sweep
+  ART-021..115 = 95/95 green, WO34
+  416/416 (registry 102), boot test OK.
+  Ledger entry 23549bed8be01d51.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Chinese Nationalist League
+  Building (way 297618721), ART-116, in
+  flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 62): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

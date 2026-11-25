@@ -16497,3 +16497,188 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 55 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  54 — ART-108 (Chinese Freemasons
+  Building), noted in flight at pass 54
+  and landed as 6e48437. The entry below
+  was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file. ART-109 (Rice World, way
+  297830098) is IN FLIGHT at the time
+  of this pass and is NOT booked.
+  Boundaries stand as the receipt
+  states them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-108 — CHINESE FREEMASONS
+  BUILDING BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-108.md, commit
+  6e48437): the eighty-eighth advance
+  of the RFC-004 art slice, dressed 92
+  of 353 named polygons. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (17,517 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside 6e48437, and the
+  committed receipt blob sha256
+  1efbb0c1… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  292483660 is 5 West Pender Street —
+  live OSM: building=commercial,
+  levels 3, brick, start_date 1906,
+  heritage link to Canadian Register
+  id 1511, read in full: DhRs-217;
+  built 1906–07 "probably for the Chee
+  Kung Tong"; Samuel Buttrey Birds is
+  credited with the 1913 ALTERATIONS
+  only — the original architect is
+  unnamed; facades retained 1975
+  around a modern glass and concrete
+  core. CORNER PROVEN from the shipped
+  OSM area centrelines: the NORTHWEST
+  corner of Carrall × Pender (Sam Kee
+  Building across Pender south,
+  Chinese Times Building across
+  Carrall east, both kept out; the
+  society-hall cluster fenced off by
+  coordinates, not names; the Wing
+  Sang Register text naming the
+  Freemasons as a TENANT there is
+  tenancy, not identity). CONFLICTS
+  DISCLOSED, NOT SETTLED: the
+  Register's "four-storey" vs OSM
+  levels=3 vs the photographed Pender
+  composition (tall ground floor + TWO
+  balcony floors — the portrait
+  follows the photographs); built
+  1906–07 (Register/OSM/Wikipedia) vs
+  "built 1901, purchased 1907" (VHF
+  Site Finder + the City's own gate
+  plaque). ELEVATION DRAWN: the Pender
+  Street (south, Register-address)
+  elevation flat, west end at the
+  portrait's LEFT, chamfered corner
+  bay dealt face-on at the RIGHT:
+  buff brick, dark dentilled
+  sheet-metal cornice, two recessed
+  balcony floors with X-lattice
+  balustrades and sage columns over
+  the modern core's dark divided-light
+  glazing (west section 4 bays top /
+  2 wide below, centre brick pier one
+  tall arched sash per floor, east
+  section 2 bays per floor), tall dark
+  shopfronts, the black barred LANE
+  GATE in the centre pier, chamfer one
+  sash per balcony floor + corner
+  entry. SIGN AUDIT: NO lettering
+  portrayed (no permanent facade
+  lettering exists on the Pender
+  elevation in any photograph).
+  Recorded, not transcribed: the
+  PEKIN CHOP SUEY HOUSE ghost sign
+  (Carrall face — same building,
+  undrawn elevation), the historic
+  Pekin fascia + chamfer Chinese panel
+  + round blade sign, the gate's
+  painted '5 WEST PENDER' + red seal
+  and '5 West Pender Street' pier text
+  (ART-083 class), the interpretive
+  plaque, the 'CHINESE FREE MASONS'
+  balcony arc sign, the '1 West Pender
+  Street' chamfer-door address, tenant
+  glass lettering. MASTERS: nine
+  generated, audited SEQUENTIALLY with
+  PIL crops (the ART-105 hazard rule);
+  A ACCEPTED after the two disclosed
+  remedies (the only master with the
+  documented composition; exactly one
+  lit window, strict band 4,805 px,
+  ALL inside the east section's
+  top-floor narrower bay); B rejected
+  (oriel bays for recessed balconies,
+  purple gate, lit window on the
+  chamfer, content 2259 wide), C
+  rejected (THREE balcony floors), D
+  rejected (5/4 + 3 bays, two-tone pink
+  brick, purple gate, content 2316
+  wide), E/F rejected (FOUR balcony
+  floors), G rejected (content 2409
+  wide), H rejected (content 2085
+  wide, no lit window in band), I
+  rejected (edit of C, still three
+  balcony floors), J rejected
+  (recomposition of A, three balcony
+  floors + two lit windows). BUILD
+  REMEDIES, both disclosed family
+  precedents, every shipped pixel a
+  native master-A pixel, zero
+  resampling: (1) TWO VERTICAL BAND
+  DELETIONS (the column-axis analogue
+  of the ART-095/096/104 band
+  deletion) — master columns
+  [1695,2066) (the east section's dealt
+  bays 2+3, cuts at measured
+  sage-column boundaries) and
+  [2367,2437) (the chamfer's second
+  dealt window) bring the dealt counts
+  to the documented 2 bays / 1 chamfer
+  window; seams disclosed
+  (cornice/brick step; grade seam 1
+  dark-on-dark, seam 2 on plain wall
+  right of the untouched corner door).
+  (2) BACKGROUND EXTENSION (the
+  ART-097 remedy) — content rows
+  extended into master A's own plum
+  rows [16,882) so the content
+  (1807×866) meets the ≤2× bound;
+  growth 1.004× / 1.990×. Remaining
+  master-A defects disclosed on the
+  receipt (stray slit-window pier in
+  the lower west section; paler cream
+  brick; regular-grid balcony backs;
+  east bays at unequal widths). BUILD:
+  asset 1815×1723, sha256 00a17c16…,
+  installed by the chunked-append
+  writer with readback verify; lit
+  mask exact-equality pre/post (9,473
+  px as shipped). SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), manifest entries
+  by artifact sha256 exactly 1 each,
+  every .sig 152 bytes, all committed
+  inside 6e48437, committed blobs
+  byte-identical to the signed files;
+  the lane's 96 paths status-clean
+  after its post-commit restore.
+  PROOF: suite 20/20 (audit
+  recomputed: 353 named, exactly 92
+  dressed; null example superseded to
+  Rice World, way 297830098); full
+  sweep ART-021..108 = 88/88 green,
+  WO34 388/388 (registry 95), boot
+  test OK. Ledger entry
+  2c46a6040189c526. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Rice World (way 297830098),
+  ART-109, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 55): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

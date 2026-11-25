@@ -14360,3 +14360,204 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 42): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 43 SCOPE NOTE
+  2026-11-25: this pass records the two
+  completions landed since closure pass
+  42 — the ART-095 SIGNATURE REPAIR
+  (0d49d2a), which discharges the repair
+  owed flagged at pass 42, and ART-096
+  (Bodega Studios), noted in flight at
+  pass 42 and landed as a18868f. Both
+  entries below were verified the
+  established way: receipt on disk, wsign
+  verify, the receipt's presence inside
+  its named commit, and the committed
+  receipt blob's sha256 matching the
+  signed file. For the repair this pass
+  additionally re-ran wsign verify
+  independently on all three re-signed
+  files and confirmed their manifest
+  entries by filename and by artifact
+  sha256; the one signature that does not
+  verify against the CURRENT file — the
+  art095 suite's — is disclosed in full
+  in the repair entry below, not smoothed
+  over: the repair signed the suite's
+  1bc0d15 bytes, and ART-096's in-place
+  supersede then rewrote the suite, as
+  every advance rewrites every prior
+  suite. ART-095's pass 42 entry is NOT
+  rewritten; this pass amends its
+  recorded state by reference in the
+  repair entry. ART-097 (St. James', way
+  297829054) is IN FLIGHT at the time of
+  this pass and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-095 — SIGNATURE REPAIR
+  2026-11-25 (receipts/
+  RFC004-ART-095-SIG-REPAIR.md, commit
+  0d49d2a): the repair owed flagged at
+  closure pass 42 is PERFORMED AND
+  VERIFIED, and ART-095's booking —
+  recorded at pass 42 as LANDED with its
+  signature leg FAILED — is amended by
+  reference here: THE SIGNATURE LEG IS
+  REPAIRED, and ART-095 now stands as a
+  fully verified booking at its pass 42
+  boundary (TEST-VERIFIED at the data
+  level; the portrait rides the next
+  deploy). The repair note itself passes
+  all four legs: on disk, wsign verify
+  OK, present inside 0d49d2a (committed
+  there with its .sig and the three
+  re-signed .sig files — 5 paths in the
+  commit), and its committed blob sha256
+  (8b7f959e…) matches the signed file.
+  BYTE-IDENTITY, re-proven independently
+  by this pass: the signed bytes of all
+  three re-signed files equal their
+  committed blobs at 1bc0d15 — the
+  receipt sha256 9d8ed48f…, the asset
+  (client/assets/buildings/
+  merchants-bank.png) eecefb6b…, the
+  suite (tools/rfc004_art095_test.mjs)
+  9b47f139… — matching the repair note's
+  table exactly; the repair modified no
+  file's content. MANIFEST: entries
+  present for all three files by
+  filename AND by artifact sha256 (one
+  each), each recording the repair and
+  that the signed bytes are the committed
+  bytes of 1bc0d15. WSIGN VERIFY, re-run
+  independently by this pass: the receipt
+  verifies OK against its current file;
+  the asset verifies OK against its
+  current file; the suite's signature
+  verifies OK against the bytes it signed
+  (proven on a scratch copy of the
+  1bc0d15 blob) — and does NOT verify
+  against the suite's current bytes
+  (sha256 b9c2d609…), because ART-096's
+  landing (a18868f) superseded the suite
+  in place after the repair: the diff is
+  exactly the family's standing supersede
+  (the dressed-count check 79 → 80 and
+  the null example moved from Bodega
+  Studios to St. James', way 297829054),
+  and the current bytes are
+  byte-identical to the a18868f blob.
+  That is the chain's normal mechanism —
+  every advance rewrites every prior
+  suite, so no prior suite's detached
+  signature survives the next advance —
+  disclosed here so the record is exact:
+  the repair closed the pass 42 failure,
+  and the suite signature's currency is
+  bounded by the supersede, as it is for
+  every dressed building's suite. With
+  the registry signature from the
+  original lane (verified at pass 42),
+  all four ART-095 deliverables carry
+  valid, manifest-backed signatures over
+  the bytes the repair signed.
+- RFC004 ART-096 — BODEGA STUDIOS BESPOKE
+  ART 2026-11-25 (receipts/
+  RFC004-ART-096.md, commit a18868f): the
+  seventy-sixth advance of the RFC-004
+  art slice, dressed 80 of 353 named
+  polygons. BOOKING VERIFIED on all four
+  legs by this pass: receipt on disk,
+  wsign verify OK, present inside
+  a18868f, committed blob sha256
+  40adad4c… matching the signed file.
+  IDENTITY PROVEN BEFORE ANY MASTER WAS
+  TRUSTED: way 136251330 is the Bodega
+  Hotel, 229 Carrall Street (OSM alt_name
+  'Bodega Hotel and Saloon', roof:colour
+  #cfcdce), on the west side of Carrall
+  with its north side on Trounce (Blood)
+  Alley + Canadian Register id 2514 read
+  in full: Bodega Hotel (other names
+  Fraser Hotel, Bodega Hotel and Saloon),
+  formally recognized 2003/01/14,
+  construction 1900, architect John
+  Wesley Mallory, owner John Badcock
+  Lovell, DhRs-108; a three-storey
+  Romanesque Revival masonry hotel
+  replacing the wood-frame Bodega Hotel
+  built on the site in 1886 after the
+  Great Fire; character-defining: a
+  four-bay front facade with central
+  entry, fenestration in sets of three
+  windows a bay (rectangular second
+  floor, round-arched third floor with
+  running dentil detailing, returning
+  onto the alley facade), the brick front
+  facade now parged, round cast-iron
+  ground-floor columns. The Vancouver
+  Heritage Register lists the same range,
+  225-233 Carrall Street, class M, HA.
+  TRAPS DISCLOSED: 'Bodega Studios' is
+  the current strata name (LMS738,
+  converted 1992 to 12 live-work units) —
+  not a film studio; realty's 'built
+  1889' contradicts the Register's 1900
+  and is not carried; Register 225 and
+  OSM 229 are the two ends of one listed
+  range. PHOTOGRAPHS: Commons Bodega
+  Hotel 02.JPG and 01.JPG — the
+  building's own photographs, agreeing in
+  every testable particular; the
+  photographer's editorial caption on 01
+  was noted and set aside — the Register
+  itself records the parging. SIGN AUDIT:
+  the fascia sign BODEGA STUDIOS 229 over
+  the central entry IS portrayed —
+  permanent fascia lettering of the
+  building's current name, legible
+  letter-by-letter in 02.JPG and
+  glyph-verified in the master; disclosed
+  as the strata-era (post-1992) sign, not
+  1900 fabric, the ART-083 pattern.
+  Door-glass numbers and tenant text
+  recorded, not transcribed; the interior
+  'Bodega Hotel' mosaic floor inset is
+  interior fabric, not portrayed.
+  MASTERS: master C ACCEPTED with a
+  DISCLOSED BAND DELETION (its extra
+  lower rectangular floor removed to
+  reach the documented three storeys)
+  and further disclosed defects; masters
+  A and B REJECTED. THE DISCLOSED
+  SUPERSEDE INCIDENT, carried from the
+  receipt: the null-label move first
+  inserted an unescaped apostrophe (St.
+  James') into the single-quoted check
+  strings of 74 suites, breaking their
+  syntax; repaired by escaping it in
+  exactly those 74 files with counted
+  assertions, after which the full sweep
+  re-ran green — ART-021..096 all green,
+  WO34 340/340, boot OK. PROOF (as
+  recorded on the receipt): suite 20/20;
+  supersede run once with counted
+  assertions (75 suites 79 → 80, null
+  example moved to St. James', History
+  blocks in 021-030, WO34 registry 82 →
+  83 footprints); asset 1141×1771, PNG
+  sha256 30b67461…, installed by the
+  chunked-append writer, readback
+  verified. Boundary: TEST-VERIFIED at
+  the data level (the receipt's own
+  proof, headless suites — the family
+  standard). The portrait is NOT in the
+  live v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: St. James' (way 297829054),
+  ART-097, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 43): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

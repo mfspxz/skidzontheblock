@@ -1208,6 +1208,28 @@ export const BUILDING_ART = new Map([
   // fifty-fifth unbuilt entry.
   // Receipts/RFC004-ART-075.md.
   [363651940, 'hotel-europe'],
+  // Filion Block (way 136571593), 204 Carrall
+  // Street: the three-storey white glazed
+  // brick Edwardian hotel block in its 1909
+  // form (Parr and Fee's two-storey addition
+  // over Arthur G. Ferguson's 1889 one-storey
+  // original; Canadian Register id 2511),
+  // drawn on its Carrall Street (address)
+  // elevation in map orientation (the north
+  // end at the portrait's right): two upper
+  // floors of four wide centre-pivot windows
+  // each, double transoms above, sandstone
+  // lintels and sills, under the articulated
+  // sheet-metal cornice, over a ground floor
+  // of two wide storefronts and the entrance
+  // pair beneath a plain dark fascia. No
+  // permanent facade lettering stands on the
+  // building -- every photographed sign is
+  // tenant dressing and was not transcribed.
+  // 240.0 m from the anchor and the slice's
+  // fifty-sixth unbuilt entry.
+  // Receipts/RFC004-ART-076.md.
+  [136571593, 'filion-block'],
 ]);
 
 export function buildingArtKey(building) {

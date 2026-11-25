@@ -1230,6 +1230,40 @@ export const BUILDING_ART = new Map([
   // fifty-sixth unbuilt entry.
   // Receipts/RFC004-ART-076.md.
   [136571593, 'filion-block'],
+  // Chinatown Manor III (way 295880559), 102
+  // Main Street: the 1989 four-storey
+  // non-market seniors' manor of the
+  // Vancouver Chinatown Housing Society --
+  // the City's non-market housing index 223,
+  // "Chinatown Lions Manor III", 54 units
+  // (48 one-bed, 6 studio), occupied April
+  // 7, 1989; OSM shortens the name, dropping
+  // "Lions". Drawn on its Main Street
+  // (address, front) elevation in map
+  // orientation (the north end at the
+  // portrait's right): three upper floors of
+  // eight windows in warm red-brown brick
+  // over a plain panelled ground floor with
+  // brick piers and the dark metal entrance
+  // door, under a plain grey coping. The
+  // materials follow the City inspector's
+  // 2024 compliance order for this building
+  // (front: metal door, wood panels; north
+  // elevation: brick; south: concrete block;
+  // rear: concrete). No photograph of the
+  // building was found after an exhaustive
+  // hunt and no heritage register entry
+  // exists, so the fenestration rhythm and
+  // the front's brick are disclosed
+  // judgement on the documented facts (OSM:
+  // building:levels 4, L-plan; City: 54
+  // seniors' units, 1989), never fact. No
+  // permanent facade lettering is documented
+  // in any source, and none is portrayed.
+  // 245.0 m from the anchor and the slice's
+  // fifty-seventh unbuilt entry.
+  // Receipts/RFC004-ART-077.md.
+  [295880559, 'chinatown-manor-iii'],
 ]);
 
 export function buildingArtKey(building) {

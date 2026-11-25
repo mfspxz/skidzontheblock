@@ -7565,3 +7565,1092 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 7): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 8 SCOPE NOTE
+  2026-11-24: this pass records the
+  completions landed since closure pass 7 —
+  ART-052 through ART-061 (the art slice
+  continuing outward), the six phone-
+  playtest lanes (NPC density, HUD
+  readability, popups, mobile controls,
+  journal, camera/roads), the soundtrack
+  removal, and the stub-family closure
+  with its final three inserts. Every
+  entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt blob's
+  sha256 matching the signed file, before
+  writing — the pass 7 standard. ART-059
+  is booked against its errata commit
+  46de71c (the original commit 5b0c560
+  carries the pre-errata receipt) and the
+  HUD lane against its repair commit
+  78e7bb1 (94675e3 carries the pre-errata
+  receipt), the same supersession shape.
+  Playtest wave 2 and the playtest tooling
+  repair with the wave-2 runs landing were
+  already booked by closure pass 6 —
+  verified again at this pass, not
+  re-booked. A deploy lane is running
+  concurrently (dist/, receipts/DEPLOY-*.md);
+  its work is not booked here. ART-062
+  (Walton Residence, way 297417374) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as each
+  receipt states them: TEST-VERIFIED
+  in-tree is not deployed, and no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC-004 ART 052 — ALEXANDER RESIDENCE
+  DONE 2026-11-24 (receipts/RFC004-ART
+  -052.md): thirty-second advance.
+  Alexander Residence, OSM way 136251344,
+  58 Alexander St — four-storey hotel
+  built 1911-12 to William F. Gardiner's
+  designs (Canadian Register id 2811);
+  30 SRO rooms, City-acquired 1976, The
+  Dugout drop-in on the ground floor
+  since about 1979-80. BUILT:
+  client/assets/buildings/alexander
+  -residence.png — 484×1779, sha256
+  477fd830…, EXACTLY 2× its draw rect +
+  registry entry [136251344, 'alexander
+  -residence']. SIGN AUDIT IS A NEGATIVE:
+  no permanent name sign in the Register's
+  elements or the photographic record, so
+  none was portrayed; The Dugout's signage
+  is tenant dressing, not transcribed; the
+  east wall's painted-ad remains stand on
+  another elevation and were neither
+  transcribed nor invented. The Anchor
+  operational join handled as an operations
+  fact, not an identity (different way,
+  entry, address). THREE masters: master 1
+  REJECTED (centred door against the
+  documented asymmetrical recessed entry);
+  master 2 REJECTED (invented stone
+  lintels — the western neighbour's read;
+  the Register documents stone sills only);
+  master 3 ACCEPTED. The narrow rect
+  forced a 42% column shed — shipped build
+  is a WEIGHTED BLOCK-PROPORTIONAL DROP
+  (window blocks 0.55, piers 1.25, door
+  block protected) after a global drop and
+  a flat block drop were built and rejected
+  on inspection. Every source counts four
+  storeys; no discrepancy. Proof:
+  rfc004_art052_test 19/19 (dressed count
+  36), ART-021..051 superseded in place,
+  WO34 165/165, BOOT OK. REPAIR RECORDED:
+  the new null example's apostrophe
+  (Coroner's Court) broke single-quoted
+  check strings in thirty suites; escaped
+  in place, all re-run green. Commit
+  32315e1. TEST-VERIFIED in-tree. NOT
+  deployed.
+- RFC-004 ART 053 — CORONER'S COURT DONE
+  2026-11-24 (receipts/RFC004-ART-053.md):
+  thirty-third advance. Coroner's Court,
+  OSM way 297829049, 240 E Cordova —
+  built 1932, A.J. Bird, Georgian Revival,
+  Class A heritage; morgue and City
+  Analyst's Laboratory; Vancouver Police
+  Museum since 1986. BUILT:
+  client/assets/buildings/coroners-court
+  .png — 1189×2366, sha256 d9ae266a…,
+  EXACTLY 2× its draw rect + registry
+  entry [297829049, 'coroners-court'].
+  Three levels as the way counts them
+  (rusticated stone basement + two brick
+  floors). The facade's one piece of
+  permanent lettering — the carved stone
+  tablet CORONER'S COURT — verified letter
+  by letter in the master and again in the
+  composite, apostrophe included; 153 ink
+  columns + 111 rows protected at repeat
+  exactly 1, the entrance door block
+  adding 22 further protected columns.
+  Master 1 ACCEPTED; masters 2 and 3
+  REJECTED on massing (four levels against
+  the documented three). Proof:
+  rfc004_art053_test 19/19 (dressed count
+  37), ART-021..052 superseded in place,
+  WO34 169/169, BOOT OK. Commit bba0da5.
+  TEST-VERIFIED in-tree. NOT deployed.
+- RFC-004 ART 054 — THE GLOBE DONE
+  2026-11-24 (receipts/RFC004-ART-054.md):
+  thirty-fourth advance. The Globe, OSM
+  way 1307085042, 34 Powell St — six-
+  storey brick Edwardian warehouse built
+  around 1913 (Canadian Register id 7876;
+  Henry Disston and Sons' branch works;
+  1993-95 rehab to theatre/café + homes).
+  BUILT: client/assets/buildings/the
+  -globe.png — 503×2511, sha256 1323270d…,
+  EXACTLY 2× its draw rect + registry
+  entry [1307085042, 'the-globe']. SIGN
+  AUDIT IS A NEGATIVE: no permanent name
+  sign in the Register's elements, so none
+  was portrayed. DISCLOSED GAP (the shape
+  ART-055 repeats): the Site Finder
+  photograph returned 403 to every fetch
+  (one retry timed out awaiting approval
+  and was not retried) — no dress claim
+  rests on the photograph; the dress rests
+  on the Register's character-defining
+  elements. Master 1 ACCEPTED; masters 2
+  and 4 REJECTED on window form (casement
+  crosses / eight-pane grids against the
+  documented double-hung sashes), master 3
+  on massing (seven storeys). First build
+  REJECTED on inspection (the ART-052
+  weighted shed closed the left and centre
+  bays while the right drifted); the
+  shipped build's band edges are MEASURED
+  ON THE MASTER, the cornice flanks shed
+  to 6-px wedges, the door block protected
+  (180 columns). Proof: rfc004_art054_test
+  18/18 (dressed count 38), ART-021..053
+  superseded in place, WO34 173/173, BOOT
+  OK. Commit a8e8d0d. TEST-VERIFIED
+  in-tree. NOT deployed.
+- RFC-004 ART 055 — BANK OF COMMERCE DONE
+  2026-11-24 (receipts/RFC004-ART-055.md):
+  thirty-fifth advance. Bank of Commerce,
+  OSM way 136962434, 501 Main St — the
+  1914-15 temple bank (Canadian Register
+  id 2752), monumental Edwardian Baroque,
+  Horsburgh with Gardiner supervising;
+  the branch still trades (CIBC Main and
+  Pender). Collisions excluded incl. the
+  Birks Building head office. BUILT:
+  client/assets/buildings/bank-of
+  -commerce.png — 2152×1213, sha256
+  6e03c61b…, EXACTLY 2× its draw rect +
+  registry entry [136962434, 'bank-of
+  -commerce']. The portrait draws the
+  PENDER elevation (the long face, the
+  ART-039 shape); the Main façade's
+  pediment and corner columns are not
+  portrayed. Frieze THE CANADIAN BANK OF
+  COMMERCE — all 27 letters verified in
+  the master and again in the composite;
+  1,111 columns protected at repeat
+  exactly 1 (frieze ink 927, the clock
+  span, the entrance door block), the
+  clock protected likewise under its
+  curved hood. Master 1 REJECTED (the
+  Main façade's full-height columns, a
+  basement-plus-attic read), master 2
+  REJECTED (a malformed first M of
+  COMMERCE; four levels), master 3
+  ACCEPTED. DISCLOSED: the frieze band's
+  placement above the banking floor is
+  the master's read (the Register fixes
+  the inscription to both elevations, not
+  the band's height); photographic-record
+  gap (the ART-054 shape). Proof:
+  rfc004_art055_test 18/18 (dressed count
+  39), ART-021..054 superseded in place,
+  WO34 177/177, BOOT OK. Commit f180d2b.
+  TEST-VERIFIED in-tree. NOT deployed.
+- RFC-004 ART 056 — ALEXANDER HOUSE DONE
+  2026-11-24 (receipts/RFC004-ART-056.md):
+  thirty-sixth advance. Alexander House,
+  OSM way 136259216 — the brief's caution
+  settled on the way's own tags: it IS
+  176 Alexander (81 flats, 8 levels,
+  operator Affordable Housing Societies,
+  the operator's own page the website
+  tag) — the building ART-052 correctly
+  excluded there; the Alexander Residence
+  at 58 Alexander is a different building.
+  NO heritage register entry exists for
+  176 Alexander (id 2811 belongs to 58
+  Alexander), so the dress rests on the
+  operator's own photograph + the OSM
+  tags (the ART-054/055 gap shape, with a
+  photograph in hand). BUILT:
+  client/assets/buildings/alexander-house
+  .png — 2472×2271, sha256 9cf07f81…,
+  EXACTLY 2× its draw rect + registry
+  entry [136259216, 'alexander-house'].
+  SIGN AUDIT IS A NEGATIVE: no permanent
+  sign in the photograph, so none was
+  portrayed. SEVEN masters and generation
+  never converged on the documented six
+  tower floors (five, seven, nine
+  storeys across the set); master 6
+  ACCEPTED and the massing restored by
+  FLOOR-UNIT DUPLICATION — the mirror of
+  ART-036/051 band deletion: one whole
+  floor unit duplicated, the unit
+  asserted to carry zero strict-lit
+  pixels, the duplication disclosed on
+  the receipt, not hidden. Two-storey
+  podium + six tower floors read exactly.
+  Proof: rfc004_art056_test 19/19
+  (dressed count 40), ART-021..055
+  superseded in place, WO34 181/181, BOOT
+  OK. Commit 2c9d7be. TEST-VERIFIED
+  in-tree. NOT deployed.
+- RFC-004 ART 057 — F. MORGAN BUILDING
+  DONE 2026-11-24 (receipts/RFC004-ART
+  -057.md): thirty-seventh advance.
+  F. Morgan Building, OSM way 295882769,
+  242 E Hastings — built 1910 to W.C.
+  Stevens' design (Canadian Register id
+  8508), three storeys, glazed white
+  brick, bull-nosed edges, dentil
+  cornices, pivoted windows; Frank W.
+  Morgan's Empress Pool Hall. The
+  Register's "Jubilee Rooms" alias
+  overlap with ART-028 (way 295880553,
+  235 Main) disclosed as a names-in-
+  history overlap only. BUILT:
+  client/assets/buildings/f-morgan
+  -building.png — 562×2503, sha256
+  f07c2cdd…, EXACTLY 2× its draw rect +
+  registry entry [295882769, 'f-morgan
+  -building']. The raised F MORGAN
+  BUILDING lettering under the upper
+  cornice is portrayed letter-exact (15
+  glyphs verified on the master and again
+  on the composite, F and final G whole);
+  letter ink measured 372 columns,
+  protected at repeat exactly 1 with a ±2
+  margin. SEVEN masters: master 1 letter-
+  perfect but REJECTED on buildability
+  (ink 767 columns against the 562
+  budget); master 6 REJECTED on a figure
+  in its doorway despite the closest-to-
+  Register letter placement; master 7
+  ACCEPTED. Build 1 was rejected on
+  inspection (the free drop ate the name
+  panel's margins) and rebuilt with a
+  SEGMENT-UNIFORM SHED in band A (the
+  ART-054 shape). DISCLOSED: the letter
+  band spans nearly the full width
+  (pilasters vanish inside band A only);
+  the name band sits on a pale panel
+  against the Register's on-brick
+  placement; a middle dentil band is the
+  master's read; photographic gap (the
+  ART-054/055 shape — no facade photo in
+  hand). Proof: rfc004_art057_test 18/18
+  (dressed count 41), ART-021..056
+  superseded in place, WO34 184/184, BOOT
+  OK. Commit e1056e0. TEST-VERIFIED
+  in-tree. NOT deployed.
+- RFC-004 ART 058 — WING SANG BUILDING
+  DONE 2026-11-24 (receipts/RFC004-ART
+  -058.md): thirty-eighth advance. Wing
+  Sang Building, OSM way 299568579, 51 E
+  Pender — Canadian Register id 7835:
+  the three-storey brick front building
+  (1889 portion, reportedly Chinatown's
+  oldest extant building; 1901 addition
+  by T.E. Julian; stores below, homes
+  above) for Yip Sang's Wing Sang
+  Company, with a six-storey 1912 rear
+  warehouse inside the same way — the
+  portrait draws the Pender elevation
+  only. BUILT: client/assets/buildings/
+  wing-sang-building.png — 1554×2540,
+  sha256 e283233d…, EXACTLY 2× its draw
+  rect + registry entry [299568579,
+  'wing-sang-building']. The painted
+  WING SANG with 1889 beneath it is
+  portrayed letter-exact (8 + 4 glyphs
+  verified on the master and again on
+  the composite; ink held at exactly 1
+  copy in both maps); the historic
+  "WING SANG & CO." form is NOT
+  verifiable on the current facade and
+  was not portrayed; the museum's banner
+  is tenant dressing. Master 1 REJECTED
+  on massing (four storeys), master 2
+  ACCEPTED. Build 1 rejected on
+  inspection (letter-segment weighting
+  leaked into the third-floor band and
+  deficit redistribution compressed the
+  windows unevenly, 85–132 px) and
+  rebuilt — the shipped build's six dark
+  third-floor windows measure a uniform
+  108–109 px of glass each. DISCLOSED:
+  bay cap-hoods are the master's read
+  (the real bays are flat-topped);
+  lettering dark-on-cream panel against
+  the photograph's pale-on-brick. Proof:
+  rfc004_art058_test 18/18 (dressed count
+  42), ART-021..057 superseded in place,
+  WO34 188/188, BOOT OK. Commit f29e6d6.
+  TEST-VERIFIED in-tree. NOT deployed.
+- RFC-004 ART 059 — CARRALL STATION DONE
+  2026-11-24 (receipts/RFC004-ART-059.md):
+  thirty-ninth advance. Carrall Station,
+  OSM way 871801428, 1 E Cordova — the
+  brief's CPR-station billing is
+  CONTRADICTED by the way's own evidence
+  and the portrait follows the way: a
+  1997 Kasian Kennedy condo (strata
+  LMS2854), five levels reading at
+  eight-storey height (floors 3–5 are
+  two-storey lofts), 81 units on the
+  Gilmore and Clark Block site, its
+  façade meant to match Gastown's
+  heritage buildings. DISCLOSED
+  UNRECONCILED: listing sources say 82
+  units against the way's and Site
+  Finder's 81. BUILT: client/assets/
+  buildings/carrall-station.png —
+  3342×1938, sha256 3e1c84af…, EXACTLY
+  2× its draw rect + registry entry
+  [871801428, 'carrall-station']. SIGN
+  AUDIT IS A NEGATIVE: no permanent
+  building-name lettering anywhere on
+  the photographed facade, so none was
+  portrayed; tenant signage not
+  transcribed. The portrait draws the
+  photographed East Cordova elevation —
+  pale finned glass curtain wall, rounded
+  glass corner bay at full height, thin
+  curved cornice cap — against the
+  sources' "brick" description, the
+  disagreement disclosed rather than
+  split (the brick reads on the
+  Carrall-side piers). SIX masters:
+  masters 2, 3 and 6 REJECTED on massing
+  (six levels), master 1 on the corner
+  drawn as a separate shorter turret,
+  master 4 on buildability (panorama-flat
+  content inside the two-copy row cap);
+  master 5 ACCEPTED. DISCLOSED DEFECT,
+  not repainted: FOUR LIT PANES in two
+  paired bay windows (measured cx
+  1335–1467 and 1569–1704) against the
+  series' two-single-window habit; the
+  entrance dome is the master's read of
+  the documented circular entranceway.
+  Proof: rfc004_art059_test 19/19
+  (dressed count 43), ART-021..058
+  superseded in place, WO34 192/192, BOOT
+  OK. Commits 5b0c560 + ERRATA 46de71c:
+  the receipt's first printing carried
+  pre-run proof tallies; the errata
+  commit corrects them to the run's
+  actual numbers (19/19, 192/192) and
+  the receipt was re-signed; this pass
+  verified the errata commit's blob.
+  TEST-VERIFIED in-tree. NOT deployed.
+- RFC-004 ART 060 — CHINESE BENEVOLENT
+  ASSOCIATION BUILDING DONE 2026-11-24
+  (receipts/RFC004-ART-060.md): fortieth
+  advance. Chinese Benevolent
+  Association Building, OSM way
+  298845667, 108 E Pender — Canadian
+  Register id 7800; the brief's 1902–03
+  date is CONTRADICTED by every source:
+  construction began 1908 under Yip
+  Sang, completed 1909; the first full
+  expression of the mature Chinatown
+  style. Four storeys (Register, way and
+  photograph agree). DISCLOSED: the
+  Register's address is 104, the way's
+  and the door's 108 — the portrait
+  carries 108, as photographed. BUILT:
+  client/assets/buildings/chinese
+  -benevolent-association.png —
+  584×2470, sha256 a3e7f03c…, EXACTLY 2×
+  its draw rect + registry entry
+  [298845667, 'chinese-benevolent
+  -association']. TWO permanent lettered
+  elements, both documented character-
+  defining elements AND legible in the
+  2024 photograph, both portrayed
+  letter-exact: the parapet plaque
+  CHINESE.B.A. / BUILDING. / 1909. and
+  the signboard's four gold characters
+  in the board's own traditional
+  right-to-left arrangement (displayed
+  館會華中, reading 中華會館) — 362
+  columns protected absolutely (plaque
+  ink, the 205 gold columns, the door
+  block), 129 letter rows held at
+  exactly 1 copy. NOT transcribed: the
+  board's small end inscriptions
+  (illegible), the weathered carved pier
+  inscription (only 洲大莊號 partially
+  readable — the pier is portrayed plain
+  rather than guess), tenant signage,
+  the red lanterns (changeable dressing;
+  the Register's permanent pendant
+  globes portrayed instead). DISCLOSED:
+  the Register places the characters
+  above the fourth-floor balcony, the
+  photograph above the third-floor
+  balcony — the portrait follows the
+  photograph. Master 1 REJECTED on
+  lettering (the board drawn in modern
+  left-to-right order — the name board
+  is load-bearing), master 2 ACCEPTED.
+  Proof: rfc004_art060_test 20/20
+  (dressed count 44), ART-021..059
+  superseded in place, WO34 196/196,
+  BOOT OK. Commit 0fb2cf4. TEST-VERIFIED
+  in-tree. NOT deployed.
+- RFC-004 ART 061 — EUROPE HOTEL ANNEX
+  DONE 2026-11-24 (receipts/RFC004-ART
+  -061.md): forty-first advance. Europe
+  Hotel Annex, OSM way 136251328, 43
+  Powell — Canadian Register id 7961.
+  The brief's warning confirmed in
+  reverse: the way is NOT the flatiron
+  (id 7960, a different way) — the annex
+  is the OLDER building, a four-storey
+  brick hotel built in two phases by
+  Angelo B. Calori (first phase 1886,
+  among the earliest brick buildings
+  completed after the Great Fire;
+  extended west in 1890 with an exact
+  replica), retained as the annex when
+  the flatiron rose in 1908-09; both
+  converted to affordable housing 1983.
+  BUILT: client/assets/buildings/europe
+  -hotel-annex.png — 1024×1349, sha256
+  f18e0d80…, EXACTLY 2× its draw rect +
+  registry entry [136251328, 'europe
+  -hotel-annex']. SIGN AUDIT IS A
+  NEGATIVE: no permanent name lettering
+  on either photographed facade, so none
+  was portrayed; tenant signage and the
+  photographed shop numbers 49/51 not
+  transcribed; the flatiron's carved
+  ANGELO CALORI stone and HOTEL EUROPE
+  glass lettering DELIBERATELY EXCLUDED
+  as another building's signs. Dress
+  fixed by the Register's elements:
+  arcaded parapet, corbelled cornice,
+  Venetian-style frieze, sawtooth-dentil
+  string courses, double-hung sashes,
+  symmetry of elevations. Master 1
+  REJECTED (the parapet drawn as seven
+  freestanding open arches — a loggia
+  silhouette the building does not
+  have), master 2 ACCEPTED. Proof:
+  rfc004_art061_test 18/18 (dressed
+  count 45), ART-021..060 superseded in
+  place, WO34 200/200, BOOT OK. Commit
+  a1fcd74. TEST-VERIFIED in-tree. NOT
+  deployed. NEXT IN SLICE ORDER: Walton
+  Residence (way 297417374) — ART-062,
+  IN FLIGHT at this pass, not booked.
+- PLAYTEST NPC DENSITY + MISSING
+  ENTITIES DONE 2026-11-24 (receipts/
+  PLAYTEST-NPC-DENSITY.md): Zack's
+  phone playtest — "barely any people;
+  where my pigs / weapons / hoes /
+  pedicabs at". Diagnosed embodied on
+  the real boot path (census probe, 5
+  game hours × 4 core spots): THREE
+  defects, all the F-02 class (simulated
+  ≠ seen). (A) Entities.draw( had ZERO
+  callers in client/ and dist/ — the
+  only draw path for traffic, service
+  vehicles and the legacy street people;
+  everything in that layer simulated
+  invisibly: 33–78 traffic vehicles
+  incl. 5–7 pedicabs, 3 PIGGY patrol
+  cars (arrests worked, cars never
+  painted), 202 legacy people — and at
+  21:00 Main & Hastings the nearest
+  vehicle was 18 px from the player, on
+  top of him, unseen. (B) The legacy
+  people were dealt across the WORLD
+  FRAME (the F-02 shape): measured
+  106/202 in the dealt slice, pig-cops
+  1/4, sex-workers 2/4, ZERO within
+  600 px of spawn at any hour — the
+  roster's only pig-cop pedestrians and
+  sex-workers live in this layer. (C)
+  drawPopulation omitted four dealt
+  census layers (stall crowds,
+  grandmothers, dealer court, tribes) —
+  counted, targetable, summonable,
+  never drawn. FIX (client/js/v1
+  -entities.js + v1.js only, no dial
+  changed): new Entities.drawWorld =
+  draw() minus the parked rides (rides
+  stay v1's U-047 pass), called from
+  v1's draw() before drawPopulation;
+  people re-dealt onto Hastings' own
+  extent and the street network in the
+  traffic deal's rotation, counts
+  unchanged; the four layers added to
+  drawPopulation with palette entries.
+  PROOF: after-probe 202/202 in-slice,
+  pig-cops 4/4, sex-workers 4/4, legacy
+  people at spawn 0→2 every hour;
+  draw-boundary census (recording ctx):
+  drawWorld paints 604 fillRects incl.
+  7/7 MOTUS pedicab labels and 3/3
+  PIGGY labels; drawPopulation 2,030
+  fillRects over 145 bodies; Chromium
+  zero page errors; FULL SWEEP 185/185
+  green. THE FOUR CLASSES: pedicabs
+  FIXED; street pigs FIXED (patrol cars
+  + pig-cop pedestrians + heat-dealt law
+  bodies now visible) — the eight Pig
+  Powers / chauvinist machines in
+  systems/pigs.js + gender.js have NO
+  loop consumer at all; embodying them
+  is WO-9 behaviour work, named on the
+  receipt, not built here; street NPCs
+  FIXED for presence (their talk/buy
+  wiring remains a named remainder);
+  weapons INTENTIONALLY ABSENT per
+  canon — CRIME-SIM-SYSTEMS §E defers
+  pickups to Wave 3 behind the attack
+  verb and GAP-AUDIT-ECONOMY §4.2
+  records them ABSENT; nothing built.
+  Commit aec490c. TEST-VERIFIED in-tree.
+  NOT deployed.
+- PLAYTEST HUD READABILITY DONE
+  2026-11-24 (receipts/PLAYTEST-HUD
+  -READABILITY.md): four of Zack's
+  phone complaints. (a) THE EMPTY BAR
+  identified as the DOM #hud-bar in
+  client/index.html — grep proved no
+  script ever populated its slots; the
+  real HUD is canvas-drawn. Markup +
+  its 4 CSS rules REMOVED; the space
+  goes back to the game. (c) "HI DEF"
+  TEXT / DRUGS STOCK: root cause — the
+  fixed 960×540 canvas backing is
+  CSS-shrunk to phone width (~0.41× on
+  a 390 px portrait, so 13 px text
+  landed at ~5 CSS px). Fix: a
+  display-fit boost in ui.js —
+  effective text scale = the player's
+  text dial × the shrink ratio, capped
+  by the new dial DISPLAY_TEXT_DIALS
+  .boostMax = 2 (sheeted + doored the
+  same pass, Addendum v17; registry
+  count 65→66 superseded in place in
+  dial_sheet_test / credits_test). At
+  desktop size the boost is exactly 1 —
+  WO-X04's pinned font strings pass
+  un-superseded. Band A's PRODUCT item
+  now carries a ▣ glyph (▣ PRODUCT
+  10/100). (b) MINIMAP 176×116 →
+  264×172, streets at a 2 px floor,
+  player dot ringed and enlarged, stall
+  marker paper-backed, bold 12 px zone
+  label, MAP header. (d) STATS
+  DELINEATION: new STAT_CODING on the
+  faction-coding discipline (glyph +
+  shape + tint, all distinct) — health
+  + cross #ff5f7a, sanity ◐ half-disc
+  #b388ff, sleep ☾ crescent #7aa2ff,
+  battery ▮ #ffd23f, hunger ◎ ring
+  #ffa94d, wet ≋ drop #4dd0e1, cold ❄
+  flake #a5e8ff; drawn markers + tinted
+  labels + a tint tick per bar cell;
+  the bar fill keeps the status ramp
+  (tint = which stat, fill = how it is
+  doing). No game numbers, prices or
+  dials changed. PROOF: new tools/
+  hud_readability_test.mjs 33/33;
+  hud_layout 1269/1269 with ZERO
+  supersessions; dial_sheet 206/206;
+  credits 91/91; zone_ui 27/27; BOOT
+  OK; before/after screenshots at
+  390×844 + 800×500 (bar gone, band A
+  and stat labels legible, minimap zone
+  label reads). INCIDENT + REPAIR,
+  disclosed on the receipt as an
+  errata: commit 94675e3 was built on a
+  temporary index read BEFORE three
+  concurrent commits landed (ART-057,
+  soundtrack removal, mobile controls),
+  so its tree reverted those lanes'
+  files; repair 78e7bb1 re-committed
+  the 17 affected paths at worktree
+  state — pure-foreign paths verified
+  byte-identical to bb87743, shared
+  files at the union of both lanes; NO
+  history rewritten. Coordinator
+  spot-verified HEAD directly after
+  (STAT_CODING + touchControlsLikely
+  present, hud-bar 0, playMusic 0).
+  Commits 94675e3 + 78e7bb1.
+  TEST-VERIFIED in-tree. NOT deployed.
+- PLAYTEST POPUPS DONE 2026-11-24
+  (receipts/PLAYTEST-POPUPS.md): two of
+  Zack's phone complaints. (a) THE
+  FLOATING RECTANGLE identified: the
+  dead DOM #prompt element in
+  client/index.html — the real prompt
+  is canvas-drawn (ui.js), no code
+  anywhere writes to the DOM element,
+  so it rendered forever as an empty
+  pink-bordered box; measured on the
+  before build in play (844×390
+  landscape, touch): rect x406 y182,
+  32×19 px, textContent "", dead
+  centre of the phone screen. REMOVED
+  (the style.css #prompt rules are now
+  inert, left in place — style.css was
+  the HUD lane's active file). After
+  build: getElementById('prompt')
+  returns null, screenshot clean. (b)
+  POPUP COMPETITION: v1's notify()
+  (68 call sites) overwrote a SINGLE
+  notice slot on every call — in busy
+  moments popups clobbered each other
+  mid-sentence; no manager existed to
+  bypass. The slot is now a FIFO
+  QUEUE: state.noticeQueue; a notice
+  shows immediately if the slot is
+  free, else queues FIFO (cap 4
+  pending, overflow sheds the oldest
+  pending, consecutive repeats of the
+  showing/last-queued text dropped);
+  the three expiry sites in update()
+  now call one expireNotice() that
+  promotes the next notice with its
+  own full duration. Content, wording,
+  durations and draw position
+  untouched. PROOF (same driver, same
+  burst on both builds): BEFORE —
+  "Paused." and "Back to poor
+  decisions." were visible for ZERO
+  frames; AFTER — the first notice
+  holds while the queue grows 0→1→2,
+  then samples walk the queue in
+  arrival order, one at a time, full
+  durations. Full tools sweep 182/183;
+  the one red was dial_sheet_test
+  (201/205) — the dial-sheet door not
+  yet reaching the HUD lane's
+  then-uncommitted DISPLAY_TEXT_DIALS;
+  that lane has since closed it
+  (206/206 at HEAD). COMMIT PROVENANCE,
+  disclosed on the receipt: this lane's
+  code delta was swept into the HUD
+  lane's commit 94675e3 from the shared
+  tree and stands after its forward
+  repair 78e7bb1 — HEAD's notify/
+  expireNotice block verified
+  byte-identical to the authored text;
+  receipt committed alone in 830e09a
+  (diff vs parent = the receipt only).
+  TEST-VERIFIED in-tree on scratch dist
+  builds at phone viewport. NOT
+  deployed.
+- PLAYTEST MOBILE CONTROLS DONE
+  2026-11-24 (receipts/PLAYTEST-MOBILE
+  -CONTROLS.md): two of Zack's phone
+  complaints. (a) TOUCH CONTROLS: the
+  keyboard carries 13 actions; the
+  touch cluster had buttons for only
+  FOUR (journal/mute/interact/action),
+  labelled with bare keyboard letters
+  (J/M/E/ACT) — SPRINT, PAUSE, SPRAY,
+  COLOR and FINISH HAD NO TOUCH PATH
+  AT ALL, and the only teaching text
+  recited keyboard keys to phone
+  players. The cluster now carries all
+  nine non-choice actions, WORD-
+  LABELLED with aria-labels — JOBS ·
+  MUTE · PAUSE / SPRAY · COLOR · DONE /
+  USE · RUN · ACT — in a 3×3 grid
+  (client/style.css); RUN is a
+  dedicated hold-to-sprint button
+  through the same [data-action]
+  pipeline (isDown('sprint'), exactly
+  like Shift). Prompts now teach the
+  surface the player has:
+  touchControlsLikely() in input.js
+  switches the ui.js/v1.js prompt lines
+  to the button names on touch devices.
+  (b) CHAT NUMBERS — TWO STACKED
+  BREAKS: (1) dialogue rows are hit
+  targets in the canvas's internal
+  960×540 space, but input.js
+  hit-tested taps in raw CSS pixels —
+  style.css scales the canvas ~2.46×
+  on a phone, so taps landed nowhere
+  near the rows; (2) #joystick-zone
+  (left 50% × bottom 75%) and the
+  #touch-buttons container overlay the
+  canvas where the dialogue renders and
+  swallowed the taps — an aimed tap
+  started the joystick instead. FIX:
+  canvasPointFromClient() — one
+  client→canvas conversion used by the
+  canvas handler; a capture-phase
+  window router lets a tap on a
+  registered canvas target win over
+  the overlay (real buttons/panels
+  never routed around, misses fall
+  through untouched); the button
+  container is pointer-events: none
+  with only the buttons taking taps.
+  PROOF: new tools/mobile_controls
+  _test.mjs 42/42; existing suites green
+  (boot, wo_x04_a11y, dialogue_ui
+  39/39, dialogue_box_loop 24/24,
+  hud_layout 1269/1269, start_screen,
+  dialogue 76/76), no expectations
+  superseded; EMBODIED on a scratch
+  phone-shaped build (390×844, touch):
+  14/14 — 9 labelled buttons all
+  ≥44 px; sprint by multitouch |v| 197
+  → 281 px/s (ratio 1.426 against the
+  255/180 dial ratio 1.417); a real tap
+  at x=98, on the part of dialogue
+  option row 1 that renders UNDER the
+  joystick zone, picked it (dealer node
+  approach → wares) and the player
+  moved 0 px. Shared-tree disclosures
+  on the receipt (this lane's v1.js
+  prompt hunks had already landed via
+  the soundtrack lane's disclosed
+  sweep-in, 96f1800). Commit bb87743.
+  TEST-VERIFIED in-tree + embodied on
+  the scratch build. NOT deployed.
+- PLAYTEST JOURNAL FIX DONE 2026-11-24
+  (receipts/PLAYTEST-JOURNAL-FIX.md):
+  Zack: "journal has never ever
+  worked." Reproduced before fixing
+  (shipped loop booted headless, real
+  key events + drawn-text capture).
+  DIAGNOSIS — TWO BREAKS, ONE CHAIN:
+  (1) Input.isPressed is a CONSUMING
+  read, and main.js's step spends the
+  'journal' press on cycleJob() BEFORE
+  UI.update runs — so ui.js's journal
+  toggle can never fire, on any
+  platform (since 46761c7; Closure Lane
+  F then settled "J is jobs; the
+  journal lives in pause" deliberately,
+  18e44f3). The renderer and the toggle
+  were never broken — they are STARVED:
+  the same press handed to UI.update
+  first opens the journal with title +
+  legit + burn entries rendering. (2)
+  ZACK'S PLATFORM: the journal's home
+  is the pause menu, pause was
+  Escape-only, and the touch controls
+  had NO PAUSE BUTTON — on a phone both
+  doors were shut. The store was always
+  written (the loop had recorded an
+  entry before any test seeding;
+  existing suites only ever verified
+  journal DATA, never the open path —
+  that is how the break survived). FIX:
+  the missing door was supplied by the
+  sibling controls lane (bb87743:
+  labelled PAUSE button, data-action
+  ="pause", generic input.js wiring) —
+  verified at HEAD by this lane rather
+  than duplicated; THIS LANE CHANGED NO
+  GAME CODE. Its deliverable is the
+  diagnosis, the end-to-end
+  verification, and the REGRESSION PIN
+  tools/journal_open_test.mjs 14/14
+  (loop records entries unseeded; the
+  touch pause door exists; J does NOT
+  open the journal — the settled
+  binding pinned; pause→cursor→STREET
+  JOURNAL renders title + loop-recorded
+  + legit + burn entries; E returns to
+  pause; a second pause press resumes;
+  the session-scoped persistence
+  boundary pinned — no save path
+  carries the journal, by design).
+  EMBODIED (real Chromium, playtest
+  harness, scratch dist of the current
+  tree, 390×844): tapped the real PAUSE
+  button → pause surface opened;
+  cursor+E → STREET JOURNAL rendered
+  the pushed entries plus the
+  loop-written "CUTE CITY RAG #1"
+  entry and THE BOARD's active errand;
+  verdict journal-embodied, zero oracle
+  hits. Full sweep: 187 suites, 186
+  green — the one red is transit_live,
+  the known live-feed variance, the
+  transit owner's. NAMED REMAINDERS on
+  the receipt: ui.js's journal toggle
+  branch is unreachable dead code that
+  misleads — its repair (re-bind J vs
+  delete the branch) is a DESIGN CALL
+  ABOVE LANE LEVEL, since re-binding
+  overturns Lane F's settled decision;
+  J presses while paused cycle jobs
+  behind the pause menu (same
+  consumption line); at 390 px the
+  pause/journal panels render wider
+  than the viewport (surfaces operate;
+  fit belongs to the HUD readability
+  lane). Commit 95a4fc3. TEST-VERIFIED
+  in-tree + embodied-verified on a
+  scratch dist. NOT deployed.
+- PLAYTEST CAMERA + ROADS DONE
+  2026-11-24 (receipts/PLAYTEST-CAMERA
+  -ROADS.md): three of Zack's phone
+  complaints. (a) ZOOM — FIXED AT THE
+  DIAL: no zoom mechanism existed; the
+  camera was a fixed literal 960×540
+  world-px view and no player zoom
+  control exists anywhere in the
+  client. MAP_RENDER_DIALS (the
+  existing sheeted/doored registry — a
+  new registry would have failed
+  dial-sheet closure) gained
+  viewWidthPx: 1200 / viewHeightPx: 675
+  = 37.5 × 21.1 m (was 30 × 16.9 m);
+  the camera reads the dials, main.js
+  draw() applies one scale (0.8) at the
+  world-pass seam with screen-space
+  passes unscaled, and UI.drawLighting
+  now takes the camera dims so the
+  night overlay fills the wider view.
+  DIAL-SHEET snapshot re-captured in
+  place (the DIALS8 precedent). (b1)
+  ROADS — HONEST AT DATA WIDTH; NO
+  GEOMETRY TOUCHED: dealt 8 m
+  avenues/cross streets, 10 m
+  arterials; drawRoad renders the full
+  dealt width + 1.5 m sidewalks each
+  side (352/416 px) — render == data.
+  "Tiny" was the phone squeeze: 960
+  world px onto 390 CSS px = 0.406
+  scale (arterial ≈130 CSS px, player
+  ≈26 CSS px). Stated honestly on the
+  receipt: the zoom-out trades raw
+  on-screen road width (~104 CSS px)
+  for context — the fix Zack ordered;
+  no road was widened to fake it. (b2)
+  SIDEWAYS — NO AXIS DEFECT EXISTS; NO
+  MAPPING CHANGE MADE: identity
+  verified at every seam (joystick→
+  touchMove, moveX→vx / moveY→vy,
+  centred camera with no rotation or
+  offset, no CSS transform on #game,
+  front-facing sprite, anchor
+  arithmetic exact) and PROBE-PROVEN
+  on scratch builds at phone viewport,
+  both builds, two spots — every
+  cardinal push produced pure-axis
+  displacement (dx=0 on every vertical
+  push, dy=0 on every horizontal). The
+  feel's contributors are named: the
+  analog stick's 0.15 deadzone with no
+  axis snap (a "mostly up" thumb walks
+  a diagonal) plus the old tight view
+  streaming fast; the zoom-out
+  addresses the second. The dealt
+  geometry Zack praised ("shapes of
+  everything down") was explicitly
+  fenced off and DOES NOT MOVE. PROOF:
+  Cambie×Hastings before/after pair
+  renders clean and shows the widening
+  plainly (3 → 5 lamp pools, the cross
+  street enters frame); Main×Hastings
+  anchor pair also captured. Suites:
+  boot OK, dial 50/50, dial_sheet
+  206/206, map_render 18/18, lighting
+  22/22, live_defects 16/16, credits
+  91/91, spawn_traffic 52/52,
+  stale_traffic 10/10. Commit 45c2140.
+  TEST-VERIFIED in-tree. NOT deployed.
+- SOUNDTRACK REMOVAL DONE 2026-11-24
+  (receipts/SOUNDTRACK-REMOVAL.md):
+  Zack's order — the current soundtrack
+  is rejected outright and OUT; a
+  replacement is sourced separately
+  through a music MCP (a different
+  lane); nothing from the old track is
+  kept as a fallback. WHAT IT WAS: four
+  generated loops (title / explore /
+  night / chase.wav) in the MUSIC table
+  of client/js/audio.js, driven by
+  playMusic(), a updateMusic() director
+  in v1.js (suspicion→chase, clock→
+  night/explore), a rival-interaction
+  chase trigger, unlock auto-start,
+  unmute resume, voice ducking, and a
+  service-worker precache of all four
+  files. REMOVED: the MUSIC table +
+  playMusic + all music state/levels/
+  status fields in audio.js; the v1.js
+  director, its update() call, the
+  rival playMusic('chase') line and the
+  dead state.music field; the 4 music
+  entries in client/sw.js's SHELL
+  precache (leaving them would have
+  404'd SW install); SW_CACHE.version
+  3→4 in config.js, so returning
+  browsers drop the v3 cache that would
+  otherwise keep serving the removed
+  music indefinitely. One expectation
+  superseded in place: v1-test.js's
+  deployability check dropped its
+  explore.wav assertion (renamed to SFX
+  + voice, reason written in the file).
+  KEPT INTACT, DELIBERATELY: SFX
+  (cash/success/warning/click — files,
+  play(), ~30 call sites) and voice
+  (playVoice, all files; only the
+  music-duck went); the SOUND/VOLUME
+  settings and M-mute govern SFX+voice
+  too and remain working, pointing at
+  no deleted asset. ASSETS ARCHIVED,
+  NOT DELETED: the four wavs moved to
+  ~/workspace/skidz-soundtrack-scratch/
+  archive-2026-11-24/ with sha256
+  recorded on the receipt (title
+  a7b5dc0c…, explore a789234b…, night
+  6b9729ef…, chase 29b33042…); the blobs
+  also persist in git history. PROOF:
+  BOOT OK; bundle 63/63;
+  integration_closure 21/21;
+  entities_update 12/12; dialogue_loop
+  25/25; hud_layout 1269/1269;
+  last_remainders 39/39; dial_sheet
+  206/206; sw_cache OK; offline_chain
+  20/20; full_life 46/46 + full_life
+  _live 119/119. Headless proof
+  (scratch dist from the modified
+  client/, Chromium headless shell):
+  PROOF PASS — zero requests for any
+  music file across boot + player-style
+  unlock; the only .wav traffic was SFX
+  (click/cash) and one voice line;
+  in-page, AudioSFX.playMusic no longer
+  exists and status() has no music
+  fields. ONE RED, PROVEN NOT THIS
+  LANE: integration_acceptance crashed
+  in start-screen.js onDismiss (its own
+  DOM stub lacking setAttribute — the
+  stub family below), failing
+  IDENTICALLY on a pristine HEAD
+  worktree. DISCLOSED: this commit also
+  carries the parallel lanes'
+  previously-uncommitted v1.js hunks
+  (notice-queue + touch prompts) as a
+  shared-tree sweep-in. NAMED
+  REMAINDERS: the godot/ port tree
+  holds its own copies of these wavs
+  (separate unshipped tree, untouched);
+  the F30-sound docs still describe the
+  old design (docs follow the
+  replacement-music lane). Commit
+  96f1800. TEST-VERIFIED in-tree only —
+  live v13.1 still plays the soundtrack
+  until the next integration deploy.
+- STUB-FAMILY CLOSURE DONE 2026-11-24
+  (receipts/STUB-FAMILY-CLOSURE.md):
+  the recurring stub-side false-red is
+  closed for every copy this lane
+  owned. AUDIT (deterministic, script
+  in scratch): every elStub body in
+  tools/*.mjs extracted by
+  balanced-paren scan and diffed
+  against the canonical member set in
+  tools/boot_test.mjs — the classList
+  object stripped before member checks
+  so classList.remove could not mask a
+  missing top-level remove() (that
+  masking hid one real gap on the first
+  pass). BASELINE: 210 files scanned,
+  50 elStub defs, 43 DEFICIENT — 42
+  missing exactly setAttribute/
+  getAttribute, ride_parking missing 7
+  members; repo-wide grep: no stub
+  copies outside tools/. The baseline
+  crash was reproduced first:
+  integration_acceptance dies in
+  start-screen.js onDismiss
+  (root.setAttribute) inside its own
+  stub, on pristine HEAD — the crash
+  the soundtrack lane reported. FIXES —
+  44 FILES, ADDITIONS ONLY, NO GAME
+  CODE TOUCHED, CANONICAL CONTRACT
+  UNCHANGED (no suite needed more than
+  it carries): 39 copies got the
+  item-120 insert (setAttribute() {},
+  getAttribute: () => null, + the
+  canonical comment) before
+  setPointerCapture; ride_parking
+  gained its 7 missing members; 4
+  kin-shape files (dealing ×3,
+  weed_supply) had their inline
+  document.createElement factory
+  expanded from 5 members to the full
+  canonical set, keeping the family's
+  own null-querySelector idiom. PROOF:
+  baseline sweep 185 suites / 1 red
+  (integration_acceptance) → post-fix
+  sweep 186 suites / 1 red
+  (transit_live — the known live-feed
+  variance; green on immediate re-run,
+  TRANSIT LIVE OK; its only change
+  here is the additive insert);
+  integration_acceptance red → GREEN;
+  BOOT OK (180 frames); post-fix audit
+  43 → 3 deficient. FENCED REMAINDER,
+  named on the receipt and closed by
+  the next entry: tools/dial_sheet
+  _test.mjs, tools/hud_readability
+  _test.mjs, tools/mobile_controls
+  _test.mjs — live other-lane files at
+  fix time, each needing the same
+  2-line insert when those lanes land.
+  Commit 624d41c. TEST-VERIFIED
+  in-tree. NOT deployed.
+- STUB-FAMILY FINAL THREE DONE
+  2026-11-24 (receipts/STUB-FAMILY
+  -FINAL.md): the fence is lifted and
+  the family is at ZERO deficient. The
+  three files fenced by the closure
+  lane — tools/dial_sheet_test.mjs,
+  tools/hud_readability_test.mjs,
+  tools/mobile_controls_test.mjs —
+  each received exactly the canonical
+  item-120 insert before its
+  setPointerCapture() {}, (the comment
+  line + setAttribute() {},
+  getAttribute: () => null,), identical
+  in shape to the closure lane's 39
+  copies (verified against the fixed
+  sibling tools/integration_acceptance
+  .mjs). ADDITIONS ONLY, NO GAME CODE.
+  Per-file diff vs HEAD is exactly the
+  two added lines and nothing else —
+  for hud_readability proven by direct
+  blob diff: the shared index carries
+  a staged deletion of that path (the
+  chronic index disease), so git diff
+  HEAD misreports the file as deleted;
+  byte comparison shows worktree = HEAD
+  + insert. PROOF: the closure lane's
+  audit re-run — baseline this pass 3
+  deficient → post-fix 0 DEFICIENT
+  (212 files scanned, 50 elStub defs);
+  node --check clean on all three; the
+  three suites all exit 0 (dial_sheet
+  206/206, hud_readability 33 checks
+  ALL PASS, mobile_controls 42/42);
+  witnesses integration_acceptance exit
+  0 and BOOT OK (180 frames). Commit
+  b3d489c (+61/−0: the receipt + 2
+  lines × 3 suites). TEST-VERIFIED
+  in-tree. NOT deployed.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 8): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

@@ -9677,3 +9677,224 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 14): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 15 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 14 —
+  ART-069 (the art slice continuing
+  outward). The entry below was verified
+  against its receipt on disk (wsign
+  verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file, before writing — the
+  pass 7 standard, held at passes 8, 9,
+  10, 11, 12, 13 and 14. ART-069 landed
+  after the v14 bundle was assembled
+  (from HEAD 95a4fc3) and is NOT in it;
+  it rides the next bundle, stated on
+  its entry. ART-070 (Shiloh Place, way
+  295880561) is IN FLIGHT at the time of
+  this pass and is NOT booked. Boundaries
+  stand as the receipt states them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC-004 ART 069 — YUE SHAN SOCIETY
+  BUILDINGS DONE 2026-11-24
+  (receipts/RFC004-ART-069.md):
+  forty-ninth advance. Yue Shan Society
+  Buildings, OSM way 1364855191, 33-47
+  East Pender Street — the north side of
+  East Pender in Chinatown, between Gore
+  Avenue and Main Street. A complex of
+  three buildings around a central
+  courtyard, formally recognized
+  2003/01/14 (Vancouver Charter s.593,
+  heritage designation) and listed on
+  the Canadian Register 2009/02/12
+  (place id 11192; Fed/Prov/Terr
+  identifier DhRs-13): (1) 33-39 East
+  Pender — a three-storey brick building
+  of Chinatown's early-1920s
+  redevelopment, designed by W.H. Chow,
+  the only identified Chinese-Canadian
+  architect practising at the time,
+  retail at grade and the Yue Shan
+  Society on the third floor since 1943;
+  (2) 41-47 East Pender — a two-storey,
+  five-bay building the Register dates
+  to 1889, ground-floor retail with
+  residences above; and (3) 37 East
+  Pender — a three-storey tenement of
+  c. 1914 facing the back lane (Market
+  Alley), NOT on the drawn elevation,
+  disclosed. ELEVATION: the portrait
+  draws the combined East Pender Street
+  frontage — the way is one polygon for
+  the whole complex: 33-39 on the west
+  (red-painted brick, brick parapet over
+  the wide green metal cornice, the
+  recessed top-floor balcony in three
+  bays with the Register's permanent
+  globe luminaires, building-wide
+  multi-pane windows over a plain
+  spandrel band, ground-floor
+  storefronts with the society's
+  off-centre stair entry), the narrow
+  alley, and 41-47 on the east (natural
+  variegated red brick, green cornice on
+  decorative brackets, five tall narrow
+  second-floor windows, central entry).
+  The courtyard arrangement — the
+  complex's heritage heart — cannot be
+  drawn as an elevation at all; both it
+  and the lane tenement are disclosed
+  on the receipt, not hidden. DATE
+  DISCLOSED, NOT SETTLED: the Register
+  gives the whole complex the headline
+  construction date 1889/01/01, which
+  its own text attaches to the 41-47
+  building; the Site Finder dates the
+  two-storey neighbour from 1898 and the
+  Wikipedia Chinatown table likewise
+  gives 1889, 1898, 1920; the Register's
+  own text dates 33-39 to the early
+  1920s and the Site Finder to 1920.
+  The portrait carries no date and no
+  source was silently preferred. SIGN
+  AUDIT: BOTH of the society's own name
+  boards stand in the 2012 and the 2024
+  photographs alike and BOTH are
+  portrayed letter-exact — the hall
+  board on the back wall of the recessed
+  balcony's centre bay, five large black
+  calligraphy characters in the board's
+  own traditional right-to-left
+  arrangement, displayed left-to-right
+  所 公 總 山 禺, reading 禺山總公所
+  (Yue Shan General Association); and
+  the entry board over the society's
+  off-centre stair entry, two characters
+  displayed 山 禺, reading 禺山. Both
+  verified glyph-by-glyph on dedicated
+  crops of the 2012 photograph, the
+  accepted master and the shipped
+  composite; every glyph-ink column
+  (285) and glyph-ink row (163) is
+  protected at EXACTLY ONE COPY through
+  the build, asserted, so no letter is
+  stretched or torn. NOT transcribed:
+  the hall board's small vertical end
+  inscriptions (partially legible at
+  best in every source — the ART-060
+  precedent); the ground floors' tenant
+  signage (changeable with the
+  tenancies); the green "37 E. PENDER"
+  street sign (street furniture, not
+  the building's lettering); door
+  numbers; and the red paper lanterns
+  in the balcony (changeable dressing —
+  the Register's permanent globe
+  luminaires are portrayed instead).
+  FOUR masters: master1 REJECTED on the
+  boards and the light (the hall board
+  split across all three balcony bays,
+  its glyphs cut by the piers and
+  garbled, the final glyph drawn as a
+  示-radical lookalike, the entry
+  board's second glyph likewise wrong,
+  and three of the 1889 building's
+  windows lit against the two-lit
+  habit), master2 the right composition
+  (one centred hall board, exactly two
+  lit windows, the alley gap, the
+  bracketed cornice) but its calligraphy
+  failed on one glyph in both boards —
+  the hall board's fifth glyph and the
+  entry board's second glyph both drawn
+  as a 示-radical character, NOT 禺
+  (verified on native-resolution crops)
+  — master3 REJECTED (a model edit of
+  master2 aimed at the same two glyphs;
+  the edit re-rendered the board and
+  still did not produce 禺 — three
+  generations, three failures on the
+  same glyph, recorded on the receipt
+  as the model's failure), master4
+  ACCEPTED — master2 corrected by a
+  targeted glyph edit, per the ART-068
+  master-correction precedent: the two
+  wrong glyphs were replaced with the
+  building's OWN 禺, taken as a stencil
+  from the 2012 photograph of the entry
+  board (the society's own calligraphy,
+  segmented from the photograph at
+  native resolution), scaled to the
+  neighbouring glyphs' height and set
+  in the master's sampled ink on the
+  boards' own white; NOTHING outside
+  the two glyph cells was changed (the
+  correction's changed-pixel bounding
+  boxes are the two cells only).
+  Accepted-master defects disclosed, not
+  repainted: the corrected 禺 sits
+  slightly smaller and denser than its
+  generated neighbours — the
+  photograph's brush glyph at the
+  board's scale, carried as-is; the
+  balcony reads shallower than the
+  photographed loggia; a plain white
+  pillar stands at the left of the
+  society's entry doorway where the
+  photograph shows the dark open stair
+  (no interior was invented); the 1889
+  building's cornice brackets read
+  small, closer to dentils; the two lit
+  windows' amber is flat and even (the
+  series' lit-window convention). BUILD:
+  source frame = the master's content
+  columns × its full height (the
+  ART-067 precedent: target height 2506
+  exceeds twice the master's content
+  height 1182, so the black head and
+  foot margins are carried as surround
+  blocks inside the asset), content
+  1682×1344 → 1970×2506 — columns grew
+  288 by block-proportional repeat over
+  nine measured segments, rows grew
+  1162 by block-proportional repeat
+  over ten measured blocks, every
+  column and row used at most twice,
+  asserted; the lit audit finds EXACTLY
+  TWO lit windows (the second and
+  fourth of the 1889 building's five
+  upper windows; 9 stray amber-mask
+  pixels elsewhere disclosed as globe
+  and brick highlights, none of them a
+  window); native pixels only, zero
+  resampling. BUILT:
+  client/assets/buildings/yue-shan-society-buildings.png
+  — 1970×2506, 998,001 bytes, sha256
+  0861646b…, EXACTLY 2× its draw rect +
+  registry entry [1364855191,
+  'yue-shan-society-buildings'].
+  Measured palette: 63.9% painted
+  (below the family norm — the carried
+  black surround, disclosed), 23.1%
+  red, 18.8% glass, 37.3% dark, 9.3%
+  green, 1.94% lit. Proof:
+  rfc004_art069_test 20/20 (dressed
+  count 53), ART-021..068 superseded in
+  place, WO34 232/232, BOOT OK; full
+  sweep on the final tree 51/51 suites
+  green. Commit 880a5e0. TEST-VERIFIED
+  in-tree. NOT in the v14 bundle
+  (landed after its assembly) — rides
+  the next bundle. NEXT IN SLICE ORDER:
+  Shiloh Place (way 295880561) —
+  ART-070, IN FLIGHT at this pass, not
+  booked. 312 Main (295876023) remains
+  excluded — WO-9's cop shop.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 15): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

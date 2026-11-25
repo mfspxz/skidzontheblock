@@ -379,6 +379,25 @@ export const BUILDING_ART = new Map([
   // slice's twenty-ninth unbuilt entry.
   // Receipts/RFC004-ART-049.md.
   [136259207, 'mission-house'],
+  // The Van Horne, 22 E Cordova St: the eight-
+  // storey brick-and-concrete loft building opened
+  // in 1996 (strata LMS2636, 166 homes), named for
+  // CPR president Sir William Cornelius Van Horne
+  // and built by Carrall Station's developer in
+  // Gastown warehouse dress — warm red-brown brick
+  // with pale peach concrete string courses and
+  // parapet, a strict grid of tall dark windows,
+  // dark metal balconies stacked in columns, and
+  // the rounded Carrall corner: curved bay windows
+  // and curved balconies under a curved pale cap.
+  // Eight storeys in every building record; the
+  // OSM way's building:levels 13 stands unreconciled
+  // and is disclosed in the receipt. No permanent
+  // name sign on the facade in the photographic
+  // record, and none portrayed. 197 m from the
+  // anchor and the slice's thirtieth unbuilt entry.
+  // Receipts/RFC004-ART-050.md.
+  [136571591, 'the-vanhorne'],
 ]);
 
 export function buildingArtKey(building) {

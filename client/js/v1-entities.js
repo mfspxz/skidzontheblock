@@ -1169,6 +1169,21 @@ function init(entityContext) {
     { type: 'engineering', name: 'WHITE CITY ENGINEERING', x: engineeringBase.x, y: engineeringBase.y, base: engineeringBase, state: 'patrol', timer: 0, cooldown: 0, speed: serviceSpeedPx('engineering'), direction: 1 },
     { type: 'sweeper', name: 'STREET SWEEPER', x: sweeperBase.x, y: sweeperBase.y, base: sweeperBase, state: 'patrol', timer: 0, cooldown: 0, speed: serviceSpeedPx('sweeper'), direction: 1 },
   ];
+  // The deal and the loop stay on the vehicle's own street
+  // (F-02 fix, 2026-11-24): cars used to be dealt across and
+  // wrapped around the whole WORLD frame (Map.width/height),
+  // but the dealt avenues span only the slice (x from
+  // SLICE_WEST — ~86k of the 220k frame) and the cross streets
+  // only its south stretch (~55k of 181k), so most of every
+  // car's loop ran through open territory where no street is
+  // dealt. On the Hastings band a standing body could go
+  // whole sessions with no car within kilometres (playtest
+  // wave 2: zero contact at five band spots across hours
+  // 7-12; the headless mirror's nearest car was 8,028px
+  // away). The bus deck got this exact fix in map.js — its
+  // routes enter and leave at the dealt network's own edges,
+  // not the world frame's. Cars now deal and wrap on their
+  // own road's extent, 150px past its ends (the old margin).
   traffic = Array.from({ length: 84 }, (_, index) => {
     const horizontal = index % 4 !== 0;
     const road = horizontal ? Map.streets[index % Map.streets.length] : Map.crossStreets[index % Map.crossStreets.length];
@@ -1179,8 +1194,8 @@ function init(entityContext) {
       road,
       horizontal,
       laneOffset: index % 2 ? -(horizontal ? 18 : 15) : (horizontal ? 18 : 15),
-      x: horizontal ? random(index * 31 + 7) * Map.width : road.centerX + (index % 2 ? -15 : 15),
-      y: horizontal ? road.centerY + (index % 2 ? -18 : 18) : random(index * 37 + 9) * Map.height,
+      x: horizontal ? road.x + random(index * 31 + 7) * road.width : road.centerX + (index % 2 ? -15 : 15),
+      y: horizontal ? road.centerY + (index % 2 ? -18 : 18) : road.y + random(index * 37 + 9) * road.height,
       direction: index % 2 ? 1 : -1,
       baseSpeed: trafficSpeedPx(road, index * 43 + 11),
       ...vehicleSize(type),
@@ -1288,12 +1303,12 @@ function updateTraffic(dt, state) {
     const speed = vehicle.baseSpeed * speedScale;
     if (vehicle.horizontal) {
       vehicle.x += vehicle.direction * speed * dt;
-      if (vehicle.x < -150) vehicle.x = Map.width + 150;
-      if (vehicle.x > Map.width + 150) vehicle.x = -150;
+      if (vehicle.x < vehicle.road.x - 150) vehicle.x = vehicle.road.x + vehicle.road.width + 150;
+      if (vehicle.x > vehicle.road.x + vehicle.road.width + 150) vehicle.x = vehicle.road.x - 150;
     } else {
       vehicle.y += vehicle.direction * speed * dt;
-      if (vehicle.y < -150) vehicle.y = Map.height + 150;
-      if (vehicle.y > Map.height + 150) vehicle.y = -150;
+      if (vehicle.y < vehicle.road.y - 150) vehicle.y = vehicle.road.y + vehicle.road.height + 150;
+      if (vehicle.y > vehicle.road.y + vehicle.road.height + 150) vehicle.y = vehicle.road.y - 150;
     }
     if (vehicle.cooldown <= 0) {
       // The run-over (Zack's ruling, 2026-11-23): a moving car
@@ -1379,8 +1394,10 @@ function updateCybertruck(vehicle, dt, state, speedScale) {
   }
   // Cruise rejoins the dealt lane (LIVE-DEFECT fix, 2026-11-23):
   // ease the cross-axis back onto the lane line the truck was
-  // dealt on, drive its axis, and wrap at the world edge like
-  // the rest of traffic. Before this, a post-swerve truck kept
+  // dealt on, drive its axis, and wrap at its street's edges
+  // like the rest of traffic (F-02 fix, 2026-11-24: the wrap
+  // rides the dealt road's extent, not the world frame's).
+  // Before this, a post-swerve truck kept
   // whatever line the chase left it on — through buildings,
   // and off the east edge of the world for good (measured at
   // x 24,781 and x 28,926 in a 21,494-wide world).
@@ -1392,15 +1409,15 @@ function updateCybertruck(vehicle, dt, state, speedScale) {
     // return speed; on its street it aligns gently.
     const easeRate = Math.abs(vehicle.y - vehicle.road.centerY) > vehicle.road.height / 2 ? 90 : 40;
     vehicle.y += Math.max(-easeRate * dt, Math.min(easeRate * dt, laneY - vehicle.y));
-    if (vehicle.x < -150) vehicle.x = Map.width + 150;
-    if (vehicle.x > Map.width + 150) vehicle.x = -150;
+    if (vehicle.x < vehicle.road.x - 150) vehicle.x = vehicle.road.x + vehicle.road.width + 150;
+    if (vehicle.x > vehicle.road.x + vehicle.road.width + 150) vehicle.x = vehicle.road.x - 150;
   } else {
     vehicle.y += vehicle.direction * step;
     const laneX = vehicle.road.centerX + (vehicle.laneOffset || 0);
     const easeRate = Math.abs(vehicle.x - vehicle.road.centerX) > vehicle.road.width / 2 ? 90 : 40;
     vehicle.x += Math.max(-easeRate * dt, Math.min(easeRate * dt, laneX - vehicle.x));
-    if (vehicle.y < -150) vehicle.y = Map.height + 150;
-    if (vehicle.y > Map.height + 150) vehicle.y = -150;
+    if (vehicle.y < vehicle.road.y - 150) vehicle.y = vehicle.road.y + vehicle.road.height + 150;
+    if (vehicle.y > vehicle.road.y + vehicle.road.height + 150) vehicle.y = vehicle.road.y - 150;
   }
 }
 

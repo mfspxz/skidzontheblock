@@ -121,6 +121,20 @@ drawStatMarker, mirroring the faction surface.
   (Before/after shots differ in in-game hour — real-clock boots;
   the HUD comparison is the testimony, not the light.)
 
+## Errata — commit sweep + forward repair (2026-11-24)
+
+This lane's commit (94675e3) was built on a temporary index
+read from HEAD before three concurrent commits landed
+(e1056e0 ART-057, 96f1800 SOUNDTRACK-REMOVAL, bb87743
+PLAYTEST-MOBILE-CONTROLS). Its tree therefore reverted those
+lanes' files relative to its parent. Repaired FORWARD in the
+next commit (no history rewrite): the 16 affected paths were
+re-committed at their worktree state — the pure-foreign paths
+byte-identical to bb87743, the three shared files (index.html,
+ui.js, style.css) at the union of both lanes' changes, which is
+the state every suite above ran against. Verified:
+`git diff <repair> bb87743 -- <pure-foreign paths>` is empty.
+
 ## Boundary
 
 TEST-VERIFIED in-tree. NOT deployed: dist/ untouched by this

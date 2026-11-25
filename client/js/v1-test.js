@@ -139,8 +139,12 @@ export async function runV1Tests(game) {
     assert(!game.paused, 'resume did not engage');
   });
 
-  await check('original music, SFX and voice files are deployable', async () => {
-    assert(await fileOk('assets/audio/soundtrack/explore.wav'), 'exploration music missing');
+  await check('original SFX and voice files are deployable', async () => {
+    // Superseded 2026-11-24 (SOUNDTRACK-REMOVAL): this check
+    // also asserted the explore music loop was deployable.
+    // The soundtrack was removed on Zack's order, so the
+    // music assertion is gone with it; SFX and voice were
+    // never the soundtrack and their assertions stand.
     assert(await fileOk('assets/audio/soundtrack/cash.wav'), 'cash SFX missing');
     assert(await fileOk('assets/audio/voice/the_twenty_dollar_emergency_011.wav'), 'Mira voice missing');
   });

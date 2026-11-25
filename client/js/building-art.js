@@ -3865,6 +3865,84 @@ export const BUILDING_ART = new Map([
   // from the anchor.
   // Receipts/RFC004-ART-124.md.
   [297424755, 'tweedale-block'],
+
+  // ART-125: Chinatown Plaza -- way
+  // 136962423 is ONE complex, the
+  // city-owned Chinatown Plaza at 180
+  // Keefer Street (live OSM: building=
+  // retail, building:levels=4, material=
+  // brick, shop=mall; NO wikidata or
+  // heritage tags -- nothing to distrust
+  // and nothing to lean on). Two
+  // building:part ways inside it: the
+  // parkade (1364594931, levels=4, west)
+  // and the retail block (1364594933,
+  // levels=3, east). NO register entry
+  // exists: no CRHP listing (the search
+  // hit is 218 Keefer Street, a
+  // different building), not on the
+  // Vancouver Heritage Register; it
+  // stands in the Chinatown Historic
+  // District. Opened fall 1995,
+  // architect Joe Y. Wai (the Chinatown
+  // Parkade and Plaza). DISCLOSED
+  // conflicts: AIBC dates the parkade
+  // 2002 vs 1995 everywhere else -- the
+  // portrait follows 1995; Global News
+  // calls it a seven-storey parkade vs
+  // OSM levels=4 and its own aerial
+  // photograph -- the portrait follows
+  // OSM and the photographs. Portrait:
+  // the NORTH (Keefer Street, address)
+  // elevation, west at LEFT -- the
+  // brick clock tower and the plain
+  // blade-sign panel at the west end,
+  // three open parkade deck levels over
+  // blue-framed ground storefronts, the
+  // retail block's tan stucco window
+  // bands, its diamond medallion bay
+  // and Chinese tile roof trim. Grounded
+  // in the building's own photographs
+  // (Commons 'Vancouver Chinatown 21',
+  // the Global News aerial still, the
+  // night market photograph -- downloads
+  // hash-verified, judged sequentially
+  // with native PIL crops). SIGN AUDIT:
+  // NO lettering is portrayed -- the
+  // blade sign's glyph-verified header
+  // and the entrance awning's lettering
+  // are dressing on a projecting sign
+  // and an awning (the ART-118/122
+  // rule); the sign is dealt as a plain
+  // panel of stacked yellow discs, the
+  // medallion as a plain decorative
+  // panel (no glyphs exist on it), all
+  // tenant signage recorded not
+  // transcribed. Build: six generated
+  // panels joined by integer
+  // translation only; background
+  // flattening; interior plum pockets
+  // measured (282,308 px) and classified
+  // dealt background / see-through
+  // texture -- the ART-120 leak class
+  // measured ZERO, correction 0 px; a
+  // disclosed 6-px recolour of
+  // medallion-frame gold that fell in
+  // the lit pane's flat-core box;
+  // uniform-stride growth, every source
+  // line at most twice. Exactly one lit
+  // window ships (retail upper band);
+  // the lit invariant uses the
+  // calibrated flat-core box: exactly
+  // 44,056 px, one component, field
+  // x 5381..5622, y 745..983, zero
+  // strays; the family tight box's
+  // 1,564,262 px include this building's
+  // own amber-family tan stucco and
+  // yellow tiles, disclosed on the
+  // receipt. 329.0 m from the anchor.
+  // Receipts/RFC004-ART-125.md.
+  [136962423, 'chinatown-plaza'],
 ]);
 
 export function buildingArtKey(building) {

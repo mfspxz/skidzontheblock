@@ -2350,6 +2350,68 @@ export const BUILDING_ART = new Map([
   // warm amber. 286.8 m from the anchor, the
   // slice's seventy-ninth unbuilt entry.
   [299753771, 'north-star-hotel'],
+  // RFC004-ART-100: Byrnes Block addition,
+  // 2 Water Street / the Carrall Street
+  // frontage south of the parent block (way
+  // 136251341) — the southern of the two
+  // Byrnes Block polygons, a two-storey
+  // Victorian Italianate painted-brick
+  // commercial block. Identity proven before
+  // any master was trusted: live OSM way
+  // (building:levels 2, brick, Victorian
+  // Italianate, heritage link to Canadian
+  // Register id 2529; nodes lat
+  // 49.28303..49.28326) + the live OSM parent
+  // way 136251327 ('Byrnes Block', Alhambra
+  // Hotel, Elmer H. Fisher, 1887, 209 Carrall
+  // Street) spanning lat 49.28326..49.28349 —
+  // the two ways share the boundary at lat
+  // ~49.28326, the addition directly SOUTH of
+  // the parent + Canadian Register id 2529
+  // read in full (ONE listing for block +
+  // addition: 'a two storey, Victorian
+  // Italianate commercial brick building,
+  // with a later addition to the south
+  // located across a narrow passageway';
+  // DhRs-220; other names Herman Block,
+  // Alhambra, Alhambra Hotel; the listing's
+  // 1886-1887 dates are the original block's)
+  // + the Heritage BC / Vancouver Heritage
+  // Foundation Gastown guide (the addition
+  // to the south built 1888, when the complex
+  // was renamed Byrnes Block — guide-sourced,
+  // not Register-stated) + PCAD id 12620.
+  // THE PARENT IS NOT THIS BUILDING: its
+  // chamfered corner, its arched corner
+  // pediment and its Water Street frontage
+  // belong to way 136251327 and are not
+  // portrayed. Facade as photographed in the
+  // Commons 'Byrnes Block 3.jpg' (the S.E.
+  // corner, from Carrall at Trounce Alley):
+  // two storeys of painted red brick; SIX
+  // second-floor windows with pedimented
+  // hoods; a bracketed projecting cornice
+  // with THREE red brick chimneys over this
+  // segment; a ground floor of broad dark
+  // storefront glazing between cast-iron
+  // columns; the plain common-brick south
+  // wall stands on Trounce Alley. SIGN
+  // AUDIT: NO lettering is portrayed — the
+  // addition's Carrall facade carries no
+  // permanent facade lettering in any
+  // photograph; the complex's one piece of
+  // permanent lettering, the raised '1887
+  // BYRNES BLOCK' of the corner pediment,
+  // stands on the PARENT's corner and is
+  // recorded, not transcribed; tenant
+  // signage and the '209' mews-passageway
+  // numeral are recorded, not transcribed
+  // (the ART-083 rule; dressing). Exactly
+  // one lit window ships: the second floor's
+  // fourth window from the left, warm amber.
+  // 289.5 m from the anchor, the slice's
+  // eightieth unbuilt entry.
+  [136251341, 'byrnes-block-addition'],
 ]);
 
 export function buildingArtKey(building) {

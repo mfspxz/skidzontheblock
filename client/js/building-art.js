@@ -2602,6 +2602,40 @@ export const BUILDING_ART = new Map([
   // the slice's eighty-sixth unbuilt entry.
   // Receipts/RFC004-ART-106.md.
   [297829602, 'lion-hotel'],
+  // Byrnes Block (the parent block), 2 Water St /
+  // 209 Carrall St: the original 1886-87 corner
+  // block of the Byrnes Block complex (Canadian
+  // Register id 2529, DhRs-220 — ONE listing for
+  // the original block, the 1888 addition to the
+  // south across a narrow passageway (way
+  // 136251341, ART-100) and a rear ancillary
+  // structure; this way is the original block
+  // only), Elmer H. Fisher for George Byrnes, the
+  // Alhambra Hotel on its upper floor. Two storeys,
+  // Victorian Italianate, painted red brick on the
+  // two main facades, trapezoidal plan on Maple
+  // Tree Square. The portrait draws the WATER
+  // STREET (north, Register-address) elevation,
+  // west end at the LEFT, terminated at the RIGHT
+  // by the chamfered corner bay dealt face-on:
+  // six second-floor windows with pedimented hoods
+  // along Water plus the corner window, the corner
+  // entry below, dark storefronts between cast-iron
+  // columns, a bracketed cornice and red brick
+  // chimneys. SIGN AUDIT: the arched corner
+  // pediment's raised lettering IS portrayed —
+  // '1887' / 'BYRNES' / 'BLOCK' in raised red-brown
+  // serif capitals on the grey-green trim,
+  // glyph-verified against the building's own
+  // photographs; tenant signage (OK BOOT CORRAL,
+  // SIX ACRES, PECKINPAH), door numerals and the
+  // municipal street signs on the corner piers are
+  // recorded, not transcribed. Exactly one lit
+  // window ships: the main face's fifth window,
+  // warm amber. 302.3 m from the anchor, the
+  // slice's eighty-seventh unbuilt entry.
+  // Receipts/RFC004-ART-107.md.
+  [136251327, 'byrnes-block'],
 ]);
 
 export function buildingArtKey(building) {

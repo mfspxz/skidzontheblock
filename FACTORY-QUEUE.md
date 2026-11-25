@@ -13245,3 +13245,145 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 35): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 36 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 35 —
+  ART-089 (Burrard Iron Works), noted in
+  flight at pass 35 and landed as
+  bcb6c5d. The entry below was verified
+  against its receipt on disk (wsign verify
+  OK), the receipt's presence inside its
+  named commit, and the committed receipt
+  blob's sha256 matching the signed file
+  (275ecf89… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 35. ART-090 (Chinese
+  Times Building, way 299568573) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-089 — BURRARD IRON WORKS
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-089.md, commit
+  bcb6c5d): the sixty-ninth advance of
+  the RFC-004 art slice, dressed 73 of 353
+  named polygons. IDENTITY PROVEN FROM THE
+  WAY'S OWN EVIDENCE BEFORE ANY PHOTOGRAPH
+  WAS TRUSTED: shipped geometry (way
+  295880560, bounds, 269.2 m from the
+  anchor); OSM way read live (220
+  Alexander Street, building industrial,
+  building:levels 2, man_made works;
+  nodes on the south side of Alexander
+  mid-block west of Gore); the company's
+  own catalogue and Maritime Reporter
+  advertisements (Burrard Iron Works
+  Limited, 220 Alexander Street — heavy
+  marine deck machinery); City of
+  Vancouver Archives captions (three 1972
+  photographs captioned "[220 Alexander
+  Street - Burrard Iron Works Ltd.]");
+  the Commons facade photograph whose
+  camera GPS stands on Alexander directly
+  in front of the polygon, with the civic
+  number 220 legible on this building's
+  own door glass. THE 220/235 SPLIT
+  DISCLOSED, NOT SETTLED: directories put
+  the works at 235 Alexander for decades
+  (Wrigley's 1930; BC & Yukon Directories
+  1941-1949; StatCan shipbuilding census
+  1963/1965), and the City's Railtown
+  Historical Context Report (2015,
+  priority place #3) dates the facility
+  at 235 to 1923 and places the company
+  "now across the street at 220
+  Alexander" — the portrait keeps the
+  way's 220 (the way tags this polygon
+  220, its own door carries 220), and the
+  1923 date is NOT claimed for this
+  polygon. NAME TRAPS AVOIDED: The Iron
+  Works (way 866403639) at 235 Alexander
+  across the street (its BURRARD IRON
+  WORKS LIMITED ghost sign and IRONWORKS
+  STUDIO storefront are a different
+  building's, NOT portrayed); the
+  1912-13 Terminal City Iron Works facade
+  at 144-146 Alexander (Canadian Register
+  id 7950, the company's first home, a
+  predecessor structure); Burrard Dry
+  Dock and Burrard Shipyard (different
+  companies). HERITAGE A DISCLOSED
+  NEGATIVE: no Canadian Register entry
+  for 220 or 235 Alexander (the full
+  Vancouver CRHP list checked), no Site
+  Finder page for either address, the
+  Railtown priority-place entry carries
+  no register grade. FACADE GROUNDING:
+  the facade is grounded in the identity
+  photograph: a plain grey concrete west
+  section with one small barred window,
+  the white parapet band carrying BURRARD
+  IRON WORKS, white piers dividing bays
+  of steel sash over rust-red panels, a
+  wide vehicle doorway west-of-centre,
+  a solid rust-red east section with
+  small window and glazed door. ELEVATION:
+  the Alexander Street (north) elevation
+  in map orientation. SIGN AUDIT: BURRARD
+  IRON WORKS PORTRAYED — the building's
+  own permanent painted parapet lettering,
+  flat in the drawn elevation, legible in
+  its own photograph, glyph-verified
+  letter by letter on the accepted master
+  and again on the shipped composite (16
+  letters + 2 spaces). NOT PORTRAYED: the
+  235 building's ghost sign and studio
+  glass script; tenant signs; all
+  changeable dressing; the door's 220
+  (this building's own number, but not
+  dealt as numerals in the accepted
+  master, so no numerals are portrayed).
+  MASTERS: master-b ACCEPTED (sign
+  glyph-correct; the truest grey section;
+  the vehicle doorway in the second bay;
+  exactly one lit window — the western
+  bay, audited by exact mask equality
+  through the build's index maps) with
+  disclosed defects (four window bands
+  dealt where the building has two window
+  levels, a red panel strip above the
+  upper windows the photograph does not
+  show, small capital blocks on the
+  piers, the grey section without its
+  drive-through passage); masters a and c
+  REJECTED (glyph-correct signs, but
+  1018/1019 px content cannot lawfully
+  map to the 2130 px asset width within
+  the family's at-most-twice rule; c also
+  an oversized doorway void, a truncated
+  grey section and an invented X-brace
+  door). BUILD: native pixels only, zero
+  resampling, composite 2130×2481 (PNG
+  sha256 7a464ee8…), installed by the
+  chunked-append writer, readback
+  verified; BOTH axes grown by
+  block-proportional lowest-detail
+  repeats, every source column and row at
+  least once and at most twice. PROOF:
+  suite 20/20; ART-021..088 + WO34
+  superseded in place and green (WO34
+  312/312, registry 76 footprints); boot
+  test OK. Boundary: TEST-VERIFIED at the
+  data level (headless import only, the
+  family standard). The portrait is NOT in
+  the live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Chinese Times Building
+  (way 299568573) — ART-090, in flight,
+  not booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 36): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

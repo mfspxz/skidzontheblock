@@ -18455,3 +18455,222 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 65 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  64 — ART-118 (Brixton Flats), noted in
+  flight at pass 64 and landed as
+  5a4cca0. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-119
+  (Moon Gate, way 1369715858) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as
+  the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-118 — BRIXTON FLATS
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-118.md, commit
+  5a4cca0): the ninety-eighth advance
+  of the RFC-004 art slice, dressed 102
+  of 353 named polygons. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (12,707 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside 5a4cca0, and the
+  committed receipt blob sha256
+  3d971a2c… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  963624584 is ONE building — Brixton
+  Flats, 303 East Pender Street (live
+  OSM: building=apartments,
+  roof:shape=flat, website
+  brixtonflats.com; NO building:levels
+  tag and NO wikidata tag — the
+  ART-113 external-identifier check ran
+  and there is no tag to distrust;
+  nodes lat 49.28043..49.28076, lon
+  −123.09725..−123.09692; north side of
+  E Pender at the NE corner of Gore,
+  proven from the same bbox fetch: the
+  Gore road way, the Pender band, and
+  the Lee Benevolent building at 313 E
+  Pender sharing the way's east edge).
+  A six-storey woodframe Passive House
+  rental building with retail at
+  grade, completed 2018, developer GMC
+  Projects (Jordan Milne), architect
+  Gair Williamson (City CHAPC agenda
+  2015-10-13, DE 418996, the site
+  formerly 450 Gore Street); City
+  Council supported the rezoning (RT-3
+  to CD-1) 2015-03-03. JLL offering
+  brochure: 56 suites, site 9,526 sq
+  ft, Passive House certified; ground
+  retail: Kevin & Kevin Juice Bar &
+  Coffee, GlosSalon, Barbara Restaurant
+  (its own address 305 E Pender).
+  CONFLICTS DISCLOSED, not settled:
+  suites 56 (JLL) vs 59 (Changing
+  Vancouver); completion 2018 (JLL and
+  most listings) vs 'built in 2017'
+  (apartments.com); storeys SIX (JLL,
+  the City rezoning, Changing
+  Vancouver) vs a Zillow listing field
+  'Stories: 5' — the portrait follows
+  SIX. HERITAGE NEGATIVE: NO CRHP entry
+  for 303 E Pender; a 2018 new-build,
+  no register listing for it or any
+  predecessor. The rezoning's Council
+  condition for a new mural on the EAST
+  wall (above the Lee Benevolent
+  Association building, 313 E Pender)
+  is recorded, not portrayed — the east
+  elevation is not drawn. FENCED OFF:
+  the Chinese Nationalist League
+  Building (ART-116) across Pender,
+  First United (ART-111) a block north.
+  PHOTOGRAPHS judged SEQUENTIALLY (the
+  ART-105 hazard rule): NO Commons
+  photograph exists (300 m geosearch =
+  zero files); the facade is grounded
+  in the JLL brochure cover photograph
+  (2839×3672, bf9f9a9c…: SW corner view)
+  + native PIL crops of the face and
+  ground floor, the brochure aerial
+  (1893×1501, 24193b6e…), and the
+  Changing Vancouver 2025 photograph
+  (59819cf2…); brixtonflats.com is
+  Cloudflare-gated and grounded
+  nothing. ELEVATION DRAWN: the PENDER
+  (south, address) elevation, west at
+  LEFT: ground floor (mustard fascia
+  band, frosted teal storefronts,
+  recessed east entrance, plain purple
+  blade panel) + five residential rows
+  of six paired windows in deep
+  mustard-yellow recessed frames, the
+  third column wider with frosted white
+  spandrel panels, light warm-grey
+  brick, thin pale parapet coping.
+  SIGN AUDIT: NO lettering portrayed —
+  no permanent facade lettering or
+  address numerals are legible on this
+  elevation in any photograph inspected
+  (native crops checked); the '305'
+  marking described in a GMC Projects
+  social post could not be
+  glyph-verified on the Pender
+  elevation — recorded, not transcribed;
+  the purple Barbara blade sign is
+  dealt as a PLAIN purple panel (the
+  ART-116 precedent), its tenant
+  lettering recorded not transcribed;
+  tenants' fascia signage and the 'For
+  Lease' poster are changeable
+  dressing, recorded not transcribed.
+  MASTERS (sequential audit): master-a
+  ACCEPTED as base (1120×2240,
+  5f28bd5b…: correct window treatment,
+  spandrel column, fascia band, teal
+  storefronts, east entrance, blade
+  panel, exactly one lit window, no
+  lettering) BUT deals SIX residential
+  rows against the documented FIVE and
+  FIVE window columns against the
+  documented SIX; master-b REJECTED
+  (1920×1280, 393a9eae…: counts right
+  but a full-height white panel stripe
+  over the middle columns that does not
+  exist on the built building, small
+  square windows, no spandrel column).
+  BUILD (native pixels only, zero
+  resampling): content = master-a's
+  bbox at dist>45 from the
+  corner-median plum (89,25,91),
+  1063×1892 — then (1) ROW-UNIT
+  DELETION (the ART-114/117 precedent):
+  the bottom residential unit deleted,
+  6 dealt rows → the documented 5, the
+  lit unit protected; (2) BAY-UNIT
+  DUPLICATION (the horizontal analogue
+  of ART-114's floor-unit duplication):
+  the plain fourth column unit
+  duplicated once, 5 dealt columns →
+  the documented 6, the spandrel
+  column stays third from the left,
+  the lit column untouched; (3) COLUMN
+  REPEAT PLAN (+262) and (4) ROW REPEAT
+  PLAN (+778), lowest-detail
+  unprotected lines, every source line
+  at most twice, lit lines at exactly
+  once; built content 1513×2409 pasted
+  centred (16 px margins) on a plum
+  canvas. LIT WINDOW: exactly one ships
+  (third residential row, first
+  column); the mustard frames share the
+  amber family (the ART-111/116
+  situation), so the invariant uses the
+  flat-core box (r>=238, g<=165, b<=80,
+  r-g>=75) isolating exactly 754 px,
+  all inside the lit panes (asset x
+  206..274, y 984..1054), ZERO strays
+  asset-wide, asserted exactly after
+  every build step. Asset 1545×2441 =
+  exactly 2× the draw rect (bounds
+  772.29 × 1162.72 px plus heightPx
+  58), sha256 9f009406… (1,417,294
+  bytes), installed by the
+  chunked-append writer with readback
+  verify; build DETERMINISTIC (a re-run
+  reproduced the asset byte-for-byte).
+  SIGNATURES VERIFIED FOR REAL by the
+  lane and re-verified by this pass:
+  op=verify OK on all four deliverables
+  (receipt, asset, suite, registry),
+  manifest entries by artifact sha256
+  exactly 1 each, every .sig 152 bytes,
+  all committed inside 5a4cca0,
+  committed blobs byte-identical to the
+  signed files (asset blob re-verified
+  by this pass from HEAD at
+  9f009406…); the lane's 106 paths
+  status-clean after its post-commit
+  restore. PROOF: suite 20/20 (palette
+  floors floored below measured: 88.5%
+  painted, 16.3% brick, 8.5% gold,
+  35.2% dark, 6.2% teal; lit 754 exact
+  asset-wide, 0 strays); supersede run
+  ONCE with counted assertions (387
+  substitutions + History ×10 in
+  021–030 + WO34 registry count
+  104→105 and EXPECTED_NAMES gain) and
+  grep-verified (98 files carry the new
+  count + null check, null example
+  superseded to Moon Gate, way
+  1369715858; 0 stale, exactly 10
+  ART-118 History blocks); full sweep
+  ART-021..118 = 98/98 green, WO34
+  428/428 (registry 105), boot test
+  OK. Ledger entry 1a55aa8ea53b0c3c.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Moon Gate (way
+  1369715858), ART-119, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 65): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

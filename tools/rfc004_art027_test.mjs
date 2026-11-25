@@ -259,6 +259,10 @@
 // polygon (Chinese Cultural Centre - East Wing, way 867181096); the
 // audit invariant moves 77 -> 78 and the null example moves to
 // Bodega Studios (way 136251330).
+// History: ART-095 (2026-11-25) dressed the seventy-ninth named
+// polygon (Merchants Bank, way 299753768), resolving the ordering
+// flag ART-094 raised; the audit invariant moves 78 -> 79 and the
+// null example stays at Bodega Studios (way 136251330).
 // History: RFC004-ART-067 (2026-11-24) registered a
 // fifty-first dressed named polygon (The View,
 // way 482919232); the audit count and the
@@ -482,7 +486,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 78 named polygons dressed after ART-080', dressedNamed.length === 78,
+check('audit: exactly 79 named polygons dressed after ART-080', dressedNamed.length === 79,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Regent Hotel: registry, geometry, asset, placement ---

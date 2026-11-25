@@ -2085,6 +2085,47 @@ export const BUILDING_ART = new Map([
   // its doors and circular transom lit. 274.6 m from the
   // anchor, the slice's seventy-fourth unbuilt entry.
   [867181096, 'chinese-cultural-centre-east-wing'],
+  // Merchants Bank, 1 West Hastings Street: the 1913
+  // 'temple bank' of the Merchants Bank of Canada
+  // (Canadian Register id 1518; other name Bank of
+  // Montreal, into which the Merchants Bank merged in
+  // 1922), designed by Somervell & Putnam -- an imposing
+  // three-storey stone Beaux Arts (Neoclassical Revival)
+  // structure on the north side of West Hastings at the
+  // corner of Carrall, its semi-triangular plan angled
+  // to the CPR spur line removed in 1931 (the land is
+  // now Pioneer Place, Pigeon Park). The Carrall Street
+  // (angled, park-facing) elevation is drawn in map
+  // orientation, the Hastings (southwest) end at the
+  // portrait's left: five bays between near-Corinthian
+  // pilasters, the tall ground floor's tall windows with
+  // carved panels above the recesses and cast-iron lamp
+  // standards between them on a granite base, two upper
+  // floors of paired sash windows with carved metal
+  // spandrel panels, the festooned frieze and elegant
+  // cornice. The facade grounds in the period photograph
+  // of the building itself (Construction journal, April
+  // 1918, via Wikimedia Commons), judged against the
+  // Register's character-defining elements. SIGN AUDIT:
+  // NO lettering is portrayed on the drawn elevation --
+  // its frieze carries festoons only; the building's
+  // carved name frieze, THE MERCHANTS BANK OF CANADA,
+  // stands over the curving corner entranceway on the
+  // undrawn Hastings face and is recorded, not
+  // transcribed (the ART-080/088 precedent). Exactly one
+  // lit window ships: the fifth bay's second-floor pair,
+  // both sashes lit. Disclosed build remedy: the
+  // accepted master dealt three upper window rows; the
+  // short top row and its spandrel band were deleted in
+  // the build (the family's band-deletion massing
+  // remedy) to leave the documented two upper floors.
+  // 275.0 m from the anchor, the slice's seventy-fifth
+  // unbuilt entry -- dressed out of the chain's
+  // nearest-first order to resolve the ART-094 flag: the
+  // polygon stood nearer than Bodega Studios and
+  // unbuilt, passed over without a recorded reason; the
+  // geometry proves it a distinct, genuine building.
+  [299753768, 'merchants-bank'],
 ]);
 
 export function buildingArtKey(building) {

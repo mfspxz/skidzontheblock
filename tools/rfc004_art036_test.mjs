@@ -60,7 +60,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 78 named polygons dressed after ART-080', dressedNamed.length === 78,
+check('audit: exactly 79 named polygons dressed after ART-080', dressedNamed.length === 79,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Commercial Block: registry, geometry, asset, placement ---

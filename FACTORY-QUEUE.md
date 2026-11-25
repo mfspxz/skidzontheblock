@@ -9128,3 +9128,176 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 11): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 12 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 11 —
+  ART-066 (the art slice continuing
+  outward). The entry below was verified
+  against its receipt on disk (wsign
+  verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file, before writing — the
+  pass 7 standard, held at passes 8, 9,
+  10 and 11. ART-066 landed after the v14
+  bundle was assembled (from HEAD 95a4fc3)
+  and is NOT in it; it rides the next
+  bundle, stated on its entry. ART-067
+  (The View, way 482919232) is IN FLIGHT
+  at the time of this pass and is NOT
+  booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did not.
+- RFC-004 ART 066 — TEMPLETON BUILDING DONE
+  2026-11-24 (receipts/RFC004-ART-066.md):
+  forty-sixth advance. Templeton
+  Building, OSM way 299584078, 9 E
+  Hastings (NE corner of E Hastings and
+  Carrall, Gastown) — a two-storey
+  masonry Edwardian commercial building
+  built c. 1895 as a grocery store for
+  William Templeton (later Vancouver's
+  sixth mayor), enlarged early in the
+  1900s by Mrs. Templeton; E.S.
+  Knowlton's drug store from 1910, its
+  1910 shelves and cases retained;
+  renovated in 2001 by the Portland
+  Hotel Society (The Interurban arts
+  and crafts space); formally
+  designated 2003 (Heritage
+  Designation, Vancouver Charter
+  s.593), Canadian Register id 8270,
+  Fed/Prov/Terr identifier DhRs-127,
+  Site Finder protection M. THE
+  ADDRESS DISCLOSED, NOT SETTLED: the
+  way and the Register give 9 East
+  Hastings Street; the Site Finder
+  gives the range 1-15 E Hastings St
+  for the same building; the portrait
+  carries no number and the registry
+  comment records both. DATE ALSO
+  DISCLOSED: the Register says built
+  c. 1895 and the Site Finder says
+  1895; the way carries no date; a web
+  guide's "(1906)" was found in search
+  and not relied on; the portrait
+  carries no date. STOREYS AND
+  MATERIAL AGREE across the way (2
+  levels, brick), the Register
+  ("two-storey masonry") and the Site
+  Finder — no discrepancy to disclose
+  there. ELEVATION DISCLOSED: the
+  portrait draws the East Hastings
+  (address) elevation — the elevation
+  the Register's own photograph
+  captions; the Carrall Street facade
+  is the more ornate one (pilasters,
+  the stepped brick detail the
+  Register names — the Site Finder
+  records pilasters on the Carrall
+  side only) and is not the drawn
+  elevation; the chamfered corner
+  entry is flattened into the drawn
+  elevation's west end per series
+  convention. Two further photographs
+  on the Register page depict other
+  buildings (related places) and
+  Commons holds no photograph of this
+  building — neither used, both
+  disclosed. BUILT:
+  client/assets/buildings/
+  templeton-building.png — 1628×1316,
+  sha256 4f085da0…, EXACTLY 2× its draw
+  rect + registry entry [299584078,
+  'templeton-building']. SIGN AUDIT:
+  NO permanent building-name lettering
+  stands on the building and none was
+  portrayed. The one lettered element
+  legible in the ground-truth
+  photograph is the corner
+  storefront's transom panel, etched
+  with a tenant name reading THE
+  WIDOW — tenant signage on glass,
+  changeable with the tenancy, NOT
+  transcribed (the ART-063 precedent:
+  tenant window lettering not
+  transcribed). NOT transcribed:
+  street-name and traffic signage in
+  the photographs, storefront window
+  posters and merchandise text, the
+  hanging baskets and planters
+  (changeable dressing). THREE
+  masters: master2 REJECTED on
+  fenestration and dress (arched
+  window tops against the documented
+  flat one-over-one double-hung sash
+  form — a character-defining
+  element — and brick pilaster strips
+  drawn between the Hastings windows
+  where the Site Finder records
+  pilasters on the Carrall side only),
+  master3 REJECTED on the ground floor
+  and the light (four oversized
+  four-pane storefront units without
+  the documented transom division,
+  flat salmon brick against the
+  photograph's variegated red brick,
+  and a lit ground-floor storefront),
+  master1 ACCEPTED — seven tall
+  flat-topped one-over-one sashes with
+  dark green frames and pale stone
+  sills in plain red brick (no
+  pilasters, per the Site Finder's
+  Hastings note), the dark grey
+  sheet-metal cornice with its dentil
+  row, the stepped red-brick corbel
+  course, the full-width rusticated
+  stone band, dark green storefronts
+  with transom windows between brick
+  piers, the corner door with the
+  alternating quoin strip at the left
+  edge at both levels. Accepted-master
+  defects disclosed, not repainted:
+  THREE windows are lit (windows 2, 3
+  and 5 of seven — 16,504 / 16,674 /
+  16,627 lit px asserted by the build
+  before compositing; 0 lit px in the
+  four dark windows and anywhere else)
+  against the series' two-lit habit —
+  the ART-059 precedent governs: the
+  count is the master's and stands
+  disclosed; the rusticated stone band
+  is drawn as rounded, boulder-like
+  blocks where the building's band is
+  rough-faced rectangular stone (its
+  position, continuity and pale tone
+  are right, its block shape is the
+  master's reading); a pale string
+  course stands at the storefront head
+  where the photograph shows the dark
+  green storefront fascia band; the
+  dentil row directly under the
+  cornice is drawn in grey metal tones
+  where the documented stepped detail
+  is brick (the stepped brick corbel
+  course below it carried in brick as
+  documented). Build: columns shed
+  198 by lowest-vertical-detail drop
+  over eight measured segments, rows
+  grew 222 by block-proportional
+  repeat over six measured blocks,
+  native pixels only, zero resampling.
+  Proof: rfc004_art066_test 20/20
+  (dressed count 50), ART-021..065
+  superseded in place, WO34 220/220,
+  BOOT OK. Commit de9e3fd.
+  TEST-VERIFIED in-tree. NOT in the v14
+  bundle (landed after its assembly) —
+  rides the next bundle. NEXT IN SLICE
+  ORDER: The View (way 482919232) —
+  ART-067, IN FLIGHT at this pass, not
+  booked.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 12): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

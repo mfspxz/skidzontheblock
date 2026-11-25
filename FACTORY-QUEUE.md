@@ -11290,3 +11290,174 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 24): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 25 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 24 —
+  ART-078 (Desrosiers Block), noted in
+  flight at pass 24 and landed as 7d413df.
+  The entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed file
+  (c26eec15… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 24. ART-079 (Vancouver
+  Gas Company Warehouse, way 136962416)
+  is IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand as
+  the receipt states them: no entry below
+  promotes a boundary its receipt did not.
+- RFC004 ART-078 — DESROSIERS BLOCK
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-078.md, commit
+  7d413df): the fifty-eighth advance of
+  the RFC-004 art slice, dressed 62 of
+  353 named polygons. IDENTITY VERIFIED
+  FOUR WAYS (shipped geometry; OSM way
+  299582432 fetched live: addr 6-8 East
+  Hastings, Edwardian, levels 2,
+  start_date 1901; Canadian Register id
+  8271 read in full, DhRs-126, designated
+  2003; the photographic record incl. the
+  Register's front-facade photograph
+  hpimages 29531 and the 2011 Commons
+  Holden photograph, whose frame catches
+  this facade at the tower's base): the
+  two-storey Edwardian commercial block
+  built 1901 by contractor P.J. Donahue
+  for Michael Desrosiers, plumber and
+  stove retailer. (The Register's own
+  information table spells the builder
+  "Donohue" against its text's "Donahue"
+  — the discrepancy is the Register's,
+  noted on the receipt.)
+  Character-defining elements: moulded
+  sheet-metal parapet; projecting
+  pediment inscribed "Desrosiers Block"
+  supported by circular columns on each
+  side; stone decorated brackets
+  supporting a cornice with dentils;
+  medallions at the top of three stone
+  pilasters; four large double-hung
+  one-over-one sash windows set in stone
+  surrounds; rusticated stone string
+  courses; a horizontal stepped string
+  course above the windows. DATE
+  DISCLOSED, NOT SETTLED: the Register
+  and OSM give construction in 1901;
+  Heritage Vancouver gives 1899 and
+  records a further crowning section
+  stating 1899 that stood until at least
+  1936 — that section is lost, is NOT
+  portrayed, and the portrait carries no
+  date. ADDRESS DISCLOSED: 6 East
+  Hastings (the Register), 6-8 (OSM),
+  filed under 8 East Hastings (the
+  Heritage Site Finder); the portrait
+  carries no number. A MISREADING
+  AVOIDED: the red-brick building with
+  arched windows at the left edge of the
+  2011 Holden photograph is the Con Jones
+  Building (20 East Hastings, east of the
+  Holden), not this building — the
+  Desrosiers Block is the pale stone
+  facade west of the Holden, proven by
+  the Register photograph, by the OSM
+  footprint's position between the
+  Pennsylvania and Holden polygons in the
+  shipped geometry, and by the pediment
+  inscription visible in the 2011 frame.
+  ELEVATION: the East Hastings (address)
+  elevation is drawn — the building's
+  only lettered elevation and its
+  documented front; by the series'
+  map-orientation rule the east end
+  stands at the portrait's right. SIGN
+  AUDIT: DESROSIERS BLOCK is portrayed
+  letter-exact on the pediment panel, in
+  capitals, on one line — 15 glyphs. The
+  Register documents the inscription
+  verbatim as a character-defining
+  element; in the 2011 photograph the
+  letterforms DESROSIERS BL read
+  glyph-by-glyph clear of the trolley
+  wires, the remainder wire-crossed, so
+  the full text rests on the Register's
+  documented wording — the ART-072
+  legibility pattern, disclosed. The
+  lettering was verified glyph-by-glyph
+  on native crops of the accepted master
+  and of the shipped composite. Not
+  transcribed: the LIBERTY MARKET awning
+  and the OPEN neon in the 2011
+  photograph, the MARKET fascia in the
+  Register photograph — tenant dressing,
+  all of it. MASTERS: master1 rejected
+  (eight-pane French windows against the
+  documented one-over-one sash, a blank
+  boarded storefront against the
+  documented retail glass — despite
+  letter-exact pediment text), master2
+  rejected (the pediment lettering set on
+  two lines, against the Register's
+  documented single inscribed line),
+  master3 accepted with disclosed defects
+  (the medallions read as floral rosettes
+  rather than plain discs; the parapet's
+  end posts are ball-topped, where the
+  record's circular columns flank the
+  pediment itself; the rusticated band
+  reads heavier than the record's string
+  course; the window frames read dark
+  where the photographs show them
+  reddish-brown to beige) and exactly two
+  lit windows as generated (upper bays 2
+  and 4), so no lit correction. BUILD:
+  native pixels only, composite 420×2484
+  (PNG sha256 ad338bbe…; 450,524 bytes),
+  installed to
+  client/assets/buildings/desrosiers-block.png
+  by the chunked-append writer, readback
+  hash verified byte-identical; the
+  content box by the painted-fraction
+  rule; columns shed 915 → 420 in three
+  zones — the pediment's sign span sheds
+  by UNIFORM STRIDE at the global ratio
+  (139 of 297 ink columns survive in
+  stride order; the glyphs and the word
+  gap keep their proportions), the two
+  outer zones by window-centred segments
+  dropping lowest-detail columns, plain
+  wall first and window glass last. A
+  FIRST BUILD WAS REJECTED AT VIEW AND
+  REBUILT, DISCLOSED: protecting every
+  letter-ink column at exactly one copy
+  (the ART-072 rule) left the
+  detail-sorted shed only the spacing
+  columns to eat around the protected
+  span, and the composite read
+  DESROSIERSBLOCK as one merged string;
+  the stride build replaced it. Rows grow
+  1551 → 2484 by block-proportional
+  repeat over five blocks; every source
+  column is used at most once and every
+  source row at most twice (asserted);
+  exactly two lit cells asserted by the
+  window-cell grid before and after
+  compositing (upper bays 2 and 4).
+  PROOF: suite 17/17; ART-021..077 + WO34
+  superseded in place and green (WO34
+  268/268, registry 65); the full sweep
+  ART-021..078 + WO34 + boot test is
+  green on the final tree. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15 bundle
+  (which carries through ART-072); it
+  rides the next deploy. Next: Vancouver
+  Gas Company Warehouse (way 136962416)
+  — ART-079, in flight, not booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 25): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

@@ -2292,6 +2292,64 @@ export const BUILDING_ART = new Map([
   // 286.1 m from the anchor, the slice's
   // seventy-eighth unbuilt entry.
   [298855110, 'chinese-cultural-centre'],
+  // RFC004-ART-099: North Star Hotel, 5 West
+  // Hastings Street (way 299753771) — a four-storey
+  // red brick Victorian Italianate commercial
+  // building at the southern edge of Gastown,
+  // immediately west of the Merchants Bank
+  // (ART-095) along Hastings. Identity proven
+  // before any master was trusted: live OSM way
+  // (5 West Hastings St, building:levels 4, brick,
+  // Victorian Italianate, roof:colour #696A6F,
+  // wikidata Q17017015) + Canadian Register id
+  // 8616 read in full (formally recognized
+  // 2003/01/14, Heritage Designation under the
+  // Vancouver Charter s.593; DhRs-505; other names
+  // n/a; construction date and architect NOT
+  // stated) + Wikipedia read in full (completed at
+  // an unidentified date between the 1890s and
+  // 1904; the George William Grant attribution is
+  // stated only as 'may have been') + City council
+  // report RTS 10722 (the building as 'the
+  // Canadian North Star', 31 SRA rooms, closed
+  // 1999, 30-year housing agreement from 2016).
+  // NAME TRAP AVOIDED: the geometry's 'North Star
+  // Hotel' is the building's LATEST name
+  // (post-1980s); from 1913 to the 1980s it was
+  // the Drexel Rooms, and the Register lists it by
+  // address only. DISCLOSED CONFLICT: the
+  // Register's character-defining text places the
+  // semi-circular arches over fourth-storey
+  // windows; the building's own photographs (the
+  // Commons '5 West Hastings.jpg' and the 2006
+  // 'North Star Squat.png' Wikipedia carries) show
+  // the arched row on the THIRD storey, rectangular
+  // windows on the fourth — the portrait follows
+  // the photographs. PHOTOGRAPH TRAP AVOIDED:
+  // Commons '7 West Hastings Vancouver.jpg'
+  // depicts the west neighbour (green metal
+  // cornice with crest, triple windows, green
+  // storefront), NOT this building. Facade as
+  // photographed: red-painted cornice band over a
+  // stepped brick dentil course; fourth floor of
+  // rectangular double-hung windows; a stone
+  // string band; third floor of four round-arched
+  // double-hung windows with decorative notched
+  // brick arch rings, rusticated stone sills and
+  // a recessed stone panel below each; second
+  // floor rectangular with stone sills; dark
+  // modern storefront with the recessed entrance
+  // door at the portrait's right. SIGN AUDIT: NO
+  // lettering is portrayed — no permanent facade
+  // lettering exists in either photograph; the
+  // '5 W.' door mark, the grille text, the lease
+  // signage and the 2006 protest banners are
+  // recorded, not transcribed (the ART-083 rule;
+  // dressing). Exactly one lit window ships: the
+  // second floor's second window from the left,
+  // warm amber. 286.8 m from the anchor, the
+  // slice's seventy-ninth unbuilt entry.
+  [299753771, 'north-star-hotel'],
 ]);
 
 export function buildingArtKey(building) {

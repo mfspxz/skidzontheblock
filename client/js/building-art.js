@@ -4578,6 +4578,95 @@ export const BUILDING_ART = new Map([
   // the anchor.
   // Receipts/RFC004-ART-130.md.
   [295869694, 'ubc-learning-exchange'],
+  // ART-131: Santiago Lodge,
+  // 333 Powell Street (way
+  // 297830102) — the THREE-
+  // storey brick supportive-
+  // housing block (25 studio
+  // units, The Bloom Group)
+  // that also houses May's
+  // Place Hospice (Providence
+  // Health Care, six beds) at
+  // the one address; the SOUTH
+  // (Powell Street) elevation,
+  // west at LEFT, grounded in
+  // the operator's own four
+  // photographs of the built
+  // building (header + three
+  // tiles, judged sequentially):
+  // the red-brick ground floor
+  // with its recessed black
+  // barred gate at the west
+  // end, the wide transomed
+  // window, the narrow window,
+  // the third window, the
+  // beige steel entrance door
+  // at the east end with the
+  // metal numerals 333 (photo-
+  // graph-legible, portrayed)
+  // and the applied Santiago
+  // Lodge sign plaque dealt as
+  // the plain panel it is
+  // (dressing, not transcribed);
+  // the flat canopy on diagonal
+  // cable stays over the ground
+  // floor; the upper floors
+  // split red brick (west) /
+  // buff brick (east) with
+  // white-framed windows and
+  // the small railed balcony at
+  // the east end of the second
+  // floor. HERITAGE NEGATIVE,
+  // proven two ways (City
+  // dataset 300 m: 32 sites,
+  // none at 333 Powell; full
+  // CRHP Vancouver list: no
+  // hit). Storey conflict
+  // disclosed (a 2019 City
+  // staff answer's text says
+  // four, its own correction
+  // says three; OSM levels=3;
+  // the portrait follows
+  // three). The third floor's
+  // south face is photographed
+  // in NO inspectable source —
+  // dealt following the second
+  // floor's documented pattern
+  // and labelled JUDGEMENT on
+  // the receipt. Master-d
+  // accepted (masters a/b/c
+  // rejected: pale lit fill +
+  // blob numerals / two ground
+  // windows + panelled door /
+  // a fourth window row dealt
+  // on the buff half);
+  // background flattening
+  // 275,781 px; interior plum
+  // pockets 9,613 px in 7
+  // components — five railing
+  // slits at the east balcony
+  // and the two canopy-overhang
+  // notches at the sides — ALL
+  // dealt see-through, leak
+  // class ZERO; growth plans
+  // on both axes (lit lines
+  // exactly once, every other
+  // line <=2x — the ART-128
+  // plan) 1247 -> 1469 columns
+  // and 1597 -> 2431 rows to
+  // exactly 2x the draw rect
+  // (1469x2431). LIT INVARIANT:
+  // the wide second-floor
+  // window in the buff half
+  // glows amber (one lit
+  // window); the predicate
+  // isolates exactly 23,806 px
+  // on the asset, ALL inside
+  // field x 1109..1217,
+  // y 1166..1424, zero strays.
+  // 337.0 m from the anchor.
+  // Receipts/RFC004-ART-131.md.
+  [297830102, 'santiago-lodge'],
 ]);
 
 export function buildingArtKey(building) {

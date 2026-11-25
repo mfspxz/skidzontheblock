@@ -223,7 +223,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 114 named polygons dressed after ART-112', dressedNamed.length === 114,
+check('audit: exactly 115 named polygons dressed after ART-112', dressedNamed.length === 115,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Cecilia House: registry, geometry, asset, placement ---
@@ -232,8 +232,8 @@ const src = byId.get(ID);
 check('geometry carries way 297830100', Boolean(src));
 check('way 297830100 is Cecilia House', src && src.name === 'Cecilia House', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to cecilia-house', buildingArtKey({ id: ID }) === 'cecilia-house');
-check('buildingArtKey stays null for the next unbuilt slice entry (Santiago Lodge)',
-  buildingArtKey({ id: 297830102 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (è¯å…‰é›·è—å¯º)',
+  buildingArtKey({ id: 297424756 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'cecilia-house.png');
 check('asset cecilia-house.png exists', existsSync(file));

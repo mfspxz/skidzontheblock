@@ -334,6 +334,12 @@
 // the next-unbuilt example below were superseded
 // in place to match, per this file's convention.
 // The ART-29 checks proper are unchanged.
+// History: RFC004-ART-079 (2026-11-25) registered a
+// sixty-third dressed named polygon (Vancouver Gas
+// Company Warehouse, way 136962416); the audit count and
+// the next-unbuilt example below were superseded
+// in place to match, per this file's convention.
+// The ART-29 checks proper are unchanged.
 //// Proven here, at the data level (the WO34 suite's standard):
 //   - the audit invariants: every WO-4 named building resolves
 //     to bespoke art (registry footprint or storefront card);
@@ -391,7 +397,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 62 named polygons dressed after ART-078', dressedNamed.length === 62,
+check('audit: exactly 63 named polygons dressed after ART-079', dressedNamed.length === 63,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Hampton Hotel: registry, geometry, asset, placement ---
@@ -400,8 +406,8 @@ const src = byId.get(ID);
 check('geometry carries way 299348074', Boolean(src));
 check('way 299348074 is Hampton Hotel', src && src.name === 'Hampton Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to hampton-hotel', buildingArtKey({ id: ID }) === 'hampton-hotel');
-check('buildingArtKey stays null for the next unbuilt slice entry (Vancouver Gas Company Warehouse)',
-  buildingArtKey({ id: 136962416 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Keefer House)',
+  buildingArtKey({ id: 1364673705 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'hampton-hotel.png');
 check('asset hampton-hotel.png exists', existsSync(file));

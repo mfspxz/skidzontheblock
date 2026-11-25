@@ -1299,6 +1299,36 @@ export const BUILDING_ART = new Map([
   // fifty-eighth unbuilt entry.
   // Receipts/RFC004-ART-078.md.
   [299582432, 'desrosiers-block'],
+  // Vancouver Gas Company Warehouse, 135 Keefer
+  // Street: the narrow four-storey brick
+  // warehouse and meter repair shop built in
+  // 1910 for the Vancouver Gas Company to
+  // designs by Sharp and Thompson (Canadian
+  // Register id 2049, DhRs-470, listed 2004;
+  // the Heritage Site Finder files it under
+  // 133 Keefer -- disclosed on the receipt,
+  // not settled), the only extant building of
+  // the first coal gas manufacturing complex
+  // on the False Creek shore, rehabilitated
+  // in 2009-10 as The Keefer. Drawn on its
+  // Keefer Street (address) elevation in map
+  // orientation (the east end at the
+  // portrait's right): pale cream-white
+  // glazed-brick piers at both edges, a raised
+  // glazed-brick parapet over a heavy dark
+  // cornice and dark frieze band, three upper
+  // floors of four bays of paired small-paned
+  // sash windows in a dark window wall with
+  // dark brown panelled spandrels between the
+  // floors, and the dark storefront with its
+  // recessed entrance at the east end. No
+  // permanent facade lettering exists -- the
+  // tenant plaque by the door and the painted
+  // sign on the west wall are dressing and
+  // were not transcribed. 250.1 m from the
+  // anchor and the slice's fifty-ninth
+  // unbuilt entry. Receipts/RFC004-ART-079.md.
+  [136962416, 'vancouver-gas-company-warehouse'],
 ]);
 
 export function buildingArtKey(building) {

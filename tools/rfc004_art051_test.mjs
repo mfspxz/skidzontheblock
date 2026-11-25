@@ -103,7 +103,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 51 named polygons dressed after ART-067', dressedNamed.length === 51,
+check('audit: exactly 52 named polygons dressed after ART-068', dressedNamed.length === 52,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- East: registry, geometry, asset, placement ---
@@ -112,8 +112,8 @@ const src = byId.get(ID);
 check('geometry carries way 299568583', Boolean(src));
 check('way 299568583 is East', src && src.name === 'East', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to the-east', buildingArtKey({ id: ID }) === 'the-east');
-check('buildingArtKey stays null for the next unbuilt slice entry (Town and Robinson Block)',
-  buildingArtKey({ id: 136571585 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Yue Shan Society Buildings)',
+  buildingArtKey({ id: 1364855191 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'the-east.png');
 check('asset the-east.png exists', existsSync(file));

@@ -916,6 +916,38 @@ export const BUILDING_ART = new Map([
   // slice's forty-seventh unbuilt entry.
   // Receipts/RFC004-ART-067.md.
   [482919232, 'the-view'],
+  // Town and Robinson Block, 214 Carrall St: the
+  // 1889 two-storey Victorian Italianate masonry
+  // hotel block on the east side of Carrall in
+  // Gastown, designed by Charles Osborn
+  // Wickenden, built by McGhie and McLuckie,
+  // designated 2003 (Vancouver Charter s.593;
+  // Canadian Register id 2513), also the Kings,
+  // Klondike and Greyhound hotels, today the
+  // Blarney Stone's building. The portrait draws
+  // the Carrall Street (address) elevation on the
+  // Wikimedia Commons photographs: teal-painted
+  // brick under a shallow parapet with a
+  // corbelled brick course, seven segmental-arch
+  // 1-over-1 sash windows with cream frames over
+  // the continuous sandstone sill course and its
+  // row of pale plates, the black sheet-metal
+  // cornice between the storeys, and the black
+  // storefront with its panelled folding doors,
+  // transom panels and stone footings, exactly
+  // two lit windows. The address range is
+  // disclosed, not settled: the way and the
+  // Register say 214 Carrall, the Vancouver
+  // Heritage Register lists the block at 214-218
+  // Carrall. No permanent building-name lettering
+  // stands on the building and none was
+  // portrayed; the Blarney Stone's projecting
+  // neon sign and the 214 door number are the
+  // tenancy's signage and were not transcribed.
+  // 230.5 m from the anchor and the slice's
+  // forty-eighth unbuilt entry.
+  // Receipts/RFC004-ART-068.md.
+  [136571585, 'town-and-robinson-block'],
 ]);
 
 export function buildingArtKey(building) {

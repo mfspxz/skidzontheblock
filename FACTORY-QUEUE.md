@@ -8894,3 +8894,106 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 9): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 10 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 9 —
+  ART-064 (the art slice continuing
+  outward). The entry below was verified
+  against its receipt on disk (wsign
+  verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file, before writing — the
+  pass 7 standard, held at passes 8 and 9.
+  ART-064 landed after the v14 bundle was
+  assembled (from HEAD 95a4fc3) and is NOT
+  in it; it rides the next bundle, stated
+  on its entry. ART-065 (Firehall Number
+  1, way 297829050) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  Boundaries stand as the receipt states
+  them: no entry below promotes a boundary
+  its receipt did not.
+- RFC-004 ART 064 — FRAMEWORK DONE
+  2026-11-24 (receipts/RFC004-ART-064.md):
+  forty-fourth advance. Framework, OSM
+  way 297295627, 231 E Pender — a freehold
+  strata condominium (strata plan
+  EPS3098), developed by Porte, built by
+  Marcon, designed by Bingham & Hill,
+  completed 2016; 61 homes over 8 storeys
+  with 4,039 sf of retail at grade per
+  the trade record. HERITAGE COLLISION
+  DISCLOSED: the address's Vancouver
+  Heritage Register listing (municipal
+  id 7791) belongs to the site's
+  predecessor — the Lion's Gate Super
+  Service Station, opened by Shell in
+  1931 as its 20th BC location, later
+  Henry's Service Station, demolished
+  for the condominium project that became
+  Framework (Scout Magazine); Framework
+  itself, built 2016, has NO heritage
+  register entry of its own in any source
+  found, and none is claimed. The 2012
+  Commons photographs named for this
+  address depict the STATION, identified
+  from their metadata — NOT used as
+  facade reference; facade ground truth
+  is Marcon's own portfolio photograph.
+  STOREY + UNIT COUNTS DISCLOSED, NOT
+  SETTLED: the way tags 9 levels / 64
+  flats; the strata/MLS record says 8
+  storeys / 61 homes; the photograph
+  shows 8 visible levels (ground floor,
+  six balcony floors, set-back
+  penthouse), and the portrait carries
+  the photograph's eight — no source
+  silently preferred. BUILT:
+  client/assets/buildings/framework.png
+  — 1337×2513, sha256 70d680b2…, EXACTLY
+  2× its draw rect + registry entry
+  [297295627, 'framework']. SIGN AUDIT
+  IS A NEGATIVE: no permanent building
+  -name lettering stands on the facade,
+  so none was portrayed; NOT transcribed:
+  the "umaluma" tenant sign, the FOR
+  LEASE poster (temporary, changeable
+  dressing), the "231" door number (the
+  ART-063 door-number precedent). FIVE
+  masters: four REJECTED on massing
+  (eight balcony floors with the entrance
+  misplaced; the middle slab at five
+  floors against the west slab's six;
+  seven floors with ochre bays; ten
+  floors), master 5 ACCEPTED — the
+  cleanest read, the only master with
+  exactly two lit windows — but it drew
+  ten balcony floors, and per the
+  ART-051 BAND-DELETION precedent the
+  build deleted four whole floor units
+  (F2, F3, F5, F10) to restore the
+  documented six, asserting the two lit
+  windows survive only on the fifth
+  remaining floor (F8: 8,945 lit px;
+  every other floor ≤ 11) and red slot
+  frames on every remaining floor.
+  Accepted-master defects disclosed, not
+  repainted: two grey roof boxes between
+  the penthouse's salmon blocks, the
+  ground band running continuously
+  across all three storefronts, the
+  plain storefront glass. Proof:
+  rfc004_art064_test 21/21 (dressed count
+  48), ART-021..063 superseded in place,
+  WO34 212/212, BOOT OK. Commit 5b096b4.
+  TEST-VERIFIED in-tree. NOT in the v14
+  bundle (landed after its assembly) —
+  rides the next bundle. NEXT IN SLICE
+  ORDER: Firehall Number 1 (way
+  297829050) — ART-065, IN FLIGHT at this
+  pass, not booked.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 10): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

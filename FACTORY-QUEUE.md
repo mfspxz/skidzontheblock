@@ -17476,3 +17476,185 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 60 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  59 — ART-113 (Burns Block), noted in
+  flight at pass 59 and landed as
+  9b302c0. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-114
+  (188 Keefer, way 136962402) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-113 — BURNS BLOCK
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-113.md, commit
+  9b302c0): the ninety-third advance
+  of the RFC-004 art slice, dressed 97
+  of 353 named polygons. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (9,040 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside 9b302c0, and the
+  committed receipt blob sha256
+  bdaf7120… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  264402765 is 18 West Hastings Street
+  — live OSM: building=residential,
+  levels 6, start_date 1910,
+  name:etymology Patrick Burns,
+  heritage link to Canadian Register
+  id 8618, read in full: the
+  six-storey white glazed-brick
+  Edwardian commercial block built
+  1909–10 for Patrick Burns of
+  P. Burns & Company (head office +
+  retail moved from 37 W Cordova;
+  symmetrical design, glazed brick,
+  massive classically-inspired
+  sheet-metal cornice, stone trim,
+  main-floor storefront with brick
+  pilasters; VHF Site Finder 16–18 W
+  Hastings agrees). THE NAME TRAP
+  settled from the registers (the
+  ART-092 case): the way's wikidata
+  tag Q107125481 is a DIFFERENT Burns
+  Block — 342 Water Street, DhRs-252,
+  built 1899 — fenced off entirely, as
+  are the Dominion Building and the
+  modern slab immediately east in the
+  photograph. DATES DISCLOSED, not
+  settled: Register/Site Finder/OSM
+  1909–10 vs the 2021 BC Housing
+  release's '1908-09' — the portrait
+  follows the Register. NO original
+  architect named anywhere (the 2011
+  rehabilitation was Bruce Carscadden
+  Architect for Reliance — renovation
+  only). LIFE RECORDED: SRO closed
+  March 2006 on Fire By-law
+  violations; HRA rehabilitation
+  reopened 2011 as 30 micro-loft
+  units; purchased by the Province in
+  2021, operated by Atira Women's
+  Resource Society as supportive
+  housing for women. ELEVATION DRAWN:
+  the HASTINGS (south, address)
+  elevation, west end at the
+  portrait's LEFT, from the building's
+  own Commons photograph (Mpeel 2022,
+  judged SEQUENTIALLY per the ART-105
+  hazard rule): five upper floors of
+  FOUR wide dark-framed windows each
+  (three-pane transom over one large
+  pane), white glazed brick, massive
+  dentilled dark cornice, dark
+  storefront band, barred glazed
+  storefront between white brick
+  pilasters. SIGN AUDIT: the '18'
+  numerals ARE portrayed — permanent
+  fabric, photograph-legible, large
+  white serif numerals on the dark
+  transom panel over the EAST-end
+  entrance, placement following the
+  photograph, glyph-verified on native
+  crops of the master AND the finished
+  asset (the '8' waist dealt chunky,
+  disclosed); the flanking notice
+  boards are changeable dressing,
+  recorded not transcribed; no other
+  lettering exists on this elevation.
+  MASTERS (two generations, sequential
+  audit): master-a ACCEPTED (exactly
+  ONE lit window, third upper row
+  third bay, pale amber core; dealt
+  defects disclosed: warm halo on the
+  brick around the lit window + warm
+  gradient in the window above — the
+  tight box isolates the pane's 2,292
+  px bright core with zero strays —
+  faint vertical seams between bays,
+  entrance dealt as a plain dark
+  door); master-b REJECTED (storefront
+  dealt as gridded glass blocks
+  against the photograph's barred
+  storefront, facade over-tall, '18'
+  panel undersized). BUILD (native
+  pixels only, zero resampling):
+  content 1170×1568 grown to asset
+  1302×1522 (exactly 2× the draw rect)
+  by (1) a COLUMN REPEAT PLAN: +132
+  lowest-detail unprotected columns
+  repeated once, numeral-ink and lit
+  columns protected at exactly once
+  (the ART-046 rule); (2) a ROW DROP
+  PLAN: −46 lowest-detail unprotected
+  rows dropped, numeral-ink and lit
+  rows protected, never dropped. Lit
+  mask asserted EXACTLY through both
+  plans (asset x 737..818, y
+  654..723). Asset sha256 5fde821a…,
+  installed by the chunked-append
+  writer with readback verify; build
+  DETERMINISTIC (a re-run reproduced
+  the asset byte-for-byte).
+  SIGNATURES VERIFIED FOR REAL by the
+  lane and re-verified by this pass:
+  op=verify OK on all four
+  deliverables (receipt, asset, suite,
+  registry), manifest entries by
+  artifact sha256 exactly 1 each,
+  every .sig 152 bytes, all committed
+  inside 9b302c0, committed blobs
+  byte-identical to the signed files
+  (asset blob re-verified by this pass
+  from HEAD at 5fde821a…); the lane's
+  101 paths status-clean after its
+  post-commit restore. PROOF: suite
+  19/19 (palette floors recalibrated
+  to this portrait and floored below
+  measured: 81.1% painted, 25.4% white
+  glazed brick, 48.6% dark glass,
+  27.7% dark trim; audit recomputed:
+  353 named, exactly 97 dressed; null
+  example superseded to 188 Keefer,
+  way 136962402); supersede run ONCE
+  with counted assertions (380
+  substitutions: 92 suites 96→97, null
+  id 264402765 → 136962402, null label
+  → '188 Keefer' in 91 with art021's
+  standing generic-label exception,
+  History ×10 in 021–030, WO34
+  registry count 99→100 +
+  EXPECTED_NAMES gain of [264402765,
+  'Burns Block']) and grep-verified
+  (93 files carry the new count and
+  null check, 0 stale, exactly 10
+  ART-113 History blocks); full sweep
+  ART-021..113 = 93/93 green, WO34
+  408/408 (registry 100), boot test
+  OK. Ledger entry 1c47e7c335fc66f8.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: 188 Keefer (way
+  136962402), ART-114, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 60): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

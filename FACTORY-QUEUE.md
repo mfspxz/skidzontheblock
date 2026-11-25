@@ -16345,3 +16345,155 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 54 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  53 — ART-107 (Byrnes Block), noted in
+  flight at pass 53 and landed as
+  295d953. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-108
+  (Chinese Freemasons Building, way
+  292483660) is IN FLIGHT at the time
+  of this pass and is NOT booked.
+  Boundaries stand as the receipt
+  states them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-107 — BYRNES BLOCK
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-107.md, commit
+  295d953): the eighty-seventh advance
+  of the RFC-004 art slice, dressed 91
+  of 353 named polygons. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (14,049 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside 295d953, and the
+  committed receipt blob sha256
+  bb949544… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  136251327 is the ORIGINAL 1886–87
+  corner block of the Byrnes Block
+  complex, 2 Water Street / 209 Carrall
+  Street — live OSM: 209 Carrall,
+  alt_name Alhambra Hotel, architect
+  Elmer H. Fisher, levels 2, brick,
+  Victorian Italianate, start_date
+  1887, heritage link to Canadian
+  Register id 2529, read in full:
+  DhRs-220, formally recognized
+  2003/01/14, Elmer Fisher for George
+  Byrnes, the Alhambra Hotel on the
+  upper floor. SHARED-LISTING TRAP
+  DISCLOSED (the ART-100 case, live
+  here): Register id 2529 is ONE
+  listing for the original block + the
+  1888 addition (way 136251341,
+  ART-100) + a rear ancillary
+  structure — this portrait covers the
+  parent's fabric only; the addition
+  is kept out. PHOTOGRAPHS: the
+  building's own Commons photographs,
+  judged SEQUENTIALLY with PIL crops
+  (the ART-105 hazard rule) — the Xiao
+  2012 set: 01.JPG (six Water windows
+  counted on a native crop), 04.JPG
+  (the definitive corner view), 05.JPG
+  (the pediment close-up, the glyph
+  authority), 06.JPG (the corner
+  pier). ELEVATION DRAWN: the Water
+  Street (north, Register-address)
+  elevation flat, west end at the
+  portrait's LEFT, terminated at the
+  RIGHT by the chamfered corner bay
+  dealt face-on (corner window, corner
+  entry, pediment above) — the
+  composition the building presents to
+  Maple Tree Square, flattened to the
+  family's form. SIGN AUDIT: the
+  pediment's raised lettering IS
+  portrayed — '1887' / 'BYRNES' /
+  'BLOCK' — permanent raised facade
+  lettering on THIS way's own fabric
+  (the lettering ART-100 recorded but
+  did not transcribe, standing on the
+  parent's corner); glyph-verified in
+  04/05.JPG and again on the accepted
+  master at native crop; NO stencil
+  needed. Recorded, not transcribed:
+  tenant signage (OK BOOT CORRAL, SIX
+  ACRES, PECKINPAH), door numerals,
+  and the municipal WATER ST. 100 /
+  CARRALL ST pier signs. Master A
+  ACCEPTED (six hooded windows +
+  corner window, glyph-correct
+  pediment, exactly one lit window —
+  the main face's fifth; strict band
+  11,156 px, ALL inside it); masters
+  B/C/D rejected (B: seven windows
+  plus a sliver of an eighth, facade
+  off the frame's bottom, content too
+  wide; C: nine windows, clipped; D:
+  seven windows, TWO lit windows,
+  clipped). Five master-A defects
+  disclosed on the receipt — chiefly
+  five chimneys dealt vs four
+  photographed on the Water roofline
+  (the Register counts none; the
+  full-roof count is unprovable from
+  the photographs). BUILD: content
+  1585×1137 grown to asset 1711×1695
+  (growth 1.079×/1.491×), native pixels
+  only, zero resampling; installed by
+  the chunked-append writer with
+  readback verify; lit mask
+  exact-equality pre/post (14,488 px
+  as shipped); asset sha256
+  a69dcb1e…. SUPERSEDE SLIP DISCLOSED:
+  the lane's script closing-total
+  assert expected 353 against the true
+  356 (86 suites, not 85) — every
+  per-file substitution was
+  individually asserted and the
+  post-state grep-verified clean,
+  disclosed on the receipt.
+  SIGNATURES VERIFIED FOR REAL by the
+  lane and re-verified by this pass:
+  op=verify OK on all four
+  deliverables (receipt, asset, suite,
+  registry), manifest entries by
+  artifact sha256 exactly 1 each,
+  every .sig 152 bytes, all committed
+  inside 295d953, committed blobs
+  byte-identical to the signed files;
+  the lane's 95 paths status-clean
+  after its post-commit restore.
+  PROOF: suite 20/20 (audit
+  recomputed: 353 named, exactly 91
+  dressed; null example superseded to
+  Chinese Freemasons Building, way
+  292483660); full sweep ART-021..107 =
+  87/87 green, WO34 384/384 (registry
+  94), boot test OK, re-confirmed at
+  HEAD post-commit. Ledger entry
+  dd67520a2f93beb5. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Chinese Freemasons Building
+  (way 292483660), ART-108, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 54): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

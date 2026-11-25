@@ -2226,6 +2226,72 @@ export const BUILDING_ART = new Map([
   // not in this way. 279.4 m from the anchor, the
   // slice's seventy-seventh unbuilt entry.
   [297829054, 'st-james'],
+  // Chinese Cultural Centre (main block), 50 East
+  // Pender Street: the west/central block of the
+  // Chinese Cultural Centre of Greater Vancouver
+  // fronting Pender (Carrall to Columbia) -- NOT the
+  // East Wing at 555 Columbia (way 867181096, dressed
+  // by ART-094); the two ways are distinct buildings
+  // sharing wikidata Q28224474, identity settled by
+  // geography. The documentary record: org founded
+  // 1973; the 1978 competition won by James K. M.
+  // Cheng; this complex finished 1980, officially
+  // opened September 14, 1980 (the building's own
+  // plaque); the Dr. David S.C. Lam Auditorium
+  // adjoining completed 1986; Joe Wai's 1998 Museum
+  // and Archives building is the East Wing way only.
+  // The Cheng attribution for THIS way rests on the
+  // documentary record -- the way itself carries no
+  // architect, date or levels tags. No Canadian
+  // Register entry and no Vancouver Heritage Register
+  // entry for 50 E Pender (disclosed negatives); the
+  // building is named in Parks Canada's statement as
+  // a significant newer cultural resource of
+  // Vancouver's Chinatown National Historic Site
+  // (designated 2011). No source states a storey
+  // count; the Pender elevation as photographed is
+  // two storeys under the parapet, and the massing
+  // follows the photograph (the Wikimedia Commons
+  // headquarters photograph, xiquinhosilva 2017):
+  // exposed-aggregate concrete, parapet with incised
+  // fret lines stepping up at centre to the sign
+  // block, colonnade of massive round columns under a
+  // deep beam, red key-fret railing, the central open
+  // passage to the courtyard flanked by a pair of
+  // white marble lions. TWO signs are portrayed, both
+  // permanent facade lettering legible in the
+  // building's own photograph and glyph-verified
+  // character-by-character at native resolution: the
+  // parapet sign (three-diamond logo + six brushed-
+  // silver Chinese characters over CHINESE CULTURAL
+  // CENTRE) and the entrance band (red calligraphy of
+  // the same six characters + CHINESE CULTURAL
+  // CENTRE). The railing banner and the gift-shop
+  // storefront are changeable dressing, not
+  // transcribed; the door-glass '50' is recorded, not
+  // transcribed (the ART-083 rule). THE BUILD IS A
+  // DISCLOSED THREE-PANEL JOIN: the 5829-wide asset
+  // breaks the <=2x growth bound for any single
+  // master the generator returns (three whole-facade
+  // masters measured 1920..2192 px wide), so the
+  // facade was generated as three 1280x1920 portrait
+  // panels (west / middle / east thirds) and joined
+  // by integer vertical translation only, aligned on
+  // the measured red-railing centroid rows -- native
+  // pixels only, zero resampling, two hard seams;
+  // the content box is extended by 8 of the joined
+  // master's own plum-sky rows under the ART-097
+  // remedy. Dealt defects disclosed: the parapet and
+  // base lines step at the seams (the panels were
+  // dealt at slightly different vertical scales);
+  // the west panel deals one lion at the entrance in
+  // addition to the passage's pair, so three lions
+  // ship where the building has two. Exactly one lit
+  // window ships: one upper-floor window of the
+  // middle panel, warm amber through its blinds.
+  // 286.1 m from the anchor, the slice's
+  // seventy-eighth unbuilt entry.
+  [298855110, 'chinese-cultural-centre'],
 ]);
 
 export function buildingArtKey(building) {

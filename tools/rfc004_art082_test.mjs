@@ -108,7 +108,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 81 named polygons dressed after ART-082', dressedNamed.length === 81,
+check('audit: exactly 82 named polygons dressed after ART-082', dressedNamed.length === 82,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Ferguson Block: registry, geometry, asset, placement ---
@@ -117,8 +117,8 @@ const src = byId.get(ID);
 check('geometry carries way 136571592', Boolean(src));
 check('way 136571592 is Ferguson Block', src && src.name === 'Ferguson Block', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to ferguson-block', buildingArtKey({ id: ID }) === 'ferguson-block');
-check('buildingArtKey stays null for the next unbuilt slice entry (Chinese Cultural Centre)',
-  buildingArtKey({ id: 298855110 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (North Star Hotel)',
+  buildingArtKey({ id: 299753771 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'ferguson-block.png');
 check('asset ferguson-block.png exists', existsSync(file));

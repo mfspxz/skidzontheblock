@@ -267,6 +267,10 @@
 // polygon (St. James', way 297829054); the audit invariant
 // moves 80 -> 81 and the null example moves to Chinese
 // Cultural Centre (way 298855110).
+// History: ART-098 (2026-11-25) dressed the eighty-second named
+// polygon (Chinese Cultural Centre, way 298855110); the audit invariant
+// moves 81 -> 82 and the null example moves to North
+// Star Hotel (way 299753771).
 // History: RFC004-ART-067 (2026-11-24) registered a
 // fifty-first dressed named polygon (The View,
 // way 482919232); the audit count and the
@@ -490,7 +494,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 81 named polygons dressed after ART-080', dressedNamed.length === 81,
+check('audit: exactly 82 named polygons dressed after ART-080', dressedNamed.length === 82,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Columbia Hotel: registry, geometry, asset, placement ---
@@ -499,8 +503,8 @@ const src = byId.get(ID);
 check('geometry carries way 299585390', Boolean(src));
 check('way 299585390 is Columbia Hotel', src && src.name === 'Columbia Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to columbia-hotel', buildingArtKey({ id: ID }) === 'columbia-hotel');
-check('buildingArtKey stays null for the next unbuilt slice entry (Chinese Cultural Centre)',
-  buildingArtKey({ id: 298855110 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (North Star Hotel)',
+  buildingArtKey({ id: 299753771 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'columbia-hotel.png');
 check('asset columbia-hotel.png exists', existsSync(file));

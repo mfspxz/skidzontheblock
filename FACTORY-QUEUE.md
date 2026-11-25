@@ -15190,3 +15190,253 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 47 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  46 — ART-100 (Byrnes Block addition),
+  noted in flight at pass 46 and landed
+  as 54ae844. The entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file. ART-101
+  (Dunn Block, way 136251329) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as
+  the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-100 — BYRNES BLOCK ADDITION
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-100.md, commit
+  54ae844): the eightieth advance of
+  the RFC-004 art slice, dressed 84 of
+  353 named polygons. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (14,294 bytes, .sig 152
+  bytes), wsign verify OK, present
+  inside 54ae844, and the committed
+  receipt blob sha256 514a87da…
+  matching the signed file. IDENTITY
+  PROVEN BEFORE ANY MASTER WAS TRUSTED:
+  way 136251341 is the 'Byrnes Block
+  addition' — live OSM: building:
+  levels 2, material brick, architecture
+  Victorian Italianate, heritage link
+  to Canadian Register id 2529; nodes
+  lat 49.28303–49.28326. THE ADDITION/
+  PARENT TRAP, resolved from the
+  record: the live OSM parent way
+  136251327 ('Byrnes Block'; alt_name
+  Alhambra Hotel; architect Elmer H.
+  Fisher; start_date 1887; 209 Carrall
+  Street; wikidata Q102363511; the same
+  heritage link to id 2529) spans lat
+  49.28326–49.28349 — the two ways
+  share the boundary at lat ≈ 49.28326,
+  the addition directly SOUTH of the
+  parent. Canadian Register id 2529
+  read in full is ONE listing for block
+  + addition ('Byrnes Block', 2 Water
+  Street; other names Herman Block,
+  Alhambra, Alhambra Hotel; formally
+  recognized 2003/01/14, Heritage
+  Designation, Vancouver Charter s.593;
+  Fed/Prov/Terr identifier DhRs-220;
+  architect Elmer Fisher): its
+  Description reads 'a two storey,
+  Victorian Italianate commercial brick
+  building, with a later addition to
+  the south located across a narrow
+  passageway', and the grouping itself
+  is character-defining. The listing's
+  construction dates (1886/01/01 to
+  1887/01/01) are the ORIGINAL block's,
+  disclosed as such. THE ADDITION'S OWN
+  DATE: the Register gives no separate
+  date for the addition; the Heritage
+  BC / Vancouver Heritage Foundation
+  Gastown guide states the addition to
+  the south was built in 1888, when the
+  entire complex was renamed Byrnes
+  Block after George Byrnes — the 1888
+  date is carried as guide-sourced,
+  NOT Register-stated. PCAD (id 12620)
+  corroborates the complex (Alhambra
+  Hotel / Herman Block, 2 Water
+  Street, 1886–1887, 2 stories, Elmer
+  H. Fisher, DhRs-220). FABRIC PROVEN
+  FOR THIS WAY: the Carrall Street
+  (east) elevation — two storeys of
+  painted brick, SIX second-floor
+  windows with pedimented hoods by the
+  photograph, the bracketed projecting
+  cornice, THREE chimneys over this
+  segment, ground-floor storefronts —
+  running from the narrow passageway
+  at its north end (the Gaoler's Mews
+  entrance, 209 Carrall, at the
+  parent's south end) to Trounce Alley
+  at its south end, where its plain
+  common-brick south wall stands. The
+  parent's chamfered corner, corner
+  entry, arched corner pediment and
+  Water Street frontage belong to way
+  136251327 and were kept OUT of the
+  portrait; nothing was borrowed
+  across the boundary in either
+  direction. NAME TRAPS AVOIDED: most
+  photographs of 'the Byrnes Block'
+  (the corner views, the pediment
+  close-ups, the Maple Tree Square
+  frontage) depict the PARENT; Commons
+  'Byrnes.JPG' ('209 Carrall St')
+  depicts the Gaoler's Mews entrance
+  passageway at the parent's south
+  end — used only as evidence for the
+  passageway's position, never as
+  facade evidence for this way.
+  PHOTOGRAPH: the facade grounds in
+  Commons 'Byrnes Block 3.jpg' (600×
+  485, sha256 80bae6e1…, Xiaohai,
+  2012-09-26, captioned 'S. E.
+  corner') — the only photograph
+  isolating this segment, taken from
+  Carrall Street at Trounce Alley
+  looking north-west; it agrees in
+  every testable particular (two
+  storeys; painted red brick; six
+  second-floor windows with pedimented
+  hoods and pale surrounds; bracketed
+  projecting cornice with three red
+  brick chimneys over this segment;
+  plain south end wall of common red
+  brick on Trounce Alley; ground floor
+  of broad dark storefront glazing).
+  Corroborated by the same
+  photographer's 01–06 set and
+  'Byrnes Block.jpg' (the parent from
+  Maple Tree Square), photos 4/5 (the
+  addition's plain Trounce Alley south
+  wall, its 2-over-2 segmental-arch
+  windows matching the Register's
+  rear-facade text), and the Register's
+  own 'East elevation' photograph.
+  SIGN AUDIT: NO lettering portrayed —
+  the addition's Carrall facade carries
+  no permanent facade lettering in any
+  photograph. The complex's one piece
+  of permanent lettering, the raised
+  '1887 BYRNES BLOCK' of the arched
+  corner pediment, stands on the
+  PARENT's chamfered corner (way
+  136251327); it is recorded, NOT
+  transcribed — not this way's fabric,
+  and its 1887 date is the parent's,
+  not the addition's. Tenant signage
+  and the '209' numeral over the mews
+  passageway beam recorded, not
+  transcribed (the ART-083 rule).
+  MASTERS — five generated: E ACCEPTED
+  (1120×2240, sha256 30f612f6…): two
+  storeys, six RECTANGULAR double-hung
+  1-over-1 second-floor windows with
+  pedimented hoods, bracketed
+  projecting cornice, three chimneys,
+  ground floor of three broad dark
+  storefront panes, exactly one lit
+  window (the fourth from the left —
+  the strict band isolates 14,455 px,
+  ALL inside that window). A REJECTED
+  ON MEASURE (facade facts correct,
+  but its content box 1677×1257 is
+  wider than the 1485 px asset, and
+  the build only grows by repeating
+  lines — shrinking would be
+  resampling). B REJECTED on facts
+  (EIGHT second-floor windows and SIX
+  chimneys against the photographed
+  six and three). C REJECTED on facts
+  (six windows dealt as over-tall
+  arched-top openings with four-pane
+  sashes against the documented
+  rectangular 1-over-1 form). D
+  REJECTED ON MEASURE plus band leak
+  (content height 1801 exceeds the
+  1778 px asset height; and its warm
+  taupe trim itself passes the strict
+  lit band, scattering 6,092 band
+  pixels across the hoods and trim
+  outside the one lit window, so the
+  one-lit-window mask cannot be
+  isolated on it). Disclosed master-E
+  defects (no correction applied): the
+  brick is dealt a brighter crimson
+  than the complex's overcast 2012
+  photographs; the three chimneys are
+  dealt as plain uncapped stacks where
+  the photographs show capped brick
+  chimneys; the storefront bulkhead is
+  dealt red where the photographed
+  fit-out's base is dark; the six
+  windows are dealt in a tight regular
+  rhythm across a compressed frontage.
+  BUILD: content box 1038×1325 by the
+  painted-fraction rule, grown to the
+  asset 1485×1778 (2× the draw rect) —
+  columns 1.431×, rows 1.342×, by
+  block-proportional repeat of the
+  lowest-detail lines, every source
+  line at most twice, native pixels
+  only, zero resampling; the lit mask
+  is exact-equality through the index
+  maps (17,475 px as shipped). Asset
+  sha256 06f22957…, installed by the
+  chunked-append writer with readback
+  verify. SIGNATURES VERIFIED FOR REAL
+  by the lane: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), every .sig 152
+  bytes, all four manifest entries
+  confirmed by artifact sha256, and
+  the committed blobs byte-identical
+  to the signed files; the lane's 88
+  committed paths were status-clean
+  after its post-commit git restore
+  --staged. PROOF: suite 20/20
+  (audit recomputed: 353 named,
+  exactly 84 dressed; null example
+  superseded to Dunn Block, way
+  136251329); supersede run ONCE with
+  counted assertions (328 substitutions:
+  suites 021–099 counts 83 → 84, null
+  id 136251341 → 136251329 in all 79,
+  null label → 'Dunn Block' in 78 —
+  art021's label is the family's
+  standing 'an unregistered building'
+  exception and stayed, only its id
+  moved; ART-100 History blocks in
+  021–030 only; WO34 EXPECTED_NAMES
+  gains the addition and its registry
+  count moves 86 → 87) and
+  grep-verified; full sweep
+  ART-021..100 all green, WO34
+  356/356, boot test OK, re-run green
+  at HEAD post-commit. Ledger id
+  1f986540c6c7b1d7. Boundary:
+  TEST-VERIFIED at the data level.
+  The portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Dunn Block (way 136251329),
+  ART-101, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 47): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

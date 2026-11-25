@@ -14167,3 +14167,196 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 41): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 42 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 41 —
+  ART-095 (Merchants Bank), noted in flight
+  at pass 41 and landed as 1bc0d15. The
+  entry below was verified against its
+  receipt on disk, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the file on disk (9d8ed48f… on both
+  sides) — three of the four legs of the
+  pass 7 standard, held at passes 8
+  through 41. THE FOURTH LEG FAILED, AND
+  THE ENTRY IS BOOKED AT ITS TRUE STATE,
+  NOT AS A VERIFIED BOOKING: the receipt's
+  detached signature
+  (receipts/RFC004-ART-095.md.sig) is a
+  0-byte file, wsign verify fails on it
+  (bad format), no entry for the receipt
+  exists in the wsign manifest, and no
+  .sig for the receipt was committed in
+  1bc0d15; the asset's and the suite's
+  .sig files are likewise 0-byte and fail
+  verify the same way — EPERM casualties
+  of the episode the lane itself
+  disclosed. Of the lane's four
+  deliverables, only client/js/
+  building-art.js carries a valid
+  signature (manifest 2026-11-25T11:14:19Z,
+  verify OK). REPAIR OWED, flagged here
+  and NOT performed by this pass: re-sign
+  receipts/RFC004-ART-095.md,
+  client/assets/buildings/
+  merchants-bank.png and
+  tools/rfc004_art095_test.mjs, and commit
+  the three .sig files; until then
+  ART-095 stands in this queue as LANDED
+  with its signature leg FAILED. ART-096
+  (Bodega Studios, way 136251330) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-095 — MERCHANTS BANK BESPOKE
+  ART 2026-11-25 (receipts/
+  RFC004-ART-095.md, commit 1bc0d15): the
+  seventy-fifth advance of the RFC-004 art
+  slice, dressed 79 of 353 named polygons.
+  BOOKING STATE (see the pass 42 scope
+  note): LANDED, with the receipt's wsign
+  leg FAILED — the receipt, asset and
+  suite signatures are 0-byte EPERM
+  casualties and do not verify; only the
+  building-art.js registry signature
+  verifies. This entry records the work at
+  its true state and does not promote it
+  to a verified booking. THE ORDERING FLAG
+  FROM ART-094 IS RESOLVED FROM EVIDENCE:
+  way 299753768 is a distinct named
+  polygon in the shipped geometry (bounds
+  759.97 × 657.60 px, centre (153826.06,
+  137960.92), 275.0 m from the anchor),
+  the only 'Merchants Bank' name in the
+  geometry, absent from BUILDING_ART
+  before this advance, overlapping no
+  dressed way, its nearest named
+  neighbours distinct buildings (North
+  Star Hotel, way 299753771; Beacon Hotel,
+  way 299753772) — not a duplicate, not a
+  second polygon for a neighbour's
+  structure: a genuine unbuilt building
+  passed over without a recorded reason,
+  now dressed. IDENTITY PROVEN BEFORE ANY
+  MASTER WAS TRUSTED: live OSM way (1 West
+  Hastings Street, building:levels 3,
+  building:material stone, Beaux Arts,
+  start_date 1913, heritage link) +
+  Canadian Register id 1518 read in full:
+  Somervell & Putnam's 1913 three-storey
+  stone 'temple bank' for the Merchants
+  Bank of Canada (other name Bank of
+  Montreal — the Merchants Bank of Canada
+  merged into BMO in 1922; both names true
+  at different times), on the north side
+  of West Hastings at Carrall, its facade
+  angled for the CPR spur line;
+  character-defining elements: five bays
+  along the Carrall facade, one bay on
+  Hastings, a curving corner entranceway
+  bay, eight near-Corinthian pilasters, a
+  festooned frieze and cornice, granite
+  base, carved sandstone, ornamental cast
+  iron lamp standards between the window
+  recesses on the Carrall facade; the
+  steel frame was built to carry 4–7 more
+  floors, never added. The City register's
+  369 Carrall Street listing is the same
+  building by its Carrall address,
+  disclosed, not a second bank. PHOTO
+  TRAP: the Register page's own images
+  depict other, taller buildings (the same
+  other-places set ART-091 rejected) and
+  were rejected, the ART-091/092 pattern;
+  the facade grounds in the building's own
+  photograph — Commons 'Merchants Bank of
+  Canada, Vancouver.png' (April 1918, from
+  Construction journal, sha256 b5ea505e…),
+  agreeing in every testable particular
+  (the Commons 'designed in 1915' caption
+  discrepancy is noted on the receipt; the
+  Register's 1913 governs). DRAWN: the
+  angled Carrall Street (park-facing)
+  five-bay elevation; in map orientation
+  the NE end stands at the portrait's
+  right. SIGN AUDIT: NO lettering
+  portrayed — the carved frieze THE
+  MERCHANTS BANK OF CANADA stands on the
+  undrawn corner/Hastings face, recorded
+  on the receipt, not transcribed.
+  MASTERS: master C ACCEPTED (five bays,
+  full-height pilasters, the most faithful
+  ground floor, exactly one lit window —
+  the fifth bay's lower pair, both sashes)
+  WITH A DISCLOSED BAND DELETION (master
+  rows 344–543, the extra short window row
+  plus the spandrel band beneath it,
+  removed to reach the documented two
+  upper floors); master B REJECTED (seven
+  bays against the documented five, two
+  lit units); master A PASSED OVER (its
+  doubled ornate bands read as four
+  storeys). BUILD: native pixels only,
+  zero resampling, asset 1520×1367 (PNG
+  sha256 eecefb6b…), installed by the
+  chunked-append writer, readback
+  verified; content box 1188×1592 by the
+  painted-fraction rule with the paint
+  threshold disclosed (channel-sum > 110 —
+  the near-black plum background sums
+  61–64, so the family s>60 threshold
+  would have swallowed it); band-deleted
+  to 1392 rows, columns grown 1188→1520 by
+  block-proportional lowest-detail repeat,
+  rows shed 1392→1367 by lowest-detail
+  drop; exactly one lit window ships,
+  isolated on the family band (10,782 px)
+  and asserted pre/post build by exact
+  mask equality through both index maps.
+  PROOF (as recorded on the receipt;
+  the suite was also re-run by this pass
+  at HEAD and is still green): suite
+  20/20; supersede run once with counted
+  assertions (74 suites 78→79, exactly 10
+  ART-095 History blocks in 021–030, WO34
+  81→82, registry 82 footprints) — THE
+  CHAIN'S ONE COUNT-ONLY SUPERSEDE,
+  disclosed: the null example did NOT move
+  and stays Bodega Studios, because
+  Merchants Bank was never the null
+  example; full sweep ART-021..095 + WO34
+  336/336 green; boot test OK. THE LANE'S
+  TWO OPERATIONAL DISCLOSURES, carried
+  from its handoff and spot-verified by
+  this pass against the ledger: (1) the
+  ART-095 ledger append landed twice
+  during the EPERM episode (seqs 19526
+  and 19527, identical content and the
+  same entry id — the first append
+  reached the file but its id-index step
+  reported a disk I/O error, so it was
+  retried); counted ONCE here, with the
+  corrective note ledgered (id
+  e9c2903a243c26e4, seq 19550); (2) a full
+  EPERM episode mid-lane failed exec-level
+  new-file writes estate-wide for ~30
+  minutes (disk had 111G free throughout)
+  and the commit landed via the sanctioned
+  wait-loop — the same episode that left
+  the three 0-byte .sig files named in
+  the scope note. Boundary: TEST-VERIFIED
+  at the data level (the receipt's own
+  proof, headless suites — the family
+  standard), subject to the failed
+  signature leg above. The portrait is NOT
+  in the live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Bodega Studios (way
+  136251330), ART-096, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 42): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

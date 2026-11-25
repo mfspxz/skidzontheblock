@@ -1524,6 +1524,73 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's sixty-fifth
   // unbuilt entry. Receipts/RFC004-ART-085.md.
   [313315747, 'alexander-alexis-building'],
+  // Keefer Block, 189 Keefer Street: the OSM
+  // way itself (name Keefer Block,
+  // building:levels 9, start_date 2015, and
+  // its own website tag pointing at the Blu
+  // Realty building page for 189 Keefer) at
+  // the northwest corner of Main and Keefer,
+  // and the City of Vancouver development
+  // permit report DE415496 (April 4, 2012)
+  // whose site plan puts the site at that
+  // corner: a nine-storey mixed-use condo
+  // building by Solterra Development Corp,
+  // designed by Rafii Architects, completed
+  // 2014 (the MLS record says built 2015),
+  // 81 homes under strata EPS2384 over a
+  // tall commercial ground floor -- brick
+  // podium and precast cornice at the street,
+  // a tower of vertical box modules in
+  // coated concrete and brick above, with
+  // red back-painted glazing panels on the
+  // lower portion along Keefer Street (the
+  // structural contractor's as-built
+  // description). NOT the neighbouring
+  // Keefer buildings: the Vancouver Gas
+  // Company Warehouse at 135 Keefer
+  // (ART-079), the Keefer House apart-hotel
+  // at 123 Keefer (ART-080), and the Keefer
+  // Rooms east of Main are different
+  // buildings, and the red-brick rounded-
+  // turret building in the Commons
+  // photograph titled 'Keefer & Main' is a
+  // different building at the same
+  // intersection (it fails this building's
+  // storey, massing and material record in
+  // every testable particular). The portrait
+  // draws the Keefer Street (south, address)
+  // elevation in map orientation, Main
+  // corner at the left, on the developer's
+  // rendering and the permit elevations:
+  // the full-height glazed corner bay under
+  // the stepped rooftop lantern, the
+  // entrance under its canopy, the tall
+  // glazed ground floor between brick
+  // piers, nine residential bands of
+  // grey-blue panel and dark windows with
+  // thin brick piers and inset balconies,
+  // the deep-red panels on the lowest three
+  // bands, and exactly one lit window.
+  // Storeys disclosed, not settled: nine
+  // levels in OSM, the strata record and
+  // Blu Realty against the permit
+  // application's and the presale's ten (two
+  // commercial levels plus eight
+  // residential); the portrait follows the
+  // rendered form. No permanent facade name
+  // lettering stands on the building and
+  // none was portrayed: the name lives in
+  // the strata and marketing record, and the
+  // ground-floor signage is tenant dressing.
+  // A 2014 building: no Canadian Register
+  // entry and no Vancouver Heritage Register
+  // listing (it stands in the Chinatown
+  // HA-1A historic area, which is a zoning
+  // district, not a listing of this
+  // building). 264.1 m from the anchor and
+  // the slice's sixty-sixth unbuilt entry.
+  // Receipts/RFC004-ART-086.md.
+  [136962410, 'keefer-block'],
 ]);
 
 export function buildingArtKey(building) {

@@ -100,7 +100,7 @@
 //     true to the master, with exactly one lit
 //     window as shipped;
 //   - the registry and the audit move together:
-//     353 named polygons, 69 now dressed.
+//     353 named polygons, 70 now dressed.
 //
 // The live render is not exercised here (headless
 // import only, the ART-021..084 standard). The
@@ -150,7 +150,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 69 named polygons dressed after ART-085', dressedNamed.length === 69,
+check('audit: exactly 70 named polygons dressed after ART-085', dressedNamed.length === 70,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Alexander-Alexis Building: registry, geometry, asset, placement ---
@@ -159,8 +159,8 @@ const src = byId.get(ID);
 check('geometry carries way 313315747', Boolean(src));
 check('way 313315747 is Alexander-Alexis Building', src && src.name === 'Alexander-Alexis Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to alexander-alexis-building', buildingArtKey({ id: ID }) === 'alexander-alexis-building');
-check('buildingArtKey stays null for the next unbuilt slice entry (Keefer Block)',
-  buildingArtKey({ id: 136962410 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Kwong Man Sang Co.)',
+  buildingArtKey({ id: 297618712 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'alexander-alexis-building.png');
 check('asset alexander-alexis-building.png exists', existsSync(file));

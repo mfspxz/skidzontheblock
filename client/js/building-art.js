@@ -665,6 +665,40 @@ export const BUILDING_ART = new Map([
   // 218.4 m from the anchor and the slice's fortieth
   // unbuilt entry. Receipts/RFC004-ART-060.md.
   [298845667, 'chinese-benevolent-association'],
+  // Europe Hotel Annex (ART-061) — way 136251328,
+  // 43 Powell Street, verified against the OSM way
+  // itself (building:levels 4, height 14, start_date
+  // 1886, heritage link to Canadian Register id
+  // 7961) and the Register entry: NOT the flatiron.
+  // The flatiron Europe Hotel of 1908-09 (Register
+  // id 7960) is the later building to the west; this
+  // way is the original hotel it retained as its
+  // annex — a mid-block four-storey brick hotel
+  // built in two phases by Angelo B. Calori (first
+  // phase 1886, among the earliest brick buildings
+  // completed after the Great Fire of 1886; extended
+  // west in 1890 with an exact replica), in a
+  // restrained Venetian style, converted to
+  // affordable housing in 1983. The portrait draws
+  // the Powell Street elevation from the building's
+  // 2013 photograph (Wikimedia Commons): cream-white
+  // painted brick, the arcaded parapet and corbelled
+  // cornice, semicircular-arched double-hung windows
+  // on all three upper floors, the pierced-brick
+  // lattice panels of the Venetian frieze bands,
+  // French doors with black iron Juliet balconies
+  // on the top floor, and dark ground-floor
+  // storefronts with their transom rows. No
+  // permanent building-name lettering stands on
+  // either photographed facade and none was
+  // portrayed (the carved ANGELO CALORI stone and
+  // the HOTEL EUROPE glass lettering belong to the
+  // flatiron, not this way); the ground-floor
+  // tenant signage and shop numbers were not
+  // transcribed. 218.6 m from the anchor and the
+  // slice's forty-first unbuilt entry.
+  // Receipts/RFC004-ART-061.md.
+  [136251328, 'europe-hotel-annex'],
 ]);
 
 export function buildingArtKey(building) {

@@ -77,7 +77,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 44 named polygons dressed after ART-060', dressedNamed.length === 44,
+check('audit: exactly 45 named polygons dressed after ART-061', dressedNamed.length === 45,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Vancouver Criminal Court: registry, geometry, asset, placement ---
@@ -86,8 +86,8 @@ const src = byId.get(ID);
 check('geometry carries way 136259209', Boolean(src));
 check('way 136259209 is Vancouver Criminal Court', src && src.name === 'Vancouver Criminal Court', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to vancouver-criminal-court', buildingArtKey({ id: ID }) === 'vancouver-criminal-court');
-check('buildingArtKey stays null for the next unbuilt slice entry (Europe Hotel Annex)',
-  buildingArtKey({ id: 136251328 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Walton Residence)',
+  buildingArtKey({ id: 297417374 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'vancouver-criminal-court.png');
 check('asset vancouver-criminal-court.png exists', existsSync(file));

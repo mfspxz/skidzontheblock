@@ -21084,3 +21084,264 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 77 SCOPE NOTE
+  2026-11-25: this pass records the two
+  completions landed since closure pass 76
+  — the WO34 re-sign repair (4949aa5, 3
+  paths), which closes the WO34 suite
+  signature gap found at pass 76 in
+  ART-129's commit f7dba93, and ART-130
+  (UBC Learning Exchange), noted in flight
+  at pass 76 and landed in a single commit
+  263e670 (119 paths). Each entry below
+  was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt blob's
+  sha256 matching the signed file. ART-131
+  (Santiago Lodge, way 297830102) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did not.
+- WO34 RE-SIGN REPAIR — WO34 SUITE
+  SIGNATURE GAP CLOSED 2026-11-25
+  (receipts/WO34-RESIGN-REPAIR.md, commit
+  4949aa5): the dedicated repair lane
+  closes the signature gap closure pass 76
+  found in ART-129's commit f7dba93, which
+  had modified tools/wo34_art_test.mjs
+  (its own WO34 registry entry, registry
+  115→116) without re-signing it. BOOKING
+  VERIFIED on all four legs by this pass:
+  receipt on disk (3,244 bytes, .sig 152
+  bytes), wsign verify OK, present inside
+  4949aa5, and the committed receipt blob
+  sha256 137d0374… matching the signed
+  file (manifest entry for that sha256:
+  exactly 1). THE GAP AS FOUND (pass 76;
+  re-confirmed first-hand by the repair
+  lane at HEAD 7333007): the suite's
+  committed content (sha256 17619d65…)
+  FAILED wsign verify — its committed .sig
+  was still the WO34-EDGE-REPAIR lane's
+  signature over the pre-ART-129 content
+  (c7fe2cca…) — and the manifest held NO
+  entry for 17619d65… (count 0). THE
+  REPAIR (signature only, NO content
+  edit): the file re-signed at its current
+  content; its sha256 is identical before
+  and after (17619d65…, byte-identical to
+  the f7dba93 blob), and the only bytes
+  that changed anywhere are
+  tools/wo34_art_test.mjs.sig.
+  VERIFICATION by the lane: op=verify OK
+  on the re-signed suite, manifest entry
+  for 17619d65… exactly 1, .sig 152 bytes;
+  WO34 re-run 472/472 OK, boot test OK.
+  END-TO-END PROOF re-run by this pass
+  from the commit itself: the suite
+  content extracted from 4949aa5 hashes to
+  17619d65… and the .sig extracted from
+  4949aa5 verifies OK against it. Exactly
+  3 paths in the commit (the suite .sig
+  force-added per family practice, the
+  receipt and its .sig — the suite file
+  itself correctly absent, no content
+  diff); the lane's paths status-clean
+  after its post-commit restore, sibling
+  dirt untouched. Ledger entry
+  d86dee97e5b07468. Boundary: TEST-
+  VERIFIED. The suite has since been
+  extended and re-signed again by ART-130
+  (registry 116→117) — the signature state
+  at current HEAD is verified in the
+  ART-130 entry below, not here.
+- RFC004 ART-130 — UBC LEARNING EXCHANGE
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-130.md, commit
+  263e670): the hundred-and-tenth advance
+  of the RFC-004 art slice, dressed 114 of
+  353 named polygons. BOOKING VERIFIED on
+  all four legs by this pass: receipt on
+  disk (14,760 bytes, .sig 152 bytes),
+  wsign verify OK, present inside 263e670,
+  and the committed receipt blob sha256
+  31795050… matching the signed file
+  (manifest entry for that sha256: exactly
+  1). IDENTITY PROVEN BEFORE ANY MASTER
+  WAS TRUSTED: way 295869694 v4, 612 Main
+  Street, Vancouver V6A 2V3 = ONE
+  building, a ~35.9 × 8.4 m closed
+  rectangle, Main Street frontage west,
+  rear lane east — but the geometry's name
+  is the TENANT, not the building (the
+  ART-109 pattern): the UBC Learning
+  Exchange program (est. 1999; first
+  storefront 121 Main in 2000 — a
+  different building, fenced; moved here
+  ~2008 per the UBC Archives fonds
+  history). The building itself is an
+  early-1900s red-brick block: T. Edwards
+  & Co., undertakers, at 612 Main by 1919;
+  the Heritage Vancouver permits
+  database's only permit for the address
+  is A-139 (1921-01-28, $200 repairs) —
+  the building already stood; no original
+  construction permit in the database;
+  architect not found (negative stated
+  plainly). HERITAGE NEGATIVE proven two
+  ways: the City heritage-sites dataset
+  distance query (300 m) returned 83
+  register sites, none at 612 Main; the
+  full CRHP Vancouver list has no 612 Main
+  and no Learning Exchange — not on the
+  Vancouver Heritage Register, no CRHP
+  entry. NAME TRAPS FENCED: the 'UBC
+  Learning Centre' variant disclosed not
+  adopted; the Exchange's future home at
+  315 Main (opening 2029) is a different
+  building, its renderings fenced (the
+  ART-117 rule). Neighbours fenced:
+  295869693 north, 295869695 south,
+  1190898452, the Chinatown Plaza mass
+  behind the lane. STOREYS: THREE — UBC's
+  own Oct 2020 description ('the three-
+  story, red brick building near Main and
+  Keefer'), corroborated by both
+  photographs. PHOTOGRAPHS judged
+  SEQUENTIALLY (ART-105 rule), downloads
+  hash-verified: the operator's own front
+  photograph (learningexchange.ubc.ca,
+  photos by Paul Joseph) GROUNDS the
+  ground floor (three round arches —
+  recessed plain light-grey door, black
+  glass entrance doors, arched display
+  window — under the UBC-blue awning); the
+  Commons Keefer & Main photograph
+  (6016×4016, sha1 b1ac81e7… verified
+  against the Commons API record) grounds
+  the upper west elevation in native crops
+  (three tall round-arched second-floor
+  windows, centre widest; the set-back
+  third level's terrace railing, white
+  penthouse, sloped dark tile roof, taller
+  brick pier at the south end). Carport
+  interior photographs, the park-outing
+  Flickr set, the unproven Instagram 612
+  frame and the unproven back-lane wall
+  all fenced. ELEVATION DRAWN: the WEST
+  (Main Street) elevation, north at LEFT —
+  the building's only public elevation
+  (both long faces are party walls; no
+  photographs of them exist); composed
+  across the draw rect per family
+  convention (rect follows the footprint's
+  long axis, ART-122 precedent), disclosed
+  on the receipt. SIGN AUDIT: NO lettering
+  portrayed — the awning's crest and 'UBC
+  Learning Exchange' lettering are tenant
+  applied signage (dressing), the awning
+  dealt as a plain blue band (ART-118/125
+  precedent); the entrance transom's 612
+  numerals are entrance-glass text,
+  recorded not transcribed (ART-083 rule);
+  posters, display contents and newspaper
+  boxes are dressing. MASTERS (sequential
+  audit): master-a ACCEPTED (49474df6… —
+  the full photographed deal, no text
+  anywhere); master-b REJECTED (penthouse
+  dealt as a white slope with a tile
+  fringe, windows half-hidden); master-c
+  REJECTED (penthouse dealt as a gable-
+  front house, content clipped at the
+  frame's top edge); master-d REJECTED
+  (penthouse wall dealt as the roof slope
+  itself, windows clustered at the south
+  end against the photograph; floor-2
+  verified complete at native crop before
+  rejection). BUILD (native pixels only,
+  zero resampling): content 1232×1224;
+  background flattening 212,355 px (lit
+  asserted unchanged); interior plum
+  pockets measured and classified (ART-120
+  rule): 8,394 px in 6 components on the
+  asset, ALL in the terrace-railing band
+  at the north end — dealt see-through
+  where the railing stands in front of
+  open sky (the penthouse is narrower than
+  the terrace), leak class ZERO; a column
+  growth plan (lit columns exactly once,
+  every other column ≤2× — the ART-128
+  plan) 1232 → 2300 and a uniform-stride
+  row shed 1224 → 655 to exactly 2× the
+  draw rect (2300×655); DEALT VARIATION
+  DISCLOSED: the grey door is dealt with a
+  shallow arched top, the photograph's
+  door leaf is flat-topped; the built
+  asset passed visual audit (the ART-119
+  rule). LIT INVARIANT: the centre second-
+  floor arched window glows amber (one lit
+  window); the tight box isolates exactly
+  12,174 px on the asset, ALL inside field
+  x 1065..1234, y 229..361, zero strays.
+  Asset 2300×655, sha256 74bbd9a2…
+  (607,564 bytes), installed by the
+  chunked-append writer with readback
+  verify; build DETERMINISTIC (two runs
+  byte-identical); the committed asset
+  blob re-verified by this pass from
+  263e670 at 74bbd9a2…, matching the
+  signed file (manifest entry exactly 1).
+  WO34 SIGNATURE LEG — the leg ART-129
+  failed, checked by this pass from the
+  commit itself per the coordinator's
+  fencing correction: the re-sign repair
+  landed first (4949aa5); this lane then
+  edited tools/wo34_art_test.mjs for
+  exactly its own registry entry
+  ([295869694, 'UBC Learning Exchange'],
+  registry 116→117) and RE-SIGNED the
+  suite at final content — the suite
+  content extracted from 263e670 (sha256
+  89b7d755…) verifies OK against the .sig
+  extracted from 263e670, manifest entry
+  for 89b7d755… exactly 1, .sig 152 bytes.
+  SIGNATURES VERIFIED FOR REAL by the lane
+  and re-verified by this pass: op=verify
+  OK on all five deliverables (receipt,
+  asset, suite, registry, WO34), manifest
+  entries exactly 1 each, every .sig 152
+  bytes, all committed inside 263e670; the
+  lane's 119 paths status-clean after its
+  post-commit restore, sibling dirt
+  untouched. PROOF: suite 28/28 (measured
+  palette: 85.5% painted, 28.3% brick,
+  5.7% awning blue, 5.7% white, 47.4%
+  dark, 7.0% stone/pale; lit exactly
+  12174); supersede run ONCE behind a two-
+  phase count-guard (109 dressed-count +
+  109 check-name + 109 null-id + 108 null-
+  label substitutions + art129 header +
+  History ×10 in 021–030 with all older
+  History blocks byte-untouched + WO34
+  entry added, registry 116→117) and grep-
+  verified in phase 3; full sweep
+  ART-021..130 = 110/110 green, WO34
+  476/476 (registry 117), boot test OK,
+  re-run green after the commit. Ledger
+  entry df7266ff29768c52. Boundary: TEST-
+  VERIFIED at the data level. The portrait
+  is NOT in the live v15 bundle (which
+  carries through ART-072); it rides the
+  next deploy. Next: Santiago Lodge (way
+  297830102), ART-131, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 77): this pass signs the
+  updated file and commits BOTH FACTORY-
+  QUEUE.md and FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean for
+  them (the hygiene lane's mechanism
+  finding).

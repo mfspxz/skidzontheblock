@@ -10888,3 +10888,119 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 21): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 22 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 21 —
+  ART-075 (Hotel Europe), noted in
+  flight at pass 21 and landed as 1da446e.
+  The entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed file
+  (c70ee848… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 21. ART-076 (Filion
+  Block, way 136571593) is IN FLIGHT at
+  the time of this pass and is NOT booked.
+  Boundaries stand as the receipt states
+  them: no entry below promotes a boundary
+  its receipt did not.
+- RFC004 ART-075 — HOTEL EUROPE BESPOKE
+  ART 2026-11-25
+  (receipts/RFC004-ART-075.md, commit
+  1da446e): the fifty-fifth advance of
+  the RFC-004 art slice, dressed 59 of
+  353 named polygons. IDENTITY VERIFIED
+  FOUR WAYS (shipped geometry; OSM way
+  363651940 fetched live; Canadian
+  Register id 7960 read in full; the
+  photographic record incl. the
+  Register's three photographs): Hotel
+  Europe, 43 Powell Street — the 1908–09
+  six-storey flatiron by Parr and Fee
+  for Angelo B. Calori; first
+  reinforced-concrete building in Canada
+  and earliest fireproof hotel in western
+  Canada per the Register record;
+  designed for seven storeys, six built;
+  restored 1983 as affordable housing.
+  Confirmed as the flatiron itself, NOT
+  the 1886 annex (ART-061, way
+  136251328) — the signs ART-061 set
+  aside as this building's are taken up
+  here. ELEVATION: the Alexander Street
+  (south) elevation is drawn over the
+  Powell (address) elevation because the
+  building's only permanent lettering
+  stands at the Alexander entrance and
+  the Powell facade carries none
+  (ART-067 precedent); map orientation
+  per the series rule (apex/west end at
+  the portrait's right, entrance ~40%
+  from the left). SIGN AUDIT: ANGELO
+  CALORI. 1908-9 carved in the stone
+  lintel (one documented line, 19
+  glyphs, Register photo 26839 + two
+  eyewitness readings), HOTEL EUROPE in
+  gold on the transom glass, and the
+  building's own gold civic number 43 —
+  all portrayed letter-exact. The
+  Kimprints storefront, MORE STORES
+  fascia, IMPRINTS poster and all tenant
+  signage not transcribed. DISCLOSED
+  DEVIATION: master1 set the stone
+  lettering glyph-exact but on two lines
+  against the documented single line —
+  kept because master2, which held the
+  line, broke worse facts (arched heads,
+  a wrong-floor balcony, a stone-turret
+  corner, a full-width frieze, the
+  entrance at ~17%) and was rejected;
+  master1 also carries invented Juliet
+  balconies at the third/fourth floors'
+  left bays and an apex terrace railing
+  wider than the documented corner-only
+  terrace, disclosed not repainted.
+  BUILD CORRECTIONS: five lit windows
+  corrected to exactly two under ART-068
+  (centre pair kept; single replaced
+  from donor 190, 28,012 px; right pair
+  replaced from donor pair 1182/1255 as
+  one combined paste, 44,238 px) plus
+  ART-074 fringe expansion (three
+  plain-brick strips, 15,960 px, from
+  the clean 1072–1182 gap interior; a
+  west-edge fringe donor rejected
+  in-build after it printed a black bar
+  on the pier; two faint donor
+  frame-shadow seams stand on the pier,
+  disclosed) — 88,210 px pasted in all.
+  BUILD: native pixels only, composite
+  2982×1291 (sha256 8cef7101…); content
+  box edge to edge, columns by
+  block-proportional repeat over fifteen
+  window-centred segments, rows over
+  seven floor blocks; 172 letter-ink
+  columns protected at exactly one copy;
+  106 repeats spilled to a global
+  lowest-detail pool, disclosed; every
+  source row/column at most twice.
+  Exactly two lit cells asserted by grid
+  pre/post (0.63/0.63 master, 0.56/0.55
+  shipped). PROOF: suite 18/18;
+  ART-021..074 + WO34 superseded in
+  place and green (WO34 256/256,
+  registry 62); the full sweep
+  ART-021..075 + WO34 + boot test is
+  green on the final tree. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15 bundle
+  (which carries through ART-072); it
+  rides the next deploy. Next: Filion
+  Block (way 136571593) — ART-076, in
+  flight, not booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 22): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

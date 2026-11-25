@@ -1863,6 +1863,58 @@ export const BUILDING_ART = new Map([
   // entry.
   // Receipts/RFC004-ART-090.md.
   [299568573, 'chinese-times-building'],
+  // Boulder Hotel (way 136251320), 9 West Cordova Street —
+  // the West Cordova (south, principal and address)
+  // elevation in map orientation, the Carrall corner at the
+  // portrait's right. Identity proven from the way's own
+  // evidence before any photograph was trusted: OSM tags
+  // this polygon 9 West Cordova, three levels, stone,
+  // start_date 1890, architect Robert Mackay Fripp, and
+  // links Canadian Register id 2530 (formally recognized
+  // 2003/01/14, DhRs-192), which names this building at
+  // this address: a three-storey stone-faced commercial
+  // building at the northwest corner of West Cordova and
+  // Carrall, built 1890 for Arthur G. Ferguson to Fripp's
+  // design (the third storey added before 1910),
+  // character-defining for its massive cubic form and flat
+  // roof, its two main facades of coursed ashlar
+  // rough-dressed sandstone over granite foundation
+  // blocks, the single sandstone blocks spanning the
+  // upper-floor window openings, the continuous running
+  // band of window sill blocks, the smooth-dressed
+  // sandstone cornice over the main entry, and its plain
+  // 1-over-1 wood-sash windows. The Register's own other
+  // name for it is 'Ferguson Block' — one of Ferguson's
+  // successive buildings of that name, NOT the Ferguson
+  // Block at 6 Powell (id 2522, ART-082). Three of the
+  // four photographs on its Register page depict other
+  // buildings and were rejected against the proof; the
+  // facade is grounded in the Register's one photograph
+  // of this building and five Commons photographs whose
+  // camera GPS stands in front of the polygon (2016,
+  // 2026). The portrait deals the building's current form
+  // (the 2026 photograph): cleaned pale sandstone, black
+  // window frames (red in 2016, repainted in the
+  // DP-2022-00676 rehabilitation), the dark profiled metal
+  // parapet cap, seven third-floor sash on the sill band,
+  // seven taller second-floor sash, the taller ground
+  // floor, the stone-surround main entry right of centre,
+  // a plain door at the west end, and exactly one lit
+  // window (a ground-floor restaurant window). NO
+  // lettering is portrayed: the drawn elevation carries
+  // no permanent facade lettering in any photograph — the
+  // entry transom's address text is modern door glass
+  // (ART-083 precedent), the BAUHAUS blade sign is a
+  // projecting tenant sign on the undrawn Carrall face,
+  // the restaurant window text is dressing, and the rust
+  // traces on the 2016 parapet cladding are not legible
+  // as any word (the ART-072 limit). The accepted master
+  // deals the lit window as a two-pane sash rather than a
+  // broad storefront pane and the entry as an open black
+  // void — disclosed on the receipt. 273.1 m from the
+  // anchor and the slice's seventy-first unbuilt entry.
+  // Receipts/RFC004-ART-091.md.
+  [136251320, 'boulder-hotel'],
 ]);
 
 export function buildingArtKey(building) {

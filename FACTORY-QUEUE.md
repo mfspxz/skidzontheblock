@@ -12449,3 +12449,134 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 30): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 31 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 30 —
+  ART-084 (West Hotel), noted in flight at
+  pass 30 and landed as f6e9309. The entry
+  below was verified against its receipt
+  on disk (wsign verify OK), the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file (5644b540… on
+  both sides), before writing — the pass 7
+  standard, held at passes 8 through 30.
+  ART-085 (Alexander-Alexis Building, way
+  313315747) is IN FLIGHT at the time of
+  this pass and is NOT booked. Boundaries
+  stand as the receipt states them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC004 ART-084 — WEST HOTEL BESPOKE ART
+  2026-11-25 (receipts/RFC004-ART-084.md,
+  commit f6e9309): the sixty-fourth advance
+  of the RFC-004 art slice, dressed 68 of
+  353 named polygons. IDENTITY PROVEN FOUR
+  WAYS BEFORE ANY MASTER (shipped
+  geometry: way 299568574, bounds-centre
+  261.1 m from the Main × Hastings anchor;
+  OSM way read live: addr 488 Carrall
+  Street, building:levels 8, height 29.8,
+  start_date 1915; Canadian Register id
+  2810 read in full: West Hotel,
+  recognized 2003/01/14, Borden DhRs-112,
+  an eight-storey plus penthouse brick
+  hotel, 1910–1912, at Chinatown's
+  northwestern edge, built for the
+  resource-worker trade, original owner
+  Yip Sang per the City's 2009
+  façade-grant report (principal façade
+  Carrall, granite and cast-iron
+  storefronts); character-defining
+  elements include the window assemblies,
+  the external fire escapes, the internal
+  light wells, windows in rows and columns
+  with stone sills, and "large signs
+  proclaiming the name of the business and
+  the presence of a pub"; four photographs
+  (Bryan Scott 2015 GPS-tagged, 2014,
+  portalius, Yelp) judged against that
+  proof and agreeing in every testable
+  particular). DATE CONFLICT DISCLOSED:
+  the Register dates construction
+  1910–1912; OSM tags start_date 1915.
+  Neither is settled here; the portrait
+  draws the photographed form. TRAPS
+  CAUGHT: the red Sam Kee Building in
+  front is a DIFFERENT building; a Commons
+  geosearch candidate depicted the
+  Dominion Building; three of the
+  Register's four photographs depict
+  NEIGHBOURS; a 1951 "West Hotel"
+  photograph captioned 444 Carrall was not
+  relied on. ELEVATION AND ORIENTATION:
+  the Pender (south) elevation drawn in
+  map orientation; the Carrall (principal)
+  façade is disclosed as NOT drawn. The
+  drawn form: red-brown west wing, the
+  light-well court in deep shade, the
+  cream mass carrying WEST over HOTEL, the
+  step down to the lower eastern wing with
+  its penthouse; fire escapes stand on
+  undrawn faces. SIGN AUDIT: four signs
+  portrayed letter-exact — WEST over HOTEL
+  channel letters on the cream mass; the
+  vertical COLD BEER & WINE / SOLD HERE
+  cabinet sign; PUB stacked on the
+  south-east corner strip — all flat in
+  the drawn elevation, Register-documented
+  as character-defining, verified glyph by
+  glyph on the photographs, the accepted
+  master and the shipped composite.
+  Carrall-face blades and tenant dressing
+  not portrayed. JUDGEMENT, DISCLOSED: the
+  wide light-well court's windows are
+  documented-function judgement — no
+  photograph shows the court's layout;
+  the 1.95 m eastern well is drawn
+  continuous (a shading pass was tried and
+  rejected in-build: it fell on the two
+  lit windows). MASTERS: master-a ACCEPTED
+  (sha256 23b7188c…) with disclosed defects
+  (three lit windows, the rooftop WEST
+  row, six tall-wing columns, an
+  ornamental red parapet); master-b
+  REJECTED (sign garble "COLDB&B…", four
+  lit cells); master-c REJECTED ("PUBB",
+  detached wing). DISCLOSED BUILD
+  CORRECTIONS: the master's third lit
+  window darkened with its neighbour cell;
+  the PUB strip's ground filled from the
+  wing's own wall colour; the court
+  painted from the master's slot pixels
+  randomly resampled (tiling and mirroring
+  invented pattern motifs — rejected
+  in-build). BUILD: native pixels only,
+  zero resampling, composite 1577×1190
+  (PNG sha256 d8f86382…; content box at
+  the disclosed 0.02 painted threshold),
+  installed to
+  client/assets/buildings/west-hotel.png
+  by the chunked-append writer, readback
+  verified byte-identical; the red wing
+  shed by segment quotas, the cream mass
+  and PUB strip shed by uniform stride
+  (the ART-078 form), 860 letter rows
+  never candidates; lit cells asserted
+  identical before and after (lower wing
+  middle row, eastern two bays). PROOF:
+  suite 19/19; ART-021..083 + WO34
+  superseded in place and green (WO34
+  292/292, registry 71 footprints); boot
+  test OK. Boundary: TEST-VERIFIED at the
+  data level (headless import only, the
+  family standard). The portrait is NOT
+  in the live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Alexander-Alexis Building
+  (way 313315747) — ART-085, in flight,
+  not booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 31): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

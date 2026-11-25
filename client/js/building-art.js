@@ -546,6 +546,53 @@ export const BUILDING_ART = new Map([
   // Register's documented elements. 210.3 m from
   // the anchor and the slice's thirty-seventh
   // unbuilt entry. Receipts/RFC004-ART-057.md.
+  // Wing Sang Building (ART-058) — way 299568579,
+  // 51 East Pender Street, verified against the OSM
+  // way itself: its own tags give the address, the
+  // name, start_date 1889 and a heritage:website
+  // link to the Canadian Register of Historic
+  // Places, id 7835, which carries the same
+  // address, name and date (formally recognized
+  // 2003/01/14). The Register describes two
+  // structures — a three-storey brick building on
+  // East Pender with stores at ground level and
+  // residential accommodation above, and a
+  // six-storey warehouse and tenement facing the
+  // rear lane — built in three components between
+  // 1889 and 1912 for Yip Sang's Wing Sang
+  // Company: the two-storey 1889 portion at the
+  // west end (reportedly the oldest extant
+  // building in Chinatown, clearly distinguishable
+  // within the larger facade, its second-floor
+  // front door opening — through which goods were
+  // hauled up — still remaining), the 1901
+  // addition by T.E. Julian extending the building
+  // east and producing the third storey, and the
+  // 1912 rear building. The portrait draws the
+  // East Pender elevation the Register's
+  // character-defining elements describe: the two
+  // phases' differing treatments unified by the
+  // sheet-metal cornice across the entire
+  // building, moulded string courses, segmental-
+  // headed windows, the row of bay windows along
+  // the 1901 portion's second floor, and the 1889
+  // portion's second-floor door between its
+  // windows. The facade's permanent lettering —
+  // the painted "WING SANG" with "1889" beneath
+  // it on the 1889 portion's frieze, verified
+  // letter by letter against a 2024 photograph of
+  // the front facade (Wikimedia Commons) and the
+  // Chinese Canadian Museum's own description of
+  // the facade (the museum has occupied the
+  // building since 2023; its green banner is
+  // current tenant dressing and was not
+  // portrayed) — is portrayed letter-exact. The
+  // historic "WING SANG & CO." form is not
+  // verifiable on the current facade and was not
+  // portrayed. 213.5 m from the anchor and the
+  // slice's thirty-eighth unbuilt entry.
+  // Receipts/RFC004-ART-058.md.
+  [299568579, 'wing-sang-building'],
   [295882769, 'f-morgan-building'],
 ]);
 

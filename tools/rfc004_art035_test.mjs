@@ -60,7 +60,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 41 named polygons dressed after ART-057', dressedNamed.length === 41,
+check('audit: exactly 42 named polygons dressed after ART-058', dressedNamed.length === 42,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- McLennan and McFeely Building: registry, geometry, asset, placement ---
@@ -69,8 +69,8 @@ const src = byId.get(ID);
 check('geometry carries way 136251336', Boolean(src));
 check('way 136251336 is McLennan and McFeely Building', src && src.name === 'McLennan and McFeely Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to mclennan-mcfeely', buildingArtKey({ id: ID }) === 'mclennan-mcfeely');
-check('buildingArtKey stays null for the next unbuilt slice entry (Wing Sang Building)',
-  buildingArtKey({ id: 299568579 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Carrall Station)',
+  buildingArtKey({ id: 871801428 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'mclennan-mcfeely.png');
 check('asset mclennan-mcfeely.png exists', existsSync(file));

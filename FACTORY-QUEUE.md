@@ -11812,3 +11812,234 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 27): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 28 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 27 —
+  ART-081 (Pennsylvania Hotel), noted in
+  flight at pass 27 and landed as 6ac341f.
+  The entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt blob's
+  sha256 matching the signed file
+  (e0b29a01… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 27. ART-082 (Ferguson
+  Block, way 136571592) is IN FLIGHT at
+  the time of this pass and is NOT booked.
+  Boundaries stand as the receipt states
+  them: no entry below promotes a boundary
+  its receipt did not.
+- RFC004 ART-081 — PENNSYLVANIA HOTEL
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-081.md, commit
+  6ac341f): the sixty-first advance of the
+  RFC-004 art slice, dressed 65 of 353
+  named polygons. IDENTITY VERIFIED FOUR
+  WAYS (shipped geometry; OSM way
+  299582431 read live: addr 412 Carrall
+  Street, building=hotel, building:levels
+  5, building:flats 44,
+  building:material masonry, start_date
+  1906, architect William Tuff Whiteway,
+  old_name Woods Hotel, heritage:website
+  to Canadian Register id 5095; Canadian
+  Register id 5095 read in full: DhRs-111,
+  formally recognized 2003, built 1906 as
+  the Woods Hotel for J.S. and Eliza
+  Woods, a five-storey plus basement
+  masonry commercial structure with a
+  polygonal corner bay and tiers of
+  metal-clad cantilevered bay windows, its
+  character-defining elements including
+  the tan high-fire iron-spot facing brick
+  with narrow red mortar joints, sandstone
+  window sills, the sheet-metal cornice
+  and a sign-plate atop the principal
+  Carrall Street bay; photographs and
+  press: three Commons photographs — the
+  2012 Carrall Street elevation (the
+  facade ground truth), the 2010 corner
+  view, a 2025 night view — the Vancouver
+  Sun's 11 October 2008 restoration story,
+  Merrick Architecture's record, and a
+  2006 city council report): at West
+  Hastings × Carrall in Gastown. NAME
+  HISTORY DISCLOSED, NOT A TRAP: built as
+  the Woods Hotel (1906); the later names
+  Pennsylvania, Rainbow and Portland are
+  recorded by the Sun and the 2010
+  photograph's description; the shipped
+  geometry and the OSM way both name the
+  building Pennsylvania Hotel today — the
+  name this order dresses. NAME TRAPS
+  AVOIDED: the Keefer Rooms (218 Keefer,
+  Register id 2746) and The Keefer
+  (135 Keefer, ART-079) are different
+  buildings with similar names in the same
+  blocks; neither is this hotel. THE
+  TURRET IS IN — DISCLOSED: the Register
+  speaks of the facade as "originally
+  capped by a prominent corner turret"
+  (past tense), but the 2008 restoration
+  REBUILT it — a 13-foot turret with a
+  nine-foot finial, clad in steel
+  shingles, per the Sun — and the 2010 and
+  2025 photographs show the spire
+  standing; the portrait includes it (the
+  2012 ground-truth photograph does not
+  show it only because it is out of frame
+  at the corner top). NO CIVIC NUMBER
+  PORTRAYED — DELIBERATELY: the small
+  plaque above a ground-floor door in the
+  photographs reads 408 (glyph-verified on
+  a native crop) — a neighbouring
+  commercial unit's number, not this
+  building's 412; portraying 412 there
+  would have been an error. STOREYS AND
+  UNITS AGREE ACROSS SOURCES (five
+  storeys plus basement: OSM levels 5 and
+  the Register; 44 units: OSM flats 44,
+  the Sun, Merrick and the council report —
+  the 2008 restoration converted 70 SRO
+  units to 44 studio apartments) — nothing
+  to reconcile. ELEVATION AND ORIENTATION:
+  the Carrall Street (east, address)
+  elevation is drawn in map orientation —
+  the south end at the portrait's right,
+  the polygonal corner bay and its turret
+  at the portrait's left (the north end).
+  Facade, north to south: polygonal corner
+  bay with the rebuilt turret, projecting
+  bay, flat tan-brick section with a
+  wrought-iron balcony, projecting bay,
+  flat + balcony, projecting bay, flat +
+  balcony — the principal bay, carrying
+  the WOODS HOTEL sign plate in its frieze
+  and the stepped 1906 parapet tablet
+  above the cornice — and a projecting end
+  bay; four tiers of dark plum-brown
+  metal-clad bay windows (wide centre
+  1-over-1 sash, narrow side lights, pale
+  panels below each tier) above a dark
+  storefront ground floor divided by
+  cast-iron columns; continuous secondary
+  cornice/sill bands stepping over the
+  bays; sheet-metal main cornice; entrance
+  at the corner (north) end of the ground
+  floor. SIGN AUDIT: WOODS HOTEL portrayed
+  letter-exact — painted slate-blue
+  capitals on the recessed sign plate in
+  the frieze band atop the principal bay
+  of the Carrall facade, the Register's
+  own character-defining sign-plate,
+  glyph-verified W-O-O-D-S (space)
+  H-O-T-E-L on a native crop of the 2012
+  photograph, and again on the accepted
+  master. 1906 portrayed letter-exact —
+  the numerals on the stepped parapet
+  tablet above the cornice at the same
+  bay, glyph-verified 1-9-0-6 on the same
+  crops. The HOTEL PENNSYLVANIA blade sign
+  NOT transcribed: a projecting sign
+  perpendicular to the drawn elevation
+  (the ART-080 hanging-sign precedent),
+  and a 2008 replica of the neon original
+  besides (per the Sun); it reads HOTEL
+  over PENNSYLVANIA in vertical letters,
+  verified on the 2010 and 2025
+  photographs — recorded here, not drawn.
+  Tenant window lettering (the ground-floor
+  shops) is changeable dressing — not
+  transcribed. MASTERS: master1 rejected
+  (its four floors are not identical — the
+  second floor loses its projecting bays
+  and reads as flat wall — and it lit
+  three window cells), master3 rejected
+  (three lit cells in a single column),
+  master2 ACCEPTED AS GENERATED (five
+  storeys, four identical bay tiers,
+  turret with finial at the left, WOODS
+  HOTEL plate and 1906 tablet
+  letter-exact, entrance at the left, and
+  exactly two lit cells — top floor's end
+  bay and second floor's middle bay,
+  cell-audited glass-relative: the lit
+  pair's glass means (206,150,94) and
+  (215,158,96) against neutral and
+  blue-grey elsewhere; the tan brick trips
+  a global warm mask, so the audit is
+  cell-relative, the ART-073 pattern; NO
+  lit correction) with disclosed defects
+  (it draws six facade divisions against
+  the photographed eight — corner bay,
+  three projecting bays and two flat
+  sections drawn, against a corner bay,
+  four projecting bays and three flat
+  sections photographed; its bays read as
+  half-round stacks against the
+  photographs' polygonal bays; its WOODS
+  HOTEL plate spans the frieze centre
+  rather than sitting above the one
+  southern flat section, the 1906 tablet
+  centred with it; and its ground-floor
+  glazing is pale against the photographs'
+  dark storefronts). BUILD: native pixels
+  only, zero resampling, composite
+  630×2457 (PNG sha256 4b237e47…;
+  858,759 bytes), installed to
+  client/assets/buildings/pennsylvania-hotel.png
+  by the chunked-append writer (64 KB
+  appends), readback hash verified
+  byte-identical; the content box by the
+  painted-fraction rule (master x
+  82–1035), the top EXTENDED to y 30, the
+  turret cone's first painted row — a
+  disclosed exception, because the
+  fraction rule alone gives y 420 and
+  would crop the spire, whose rows are
+  narrow by nature; content 954×2175;
+  columns shed 954 → 630 by uniform stride
+  within six measured division segments
+  (quotas 106/108/114/90/110/102; every
+  segment ratio 0.657–0.663, so the sign
+  plate and date tablet, which span
+  segments, keep their proportion — the
+  ART-078 sign-span form; every source
+  column used at most once); rows grown
+  2175 → 2457 by block-proportional repeat
+  over seven measured blocks (turret /
+  letter block / four floors / ground
+  floor) with the letter block (tablet +
+  cornice + frieze + sign plate, master y
+  250–559) protected at exactly its native
+  height — every one of its rows used
+  exactly once (the ART-072 letter-row
+  rule); every other source row used at
+  most twice (all asserted); exactly two
+  lit cells asserted before and after
+  compositing. Measured palette: 64.4%
+  painted, 13.0% tan brick, 13.4% plum
+  cladding, 22.8% glass, 5.4% cream, 0.73%
+  lit (strict bright-amber test). PROOF:
+  suite 19/19; ART-021..080 + WO34
+  superseded in place and green (WO34
+  280/280, registry 68); the family sweep
+  ART-021..081 + WO34 + boot test is green
+  on the final tree. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15 bundle
+  (which carries through ART-072); it
+  rides the next deploy. Next: Ferguson
+  Block (way 136571592) — ART-082, in
+  flight, not booked here; the receipt
+  carries ART-076's warning forward: the
+  Commons file "Ferguson Block.jpg"
+  depicts a DIFFERENT building (6 Powell,
+  proven by its own coordinates) — identity
+  must be proven from coordinates/register
+  facts before any photograph is trusted.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 28): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

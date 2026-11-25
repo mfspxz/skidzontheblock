@@ -12580,3 +12580,160 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 31): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 32 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 31 —
+  ART-085 (Alexander-Alexis Building),
+  noted in flight at pass 31 and landed as
+  3019c4c. The entry below was verified
+  against its receipt on disk (wsign
+  verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file (0e8f123d… on both
+  sides), before writing — the pass 7
+  standard, held at passes 8 through 31.
+  ART-086 (Keefer Block, way 136962410)
+  is IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand as
+  the receipt states them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-085 — ALEXANDER-ALEXIS
+  BUILDING BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-085.md, commit
+  3019c4c): the sixty-fifth advance of the
+  RFC-004 art slice, dressed 69 of 353
+  named polygons. IDENTITY PROVEN FOUR
+  WAYS BEFORE ANY MASTER (shipped
+  geometry: way 313315747, bounds-centre
+  263.6 m from the Main × Hastings anchor;
+  OSM way read live: addr 27 Alexander
+  Street, building=residential,
+  building:levels 8; Canadian Register id
+  10744 read in full: 27 Alexander Street,
+  other names Vancouver Supply Company
+  Warehouse and The Alexander Building,
+  formally recognized 1974/12/17, Borden
+  DhRs-93, a five-storey masonry facade
+  ca. 1907 retained as part of a
+  residential development in Gastown,
+  first used by Knowler and McCauley,
+  candy distributors, later by the
+  Vancouver Supply Company, grocery
+  wholesalers, the 1996 conversion adding
+  two storeys designed to be
+  distinguishable from the original
+  fabric, character-defining elements
+  including the original surviving brick
+  and sandstone elements, the heavy stone
+  sills above and below the windows, and
+  the plain metal cornice; the adjoining
+  building's Register entry id 2507 read
+  in full: B.C. Market Company Building,
+  25 Alexander Street, DhRs-92; the
+  realty and strata record: The Alexis /
+  Alexander & Alexis, strata LMS1862 also
+  written LMS2650, 8 levels, two
+  interconnected buildings, one common
+  lobby, two separate strata; Commons
+  photographs "27 Alexander Street
+  01/02/03" and "B.C. Market Company
+  Building 01/02/03" judged against that
+  proof and agreeing in every testable
+  particular). THE TWO-NAMES TRAP
+  RESOLVED: the geometry's
+  "Alexander-Alexis" is the two
+  interconnected buildings' names in one —
+  the Alexander is this way (27 Alexander)
+  and the Alexis is the adjoining 25
+  Alexander. TRAPS AVOIDED: the Alexander
+  Residence at 58 Alexander (Register id
+  2811, ART-052) and the Alexander House
+  at 176 Alexander (ART-056) are DIFFERENT
+  buildings; the two-storey arched facade
+  in the 25 Alexander photographs is the
+  B.C. Market Company Building, the
+  neighbour, not this way. STOREY COUNT
+  NOT SETTLED, DISCLOSED: the Register
+  says the original building is five
+  storeys and the 1996 conversion added
+  two; OSM tags eight levels; the realty
+  record says eight levels. The portrait
+  draws the photographed form: the ground
+  floor, four upper floors under the
+  cornice, and one added floor above the
+  cornice with the rooftop pergola — the
+  second added storey set back behind the
+  first, reading from the street as the
+  pergola level. UNITS AND STRATA,
+  DISCLOSED: the realty sources disagree
+  (26 homes under LMS2650, 34 units under
+  LMS1862); no unit count is portrayed or
+  claimed. ELEVATION: the Alexander Street
+  (north, address) elevation, in map
+  orientation. SIGN AUDIT: NO name
+  lettering portrayed — no permanent
+  facade name lettering stands on the
+  building in the photographic record; the
+  single sign that stretched across both
+  facades during the Vancouver Supply
+  tenure is gone, documented only as
+  history. NOT TRANSCRIBED: the entrance
+  transom's faint glass text (door glass,
+  the ART-083 precedent), the small
+  door-glass texts, and the "27" threshold
+  numeral on the entrance step (a civic
+  number on the pavement, not facade
+  lettering). MASTERS: master-a ACCEPTED
+  (sha256 609bfdbb…) with disclosed
+  defects (the cornice carries a gold
+  patterned frieze where the photographs
+  show a plain black metal cornice; the
+  added floor drawn at the main facade's
+  width where the photographs set it
+  slightly back); master-b REJECTED (flat
+  uncoursed walls, invented stone quoin
+  edges, a picture-frame ground floor);
+  master-c REJECTED (three lit windows,
+  three equal-width bays against the
+  documented narrow/wide/narrow, invented
+  square wall lights). DISCLOSED BUILD
+  CORRECTION: the master's unreadable
+  diagonal transom pseudo-glyph filled
+  with the panel's own dominant dark-glass
+  colour, so the pseudo-glyph does not
+  ship (nothing outside the panel
+  changes). BUILD: native pixels only,
+  zero resampling, composite 1132×1804
+  (PNG sha256 b2fef81c…; content box by
+  the painted-fraction rule, 803×1631),
+  installed to
+  client/assets/buildings/alexander-alexis-building.png
+  by the chunked-append writer, readback
+  verified byte-identical; columns grown
+  803 → 1132 and rows 1631 → 1804 by
+  block-proportional repeat of the
+  lowest-detail columns and rows within
+  eight blocks (the ART-083 growth form),
+  every source column and row at most
+  twice; the one lit cell (third band,
+  centre bay) asserted identical in
+  position before and after by the cell
+  audit on its measured colour
+  (255, 213, 106), the ART-083 pattern.
+  PROOF: suite 19/19; ART-021..084 + WO34
+  superseded in place and green (WO34
+  296/296, registry 72 footprints); boot
+  test OK. Boundary: TEST-VERIFIED at the
+  data level (headless import only, the
+  family standard). The portrait is NOT
+  in the live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Keefer Block (way
+  136962410) — ART-086, in flight, not
+  booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 32): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

@@ -18259,3 +18259,199 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 64 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  63 — ART-117 (Sparrow Chinatown),
+  noted in flight at pass 63 and landed
+  as 973d027. The entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file. ART-118
+  (Brixton Flats, way 963624584) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as
+  the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-117 — SPARROW CHINATOWN
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-117.md, commit
+  973d027): the ninety-seventh advance
+  of the RFC-004 art slice, dressed 101
+  of 353 named polygons. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (11,167 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside 973d027, and the
+  committed receipt blob sha256
+  16b66e9f… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  297614066 is ONE building — Sparrow
+  Chinatown, 239 Keefer Street (live
+  OSM: building=apartments, flats 25,
+  levels 8, website
+  sparrowchinatown.com; nodes lat
+  49.27954..49.27986, lon
+  −123.09841..−123.09819; a ~16.2 ×
+  36.3 m mid-block lot on the south
+  side of Keefer between Columbia and
+  Gore). The City permit record (UDP
+  minutes 2017-09-06 RZ-2017-00703;
+  CHAPC DP-2017-00703): 8 storeys —
+  retail + mezzanine, office 2–3, 25
+  market dwelling units 4–8, two
+  levels of underground parking via a
+  lane car elevator; developer
+  Rendition Developments, architect
+  Mallen Gowing Berzins Architecture
+  (MGBA); completed 2024, strata
+  EPS10783. STOREY CONFLICT DISCLOSED,
+  not settled: resale marketing says 9
+  storeys and a strata unit numbered
+  903 exists; the portrait follows the
+  permit record's EIGHT. Earlier
+  project name 'Keefer Gardens'
+  disclosed. HERITAGE NEGATIVE: NO
+  CRHP entry for 239 Keefer (the Keefer
+  entries are other addresses: 135,
+  218 (CRHP 2746, fenced in ART-114),
+  658, 828, 1024); the predecessor was
+  the single-storey Chinatown
+  Supermarket, demolished; NO
+  amalgamation, NO name trap.
+  PHOTOGRAPHS judged SEQUENTIALLY (the
+  ART-105 hazard rule): NO Commons
+  photograph of the building exists
+  (300 m geosearch = neighbours only);
+  the facade is grounded in the
+  building's own MLS R3170614 gallery,
+  judged one photograph at a time —
+  aerials mls-14 (3072×1728,
+  dacd9749…) and mls-26 (b2a079f6…,
+  the listing's own location pin on
+  this building) + native PIL crops of
+  the face and the ground floor; the
+  Livabl presale RENDERING grounds
+  nothing. DISCLOSED INCIDENT: gallery
+  files 21–30 were lost to a
+  write-layer flake mid-hunt and
+  re-downloaded with sha256 identical
+  to the first download. ELEVATION
+  DRAWN: the KEEFER (north, address)
+  elevation, west at LEFT: light
+  board-formed concrete frame, three
+  bays of full-height dark glass with
+  balconies and dark slat screens,
+  pale mint blinds, dark retail
+  storefronts under flat black
+  canopies, thick black parapet band,
+  rooftop terrace with planters and
+  small trees, set-back penthouse.
+  SIGN AUDIT: NO lettering portrayed —
+  no permanent facade lettering is
+  legible on the built building in
+  either photograph (native crops
+  inspected); the 2017 PROPOSAL
+  rendering's Chinese-character band
+  was NEVER BUILT and is not portrayed;
+  the ground-floor 'For Sale' leasing
+  posters are changeable dressing,
+  recorded not transcribed; the
+  neighbours' awning signs stand on
+  their own fabric (the ART-100/101
+  rule). MASTERS (sequential audit):
+  master-a ACCEPTED as base (1120×2240,
+  7d69b41e…: correct composition,
+  balconies dealt, exactly one lit
+  window, no lettering) BUT deals TEN
+  glazed shaft rows against the
+  documented seven; master-b REJECTED
+  (1120×2240, beef392c…: eight rows,
+  NO balconies dealt, flatter frame).
+  BUILD (native pixels only, zero
+  resampling): content = the largest
+  connected component at dist>45 from
+  the corner-median plum (57,30,51) —
+  768×2019, the background inside the
+  bbox flattened to the plum
+  (disclosed; the lit count asserted
+  unchanged by the flattening) — then
+  (1) FLOOR-UNIT DELETION (the ART-114
+  precedent): three complete shaft
+  units (U2, U6, U9, segmented on the
+  measured concrete band centres)
+  deleted, 10 dealt rows → the
+  documented 7, the lit unit U4
+  protected; (2) COLUMN REPEAT PLAN
+  (+234) and (3) ROW REPEAT PLAN
+  (+768), lowest-detail unprotected
+  lines, every source line used at
+  most twice, lit lines at exactly
+  once; built content 1002×2348 pasted
+  centred (16 px margins) on a plum
+  canvas. LIT WINDOW: exactly one
+  ships (centre bay); the tight box
+  (r>=200, g 120..195, b 55..135,
+  r-b>=85) isolates exactly 5,580 px,
+  all inside the window (asset x
+  466..591, y 1126..1192), ZERO strays
+  asset-wide — no amber-family fabric
+  competes, so no ART-111 scoping is
+  needed; asserted exactly pre/post
+  every plan. Asset 1034×2380 =
+  exactly 2× the draw rect (bounds
+  516.86 × 1164.16 px plus heightPx
+  26), sha256 a294e3c8…, installed by
+  the chunked-append writer with
+  readback verify; build DETERMINISTIC
+  (a re-run reproduced the asset
+  byte-for-byte). SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), manifest entries
+  by artifact sha256 exactly 1 each,
+  every .sig 152 bytes, all committed
+  inside 973d027, committed blobs
+  byte-identical to the signed files
+  (asset blob re-verified by this pass
+  from HEAD at a294e3c8…); the lane's
+  105 paths status-clean after its
+  post-commit restore. PROOF: suite
+  18/18 (palette floors floored below
+  measured: 73.7% painted, 29.1%
+  concrete, 67.1% dark; lit 5,580
+  exact asset-wide, 0 strays);
+  supersede run ONCE with counted
+  assertions (383 substitutions +
+  History ×10 in 021–030 + WO34
+  registry count 103→104 and
+  EXPECTED_NAMES gain) and
+  grep-verified (97 files carry the
+  new count + null check, null example
+  superseded to Brixton Flats, way
+  963624584; 0 stale, exactly 10
+  ART-117 History blocks); full sweep
+  ART-021..117 = 97/97 green, WO34
+  424/424 (registry 104), boot test
+  OK. Ledger entry 0ec4489c88a51566.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Brixton Flats (way
+  963624584), ART-118, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 64): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

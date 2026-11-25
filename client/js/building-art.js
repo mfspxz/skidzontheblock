@@ -513,6 +513,40 @@ export const BUILDING_ART = new Map([
   // slice's thirty-sixth unbuilt entry. Receipts/
   // RFC004-ART-056.md.
   [136259216, 'alexander-house'],
+  // F. Morgan Building (ART-057) — way 295882769,
+  // 242 East Hastings Street, verified against the
+  // OSM way itself: its own tags give the address,
+  // the name, building:levels 3, start_date 1910
+  // and a heritage:website link to the Canadian
+  // Register of Historic Places, id 8508, which
+  // carries the same address, name, date and
+  // three-storey count (built 1910 to a design by
+  // W.C. Stevens; Frank W. Morgan operated the
+  // Empress Pool Hall from one side). The Register
+  // lists "Jubilee Rooms" among this building's
+  // other names — a names-in-history overlap only:
+  // the game's Jubilee Rooms (ART-028) is way
+  // 295880553 at 235 Main Street, a different way
+  // and address. The portrait draws the East
+  // Hastings elevation the Register's
+  // character-defining elements describe: glazed
+  // white brick with bull-nosed edges, an upper
+  // cornice with dentil mouldings, a cornice above
+  // the storefront, pivoted windows on the upper
+  // storeys, and the raised "F MORGAN BUILDING"
+  // lettering under the upper cornice — the
+  // facade's one piece of permanent lettering,
+  // portrayed letter-exact. The Register's painted
+  // billboard stands on the west side wall, not
+  // this elevation, and was not portrayed. No
+  // facade photograph was in hand (the Register's
+  // front-facade photo was not fetched and the
+  // Heritage Site Finder slug for this address
+  // returned 404), so the dress rests on the
+  // Register's documented elements. 210.3 m from
+  // the anchor and the slice's thirty-seventh
+  // unbuilt entry. Receipts/RFC004-ART-057.md.
+  [295882769, 'f-morgan-building'],
 ]);
 
 export function buildingArtKey(building) {

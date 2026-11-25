@@ -102,7 +102,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 40 named polygons dressed after ART-056', dressedNamed.length === 40,
+check('audit: exactly 41 named polygons dressed after ART-057', dressedNamed.length === 41,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Phoenix Hotel: registry, geometry, asset, placement ---
@@ -111,8 +111,8 @@ const src = byId.get(ID);
 check('geometry carries way 297417368', Boolean(src));
 check('way 297417368 is Phoenix Hotel', src && src.name === 'Phoenix Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to phoenix-hotel', buildingArtKey({ id: ID }) === 'phoenix-hotel');
-check('buildingArtKey stays null for the next unbuilt slice entry (F. Morgan Building)',
-  buildingArtKey({ id: 295882769 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Wing Sang Building)',
+  buildingArtKey({ id: 299568579 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'phoenix-hotel.png');
 check('asset phoenix-hotel.png exists', existsSync(file));

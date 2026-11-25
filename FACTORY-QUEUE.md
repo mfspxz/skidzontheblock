@@ -9505,3 +9505,175 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 13): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 14 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 13 —
+  ART-068 (the art slice continuing
+  outward). The entry below was verified
+  against its receipt on disk (wsign
+  verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file, before writing — the
+  pass 7 standard, held at passes 8, 9,
+  10, 11, 12 and 13. ART-068 landed after
+  the v14 bundle was assembled (from HEAD
+  95a4fc3) and is NOT in it; it rides the
+  next bundle, stated on its entry.
+  ART-069 (Yue Shan Society Buildings, way
+  1364855191) is IN FLIGHT at the time of
+  this pass and is NOT booked. Boundaries
+  stand as the receipt states them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC-004 ART 068 — TOWN AND ROBINSON
+  BLOCK DONE 2026-11-24
+  (receipts/RFC004-ART-068.md):
+  forty-eighth advance. Town and Robinson
+  Block, OSM way 136571585, 214 Carrall
+  Street — the east side of Carrall Street
+  at Maple Tree Square, Gastown. A
+  two-storey Victorian Italianate masonry
+  building built 1889 to the design of
+  Charles Osborn Wickenden (1851–1934),
+  one of Vancouver's earliest architects;
+  contractor McGhie and McLuckie;
+  formally recognized 2003/01/14
+  (Vancouver Charter s.593, heritage
+  designation) and listed on the Canadian
+  Register 2005/03/07 (place id 2513;
+  Fed/Prov/Terr identifier DhRs-107).
+  Its other names are the Kings Hotel,
+  the Klondike Hotel and the Greyhound
+  Hotel; the building has housed The
+  Blarney Stone pub since the 1970s —
+  the pub is the tenancy, not the
+  building's identity. The
+  character-defining elements fix the
+  dress: two-storey form and symmetrical
+  massing, seven double-hung 1-over-1
+  wood-sash windows with segmental
+  arches on the front facade upper
+  storey, a continuous rough-dressed
+  sandstone sill course, corbelled brick
+  detail, stepped parapets, and a sheet
+  metal cornice between the ground and
+  upper storeys. ELEVATION: the portrait
+  draws the Carrall Street (address)
+  elevation — the Register's front
+  facade, documented by two Wikimedia
+  Commons photographs and the Register's
+  own front-elevation photograph: an
+  upper storey of teal-painted brick
+  under a shallow parapet with a
+  corbelled brick course, seven tall
+  segmental-arch sashes with cream
+  frames, the pale continuous sill course
+  with a row of small square plates in
+  the brick band below it, a wide black
+  sheet-metal cornice band between the
+  storeys, and a black-painted ground
+  floor with recessed doorways at both
+  ends over pale stone footings. The
+  rear one-storey extension and the
+  common-red-brick side walls are NOT
+  the drawn elevation. ADDRESS RANGE
+  DISCLOSED, NOT SETTLED: the way and the
+  Canadian Register say 214 Carrall
+  Street; the City of Vancouver Heritage
+  Register lists the block at 214-218
+  Carrall Street (class M, HA). The
+  portrait carries no number; the
+  registry comment records the way's 214.
+  Storeys (2), date (1889) and material
+  (masonry/brick) agree across every
+  source — no discrepancy there. SIGN
+  AUDIT: NO permanent building-name
+  lettering stands on the building — no
+  photograph shows the words Town and
+  Robinson, or any of the historic hotel
+  names (Kings, Klondike, Greyhound),
+  lettered on the fabric — and none was
+  portrayed. The one projecting sign is
+  The Blarney Stone's neon shamrock blade
+  sign: tenant signage for the
+  ground-floor pub, changeable with the
+  tenancy, NOT transcribed (the masters
+  were prompted with no projecting sign).
+  The 214 door number on the left pier is
+  likewise NOT transcribed (the ART-067
+  number precedent); awnings, patio
+  furniture and window decals are
+  dressing and were not transcribed
+  either. FOUR masters: master1 REJECTED
+  on light (the correct dress in every
+  other respect, but three lit windows —
+  the second, fifth and sixth — against
+  the series' two-lit habit), master2
+  REJECTED on fenestration (seven tall
+  lancets with pointed Gothic arch tops
+  and heavy gold frames against the
+  documented segmental-arch cream wood
+  sashes, and a nearly flat brick field),
+  master3 REJECTED on fenestration count
+  (nine upper windows against the
+  Register's documented seven), master4
+  ACCEPTED — master1's image corrected by
+  a targeted edit: one of its three lit
+  windows turned to dark blue-grey glass,
+  leaving EXACTLY TWO lit windows, the
+  second and the sixth (asserted clusters
+  of 21,507 and 19,383 lit px before
+  compositing, 0 lit px anywhere else;
+  33,820 and 30,545 after the build).
+  Accepted-master defects disclosed, not
+  repainted: the ground floor reads as
+  closed panelled folding doors where the
+  photographs show the pub frontage
+  standing open to a dark interior (the
+  closed dark reading is the series'
+  ground-floor convention; no interior
+  was invented); the two lit windows
+  differ in amber tone (the second pale,
+  the sixth saturated) — the master's
+  variance, carried; the Register's
+  stepped parapet reads as a shallow flat
+  parapet over the corbel course, which
+  is what the photographs themselves show
+  standing today; the photographs'
+  retractable black awning is dressing
+  and is not drawn. BUILD: content
+  1550×1227 → 2400×960 — columns grew 850
+  by block-proportional repeat over seven
+  measured window-centred segments (every
+  column repeats at most twice,
+  asserted), rows shed 267 by
+  block-proportional lowest-detail drop
+  over six measured blocks (no block
+  sheds more than 45% of its rows);
+  native pixels only, zero resampling.
+  BUILT:
+  client/assets/buildings/town-and-robinson-block.png
+  — 2400×960, 854,938 bytes, sha256
+  792f4b58…, EXACTLY 2× its draw rect +
+  registry entry [136571585,
+  'town-and-robinson-block']. Measured
+  palette: 82.6% painted, 33.3% teal,
+  17.6% glass, 38.5% dark, 5.8% pale,
+  2.79% lit. Proof: rfc004_art068_test
+  19/19 (dressed count 52), ART-021..067
+  superseded in place, WO34 228/228,
+  BOOT OK; full sweep on the final tree
+  50/50 suites green. Commit 9b204fb.
+  TEST-VERIFIED in-tree. NOT in the v14
+  bundle (landed after its assembly) —
+  rides the next bundle. NEXT IN SLICE
+  ORDER: Yue Shan Society Buildings (way
+  1364855191) — ART-069, IN FLIGHT at this
+  pass, not booked. Then Shiloh Place
+  (295880561). 312 Main (295876023)
+  remains excluded — WO-9's cop shop.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 14): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

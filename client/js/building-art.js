@@ -1915,6 +1915,71 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's seventy-first unbuilt entry.
   // Receipts/RFC004-ART-091.md.
   [136251320, 'boulder-hotel'],
+  // ART-092: The Alexander Building -- way 136251343 is the
+  // B.C. MARKET COMPANY BUILDING, 25 Alexander Street
+  // (Canadian Register id 2507, DhRs-92): the geometry's name
+  // is the Register's own alternate name for THIS building
+  // (id 2507 lists 'The Alexander Building' under Other
+  // Name(s)), and the Register ALSO lists 'The Alexander
+  // Building' among the other names of the 27 Alexander
+  // building (id 10744) -- the two-names-one-pair tangle is
+  // documented on both Register pages, not resolved by
+  // preference. THIS way is the WESTERN of the two retained
+  // facades: the two-storey Romanesque Revival front of
+  // 1906-07, six articulated bays under rough-dressed stone
+  // trim, its ground floor one large central arch flanked by
+  // two smaller arched openings, its four central second-
+  // floor windows segmental-arched with the stone trim
+  // joining in a running band and the flanking pair
+  // rectangular; the five-storey facade at 27 Alexander (way
+  // 313315747, ART-085) adjoins at the east, and the address
+  // order is proven from the estate's own verified polygons
+  // -- numbers increase eastward on Alexander Street. The
+  // OSM address 27 is the pair's shared civic address (one
+  // lobby, two strata, converted 1996), not this facade's
+  // historic number. The facade was bought in the 1930s,
+  // with 27 and 29, by the Pegg family for the Vancouver
+  // Supply Company, whose sign once stretched across BOTH
+  // facades; both fronts were retained in situ in the 1996
+  // conversion, the residential block rising behind them.
+  // Register id 2507's own page carries the ART-084/091
+  // trap: its thumbnail 26636 depicts a turreted corner
+  // building that is not this facade (the page's front-
+  // elevation photograph 4952, judged against the Register
+  // facts, IS this building and grounds the portrait). NOT
+  // One Ninety Five Alexander (way 136259210, ART-088), NOT
+  // the Alexander Residence (id 2811, ART-052), NOT 'The
+  // Alexander' event space, NOT the Alexander-Alexis
+  // Building as a whole (ART-085 drew its 27 Alexander
+  // half). The Alexander Street (south) elevation is drawn,
+  // east at the portrait's right: the rusticated grey stone
+  // arcade of three round arches on heavy piers, dark glazed
+  // storefronts behind them, the black fascia band, the
+  // buff-brick second floor's six windows, the black
+  // cornice, and the 1996 tower rising behind -- sage-green
+  // glass bays between buff brick piers. Disclosed master
+  // defects: the four central arches are dealt as two pairs
+  // under shared surrounds; the flanking rectangular windows
+  // carry invented white classical column frames; the tower
+  // is dealt as one wide central green bay between two brick
+  // window columns, its arched window centred in a pale
+  // parapet block, at six floors, and the podium band of
+  // small punched windows in the photographs is dealt as the
+  // tower's lowest glass floor. SIGN AUDIT: NO lettering is
+  // portrayed -- the Vancouver Supply sign that stretched
+  // across both facades is gone (Register history only); the
+  // storefront transom numbers '23' and '25' visible in the
+  // Commons photographs are on door glass, recorded here not
+  // transcribed (the ART-083 rule); the small heritage
+  // plaque on a ground-floor pier is legible in no
+  // photograph (the ART-072 limit) and is dealt as no
+  // lettering; the FINE ART hanging sign is a projecting
+  // tenant sign and the POST MODERN neon belongs to the
+  // western neighbour, neither portrayed. Exactly one lit
+  // window ships: the centre ground-floor storefront pane.
+  // 273.5 m from the anchor, the slice's seventy-second
+  // unbuilt entry.
+  [136251343, 'the-alexander-building'],
 ]);
 
 export function buildingArtKey(building) {

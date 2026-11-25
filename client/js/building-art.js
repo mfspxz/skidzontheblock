@@ -1032,6 +1032,45 @@ export const BUILDING_ART = new Map([
   // slice's fiftieth unbuilt entry.
   // Receipts/RFC004-ART-070.md.
   [295880561, 'shiloh-place'],
+  // Abrams Block, 212 Carrall Street: verified
+  // against the OSM way itself (addr 212 Carrall
+  // Street, building=commercial, Victorian
+  // Italianate, building:levels 2,
+  // building:material masonry, start_date 1887,
+  // heritage link to Canadian Register id 2512)
+  // and the Register entry read in full: a
+  // two-storey masonry commercial building of
+  // 1887 on the east side of Carrall in Gastown,
+  // designated 2003 (Vancouver Charter s.593,
+  // DhRs-106), also the Tremont Hotel (advertised
+  // as Vancouver's first brick-clad hotel) and the
+  // Kings Hotel, one of the oldest buildings in
+  // Vancouver still standing at its original
+  // location; the City register lists the address
+  // as 210-212 Carrall, the way and the Register
+  // say 212 -- disclosed, not settled. The
+  // portrait draws the Carrall (address) elevation
+  // on the Commons photographs: a panelled
+  // frieze with olive-grey trim and corbels over
+  // a moulded string band, six tall 1-over-1
+  // sash windows with bracketed triangular
+  // pediments (iron Juliet balconies at the
+  // second and fifth), a dark metal storefront
+  // cornice band, and a modern dark-glass
+  // storefront between brick piers, exactly two
+  // lit windows. The recessed sign band's raised
+  // letters are portrayed letter-exact (ABRAMS
+  // BLOCK) -- the Register names the band a
+  // character-defining element and the lettering
+  // is legible in the photographs; the cafe's
+  // window lettering and the lease banner are
+  // tenant dressing and were not transcribed, and
+  // the rear three-storey structure across the
+  // courtyard is not on the drawn elevation.
+  // 234.9 m from the anchor and the slice's
+  // fifty-first unbuilt entry.
+  // Receipts/RFC004-ART-071.md.
+  [136571588, 'abrams-block'],
 ]);
 
 export function buildingArtKey(building) {

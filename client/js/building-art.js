@@ -3062,6 +3062,93 @@ export const BUILDING_ART = new Map([
   // competes. 322.3 m from the anchor.
   // Receipts/RFC004-ART-117.md.
   [297614066, 'sparrow-chinatown'],
+
+  // ART-118: Brixton Flats, 303 East
+  // Pender Street (north side of Pender
+  // at the NE corner of Gore), a MODERN
+  // six-storey woodframe Passive House
+  // rental building with retail at grade,
+  // completed 2018 -- GMC Projects
+  // (developer), Gair Williamson
+  // (architect; City CHAPC agenda
+  // 2015-10-13, DE 418996, the site
+  // formerly addressed 450 Gore Street).
+  // City Council supported the rezoning
+  // (RT-3 to CD-1) on 2015-03-03 for "a
+  // six storey mixed use building with
+  // retail at grade and secured rental
+  // residential units above". The JLL
+  // offering brochure: 56 suites (30
+  // studio / 11 1-bed / 9 2-bed / 1
+  // 2-bed+den / 5 3-bed), site 9,526 sq
+  // ft, Lot A Block 71 DL 196 Plan
+  // EPP51092, 20 underground stalls,
+  // Passive House certified; ground
+  // retail in three units (Kevin & Kevin
+  // Juice Bar & Coffee, GlosSalon,
+  // Barbara Restaurant -- Barbara's own
+  // address is 305 East Pender).
+  // CONFLICTS DISCLOSED, not settled:
+  // suites 56 (JLL) vs 59 (Changing
+  // Vancouver); completion 2018 (JLL and
+  // most listings) vs "built in 2017"
+  // (apartments.com); storeys SIX (JLL,
+  // the City rezoning, Changing
+  // Vancouver) vs a Zillow listing field
+  // "Stories: 5" -- the portrait follows
+  // SIX. The OSM way carries NO
+  // building:levels tag and no wikidata
+  // tag. HERITAGE NEGATIVE: NO CRHP entry
+  // for 303 East Pender; the 2018
+  // building is new-build. Site history
+  // (Changing Vancouver): a gas station
+  // stood at 303 in 1929 (C Tanyski),
+  // then garage/welders/cartage uses and
+  // a Gulf station by 1968, vacant for
+  // years before this building; the site
+  // was also referenced as 301 East
+  // Pender in the past. The rezoning
+  // carried a Council condition for a new
+  // mural on the building's EAST wall,
+  // above the Lee Benevolent Association
+  // building (313 East Pender, the east
+  // neighbour) -- the east elevation is
+  // not drawn here; the mural is
+  // recorded, not portrayed. The PENDER
+  // (south, address) elevation, west at
+  // LEFT: light warm-grey brick, five
+  // residential rows of paired windows in
+  // deep mustard-yellow recessed frames
+  // (the third column from the west wider,
+  // with frosted white spandrel panels),
+  // a tall ground floor with a continuous
+  // mustard-yellow fascia band, frosted
+  // teal-green storefront glazing and a
+  // recessed residential entrance toward
+  // the east end, a thin pale parapet
+  // coping. SIGN AUDIT: NO lettering is
+  // portrayed -- no permanent facade
+  // lettering or address numerals are
+  // legible on this elevation in any
+  // photograph inspected (native crops of
+  // the JLL cover photograph and the
+  // Changing Vancouver photograph were
+  // checked); the purple Barbara blade
+  // sign at the west end is dealt as a
+  // plain purple panel, its tenant
+  // lettering recorded, not transcribed;
+  // the tenants' fascia signage and the
+  // ground-floor leasing posters are
+  // changeable dressing, recorded, not
+  // transcribed. Exactly one lit window
+  // ships (third residential row, first
+  // column); its invariant uses the
+  // flat-core box disclosed on the
+  // receipt -- the mustard-yellow frames
+  // share the amber family (the ART-111/
+  // 116 situation). 323.6 m from the
+  // anchor. Receipts/RFC004-ART-118.md.
+  [963624584, 'brixton-flats'],
 ]);
 
 export function buildingArtKey(building) {

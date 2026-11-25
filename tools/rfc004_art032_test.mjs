@@ -60,7 +60,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 35 named polygons dressed after ART-051', dressedNamed.length === 35,
+check('audit: exactly 36 named polygons dressed after ART-052', dressedNamed.length === 36,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Bruce Eriksen Place: registry, geometry, asset, placement ---
@@ -69,8 +69,8 @@ const src = byId.get(ID);
 check('geometry carries way 295876021', Boolean(src));
 check('way 295876021 is Bruce Eriksen Place', src && src.name === 'Bruce Eriksen Place', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to bruce-eriksen-place', buildingArtKey({ id: ID }) === 'bruce-eriksen-place');
-check('buildingArtKey stays null for the next unbuilt slice entry (Alexander Residence)',
-  buildingArtKey({ id: 136251344 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Coroner\'s Court)',
+  buildingArtKey({ id: 297829049 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'bruce-eriksen-place.png');
 check('asset bruce-eriksen-place.png exists', existsSync(file));

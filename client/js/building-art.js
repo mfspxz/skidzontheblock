@@ -417,6 +417,22 @@ export const BUILDING_ART = new Map([
   // thirty-first unbuilt entry.
   // Receipts/RFC004-ART-051.md.
   [299568583, 'the-east'],
+  // Alexander Residence, 58 Alexander St: the plain
+  // four-storey brick hotel built 1911-12 to William
+  // F. Gardiner's design (Canadian Register id 2811),
+  // its upper floors converted to non-market housing
+  // in 1973 with The Dugout drop-in on the ground
+  // floor — deep red painted brick, three symmetric
+  // bays of tall one-over-one sashes with stone
+  // sills, rows of round steel paterae between the
+  // floors, a pale bracketed cornice below the roof
+  // line and a second cornice over the dark teal
+  // wood storefront with its recessed, asymmetrical
+  // entry. The facade carries no permanent name
+  // sign, and none was portrayed. 204 m from the
+  // anchor and the slice's thirty-second unbuilt
+  // entry. Receipts/RFC004-ART-052.md.
+  [136251344, 'alexander-residence'],
 ]);
 
 export function buildingArtKey(building) {

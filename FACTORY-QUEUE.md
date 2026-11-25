@@ -12271,3 +12271,181 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 29): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 30 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 29 —
+  ART-083 (The Captian French), noted in
+  flight at pass 29 and landed as b5d617f.
+  The entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt blob's
+  sha256 matching the signed file
+  (bd9b5cc8… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 29. ART-084 (West
+  Hotel, way 299568574) is IN FLIGHT at
+  the time of this pass and is NOT booked.
+  Boundaries stand as the receipt states
+  them: no entry below promotes a boundary
+  its receipt did not.
+- RFC004 ART-083 — THE CAPTIAN FRENCH
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-083.md, commit
+  b5d617f): the sixty-third advance of
+  the RFC-004 art slice, dressed 67 of 353
+  named polygons. IDENTITY PROVEN FOUR
+  WAYS BEFORE ANY MASTER (shipped
+  geometry: way 313316057, "The Captian
+  French" — the geometry's own name,
+  OSM's spelling kept verbatim in the
+  registry and everywhere the geometry's
+  name is used; bounds 458.83 × 855.64 px,
+  bounds-centre 257.0 m from the Main ×
+  Hastings anchor; OSM way read live:
+  addr 41 Alexander Street, V6A 1B2,
+  building=residential, building:levels 8,
+  its nodes on the block between Powell
+  and the lane, west of Main, where the
+  Register puts the building; Canadian
+  Register id 2813 read in full: 41
+  Alexander Street, other name Captain
+  French Building, formally recognized
+  2003/01/14, Borden DhRs-94, construction
+  1909 — a six-storey wholesale warehouse
+  in Gastown, backing onto the CPR yards,
+  built for George H. French, the tugboat
+  captain who ran the first log-towing
+  business out of Vancouver, by architects
+  Parr and Fee; adaptive re-use by Paul
+  Merrick Architects (1990); occupants
+  across the century included H.A.
+  Borgeron, ship's chandlers
+  (1950s–1970s), and Gainer's Meats;
+  character-defining elements: the simple
+  unadorned facade with regularly placed
+  windows, the yellow brick, the stone
+  sills, the cornice, the ground-floor
+  entries including entries for vehicles,
+  the clearly defined ground floor; the
+  photographs — Commons "41 Alexander
+  Street 01/02/03.JPG", found by geosearch
+  at this building's coordinates, plus
+  "Captain French Building 3.jpg" —
+  judged against that proof and agreeing
+  in every testable particular; no
+  photograph was trusted before the
+  Register proof stood, the ART-082
+  discipline). STOREY COUNT DISCLOSED,
+  NOT SETTLED: the Register says six
+  storeys; the strata and realty records
+  (strata VAS2797) say seven levels, 20–23
+  units, converted 1990/1991; OSM tags
+  eight. The photographs show six window
+  rows above a clearly defined ground
+  floor — seven fenestration levels — and
+  the portrait draws the photographed
+  form: six upper floors plus the ground
+  floor. SPELLING SPLIT KEPT EXACTLY: the
+  geometry and OSM name the building "The
+  Captian French" (sic); the building's
+  own fascia sign reads "THE CAPTAIN
+  FRENCH". Both are kept exactly as their
+  sources have them — the registry name
+  and the receipt's title use the
+  geometry's spelling; the portrait
+  portrays the sign as it reads. ELEVATION
+  AND ORIENTATION: the Alexander Street
+  (north, address) elevation in map
+  orientation (east at the portrait's
+  right); the ground floor reads west→east
+  as: vehicle gate (pale grille), central
+  recessed entrance under a sloped glass
+  canopy, wide vehicle gate (pale grille)
+  — reconciled across the west-oblique,
+  east-oblique and straight-on
+  photographs. SIGN AUDIT: THE CAPTAIN
+  FRENCH portrayed — gold serif capitals
+  on the dark ground-floor fascia, flat in
+  the drawn elevation's plane, legible in
+  two photographs of this building,
+  verified glyph by glyph on the accepted
+  master and again on the shipped
+  composite (T-H-E · C-A-P-T-A-I-N ·
+  F-R-E-N-C-H, correct reading direction).
+  JUDGEMENT, DISCLOSED: the lettering is
+  the c.1990 conversion's fascia sign — it
+  is NOT 1909 fabric and the Register does
+  NOT document it; it is portrayed under
+  the ART-075 transom-gold pattern because
+  it is fixed, flat, permanent name
+  lettering on the drawn elevation, and it
+  is photograph-verified twice — the
+  opposite of ART-070, where the claimed
+  lettering could not be verified against
+  any photograph of the building and was
+  not portrayed. NOT TRANSCRIBED: the
+  door-glass oval "41 ALEXANDER ST"
+  (small, on glass, changeable); no civic
+  number is portrayed.
+  MASTERS: master1 REJECTED (the CAPTAIN's
+  final N malformed — a Cyrillic-И/
+  arrow-like glyph, verified on the native
+  sign crop — and the brick reading as
+  protruding blocks rather than coursing),
+  master3 REJECTED (seven bays against the
+  documented five, and invented string
+  courses between every floor), master2
+  ACCEPTED (sha256 1db5b5d8…; coursed
+  yellow brick, five bays × six upper
+  floors, exactly two lit cells, the sign
+  glyph-correct on native crops) with
+  disclosed defects (two-light sash with
+  mid-rails, where the photographs show
+  single tall sash; corbelled sills, where
+  the photographs show plain stone sills;
+  square-lattice gates, where the
+  photographs show vertical-bar grilles; a
+  plain dark entrance opening, where the
+  photographs show glazed doors under the
+  canopy; and brick a shade more saturated
+  than the photographs'). BUILD: native
+  pixels only, zero resampling, composite
+  918×1811 (PNG sha256 90a12553…; draw
+  rect 458.83 × 905.64 px, exactly 2×),
+  installed to
+  client/assets/buildings/the-captian-french.png
+  by the chunked-append writer, readback
+  verified byte-identical; content box by
+  the painted-fraction rule ((225, 50)–
+  (1035, 1876) = 811 × 1827); columns
+  grown 811 → 918 by block-proportional
+  repeat within five window-centred
+  segments, the sign's 273 letter-ink
+  columns each appearing exactly once (the
+  ART-072 rule, growth form), every source
+  column at most twice; rows shed
+  1827 → 1811 by block-proportional
+  lowest-detail drop over eight blocks,
+  the sign's letter rows never candidates,
+  every source row at most once; the two
+  lit cells the generator dealt — fifth
+  floor bay 2, fourth floor bay 4 —
+  asserted identical before and after the
+  mapping. Measured palette: 86.1%
+  painted, 39.5% yellow brick, 25.5% dark,
+  23.9% glass, 4.3% pale stone, 0.52% lit.
+  PROOF: suite 19/19; ART-021..082 + WO34
+  superseded in place and green (WO34
+  288/288, registry 70 footprints); boot
+  test OK. Boundary: TEST-VERIFIED at the
+  data level (headless import only, the
+  family standard). The portrait is NOT
+  in the live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: West Hotel (way 299568574)
+  — ART-084, in flight, not booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 30): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

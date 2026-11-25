@@ -17286,3 +17286,193 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 59 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  58 — ART-112 (Cecilia House), noted in
+  flight at pass 58 and landed as
+  d915dd7. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-113
+  (Burns Block, way 264402765) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-112 — CECILIA HOUSE
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-112.md, commit
+  d915dd7): the ninety-second advance of
+  the RFC-004 art slice, dressed 96 of
+  353 named polygons. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (9,241 bytes, .sig 152
+  bytes), wsign verify OK, present
+  inside d915dd7, and the committed
+  receipt blob sha256 bc3e6a6e…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  IDENTITY PROVEN BEFORE ANY MASTER WAS
+  TRUSTED: way 297830100 is ONE building
+  — The Bloom Group's Cecelia House, 315
+  Powell Street (live OSM: building=
+  apartments, building:levels 3,
+  amenity=social_facility assisted_living
+  for mental_health, operator The Bloom
+  Group; nodes lat 49.28323..49.28350,
+  lon -123.09733..-123.09721; ~8.75×30 m
+  on the north side of Powell, first
+  building east of Gore). Three storeys
+  (OSM building:levels 3 is the ONLY
+  storey count anywhere); 8 units of
+  semi-independent mental-health housing
+  with an on-site LPN, paired with
+  Santiago Lodge (333 Powell, way
+  297830102) — 8 units of 33 across both
+  sites (Bloom Group 2019-20 annual
+  report; BC 211 agrees). SPELLING
+  VARIANT DISCLOSED, NEVER NORMALIZED:
+  operator 'Cecelia House' (its site, BC
+  211, annual report, and the building's
+  own entrance sign) vs geometry/OSM
+  'Cecilia House' (the registry/suite
+  name; the portrait's sign carries the
+  operator's spelling). HERITAGE
+  NEGATIVES STATED PLAINLY: NO CRHP
+  entry for 315 Powell; NO entry in the
+  Powell Street (Japantown) Historical
+  and Cultural Review (entries read
+  around the address: 47 = 314 Powell,
+  48 = 316 Powell Lion Hotel, 49 = 324
+  Powell, 50 = 326 Powell; '315 Powell'
+  does not occur); no architect named
+  anywhere. SITE HISTORY RECORDED: 1930
+  Shikishima Fish & Meat Market;
+  1942/43/49 'Vacant'; the Omoto family
+  home (Chiyo 7258, Kiyoshi 7442, exiled
+  to Japan 17 June 1946). PHOTOGRAPHS:
+  NO full-elevation photograph exists
+  after an exhausted hunt (Commons
+  geosearch within 300 m: zero files;
+  CVA Cloudflare-gated, the ART-109
+  pattern, nothing grounded in it; two
+  image searches returned only other
+  Powell buildings) — the ONE photograph
+  is the operator's own entrance
+  photograph (1440×784, sha256
+  22073aad…), judged on a single
+  SEQUENTIAL read (the ART-105 hazard
+  rule): peach salmon-pink stucco, wall
+  sign (turquoise band 'Cecelia House'
+  white bold; white band, orange ring +
+  'THE BLOOM GROUP'), vertical '3 1 5'
+  numerals LEFT of a brown mesh-pane
+  door, black branch-pattern gates,
+  white soffit band, white-framed
+  multi-pane ground-floor window band,
+  one teal window frame glimpsed.
+  ELEVATION DRAWN: the POWELL (south,
+  address) elevation, west end at the
+  portrait's LEFT — the ART-077/109
+  pattern: ground floor + sign grounded
+  in the photograph, upper floors dealt
+  from documented facts (three storeys,
+  teal frames; two windows per floor
+  LABELLED JUDGEMENT). SIGN AUDIT: the
+  sign IS portrayed, glyph-verified on
+  native crops of the master AND the
+  finished asset: 'Cecelia House' +
+  orange ring + 'THE BLOOM GROUP'. The
+  '315' numerals are portrayed with a
+  DISCLOSED DEALT DEFECT — dealt on the
+  pier RIGHT of the door, the photograph
+  places them LEFT (the move-edit
+  master-a2 was REJECTED: numerals over
+  gate and door). MASTERS (three
+  generations, sequential audit):
+  master-a ACCEPTED (aef580d7…: three
+  storeys, glyph-perfect sign, exactly
+  ONE lit window third floor right, pale
+  amber core (253,184,105), pale ground
+  band as photographed; dealt defects:
+  numeral side + ground floor dealt
+  slightly wider than the upper floors);
+  master-a2 REJECTED (numeral edit
+  overlap); master-b REJECTED
+  (bdb2cf8b…: malformed sign initial
+  'C', dark dealt ground band against
+  the photograph's pale panes, heavy
+  dither). BUILD (native pixels only,
+  zero resampling): content 803×1831
+  grown to asset 560×2009 (2× the draw
+  rect: bounds 280.24 × 962.52 px plus
+  heightPx 42) by (1) a COLUMN DROP PLAN
+  (the ART-046 precedent): 243 dropped —
+  188 lowest-detail free + 55 sign-ink
+  EDGE columns (≤20 ink px, edge curves
+  only; glyph stroke cores >20 ink px,
+  numeral and lit columns protected at
+  exactly once), dropping 613 of 27,902
+  sign-ink px (2.2%), shipped sign
+  glyph-audited complete; (2) a ROW
+  REPEAT PLAN: +178 lowest-detail
+  unprotected rows repeated once (each
+  source row at most twice), sign/
+  numeral/lit rows protected at repeat
+  exactly 1. Lit mask asserted EXACTLY
+  through both plans: tight box (r≥228,
+  g 180–225, b 90–150, g−b≥75) isolates
+  6,356 px, zero strays (asset x
+  335..391, y 356..468) — one lit
+  window. Asset sha256 93c85659…,
+  installed by the chunked-append writer
+  with readback verify. SIGNATURES
+  VERIFIED FOR REAL by the lane and
+  re-verified by this pass: op=verify OK
+  on all four deliverables (receipt,
+  asset, suite, registry), manifest
+  entries by artifact sha256 exactly 1
+  each, every .sig 152 bytes, all
+  committed inside d915dd7, committed
+  blobs byte-identical to the signed
+  files (asset blob re-verified by this
+  pass from HEAD at 93c85659…); the
+  lane's 100 paths status-clean after
+  its post-commit restore. PROOF: suite
+  20/20 (audit recomputed: 353 named,
+  exactly 96 dressed; null example
+  superseded to Burns Block, way
+  264402765); supersede run ONCE with
+  counted assertions (376 substitutions:
+  91 suites 95→96, null id 297830100 →
+  264402765, null label → 'Burns Block'
+  in 90 with art021's standing
+  generic-label exception, History ×10
+  in 021–030, WO34 registry count 98→99
+  + EXPECTED_NAMES gain of [297830100,
+  'Cecilia House']) and grep-verified
+  (92 files carry the new count and null
+  check, 0 stale, exactly 10 ART-112
+  History blocks); full sweep
+  ART-021..112 = 92/92 green, WO34
+  404/404 (registry 99), boot test OK.
+  Ledger entry 250b739d985cc0f1.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the live
+  v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Burns Block (way 264402765),
+  ART-113, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 59): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

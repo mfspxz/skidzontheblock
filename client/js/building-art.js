@@ -1134,6 +1134,45 @@ export const BUILDING_ART = new Map([
   // and the slice's fifty-third unbuilt entry.
   // Receipts/RFC004-ART-073.md.
   [297417375, 'orange-hall'],
+  // Vancouver Film School (1984), 88 East
+  // Pender Street -- the five-storey dark
+  // red-brown brick television centre built
+  // in 1984, home of Multivan Broadcast's
+  // Channel M (CHNM-TV, the "Channel M
+  // Centre" of the CRTC record) and then of
+  // Rogers OMNI BC until 2010, and the
+  // school's Game Design campus from 2011
+  // (owner Prospero, the way's operator
+  // tag). The site is municipally designated
+  // in the HA-1 Chinatown area but the
+  // building is NOT on the Vancouver
+  // Heritage Register (CHAPC agenda for
+  // DP-2025-00950, the 57-suite hotel
+  // conversion approved 2026 with minimal
+  // exterior changes) and carries no
+  // Canadian Register entry. The Pender
+  // Street (north, address) elevation is
+  // drawn on the August 2010 Commons
+  // photograph: a stepped parapet with a
+  // triangular pediment and round medallion
+  // at its centre and a dentil row under
+  // the cornice, four upper floors of large
+  // square windows with narrow casement
+  // strips in six bays, a recessed loggia
+  // stack with round columns and railings
+  // at the second bay, and a ground floor
+  // of dark storefront glazing under sloped
+  // awnings with the entrance at the
+  // portrait's left (Columbia) end. Sign
+  // audit: NO permanent facade lettering
+  // exists -- every sign in the photograph
+  // (the OMNI disc and cube signs, the
+  // awning text) is tenant signage, not
+  // transcribed; the portrait carries no
+  // lettering. 237.6 m from the anchor and
+  // the slice's fifty-fourth unbuilt entry.
+  // Receipts/RFC004-ART-074.md.
+  [298855107, 'vancouver-film-school'],
 ]);
 
 export function buildingArtKey(building) {

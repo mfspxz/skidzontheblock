@@ -20337,3 +20337,199 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 74 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  73 — ART-127 (Double Corridor), noted
+  in flight at pass 73 and landed in a
+  single commit 558d775 (115 paths).
+  The entry below was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-128
+  (Portland Hotel, way 224056913) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as
+  the receipt states them: no entry
+  below promotes a boundary its
+  receipt did not.
+- RFC004 ART-127 — DOUBLE CORRIDOR
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-127.md, commit
+  558d775): the hundred-and-seventh
+  advance of the RFC-004 art slice,
+  dressed 111 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (10,736
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 558d775, and the
+  committed receipt blob sha256
+  be0e9468… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  1369715859 is a STRUCTURE, not a
+  building — live OSM building=roof,
+  layer=2, roof:colour #716c72, NO
+  levels/address/wikidata tags —
+  nothing to distrust and nothing to
+  lean on; a bent band ~10.3 × 15.0 m
+  over the Dr. Sun Yat-Sen Classical
+  Chinese Garden's double corridor,
+  from the Moon Gate (north) to the
+  Jade Water Pavilion across the pond,
+  578 Carrall Street. CRHP id 20664
+  (the Garden + Park complex) names
+  'the double corridor' INDIVIDUALLY
+  in its character-defining elements
+  (the ART-121 pattern, not the Moon
+  Gate's omission): 'A double corridor
+  separates the Scholar's Garden from
+  the strolling landscape of the Park,
+  crossing a pond that links the two
+  spaces'; leak windows, bat drip
+  tiles and nail-less timber joinery
+  likewise character-defining. NO
+  source states a storey count — the
+  photographs show one storey, stated
+  plainly (ART-121 precedent). No
+  conflicts of address/date/units/name
+  in any inspected source. FENCED OFF:
+  Moon Gate, China Maple Hall, Jade
+  Water Pavilion, Ting, Hall of One
+  Hundred Rivers, Scholar's Study,
+  Garden Gift Shop. PHOTOGRAPHS judged
+  SEQUENTIALLY (ART-105 rule),
+  downloads hash-verified. DISCLOSED
+  HUNT LIMIT (ART-123 precedent): the
+  Commons API returned HTTP 429
+  mid-hunt and stayed stopped; the
+  facade rests on the SHA-1-verified
+  on-disk Commons 'Garden 05' (the
+  corridor's west face + pond
+  crossing, native PIL crops) and a
+  visitor blog's six photographs
+  judged sequentially — IMG_3433's
+  face-on elevation GROUNDS the full
+  run, IMG_3432 grounds the quatrefoil
+  leak-window pattern; pavilion/Ting
+  frames fenced. ELEVATION DRAWN: the
+  WEST (garden/pond-facing) elevation,
+  north at LEFT — dark grey tile roof
+  with upturned ends stepping up at
+  the south end, the far run's white
+  parapet band with tile coping behind
+  the roof (the 'double' reading),
+  red-brown meander fret frieze, open
+  colonnade of red-brown pillars, the
+  white dividing wall carrying leak
+  windows of DIFFERENT patterns
+  (square interlaced lattice,
+  quatrefoil, octagonal), one railed
+  bay (the pond crossing), low white
+  plinth on a grey stone base. SIGN
+  AUDIT: NO lettering portrayed —
+  none exists on the corridor; the
+  pavilion's interior plaques are
+  fenced interior fabric, recorded not
+  transcribed. MASTERS (sequential
+  audit): master-a ACCEPTED (stepped
+  roof, parapet band, three window
+  forms, exactly one lit quatrefoil,
+  no lettering); master-b REJECTED
+  (plum see-through bay, no double-run
+  reading, no roof step). BUILD
+  (native pixels only, zero
+  resampling): content 2684×768;
+  background flattening 327,914 px
+  (lit asserted unchanged); INTERIOR
+  PLUM POCKETS measured ZERO; one
+  disclosed targeted correction —
+  1,985 px of lavender gable cheek at
+  the roof step recoloured to the
+  parapet band's own sampled tone
+  (ART-125 precedent, lit asserted
+  unchanged); disclosed dealt
+  variation: the railed bay's lattice
+  dealt as diamond lattice where
+  photographs show meander lattice;
+  uniform-stride column shed + uniform
+  row growth to exactly 2× the draw
+  rect (659×1035), every source line
+  at most twice. The built asset
+  passed visual audit (the ART-119
+  rule). LIT INVARIANT: the structure
+  has no conventional windows — its
+  documented light path is its leak
+  windows; exactly ONE lit element
+  ships (the ART-119 lantern rule),
+  the quatrefoil leak window glowing
+  amber; tight box 6,628 px on the
+  master, the shed's stride subset
+  exactly 2,180 px on the asset, ALL
+  inside field x 312..343, y 575..791,
+  zero strays. Asset 659×1035, sha256
+  d2fc351b… (338,693 bytes), installed
+  by the chunked-append writer with
+  readback verify; build DETERMINISTIC
+  (two runs byte-identical); the
+  committed asset blob re-verified by
+  this pass from 558d775 at
+  d2fc351b…, matching the signed file.
+  WO34 NOTE: the lane added its WO34
+  entry (registry 113→114); WO34's
+  missing 'The Edge' entry is
+  ART-126's omission, left as found
+  and noted on the ART-127 receipt —
+  recorded here as a KNOWN REGISTRY
+  GAP owned by a future repair, NOT an
+  ART-127 defect. SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), manifest entries
+  exactly 1 each, every .sig 152
+  bytes, all committed inside 558d775;
+  the lane's 115 paths status-clean
+  after its post-commit restore,
+  sibling dirt untouched; closure pass
+  73 landed mid-lane touching only
+  FACTORY-QUEUE.md — no path overlap.
+  PROOF: suite 27/27 (measured
+  palette: 84.0% painted, 30.1% white
+  plaster, 55.8% dark, 23.2% timber,
+  11.1% grey roof; tight lit exactly
+  2180, zero outside the field);
+  supersede run ONCE behind a
+  two-phase count-guard (it caught one
+  wrong expectation of the lane's —
+  art126's header legitimately carries
+  the count phrase twice — before any
+  write): 106+106+106+105 substitutions
+  + art126 header + History ×10 in
+  021–030 with all older History
+  blocks byte-untouched and ART-119's
+  fencing prose naming this way left
+  intact (the ART-092 trap, avoided by
+  design); full sweep ART-021..127 =
+  107/107 green, WO34 463/463
+  (registry 114), boot test OK.
+  Ledger entry 2a216481994ba755,
+  grep-verified. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Portland Hotel (way 224056913),
+  ART-128, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 74): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

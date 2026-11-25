@@ -16682,3 +16682,183 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 56 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  55 — ART-109 (Rice World), noted in
+  flight at pass 55 and landed as
+  ce56a9b. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-110
+  (The McIntosh Block, way 299755488)
+  is IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand
+  as the receipt states them: no entry
+  below promotes a boundary its
+  receipt did not.
+- RFC004 ART-109 — RICE WORLD BESPOKE
+  ART 2026-11-25
+  (receipts/RFC004-ART-109.md, commit
+  ce56a9b): the eighty-ninth advance
+  of the RFC-004 art slice, dressed 93
+  of 353 named polygons. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (12,572 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside ce56a9b, and the
+  committed receipt blob sha256
+  f5ce9d47… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  297830098 is 126 Gore Avenue — live
+  OSM: building=retail, NO levels,
+  material, start_date or heritage
+  tags on the way; nodes lat
+  49.28347..49.28358, lon
+  −123.09764..−123.09732. 'Rice World'
+  is a BUSINESS name, not a building
+  name — the tenant is Rice World
+  Supermarket, China Cereals & Oils
+  Co.'s Chinatown store (the company's
+  own About Us: founded 1974;
+  relocated 1985 to 'a storefront
+  twice the size of the original and a
+  warehouse in the back'); the
+  Richmond store at 8777 Odlin Rd is a
+  DIFFERENT building, kept out.
+  GEOGRAPHY settled from the live OSM
+  bbox: east side of Gore mid-block
+  Powell→Alexander; the way is the
+  NORTHERN of two flush 126 Gore
+  buildings — its south edge at lat
+  49.28347 is shared EXACTLY with way
+  297830099, so the south face is a
+  party face; the elevation drawn is
+  the WEST (Gore Avenue, address) face
+  of THIS way's segment only.
+  HERITAGE NEGATIVES STATED PLAINLY:
+  NO Canadian Register entry for 126
+  Gore (the Gore listings are
+  341/445/525/609); NO Japantown
+  Review entry (full-text searched);
+  no architect named anywhere; no
+  storey count in any source — the
+  portrait follows ONE storey from
+  the 2026 'low' descriptions,
+  disclosed. PHOTOGRAPHIC CONSTRAINT
+  DISCLOSED IN FULL: City Archives
+  CVA 1095-09908 (the 1972–73 City
+  survey photo of 126 Gore) EXISTS but
+  is Cloudflare-gated (curl/urllib/
+  proxy all 403, no Wayback snapshot)
+  — browser-viewed only, no PIL crops,
+  NOTHING grounded in its pixels;
+  Commons geosearch within 500 m
+  returns ZERO files. The portrait is
+  grounded in the DOCUMENTED facts
+  (one storey, brown corrugated
+  metal, warehouse form) with every
+  dealt feature labelled judgement —
+  the ART-077 pattern. SIGN AUDIT: NO
+  lettering portrayed. Recorded, not
+  transcribed: the RICE WORLD metallic
+  letters + CHINA CEREALS & OILS
+  CORPORATION LTD. lettering
+  (documented on the complex's corner
+  storefront structure, NOT proven on
+  THIS way's fabric — the ART-100/101
+  rule) and the 'For Sale' signs
+  (dressing). MASTERS: four generated,
+  audited SEQUENTIALLY (the ART-105
+  hazard rule); A ACCEPTED after the
+  one disclosed remedy (one storey of
+  vertical brown corrugated metal,
+  flat parapet, recessed
+  roller-shutter loading bay,
+  personnel door with a small lit
+  pane, dark louvered vent, rust
+  streaks, NO text); B/C/D rejected
+  (gradient defeats the corner-median
+  rule and walls 1525–1575 px
+  exceeding the asset; C dealt a round
+  glowing porthole for the door
+  window; D a checkerboard door pane).
+  BUILD REMEDY, disclosed, the ART-108
+  precedent, every shipped pixel a
+  native master-A pixel, zero
+  resampling: ONE VERTICAL BAND
+  DELETION — master columns
+  [1300,1438) (138 px = six corrugation
+  periods of plain wall right of the
+  personnel door; the band carries no
+  lit pixel, asserted; seam defect
+  disclosed — panel shading steps).
+  LIT BAND RECALIBRATED to r≥210 (the
+  ART-105 precedent: at r≥200 it leaks
+  3,734 px into the rust streaks; at
+  r≥210 it isolates exactly 2,951 px,
+  ALL inside the personnel door's lit
+  pane). Remaining master-A defects
+  disclosed on the receipt (parapet
+  railing-like line; rust streaking
+  heavier than documented; tall
+  shutter lintel band; paler greyer
+  brown). BUILD: content 1462×574
+  grown to asset 1474×897 (2× the draw
+  rect) by block-proportional
+  lowest-detail repeat, growth
+  1.008× / 1.563×, native pixels only;
+  lit mask exact-equality pre/post
+  (3,564 px as shipped). Asset sha256
+  f72e4cab…, installed by the
+  chunked-append writer with readback
+  verify. SIGNATURES VERIFIED FOR REAL
+  by the lane and re-verified by this
+  pass: op=verify OK on all four
+  deliverables (receipt, asset, suite,
+  registry), manifest entries by
+  artifact sha256 exactly 1 each,
+  every .sig 152 bytes, all committed
+  inside ce56a9b, the committed asset
+  blob re-verified from HEAD at
+  f72e4cab…; the lane's 97 paths
+  status-clean after its post-commit
+  restore. PROOF: suite 18/18 (audit
+  recomputed: 353 named, exactly 93
+  dressed; null example superseded to
+  The McIntosh Block, way 299755488);
+  supersede run ONCE with counted
+  assertions (364 substitutions: 88
+  suites 92→93, null id 297830098 →
+  299755488, null label → 'The
+  McIntosh Block' in 87 with art021's
+  standing generic-label exception,
+  History ×10 in 021–030, WO34 registry
+  count 95→96 + EXPECTED_NAMES gain of
+  [297830098, 'Rice World']) and
+  grep-verified (89 files carry the
+  new count and null check, 0 stale,
+  exactly 10 ART-109 History blocks);
+  full sweep ART-021..109 = 89/89
+  green, WO34 392/392 (registry 96),
+  boot test OK. Ledger entry
+  a0c8386549a686a1. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: The McIntosh Block (way
+  299755488), ART-110, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 56): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

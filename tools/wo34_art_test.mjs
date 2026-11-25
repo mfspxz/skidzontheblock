@@ -177,6 +177,7 @@ const EXPECTED_NAMES = new Map([
   [136251324, 'Swift Canadian Packing House Extension'],
   [297424755, 'Tweedale Block'],
   [136962423, 'Chinatown Plaza'],
+  [255837632, 'The Edge'],
   [1369715859, 'Double Corridor'],
   [224056913, 'Portland Hotel'],
 ]);

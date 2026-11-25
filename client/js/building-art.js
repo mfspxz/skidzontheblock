@@ -2171,6 +2171,61 @@ export const BUILDING_ART = new Map([
   // 276.3 m from the anchor, the slice's seventy-sixth
   // unbuilt entry.
   [136251330, 'bodega-studios'],
+  // ART-097: St. James' (way 297829054) -- St. James'
+  // Anglican Church, 303 East Cordova Street, at the
+  // north-east corner of East Cordova and Gore Avenue.
+  // The live OSM way is tagged building=church,
+  // amenity=place_of_worship, denomination=anglican,
+  // wikidata Q7588434; the church's published coordinates
+  // fall inside the way. The parish's third and present
+  // building: designed by Adrian Gilbert Scott with
+  // Sharp and Thompson as associate architects, built
+  // 1935-1937 and consecrated 1938; a Greek cross design
+  // combining Art Deco, Byzantine Revival, Gothic
+  // Revival and Romanesque Revival; walls of reinforced
+  // concrete, roofs of slate. Municipally designated
+  // (Vancouver Heritage Register; Heritage By-law 4837);
+  // NO Canadian Register entry -- a disclosed negative
+  // (the full CRHP Vancouver list carries no St. James
+  // Anglican Church). The Cordova (south, address)
+  // entrance front is drawn in the photograph's own
+  // corner composition (the ART-095 angled-elevation
+  // precedent), the Gore (west) arm at the portrait's
+  // left: the white-painted concrete massing, the
+  // octagonal crossing tower banded with stepped
+  // crenellated parapets under its steep slate pyramidal
+  // spire with louvered vent band and green finial, the
+  // small green-capped turret at the tower's west, the
+  // steep slate roofs of the lower arms, the tall tower
+  // lancet, and the wide entrance porch -- three dark
+  // doors in a recessed rectangular portal up a flight
+  // of steps. The facade grounds in the building's own
+  // Commons photograph ('St James Anglican Church.jpg',
+  // Bobanny, 2007), judged against the documented facts.
+  // SIGN AUDIT: the frieze lettering ST. JAMES' ANGLICAN
+  // CHURCH over the entrance IS portrayed -- permanent
+  // facade lettering, legible letter-by-letter in the
+  // photograph and glyph-verified in the accepted
+  // master, apostrophe included; the parish notice
+  // boards are dressing, recorded not transcribed.
+  // Exactly one lit window ships: the right wing's
+  // right-hand warm lancet. Disclosed build remedy: the
+  // accepted master's painted-rule content box measured
+  // six columns short of the <=2x growth bound, so the
+  // box was extended by three columns of the master's
+  // own background on each side (every shipped pixel a
+  // master pixel). Further disclosed defects: a second
+  // lancet beside the lit one is dealt warm but paler
+  // (0 pixels on the strict lit band); low fragments of
+  // the neighbouring houses stand at both bottom corners
+  // as dealt -- they are not part of this building; the
+  // finial's cross stands above the content box's top
+  // edge and does not ship. Traps avoided: 'Saint James
+  // Place' (way 1356080984) is a different building; the
+  // parish hall and clergy house are separate structures
+  // not in this way. 279.4 m from the anchor, the
+  // slice's seventy-seventh unbuilt entry.
+  [297829054, 'st-james'],
 ]);
 
 export function buildingArtKey(building) {

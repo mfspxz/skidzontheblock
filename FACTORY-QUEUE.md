@@ -19942,3 +19942,203 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 72 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  71 — ART-125 (Chinatown Plaza), noted
+  in flight at pass 71 and landed in a
+  single commit a7a609f (113 paths).
+  The entry below was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-126
+  (The Edge, way 255837632) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as
+  the receipt states them: no entry
+  below promotes a boundary its
+  receipt did not.
+- RFC004 ART-125 — CHINATOWN PLAZA
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-125.md, commit
+  a7a609f): the hundred-and-fifth
+  advance of the RFC-004 art slice,
+  dressed 109 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (12,165
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside a7a609f, and the
+  committed receipt blob sha256
+  d6b7c895… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  136962423 is ONE COMPLEX at 180
+  Keefer Street (live OSM: building=
+  retail, levels=4, material=brick,
+  shop=mall, NO wikidata or heritage
+  tags — nothing to distrust and
+  nothing to lean on). Two
+  building:part ways inside it:
+  parkade 1364594931 (levels=4, west)
+  and retail 1364594933 (levels=3,
+  east); 188 Keefer (ART-114) and
+  BLUESKY Chinatown fenced off.
+  HERITAGE NEGATIVE stated plainly:
+  NO CRHP entry exists for this
+  building (the search hit is 218
+  Keefer, CRHP 2746 — a DIFFERENT
+  building), and it is not on the
+  Vancouver Heritage Register; it
+  stands inside the Chinatown Historic
+  District. City-owned, opened fall
+  1995, architect Joe Y. Wai.
+  CONFLICTS DISCLOSED, never settled
+  silently: the DATE — AIBC's 2002
+  parkade credit vs 1995 everywhere
+  else (SFU; Global News; City hazmat
+  survey) — the portrait follows 1995;
+  the STOREYS — Global News' text
+  "seven-storey parkade" vs OSM
+  levels=4 and Global's OWN aerial
+  photograph — the portrait follows
+  OSM and the photographs. PHOTOGRAPHS
+  judged SEQUENTIALLY (ART-105 rule),
+  downloads hash-verified: Commons
+  "Vancouver Chinatown 21.JPG" GROUNDS
+  the Keefer facade (native PIL crops:
+  street sign, sign header
+  glyph-verified, medallion, awning);
+  the Global News aerial still (south
+  elevation + roof) corroborates the
+  levels; the "Chinatown Night Market"
+  photograph grounds the retail face
+  and the brick clock tower; the
+  Commons interior grounds nothing on
+  the facade; the ART-114 trap photo
+  and two International Village photos
+  fenced off. ELEVATION DRAWN: the
+  NORTH (Keefer, address) elevation,
+  west at LEFT — brick clock tower,
+  plain blade-sign panel, three open
+  parkade deck levels over blue-framed
+  ground storefronts, retail tan
+  stucco window bands, diamond
+  medallion bay, Chinese tile roof
+  trim, plain red entrance awning.
+  SIGN AUDIT: NO lettering portrayed —
+  the vertical blade sign is
+  projecting dressing (the ART-122
+  rule) dealt as a PLAIN PANEL of
+  stacked yellow discs + burgundy
+  bands (the ART-118 precedent); its
+  glyph-verified header, the entrance
+  awning's lettering, the PARKADE
+  ENTRANCE sign and all tenant signage
+  are dressing, recorded not
+  transcribed; the diamond medallion
+  carries no glyphs and is dealt as
+  the plain decorative panel it is;
+  the clock face dealt plain. MASTERS
+  (sequential audit): six generated
+  panels (1920×1280) ALL ACCEPTED —
+  wt clock tower + sign + two decks,
+  wm one deck level, wb ground floor,
+  et tile roof + retail band +
+  medallion + exactly ONE lit pane,
+  em junction, eb retail ground floor;
+  dealt variations disclosed on the
+  receipt (wm's taller deck reading;
+  eb's larger pier lanterns, measured
+  zero flat-core). BUILD (native
+  pixels only, zero resampling):
+  integer-translation join into a
+  3380×2699 master (wb's crop drops
+  its lower sign discs so the facade
+  carries ONE sign; the east column's
+  51-row shortfall is background rows
+  at its base, both disclosed);
+  background flattening 724,354 px
+  (tight + flat-core asserted
+  unchanged); INTERIOR PLUM POCKETS
+  measured 282,308 px in 5,703
+  components, classified as dealt
+  silhouette/background + see-through
+  texture — the ART-120 leak class
+  measured ZERO, correction 0 px; one
+  DISCLOSED targeted correction: 6
+  medallion-frame gold pixels that
+  fell inside the lit pane's flat-core
+  box recoloured to (234,192,74), a
+  gold sampled from the frame itself;
+  uniform-stride growth to exactly 2×
+  the draw rect (6759×5391), every
+  source line at most twice. The built
+  asset passed visual audit (the
+  ART-119 rule). LIT INVARIANT
+  HONESTLY SCOPED (the
+  ART-111/114/116/118/122/123/124
+  precedent): the tan stucco and
+  yellow tiles are amber-family — the
+  family tight box counts 1,564,262 px
+  on the asset (disclosed); the
+  calibrated flat-core box isolates
+  the one lit pane exactly: 44,056 px,
+  one component, field x 5381..5622,
+  y 745..983, zero strays. Asset
+  6759×5391, sha256 84aceb47…
+  (8,185,301 bytes), installed by the
+  chunked-append writer with readback
+  verify; build DETERMINISTIC (two
+  runs byte-identical); the committed
+  asset blob re-verified by this pass
+  from a7a609f at 84aceb47…, matching
+  the signed file. SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), manifest entries
+  exactly 1 each, every .sig 152
+  bytes, all committed inside a7a609f
+  (sigs force-added per family
+  practice); the lane's 113 paths
+  status-clean after its post-commit
+  restore, the pre-existing sibling
+  dirt (credits.js / ui.js / style.css
+  / credits_test.mjs, rust tools,
+  operator-kit/__pycache__) untouched
+  exactly as found. PROOF: suite
+  27/27 (measured palette: 92.1%
+  painted, 8.0% cream slab, 51.8%
+  dark, 16.2% brick, 9.1% stucco;
+  flat-core lit exactly 44056);
+  supersede run ONCE with counted
+  assertions (415 substitutions +
+  History ×10 in 021–030 + WO34
+  registry 111→112 and EXPECTED_NAMES
+  gain) and grep-verified (105 suites
+  carry "exactly 109" and The Edge
+  null id 255837632, residual "exactly
+  108" only in suite 124's own header
+  comments, exactly 10 ART-125 History
+  blocks); full sweep ART-021..125 =
+  105/105 green, WO34 456/456
+  (registry 112), boot test OK.
+  Ledger entry 4c1e8fdf682b1f93.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: The Edge (way
+  255837632), ART-126, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 72): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

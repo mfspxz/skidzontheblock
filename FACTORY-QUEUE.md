@@ -7410,3 +7410,158 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 6): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 7 SCOPE NOTE
+  2026-11-24: this pass records the two
+  completions landed since closure pass 6 —
+  ART-050 (The Van Horne) and ART-051
+  (East), the art slice continuing
+  outward. ART-050 was noted IN FLIGHT at
+  pass 6 and not booked there; it is
+  booked here. Every entry below was
+  verified against its receipt on disk
+  (wsign verify OK), the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file, before
+  writing. ART-052 (Alexander Residence,
+  way 136251344) is IN FLIGHT at the time
+  of this pass and is NOT booked.
+  Boundaries stand as each receipt states
+  them: TEST-VERIFIED in-tree is not
+  deployed, and no entry below promotes a
+  boundary its receipt did not.
+- RFC-004 ART 050 — THE VAN HORNE DONE
+  2026-11-24 (receipts/RFC004-ART-050.md):
+  thirtieth advance. The Van Horne, OSM
+  way 136571591, 22 E Cordova — strata
+  LMS2636, 166 homes, brick-and-concrete
+  loft building opened 1996 (UBC Allard
+  study + DIME Chronicle: "the eight-
+  storey Van Horne tower"), same developer
+  as Carrall Station across the street
+  (the standing confusion risk, excluded
+  on the record); named for Sir William
+  Cornelius Van Horne of the CPR. BUILT:
+  client/assets/buildings/the-vanhorne
+  .png — 3450×2577, sha256 0b2db469…,
+  EXACTLY 2× its draw rect + registry
+  entry [136571591, 'the-vanhorne']. THE
+  SIGN AUDIT IS A NEGATIVE: no permanent
+  name sign in the photographic record
+  and no heritage register names one, so
+  none was portrayed; tenant signage is
+  changeable dressing, neither
+  transcribed nor invented. SIX masters:
+  generation ran long on seven-level
+  massing — masters 1–4 REJECTED on
+  massing (seven, seven, seven, six
+  levels against the documented eight;
+  master 2 also slit windows, a dome on a
+  flat bay, an invented plinth; master 3
+  also an unreadable black-lattice ground
+  floor; master 4 also a pergola crown
+  and most windows lit); master 5
+  REJECTED on form (a rail floating
+  across the ground floor, cage-lattice
+  mullions, pergola crown); master 6
+  ACCEPTED (eight levels exactly — seven
+  window rows over the ground floor,
+  seven string courses measured before
+  acceptance; warm red-brown brick, pale
+  peach string courses and parapet, dark
+  balcony columns, the rounded Carrall
+  corner stack of curved bays under a
+  smooth pale dome cap, exactly two
+  windows lit, no lettering). Repeat-only
+  surgery on both axes (content 1782×1269
+  → target; columns max 2 copies, rows
+  max 3, nothing dropped). STOREYS
+  DISCLOSED: every building record counts
+  eight and the portrait carries eight;
+  the OSM way alone tags building:levels
+  13 — the double-height loft floors are
+  the plausible source, stated as
+  speculation on the receipt, and the
+  13-count stands unreconciled. Lesser
+  discrepancies ride along: built 1996
+  (way + UBC) vs 1997 (most MLS), and the
+  UBC study's 147 units vs the strata's
+  166. DISCLOSED ARTIFACTS: blue-grey
+  glass, balconies on every balcony bay,
+  the ground floor reading as glazed
+  entries where Cordova also carries
+  storefronts, the smooth dome vs the
+  real cap's terraces, surround wedges at
+  the corner curve. Proof:
+  rfc004_art050_test 18/18 (76.1%
+  painted), ART-021..049 superseded in
+  place (dressed count 34), WO34 157/157,
+  BOOT OK. Commit 2a5eff3. TEST-VERIFIED
+  in-tree. NOT deployed.
+- RFC-004 ART 051 — EAST DONE 2026-11-24
+  (receipts/RFC004-ART-051.md):
+  thirty-first advance. East (The East),
+  OSM way 299568583, 71 E Pender —
+  boutique concrete condominium built
+  2008, Walter Francl Architecture for
+  Jameson Development Corp, strata
+  BCS2949; six storeys in every record;
+  the site is in Chinatown HA-1 and on
+  the Heritage Register, replacing the
+  1908 Gim Lee Yuen building that burnt
+  down. BUILT: client/assets/buildings/
+  the-east.png — 1043×2414, sha256
+  934bde9e…, EXACTLY 2× its draw rect +
+  registry entry [299568583, 'the-east'].
+  SIGN AUDIT: no permanent name sign
+  exists on the facade — no "EAST"
+  lettering in any photograph — so none
+  was portrayed; tenant signage is
+  changeable dressing, not transcribed.
+  The permanent 71 address plaque IS
+  portrayed, its columns and rows
+  protected at repeat exactly 1, and it
+  reads "71" exactly in the shipped
+  asset. SIX masters: generation never
+  converged on six storeys (master 1
+  seven levels; master 2 eight rows and
+  an invented plaque glyph; master 3 an
+  ambiguous six-to-seven with a
+  double-height top reading; master 4
+  eight rows; master 5 eight rows and a
+  duplicated 71 plaque; master 6 seven
+  rows in a glass curtain-wall read less
+  faithful than master 1's pier
+  composition); master 1 ACCEPTED — the
+  most faithful dress — with massing
+  restored by native-pixel BAND DELETION
+  (the ART-036 shape): the whole fourth
+  floor unit (content rows 985–1264, 280
+  rows) deleted, leaving ground + five
+  upper floors; every surviving pixel is
+  the master's own, nothing resampled or
+  repainted. Repeat-only plans after
+  deletion (columns 874 → 1043, rows
+  1864 → 2414, max 2 copies). DISCLOSED:
+  the homes count reads 20 vs 22 vs 24
+  across sources, unreconciled; the Site
+  Finder page's Wing Sang narrative
+  belongs to 51–69 E Pender, a different
+  building, excluded (with Hotel East
+  and Lord Strathcona "East School");
+  the deletion seam reads as an ordinary
+  spandrel variation at native
+  resolution; balconies carried on one
+  floor vs the real facade's scatter.
+  Proof: rfc004_art051_test 18/18 (75.9%
+  painted), ART-021..050 superseded in
+  place (dressed count 35), WO34 161/161,
+  BOOT OK. Commit 27702ec. TEST-VERIFIED
+  in-tree. NOT deployed. NEXT IN SLICE
+  ORDER: Alexander Residence (way
+  136251344) — ART-052, IN FLIGHT at
+  this pass, not booked.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 7): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

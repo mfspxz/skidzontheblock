@@ -19463,3 +19463,275 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 70 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  69 — ART-123 (Swift Canadian Packing
+  House Extension), noted in flight at
+  pass 69 and landed in TWO commits:
+  the lane's first commit 30dcd8b is
+  EMPTY (a seq -w double-zero-padding
+  bug in its pathspec made the
+  temp-index git add fail atomically,
+  write-tree fell back to the parent
+  tree, and the commit landed with the
+  full ART-123 message but no files);
+  the REPAIR commit 5de8a63, parented
+  on 30dcd8b, carries all 111 paths and
+  its message discloses the incident in
+  full. ART-123 is booked at 5de8a63 —
+  that is where the receipt lives — and
+  the incident is carried in the entry
+  below exactly as the lane disclosed
+  it (repaired forward, no history
+  rewritten; the work itself was
+  complete and verified before either
+  commit — only the first commit's tree
+  was wrong). This pass independently
+  confirmed the shape: 30dcd8b's
+  diff-tree lists 0 files, 5de8a63's
+  lists exactly 111. The entry below
+  was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file. ART-124 (Tweedale Block, way
+  297424755) is IN FLIGHT at the time
+  of this pass and is NOT booked.
+  Boundaries stand as the receipt
+  states them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-123 — SWIFT CANADIAN
+  PACKING HOUSE EXTENSION BESPOKE ART
+  2026-11-25
+  (receipts/RFC004-ART-123.md, commit
+  5de8a63): the hundred-and-third
+  advance of the RFC-004 art slice,
+  dressed 107 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (16,967
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 5de8a63, and the
+  committed receipt blob sha256
+  0655ed9b… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). COMMIT INCIDENT, carried
+  exactly as the lane disclosed it:
+  the lane's first commit 30dcd8b is
+  EMPTY — a seq -w double-zero-padding
+  bug in its pathspec made the
+  temp-index git add fail atomically,
+  write-tree fell back to the parent
+  tree, and the commit landed with the
+  full ART-123 message but no files.
+  The repair commit 5de8a63, parented
+  on 30dcd8b, carries all 111 paths
+  (staged set counted and inspected
+  before write-tree) and its message
+  discloses the incident in full.
+  Repaired forward, no history
+  rewritten; the work itself was
+  complete and verified before either
+  commit — only the first commit's
+  tree was wrong. IDENTITY PROVEN
+  BEFORE ANY MASTER WAS TRUSTED: way
+  136251324 is the 1918 two-storey EAST
+  ADDITION of the Swift Canadian
+  Packing House and Office Building —
+  the way is the extension, not the
+  parent. CRHP id 2523 read in full
+  (whole complex, 21 Water Street,
+  DhRs-219; the 1912 four-storey plant,
+  two storeys added 1925, and the 1918
+  east addition with loading bays).
+  The addition IS individually named
+  in the register's character-defining
+  elements (the ART-121 pattern):
+  two-storey flat-roofed east block,
+  stepped parapets, precast concrete
+  sills, brick and concrete raised
+  cross patterns on the addition, tan
+  brick on the addition's two main
+  facades, triple-assembly double-hung
+  3-over-1 sash windows, ghosting of
+  'Swift Canadian Co.' signs,
+  shipping/receiving bays at the rear
+  and east side. The PARENT six-storey
+  main block is the neighbouring way
+  136251338 ("The Packing House", 21
+  Water Street, levels 6), sharing the
+  party edge (four shared nodes) —
+  fenced off. The parent's wikidata
+  Q102361160 was CHECKED, not
+  inherited: it denotes the whole
+  complex (P477 = 2523, coordinates
+  inside the main block); this way
+  carries NO wikidata or heritage tags
+  of its own (the ART-113 check ran —
+  nothing to distrust or lean on).
+  ADDRESSES DISCLOSED, not settled: 1
+  Water Street (OSM this way;
+  gastown.org) vs 21 Water Street
+  (register; parent way; operator's
+  gallery). STOREYS: no conflict for
+  this fabric (two everywhere); the
+  register's "six storey plus basement"
+  headline describes the complex, not
+  this two-storey way, disclosed.
+  PHOTOGRAPHS judged SEQUENTIALLY
+  (ART-105 rule): DISCLOSED HUNT LIMIT
+  — the Commons API returned HTTP 429
+  after the search/geosearch calls and
+  stayed stopped under the rate-limit
+  rule, so NO Commons photograph was
+  inspected; the GHAPC mural-package
+  PDF was Cloudflare-gated. The facade
+  is grounded in the operator's own
+  gallery photograph of this elevation
+  (Low Tide Properties "21-Water-1",
+  1800×1200, sha256 a2843421…: face-on
+  east elevation from Maple Tree
+  Square — tan-brown brick, stepped
+  parapet, cross frieze with tie
+  plates, three triple 3-over-1
+  windows, pale piers, black tenant
+  awnings) with native PIL crops
+  (frieze: crosses + tie plates
+  legible, NO lettering; window: the
+  3-over-1 triple assembly),
+  corroborated by the register's own
+  oblique and the 1944 VPL photograph
+  (the sign then live paint — a
+  historic state, grounding massing
+  only); the operator's second gallery
+  photograph depicts the PARENT's
+  Water Street facade (the "21"
+  canopy, the SWIFT CANADIAN LIMITED
+  ghost sign) and was fenced to
+  corroboration. ELEVATION DRAWN: the
+  EAST (Maple Tree Square) elevation,
+  south (Water Street) at LEFT —
+  stepped parapet with concrete coping
+  and three recessed panels,
+  cross-and-tie-plate frieze, ONE row
+  of three triple 3-over-1 sash windows
+  with soldier-course lintels, corner
+  blocks and concrete sills, tall plain
+  tan-brick field, ground-floor
+  storefront with plain black awnings.
+  SIGN AUDIT: NO lettering portrayed —
+  the documented 'Swift Canadian Co.'
+  ghost signs are not glyph-legible on
+  this elevation in any inspectable
+  photograph (the native frieze crop
+  reads clean brick), recorded not
+  transcribed; the parent's ghost sign
+  stands on the parent's fabric
+  (ART-100/101 rule); "MONARCA" awning
+  lettering is tenant dressing,
+  recorded not transcribed; the
+  proposed 2026 "Seesaw Unicorn" mural
+  is a temporary-installation proposal,
+  not built fabric (ART-117 rule).
+  MASTERS (sequential audit): master-a
+  ACCEPTED with one disclosed defect
+  (1120×2240, f28c45bb…: stepped
+  parapet, panels, cross frieze,
+  triple-width windows, exactly one lit
+  window, no lettering — but TWO dealt
+  window rows for the documented ONE
+  upper floor); master-b REJECTED
+  (three single windows for the
+  documented triple assemblies, a
+  siding-textured brick field, no
+  parapet step). BUILD (native pixels
+  only, zero resampling): content
+  846×2127 at dist>45 from the master's
+  corner plum (bbox measured on the
+  ORIGINAL master, the ART-122 order);
+  background flattening dist<=30
+  (950,918 px, tight + flat-core
+  asserted unchanged); WINDOW-ROW
+  DELETION (the ART-114/117 floor-unit
+  class): master rows 760..1140 (381
+  rows, the upper window row) deleted
+  through the plain flat-tan field,
+  boundary rows asserted at the field's
+  constant 55 px/row baseline with
+  zero pale and zero lit pixels, the
+  band asserted free of lit pixels —
+  the documented ONE upper floor;
+  INTERIOR-SLOT CORRECTION 103 px;
+  GROWTH plans on both axes (columns
+  846 → 1114, rows 1746 → 2870;
+  lowest-detail lines repeated, every
+  source line at most twice, usage
+  ledger asserted; the lit window's
+  137 columns + 218 rows at exactly
+  once) to exactly 2× the draw rect
+  (556.79 × 1435.16). The built asset
+  passed visual audit (the ART-119
+  rule), the deletion seam invisible
+  in the flat field. LIT INVARIANT
+  HONESTLY SCOPED (the
+  ART-111/116/118/122 precedent): the
+  tan brick is amber-family — the
+  family tight box counts 31,207 px on
+  the asset (brick, panels and the lit
+  window, disclosed); the calibrated
+  flat-core box isolates exactly 15,798
+  px in the lit window's seven sash
+  components (six upper-sash panes +
+  the lower pane, field x 478..614, y
+  1551..1768), zero strays proven by
+  exact mask mapping. Asset 1114×2870,
+  sha256 debf86cc… (749,230 bytes),
+  installed by the chunked-append
+  writer with readback verify; build
+  DETERMINISTIC (re-runs
+  byte-identical). SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), manifest entries
+  exactly 1 each, every .sig 152 bytes,
+  all committed inside 5de8a63,
+  committed blobs byte-identical to
+  the signed files (asset blob
+  re-verified by this pass from
+  5de8a63 at debf86cc…); the lane's
+  111 paths status-clean after its
+  post-commit restore, sibling lanes'
+  credits/ui/rust dirt untouched.
+  PROOF: suite 26/26 (measured palette:
+  82.7% painted, 19.2% tan brick, 35.9%
+  dark, 13.0% pale concrete; flat-core
+  lit exactly 15798); supersede run
+  ONCE with counted assertions (407
+  substitutions + History ×10 in
+  021–030 + WO34 registry 109→110 and
+  EXPECTED_NAMES gain) and grep-verified
+  (103 suites carry "exactly 107" and
+  the Tweedale Block null id 297424755,
+  0 stale, exactly 10 ART-123 History
+  blocks, "id: 136251324" only in suite
+  123's subject checks); full sweep
+  ART-021..123 = 103/103 green, WO34
+  448/448 (registry 110), boot test
+  OK. Ledger entry 58ff068398629f12.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Tweedale Block (way
+  297424755), ART-124, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 70): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

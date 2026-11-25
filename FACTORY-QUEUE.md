@@ -8997,3 +8997,134 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 10): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 11 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 10 —
+  ART-065 (the art slice continuing
+  outward). The entry below was verified
+  against its receipt on disk (wsign
+  verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file, before writing — the
+  pass 7 standard, held at passes 8, 9
+  and 10. ART-065 landed after the v14
+  bundle was assembled (from HEAD 95a4fc3)
+  and is NOT in it; it rides the next
+  bundle, stated on its entry. ART-066
+  (Templeton Building, way 299584078) is
+  IN FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did not.
+- RFC-004 ART 065 — FIREHALL NUMBER 1 DONE
+  2026-11-24 (receipts/RFC004-ART-065.md):
+  forty-fifth advance. Firehall Number 1,
+  OSM way 297829050, 280 E Cordova
+  (Cordova at Gore) — the original Fire
+  Hall No. 1, headquarters of the
+  Vancouver Fire Department, built
+  1906–07 to the design of William Tuff
+  Whiteway, municipally protected
+  (Vancouver Heritage Register category
+  M; Class B Significant per the City's
+  April 2026 council memo), converted in
+  1976 to a 175-seat studio theatre
+  (Roger Hughes), the Firehall Arts
+  Centre since 1982. THE NUMBER
+  DISCLOSED, NOT SETTLED: the way, the
+  Site Finder and the 1930, 1942, 1943
+  and 1949 city directories name 280
+  East Cordova Fire Hall No. 1; against
+  that, the Wikipedia list of heritage
+  buildings in Vancouver enters the same
+  building as "Fire Hall No. 1 … Listed
+  as 'Fire Hall No. 2'", and a City
+  council report of June 29, 1995 calls
+  it "the Old Firehall No. 2 at 280 East
+  Cordova Street". The building's
+  numbering is not consistent across the
+  record; the portrait carries the name
+  the shipped geometry and the way carry
+  — Firehall Number 1 — and the conflict
+  stands disclosed, not resolved.
+  STOREYS DISCLOSED, NOT SETTLED: the
+  way tags 3 levels; the City's 2014
+  survey records two floors plus a
+  basement; the portrait carries the
+  photograph's two principal storeys
+  (arch band over apparatus floor) — no
+  source silently preferred. DATE ALSO
+  DISCLOSED: built 1907 per the way and
+  the Site Finder, constructed 1906 per
+  the City's 2026 memo, 1906–1907 per
+  the Wikipedia list; the portrait
+  carries no date. TOWER DISCLOSED: the
+  Site Finder names an Italianate tower
+  among the building's character-defining
+  elements, but it stands off the drawn
+  Cordova elevation and the series draws
+  one elevation per building — not
+  portrayed, omission disclosed. BUILT:
+  client/assets/buildings/
+  firehall-number-1.png — 1473×1399,
+  sha256 c1058356…, EXACTLY 2× its draw
+  rect + registry entry [297829050,
+  'firehall-number-1']. SIGN AUDIT: the
+  parapet sign is portrayed letter-exact
+  — FIREHALL ARTS CENTRE, red channel
+  letters on the grey stucco band, 18
+  glyphs verified glyph-by-glyph on the
+  Commons photograph, the accepted
+  master and the shipped composite; INK
+  PROTECTED (the sign's 663 letter
+  columns and 79 letter rows held at
+  exactly one copy each, asserted by the
+  build). Variance disclosed: one August
+  2025 account reads the sign as
+  FIREHALL only; the fuller reading is
+  the one the photograph in hand and the
+  majority of accounts carry. NOT
+  transcribed: the LED marquee's
+  changing show text, the red door
+  banners, the entrance awning, the
+  flags, poster and notice text at the
+  doors (changeable dressing). THREE
+  masters: master1 REJECTED on the
+  parapet band (drawn as pale brick
+  where the photograph shows plain grey
+  stucco — the sign's field and the
+  building's documented finish),
+  master3 REJECTED on the windows
+  (oversized panes against the
+  photograph's fine multi-pane grid),
+  master2 ACCEPTED — exactly two lit
+  windows asserted by the build before
+  compositing (bays 2 and 4: 14,206 /
+  14,194 lit px; bays 1, 3 and 5: 1 / 0
+  / 0). Accepted-master defects
+  disclosed, not repainted: all five
+  ground-floor bays drawn as apparatus
+  doors where the photograph's east bay
+  is the theatre entrance under its
+  awning; the door hardware (hinges,
+  handles) is the master's invention.
+  Build: columns shed 133 by
+  lowest-vertical-detail drop over
+  eleven measured segments, rows grew
+  441 by block-proportional repeat over
+  four measured blocks, native pixels
+  only, zero resampling. Proof:
+  rfc004_art065_test 20/20 (dressed count
+  49), ART-021..064 superseded in place,
+  WO34 216/216, BOOT OK. Commit 3d23012.
+  TEST-VERIFIED in-tree. NOT in the v14
+  bundle (landed after its assembly) —
+  rides the next bundle. NEXT IN SLICE
+  ORDER: Templeton Building (way
+  299584078) — ART-066, IN FLIGHT at this
+  pass, not booked.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 11): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

@@ -13979,3 +13979,191 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 40): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 41 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 40 —
+  ART-094 (Chinese Cultural Centre - East
+  Wing), noted in flight at pass 40 and
+  landed as 5827e3c. The entry below was
+  verified against its receipt on disk
+  (wsign verify OK), the receipt's presence
+  inside its named commit, and the committed
+  receipt blob's sha256 matching the signed
+  file (ef275267… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 40. ALSO RECORDED IN THIS
+  PASS: the ORDERING question ART-094's lane
+  flagged on its receipt — Merchants Bank
+  (way 299753768, 275.0 m) stands nearer than
+  Bodega Studios (way 136251330, 276.3 m) and
+  remains unbuilt, and no record in the repo
+  states a reason for passing it over;
+  ART-095 has been dispatched AS Merchants
+  Bank with the duplicate/exclusion check
+  built into its brief, and Bodega Studios
+  follows it. ART-095 (Merchants Bank, way
+  299753768) is IN FLIGHT at the time of
+  this pass and is NOT booked. Boundaries
+  stand as the receipt states them: no entry
+  below promotes a boundary its receipt did
+  not.
+- RFC004 ART-094 — CHINESE CULTURAL CENTRE
+  - EAST WING BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-094.md, commit
+  5827e3c): the seventy-fourth advance of
+  the RFC-004 art slice, dressed 78 of 353
+  named polygons. IDENTITY PROVEN FROM THE
+  WAY'S OWN EVIDENCE BEFORE ANY PHOTOGRAPH
+  WAS TRUSTED: shipped geometry (way
+  867181096, name 'Chinese Cultural Centre
+  - East Wing', 274.6 m from the anchor);
+  OSM way read live (555 Columbia Street,
+  building:levels 3, start_date 1980,
+  architect James K. M. Cheng, roof:colour
+  #5f7b81, wikidata Q28224474). THE WING
+  TRAP SETTLED BY GEOGRAPHY, NOT THE NAME:
+  only two CCC polygons exist in the
+  geometry and both share wikidata
+  Q28224474, so name and wikidata settle
+  nothing — this way is the easternmost
+  building of the block, fronting Columbia
+  Street; the main way 298855110 ('Chinese
+  Cultural Centre', 50 East Pender Street)
+  is the west/central block, a different
+  building, and a Flickr photograph of its
+  Pender facade (flat concrete parapet sign,
+  red balcony railings, stone lions, no tile
+  roof) was rejected as evidence for this
+  way. IDENTITY SEALED BY THE BUILDING'S OWN
+  SIGN PANEL, read glyph-by-glyph from a
+  native-resolution crop of its photograph:
+  中華文化中心 / CHINESE CULTURAL CENTRE /
+  EAST WING / S. K. LEE ACADEMY 李樹培書院
+  (the panel itself names this building the
+  East Wing; the academy line corroborated
+  by the CCC's own banner in a second
+  photograph). FACADE GROUNDING: the Commons
+  photograph of the building itself
+  ('Chinese Cultural Centre - Chinese
+  Canadian Military Museum.jpg', William
+  Chen 2016, the image Wikipedia carries for
+  555 Columbia), judged against the proof
+  and agreeing in every testable particular:
+  three storeys as tagged; double-eave
+  green-glazed-tile hip roof with chiwen
+  ridge ornaments; clerestory band of
+  red-brown framed sashes alternating with
+  dark lattice screens; lower tile eave over
+  a colonnade band of blank grey brick
+  panels with cream tile borders between
+  massive round concrete columns; sign panel
+  in the centre bay; ground floor of
+  storefronts with circular-lattice
+  transoms; the museum entrance in the
+  centre bay under the panel. ELEVATION: the
+  Columbia (east, address) elevation in
+  portrait composition (the footprint is
+  long north–south, so the draw rect is
+  tall); as photographed from Columbia
+  looking west, the Pender (north) end
+  stands at the portrait's right.
+  ATTRIBUTION CONFLICT DISCLOSED, NOT
+  SETTLED: OSM tags Cheng 1980; the
+  documentary record gives the complex built
+  1981–86 to Cheng's competition-winning
+  design AND a Museum and Archives building
+  added in 1998 to Joe Wai's Ming-inspired
+  design at this same address (1999 City of
+  Vancouver Heritage Award of Recognition) —
+  the portrait grounds in the photographed
+  facade and its own EAST WING sign and does
+  not settle which campaign built the
+  photographed fabric. HERITAGE: no Canadian
+  Register entry ('Chinese Cultural' occurs
+  0 times in the full Canadian Register list
+  for Vancouver); the building stands in the
+  Chinatown Historic Area (HA-1), and
+  Vancouver's Chinatown was designated a
+  National Historic Site of Canada in 2011.
+  SIGN AUDIT: the centre panel's raised
+  black lettering IS portrayed — permanent
+  facade lettering, legible in the
+  building's own photograph and
+  glyph-verified in the accepted master on
+  every line, no character invented or
+  approximated, no stencil needed; the
+  ground-floor tenant signs (Quon On World
+  Travel and neighbours) are changeable
+  dressing, never transcribed; the
+  door-glass numbers (555 on this building,
+  559 on the neighbouring shop) are
+  recorded, not transcribed (the ART-083
+  rule). MASTERS: master-b ACCEPTED
+  (1280×1920, sha256 05e936e9…) — the only
+  master glyph-correct on every sign line
+  (all six characters of 中華文化中心,
+  CHINESE CULTURAL CENTRE, EAST WING,
+  S. K. LEE ACADEMY and all five characters
+  of 李樹培書院, verified character-by-
+  character against the photograph's panel),
+  the clerestory's alternation as
+  photographed, the centre museum entrance
+  the one lit unit — with disclosed defects
+  (five bays dealt against the photograph's
+  seven, the facade full-bleed with its end
+  bays and roof hips cropped at the frame
+  edges, clerestory sashes dealt frosted-
+  pale, small wall lights dealt on the
+  panel-band columns the photograph does not
+  show, the panel band's flanking panels
+  dealt wider than the photograph's);
+  master-a REJECTED (its third character is
+  大 in place of 文 — the building's own name
+  misdrawn); master-c REJECTED (clerestory
+  dealt as a near-uniform dark lattice band
+  against the photograph's alternating pale
+  sashes, flanking panels plain pale slabs
+  without the photograph's grey brick,
+  academy line not glyph-verified at audit
+  resolution). BUILD: native pixels only,
+  zero resampling, composite 1341×2396 (PNG
+  sha256 41fa12a1…), installed by the
+  chunked-append writer, readback verified;
+  content 1280×1680 by the painted-fraction
+  rule (the master's plum-dark sky counts as
+  painted under the rule; the near-black
+  forecourt band below the building does
+  not — disclosed); columns grown 1280→1341
+  and rows grown 1680→2396 by block-
+  proportional lowest-detail repeats within
+  eight blocks, every source column and row
+  at most twice; exactly one lit window
+  ships — the centre museum entrance, doors
+  and circular transom lit — isolated on its
+  strict measured band (1,986 master px, ALL
+  inside the entrance glass) and asserted
+  pre/post build by exact mask equality
+  through the index maps (2,102 px as
+  shipped). PROOF: suite 22/22; ART-021..093
+  + WO34 superseded in place and green
+  (supersede run once with 304 counted
+  substitutions/insertions, grep-verified;
+  WO34 332/332, registry 81 footprints);
+  boot test OK. Boundary: TEST-VERIFIED at
+  the data level (headless import only, the
+  family standard). The portrait is NOT in
+  the live v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  FLAGGED ON THE RECEIPT, NOT RESOLVED BY
+  THAT LANE: Merchants Bank (way 299753768,
+  275.0 m) stands nearer than Bodega Studios
+  (276.3 m) and remains unbuilt, passed over
+  by the chain without a recorded reason —
+  see the pass 41 scope note above; ART-095
+  has been dispatched as Merchants Bank.
+  Next: Bodega Studios (way 136251330),
+  after Merchants Bank.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 41): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

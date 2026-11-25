@@ -88,7 +88,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 30 named polygons dressed after ART-046', dressedNamed.length === 30,
+check('audit: exactly 31 named polygons dressed after ART-047', dressedNamed.length === 31,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- RBC Royal Bank: registry, geometry, asset, placement ---
@@ -97,8 +97,8 @@ const src = byId.get(ID);
 check('geometry carries way 295874234', Boolean(src));
 check('way 295874234 is RBC Royal Bank', src && src.name === 'RBC Royal Bank', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to rbc-royal-bank', buildingArtKey({ id: ID }) === 'rbc-royal-bank');
-check('buildingArtKey stays null for the next unbuilt slice entry (A. MacDonald and Company Building)',
-  buildingArtKey({ id: 136251319 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (The Anchor)',
+  buildingArtKey({ id: 136251321 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'rbc-royal-bank.png');
 check('asset rbc-royal-bank.png exists', existsSync(file));

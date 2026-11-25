@@ -329,6 +329,22 @@ export const BUILDING_ART = new Map([
   // from the anchor and the slice's twenty-sixth
   // unbuilt entry. Receipts/RFC004-ART-046.md.
   [297417371, 'afton-hotel'],
+  // A. MacDonald and Company Building, 40 Powell St:
+  // the 1898 Romanesque Revival wholesale-grocery
+  // warehouse William Blackmore built for the
+  // Winnipeg firm (raised in 1912 by his son Edward
+  // Evans Blackmore) — rusticated sandstone upper
+  // floors over a rusticated granite ground floor,
+  // pilasters and string courses, a wider centre
+  // bay, six round-arched windows on the top floor
+  // under a bracketed sheet-metal cornice, double-
+  // hung sashes below, large shop windows flanked
+  // by doorways at grade; Canadian Register place
+  // 2257; no name sign on the Powell facade in the
+  // photographic record, and none portrayed. 195 m
+  // from the anchor and the slice's twenty-seventh
+  // unbuilt entry. Receipts/RFC004-ART-047.md.
+  [136251319, 'a-macdonald-building'],
 ]);
 
 export function buildingArtKey(building) {

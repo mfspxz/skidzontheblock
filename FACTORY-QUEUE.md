@@ -13662,3 +13662,159 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 38): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 39 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 38 —
+  ART-092 (The Alexander Building), noted in
+  flight at pass 38 and landed as bce6831.
+  The entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt blob's
+  sha256 matching the signed file (0a813fb4…
+  on both sides), before writing — the pass
+  7 standard, held at passes 8 through 38.
+  ART-093 (Cooper Place, way 297829599) is
+  IN FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did not.
+- RFC004 ART-092 — THE ALEXANDER BUILDING
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-092.md, commit
+  bce6831): the seventy-second advance of
+  the RFC-004 art slice, dressed 76 of 353
+  named polygons. IDENTITY PROVEN FROM THE
+  WAY'S OWN EVIDENCE BEFORE ANY PHOTOGRAPH
+  WAS TRUSTED: shipped geometry (way
+  136251343, name 'The Alexander Building',
+  alt_name B.C. Market Company Building,
+  heritage link to Canadian Register id
+  2507, 273.5 m from the anchor); Register
+  id 2507 read in full (25 Alexander
+  Street, formally recognized 2003/01/14,
+  DhRs-92; Other Name(s) include 'The
+  Alexander Building' — the geometry's name
+  is the Register's own alternate name for
+  THIS building; two-storey Romanesque
+  Revival facade 1906-07, six articulated
+  bays, four central segmental-arch windows
+  with stone trim joining in a running
+  band, flanking rectangular openings,
+  ground floor one large central arch
+  flanked by two smaller arched openings;
+  Pegg family / Vancouver Supply Company
+  purchase in the 1930s; retained in situ
+  in the 1996 conversion of 25-29
+  Alexander); companion Register id 10744
+  read in full (27 Alexander, ART-085's
+  facade — the Register lists 'The
+  Alexander Building' among ITS other names
+  too; the two facades front two
+  interconnected buildings; the Vancouver
+  Supply sign once stretched across BOTH
+  facades and is gone). THE NAME SETTLES
+  NOTHING: the identity is resolved by
+  facade facts, not the name — the same
+  name is an alternate name for both
+  interconnected buildings. THE ADDRESS,
+  DISCLOSED: the OSM address 27 is the
+  pair's shared civic address (one lobby,
+  two strata, converted 1996), not this
+  facade's historic number; address order
+  proven from the estate's own verified
+  polygons (numbers increase eastward on
+  Alexander: this way west of ART-085's way
+  313315747) — this way is 25 Alexander;
+  ART-088's flag on this way is confirmed
+  and resolved. NAME TRAPS AVOIDED: the 27
+  Alexander facade itself (id 10744,
+  ART-085); One Ninety Five Alexander (way
+  136259210, ART-088); Alexander Residence
+  (id 2811, ART-052); 'The Alexander' event
+  space. PHOTOGRAPH TRAP: Register id
+  2507's thumbnail 26636 depicts a turreted
+  corner building and was rejected against
+  the proof (the ART-084/091 Register-page
+  trap); its front-elevation photograph
+  4952 IS this building. FACADE GROUNDING:
+  photograph 4952, with three
+  content-judged Commons photographs
+  (storefront transom numbers 23 and 25).
+  ELEVATION: the Alexander Street (south)
+  elevation in map orientation. SIGN AUDIT:
+  NO lettering portrayed — the Vancouver
+  Supply cross-facade sign is gone
+  (Register history only); the transom
+  numbers '23'/'25' are door glass
+  (ART-083 precedent, recorded not
+  transcribed); the pier heritage plaque is
+  legible in no photograph (the ART-072
+  limit); the FINE ART hanging sign is a
+  projecting tenant sign; the POST MODERN
+  neon belongs to the western neighbour.
+  MASTERS: master-a ACCEPTED (rusticated
+  stone arcade of three arches, six-window
+  buff-brick second floor, black bands,
+  1996 tower of sage-green glass bays
+  between buff piers, exactly one lit
+  window — the centre ground-floor
+  storefront pane) with disclosed defects
+  (central arches dealt as two pairs under
+  shared surrounds, invented white
+  classical column frames on the flanking
+  windows, tower dealt as one wide central
+  green bay with its arched window centred
+  in a pale parapet block at six floors,
+  podium band of small punched windows
+  dealt as the tower's lowest glass floor);
+  master-b REJECTED (eight second-floor
+  openings against the documented six,
+  glass-wall tower); master-c REJECTED (all
+  six second-floor windows arched,
+  blank-slab side storefronts). SUPERSEDE
+  INCIDENTS: two inside the lane, both
+  repaired and disclosed on the receipt —
+  ART-088's suite carries way 136251343
+  twice (trap discussion + null check) and
+  the blanket substitution moved both; the
+  trap mention was restored by hand and the
+  suite passes 18/18; a diagnostic re-run
+  of the supersede script duplicated the
+  new History block in suites 021-030, with
+  the duplicate's way id rewritten by the
+  second pass — corrupted duplicates
+  removed, surviving blocks verified,
+  counts confirmed by grep across all
+  suites (136251343 now remains only in the
+  021-030 History blocks and ART-088's
+  restored trap mention). BUILD: native
+  pixels only, zero resampling, composite
+  1022×2116 (PNG sha256 38766ac4…),
+  installed by the chunked-append writer,
+  readback verified; content 897×2226 by
+  the painted-fraction rule; columns grown
+  897→1022 by block-proportional
+  lowest-detail repeats, every source
+  column at most twice; rows shed
+  2226→2116 by uniform stride, every source
+  row at most once; the one lit window
+  isolated on its strict measured band
+  (median (235,178,90), zero pixels outside
+  the pane) and asserted pre/post by exact
+  mask equality through the index maps.
+  PROOF: suite 21/21; ART-021..091 + WO34
+  superseded in place and green (WO34
+  324/324, registry 79 footprints); boot
+  test OK. Boundary: TEST-VERIFIED at the
+  data level (headless import only, the
+  family standard). The portrait is NOT in
+  the live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Cooper Place (way
+  297829599) — ART-093, in flight, not
+  booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 39): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

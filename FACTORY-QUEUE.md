@@ -10582,3 +10582,98 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 18): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 19 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 18 —
+  DEPLOY-V15, the urgent black-screen fix
+  noted in flight at pass 18 and now
+  landed. The entry below was verified
+  against its receipt on disk (wsign
+  verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file, before writing — the
+  pass 7 standard, held at passes 8, 9,
+  10, 11, 12, 13, 14, 15, 16, 17 and 18.
+  ART-073 (Orange Hall, way 297417375) is
+  IN FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did not.
+- DEPLOY V15 — BLACK-SCREEN FIX LIVE
+  2026-11-24 (receipts/DEPLOY-V15.md):
+  the urgent fix for the black screen
+  Zack hit on the live v14 bundle on his
+  phone. ROOT CAUSE PROVEN END-TO-END: a
+  returning client's still-active v3
+  service worker served its precached
+  v13.1 js/ui.js cache-first, while
+  js/credits.js — not in the precache —
+  arrived fresh as v14 bytes and imports
+  DISPLAY_TEXT_DIALS from ./ui.js; the ES
+  module link error killed the whole
+  module graph before boot() ran, so the
+  canvas never painted while the DOM
+  touch controls drew over black — the
+  pink rectangle in his screenshot is
+  #game itself. It repeated on EVERY load
+  because the v4 worker installed but
+  WAITED FOREVER: install never called
+  skipWaiting(), and the worker's
+  SKIP_WAITING message handler had zero
+  callers in the game. FIX (commit
+  746085b): sw.js install now calls
+  skipWaiting() after precache;
+  SW_CACHE.version 4→5; and a boot
+  watchdog in index.html — if
+  body[data-game-ready] is unset 7 s
+  after load on a service-worker-
+  controlled page, it unregisters every
+  worker, deletes every cache, and
+  reloads once; a second failure shows an
+  honest SKIDZ FAILED TO START note
+  instead of black. THE GATE GAP, NAMED:
+  v14 passed 187/187 because no surface
+  exercised a returning client — the
+  sweep's browserless stubs import one
+  consistent tree (a cross-version link
+  break is invisible to it by
+  construction) and every embodied
+  playtest session booted a FRESH profile
+  (no save, no prior worker, no version
+  transition). CLOSED with two permanent
+  gates in the same commit:
+  tools/playtest/transition.mjs — a
+  persistent-profile previous-bundle →
+  current-dist session; it FAILS on the
+  v14 bundle with the production error
+  and PASSES on v15 — and
+  tools/sw_guard_test.mjs in the sweep
+  (928 checks: skipWaiting/watchdog pins,
+  precache existence, full in-tree module
+  link check with a verified negative
+  control). SWEEP on 746085b: 198 pass /
+  1 fail — the one fail is transit_live's
+  known live-feed variance, green on
+  immediate re-run. DEPLOY: assembled
+  from clean git-archive HEAD (497
+  files), deploy.py DEPLOY_DONE,
+  verify.py VERIFY_OK, and the
+  cache-busted live manifest serves
+  Build-Id skidz-bundle-v15-de6b534b1306;
+  live config.js is version 5 and live
+  sw.js carries skipWaiting. ART-072
+  (Holden Building) rides this bundle.
+  Itch zip refreshed to v15
+  (skidz-v14.zip preserved); the upload
+  still waits on Zack's Turnstile click.
+  Receipt commit ac7628a. Boundary:
+  OPERATIONALLY-VERIFIED for the bundle
+  as served, with the final proof named
+  as Zack's next open of play.cutecity.cc
+  on his S23 — expected ~7 s black, one
+  automatic reload, then the world.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 19): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

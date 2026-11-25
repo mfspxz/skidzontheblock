@@ -250,6 +250,12 @@
 // next-unbuilt example below were superseded in
 // place to match, per this file's convention.
 // The ART-024 checks proper are unchanged.
+// History: RFC004-ART-067 (2026-11-24) registered a
+// fifty-first dressed named polygon (The View,
+// way 482919232); the audit count and the
+// next-unbuilt example below were superseded in
+// place to match, per this file's convention.
+// The ART-24 checks proper are unchanged.
 //// Proven here, at the data level (the WO34 suite's standard):
 //   - the audit invariants: every WO-4 named building resolves
 //     to bespoke art (registry footprint or storefront card);
@@ -307,7 +313,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 50 named polygons dressed after ART-066', dressedNamed.length === 50,
+check('audit: exactly 51 named polygons dressed after ART-067', dressedNamed.length === 51,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Dawson Building: registry, geometry, asset, placement ---
@@ -316,8 +322,8 @@ const src = byId.get(ID);
 check('geometry carries way 295876029', Boolean(src));
 check('way 295876029 is Dawson Building', src && src.name === 'Dawson Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to dawson-building', buildingArtKey({ id: ID }) === 'dawson-building');
-check('buildingArtKey stays null for the next unbuilt slice entry (The View)',
-  buildingArtKey({ id: 482919232 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Town and Robinson Block)',
+  buildingArtKey({ id: 136571585 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'dawson-building.png');
 check('asset dawson-building.png exists', existsSync(file));

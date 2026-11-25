@@ -878,6 +878,44 @@ export const BUILDING_ART = new Map([
   // from the anchor and the slice's forty-sixth
   // unbuilt entry. Receipts/RFC004-ART-066.md.
   [299584078, 'templeton-building'],
+  // The View, 250 Powell St: the former Vancouver
+  // Remand Centre (old_name on the way), built
+  // 1981 to Richard Henriquez's design, closed
+  // 2002, renovated 2014-15 by Henriquez Partners
+  // into 96 units of affordable housing on floors
+  // 2-7 over the Downtown Community Court (211
+  // Gore Ave), operated by The Bloom Group. The
+  // portrait draws the Gore Avenue elevation on
+  // the Mierau photographs: five rows of wide
+  // blue-grey windows in dark frames with pale
+  // spandrel panels in a checker rhythm over the
+  // blank red-brick podium band, the grey louver
+  // screen and the glazed court level with its
+  // plain entrance canopy, the slab's brick end
+  // towers rising above the roofline at both
+  // ends, exactly two lit windows. The Powell
+  // Street (address) elevation is the slab's
+  // brick north end, documented only obliquely
+  // (the north tower and its cheek windows), and
+  // is not the drawn elevation; the series draws
+  // one elevation per building. The storey count
+  // is disclosed, not settled: the way tags 7
+  // levels and the housing covenant puts the
+  // homes on floors 2-7, but the photographed
+  // glass block shows five window rows over the
+  // podium. The build date is disclosed, not
+  // settled: BC Housing and the Province say
+  // built 1981, a UCLA Luskin account says 1973.
+  // No Canadian Register entry names the building
+  // and no permanent building-name lettering
+  // stands on it; none was portrayed. The court
+  // canopy's DOWNTOWN COMMUNITY COURT lettering
+  // and its 211 number are the ground floor's
+  // institutional signage and were not
+  // transcribed. 227.1 m from the anchor and the
+  // slice's forty-seventh unbuilt entry.
+  // Receipts/RFC004-ART-067.md.
+  [482919232, 'the-view'],
 ]);
 
 export function buildingArtKey(building) {

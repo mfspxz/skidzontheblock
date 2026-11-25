@@ -3436,6 +3436,93 @@ export const BUILDING_ART = new Map([
   // Receipts/RFC004-ART-121.md.
   [298855113, 'china-maple-hall'],
 
+  // ART-122: Sam Kee Building -- 8
+  // West Pender Street, the Guinness-
+  // record narrowest commercial
+  // building in the world. Live OSM
+  // way 147226229: building=
+  // commercial, building:levels=2,
+  // start_date=1913, width=1.5m;
+  // heritage:website = CRHP id 2814;
+  // wikidata Q4263314 VERIFIED as
+  // this building (coordinates inside
+  // the way's bbox, P477 = 2814 --
+  // the ART-116 outcome). ONE
+  // building: a ~28.5 x 1.7 m sliver
+  // (the 1913 permit reads 6.19 ft
+  // wide, 96.04 ft long), built 1913
+  // for Chang Toy's Sam Kee Company
+  // (architects Bryan and Gillam)
+  // after the City expropriated most
+  // of the lot for the Pender
+  // widening. CRHP id 2814 (read in
+  // full): the shallow envelope;
+  // projecting bay windows on the
+  // second floor and shop fronts on
+  // the ground floor; the sloping
+  // roof over the bay windows with a
+  // central pediment; the central
+  // curved parapet with the date
+  // 1913; the wood dado beneath the
+  // shopfront windows; blank side
+  // walls with single arched ground
+  // windows and corner quoins.
+  // Ground depth 4 ft 11 in (1.50 m,
+  // the way's width tag), upper 6 ft
+  // through the bays; the basement
+  // runs beneath the sidewalk. Name
+  // disclosed: the owner renamed the
+  // historic place the "World's
+  // Famous Building"; the geometry
+  // and register keep Sam Kee
+  // Building. Portrait: the PENDER
+  // STREET (north, address)
+  // elevation, west (Carrall) at
+  // LEFT -- black parapet band with
+  // gold-trim panels and the arched
+  // 1913 panel at centre, pale
+  // sloping canopy with a red-brown
+  // pediment, one continuous run of
+  // red-brown bay windows, dark
+  // storefronts with gold pilasters,
+  // wicket booths and gold dado
+  // grilles. Grounded in the
+  // building's own 2024 photographs
+  // (SHA-1-verified, judged
+  // sequentially; the teal mass
+  // behind the parapet is a
+  // NEIGHBOUR, fenced off). SIGN
+  // AUDIT: the gold serif 1913 IS
+  // portrayed, glyph-verified on the
+  // photograph, the accepted master
+  // and the shipped asset; the white
+  // 8 on the transom glass is
+  // recorded, not transcribed (the
+  // ART-083/120 rule); the Carrall
+  // blade sign and all window neon
+  // are tenant dressing, recorded
+  // not transcribed. Build: master-b
+  // accepted (glyph-perfect 1913);
+  // master-a rejected (a malformed
+  // third date glyph); background
+  // flattening, interior-slot
+  // correction measured at zero px,
+  // a protected shed on both axes
+  // (sign and lit lines at exactly
+  // once). Exactly one lit window
+  // ships -- one pane of the central
+  // bay; the lit invariant is scoped
+  // to the calibrated flat-core box
+  // (the ART-118 precedent): exactly
+  // 4,937 px, field x 856..903, y
+  // 208..311, zero strays; the
+  // family tight box's remaining
+  // 11,775 px are this building's
+  // own gold trim, disclosed on the
+  // receipt. 325.1 m from the anchor.
+  // Receipts/RFC004-ART-122.md.
+  [147226229, 'sam-kee-building'],
+
   // ART-119: Moon Gate -- the way is a
   // STRUCTURE, not a whole building: live
   // OSM way 1369715858 is building=roof,

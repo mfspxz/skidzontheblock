@@ -269,7 +269,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 95 named polygons dressed after ART-108', dressedNamed.length === 95,
+check('audit: exactly 96 named polygons dressed after ART-108', dressedNamed.length === 96,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Chinese Freemasons Building: registry, geometry, asset, placement ---
@@ -278,8 +278,8 @@ const src = byId.get(ID);
 check('geometry carries way 292483660', Boolean(src));
 check('way 292483660 is Chinese Freemasons Building', src && src.name === 'Chinese Freemasons Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to chinese-freemasons-building', buildingArtKey({ id: ID }) === 'chinese-freemasons-building');
-check('buildingArtKey stays null for the next unbuilt slice entry (Cecilia House)',
-  buildingArtKey({ id: 297830100 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Burns Block)',
+  buildingArtKey({ id: 264402765 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'chinese-freemasons-building.png');
 check('asset chinese-freemasons-building.png exists', existsSync(file));

@@ -2780,6 +2780,42 @@ export const BUILDING_ART = new Map([
   // ninety-first unbuilt entry.
   // Receipts/RFC004-ART-111.md.
   [297426484, 'first-united'],
+  // Cecilia House, 315 Powell St: the way is ONE
+  // building -- the Bloom Group's Cecelia House
+  // (the operator spells it 'Cecelia'; the
+  // geometry and OSM spell it 'Cecilia'), a
+  // three-storey assisted-living mental-health
+  // residence (8 units, paired with Santiago
+  // Lodge at 333 Powell) on the north side of
+  // Powell just east of Gore. NO CRHP entry
+  // exists for 315 Powell and NO entry stands
+  // in the Powell Street (Japantown) Historical
+  // and Cultural Review; no architect is named
+  // anywhere and OSM's levels 3 is the only
+  // storey count. NO full-elevation photograph
+  // exists (Commons geosearch within 300 m:
+  // zero files; CVA Cloudflare-gated) -- the
+  // portrait is the ART-077/109 pattern, the
+  // POWELL (south, address) elevation grounded
+  // in the operator's own entrance photograph:
+  // peach salmon-pink stucco, the wall sign over
+  // the door portrayed letter-by-letter
+  // ('Cecelia House' on the turquoise band, the
+  // orange ring + 'THE BLOOM GROUP' on the white
+  // band), the white-framed multi-pane window
+  // band at ground level, branch-pattern gates
+  // flanking the brown mesh-pane door, and the
+  // vertical '315' numerals (dealt on the pier
+  // right of the door; the photograph places
+  // them left -- disclosed on the receipt). The
+  // upper floors are dealt from the documented
+  // facts (three storeys, teal window frames),
+  // labelled judgement. Exactly one lit window
+  // ships: a third-floor window, pale amber.
+  // 308.8 m from the anchor, the slice's
+  // ninety-second unbuilt entry.
+  // Receipts/RFC004-ART-112.md.
+  [297830100, 'cecilia-house'],
 ]);
 
 export function buildingArtKey(building) {

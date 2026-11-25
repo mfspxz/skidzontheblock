@@ -362,6 +362,23 @@ export const BUILDING_ART = new Map([
   // 197 m from the anchor and the slice's twenty-
   // eighth unbuilt entry. Receipts/RFC004-ART-048.md.
   [136251321, 'the-anchor'],
+  // Mission House, 150 Alexander St: the five-
+  // storey red brick building Hugh Braunton and
+  // John Leibert designed in 1912 for the Vancouver
+  // Rescue Mission (B.C. Protective Association),
+  // condominiums since 1982 — red brick pilasters
+  // with applied cementitious cap mouldings and
+  // pale string courses, contrasting stone lintels
+  // and sills, multi-pane windows between the
+  // pilasters under a corbelled sheet-metal
+  // cornice, and a ground floor of large windows
+  // flanking the central entrance door; Canadian
+  // Register place 7951; no permanent name sign in
+  // the register's elements or on the facade, and
+  // none portrayed. 197 m from the anchor and the
+  // slice's twenty-ninth unbuilt entry.
+  // Receipts/RFC004-ART-049.md.
+  [136259207, 'mission-house'],
 ]);
 
 export function buildingArtKey(building) {

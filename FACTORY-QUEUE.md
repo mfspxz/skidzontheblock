@@ -13387,3 +13387,152 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 36): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 37 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 36 —
+  ART-090 (Chinese Times Building), noted in
+  flight at pass 36 and landed as
+  38da672. The entry below was verified
+  against its receipt on disk (wsign verify
+  OK), the receipt's presence inside its
+  named commit, and the committed receipt
+  blob's sha256 matching the signed file
+  (eb630654… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 36. ART-091 (Boulder
+  Hotel, way 136251320) is IN FLIGHT at
+  the time of this pass and is NOT
+  booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-090 — CHINESE TIMES
+  BUILDING BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-090.md, commit
+  38da672): the seventieth advance of
+  the RFC-004 art slice, dressed 74 of 353
+  named polygons. IDENTITY PROVEN FROM THE
+  WAY'S OWN EVIDENCE BEFORE ANY PHOTOGRAPH
+  WAS TRUSTED: shipped geometry (way
+  299568573, bounds, 271.4 m from the
+  anchor); OSM way read live (name
+  Chinese Times Building, addr 1 East
+  Pender Street, building:levels 2.5,
+  start_date 1902, historic building,
+  note recording its cheater floor,
+  website tag linking Canadian Register
+  id 1187); that Register entry read in
+  full (1 East Pender, formally
+  recognized 2003/01/14, DhRs-129, VHR
+  category B municipally designated;
+  two-storey brick row of retail stores
+  with accommodation above on the
+  northeast corner of Pender and Carrall,
+  the gateway to Chinatown; W.T. Whiteway
+  for Yip Sang, alterations by W.H.
+  Chow; character-defining elements
+  include the deep dentilled metal
+  cornice, metal-clad bay windows resting
+  on the storefront string course, the
+  slender cheater storey, the corner
+  chamfer with shop doorway,
+  building-wide glazed storefronts); the
+  Site Finder page for the address
+  agreeing. THE NAME: the geometry's name
+  IS the registered name but names a
+  tenant — the Chinese Times newspaper
+  (offices here from the 1930s until
+  c. 1990; the Chee Kung Tong, the
+  Chinese Freemasons, the other
+  significant tenant, owned the
+  newspaper). NAME TRAPS AVOIDED: the
+  Chinese Freemasons Building at 5 West
+  Pender (shipped way 292483660 — the
+  Freemasons were tenants here, not this
+  building); the Wing Sang Building at
+  51 East Pender (Yip Sang's own building
+  — he built this one, but that one is
+  not this one); the Sam Kee Building
+  across Carrall. DISCLOSED, NOT SETTLED:
+  the mezzanine's date (the Site Finder
+  says it was added for the newspaper's
+  typesetters; the Register lists the
+  cheater storey as character-defining
+  without a date) and the unbuilt 2013
+  DE 415524 rehabilitation elements
+  (absent from the 2020 photograph).
+  FACADE GROUNDING: four Commons
+  photographs whose camera GPS stands in
+  front of the polygon (2010, 2010,
+  2017, 2020) plus the Register's own
+  two photographs: Pender (south,
+  principal) elevation — red-painted
+  brick, deep green dentilled cornice,
+  one tall plain sash window, one tall
+  window boarded with brown planks,
+  three green metal-clad bay windows,
+  the green string course, the
+  cheater-storey band, glazed
+  storefronts, the chamfered corner; the
+  easternmost bay partly tree-occluded
+  in every ground photograph, its count
+  resting on the Register photograph and
+  the 2020 photograph, disclosed.
+  ELEVATION: the Pender Street (south,
+  principal) elevation in map
+  orientation. SIGN AUDIT: NO lettering
+  portrayed — the drawn elevation
+  carries no permanent facade lettering
+  in any photograph. RECORDED, NOT
+  TRANSCRIBED: the two projecting tenant
+  box signs and the paper window banner
+  (read 宇宙氣功學會) on the undrawn
+  Carrall face; the Jack Chow neon blade
+  sign; and all storefront fascia/awning
+  text (Dragon Liquidation in 2010 vs
+  Jack Chow Insurance in 2017-2020 —
+  the change is itself the proof of
+  dressing); no Chinese Times lettering
+  survives on the building. MASTERS:
+  master-b ACCEPTED (three bays, the
+  boarded plain window, the corner
+  return, exactly one lit window — a
+  ground-floor storefront unit) with
+  disclosed defects (the corner unit's
+  pale paint extended as a base band
+  along the whole ground floor, ornate
+  bay aprons, the chamfer as a narrow
+  flat return, the cheater band as eight
+  even square windows, the first bay's
+  iron balcony platform omitted);
+  masters a (four bays, boards across a
+  bay, a whole lit storefront) and c
+  (oversaturated, stretched bays,
+  truncated west window, continuous
+  glazed cheater strip) REJECTED. BUILD:
+  native pixels only, zero resampling,
+  composite 1580×1453 (PNG sha256
+  2b85283f…), installed by the
+  chunked-append writer, readback
+  verified; content 1032×1266 by the
+  painted-fraction rule, BOTH axes grown
+  by block-proportional lowest-detail
+  repeats, every source column and row
+  at most twice; the one lit window
+  asserted pre/post by exact mask
+  equality through the index maps.
+  PROOF: suite 20/20; ART-021..089 +
+  WO34 superseded in place and green
+  (WO34 316/316, registry 77
+  footprints); boot test OK. Boundary:
+  TEST-VERIFIED at the data level
+  (headless import only, the family
+  standard). The portrait is NOT in the
+  live v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Boulder Hotel (way 136251320) —
+  ART-091, in flight, not booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 37): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

@@ -19735,3 +19735,210 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 71 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  70 — ART-124 (Tweedale Block), noted
+  in flight at pass 70 and landed in a
+  single commit ab04ae8 (112 paths).
+  The entry below was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-125
+  (Chinatown Plaza, way 136962423) is
+  IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand
+  as the receipt states them: no entry
+  below promotes a boundary its
+  receipt did not.
+- RFC004 ART-124 — TWEEDALE BLOCK
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-124.md, commit
+  ab04ae8): the hundred-and-fourth
+  advance of the RFC-004 art slice,
+  dressed 108 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (10,490
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside ab04ae8, and the
+  committed receipt blob sha256
+  af316aa2… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  297424755 is ONE building — the
+  Tweedale Block, 341 East Hastings
+  Street (live OSM: building=
+  apartments, levels=4, start_date=
+  1915, architects Thornton; Jones,
+  heritage:website = CRHP 8510). CRHP
+  id 8510 read in full (four-storey
+  Edwardian rooming house, built c.
+  1915 by Baynes and Horie to a design
+  by Thornton and Jones for Cyril
+  Tweedale; Olympia Rooms → Olympia
+  Hotel → Sunlight Hotel 1987;
+  character-defining elements incl.
+  glazed brick front facade, sheet-
+  metal spandrels with central
+  cartouche with initials, keystone at
+  centre of each pair of upper storey
+  windows, bracketed cornice, and the
+  building name in sheet metal between
+  keystones, set in an ovoid block
+  just under the cornice). The way's
+  wikidata tag Q130384449 was VERIFIED
+  as this building (label + P477 =
+  8510 + coordinates inside the bbox +
+  address + DhRs-501 — the ART-116/122
+  outcome, not the ART-113 trap). DATE
+  CONFLICT DISCLOSED, not settled: c.
+  1915 (register; OSM; wikidata) vs
+  1910 (a December 2025 Vancouver Sun
+  article) — the portrait follows the
+  register. No storey conflict. The
+  red-brick PERCH neighbour at the
+  west fenced off. PHOTOGRAPHS judged
+  SEQUENTIALLY (ART-105 rule),
+  downloads SHA-1-verified against the
+  Commons API: "Tweedale Block 02.JPG"
+  (near-face-on) GROUNDS the south
+  elevation; "Tweedale Block 01.JPG"
+  (southwest oblique) corroborates;
+  native PIL crops glyph-verified the
+  name panel and one spandrel
+  monogram. ELEVATION DRAWN: the SOUTH
+  (East Hastings, address) elevation,
+  west at LEFT — bracketed cornice,
+  name panel between the cartouche
+  keystones, three upper floors of
+  paired windows in dark brown frames
+  with scrolled pediments, two
+  scrollwork spandrel rows, orange-
+  ochre ground band over a grey
+  frieze, dark storefront with red
+  brick piers, recessed west entry
+  with a small window above the door.
+  SIGN AUDIT: the name panel TWEEDALE
+  / BLOCK IS portrayed — permanent
+  facade lettering, register
+  character-defining, glyph-verified
+  on native crops of the photograph,
+  the accepted master and the shipped
+  asset; the red interlaced CT
+  monogram in the spandrel cartouches
+  (Tweedale's initials, register
+  character-defining) likewise
+  portrayed and glyph-verified all
+  three ways; the SUNLIGHT HOTEL entry
+  sign, the vertical ROOMS sign and
+  all storefront signage are tenant/
+  hotel dressing, recorded not
+  transcribed. MASTERS (sequential
+  audit): master-a ACCEPTED
+  (glyph-perfect name panel and
+  monograms, the documented three
+  upper floors, exactly one lit pane,
+  no other lettering; two dealt
+  elaborations disclosed — pediments
+  over every pair and monograms in
+  both spandrel rows, both register-
+  supported); master-b REJECTED (FOUR
+  dealt residential floors for the
+  documented three, single wide
+  windows for the documented pairs, a
+  whole window lit). BUILD (native
+  pixels only, zero resampling):
+  content 728×2062 at dist>45 from the
+  master's corner plum (bbox measured
+  on the ORIGINAL master, the ART-122
+  order); background flattening
+  dist<=30 (88,507 px, tight + flat-
+  core asserted unchanged); INTERIOR-
+  SLOT CORRECTION measured at ZERO px;
+  PROTECTED COLUMN SHED 728 → 598 and
+  ROW GROWTH 2062 → 2480 (lines
+  carrying lit-core or red sign/
+  monogram ink — the measured ink
+  (120,41,37) counted only inside the
+  three sign zones — are protected at
+  exactly once; every source line at
+  most twice, usage ledger asserted)
+  to exactly 2× the draw rect (298.86
+  × 1240.20). The built asset passed
+  visual audit (the ART-119 rule). LIT
+  INVARIANT HONESTLY SCOPED (the
+  ART-111/116/118/122/123 precedent):
+  the orange-ochre ground band is
+  amber-family — the family tight box
+  counts 31,947 px on the asset (the
+  band and the lit pane, disclosed);
+  the calibrated flat-core box isolates
+  exactly 4,680 px, one component,
+  field x 64..112, y 494..590, zero
+  strays proven by exact mask mapping.
+  Asset 598×2480, sha256 11739c37…
+  (1,053,450 bytes), installed by the
+  chunked-append writer with readback
+  verify; build DETERMINISTIC (re-runs
+  byte-identical). COMMIT HYGIENE:
+  the staged set was counted and
+  inspected BEFORE write-tree —
+  exactly the lane's 112 paths, the
+  tree asserted different from the
+  parent (the ART-123 hygiene rule);
+  one retry disclosed: the first git
+  add refused the gitignored .sig
+  files, force-added per family
+  practice. SIGNATURES VERIFIED FOR
+  REAL by the lane and re-verified by
+  this pass: op=verify OK on all four
+  deliverables (receipt, asset, suite,
+  registry), manifest entries exactly
+  1 each, every .sig 152 bytes, all
+  committed inside ab04ae8, committed
+  blobs byte-identical to the signed
+  files (asset blob re-verified by
+  this pass from ab04ae8 at
+  11739c37…); the lane's 112 paths
+  status-clean after its post-commit
+  restore, sibling lanes' credits/ui/
+  style/credits_test/rust dirt
+  untouched; closure pass 70 landed
+  mid-lane touching only FACTORY-
+  QUEUE.md — no path overlap. PROOF:
+  suite 26/26 (measured palette:
+  100.0% painted, 21.1% cream glazed
+  brick, 52.7% dark, 21.6% pale;
+  flat-core lit exactly 4680);
+  supersede run ONCE with counted
+  assertions (411 substitutions +
+  History ×10 in 021–030 + WO34
+  registry 110→111 and EXPECTED_NAMES
+  gain) and grep-verified (104 suites
+  carry "exactly 108" and the
+  Chinatown Plaza null id 136962423,
+  residual "exactly 107" only in suite
+  123's own header comments, exactly
+  10 ART-124 History blocks); full
+  sweep ART-021..124 = 104/104 green,
+  WO34 452/452 (registry 111), boot
+  test OK. Ledger entry
+  edd2f1af89e02404. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Chinatown Plaza (way
+  136962423), ART-125, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 71): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

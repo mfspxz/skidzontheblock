@@ -95,7 +95,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 52 named polygons dressed after ART-068', dressedNamed.length === 52,
+check('audit: exactly 53 named polygons dressed after ART-069', dressedNamed.length === 53,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Beijing Building: registry, geometry, asset, placement ---
@@ -104,8 +104,8 @@ const src = byId.get(ID);
 check('geometry carries way 299568581', Boolean(src));
 check('way 299568581 is Beijing Building', src && src.name === 'Beijing Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to beijing-building', buildingArtKey({ id: ID }) === 'beijing-building');
-check('buildingArtKey stays null for the next unbuilt slice entry (Yue Shan Society Buildings)',
-  buildingArtKey({ id: 1364855191 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Shiloh Place)',
+  buildingArtKey({ id: 295880561 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'beijing-building.png');
 check('asset beijing-building.png exists', existsSync(file));

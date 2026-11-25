@@ -948,6 +948,56 @@ export const BUILDING_ART = new Map([
   // forty-eighth unbuilt entry.
   // Receipts/RFC004-ART-068.md.
   [136571585, 'town-and-robinson-block'],
+  // Yue Shan Society Buildings, 33-47 E Pender:
+  // the OSM way itself (building=yes,
+  // historic=building, heritage link to Canadian
+  // Register id 11192) and the Register entry
+  // read in full: a complex of three buildings
+  // around a central courtyard on the north side
+  // of East Pender in Chinatown, formally
+  // recognized 2003/01/14 (Vancouver Charter
+  // s.593; Fed/Prov/Terr DhRs-13) -- 33-39 E
+  // Pender, a three-storey brick building of the
+  // early 1920s designed by W.H. Chow, the only
+  // identified Chinese-Canadian architect
+  // practising at the time, home since 1943 to
+  // the Yue Shan Society (formed 1894 for people
+  // from Pan Yu County, near Guangzhou); 41-47 E
+  // Pender, a two-storey five-bay building of
+  // 1889; and the three-storey tenement at 37 E
+  // Pender (c. 1914) abutting the lane. The
+  // portrait draws the combined East Pender
+  // frontage on the Wikimedia Commons
+  // photographs (2012 and 2024): the Chow
+  // building's red-painted brick, green metal
+  // cornice, recessed top-floor balcony with
+  // globe luminaires and building-wide windows
+  // over the 'cheater storey', and the 1889
+  // building's variegated red brick, bracketed
+  // green cornice and five tall upper windows,
+  // exactly two lit windows. The lane building
+  // at 37 E Pender faces the rear lane and is
+  // not on the drawn elevation; the series
+  // draws one elevation per building. Both
+  // society boards are portrayed letter-exact:
+  // the hall board 禺山總公所 (five characters,
+  // displayed in the board's own traditional
+  // right-to-left arrangement as 所公總山禺) and
+  // the entry board 禺山 (displayed 山禺), black
+  // calligraphy on white, verified
+  // glyph-by-glyph on the photographs;
+  // the boards' small end inscriptions are
+  // illegible in every source in hand and were
+  // not transcribed, and the ground floors'
+  // tenant signs are changeable dressing and
+  // were not transcribed. The Register's
+  // headline construction date, 1889, is the
+  // 41-47 building's; the Chow building is
+  // early 1920s -- the complex carries both,
+  // disclosed in the receipt. 233.1 m from the
+  // anchor and the slice's forty-ninth unbuilt
+  // entry. Receipts/RFC004-ART-069.md.
+  [1364855191, 'yue-shan-society-buildings'],
 ]);
 
 export function buildingArtKey(building) {

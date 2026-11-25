@@ -60,7 +60,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 61 named polygons dressed after ART-077', dressedNamed.length === 61,
+check('audit: exactly 62 named polygons dressed after ART-078', dressedNamed.length === 62,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Oppenheimer Building: registry, geometry, asset, placement ---
@@ -69,8 +69,8 @@ const src = byId.get(ID);
 check('geometry carries way 299348079', Boolean(src));
 check('way 299348079 is Oppenheimer Building', src && src.name === 'Oppenheimer Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to oppenheimer-building', buildingArtKey({ id: ID }) === 'oppenheimer-building');
-check('buildingArtKey stays null for the next unbuilt slice entry (Desrosiers Block)',
-  buildingArtKey({ id: 299582432 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Vancouver Gas Company Warehouse)',
+  buildingArtKey({ id: 136962416 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'oppenheimer-building.png');
 check('asset oppenheimer-building.png exists', existsSync(file));

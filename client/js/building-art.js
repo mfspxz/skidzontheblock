@@ -1264,6 +1264,41 @@ export const BUILDING_ART = new Map([
   // fifty-seventh unbuilt entry.
   // Receipts/RFC004-ART-077.md.
   [295880559, 'chinatown-manor-iii'],
+  // Desrosiers Block (way 299582432), 6-8
+  // East Hastings Street: the two-storey
+  // Edwardian commercial block built for
+  // Magloire "Michael" Desrosiers, a
+  // French-Canadian tinsmith and plumber,
+  // by contractor P.J. Donahue (Canadian
+  // Register id 8271, DhRs-126, designated
+  // 2003; the Register and OSM date it
+  // 1901, Heritage Vancouver says 1899 --
+  // disclosed on the receipt, not
+  // settled). Drawn on its East Hastings
+  // (address) elevation in map orientation
+  // (the east end at the portrait's
+  // right): a moulded sheet-metal parapet
+  // whose projecting pediment is inscribed
+  // DESROSIERS BLOCK between circular
+  // columns, a dentilled cornice on stone
+  // brackets, four large one-over-one sash
+  // windows in stone surrounds between
+  // three stone pilasters topped with
+  // medallions, a rusticated stone string
+  // course above the ground floor, and
+  // the plain retail storefront. The
+  // pediment inscription is the building's
+  // one permanent facade lettering --
+  // documented verbatim in the Register's
+  // character-defining elements and
+  // legible in the 2011 photograph; the
+  // market awning and shop signs in the
+  // photographs are tenant dressing and
+  // were not transcribed. 245.8 m from
+  // the anchor and the slice's
+  // fifty-eighth unbuilt entry.
+  // Receipts/RFC004-ART-078.md.
+  [299582432, 'desrosiers-block'],
 ]);
 
 export function buildingArtKey(building) {

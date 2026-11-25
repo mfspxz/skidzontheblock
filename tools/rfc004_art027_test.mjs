@@ -329,6 +329,12 @@
 // the next-unbuilt example below were superseded
 // in place to match, per this file's convention.
 // The ART-27 checks proper are unchanged.
+// History: RFC004-ART-078 (2026-11-25) registered a
+// sixty-second dressed named polygon (Desrosiers
+// Block, way 299582432); the audit count and
+// the next-unbuilt example below were superseded
+// in place to match, per this file's convention.
+// The ART-27 checks proper are unchanged.
 //// Proven here, at the data level (the WO34 suite's standard):
 //   - the audit invariants: every WO-4 named building resolves
 //     to bespoke art (registry footprint or storefront card);
@@ -386,7 +392,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 61 named polygons dressed after ART-077', dressedNamed.length === 61,
+check('audit: exactly 62 named polygons dressed after ART-078', dressedNamed.length === 62,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Regent Hotel: registry, geometry, asset, placement ---
@@ -395,8 +401,8 @@ const src = byId.get(ID);
 check('geometry carries way 298465051', Boolean(src));
 check('way 298465051 is Regent Hotel', src && src.name === 'Regent Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to regent-hotel', buildingArtKey({ id: ID }) === 'regent-hotel');
-check('buildingArtKey stays null for the next unbuilt slice entry (Desrosiers Block)',
-  buildingArtKey({ id: 299582432 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Vancouver Gas Company Warehouse)',
+  buildingArtKey({ id: 136962416 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'regent-hotel.png');
 check('asset regent-hotel.png exists', existsSync(file));

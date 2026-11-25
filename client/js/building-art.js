@@ -1410,6 +1410,40 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's sixty-second unbuilt
   // entry. Receipts/RFC004-ART-082.md.
   [136571592, 'ferguson-block'],
+  // The Captian French, 41 Alexander Street: the
+  // six-storey yellow-brick wholesale warehouse
+  // built in 1909 by Parr and Fee for George H.
+  // French, the tugboat captain who ran the first
+  // log-towing business out of Vancouver
+  // (Canadian Register id 2813, DhRs-94; later
+  // ship's chandlers including H.A. Borgeron, and
+  // Gainer's Meats; converted to housing in 1990
+  // by Paul Merrick Architects). The geometry's
+  // name keeps OSM's own spelling, "Captian"; the
+  // building's fascia sign reads CAPTAIN. (The
+  // Register counts six storeys; the strata and
+  // realty records count seven levels; OSM tags
+  // eight -- the portrait draws the photographed
+  // facade: six window floors over the ground
+  // floor.) Drawn on its Alexander Street
+  // (address) elevation in map orientation:
+  // coursed yellow brick, five bays of tall
+  // dark-framed windows with stone sills on six
+  // floors, a bracketed cornice, and a dark
+  // ground floor with a vehicle grille gate at
+  // each end, the entrance under a sloped glass
+  // canopy at the centre, and THE CAPTAIN FRENCH
+  // in gold capitals on the fascia above it --
+  // the 1990 conversion's fixed fascia lettering,
+  // portrayed as the building's own name in the
+  // plane of the drawn elevation (the ART-075
+  // transom-gold pattern); it is not 1909 fabric
+  // and the Register does not document it. The
+  // small oval door sign is not transcribed.
+  // 257.0 m from the anchor and the slice's
+  // sixty-third unbuilt entry.
+  // Receipts/RFC004-ART-083.md.
+  [313316057, 'the-captian-french'],
 ]);
 
 export function buildingArtKey(building) {

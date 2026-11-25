@@ -631,6 +631,40 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's thirty-ninth unbuilt
   // entry. Receipts/RFC004-ART-059.md.
   [871801428, 'carrall-station'],
+  // Chinese Benevolent Association Building (ART-060) —
+  // way 298845667, 108 East Pender Street (the Register
+  // address is 104 East Pender; the OSM way tags 108),
+  // verified against the OSM way itself (building:levels
+  // 4, building:material stone, start_date 1909, heritage
+  // link to Canadian Register id 7800) and the Register
+  // entry: a four-storey granite-clad association hall of
+  // 1909 (construction from 1908 under Yip Sang's
+  // supervision), the first full expression of the
+  // mature Chinatown style — vertical proportions,
+  // recessed balconies with decorative iron balustrades
+  // on the upper three floors, pendant globe lighting,
+  // dentilled cornices, rusticated stone party-wall
+  // piers, a separate CBA entrance at the left of the
+  // ground-floor shop, and at the top the sign and date
+  // plaque over the cornice under a hipped cap with
+  // Chinese eaves, its flag staff behind. The portrait
+  // draws the East Pender elevation from the building's
+  // 2024 photograph: the raised parapet plaque reads
+  // CHINESE.B.A. / BUILDING. / 1909. letter-exact, and
+  // the dark signboard above the third-floor balcony
+  // carries its four gold characters in the board's own
+  // traditional right-to-left arrangement (displayed
+  // left to right: 館會華中, reading 中華會館) — the
+  // Register's character-defining Chinese characters,
+  // documented and photographed, so transcribed; the
+  // board's small vertical end inscriptions and the
+  // carved characters on the right-hand pier are not
+  // legible enough in the photographic record to
+  // transcribe and were not portrayed, and the
+  // ground-floor tenant signage was not transcribed.
+  // 218.4 m from the anchor and the slice's fortieth
+  // unbuilt entry. Receipts/RFC004-ART-060.md.
+  [298845667, 'chinese-benevolent-association'],
 ]);
 
 export function buildingArtKey(building) {

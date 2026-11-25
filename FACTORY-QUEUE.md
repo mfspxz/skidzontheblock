@@ -8654,3 +8654,243 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 8): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 9 SCOPE NOTE
+  2026-11-24: this pass records the
+  completions landed since closure pass 8 —
+  ART-062 and ART-063 (the art slice
+  continuing outward) and the DEPLOY-V14
+  integration deploy that took the phone-
+  playtest batch live. Every entry below was
+  verified against its receipt on disk
+  (wsign verify OK), the receipt's presence
+  inside its named commit, and the committed
+  receipt blob's sha256 matching the signed
+  file, before writing — the pass 7 standard,
+  held at pass 8. ART-062 and ART-063 both
+  landed after the v14 bundle was assembled
+  (from HEAD 95a4fc3) and are NOT in it; each
+  rides the next bundle, stated on its entry.
+  ART-064 (Framework, way 297295627) is IN
+  FLIGHT at the time of this pass and is NOT
+  booked. Boundaries stand as each receipt
+  states them: the deploy entry is booked at
+  OPERATIONALLY-VERIFIED for the bundle as
+  served, and no entry below promotes a
+  boundary its receipt did not.
+- RFC-004 ART 062 — WALTON RESIDENCE DONE
+  2026-11-24 (receipts/RFC004-ART-062.md):
+  forty-second advance. Walton Residence,
+  OSM way 297417374, 261 E Hastings — the
+  Walton Hotel, an SRO the Province bought
+  in 2007; Lookout assumed operation
+  2007-12-01 (51 units), closed May 2008
+  for extensive renovations, re-opened
+  June 2009 with 48 tenant rooms. NO
+  Canadian Register entry names the
+  building and no published storey count
+  exists — DISCLOSED: the four-storey
+  massing (three upper floors over a
+  ground-floor storefront) is the lane's
+  judgement on the documented form (the
+  operator's photograph of the Hastings
+  elevation), recorded as a judgement in
+  the registry comment itself, not a
+  register fact. COMPLETION-LANE RECORD:
+  the original ART-062 lane died mid-work
+  (its background portrait build was
+  killed; no commit, no receipt, no
+  report); the completion lane audited
+  the durable state item by item before
+  trusting it (registry entry + identity
+  comment in place, portrait asset
+  installed, audit-count supersession
+  45 → 46 in all 41 prior suites, WO34
+  supersession 48 → 49) and finished what
+  was missing — the null example in all
+  41 prior suites still pointed at Walton
+  Residence itself and would have failed
+  every one of them (now Sun Ah Hotel),
+  the ART-062 History blocks were absent
+  from suites 021–030, and the suite and
+  the receipt did not exist. BUILT:
+  client/assets/buildings/walton
+  -residence.png — 1059×2507, sha256
+  29c096c6…, EXACTLY 2× its draw rect +
+  registry entry [297417374, 'walton
+  -residence']. THE BUILD DIFFERS FROM
+  THE COMPOSITING SLICES, DISCLOSED NOT
+  HIDDEN: the portrait is a deterministic
+  programmatic drawing (build_portrait.py,
+  in scratch) in accepted master 1's
+  palette and design language — five bays
+  fitted to the rect where master 1 drew
+  three, every pixel placed at final size,
+  shade from an arithmetic coordinate
+  hash; master 2 NOT USED (two-bay read,
+  crenellated parapet). The completion
+  lane re-ran the builder to a scratch
+  target and the rebuild is BYTE-IDENTICAL
+  to the in-tree asset — the killed build
+  was complete, not partial. SIGN AUDIT
+  IS A NEGATIVE: no permanent name
+  lettering documented on the facade in
+  any source in hand, so none was
+  portrayed; the teal storefront fascia
+  is deliberately blank; no tenant
+  signage transcribed. Proof:
+  rfc004_art062_test 19/19 (dressed count
+  46), ART-021..061 superseded in place,
+  WO34 204/204, BOOT OK. Commit ee135c3.
+  TEST-VERIFIED in-tree. NOT in the v14
+  bundle (landed after its assembly) —
+  rides the next bundle. NEXT IN SLICE
+  ORDER: Sun Ah Hotel (way 298845666) —
+  ART-063, booked below.
+- RFC-004 ART 063 — SUN AH HOTEL DONE
+  2026-11-24 (receipts/RFC004-ART-063.md):
+  forty-third advance. Sun Ah Hotel, OSM
+  way 298845666, 100 E Pender — Canadian
+  Register id 7761: built 1911-12 for Loo
+  Gee Wing, owned since 1926 by the Lung
+  Kong Kung Shaw Association; the Ho Ho
+  Restaurant (ground floor + mezzanine,
+  from 1954) under the hotel's 48 rooms;
+  architects R.T. Perry and R.A. Nicolais;
+  also known as the Queen Anne Apartments.
+  STOREY COUNT DISCLOSED, NOT SETTLED:
+  the way + the Register's description say
+  five storeys, the Register's own
+  heritage-value text says four storeys
+  and a mezzanine, Wikidata says four
+  floors above ground; the 2012 photograph
+  reconciles the counts (storefront +
+  mezzanine ribbon + three brick
+  residential floors) and the portrait
+  carries exactly those five visible
+  levels — no source silently preferred.
+  BUILT: client/assets/buildings/sun-ah
+  -hotel.png — 580×2514, sha256 36de5fa4…,
+  EXACTLY 2× its draw rect + registry
+  entry [298845666, 'sun-ah-hotel']. The
+  corner blade sign — a Register
+  character-defining element — is
+  portrayed letter-exact: NEW / SUN / AH /
+  HOTEL, four stacked horizontal words,
+  gold on green, verified glyph by glyph
+  (13 glyphs) on the photograph, the
+  accepted master and the shipped
+  composite; the sign's 84 letter columns
+  and 208 letter rows protected at exactly
+  1 copy, asserted by the build. NOT
+  transcribed: the smaller lines beneath
+  HOTEL (illegible in every source in
+  hand — the board's lower section is
+  portrayed blank rather than guessed),
+  FOO'S HO HO RESTAURANT window lettering
+  (tenant signage on glass), the removed
+  Ho Ho neon (fastenings only), door
+  numbers, the CBA's signs next door.
+  THREE masters: master 1 REJECTED (the
+  sign stacked single letters spelling
+  NEW SUN HOTEL — the word AH missing
+  entirely), master 2 REJECTED (sign
+  letter-perfect, four brick floors
+  against the documented three), master 3
+  ACCEPTED with defects disclosed (a
+  stepped-gable parapet centre + finial
+  spike the building does not carry,
+  narrower top-floor windows, arched
+  middle-floor tops). Dress fixed by the
+  Register's elements: soldier-course
+  string courses, stone sills joining
+  window pairs, sword-motif relief
+  panels, curbed Pender parapet,
+  variegated low-fired brick, chimney
+  stacks. Proof: rfc004_art063_test 20/20
+  (dressed count 47), ART-021..062
+  superseded in place, WO34 208/208,
+  BOOT OK. Commit c7d1874. TEST-VERIFIED
+  in-tree. NOT in the v14 bundle (landed
+  after its assembly) — rides the next
+  bundle. NEXT IN SLICE ORDER: Framework
+  (way 297295627) — ART-064, IN FLIGHT at
+  this pass, not booked.
+- DEPLOY V14 — PHONE PLAYTEST BATCH
+  INTEGRATION BUNDLE LIVE 2026-11-24
+  (receipts/DEPLOY-V14.md): the six phone-
+  playtest lanes, the in-tree fixes and
+  ART-027..061 shipped as one bundle.
+  Build-Id skidz-bundle-v14-47d2eb7ac65d,
+  Inventory-Sha256 47d2eb7ac65d359a…,
+  assembled from HEAD 95a4fc3 (PLAYTEST
+  -JOURNAL-FIX) in a clean git-archive
+  tree so no working-tree dirt rode in;
+  supersedes v13.1 (skidz-bundle-v13.1
+  -bdc2e00476f9). Live at
+  https://play.cutecity.cc/. GATE: 187/187
+  suites green on HEAD, BOOT OK (180
+  frames) — first pass 182 green + 5
+  explained, every one re-run green:
+  bundle_test 63/63 against the assembled
+  dist; credits_test 91/91 (first-pass
+  fail was the scratch tree's missing
+  proof-ledger path); port_test 52/52
+  (the sweep's 180 s timeout under
+  contention); zone_derivation 42/42 (the
+  scratch tree lacked the build-corners
+  binary, present in the repo);
+  transit_live OK on re-run after one red
+  on its live-feed rider check ("rider
+  ends at stop B") — live-feed variance,
+  the transit owner's, exactly the
+  tolerated class. ASSEMBLY: 486 content
+  files, 182 MB, inventory hash recomputed
+  at the installed dist: identical.
+  Markers verified in-bundle: playMusic
+  count 0 in js/audio.js (the bundle ships
+  SILENT on the music channel per the
+  soundtrack removal — SFX + voice
+  untouched, SW_CACHE.version 4 drops the
+  v3 cache for returning players);
+  viewWidthPx: 1200 in js/map.js;
+  STAT_CODING in js/ui.js; the f-morgan /
+  wing-sang / chinese-benevolent
+  -association / europe-hotel-annex /
+  carrall-station portraits present.
+  DEPLOY: deploy.py DEPLOY_DONE (custom
+  domain play.cutecity.cc bound, HTTP
+  200), verify.py VERIFY_OK (content
+  byte-identical / beacon-stripped
+  identical, .edge exclusion 404); the
+  decider — a cache-busted live fetch of
+  /BUNDLE-MANIFEST.txt — serves Build-Id
+  skidz-bundle-v14-47d2eb7ac65d, live
+  /js/audio.js carries 0 playMusic, the
+  live CBA portrait answers HTTP 200.
+  ITCH: skidz-current.zip refreshed from
+  the new dist (487 files, 164,506,081
+  bytes, v14 manifest inside; the v13.1
+  zip preserved as skidz-v13.1.zip);
+  upload NOT attempted — still Zack's
+  Turnstile click. WATCH ITEM (NPC lane,
+  recorded not blocking): perf_probe on
+  this tree (headless, JS-side only) —
+  whole frame 14.548 ms vs the 16.70 ms
+  budget, v1.draw 0.960 ms vs 3.00 ms; no
+  real-device raster timing taken. NOT IN
+  THIS BUNDLE: ART-062 (landed while the
+  deploy lane ran) and ART-063 (landed
+  after) — both ride the next bundle.
+  Commit 62cb432. OPERATIONALLY-VERIFIED
+  for the bundle as served (deploy +
+  verify.py + cache-busted live fetches);
+  the in-tree fixes keep their own
+  TEST-VERIFIED boundaries from their
+  lanes, and embodied re-probes of F-02/
+  F-13 and the phone fixes against the
+  live build belong to the next playtest
+  wave.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 9): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

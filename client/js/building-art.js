@@ -1980,6 +1980,62 @@ export const BUILDING_ART = new Map([
   // 273.5 m from the anchor, the slice's seventy-second
   // unbuilt entry.
   [136251343, 'the-alexander-building'],
+  // Cooper Place, 306 East Cordova Street: the five-storey
+  // assisted-living building at the southeast corner of
+  // East Cordova and Gore (OSM building:levels 5,
+  // building:flats 69, amenity social_facility, operator
+  // Providence Living), opened in 1983 as an intermediate
+  // care facility by the Wilberforce Cooper Care Society
+  // -- the 'Cooper' of the geometry's name is that
+  // society's, carried through the City Centre Care
+  // Society amalgamation of 1997 and the Providence
+  // Living merger of 2022-12-24. It stands in NO heritage
+  // register: 'Cooper Place' occurs 0 times in the full
+  // Canadian Register list for Vancouver (grep-verified
+  // on ART-093's hunt) and no Heritage Foundation Site
+  // Finder page exists for the address -- a modern,
+  // unlisted building is the plain outcome. A c.2000
+  // addition (Scott Gordon Architect, development permit
+  // DE 404809; the CD-1 (397) By-law 8088 record spells
+  // it 'Cooper's Place') was conditioned by Council to
+  // complement St. Lukes Home ACROSS Cordova at 309 East
+  // Cordova -- the heritage building (Heritage By-law
+  // Schedule B protects its facade and roof) is the
+  // north-side neighbour, NOT this building, and nothing
+  // of it is drawn here. The East Cordova (north, address)
+  // elevation is drawn in map orientation, the Gore
+  // corner at the portrait's left: the sage-green stucco
+  // podium carrying its sloped glass skylight band and
+  // rust-red circle-motif frieze, the rust-red
+  // circle-motif courtyard gate at the west end closing
+  // the recessed entrance court, the ground floor's tall
+  // white-framed multi-pane grid windows, dark red door
+  // and louvred vent, and four upper floors of flat green
+  // stucco with thin string lines and white-framed paired
+  // sash windows under a plain parapet. The facade
+  // grounds in the operator's own exterior photograph
+  // (providenceliving.ca -- the page's only Cooper Place
+  // exterior image, its srcset audited); the Wikimedia
+  // Commons holds NO photograph of this building
+  // (geosearch and title search both negative --
+  // neighbours only). Disclosed master defects: the
+  // circle frieze is dealt above the skylight slope where
+  // the photograph shows it at the slope's eave; the
+  // louvre is dealt at the east end where the photograph
+  // shows it between the gate and the door; a blank attic
+  // band stands above the top floor and the west notch's
+  // dormer cheeks are not dealt; the ground floor deals
+  // two grid windows east of the door where the
+  // photograph's tree cover leaves the full count judged,
+  // not counted. SIGN AUDIT: NO lettering is portrayed --
+  // no facade lettering appears anywhere in the
+  // operator's photograph; the small paper notice inside
+  // one ground-floor window is dressing, never
+  // transcribed. Exactly one lit window ships: the
+  // easternmost paired unit of the third upper floor,
+  // both sashes lit. 273.8 m from the anchor, the slice's
+  // seventy-third unbuilt entry.
+  [297829599, 'cooper-place'],
 ]);
 
 export function buildingArtKey(building) {

@@ -21345,3 +21345,263 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean for
   them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 78 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 77 — ART-131 (Santiago Lodge),
+  landed in a single commit fe35cc4 (120
+  paths). The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; the WO34
+  signature leg was additionally
+  verified from the commit itself, per
+  pass 77's method. ART-132 (Lotus Light
+  Temple （華光雷藏寺）, way 297424756) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-131 — SANTIAGO LODGE
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-131.md, commit
+  fe35cc4): the hundred-and-eleventh
+  advance of the RFC-004 art slice,
+  dressed 115 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (11,065
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside fe35cc4, and the
+  committed receipt blob sha256
+  c5638222… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE ANY
+  MASTER WAS TRUSTED: way 297830102 v4,
+  333 Powell Street, Vancouver V6A 1G5 =
+  ONE building (building=apartments,
+  building:levels=3, operator The Bloom
+  Group), a complex notched footprint
+  ≈23.0 × 37.2 m around a courtyard
+  shared with Powell Place (329 Powell —
+  the west neighbour, fenced, not this
+  building), housing TWO programs at the
+  one address: Santiago Lodge (The Bloom
+  Group — 25 studio units, long-term
+  semi-independent supportive housing)
+  and May's Place Hospice (Providence
+  Health Care — six beds). The
+  geometry's name is the building's
+  primary program name, not a stranger-
+  tenant's (contrast ART-130). NO
+  wikidata and NO heritage tags on the
+  way — the ART-113 check ran: nothing
+  to distrust, nothing to lean on.
+  HISTORY: the ORIGINAL Santiago Lodge
+  opened 1971 as the first supported
+  housing facility of the St. James
+  Community Service Society (now The
+  Bloom Group); May's Place opened 1990
+  as Western Canada's first free-
+  standing hospice; a City of Vancouver
+  council staff answer (June 2019)
+  states the hospice purpose-built the
+  facility in 2011 as a Community Care
+  Facility — the purpose-built-2011
+  reading is SINGLE-SOURCED to that
+  staff answer and disclosed as such;
+  architect NOT FOUND after repeated
+  searches (negative stated plainly).
+  The pre-1942 Japanese Canadian home
+  address at the site is site history,
+  not building fabric. STOREY CONFLICT
+  DISCLOSED: the same staff answer's
+  text says 'four-storey building' and
+  its own staff correction amends it to
+  'three storey building'; live OSM
+  building:levels=3 — the portrait
+  follows THREE. No unit conflict: 25
+  Lodge units + 6 hospice beds across
+  all sources. HERITAGE NEGATIVE proven
+  two ways (the ART-130 best practice):
+  the City heritage-sites dataset
+  distance query (300 m) returned 32
+  sites, none at 333 Powell (nearest
+  Powell entries: 390-396 New World
+  Hotel, 401 Imperial Hotel); the full
+  CRHP Vancouver list carries 0 hits for
+  'Santiago' and 0 for '333 Powell' —
+  not on the Vancouver Heritage
+  Register, no CRHP entry. Neighbours
+  fenced: Powell Place (329 Powell), the
+  dark vertical-board-clad building
+  abutting the facade's east end, Rice
+  World, Cecilia House (ART-112), the
+  Lion Hotel and Somerville Place.
+  PHOTOGRAPHS judged SEQUENTIALLY
+  (ART-105 rule): the operator's own
+  four photographs ground the portrait —
+  the header (1640×664, sha256
+  f7a8a861…) grounds the SOUTH
+  elevation's ground floor and a sliver
+  of the floor above (red-brick ground
+  floor, three white-framed windows, red
+  siamese connection, recessed gated
+  recess at the west edge, flat trellis
+  canopy on diagonal cable stays, the
+  beige steel entrance door at the EAST
+  end with its numerals and plaque
+  group, red fire-alarm bell; above the
+  canopy, red brick at the west and buff
+  brick at centre-east with the east-end
+  balcony); the three site tiles
+  (453×340) corroborate the east end.
+  The operator's WordPress media library
+  was enumerated in full: exactly these
+  four items, no taller original exists.
+  The Bloom Group newsletter's
+  photographs are Powell Place INTERIORS
+  — fenced, grounding nothing. HUNT
+  NEGATIVE DISCLOSED: no photograph of
+  the third floor's south face and no
+  full-elevation photograph could be
+  inspected (Commons geosearch 200 m: 50
+  results, no photograph of this address
+  — the nearest Powell frames are the
+  SOUTH side's 342/346 Powell, fenced;
+  Commons title search: no relevant
+  file; Flickr JS-gated; a Google Street
+  View fetch attempted once, failed, not
+  retried) — the THIRD FLOOR and the
+  PARAPET are therefore dealt following
+  the second floor's documented pattern
+  and labelled JUDGEMENT; the storey
+  count itself is documented, not
+  judgement. ELEVATION DRAWN: the SOUTH
+  (Powell Street, address) elevation,
+  west at LEFT — the building's public
+  face; the entrance door stands at the
+  EAST end, per the photographs. SIGN
+  AUDIT: the '333' numerals ARE
+  portrayed — address numerals
+  photograph-legible on the drawn
+  elevation (glyph-verified in a native
+  crop of the operator's header: three
+  clean 3s mounted on the brick beside
+  the door head), placed following the
+  photograph (the ART-112/113/114/120
+  rule); DEALT VARIATION DISCLOSED: the
+  dealt digits are pale pink-white, the
+  photograph's are silver metal. The
+  'Santiago Lodge' plaque is RECORDED,
+  NOT TRANSCRIBED — a small applied
+  operator sign board screwed to the
+  brick (dressing class, contrast
+  ART-129's bronze garden plaque), dealt
+  as the plain white panel it is (the
+  ART-118/125 plain-panel precedent).
+  The intercom panel, door
+  notices/posters, the red fire bell and
+  the siamese connection are
+  fittings/dressing, not lettering.
+  MASTERS (sequential audit): master-d
+  ACCEPTED; master-a REJECTED (lit fill
+  dealt pale peach, outside the lit
+  colour family; the 333 dealt as grey
+  blobs, not glyph-legible); master-b
+  REJECTED (only two ground-floor
+  windows dealt against the photographed
+  three; the door dealt panelled,
+  without its documented slit); master-c
+  REJECTED (a fourth window row dealt on
+  the buff half, against the documented
+  three storeys). BUILD (native pixels
+  only, zero resampling): content bbox
+  1247×1597; background flattening
+  275,781 px (lit asserted unchanged at
+  23,806 px before/after); interior plum
+  measured and classified (ART-120
+  rule): 9,613 px in 7 components on the
+  asset — five balcony-railing slits at
+  the east end and the two canopy-
+  overhang notches at the sides, ALL
+  dealt see-through where background
+  shows around the projecting balcony
+  and canopy, leak class ZERO; growth
+  plans on BOTH axes (lit lines exactly
+  once, every other line ≤2× — the
+  ART-128 plan): columns 1247 → 1469,
+  rows 1597 → 2431, to exactly 2× the
+  draw rect (1469×2431); the built asset
+  passed visual audit (the ART-119
+  rule). LIT INVARIANT: the wide second-
+  floor window in the buff half glows
+  amber (one lit window); the suite
+  predicate isolates exactly 23,806 px
+  on the asset, ALL inside field x
+  1109..1217, y 1166..1424, zero strays
+  — the buff brick sits outside the
+  predicate, no scoping needed. Asset
+  1469×2431, sha256 d63d3612… (1,197,993
+  bytes), installed by the chunked-
+  append writer with readback-hash
+  verify; the committed asset blob re-
+  verified by this pass from fe35cc4 at
+  d63d3612…, matching the signed file
+  (manifest entry exactly 1). WO34
+  SIGNATURE LEG — verified by this pass
+  from the commit itself (pass 77's
+  method): the lane added its entry
+  ([297830102, 'Santiago Lodge'],
+  registry 117→118) and RE-SIGNED
+  tools/wo34_art_test.mjs at final
+  content per the standing WO34 entry
+  rule — the suite content extracted
+  from fe35cc4 (sha256 c1e0c6a3…)
+  verifies OK against the .sig extracted
+  from fe35cc4, manifest entry for
+  c1e0c6a3… exactly 1, .sig 152 bytes.
+  SIGNATURES VERIFIED FOR REAL by the
+  lane and re-verified by this pass:
+  op=verify OK on all five deliverables
+  (receipt, asset, suite, registry,
+  WO34), manifest entries exactly 1
+  each, every .sig 152 bytes, all
+  committed inside fe35cc4; the lane's
+  120 paths status-clean after its post-
+  commit restore (closure pass 77 landed
+  mid-lane touching only FACTORY-
+  QUEUE.md — no path overlap), sibling
+  dirt untouched. PROOF: suite 30/30;
+  supersede run ONCE behind a two-phase
+  count-guard with History blocks
+  appended in 021–030 and all older
+  History blocks and fencing prose byte-
+  untouched; full sweep ART-021..131 =
+  111/111 green, WO34 480/480 (registry
+  118), boot test OK (the ART-131 suite
+  and WO34 re-run green by this pass).
+  Ledger entry 097862cc0526335a.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the live
+  v15 bundle (which carries through
+  ART-072); it rides the next deploy
+  (v16, with ART-073..131). Next: Lotus
+  Light Temple （華光雷藏寺）, way 297424756,
+  ART-132, in flight — flag for that
+  lane: the shipped geometry carries the
+  temple's name double-encoded; read it
+  from the geometry, don't type it.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 78): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).
+

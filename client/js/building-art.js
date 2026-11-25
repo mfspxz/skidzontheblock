@@ -1727,6 +1727,71 @@ export const BUILDING_ART = new Map([
   // unbuilt entry.
   // Receipts/RFC004-ART-088.md.
   [136259210, 'one-ninety-five-alexander'],
+  // Burrard Iron Works (way 295880560), 220 Alexander Street —
+  // the works of Burrard Iron Works Limited, makers of heavy
+  // marine deck machinery (towing winches, anchor windlasses,
+  // mooring capstans; the company's own catalogue and its
+  // Maritime Reporter advertisements give "Burrard Iron Works
+  // Limited, 220 Alexander Street"). The company has been on
+  // Alexander Street since 1912, first in the 100 block — the
+  // 1912-13 Terminal City Iron Works facade at 144-146
+  // Alexander (Canadian Register id 7950, now part of 118
+  // Alexander), which Burrard Iron Works acquired before
+  // 1916 — and the City of Vancouver's Railtown Historical
+  // Context Report (2015), which names the works a priority
+  // place, dates the facility's building at 235 Alexander to
+  // 1923 and places the company "now across the street at
+  // 220 Alexander". Directories put the works at 235 for
+  // decades (Wrigley's 1930; BC & Yukon Directories
+  // 1941-1949), and the 220/235 split is disclosed, not
+  // settled beyond the records: the portrait keeps the way's
+  // own address — the way tags this polygon 220 Alexander,
+  // the civic number 220 stands on this building's own door
+  // glass, and the company's later publications use 220 —
+  // and the report's 1923 date, attributed to 235, is not
+  // claimed as settled for this polygon. The drawn building
+  // is THIS way: two levels (the way's tag and its
+  // photograph agree), its Alexander Street (north)
+  // elevation grounded in the Commons photograph taken from
+  // Alexander directly in front of the polygon (camera GPS
+  // 49.284167, -123.098333): a plain grey concrete west
+  // section with one small barred window, the main section's
+  // white parapet band carrying BURRARD IRON WORKS in large
+  // black capitals — the building's own permanent painted
+  // lettering, portrayed letter-exact and glyph-verified on
+  // the shipped composite — over bays divided by white
+  // piers, each bay with multi-pane industrial steel sash
+  // over rust-red panel bands, a wide vehicle doorway in
+  // the western half, and a solid rust-red east section
+  // with one small window and the glazed door. The tall
+  // blank concrete south wall stands across the lane from
+  // Shiloh Place (the Commons alley photograph). NAME
+  // TRAPS, each a different building: The Iron Works (way
+  // 866403639) at 235 Alexander across the street to the
+  // north-west — the company's other premises, carrying a
+  // BURRARD IRON WORKS LIMITED ghost sign and an IRONWORKS
+  // STUDIO storefront, neither portrayed here — and the
+  // 144-146 Alexander predecessor facade above; Burrard Dry
+  // Dock (North Vancouver) and Burrard Shipyard & Marine
+  // Ways Ltd are different companies sharing the Burrard
+  // name. Heritage is a disclosed negative: NO Canadian
+  // Register entry for 220 or 235 Alexander (the full
+  // Vancouver list checked), NO Vancouver Heritage
+  // Foundation Site Finder page for either address, and the
+  // Railtown report's priority-place entry carries no
+  // register grade. The accepted master deals four window
+  // bands where the building has two window levels, a red
+  // panel strip above the upper windows the photograph does
+  // not show, small capital blocks on the piers, and a plain
+  // grey section without the drive-through passage at its
+  // west edge — all disclosed; it deals exactly one lit
+  // window (the western bay; the photograph shows a
+  // fluorescent light inside one upper window). NO other
+  // lettering is portrayed: the tenant signs on the 235
+  // building and all changeable dressing are excluded, and
+  // the door's 220 is not dealt as numerals in the accepted
+  // master.
+  [295880560, 'burrard-iron-works'],
 ]);
 
 export function buildingArtKey(building) {

@@ -3770,6 +3770,101 @@ export const BUILDING_ART = new Map([
   // from the anchor.
   // Receipts/RFC004-ART-123.md.
   [136251324, 'swift-canadian-packing-house-extension'],
+
+  // ART-124: Tweedale Block -- way
+  // 297424755 is ONE building, the
+  // four-storey Edwardian rooming house
+  // at 341 East Hastings Street (live
+  // OSM: building=apartments, levels=4,
+  // start_date=1915, architects
+  // Thornton; Jones, heritage:website =
+  // CRHP 8510). WIKIDATA VERIFIED:
+  // Q130384449 = this building (label
+  // 'Tweedale Block', P477 = 8510,
+  // coordinates inside the way's bbox,
+  // address 341 East Hastings Street,
+  // identifier DhRs-501 -- the ART-116/
+  // 122 outcome, not the ART-113 trap).
+  // CRHP id 8510 read in full (built
+  // c. 1915 by Baynes and Horie to a
+  // design by Thornton and Jones for
+  // Cyril Tweedale; rooming house:
+  // Olympia Rooms, later Olympia Hotel,
+  // until 1987, then Sunlight Hotel;
+  // character-defining elements include
+  // the glazed brick front facade, sheet
+  // metal spandrels with central
+  // cartouche with initials, keystone
+  // at centre of each pair of upper
+  // storey windows, heavy sheet metal
+  // cornice with brackets, and the
+  // building name in sheet metal
+  // between keystones, set in an ovoid
+  // block just under the cornice).
+  // DATE DISCLOSED, not settled: c. 1915
+  // (register; OSM start_date;
+  // wikidata) vs 1910 (a 2025 Vancouver
+  // Sun article) -- the portrait and
+  // registry follow the register. The
+  // red-brick neighbour at the west
+  // (337-339 East Hastings) is a
+  // different building, fenced off.
+  // Portrait: the SOUTH (East Hastings,
+  // address) elevation, west at LEFT --
+  // bracketed sheet-metal cornice, the
+  // name panel, three upper floors of
+  // paired windows in dark brown frames
+  // with scrolled pediments, two
+  // spandrel rows, an orange-ochre
+  // ground band over a grey frieze, red
+  // brick piers, a dark storefront and
+  // the recessed west entry. Grounded
+  // in the building's own Commons
+  // photographs 'Tweedale Block 01/02'
+  // (SHA-1-verified against the Commons
+  // API, judged sequentially with
+  // native PIL crops). SIGN AUDIT: the
+  // name panel TWEEDALE / BLOCK IS
+  // portrayed -- permanent facade
+  // lettering, register character-
+  // defining, glyph-verified on native
+  // crops of the photograph, the
+  // accepted master and the shipped
+  // asset; the red CT monogram in the
+  // spandrel cartouches (Tweedale's
+  // initials, register character-
+  // defining) is likewise portrayed and
+  // glyph-verified the same way; the
+  // SUNLIGHT HOTEL entry sign, the
+  // vertical ROOMS sign and all
+  // storefront tenant signage are
+  // dressing, recorded not transcribed.
+  // Build: master-a accepted (glyph-
+  // perfect name panel and monograms,
+  // correct three upper floors, one lit
+  // pane); master-b rejected (four dealt
+  // residential floors for the
+  // documented three, single wide
+  // windows for the documented pairs);
+  // background flattening; interior-
+  // slot correction measured at ZERO
+  // px; a protected column shed and a
+  // row growth plan (sign-ink and lit
+  // lines protected, every source line
+  // at most twice). Exactly one lit
+  // window ships (top floor, left
+  // pane); the lit invariant uses the
+  // calibrated flat-core box (the
+  // ART-122/123 precedent): exactly
+  // 4,680 px, one component, field
+  // x 64..112, y 494..590, zero strays;
+  // the family tight box's 31,947 px
+  // include this building's own amber-
+  // family orange-ochre ground band,
+  // disclosed on the receipt. 326.9 m
+  // from the anchor.
+  // Receipts/RFC004-ART-124.md.
+  [297424755, 'tweedale-block'],
 ]);
 
 export function buildingArtKey(building) {

@@ -254,7 +254,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 107 named polygons dressed after ART-105', dressedNamed.length === 107,
+check('audit: exactly 108 named polygons dressed after ART-105', dressedNamed.length === 108,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- The Iron Works: registry, geometry, asset, placement ---
@@ -263,8 +263,8 @@ const src = byId.get(ID);
 check('geometry carries way 866403639', Boolean(src));
 check('way 866403639 is The Iron Works', src && src.name === 'The Iron Works', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to the-iron-works', buildingArtKey({ id: ID }) === 'the-iron-works');
-check('buildingArtKey stays null for the next unbuilt slice entry (Tweedale Block)',
-  buildingArtKey({ id: 297424755 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Chinatown Plaza)',
+  buildingArtKey({ id: 136962423 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'the-iron-works.png');
 check('asset the-iron-works.png exists', existsSync(file));

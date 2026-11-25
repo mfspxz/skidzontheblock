@@ -16049,3 +16049,144 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 52 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  51 — ART-105 (The Iron Works), noted
+  in flight at pass 51 and landed as
+  581f281. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-106
+  (Lion Hotel, way 297829602) is
+  IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand
+  as the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-105 — THE IRON WORKS
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-105.md, commit
+  581f281): the eighty-fifth advance of
+  the RFC-004 art slice, dressed 89 of
+  353 named polygons. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (11,522 bytes, .sig 152
+  bytes), wsign verify OK, present
+  inside 581f281, and the committed
+  receipt blob sha256 e4adf153…
+  matching the signed file. IDENTITY
+  PROVEN BEFORE ANY MASTER WAS TRUSTED:
+  way 866403639 is 235 Alexander
+  Street — live OSM: building=
+  industrial, levels 2, amenity=studio,
+  website theironworks.ca; the City of
+  Vancouver Railtown Historical Context
+  Report (2015), Priority Places entry
+  3: the 1923 plant of Burrard Iron
+  Works Limited (engine-room and deck
+  machinery for the shipping industry;
+  the company on Alexander since 1912,
+  its later plant across the street at
+  220 Alexander); city directories
+  1930-1949 carry Burrard Iron Works
+  Ltd at 235 Alexander continuously.
+  REGISTER NEGATIVE DISCLOSED: NO
+  Canadian Register entry for 235
+  Alexander — the Register's Alexander
+  Street iron works is 144-146
+  Alexander (CRHP id 7950, the Terminal
+  City Iron Works facade wall), a
+  DIFFERENT building; no architect for
+  235 Alexander is named in any source
+  found, stated plainly. NAME TRAPS
+  KEPT OUT: 220 Alexander across the
+  street (its own way 295880560) — the
+  Commons photograph 'Burrard Ironworks
+  (32978502654).jpg' depicts IT, not
+  this way; Victoria's Ironworks; three
+  other Alexander Street iron firms in
+  the same directories. ELEVATION
+  DRAWN: the WEST elevation from Wendy
+  Poole Park (the building's own
+  Commons photographs, by arbron,
+  geotagged at the building), north end
+  at the portrait's LEFT. SIGN AUDIT:
+  the painted wall sign IS portrayed —
+  BURRARD IRON WORKS / LIMITED in
+  weathered white capitals —
+  glyph-verified letter-by-letter on
+  the accepted master at native crop;
+  master A was the only one-line sign
+  of the four masters and needed NO
+  stencil correction; masters B/C/D
+  rejected (two-line signs; C also a
+  stray lit speck dealt in the base
+  skirt, D an invented '1923'
+  inscription). The south face's '235'
+  door numerals and 'IRONWORKS STUDIO'
+  window painting recorded, not
+  transcribed (the ART-083 rule's
+  class). Five master-A defects
+  disclosed on the receipt. LIT BAND
+  RECALIBRATED for this portrait
+  (disclosed, the ART-034+ precedent):
+  the family band (r>=200) catches
+  1,033 px scattered down master A's
+  dealt rust streaks; the red floor
+  raised to r>=210 isolates exactly
+  709 px, ALL inside the one lit
+  window. BUILD: content 883×2007
+  grown to the asset 1069×2051 (2× the
+  draw rect), growth 1.211× / 1.022×,
+  native pixels only, zero resampling;
+  the build is deterministic — a re-run
+  reproduced the asset byte-for-byte.
+  Asset sha256 4a716151…, installed by
+  the chunked-append writer with
+  readback verify. PROCESS HAZARD
+  DISCLOSED: parallel image reads in
+  this environment cross images between
+  calls — every photographic judgement
+  was re-made on sequential single
+  reads and PIL crops from named files,
+  and the crossed reads discarded.
+  SIGNATURES VERIFIED FOR REAL by the
+  lane and re-verified by this pass:
+  op=verify OK on all four deliverables
+  (receipt, asset, suite, registry),
+  manifest entries present, every .sig
+  152 bytes, all committed inside
+  581f281, the committed asset and
+  receipt blobs byte-identical to the
+  signed files; the lane's 93 committed
+  paths were status-clean after its
+  post-commit git restore --staged.
+  PROOF: suite 21/21 (audit recomputed:
+  353 named, exactly 89 dressed; null
+  example superseded to Lion Hotel,
+  way 297829602); supersede run ONCE
+  with counted assertions (348
+  substitutions + the WO34
+  EXPECTED_NAMES gain) and
+  grep-verified; full sweep
+  ART-021..105 = 85/85 green, WO34
+  376/376 (registry 92), boot test OK.
+  Ledger entry f06d8418b396ead2.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Lion Hotel (way
+  297829602), ART-106, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 52): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

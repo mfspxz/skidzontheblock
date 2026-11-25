@@ -1792,6 +1792,77 @@ export const BUILDING_ART = new Map([
   // the door's 220 is not dealt as numerals in the accepted
   // master.
   [295880560, 'burrard-iron-works'],
+  // Chinese Times Building (way 299568573), 1 East Pender
+  // Street — a two-storey brick building on the northeast
+  // corner of Pender and Carrall, the gateway to Chinatown,
+  // built 1902 for Yip Sang (the Wing Sang Company) to W.T.
+  // Whiteway's design, with later alterations by W.H. Chow;
+  // Canadian Register id 1187 (formally recognized
+  // 2003/01/14, DhRs-129; Vancouver Heritage Register "B",
+  // municipally designated). The geometry's name is the
+  // building's registered name — but it names a TENANT: the
+  // Chinese Times newspaper, whose offices were here from
+  // the 1930s until c. 1990 (the Chee Kung Tong — the
+  // Chinese Freemasons — were the other significant tenant
+  // and owned the newspaper). The drawn building is THIS
+  // way: its Pender Street (south, principal and address)
+  // elevation in map orientation, the Carrall corner at the
+  // portrait's left, grounded in four Commons photographs
+  // whose camera GPS stands in front of the polygon (2010,
+  // 2010, 2017, 2020) and the Register's own two photographs
+  // (Pender facade; Carrall Street facade), all agreeing in
+  // every testable particular: red-painted brick, the deep
+  // decorative metal cornice with dentils painted green,
+  // brick corbelling and recessed panels expressing the
+  // party walls, one tall plain sash window at the west
+  // end, one tall window boarded with brown planks, three
+  // green metal-clad bay windows resting on the storefront
+  // string course, the slender 'cheater' storey (the
+  // mezzanine the Site Finder says was added for the
+  // newspaper's typesetters; the Register lists it as
+  // character-defining without a date — the disagreement
+  // is disclosed, not settled), the building-wide glazed
+  // storefronts, and the chamfered corner with its shop
+  // doorway. NAME TRAPS, each a different building: the
+  // Chinese Freemasons Building at 5 West Pender (shipped
+  // way 292483660 — the Freemasons were tenants here, not
+  // this building); the Wing Sang Building at 51 East
+  // Pender (Yip Sang's own building — he built this one,
+  // but that one is not this one); the Sam Kee Building
+  // across Carrall. Sign audit: NO lettering portrayed —
+  // the drawn elevation carries no permanent facade
+  // lettering in any photograph. Recorded, not
+  // transcribed: the two projecting box signs on the
+  // Carrall face (JACK CHOW INSURANCE and REG CHOW NOTARY,
+  // with their Chinese text — tenant signs on an elevation
+  // the portrait does not draw); the Jack Chow neon blade
+  // sign (projecting, tenant; the ART-080/081 precedent);
+  // the paper banner inside a Carrall second-storey window
+  // (a tenant's window sign, read as a cosmos qigong
+  // association's name, on the undrawn elevation); and all
+  // storefront fascia and awning text on both faces
+  // (Dragon Liquidation in 2010, Jack Chow Insurance in
+  // 2017-2020 — the change between photographs is itself
+  // the proof it is dressing). No Chinese Times lettering
+  // survives on the building in any photograph found. The
+  // accepted master deals the chamfer as a narrow flat
+  // return at the west edge, extends the corner unit's
+  // pale paint as a base band along the whole ground floor
+  // where the photographs give the eastern storefronts
+  // dark frames and bulkheads, deals the bays' aprons more
+  // ornate than the photographs' plain panels, deals the
+  // cheater band as eight even square windows where the
+  // photographs mix small windows with green-painted
+  // panels, and omits the first bay's small iron balcony
+  // platform — all disclosed; the easternmost bay is
+  // partly tree-occluded in every ground photograph found,
+  // and the count of three rests on the Register's
+  // photograph and the 2020 photograph. It deals exactly
+  // one lit window (a ground-floor storefront unit). 271.4
+  // m from the anchor and the slice's seventieth unbuilt
+  // entry.
+  // Receipts/RFC004-ART-090.md.
+  [299568573, 'chinese-times-building'],
 ]);
 
 export function buildingArtKey(building) {

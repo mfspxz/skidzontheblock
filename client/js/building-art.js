@@ -2743,6 +2743,43 @@ export const BUILDING_ART = new Map([
   // 306.4 m from the anchor, the slice's ninetieth
   // unbuilt entry. Receipts/RFC004-ART-110.md.
   [299755488, 'the-mcintosh-block'],
+  // First United, 320 East Hastings St: the way
+  // is ONE building — the NEW First United tower
+  // (completed June 2026, opened July 2026) at the
+  // SE corner of East Hastings and Gore, 11
+  // storeys, concrete frame: floors 1-4 the First
+  // United community facility, floors 5-11 the
+  // social housing operated by Lu'ma Native
+  // Housing Society (residential entrance 438
+  // Gore Ave), NSDA Architects. A church has stood
+  // on this corner since 1892; the 1965 church it
+  // replaced was demolished from 2022, was NOT on
+  // the Vancouver Heritage Register, and no CRHP
+  // entry exists for this address (the Canada's
+  // Historic Places listing at 301 E Hastings is
+  // the Salvation Army temple, a different
+  // building). The portrait draws the HASTINGS
+  // (north, address) elevation, west end at the
+  // LEFT, as an ART-098 panel join of two panels
+  // with disclosed row-band deletions and zone
+  // alignment growth (see the receipt): cream
+  // tower with a regular grid of dark windows and
+  // rust-red spandrel bands, the rust-red accent
+  // column at the east edge, a tall glass base
+  // with colourful art glazing (Mack Paul panels),
+  // two carved house posts at the entrance, and
+  // the woven brick lattice screen (Debra
+  // Sparrow's pattern) at the west end. SIGN
+  // AUDIT: NO lettering is portrayed — no
+  // permanent tower lettering exists; the
+  // entrance-glass '320 / FIRST UNITED' is
+  // door-glass text (recorded, not transcribed,
+  // the ART-083 rule). Exactly one lit window
+  // ships: a west-half tower window, pale amber.
+  // 306.7 m from the anchor, the slice's
+  // ninety-first unbuilt entry.
+  // Receipts/RFC004-ART-111.md.
+  [297426484, 'first-united'],
 ]);
 
 export function buildingArtKey(building) {

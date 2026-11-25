@@ -212,7 +212,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 102 named polygons dressed after ART-101', dressedNamed.length === 102,
+check('audit: exactly 103 named polygons dressed after ART-101', dressedNamed.length === 103,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Dunn Block: registry, geometry, asset, placement ---
@@ -221,8 +221,8 @@ const src = byId.get(ID);
 check('geometry carries way 136251329', Boolean(src));
 check('way 136251329 is Dunn Block', src && src.name === 'Dunn Block', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to dunn-block', buildingArtKey({ id: ID }) === 'dunn-block');
-check('buildingArtKey stays null for the next unbuilt slice entry (Moon Gate)',
-  buildingArtKey({ id: 1369715858 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Water Street Garage)',
+  buildingArtKey({ id: 136571589 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'dunn-block.png');
 check('asset dunn-block.png exists', existsSync(file));

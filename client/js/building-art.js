@@ -3063,6 +3063,74 @@ export const BUILDING_ART = new Map([
   // Receipts/RFC004-ART-117.md.
   [297614066, 'sparrow-chinatown'],
 
+  // ART-119: Moon Gate -- the way is a
+  // STRUCTURE, not a whole building: live
+  // OSM way 1369715858 is building=roof,
+  // layer=2, roof:colour #716c72, the roof
+  // polygon (~5.0 x 4.9 m) over the Moon
+  // Gate inside the Dr. Sun Yat-Sen
+  // Classical Chinese Garden, 578 Carrall
+  // Street (garden way 456158488; CRHP id
+  // 20664 read in full -- the garden and
+  // park, completed 1986, first authentic
+  // Ming Dynasty-style scholar's garden
+  // built outside China; the Moon Gate is
+  // NOT individually named in the
+  // register's character-defining
+  // elements, disclosed). The gate block
+  // touches the Main Courtyard (way
+  // 1369715857) on the WEST and the Double
+  // Corridor (way 1369715859) on the
+  // SOUTH; the Jade Water Pavilion (way
+  // 1369715860) stands at the corridor's
+  // south end -- its circular screen
+  // opening is a DIFFERENT structure,
+  // fenced off. The way carries NO levels
+  // tag, NO address tag and NO wikidata
+  // tag. PHOTOGRAPHS: NO verified face-on
+  // photograph of this exact gate could
+  // be obtained after an exhausted hunt
+  // (disclosed negative, receipt): the
+  // portrait's form and materials rest on
+  // the OSM record, the register entry
+  // and the complex's documented moon-
+  // gate type (the Commons through-the-
+  // gate photograph -- white plaster wall,
+  // circular opening with a grey stone
+  // ring, dark wood lattice doors, grey
+  // stone threshold step; its Flickr GPS
+  // falls outside both garden polygons,
+  // so it proves the TYPE, not this gate).
+  // Portrait: the WEST elevation facing
+  // the Main Courtyard -- white plastered
+  // wall, a centred circular opening with
+  // a grey stone ring surround, a dark
+  // grey tile roof band with upturned
+  // eave ends (roof:colour #716c72), dark
+  // red-brown wooden lattice doors opened
+  // flat against the wall flanking the
+  // circle, a grey stone threshold step,
+  // and through the opening a dark garden
+  // passage with a Taihu rock silhouette
+  // and bamboo. SIGN AUDIT: NO lettering
+  // is portrayed -- the one photographed
+  // wall plaque is illegible and that
+  // photograph's gate identity is
+  // unproven, so the plaque is OMITTED
+  // entirely, recorded, not transcribed.
+  // Exactly one lit element ships: a warm
+  // amber paper lantern glowing in the
+  // passage inside the circle (the gate
+  // has no windows; the tight box
+  // isolates 2,857 px on the master and
+  // the shipped uniform-stride shed keeps
+  // exactly 161 px of it, field x
+  // 168..187, y 210..241, zero strays --
+  // the shed and the rejected detail-drop
+  // build are disclosed on the receipt).
+  // 324.0 m from the anchor.
+  // Receipts/RFC004-ART-119.md.
+  [1369715858, 'moon-gate'],
   // ART-118: Brixton Flats, 303 East
   // Pender Street (north side of Pender
   // at the NE corner of Gore), a MODERN

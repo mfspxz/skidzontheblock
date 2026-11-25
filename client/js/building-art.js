@@ -1444,6 +1444,38 @@ export const BUILDING_ART = new Map([
   // sixty-third unbuilt entry.
   // Receipts/RFC004-ART-083.md.
   [313316057, 'the-captian-french'],
+  // West Hotel, 488 Carrall Street: the
+  // eight-storey plus penthouse brick hotel of
+  // 1910-1912 at the northwestern edge of
+  // Chinatown (Canadian Register id 2810,
+  // DhRs-112; built for Yip Sang; SRO rooms
+  // over a ground-floor pub; OSM's start_date
+  // of 1915 conflicts with the Register's
+  // 1910-1912 -- both stand on the receipt).
+  // Drawn on its Pender Street (south)
+  // elevation in map orientation, Carrall
+  // Street at the portrait's right; the
+  // Carrall principal facade, with its granite
+  // and cast-iron storefront columns, is not
+  // drawn. Red-brown brick west wing, the
+  // Register-documented light-well court in
+  // deep shade, then the cream-painted mass:
+  // huge weathered red channel letters WEST
+  // over HOTEL across the top, the vertical
+  // COLD BEER & WINE / SOLD HERE cabinet sign
+  // at the court's edge, a step down to the
+  // lower eastern wing, and PUB in stacked
+  // capitals on the corner strip -- the large
+  // signs the Register names character-
+  // defining, all flat in this elevation and
+  // glyph-verified. The court's window layout
+  // is documented-function judgement (no
+  // photograph shows it); the second light
+  // well, a 1.95 m slot, is drawn continuous.
+  // 261.1 m from the anchor and the slice's
+  // sixty-fourth unbuilt entry.
+  // Receipts/RFC004-ART-084.md.
+  [299568574, 'west-hotel'],
 ]);
 
 export function buildingArtKey(building) {

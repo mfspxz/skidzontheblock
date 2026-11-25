@@ -110,7 +110,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 67 named polygons dressed after ART-080', dressedNamed.length === 67,
+check('audit: exactly 68 named polygons dressed after ART-080', dressedNamed.length === 68,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Cheng Wing Yeong Tong Society Building: registry, geometry, asset, placement ---
@@ -119,8 +119,8 @@ const src = byId.get(ID);
 check('geometry carries way 299568582', Boolean(src));
 check('way 299568582 is Cheng Wing Yeong Tong Society Building', src && src.name === 'Cheng Wing Yeong Tong Society Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to cheng-wing-yeong-tong', buildingArtKey({ id: ID }) === 'cheng-wing-yeong-tong');
-check('buildingArtKey stays null for the next unbuilt slice entry (West Hotel)',
-  buildingArtKey({ id: 299568574 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Alexander-Alexis Building)',
+  buildingArtKey({ id: 313315747 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'cheng-wing-yeong-tong.png');
 check('asset cheng-wing-yeong-tong.png exists', existsSync(file));

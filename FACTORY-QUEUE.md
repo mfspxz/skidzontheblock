@@ -17658,3 +17658,214 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 61 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  60 — ART-114 (188 Keefer), noted in
+  flight at pass 60 and landed as
+  c88a035. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-115
+  (Saint James Place, way 1356080984) is
+  IN FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-114 — 188 KEEFER
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-114.md, commit
+  c88a035): the ninety-fourth advance
+  of the RFC-004 art slice, dressed 98
+  of 353 named polygons. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (10,681 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside c88a035, and the
+  committed receipt blob sha256
+  ac731be8… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  136962402 is ONE development — 188
+  Keefer Street (formerly 611 Main
+  Street), Westbank, W.T. Leung
+  Architects Inc., completed 2016
+  (rezoning approved 2013, first
+  application under the Rezoning Policy
+  for Chinatown South; CHAPC 2013:
+  'a 17 storey mix-use commercial and
+  residential building'; UDP 2013:
+  'a 17-storey tower, visually preceded
+  by a streetwall of 6-storeys along
+  Main Street'); 134 market condos +
+  22 seniors rental units; strata
+  EPS3444. STOREY COUNTS DISCLOSED, not
+  settled: design record 17 vs council
+  memo 16 vs rental listing 14 vs
+  strata marketing 21 — the portrait
+  follows 17 (6-storey streetwall + 11
+  tower rows); OSM levels=6 is the
+  streetwall count only. HERITAGE
+  NEGATIVE stated plainly: NO CRHP
+  entry for 188 Keefer (CRHP 2746 is
+  218 Keefer / Keefer Rooms — fenced
+  off, as are the Keefer Block at 189
+  Keefer, BLUESKY Chinatown, Chinatown
+  Plaza and Keefer Rooms).
+  PHOTOGRAPHS judged SEQUENTIALLY (the
+  ART-105 hazard rule): the Commons
+  'Keefer & Main' photograph (Xiquinho
+  Silva 2017) depicts a brick TURRET
+  building at the same intersection
+  that is NOT 188 Keefer — proven
+  against the building's own listing
+  photographs, fenced off, grounds
+  nothing; the facade evidence is the
+  building's own MLS listing
+  photographs (R3174611): podium view
+  (dark charcoal-brick streetwall, red
+  panel section stepping down east
+  along Keefer, white tower behind
+  with red strip, podium trees),
+  entrance view (red back-painted-glass
+  section, bronze lattice screen,
+  carved stone guardians, gold '188'
+  numerals on the transom bar,
+  native-crop verified), aerial (white
+  tower, glass-railed balconies, red
+  accent strip, terraced gardens).
+  ELEVATION DRAWN: the KEEFER (north,
+  address) elevation, west end at the
+  portrait's LEFT. SIGN AUDIT: the
+  '188' numerals ARE portrayed —
+  permanent fabric, photograph-legible,
+  plain-stroke '1' and two two-loop
+  '8's, gold serif on the dark transom
+  over the double doors, placement per
+  the photograph, glyph-verified on
+  native crops of the master AND the
+  shipped asset; tenant signage (BMO
+  fascia, JUKE blade sign + awning) is
+  changeable dressing, recorded not
+  transcribed; no other permanent
+  lettering on this elevation. MASTERS
+  (four generations, sequential audit):
+  master-a ACCEPTED for the tower (17
+  dealt rows, red strip, tree terrace,
+  exactly ONE lit window, warm amber
+  core); master-b ACCEPTED for the
+  streetwall (brick parapet + precast
+  cornice, red step-down with terrace
+  planters, lattice entrance, '188'
+  glyph-verified; brick dealt 4 upper
+  rows and split dealt ~43/57 vs
+  photograph ~55/45, both disclosed);
+  master-c REJECTED (TWO lit windows);
+  master-d REJECTED (weakest rows in
+  both zones). BUILD (native pixels
+  only, zero resampling): the lane's
+  first build FAILED its seam in two
+  iterations — a row-640 crop
+  decapitated the brick cornice and
+  differential zone stretching tore the
+  seam — and was REBUILT as an
+  ART-111-family PANEL JOIN WITH A
+  200-ROW MASKED OVERLAP: panel-T from
+  master-a (six tower floor units
+  deleted 17 → the documented 11 rows
+  with the lit unit protected and its
+  mask asserted unchanged, columns
+  zone-grown; lit + strip columns at
+  exactly once); panel-S from master-b
+  (crop from master row 440 keeping the
+  parapet + precast cornice the first
+  build's 640 crop decapitated; brick
+  floor-unit duplication over the brick
+  segment only → ground + 5 upper = the
+  documented 6 storeys, red keeps 4 and
+  steps lower; column drop with
+  per-segment quotas 62 brick / 82 red
+  after an unquota'd drop ate the brick
+  segment in the rejected build); joined
+  through the masked overlap (panel-T
+  pixel wins where non-plum; cornice +
+  seam planters show through its
+  margins; the plum-tone distance
+  between the panels disclosed); final
+  plans = a global column plan + PER-ZONE
+  row plans (tower, streetwall) after a
+  single global plan tore the seam in
+  the rejected build; every source line
+  ≤ 2 total, lit/strip/numeral/duplicated
+  lines exactly once in the final plan
+  (usage ledger asserted). Dealt
+  defects disclosed: master-a's tower
+  wide in frame (~79% of streetwall
+  width joined vs ~60% real); the
+  two-generation seam (master-b's tower
+  base + podium trees beneath
+  master-a's terrace, its red strip
+  continuing master-a's). LIT WINDOW:
+  exactly one ships (tower, warm
+  amber); the tight box isolates 941 px
+  asserted EXACTLY pre/post plan: 938
+  in the window + exactly 3 px of '188'
+  numeral ink at (1723, 2584..2586) —
+  the ART-111 honest scoping, measured
+  not hidden. Asset 2402×2861 (exactly
+  2× the draw rect), sha256 37dd40c6…,
+  installed by the chunked-append
+  writer with readback verify; build
+  DETERMINISTIC (a re-run reproduced
+  the asset byte-for-byte).
+  SIGNATURES VERIFIED FOR REAL by the
+  lane and re-verified by this pass:
+  op=verify OK on all four
+  deliverables (receipt, asset, suite,
+  registry), manifest entries by
+  artifact sha256 exactly 1 each,
+  every .sig 152 bytes, all committed
+  inside c88a035, committed blobs
+  byte-identical to the signed files
+  (asset blob re-verified by this pass
+  from HEAD at 37dd40c6…); the lane's
+  102 paths status-clean after its
+  post-commit restore. PROOF: suite
+  19/19 (palette floors recalibrated
+  and floored below measured: 75.4%
+  painted, 11.0% white concrete, 10.2%
+  red glass, 62.2% dark; audit
+  recomputed: 353 named, exactly 98
+  dressed; null example superseded to
+  Saint James Place, way 1356080984);
+  supersede run ONCE with counted
+  assertions (371 substitutions +
+  History ×10 in 021–030 + WO34
+  registry count 100→101 and
+  EXPECTED_NAMES gain) and
+  grep-verified (94 files carry the new
+  count + null check, 0 stale, exactly
+  10 ART-114 History blocks); full
+  sweep ART-021..114 = 94/94 green,
+  WO34 412/412 (registry 101), boot
+  test OK. Ledger entry
+  bfc0aae5c0efb5f9. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Saint James Place (way
+  1356080984), ART-115, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 61): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

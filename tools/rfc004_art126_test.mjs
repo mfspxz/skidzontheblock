@@ -98,8 +98,8 @@
 // pane field x 1853..2064, y 2702..2917, ZERO outside it (on the
 // master, every flat-core component sits inside the field —
 // none anywhere else in any panel). The audit invariant counts
-// 353 named polygons with exactly 110 dressed; the null example
-// moves to Double Corridor (way 1369715859).
+// 353 named polygons with exactly 111 dressed; the null example
+// moves to Portland Hotel (way 224056913).
 
 import { readFileSync, existsSync } from 'node:fs';
 import { DTES_BUILDINGS } from '../client/js/dtes-geometry.js';
@@ -148,11 +148,11 @@ check('WO-4 storefront card funky-winker-beans still present',
 check('WO-4 storefront card the-44 still present',
   STOREFRONT_CARDS.some((c) => c.key === 'the-44'));
 
-// audit: 353 named polygons, exactly 110 dressed
+// audit: 353 named polygons, exactly 111 dressed
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 110 named polygons dressed', dressedNamed.length === 110);
+check('exactly 111 named polygons dressed', dressedNamed.length === 111);
 
 // The Edge identity
 const te = DTES_BUILDINGS.find((b) => Number(b.id) === 255837632);
@@ -160,8 +160,8 @@ check('geometry carries way 255837632', !!te);
 check('way 255837632 is named The Edge', te && te.name === 'The Edge');
 check('buildingArtKey resolves The Edge to the-edge',
   buildingArtKey({ id: 255837632 }) === 'the-edge');
-check('buildingArtKey stays null for the next unbuilt slice entry (Double Corridor)',
-  buildingArtKey({ id: 1369715859 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Portland Hotel)',
+  buildingArtKey({ id: 224056913 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/the-edge.png';

@@ -81,7 +81,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 110 named polygons dressed', dressedNamed.length === 110);
+check('exactly 111 named polygons dressed', dressedNamed.length === 111);
 
 // Water Street Garage identity
 const wsg = DTES_BUILDINGS.find((b) => Number(b.id) === 136571589);
@@ -89,8 +89,8 @@ check('geometry carries way 136571589', !!wsg);
 check('way 136571589 is named Water Street Garage', wsg && wsg.name === 'Water Street Garage');
 check('buildingArtKey resolves Water Street Garage to water-street-garage',
   buildingArtKey({ id: 136571589 }) === 'water-street-garage');
-check('buildingArtKey stays null for the next unbuilt slice entry (Double Corridor)',
-  buildingArtKey({ id: 1369715859 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Portland Hotel)',
+  buildingArtKey({ id: 224056913 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/water-street-garage.png';

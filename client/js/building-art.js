@@ -4035,6 +4035,110 @@ export const BUILDING_ART = new Map([
   // 329.7 m from the anchor.
   // Receipts/RFC004-ART-126.md.
   [255837632, 'the-edge'],
+  // ART-127: Double Corridor -- way 1369715859
+  // is a STRUCTURE, not a whole building:
+  // a roof polygon (live OSM: building=
+  // roof, layer=2, roof:colour #716c72,
+  // NO levels, address or wikidata tags)
+  // over the covered double corridor of
+  // the Dr. Sun Yat-Sen Classical Chinese
+  // Garden, 578 Carrall Street. The bent
+  // band (~10.3 m E-W x 15.0 m N-S, two
+  // roughly parallel N-S runs) runs from
+  // the Moon Gate (way 1369715858, its
+  // north neighbour) south to the Jade
+  // Water Pavilion, crossing the pond's
+  // north arm. CRHP id 20664 covers the
+  // Garden + Park complex and names "the
+  // double corridor" INDIVIDUALLY in its
+  // character-defining elements (the
+  // ART-121 pattern, not the Moon Gate's
+  // omission): "A double corridor
+  // separates the Scholar's Garden from
+  // the 'strolling' landscape of the
+  // Park, crossing a pond that links the
+  // two spaces"; leak windows, bat drip
+  // tiles and nail-less timber joinery
+  // are likewise character-defining.
+  // Documented: the corridor is laid out
+  // in a zigzag so the whole path is
+  // never seen at once; the garden's 43
+  // leak windows are each of a different
+  // design. NO source states a storey
+  // count; the photographs show one
+  // storey, stated plainly (the ART-121
+  // precedent). FENCED OFF: the Moon
+  // Gate, China Maple Hall, Jade Water
+  // Pavilion, Ting, Hall of One Hundred
+  // Rivers, Scholar's Study and Garden
+  // Gift Shop -- different structures.
+  // Portrait: the WEST (garden/pond-
+  // facing) elevation, north at LEFT --
+  // the dark grey tile roof with
+  // upturned ends stepping up at the
+  // south end, the far run's white
+  // parapet band with tile coping behind
+  // the roof (the "double" reading), the
+  // red-brown meander fret frieze, the
+  // open colonnade of red-brown pillars,
+  // the white dividing wall carrying
+  // leak windows of DIFFERENT patterns
+  // (square interlaced lattice, quatre-
+  // foil, octagonal), one railed bay
+  // (the pond crossing), the low white
+  // plinth on a grey stone base. Grounded
+  // in photographs of the corridor
+  // itself: the SHA-1-verified Commons
+  // "Garden 05" (the corridor's west
+  // face + pond crossing, native PIL
+  // crops) and a visitor blog's face-on
+  // elevation from across the pond + its
+  // leak-window close-up. DISCLOSED HUNT
+  // LIMIT: the Commons API returned HTTP
+  // 429 mid-hunt and stayed stopped (the
+  // ART-123 precedent); the facade rests
+  // on the already-verified on-disk
+  // Commons file and the blog's own
+  // photographs. SIGN AUDIT: NO lettering
+  // is portrayed -- none is documented or
+  // photographed on the corridor (the
+  // pavilion's interior plaques are the
+  // pavilion's fabric, fenced off).
+  // Build: master-a accepted (master-b
+  // rejected: a plum see-through bay and
+  // no double-run reading); background
+  // flattening (327,914 px); interior
+  // plum pockets measured ZERO; one
+  // disclosed targeted correction --
+  // 1,985 px of lavender gable cheek at
+  // the roof step recoloured to the
+  // parapet band's own sampled tone (the
+  // ART-125 precedent); the railed bay's
+  // lattice is dealt as a diamond lattice
+  // where the photographs show a meander
+  // lattice -- a disclosed dealt
+  // variation; uniform-stride column
+  // shed + uniform row growth to exactly
+  // 2x the draw rect (659x1035), every
+  // source line used at most twice; the
+  // built asset passed visual audit (the
+  // ART-119 rule) -- the vertical stretch
+  // is the draw rect's own. Exactly ONE
+  // lit element ships: one leak window
+  // (the quatrefoil) glowing amber --
+  // lantern light through the lattice,
+  // the corridor's documented light path
+  // (the ART-119 lantern rule: the
+  // structure has no conventional
+  // windows). The lit invariant: the
+  // tight box counts exactly 2,180 px on
+  // the asset, ALL inside the window
+  // field x 312..343, y 575..791, zero
+  // strays (the shed's stride subset of
+  // the master's 6,628 px, disclosed).
+  // 334.2 m from the anchor.
+  // Receipts/RFC004-ART-127.md.
+  [1369715859, 'double-corridor'],
 ]);
 
 export function buildingArtKey(building) {

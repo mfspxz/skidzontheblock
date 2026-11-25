@@ -1,7 +1,7 @@
 // Owns HUD updates, prompts, and menus.
 
 import { CONFIG } from './config.js';
-import { Input, INPUT_DIALS, registerHitTarget, unregisterHitTarget } from './input.js';
+import { Input, INPUT_DIALS, registerHitTarget, unregisterHitTarget, touchControlsLikely } from './input.js';
 import { Map } from './map.js';
 import { PALETTE } from './juice.js';
 import { zoneAt, deriveStandingStatus } from './v1-corners.js';
@@ -81,7 +81,12 @@ const UNKNOWN_ZONE = 'THE BLOCK';
 // it cycles the job board). It was labelled 'journal' while
 // the journal rode the same key's other life; one binding,
 // labelled true (Closure Lane F, Unit 5).
-const DEFAULT_PROMPT = 'WASD move · E interact · Space action · Shift sprint · J jobs · Esc pause · M sound';
+// The prompt teaches the controls the player HAS: on a touch
+// device the buttons are labelled in words, so the line names
+// the buttons, not keys that don't exist (phone playtest fix).
+const DEFAULT_PROMPT = touchControlsLikely()
+  ? 'Stick move · USE interact · ACT action · RUN sprint (hold) · JOBS board · PAUSE · MUTE'
+  : 'WASD move · E interact · Space action · Shift sprint · J jobs · Esc pause · M sound';
 // DIALOGUE: menu.title — the game's real name (the audit's
 // §1.1: the shell sold a different game than the one inside).
 const GAME_TITLE = 'SKIDZ ON THE BLOCK';

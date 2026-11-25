@@ -20142,3 +20142,198 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 73 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  72 — ART-126 (The Edge), noted in
+  flight at pass 72 and landed in a
+  single commit 9b1af00 (114 paths).
+  The entry below was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. This pass
+  also cleared the index residue pass
+  72's temporary-index commit left on
+  the two queue paths: the worktree
+  already matched HEAD, so a
+  git restore --staged on exactly
+  FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig removed the
+  orphaned staged deletion and nothing
+  else. ART-127 (Double Corridor, way
+  1369715859) is IN FLIGHT at the time
+  of this pass and is NOT booked.
+  Boundaries stand as the receipt
+  states them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-126 — THE EDGE BESPOKE
+  ART 2026-11-25
+  (receipts/RFC004-ART-126.md, commit
+  9b1af00): the hundred-and-sixth
+  advance of the RFC-004 art slice,
+  dressed 110 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (6,412
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 9b1af00, and the
+  committed receipt blob sha256
+  9fbf97c8… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  255837632 v5 is The Edge, 289
+  Alexander Street, Vancouver V6A 4H6
+  — live/work strata LMS3818, built
+  1999, concrete, 165 homes. ONE
+  building, no building:part ways;
+  The Iron Works (41 m), Burrard Iron
+  Works, Chinatown Manor III and One
+  Ninety Five Alexander fenced off as
+  separate neighbouring ways. NO
+  wikidata or heritage tags on the
+  way — nothing to distrust and
+  nothing to lean on. HERITAGE
+  NEGATIVE stated plainly: NO CRHP
+  entry for 289 Alexander (the
+  register hits are 25 Alexander and
+  475 Alexander — DIFFERENT
+  buildings), not on the Vancouver
+  Heritage Register; architect not
+  found in any inspected source
+  (stated negative). CONFLICTS
+  DISCLOSED, not settled: storeys 12
+  (OSM) vs 11 (MLS) vs 10 (rental
+  listing) — the portrait follows the
+  photographs; units 165 vs 120.
+  PHOTOGRAPHS judged SEQUENTIALLY
+  (ART-105 rule), downloads
+  hash-verified: the MLS R3165969
+  gallery (36 photos) street elevation
+  GROUNDS the SOUTH (Alexander,
+  address) elevation, with native PIL
+  entrance/ground crops; the same
+  gallery's St. Lawrence restaurant
+  photograph is a NEIGHBOUR, fenced
+  off; its rooftop parking-court photo
+  grounds roof character only; Commons
+  geosearch 300 m returned 50 files,
+  NONE depicting The Edge. DISCLOSED:
+  Overpass failed (406/timeout), so
+  the one-building finding rests on
+  the live way fetch + shipped
+  geometry. ELEVATION DRAWN: the SOUTH
+  (Alexander Street, address)
+  elevation, west at LEFT — brick west
+  wing with recessed balcony loggias +
+  narrow window strip, central pale
+  glazed bay with ribbed spandrel
+  bands, brick east wing of punched
+  white-framed windows, set-back
+  penthouse, entrance recessed under
+  the glazed bay between concrete
+  planters, ground-floor louvre panel
+  in the east wing. SIGN AUDIT: NO
+  lettering portrayed — no permanent
+  facade lettering glyph-verifiable in
+  any inspectable photograph; entrance
+  transom numerals recorded not
+  transcribed (the ART-118 rule);
+  storefront posters are dressing.
+  MASTERS (sequential audit): six
+  generated panels (1920×1280) ALL
+  ACCEPTED — lt penthouse + loggias,
+  ct penthouse + curtain bands, rt
+  punched windows + penthouse fragment
+  dealt as a louvred block (disclosed),
+  lb loggias + ground storefronts, cb
+  curtain bands + exactly ONE lit pane
+  + entrance, rb punched windows +
+  louvre ground floor; dealt variation
+  disclosed: lt's two wide loggia
+  columns vs lb's three narrower ones
+  across the west seam. BUILD (native
+  pixels only, zero resampling):
+  integer-translation join into a
+  4398×2444 master (3 cols × 2 rows,
+  per-column stacking; disclosed base
+  shortfalls of 132 background rows
+  under the west column and 33 under
+  the centre, the ART-125 remedy;
+  disclosed roofline step); background
+  flattening 1,161,864 px (flat-core
+  asserted unchanged); INTERIOR PLUM
+  POCKETS measured 52,282 px in 3,220
+  components, classified dealt window
+  glass + loggia depth + see-through
+  texture — the ART-120 leak class
+  measured ZERO, correction 0 px, no
+  targeted correction needed;
+  uniform-stride line plans to exactly
+  2× the draw rect (3868×4519), columns
+  shed 0/1, rows grown 1/2, every
+  source line at most twice. The built
+  asset passed visual audit (the
+  ART-119 rule). LIT INVARIANT
+  FIELD-SCOPED (the ART-111/116
+  precedent): the pane is a gradient
+  amber fill (median (219,144,77)) with
+  bright speckles; the calibrated
+  flat-core box (r 200..240, g 125..170,
+  b 55..100, r-b>=115, r-g>=55; brick at
+  g<=110 excluded) counts exactly
+  23,101 px on the asset, ALL inside
+  the pane field x 1853..2064,
+  y 2702..2917, zero outside; on the
+  master every flat-core component sits
+  inside the field and none exists in
+  any other panel. Asset 3868×4519,
+  sha256 ec35f94c… (6,251,448 bytes),
+  installed by the chunked-append
+  writer with readback verify; build
+  DETERMINISTIC (two runs
+  byte-identical); the committed asset
+  blob re-verified by this pass from
+  9b1af00 at ec35f94c…, matching the
+  signed file. SIGNATURES VERIFIED FOR
+  REAL by the lane and re-verified by
+  this pass: op=verify OK on all four
+  deliverables (receipt, asset, suite,
+  registry), manifest entries exactly
+  1 each, every .sig 152 bytes, all
+  committed inside 9b1af00; the lane's
+  114 paths status-clean after its
+  post-commit restore, sibling dirt
+  untouched. PROOF: suite 26/26
+  (measured palette: 89.2% painted,
+  10.2% curtain grey, 61.9% dark, 13.4%
+  brick; flat-core lit exactly 23101,
+  zero outside the field); supersede
+  run ONCE with counted assertions (105
+  dressed-check + 105 label + 105
+  null-id + 104 null-name substitutions
+  + History ×10 in 021–030 + WO34
+  registry 112→113) and grep-verified
+  (0 suites still assert 109 or the old
+  null id, 106 files assert 110,
+  exactly 10 ART-126 History blocks);
+  full sweep ART-021..126 = 106/106
+  green, WO34 459/459 (registry 113),
+  boot test OK. Ledger entry
+  312086d13703425e. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Double Corridor (way
+  1369715859), ART-127, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 73): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

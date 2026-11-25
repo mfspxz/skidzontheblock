@@ -98,31 +98,12 @@ button { font: inherit; }
 /* --- HUD: a newsprint clipping taped over the glass ----------------------- */
 
 #hud { position: absolute; inset: 0; z-index: 2; pointer-events: none; padding: 10px; }
-#hud-bar {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  width: min(960px, 100%);
-  margin: 0 auto;
-  padding: 8px 12px;
-  color: var(--ink);
-  background:
-    var(--halftone) 0 0 / 7px 7px,
-    linear-gradient(180deg, var(--paper) 0%, var(--paper-dim) 130%);
-  border: 2px solid var(--ink);
-  border-top: 6px solid var(--pink);
-  box-shadow:
-    4px 4px 0 var(--ink),
-    7px 7px 0 rgba(255, 46, 154, 0.55),
-    10px 10px 0 rgba(70, 255, 125, 0.35);
-  font-variant-numeric: tabular-nums;
-  font-family: ui-monospace, monospace;
-  font-size: clamp(10px, 2vw, 16px);
-  letter-spacing: 0.02em;
-}
-#hud-resources { display: flex; flex-wrap: wrap; gap: 5px 12px; }
-#hud-day { color: #8a103f; text-transform: uppercase; }
-#hud-rep { color: #0d6e33; }
+/* The old #hud-bar (a paper strip across the top of the screen)
+   was removed in the phone-readability pass: no script ever
+   populated its slots, so it rendered as an empty bar eating
+   the top of the phone screen. The canvas HUD (ui.js) is the
+   one HUD; its text now scales to the display (display-fit
+   boost) instead of a second, dead DOM bar. */
 
 /* --- prompt: a spray-tag sticker ------------------------------------------ */
 
@@ -208,26 +189,16 @@ button { font: inherit; }
   background: rgba(255, 46, 154, 0.8);
   box-shadow: 0 0 14px rgba(255, 46, 154, 0.55);
 }
-/* The full action set, labelled in words (phone playtest fix,
-   2026-11-24): every keyboard action has a button here, and the
-   button SAYS what it does — a player learns the controls by
-   looking at them. Three rows: board/sound/pause, the spray
-   set, then the movement row (USE · RUN · ACT). The container
-   itself is pointer-events:none — only the buttons take taps,
-   so the gaps between buttons stop swallowing canvas taps
-   (the dialogue rows render underneath this corner). */
 #touch-buttons {
   position: absolute;
-  right: max(14px, env(safe-area-inset-right));
-  bottom: max(24px, env(safe-area-inset-bottom));
-  display: grid;
-  grid-template-columns: repeat(3, 62px);
-  gap: 10px;
-  justify-items: center;
-  align-items: end;
-  pointer-events: none;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(28px, env(safe-area-inset-bottom));
+  width: 180px;
+  height: 170px;
+  pointer-events: auto;
 }
 #touch-buttons button {
+  position: absolute;
   width: 58px;
   height: 58px;
   border: 2px solid var(--green);
@@ -235,14 +206,11 @@ button { font: inherit; }
   background: rgba(18, 16, 28, 0.85);
   color: var(--text);
   box-shadow: 3px 3px 0 var(--pink);
-  font-family: ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-  pointer-events: auto;
 }
-#touch-buttons .primary { width: 68px; height: 68px; font-size: 14px; color: var(--pink-hot); border-color: var(--pink); box-shadow: 3px 3px 0 var(--green); }
-#action-sprint { border-color: var(--pink); color: var(--pink-hot); }
+#touch-buttons .primary { right: 0; bottom: 0; width: 76px; height: 76px; color: var(--pink-hot); border-color: var(--pink); box-shadow: 3px 3px 0 var(--green); }
+#action-interact { right: 78px; bottom: 10px; }
+#action-journal { right: 0; top: 0; }
+#action-mute { right: 65px; top: 0; }
 .hidden { display: none !important; }
 
 @media (pointer: coarse), (max-width: 800px) {

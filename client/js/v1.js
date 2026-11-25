@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { Input, touchControlsLikely } from './input.js';
+import { Input } from './input.js';
 import { Map } from './map.js';
 import { Player } from './player.js';
 import { UI } from './ui.js';
@@ -76,8 +76,8 @@ function init(game) {
     hazardCooldown: 0,
     hitCooldown: 0,
     notice: null,
-    noticeQueue: [],
     dialogue: null,
+    music: 'explore',
   };
   game.cash = state.cash;
   game.paused = false;
@@ -137,9 +137,7 @@ function init(game) {
   ];
   puddles = [pointOffset(spawn, 60, 20), pointOffset(hastings, -120, 10)];
   loadArt();
-  UI.showPrompt(touchControlsLikely()
-    ? 'Stick move · USE interact · ACT action · RUN sprint (hold) · MUTE sound'
-    : 'WASD move · E interact · Space action · Shift sprint · M sound');
+  UI.showPrompt('WASD move · E interact · Space action · Shift sprint · M sound');
 }
 
 function loadArt() {
@@ -226,7 +224,7 @@ function update(dt, game) {
       if (Input.isPressed('choice1')) Secret.choose('keeper');
       if (Input.isPressed('choice2')) Secret.choose('light');
     }
-    expireNotice();
+    if (state.notice && state.time >= state.notice.until) state.notice = null;
     if (state.dialogue && state.time >= state.dialogue.until) state.dialogue = null;
     game.cash = state.cash;
     return;
@@ -240,7 +238,7 @@ function update(dt, game) {
   if (sroInteriorHeld) {
     SROS.update(dt, game);
     if (Input.isPressed('interact')) interact(game);
-    expireNotice();
+    if (state.notice && state.time >= state.notice.until) state.notice = null;
     if (state.dialogue && state.time >= state.dialogue.until) state.dialogue = null;
     game.cash = state.cash;
     UI.showPrompt(currentPrompt());
@@ -276,7 +274,8 @@ function update(dt, game) {
     updatePuddles();
   }
   updateIpo();
-  expireNotice();
+  updateMusic();
+  if (state.notice && state.time >= state.notice.until) state.notice = null;
   if (state.dialogue && state.time >= state.dialogue.until) state.dialogue = null;
   // The same check, at the step's end: a body killed
   // MID-step (traffic, puddles, the rival) is processed in
@@ -569,13 +568,10 @@ async function runTravelDesk() {
 
 function currentPrompt() {
   const target = nearestTarget();
-  const touch = touchControlsLikely();
-  if (!target) return touch
-    ? 'Stick move · USE interact · ACT action · RUN sprint (hold) · JOBS board · PAUSE'
-    : 'WASD move · E interact · Space action · Shift sprint · J journal · Esc pause';
+  if (!target) return 'WASD move · E interact · Space action · Shift sprint · J journal · Esc pause';
   if (target.type === 'npc') {
-    const extra = target.ref.id === 'mira' ? (touch ? ' · ACT buy soup/sell phone' : ' · Space buy soup/sell phone') : '';
-    return `${touch ? 'USE' : 'E'} talk to ${target.ref.name}${extra}`;
+    const extra = target.ref.id === 'mira' ? ' · Space buy soup/sell phone' : '';
+    return `E talk to ${target.ref.name}${extra}`;
   }
   if (target.type === 'population') return Entities.populationPrompt(target.ref);
   if (target.type === 'merch') return Merch.prompt(target.ref);
@@ -873,6 +869,7 @@ function action(_game) {
     state.suspicion = Math.min(100, state.suspicion + 35);
     rival.x += Player.x < rival.x ? 45 : -45;
     notify('The argument becomes a limited civic engagement. Suspicion rising.');
+    AudioSFX.playMusic('chase');
     AudioSFX.play('warning');
     return;
   }
@@ -1146,6 +1143,14 @@ function updateIpo() {
   }
 }
 
+function updateMusic() {
+  const next = state.suspicion > 45 ? 'chase' : (Math.floor(state.time / 60) % 2 === 1 ? 'night' : 'explore');
+  if (next !== state.music) {
+    state.music = next;
+    AudioSFX.playMusic(next);
+  }
+}
+
 function damage(amount, text, cause) {
   // S6a / Lane C Unit 3: the funnel routes through the
   // host's lethal-damage door when the loop provides one —
@@ -1226,39 +1231,8 @@ function gameJournal(text) {
   window.__eastVanGame.journal.legit.push(text);
 }
 
-// Notice discipline (PHONE PLAYTEST FIX, 2026-11-24): the
-// notice slot used to be winner-take-all — every notify()
-// overwrote the text on screen, so in a busy moment (68 call
-// sites) popups clobbered each other mid-sentence and most
-// were never read at all (the cybertruck banner's 323-in-180 s
-// flood was this same contention, damped at its source). Now
-// a notice shows for its full duration and the rest wait in
-// a FIFO queue: one at a time, arrival order, no overlaps.
-// A consecutive repeat of the text already showing or last
-// queued adds nothing and is dropped; the queue is capped
-// and sheds its OLDEST pending entry, never the one showing.
-const NOTICE_QUEUE_MAX = 4;
-
 function notify(text, seconds = 3.5) {
-  const entry = { text: String(text), seconds };
-  if (!state.notice) {
-    state.notice = { text: entry.text, until: state.time + entry.seconds };
-    return;
-  }
-  const lastQueued = state.noticeQueue[state.noticeQueue.length - 1];
-  if (state.notice.text === entry.text || (lastQueued && lastQueued.text === entry.text)) return;
-  if (state.noticeQueue.length >= NOTICE_QUEUE_MAX) state.noticeQueue.shift();
-  state.noticeQueue.push(entry);
-}
-
-// Retire the showing notice when its time is up and promote
-// the next queued one, if any — the only place state.notice
-// is cleared, so the queue can never be stranded behind a
-// stale slot.
-function expireNotice() {
-  if (!state.notice || state.time < state.notice.until) return;
-  const next = state.noticeQueue.shift();
-  state.notice = next ? { text: next.text, until: state.time + next.seconds } : null;
+  state.notice = { text, until: state.time + seconds };
 }
 
 function showDialogue(speaker, text, voicePath, pitch) {

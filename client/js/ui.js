@@ -1,7 +1,7 @@
 // Owns HUD updates, prompts, and menus.
 
 import { CONFIG } from './config.js';
-import { Input, INPUT_DIALS, registerHitTarget, unregisterHitTarget, touchControlsLikely } from './input.js';
+import { Input, INPUT_DIALS, registerHitTarget, unregisterHitTarget } from './input.js';
 import { Map } from './map.js';
 import { PALETTE } from './juice.js';
 import { zoneAt, deriveStandingStatus } from './v1-corners.js';
@@ -26,8 +26,12 @@ const DEFAULT_WIDTH = 960;
 const DEFAULT_HEIGHT = 540;
 const HUD_HEIGHT = 66;
 const HUD_PADDING = 10;
-const MINIMAP_WIDTH = 176;
-const MINIMAP_HEIGHT = 116;
+// Phone playtest pass: the minimap grew (176x116 read as a
+// postage stamp on a phone — Zack: "the minimal should be
+// larger and more clear"). The panel, its zone label and its
+// markers all scale from these two numbers.
+const MINIMAP_WIDTH = 264;
+const MINIMAP_HEIGHT = 172;
 const MINIMAP_MARGIN = 12;
 const PANEL_WIDTH = 570;
 const PANEL_HEIGHT = 330;
@@ -81,12 +85,7 @@ const UNKNOWN_ZONE = 'THE BLOCK';
 // it cycles the job board). It was labelled 'journal' while
 // the journal rode the same key's other life; one binding,
 // labelled true (Closure Lane F, Unit 5).
-// The prompt teaches the controls the player HAS: on a touch
-// device the buttons are labelled in words, so the line names
-// the buttons, not keys that don't exist (phone playtest fix).
-const DEFAULT_PROMPT = touchControlsLikely()
-  ? 'Stick move · USE interact · ACT action · RUN sprint (hold) · JOBS board · PAUSE · MUTE'
-  : 'WASD move · E interact · Space action · Shift sprint · J jobs · Esc pause · M sound';
+const DEFAULT_PROMPT = 'WASD move · E interact · Space action · Shift sprint · J jobs · Esc pause · M sound';
 // DIALOGUE: menu.title — the game's real name (the audit's
 // §1.1: the shell sold a different game than the one inside).
 const GAME_TITLE = 'SKIDZ ON THE BLOCK';
@@ -375,7 +374,43 @@ export function getTextScale() {
   return a11y.textScale;
 }
 
-export function scaledFontPx(px, scale = a11y.textScale) {
+// --- display-fit text boost (phone playtest pass) ----------------
+// The canvas backing store is a fixed 960x540, but CSS shrinks
+// it to the phone's width (a 390px-wide portrait phone shows
+// every canvas pixel at ~0.41x), so the shipped 13px HUD text
+// landed at ~5 CSS px — "barely readable", "needs writing more
+// hi def" (Zack, live on his phone). The text dial alone can't
+// know the glass shrank. So: when the canvas ELEMENT is being
+// displayed smaller than its backing store, the effective text
+// scale grows by the shrink ratio (capped), on top of the
+// player's own dial. On desktop (displayed at or above backing
+// size) the boost is exactly 1 and nothing changes. Measured
+// off the canvas element's own rect at draw time; any stub or
+// missing rect reads as 1, so test rigs see shipped behaviour.
+export const DISPLAY_TEXT_DIALS = {
+  boostMax: 2, // dial: cap on the display-fit multiplier
+};
+let displayBoost = 1;
+
+export function getDisplayBoost() {
+  return displayBoost;
+}
+
+export function refreshDisplayBoost() {
+  displayBoost = 1;
+  try {
+    const el = canvas || (typeof document !== 'undefined' && document.getElementById
+      ? document.getElementById('game') : null);
+    if (!el || typeof el.getBoundingClientRect !== 'function' || !el.width) return displayBoost;
+    const rect = el.getBoundingClientRect();
+    if (rect && rect.width > 0 && rect.width < el.width) {
+      displayBoost = Math.min(DISPLAY_TEXT_DIALS.boostMax, el.width / rect.width);
+    }
+  } catch { displayBoost = 1; }
+  return displayBoost;
+}
+
+export function scaledFontPx(px, scale = a11y.textScale * displayBoost) {
   return Math.max(1, Math.round(px * scale));
 }
 
@@ -457,6 +492,118 @@ export function drawFactionMarker(ctx, id, x, y, size = 10) {
   }
   ctx.closePath();
   ctx.fill();
+  ctx.restore();
+  return true;
+}
+
+// Stat coding (phone playtest pass): the same never-one-channel
+// discipline as FACTION_CODING, applied to the body/load bars.
+// Zack, live on his phone: "Yellow fonts no symbols for all
+// your stats no change in shape or delineation is fuckin
+// lame." Every stat now carries its own glyph (text), its own
+// shape (canvas marker) and its own tint, all three distinct
+// across the set — the label reads in the stat's tint, the
+// marker draws in it, and a tick of it edges the bar track.
+// The bar FILL keeps the status ramp (good/warn/bad): the tint
+// says WHICH stat, the fill says HOW it is doing.
+export const STAT_CODING = {
+  health: { label: HEALTH_LABEL, glyph: '+', shape: 'cross', color: '#ff5f7a' },
+  sanity: { label: SANITY_LABEL, glyph: '◐', shape: 'half-disc', color: '#b388ff' },
+  sleep: { label: SLEEP_LABEL, glyph: '☾', shape: 'crescent', color: '#7aa2ff' },
+  battery: { label: BATTERY_LABEL, glyph: '▮', shape: 'battery', color: '#ffd23f' },
+  hunger: { label: HUNGER_LABEL, glyph: '◎', shape: 'ring', color: '#ffa94d' },
+  wet: { label: WET_LABEL, glyph: '≋', shape: 'drop', color: '#4dd0e1' },
+  cold: { label: COLD_LABEL, glyph: '❄', shape: 'flake', color: '#a5e8ff' },
+};
+
+export function statCoding(id) {
+  return STAT_CODING[id] || null;
+}
+
+// Text form of a stat: glyph + label, always both.
+export function statTag(id) {
+  const coding = STAT_CODING[id];
+  return coding ? `${coding.glyph} ${coding.label}` : String(id);
+}
+
+// Canvas form of a stat: its shape, filled in its tint.
+// Fill-only paths (the HUD's ctx contract has no stroke).
+// Returns false (and draws nothing) for an unknown stat.
+export function drawStatMarker(ctx, id, x, y, size = 10) {
+  const coding = STAT_CODING[id];
+  if (!coding || !ctx) return false;
+  const h = size / 2;
+  ctx.save();
+  ctx.fillStyle = coding.color;
+  ctx.beginPath();
+  switch (coding.shape) {
+    case 'cross': {
+      const t = size / 6;
+      ctx.rect(x - t, y - h, t * 2, size);
+      ctx.rect(x - h, y - t, size, t * 2);
+      break;
+    }
+    case 'half-disc':
+      ctx.moveTo(x, y - h);
+      ctx.arc(x, y, h, -Math.PI / 2, Math.PI / 2);
+      ctx.closePath();
+      break;
+    case 'crescent':
+      ctx.arc(x, y, h, 0, Math.PI * 2);
+      break;
+    case 'battery': {
+      ctx.rect(x - h, y - h * 0.62, size * 0.82, size * 1.24);
+      ctx.rect(x + h * 0.82, y - h * 0.3, h * 0.36, h * 0.6);
+      break;
+    }
+    case 'ring':
+      ctx.arc(x, y, h, 0, Math.PI * 2);
+      break;
+    case 'drop':
+      ctx.moveTo(x, y - h);
+      ctx.lineTo(x + h * 0.78, y + h * 0.25);
+      ctx.lineTo(x + h * 0.42, y + h);
+      ctx.lineTo(x - h * 0.42, y + h);
+      ctx.lineTo(x - h * 0.78, y + h * 0.25);
+      ctx.closePath();
+      break;
+    case 'flake': {
+      // A filled six-spoke asterisk: 12 alternating points.
+      for (let i = 0; i < 12; i += 1) {
+        const r = i % 2 === 0 ? h : h * 0.3;
+        const a = (Math.PI / 6) * i;
+        const px = x + r * Math.cos(a);
+        const py = y + r * Math.sin(a);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      break;
+    }
+    default:
+      ctx.restore();
+      return false;
+  }
+  ctx.fill();
+  if (coding.shape === 'crescent') {
+    // Punch the bite out of the disc with the HUD's own shade.
+    ctx.fillStyle = COLORS.shade;
+    ctx.beginPath();
+    ctx.arc(x + h * 0.45, y - h * 0.3, h * 0.78, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (coding.shape === 'ring') {
+    ctx.fillStyle = COLORS.shade;
+    ctx.beginPath();
+    ctx.arc(x, y, h * 0.52, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (coding.shape === 'battery') {
+    // The cell's charge window, punched then part-filled.
+    ctx.fillStyle = COLORS.shade;
+    ctx.fillRect(x - h * 0.72, y - h * 0.36, size * 0.56, h * 0.72);
+    ctx.fillStyle = coding.color;
+    ctx.fillRect(x - h * 0.72, y - h * 0.36, size * 0.34, h * 0.72);
+  }
   ctx.restore();
   return true;
 }
@@ -781,7 +928,7 @@ function drawHUD(ctx, state, width) {
     ...(Number.isFinite(purseCents)
       ? [{ id: 'purse', text: `${PURSE_LABEL} ${Math.floor(purseCents)}¢`, color: COLORS.good }]
       : []),
-    { id: 'product', text: `${PRODUCT_LABEL} ${Math.floor(hud.product)}/${CONFIG.ECONOMY.productCap}`, color: COLORS.product },
+    { id: 'product', text: `▣ ${PRODUCT_LABEL} ${Math.floor(hud.product)}/${CONFIG.ECONOMY.productCap}`, color: COLORS.product },
     { id: 'clock', text: `${DAY_LABEL} ${hud.day}  ${hud.clock}`, color: COLORS.text },
     { id: 'globalRep', text: `${GLOBAL_REP_LABEL} ${Math.floor(hud.globalRep)}`, color: COLORS.good },
   ];
@@ -827,7 +974,12 @@ function drawHUD(ctx, state, width) {
     draw(x, y) {
       ctx.font = font(10);
       const v = clamp(finite(cell.value, 0), 0, 100);
-      drawText(ctx, cell.label, x, y + px10, COLORS.muted);
+      // The stat's own marker + tinted label (STAT_CODING):
+      // WHICH stat this is never rides on the fill colour or
+      // on one shared font colour (phone playtest pass).
+      const coding = statCoding(cell.id);
+      if (coding) drawStatMarker(ctx, cell.id, x + px10 / 2, y + px10 / 2, px10 + 2);
+      drawText(ctx, cell.label, x + px10 + 6, y + px10, coding ? coding.color : COLORS.muted);
       drawText(ctx, Math.ceil(v), x + colW - 2, y + px10, COLORS.text, 'right');
       ctx.fillStyle = COLORS.track;
       ctx.fillRect(x, y + px10 + 5, colW, barH);
@@ -839,6 +991,12 @@ function drawHUD(ctx, state, width) {
         ? (v >= 70 ? COLORS.bad : v >= 40 ? COLORS.warn : COLORS.good)
         : (v <= 25 ? COLORS.bad : v <= 50 ? COLORS.warn : COLORS.good);
       ctx.fillRect(x, y + px10 + 5, colW * v / 100, barH);
+      // The stat's tick down the track's left edge: per-stat
+      // shape delineation between the columns at a glance.
+      if (coding) {
+        ctx.fillStyle = coding.color;
+        ctx.fillRect(x, y + px10 + 5, 3, barH);
+      }
     },
   });
 
@@ -993,10 +1151,10 @@ function drawMinimap(ctx, state, width, hudHeight = lastHudHeight) {
   const x = width - MINIMAP_WIDTH - MINIMAP_MARGIN;
   const y = hudHeight + MINIMAP_MARGIN;
   recordBox('minimap', x, y, MINIMAP_WIDTH, MINIMAP_HEIGHT);
-  const innerX = x + 7;
-  const innerY = y + 18;
-  const innerWidth = MINIMAP_WIDTH - 14;
-  const innerHeight = MINIMAP_HEIGHT - 38;
+  const innerX = x + 9;
+  const innerY = y + 24;
+  const innerWidth = MINIMAP_WIDTH - 18;
+  const innerHeight = MINIMAP_HEIGHT - 48;
   const scale = Math.min(innerWidth / mapWidth, innerHeight / mapHeight);
   const offsetX = innerX + (innerWidth - mapWidth * scale) / 2;
   const offsetY = innerY + (innerHeight - mapHeight * scale) / 2;
@@ -1007,34 +1165,47 @@ function drawMinimap(ctx, state, width, hudHeight = lastHudHeight) {
   ctx.strokeRect(x + 0.5, y + 0.5, MINIMAP_WIDTH - 1, MINIMAP_HEIGHT - 1);
   ctx.fillStyle = COLORS.block;
   ctx.fillRect(offsetX, offsetY, mapWidth * scale, mapHeight * scale);
+  ctx.font = font(10, true);
+  drawText(ctx, 'MAP', x + 9, y + 16, COLORS.muted);
 
+  // Streets draw at a 2px floor (was 1px): at phone size a
+  // 1px line is a rumour (phone playtest pass).
   ctx.fillStyle = COLORS.road;
   for (const street of cityMap.streets || []) {
     ctx.fillRect(
       offsetX + street.x * scale,
       offsetY + street.y * scale,
-      Math.max(1, street.width * scale),
-      Math.max(1, street.height * scale),
+      Math.max(2, street.width * scale),
+      Math.max(2, street.height * scale),
     );
   }
   for (const street of cityMap.crossStreets || []) {
     ctx.fillRect(
       offsetX + street.x * scale,
       offsetY + street.y * scale,
-      Math.max(1, street.width * scale),
-      Math.max(1, street.height * scale),
+      Math.max(2, street.width * scale),
+      Math.max(2, street.height * scale),
     );
   }
 
   const stall = economy?.stall;
   if (stall && Number.isFinite(stall.x) && Number.isFinite(stall.y)) {
+    // Paper-backed so the marker reads on any ground.
+    ctx.fillStyle = COLORS.text;
+    ctx.fillRect(offsetX + stall.x * scale - 4.5, offsetY + stall.y * scale - 4.5, 9, 9);
     ctx.fillStyle = COLORS.stall;
-    ctx.fillRect(offsetX + stall.x * scale - 2, offsetY + stall.y * scale - 2, 4, 4);
+    ctx.fillRect(offsetX + stall.x * scale - 3, offsetY + stall.y * scale - 3, 6, 6);
   }
   if (Number.isFinite(player.x) && Number.isFinite(player.y)) {
+    // The player dot grew and wears a paper ring: at the old
+    // 3px it vanished into the street grid on a phone.
+    ctx.fillStyle = COLORS.text;
+    ctx.beginPath();
+    ctx.arc(offsetX + player.x * scale, offsetY + player.y * scale, 6, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = COLORS.player;
     ctx.beginPath();
-    ctx.arc(offsetX + player.x * scale, offsetY + player.y * scale, 3, 0, Math.PI * 2);
+    ctx.arc(offsetX + player.x * scale, offsetY + player.y * scale, 4.5, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -1042,8 +1213,8 @@ function drawMinimap(ctx, state, width, hudHeight = lastHudHeight) {
   if (typeof cityMap.getZone === 'function' && Number.isFinite(player.x) && Number.isFinite(player.y)) {
     zone = cityMap.getZone(player.x, player.y);
   }
-  ctx.font = font(10);
-  drawText(ctx, zone, x + MINIMAP_WIDTH / 2, y + MINIMAP_HEIGHT - 9, COLORS.text, 'center');
+  ctx.font = font(12, true);
+  drawText(ctx, zone, x + MINIMAP_WIDTH / 2, y + MINIMAP_HEIGHT - 11, COLORS.text, 'center');
 }
 
 // Greedy word wrap against the real measurer when the ctx has
@@ -1782,6 +1953,7 @@ function update(dt, state = latestState) {
 /** Draw all screen-space UI. setHUD also draws for compatibility with the current main loop. */
 function draw(ctx, state = latestState) {
   if (!ctx) return;
+  refreshDisplayBoost();
   latestState = state || latestState;
   const width = finite(ctx.canvas?.width, finite(canvas?.width, DEFAULT_WIDTH));
   const height = finite(ctx.canvas?.height, finite(canvas?.height, DEFAULT_HEIGHT));
@@ -1858,6 +2030,12 @@ export const UI = {
   factionTag,
   factionCoding,
   drawFactionMarker,
+  // Phone playtest pass: per-stat coding + the display-fit boost.
+  statTag,
+  statCoding,
+  drawStatMarker,
+  getDisplayBoost,
+  getDisplayDials: () => ({ ...DISPLAY_TEXT_DIALS }),
   getA11yDials: () => ({ ...a11y }),
   getLayoutBoxes,
   // WO-17: HUD + zone plate height from the last draw pass —

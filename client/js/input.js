@@ -146,46 +146,6 @@ export function activateHitTarget(x, y) {
   return target;
 }
 
-// --- client -> canvas coordinate conversion -----------------------
-// Hit targets live in the canvas's INTERNAL pixel space (the
-// 960x540 the renderer draws in), but pointer events report
-// CLIENT (CSS) pixels, and style.css scales the canvas element
-// to the viewport — on a phone the element displays at ~390 CSS
-// px wide, so a raw client offset is off by the display scale
-// (~2.46x) and a tap almost never lands on the row it touched.
-// (On a desktop whose window happens to size the element to
-// exactly 960 CSS px the two spaces coincide, which is why the
-// bug only bites on real phones.) Every client->canvas
-// conversion goes through here so the spaces can never drift
-// apart again. Pure given a canvas-shaped object; null when the
-// element has no layout box yet.
-export function canvasPointFromClient(canvas, clientX, clientY) {
-  if (!canvas || typeof canvas.getBoundingClientRect !== 'function') return null;
-  const rect = canvas.getBoundingClientRect();
-  if (!rect || !(rect.width > 0) || !(rect.height > 0)) return null;
-  const w = canvas.width || rect.width;
-  const h = canvas.height || rect.height;
-  return {
-    x: (clientX - rect.left) * (w / rect.width),
-    y: (clientY - rect.top) * (h / rect.height),
-  };
-}
-
-// True when the touch control cluster is the player's control
-// surface (coarse pointer / touch present) — the prompt lines
-// read this to teach the controls the player actually has
-// instead of keyboard keys they don't.
-export function touchControlsLikely() {
-  try {
-    if (typeof window === 'undefined') return false;
-    if (typeof window.matchMedia === 'function'
-      && window.matchMedia('(pointer: coarse)').matches) return true;
-    return 'ontouchstart' in window;
-  } catch {
-    return false;
-  }
-}
-
 const movementKeys = new Set();
 const actionSources = new Map(ACTION_NAMES.map(name => [name, new Set()]));
 const pendingPresses = new Map(ACTION_NAMES.map(name => [name, 0]));
@@ -377,42 +337,14 @@ document.addEventListener('visibilitychange', () => {
 // Canvas taps route to the hit-target registry (WO-X04
 // follow-through): ui.js registers its drawn prompts, a tap on
 // one fires its action through the shared press pipeline.
-// Coordinates convert through canvasPointFromClient — the
-// canvas is CSS-scaled, so client px are NOT canvas px.
 const gameCanvas = document.getElementById('game');
 if (gameCanvas && typeof gameCanvas.addEventListener === 'function') {
   gameCanvas.addEventListener('pointerdown', (event) => {
-    const pt = canvasPointFromClient(gameCanvas, event.clientX, event.clientY);
-    if (pt) activateHitTarget(pt.x, pt.y);
+    const rect = typeof gameCanvas.getBoundingClientRect === 'function'
+      ? gameCanvas.getBoundingClientRect()
+      : { left: 0, top: 0 };
+    activateHitTarget(event.clientX - rect.left, event.clientY - rect.top);
   });
-}
-
-// Overlay routing (phone playtest fix, 2026-11-24): the touch
-// control cluster overlays the canvas (#touch-controls sits
-// above #game), and its joystick zone (left half, bottom 75%)
-// and button container intercept pointerdown before it can
-// reach the canvas — the dialogue box renders bottom-centre
-// UNDER that zone, so a tap on a numbered option row started
-// the joystick instead of picking the number. A capture-phase
-// pass hit-tests every tap that lands on an overlay element:
-// if the tap is on a registered canvas target, the target wins
-// (activate + stop the overlay's own handler); if it isn't,
-// the event falls through untouched and the joystick/buttons
-// behave exactly as before. Real DOM controls (action buttons,
-// the shell's panels and menus) are never routed around — they
-// handle their own taps.
-if (gameCanvas && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
-  window.addEventListener('pointerdown', (event) => {
-    if (!event || event.target === gameCanvas) return;
-    const target = event.target;
-    if (target && typeof target.closest === 'function'
-      && target.closest('[data-action], #account-panel, #start-screen, #menu')) return;
-    const pt = canvasPointFromClient(gameCanvas, event.clientX, event.clientY);
-    if (!pt || !hitTestTargets(pt.x, pt.y)) return;
-    if (typeof event.preventDefault === 'function') event.preventDefault();
-    if (typeof event.stopPropagation === 'function') event.stopPropagation();
-    activateHitTarget(pt.x, pt.y);
-  }, true);
 }
 
 if (joystickZone && joystick && joystickKnob) {
@@ -465,7 +397,6 @@ const Input = {
   getMoveVector, isPressed, isDown, getHoldTime,
   registerHitTarget, unregisterHitTarget, clearHitTargets, getHitTargets,
   hitTestTargets, activateHitTarget,
-  canvasPointFromClient, touchControlsLikely,
 };
 
 export { Input };

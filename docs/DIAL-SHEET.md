@@ -837,6 +837,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "DEALING_DIALS": {"catalogProducts":{"black_market":null,"green_label":"side","weed":"weed"},"cleanWeightFactors":[0.98,1,1.02],"dealtPair":["down","rock"],"digWorkMin":20,"fentanylWeightFactors":[1],"gramsPerBag":{"down":100,"rock":100,"side":100,"weed":100},"hotShotLawDelta":-5,"parmesanWeightFactors":[0.8,0.85,0.9],"purityBags":{"down":["clean","clean","clean","clean","parmesan","fentanyl-cut"],"rock":["clean","clean","clean","clean","parmesan","fentanyl-cut"],"side":["clean","clean","clean","clean","clean","parmesan"],"weed":["clean","clean","clean","clean","clean","parmesan"]},"vendorPrices":{"syringes":4},"weightToleranceGrams":5},
   "DEPOT_DIALS": {"containerRateCents":10,"rejectReviewFrac":0.2,"splitCustomerBp":6900,"splitDriverBp":2100},
   "DIALOGUE_UI_DIALS": {"attributionPx":9,"bottomPx":24,"dripLenMaxPx":14,"dripMax":7,"maxTextLines":3,"maxWidthPx":640,"namePx":13,"optionPx":12,"padPx":12,"rowGapPx":6,"tagPx":9,"textPx":13},
+  "DISPLAY_TEXT_DIALS": {"boostMax":2},
   "DIAL_DIALS": {"baseRates":{"bylaw":{"fineChance":"clamp((0.03 + 0.10*offenceLevel + 0.02*min(priorFines,5)) * bylawEnforcement + fineAdd, 0.97)","moveAlongChance":"clamp((0.02 + 0.08*offenceLevel + 0.01*min(priorFines,5)) * bylawEnforcement + moveAlongAdd, 0.97)"},"note":"The dial-neutral institutional response, computed from behaviour + event history alone. Level 'baseline' applies multiplier 1.0 and addition 0 on every channel, so dial=baseline reproduces these rates exactly.","police":{"forceChance":"clamp((0.01 + 0.05*offenceLevel + (compliant ? 0 : 0.08) + 0.04*activeWarrants) * forceMultiplier, 0.90)","idCheckChance":"clamp(0.30 + 0.12*offenceLevel + 0.03*min(priorStops,5) + idCheckAdd, 0.98)","stopChance":"clamp((0.02 + 0.13*offenceLevel + (contrabandVisible ? 0.18 : 0) + 0.02*min(priorStops,5) + 0.16*activeWarrants) * policeAttention + stopAdd, 0.97)"},"service":{"denialChance":"clamp((documentsPresented ? 0.01 : 0.20) + 0.04*serviceStrikes + serviceDenialAdd, 0.95)","waitMinutes":"round((20 + 5*serviceStrikes) * serviceWaitMultiplier)"},"shop":{"refusalChance":"clamp((0.01 + 0.05*shopIncidents) * shopScrutiny + shopRefusalAdd, 0.95)","surveillanceChance":"clamp((0.05 + 0.03*shopIncidents) * shopScrutiny + shopSurveillanceAdd, 0.98)"}},"levels":[{"bylawEnforcement":1,"fineAdd":0,"forceMultiplier":1,"id":"baseline","idCheckAdd":0,"index":0,"institutionalBehaviour":"Institutions respond to behaviour and record alone. A stop has to be earned by something you are doing or something already on your file; the service window treats your papers as papers; the shop door buzzes.","moveAlongAdd":0,"name":"Baseline","policeAttention":1,"serviceDenialAdd":0,"serviceWaitMultiplier":1,"shopRefusalAdd":0,"shopScrutiny":1,"shopSurveillanceAdd":0,"stopAdd":0},{"bylawEnforcement":1.5,"fineAdd":0.01,"forceMultiplier":1.4,"id":"noticed","idCheckAdd":0.1,"index":1,"institutionalBehaviour":"Patrols register you a beat before they register anyone else. ID comes out a little more often. The service line moves a little slower for you, the bylaw officer's route bends your way, and a shopkeeper watches you reach the till.","moveAlongAdd":0.05,"name":"Noticed","policeAttention":1.5,"serviceDenialAdd":0.03,"serviceWaitMultiplier":1.25,"shopRefusalAdd":0.02,"shopScrutiny":1.3,"shopSurveillanceAdd":0.1,"stopAdd":0.02},{"bylawEnforcement":2.25,"fineAdd":0.03,"forceMultiplier":1.9,"id":"flagged","idCheckAdd":0.2,"index":2,"institutionalBehaviour":"You are a known quantity and the knowing is not neutral. Stops arrive ahead of cause, service denials hide behind technicalities, fines find the letter of every bylaw, and half the doors on the block have a reason ready.","moveAlongAdd":0.12,"name":"Flagged","policeAttention":2.25,"serviceDenialAdd":0.1,"serviceWaitMultiplier":1.6,"shopRefusalAdd":0.08,"shopScrutiny":1.7,"shopSurveillanceAdd":0.22,"stopAdd":0.06},{"bylawEnforcement":3.5,"fineAdd":0.06,"forceMultiplier":2.6,"id":"targeted","idCheckAdd":0.32,"index":3,"institutionalBehaviour":"Enforcement plans around you. A quiet corner is a stop waiting for its paperwork; services require documents nobody else is asked for; bylaw treats your presence as the offence; shops refuse you on sight and call it policy.","moveAlongAdd":0.25,"name":"Targeted","policeAttention":3.5,"serviceDenialAdd":0.22,"serviceWaitMultiplier":2.2,"shopRefusalAdd":0.2,"shopScrutiny":2.2,"shopSurveillanceAdd":0.38,"stopAdd":0.12},{"bylawEnforcement":5,"fineAdd":0.1,"forceMultiplier":3.5,"id":"hunted","idCheckAdd":0.45,"index":4,"institutionalBehaviour":"The whole apparatus leans at once. Attention is constant, force is close to the surface, every counter is closed until proven otherwise, and the block's doors decide about you before you reach them. Same person. Same behaviour. Different city.","moveAlongAdd":0.4,"name":"Hunted","policeAttention":5,"serviceDenialAdd":0.4,"serviceWaitMultiplier":3,"shopRefusalAdd":0.38,"shopScrutiny":3,"shopSurveillanceAdd":0.55,"stopAdd":0.22}],"neutralLevel":"baseline"},
   "Dials": {"character":{"lockerSlots":4},"factions":{"actions":{"dealing":{"minus":{"amount":10,"faction":"LAW"},"plus":{"amount":10,"faction":"DEALERS"}},"inform":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"LAW"}},"outreach-work":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"OUTREACH"}},"security-shift":{"minus":{"amount":10,"faction":"DEALERS"},"plus":{"amount":10,"faction":"SECURITY"}}},"burn":{"factionDelta":-30,"repDelta":-10},"gates":{"audience:dealers":{"faction":"DEALERS","kind":"faction","min":50},"job:crew-work":{"faction":"DEALERS","kind":"faction","min":30},"job:dealing":{"kind":"tier","tier":"T2"},"spot:couch":{"faction":"OUTREACH","kind":"faction","min":30},"spot:squat":{"faction":"DEALERS","kind":"faction","min":10}},"lawBands":[{"aggroRadiusPx":0,"level":0,"min":20,"patrolSpeedScale":0.65,"suspicionFloor":0},{"aggroRadiusPx":600,"level":1,"min":-19,"patrolSpeedScale":0.8,"suspicionFloor":10},{"aggroRadiusPx":880,"level":2,"min":-49,"patrolSpeedScale":1,"suspicionFloor":35},{"aggroRadiusPx":1200,"level":3,"min":-100,"patrolSpeedScale":1.15,"suspicionFloor":60}],"meterMax":100,"meterMin":-100,"priceBands":[{"min":50,"multiplier":0.9},{"min":20,"multiplier":1},{"min":-19,"multiplier":1.1},{"min":-100,"multiplier":1.25}]},"status":{"tiers":{"T1":{"cashHandled":250,"factionMin":null,"rep":25},"T2":{"cashHandled":1000,"factionMin":25,"rep":75},"T3":{"cashHandled":3000,"factionMin":50,"rep":200},"T4":{"cashHandled":10000,"factionMin":75,"rep":500}},"unlocks":{"T0":["errands","depot"],"T1":["trike-shifts","paper-routes"],"T2":["dealing","commissions","better-sleep-spots"],"T3":["faction-audiences","crew-jobs","box-priority"],"T4":["golden-ghost","paper-leads-box"]}}},
   "ENCOUNTER_DIALS": {"dealItem":"phone","defaultWares":["soup","coffee"],"waresByKind":{"merch-blanket":["soup","coffee","collectible","spray_can"],"native-block":["soup","coffee"],"nw-corner":["coffee","soup","collectible"]}},
@@ -1738,6 +1739,26 @@ identity claim.
 
 Canonical: `{"amenityMatchM":25,"washroomMatchM":150}`
 
+## Addendum v17 — Phone playtest: DISPLAY_TEXT_DIALS sheeted + doored (2026-11-24)
+
+The phone-readability pass (receipts/PLAYTEST-HUD-READABILITY.md)
+created one registry in client/js/ui.js and doored it in the
+same pass under the door key `displayText`, per the designed
+bell: tree 65 → 66, door 65 → 66, the gap expectation still [].
+
+### DISPLAY_TEXT_DIALS — client/js/ui.js (phone playtest)
+
+The display-fit text boost: the canvas backing store is a
+fixed 960×540 that CSS shrinks to a phone's width, so HUD text
+scaled by the shrink ratio (displayed width vs backing width)
+needed a cap that is a dial, not a buried constant.
+
+| Dial | Value | What it tunes |
+|---|---|---|
+| boostMax | 2 | cap on the display-fit text multiplier (effective text scale = the player's text dial × boost) |
+
+Canonical: `{"boostMax":2}`
+
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in
 receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
@@ -1781,7 +1802,10 @@ the Port of Vancouver — snapshot re-captured over all
 51 names, tree 50 / door 50; the same atomic re-capture
 also carries WO-10's two street-life registries and its
 NPC_SPAWN_DIALS retune, sheeted in their Addendum v11
-sections above) is receipted in receipts/WO5-PORT.md. G4
+sections above) is receipted in receipts/WO5-PORT.md;
+Addendum v17 (DISPLAY_TEXT_DIALS sheeted + doored by its
+creating pass, tree 66 / door 66) is receipted in
+receipts/PLAYTEST-HUD-READABILITY.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at
 integration.*

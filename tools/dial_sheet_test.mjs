@@ -180,7 +180,12 @@ const treeNames = [...treeByFile.values()].flat().sort();
 // (start-screen.js, WO-START) — sheeted and doored in the
 // same pass, counts flipped 50 → 52, the gap expectation
 // still [] (receipts/V13-INTEGRATION.md).)
-check('tree enumeration finds the 65 named registries', treeNames.length === 65, `${treeNames.length} found`);
+// (Phone playtest, 2026-11-24: the tree grew by one —
+// DISPLAY_TEXT_DIALS (ui.js, the display-fit text boost) —
+// sheeted and doored by its creating pass, counts flipped
+// 65 → 66, the gap expectation still []
+// (receipts/PLAYTEST-HUD-READABILITY.md).)
+check('tree enumeration finds the 66 named registries', treeNames.length === 66, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -227,7 +232,7 @@ check("door carries the live 'systems' getter", 'systems' in DIAL_REGISTRIES);
 const doorValues = new Set(
   Object.entries(DIAL_REGISTRIES).filter(([k]) => k !== 'systems').map(([, v]) => v),
 );
-check('door has 65 static entries + systems', doorValues.size === 65, `${doorValues.size} static`);
+check('door has 66 static entries + systems', doorValues.size === 66, `${doorValues.size} static`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
 // The DOOR3+PARTY gap is CLOSED (Lane A Wave 19,
 // receipts/DIALS5-laneA.md): the 13 Addendum v2/v3

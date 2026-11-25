@@ -699,6 +699,28 @@ export const BUILDING_ART = new Map([
   // slice's forty-first unbuilt entry.
   // Receipts/RFC004-ART-061.md.
   [136251328, 'europe-hotel-annex'],
+  // Walton Residence, 261 E Hastings: the OSM way
+  // itself (addr 261 East Hastings Street,
+  // building=apartments, operator Lookout Housing
+  // and Health Society). The Walton Hotel of the
+  // provincial record -- an SRO bought by the
+  // Province in 2007 (51 units) and renovated to a
+  // June 2009 completion, run by Lookout since 2007
+  // at 48 rooms post-renovation. The portrait draws
+  // the Hastings elevation on the operator's own
+  // photograph: a red-brick facade with teal-green
+  // window trim and teal-green storefront details,
+  // exactly two lit windows. No Canadian Register
+  // entry names this building and no published
+  // storey count or build date was found (the search
+  // is receipted in RFC004-ART-062.md); the
+  // four-storey massing is the lane's disclosed
+  // judgement on the documented form, not a register
+  // fact. No permanent name lettering is documented
+  // on the facade and none was portrayed. 220.2 m
+  // from the anchor and the slice's forty-second
+  // unbuilt entry. Receipts/RFC004-ART-062.md.
+  [297417374, 'walton-residence'],
 ]);
 
 export function buildingArtKey(building) {

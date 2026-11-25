@@ -2702,6 +2702,47 @@ export const BUILDING_ART = new Map([
   // anchor, the slice's eighty-ninth unbuilt entry.
   // Receipts/RFC004-ART-109.md.
   [297830098, 'rice-world'],
+  // The McIntosh Block, 36 West Cordova St: the
+  // way is the AMALGAMATED Army & Navy Cordova
+  // parcel — ONE polygon covering THREE separately
+  // listed heritage buildings (west to east:
+  // McIntosh Block, 36 W Cordova, CRHP 8560, built
+  // 1890 for Hayes & McIntosh; Callister Block, 30
+  // W Cordova, CRHP 8559, built 1891; Dunn-Miller
+  // Block, 8 W Cordova, CRHP 8557, built 1888,
+  // architect Noble S. Hoffar, other name Lonsdale
+  // Block) plus later rear additions. No other
+  // polygon dresses them. The portrait draws the
+  // CORDOVA (north, Register-address) elevation of
+  // the whole parcel, west end at the LEFT, as an
+  // ART-098 panel join (four panels, integer
+  // translation only, bases aligned on the
+  // storefront grade): McIntosh (natural red-brown
+  // brick, five semi-circular-arched third-floor
+  // windows with string course, five rectangular
+  // second-floor windows, rusticated pilasters,
+  // storefront on three cast-iron pillars) —
+  // Callister (painted red, heavy cornice with
+  // central entablature, four bays with the west
+  // bay doubled) — Dunn-Miller (painted red, twin
+  // rooftop pediments, five bays of three windows
+  // with alternating pediment caps, rusticated
+  // piers). Disclosed conflict: the Register's
+  // 180 ft Dunn-Miller facade cannot fit the
+  // polygon's measured 64.75 m frontage beside
+  // the photographed bay counts; dealt shares
+  // McIntosh 27.0% / Callister 19.3% / Dunn-Miller
+  // 53.6% are judgement. SIGN AUDIT: NO lettering
+  // is portrayed — no permanent facade lettering
+  // is legible on the Cordova elevation in any
+  // photograph judged; the A&N sale posters,
+  // banners and storefront sign bands are
+  // changeable dressing (recorded, not
+  // transcribed). Exactly one lit window ships:
+  // a McIntosh second-floor window, warm amber.
+  // 306.4 m from the anchor, the slice's ninetieth
+  // unbuilt entry. Receipts/RFC004-ART-110.md.
+  [299755488, 'the-mcintosh-block'],
 ]);
 
 export function buildingArtKey(building) {

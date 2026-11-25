@@ -98,7 +98,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 93 named polygons dressed after ART-080', dressedNamed.length === 93,
+check('audit: exactly 94 named polygons dressed after ART-080', dressedNamed.length === 94,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Europe Hotel Annex: registry, geometry, asset, placement ---
@@ -107,8 +107,8 @@ const src = byId.get(ID);
 check('geometry carries way 136251328', Boolean(src));
 check('way 136251328 is Europe Hotel Annex', src && src.name === 'Europe Hotel Annex', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to europe-hotel-annex', buildingArtKey({ id: ID }) === 'europe-hotel-annex');
-check('buildingArtKey stays null for the next unbuilt slice entry (The McIntosh Block)',
-  buildingArtKey({ id: 299755488 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (First United)',
+  buildingArtKey({ id: 297426484 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'europe-hotel-annex.png');
 check('asset europe-hotel-annex.png exists', existsSync(file));

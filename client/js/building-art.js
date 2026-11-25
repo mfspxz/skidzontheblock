@@ -794,6 +794,49 @@ export const BUILDING_ART = new Map([
   // slice's forty-fourth unbuilt entry.
   // Receipts/RFC004-ART-064.md.
   [297295627, 'framework'],
+  // Firehall Number 1, 280 E Cordova: the OSM way
+  // itself (building=fire_station, building:levels
+  // 3, start_date 1907, architect William Tuff
+  // Whiteway, heritage link to the Vancouver
+  // Heritage Site Finder entry for 280 E Cordova)
+  // and the Site Finder / Vancouver Heritage
+  // Register record read in full: the original
+  // Fire Hall No. 1, headquarters of the Vancouver
+  // Fire Department, built 1906-07 to Whiteway's
+  // design at the corner of Cordova and Gore,
+  // municipally protected (Register category M;
+  // Class B), converted in 1976 to a 175-seat
+  // studio theatre (Roger Hughes) and the
+  // Firehall Arts Centre since 1982. The portrait
+  // draws the East Cordova (principal) elevation
+  // on the Wikimedia Commons photograph: a grey
+  // stucco parapet band carrying the red channel
+  // letters FIREHALL ARTS CENTRE, five tall
+  // Renaissance arches with red-framed multi-pane
+  // arched windows and stone corbels over buff
+  // brick, five bays of red apparatus doors at
+  // grade, exactly two lit windows. The counts
+  // are disclosed, not settled: the way tags 3
+  // levels, the City's 2014 building survey says
+  // two floors plus a basement; the facade's two
+  // principal storeys are what the portrait
+  // carries. The numbering is likewise disclosed:
+  // the way, the Site Finder and the 1930-49
+  // directories name it No. 1 and the
+  // headquarters, while the Wikipedia heritage
+  // list and a 1995 council report call the same
+  // building Fire Hall No. 2. The parapet sign is
+  // portrayed letter-exact (FIREHALL ARTS CENTRE,
+  // red on grey) -- the venue's fixed facade
+  // lettering, legible in the photograph and
+  // documented standing across 2025-26
+  // photographs; the LED marquee's changing text,
+  // the red banners and the entrance awning are
+  // changeable dressing and were not transcribed.
+  // 224.2 m from the anchor and the slice's
+  // forty-fifth unbuilt entry.
+  // Receipts/RFC004-ART-065.md.
+  [297829050, 'firehall-number-1'],
 ]);
 
 export function buildingArtKey(building) {

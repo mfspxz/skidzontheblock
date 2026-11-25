@@ -18053,3 +18053,209 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 63 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  62 — ART-116 (Chinese Nationalist
+  League Building), noted in flight at
+  pass 62 and landed as 5a5a2cf. The
+  entry below was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-117
+  (Sparrow Chinatown, way 297614066) is
+  IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand
+  as the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-116 — CHINESE NATIONALIST
+  LEAGUE BUILDING BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-116.md, commit
+  5a5a2cf): the ninety-sixth advance
+  of the RFC-004 art slice, dressed 100
+  of 353 named polygons. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (11,406 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside 5a5a2cf, and the
+  committed receipt blob sha256
+  7dbfb616… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  297618721 is ONE building — the
+  Chinese Nationalist League Building,
+  525 Gore Avenue (SE corner of Gore
+  Ave × E Pender St); CRHP id 2744 read
+  in full ('Nationalist League
+  Building', other names Kuomintang
+  Building / Chinese Nationalist League
+  Building, DhRs-153, recognized
+  2003/01/14): built 1920 as the
+  Kuomintang's western Canadian
+  headquarters, architect W. E.
+  Sproat, FOUR storeys, the eastern
+  gateway to Chinatown; character-
+  defining elements incl. pressed-metal
+  cornice, arcading, Diocletian
+  windows, pilasters emphasised by
+  polychromy, stores with awnings, the
+  entry to the main store through the
+  door on the corner chamfer, and
+  large-scale signage; CSHBA
+  corroborates (Heritage Category A).
+  WIKIDATA VERIFIED as this building
+  before trust (the ART-113
+  discipline): the way's tag
+  Q130362887 carries CRHP 2744,
+  DhRs-153, 525 Gore Avenue, with
+  coordinates inside the way's bbox —
+  the trap does not fire. NO
+  amalgamation, NO predecessor, NO
+  name trap, NO spelling variant, NO
+  storey conflict (Register/OSM/
+  photographs all agree: four
+  storeys). PHOTOGRAPHS judged
+  SEQUENTIALLY (the ART-105 hazard
+  rule): Commons 'KMT Blg.jpg' and
+  'Kuomintang Building, 1 June
+  2025.jpg'; geosearch neighbours
+  fenced; a ground-floor crop confirms
+  the chamfer door. ELEVATION DRAWN:
+  the GORE (east, address) elevation,
+  south at the portrait's LEFT,
+  chamfered corner bay face-on at the
+  RIGHT: pale yellow painted brick,
+  white pilasters + pressed-metal
+  cornice, two round-arched Diocletian
+  windows + narrow window + chamfer
+  window on floor 4, two wide + one
+  narrow windows on floors 3–2, barred
+  storefronts + chamfer door + yellow
+  awning at grade. SIGN AUDIT: the
+  gold frieze band reads
+  中國國民黨駐加拿大總支部 RIGHT-TO-LEFT,
+  glyph-verified character-by-character
+  from the building's own 2025
+  photograph. DISCLOSED CORRECTION
+  (the ART-069/106 class): master-b
+  dealt the band in modern LEFT-TO-
+  RIGHT order, so master-b's own
+  twelve glyph cells were permuted
+  into the photograph's right-to-left
+  order — a pure column permutation
+  inside the strip, multiset-identical
+  asserted, the diff confined to the
+  strip; two failed attempts disclosed
+  (cluster segmentation merged 總 with
+  大 and swapped them; peak-picking
+  failed its pitch assertion); the
+  working method = grid fit from
+  measured end-glyph centres; the
+  corrected master-b2 was re-read in
+  three sequential chunks reading
+  部支總大拿加駐黨民國國中 — all twelve
+  glyphs complete — and the shipped
+  asset's band re-cropped and
+  re-verified glyph by glyph; the
+  correction is DETERMINISTIC (a
+  re-run reproduced it byte-for-byte).
+  Recorded, not transcribed: the
+  Pender-face band (undrawn elevation,
+  its continuation tree-obscured); the
+  small blue plaque (NOT
+  glyph-verifiable from either
+  photograph — dealt as a plain blue
+  panel); the awning tenant lettering
+  (中華公司 / JONG WAH COMPANY); the
+  roof flags are Register
+  identification, not facade fabric.
+  MASTERS (sequential audit): master-a
+  REJECTED (ribbon windows on floors
+  2–3 with the whole 3rd-floor ribbon
+  lit, content wider than the canvas);
+  master-b ACCEPTED as base (correct
+  composition, exactly one lit window,
+  plaque as plain panel, chamfer door)
+  but for the band order corrected
+  above. BUILD (native pixels only,
+  zero resampling): content 1072×1621
+  → 960×1387 by a COLUMN DROP PLAN
+  (−112 lowest-detail unprotected
+  columns) and a ROW DROP PLAN (−234
+  lowest-detail unprotected rows),
+  lit/band-glyph/plaque lines
+  protected (never dropped), pasted
+  centred on a plum canvas. LIT
+  WINDOW, honestly scoped (the
+  ART-111 precedent): exactly one
+  ships (3rd-floor centre); the
+  facade's gold glyphs and yellow
+  palette share the amber family, so
+  the family tight box leaks (7,833
+  px) — the invariant is asserted on
+  the WINDOW FIELD with a flat-core
+  box: exactly 6,722 px in the field
+  (asset x 421..582, y 588..767), zero
+  in every other window, asserted
+  EXACTLY pre/post plans; outside the
+  field the box's pixels are the
+  disclosed amber-family fabric —
+  1,060 px of band-glyph shading
+  (asset y 430..524) + 100 px of
+  awning highlights (y 1167..1201) —
+  zero anywhere else. Asset 992×1419
+  = exactly 2× the draw rect, sha256
+  acc5d351…, installed by the
+  chunked-append writer with readback
+  verify; build DETERMINISTIC (a
+  re-run reproduced the asset
+  byte-for-byte). SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), manifest entries
+  by artifact sha256 exactly 1 each,
+  every .sig 152 bytes, all committed
+  inside 5a5a2cf, committed blobs
+  byte-identical to the signed files
+  (asset blob re-verified by this pass
+  from HEAD at acc5d351…); the lane's
+  104 paths status-clean after its
+  post-commit restore. PROOF: suite
+  19/19 (palette floors floored below
+  measured: 90.6% painted, 22.7%
+  yellow brick, 33.0% dark; lit field
+  6,722 exact, zones 1,060 + 100
+  exact, 0 stray); supersede run ONCE
+  with counted assertions (379
+  substitutions + History ×10 in
+  021–030 + WO34 registry count
+  102→103 and EXPECTED_NAMES gain)
+  and grep-verified (96 files carry
+  the new count + null check, null
+  example superseded to Sparrow
+  Chinatown, way 297614066; 0 stale,
+  exactly 10 ART-116 History blocks);
+  full sweep ART-021..116 = 96/96
+  green, WO34 420/420 (registry 103),
+  boot test OK. Ledger entry
+  95da2282a187e3cb. Boundary:
+  TEST-VERIFIED at the data level.
+  The portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Sparrow Chinatown (way
+  297614066), ART-117, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 63): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

@@ -3063,6 +3063,234 @@ export const BUILDING_ART = new Map([
   // Receipts/RFC004-ART-117.md.
   [297614066, 'sparrow-chinatown'],
 
+  // ART-120: Water Street Garage, 12
+  // Water Street -- ONE way, ONE 2009
+  // development, TWO separately listed
+  // heritage buildings under a modern
+  // addition (the ART-110 amalgamation
+  // pattern). Live OSM way 136571589:
+  // building=apartments, addr 12 Water
+  // Street V6B 1A5, building:levels 5,
+  // description "renovated and added to
+  // two adjacent heritage buildings".
+  // Two building:part ways subdivide it,
+  // each verified against its own
+  // register listing: 1381037747 Nagle
+  // Brothers Garage (part=commercial,
+  // levels 2, art deco, start 1930,
+  // heritage:website = CRHP id 2524,
+  // wikidata Q102362130 -- verified as
+  // THIS building) is the EAST portion;
+  // 1381037748 Roberts Building,
+  // alt_name Cordage Building
+  // (part=commercial, levels 4,
+  // architect Hugh Braunton, start 1911,
+  // CRHP id 2344, wikidata Q102361884 --
+  // verified) is the WEST portion.
+  // CRHP 2524 (read in full): Nagle
+  // Brothers Garage, 12 Water Street,
+  // formally recognized 2003/01/14,
+  // built 1930 by McCarter and Nairne
+  // for Edgar G. Baynes (Baynes and
+  // Horie), operated by the Nagle
+  // Brothers; a two-storey concrete
+  // structure whose Art Deco front
+  // facade is intact; the 1972 H.T.D.
+  // Tanner conversion created the inner
+  // courtyard. Character-defining:
+  // rectangular plan, flat roof,
+  // two-storey height; siting on the
+  // property lines with Trounce Alley
+  // to the SOUTH (so the front, address
+  // elevation faces NORTH on Water
+  // Street); stepped-profile brackets
+  // at the corners of the ground-floor
+  // openings; an incised running
+  // chevron shadow line; multi-paned
+  // 8-over-12 wood-sash windows on the
+  // front facade; banks of 12-paned
+  // casements on the rear; an inset
+  // soldier-course brick band at the
+  // front parapet; large-span ground-
+  // floor openings; board-formed
+  // reinforced concrete. CRHP 2344
+  // (read in full): Roberts Building,
+  // 18-20 Water Street, recognized
+  // 2003/01/14, built 1911, Hugh
+  // Braunton -- other names Granville
+  // Hotel, Red Cross Rooms, Western
+  // Canada Cordage; four storeys plus
+  // lower level, Classical Revival,
+  // white glazed brick front facade;
+  // character-defining: block modillion
+  // cornice with egg-and-dart at the
+  // parapet and storefront level, four
+  // vertical pilasters with ornate
+  // capitals, wood-sash pivot windows
+  // with double transoms, a projecting
+  // centre bay at the storefront.
+  // THE DEVELOPMENT: City HBRP report
+  // DE408878 (2006-09-01) -- an HRA to
+  // restore, retain and construct
+  // additions to the "B" listed
+  // (Cordage) and "C" listed (Garage)
+  // buildings at 12 Water Street to
+  // create a SIX-storey building, 34
+  // live/work units on floors 3-6,
+  // Acton Ostry Architects for The
+  // Salient Group. Salient's own
+  // project page: "Garage", 34 live/
+  // work units, height 6 storeys,
+  // completed fall 2009, "melds
+  // together the modern addition
+  // spread across the former 1930
+  // Nagle Brothers garage and the 1890
+  // Cordage Building", configured
+  // around the Gaoler's Mews
+  // courtyard. VHF Site Finder (10-12
+  // Water St): one of Vancouver's
+  // first parking garages; Nagle Bros
+  // operated it until 1937; in the
+  // late 1940s it became the Water
+  // Street Garage -- the geometry's
+  // name is the building's own
+  // post-1940s name; 1972 courtyard
+  // conversion; rehabilitation of this
+  // building and the neighbouring
+  // Cordage Building completed 2009.
+  // CONFLICTS DISCLOSED, not settled:
+  // storeys 5 (the OSM outline's
+  // levels tag; a hotel-booking
+  // building page's "Levels 5") vs 6
+  // (the Council HRA, the developer's
+  // own page, a strata listing's "34
+  // homes over 6 storeys"; a penthouse
+  // unit PH 602 exists) -- the portrait
+  // follows SIX, the design record;
+  // suites 34 (Council, developer,
+  // strata) vs 35 (the booking page);
+  // the Cordage Building's date 1911
+  // (its register listing and part
+  // way) vs the developer's page
+  // calling it both "1889" and "1890"
+  // in two sentences -- the portrait
+  // follows 1911; addresses 12 Water
+  // (the amalgamated development and
+  // the outline), 10-12 Water (the
+  // garage, VHF), 18-20 Water (the
+  // Roberts Building, its register).
+  // PHOTOGRAPHS (Commons downloads
+  // verified by SHA-1 against the
+  // Commons API before grounding;
+  // judged sequentially, native crops
+  // only): "Nagle Brothers Garage 01"
+  // -- the building's own photograph
+  // at the way's coordinates: the
+  // Garage's Water Street facade,
+  // pale blue-grey concrete, the
+  // painted sign (below), one row of
+  // tall sash windows, the addition
+  // rising behind the trees -- grounds
+  // the EAST portion. "18 Water Street
+  // yvr" (EXIF-rotated; read upright):
+  // the Roberts Building's white
+  // glazed brick facade with its
+  // pilasters and cornice and the
+  // set-back penthouse above its
+  // parapet -- grounds the WEST
+  // portion; the red-brick building
+  // at 28 Water in the same frame and
+  // the grey building at its far edge
+  // are NEIGHBOURS, fenced off.
+  // "Nagle Brothers Garage 02" is the
+  // Gaoler's Mews courtyard INTERIOR
+  // (its rooftop GARAGE letters are
+  // courtyard fabric on the undrawn
+  // interior -- recorded, not
+  // transcribed). "Nagle Brothers
+  // Garage R", the register's own
+  // front-elevation image, shows a
+  // two-storey grey stretch whose
+  // wide squat sash rhythm does not
+  // reconcile with the facade in the
+  // building's own photograph -- it
+  // grounded nothing.
+  // ELEVATION DRAWN: the WATER STREET
+  // (north, address) elevation in
+  // natural street view -- Garage
+  // (east) at LEFT, Roberts (west) at
+  // RIGHT, bases aligned on the
+  // storefront grade, the 2009
+  // addition above both (four grey
+  // floors over the Garage, the
+  // set-back penthouse over the
+  // Roberts parapet). SIGN AUDIT: the
+  // painted WATER STREET GARAGE band
+  // with 12 centred beneath IS
+  // portrayed -- permanent painted
+  // facade lettering, glyph-verified
+  // on native crops of the photograph,
+  // the accepted master and the
+  // shipped asset (WATER STREET
+  // GARAGE / 12, all glyphs correct).
+  // DISCLOSED: in the only sign
+  // photograph a street tree occludes
+  // the first G of GARAGE and clips
+  // the final E; WATER STREET and the
+  // 12 are fully legible there, and
+  // the word GARAGE is completed from
+  // the building's documented name
+  // (VHF, above), never from a guessed
+  // letterform. Tenant lettering (the
+  // coffee bar's window text, blade
+  // signs, shopfront names) is
+  // changeable dressing -- recorded,
+  // not transcribed; the Roberts
+  // door numeral 18 is door glass --
+  // recorded, not transcribed (the
+  // ART-083 rule). BUILD: an ART-110
+  // panel join, integer translation
+  // only -- panel-g2 (Garage +
+  // addition, ACCEPTED: one sash row,
+  // exactly one lit window, glyph-
+  // perfect sign) and panel-r (Roberts
+  // + penthouse, ACCEPTED: no lit
+  // windows); panel-g REJECTED (two
+  // lit windows, the sash row split
+  // into two stacked rows, narrow
+  // arched ground openings). Contents
+  // 1153x1574 + 969x1785 joined to
+  // 2122x1785, then column-repeat
+  // +277 and row-repeat +1348 plans
+  // (every source line at most twice;
+  // lit and sign lines protected at
+  // exactly once) to the asset
+  // 2399x3133, exactly 2x the draw
+  // rect. Background flattening
+  // 231,304 + 234,762 px; an interior-
+  // slot correction (the ART-116
+  // class) filled 10,282 + 3 px where
+  // the masters' background leaked
+  // through the addition's band
+  // courses, from each column's own
+  // nearest facade pixel. DISCLOSED
+  // JOIN DEFECTS: the panels are dealt
+  // at different scales (the Roberts
+  // side stands ~13% taller than its
+  // neighbour against the real
+  // buildings' near-equal rooflines),
+  // a plum party slot stands at the
+  // seam, and the roofline steps at
+  // the join. Exactly one lit window
+  // ships -- one of the Garage's tall
+  // second-floor sash windows; the
+  // tight box isolates exactly 8,094
+  // px (field x 494..586, y
+  // 2073..2303), zero strays. 324.3 m
+  // from the anchor.
+  // Receipts/RFC004-ART-120.md.
+  [136571589, 'water-street-garage'],
+
   // ART-119: Moon Gate -- the way is a
   // STRUCTURE, not a whole building: live
   // OSM way 1369715858 is building=roof,

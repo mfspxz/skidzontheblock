@@ -998,6 +998,40 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's forty-ninth unbuilt
   // entry. Receipts/RFC004-ART-069.md.
   [1364855191, 'yue-shan-society-buildings'],
+  // Shiloh Place, 245 Powell Street: the OSM way
+  // itself (addr 245 Powell Street, building=yes,
+  // building:levels 4, website the operator's own
+  // page) and the operator's record read in full:
+  // The Broadway Group's four-storey seniors
+  // community in the Downtown Eastside near
+  // Chinatown, one-bedroom rent-geared-to-income
+  // apartments in partnership with BC Housing,
+  // home to 54 low-income seniors, with Whole Way
+  // House community programming; BC Housing's
+  // Zone 6 listing carries it at 245 Powell St.
+  // No heritage register entry names this building
+  // (a disclosed negative -- the way carries no
+  // heritage tag and no register entry was found)
+  // and no construction date was found in any
+  // source in hand; neither is portrayed as fact.
+  // The portrait draws the Powell (address)
+  // elevation on the operator's own street
+  // photograph: a red-brick ground floor under a
+  // wide green patinated-metal cornice band, three
+  // grey stucco floors with white-framed windows
+  // carrying red-brown lintel and sill bands,
+  // recessed centre balconies with glass railings,
+  // wrap-around corner bays, and a stepped parapet
+  // with red coping and grey louvered vent boxes,
+  // exactly two lit windows. No legible permanent
+  // building-name lettering stands on the drawn
+  // elevation and none was portrayed; the small
+  // arched plaque over the east doorway is
+  // illegible in every source in hand and was not
+  // transcribed. 234.2 m from the anchor and the
+  // slice's fiftieth unbuilt entry.
+  // Receipts/RFC004-ART-070.md.
+  [295880561, 'shiloh-place'],
 ]);
 
 export function buildingArtKey(building) {

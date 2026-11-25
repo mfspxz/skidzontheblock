@@ -10356,3 +10356,229 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 17): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 18 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 17 —
+  ART-072 (the art slice continuing
+  outward). The entry below was verified
+  against its receipt on disk (wsign
+  verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file, before writing — the
+  pass 7 standard, held at passes 8, 9,
+  10, 11, 12, 13, 14, 15, 16 and 17.
+  ART-072 landed after the v14 bundle was
+  assembled (from HEAD 95a4fc3) and is NOT
+  in it; it rides the next bundle, stated
+  on its entry. ART-073 (Orange Hall, way
+  297417375) is IN FLIGHT at the time of
+  this pass and is NOT booked. An urgent
+  black-screen fix lane is also IN FLIGHT
+  at the time of this pass — no receipt or
+  commit for it exists yet, so it is noted
+  here in flight and NOT booked; it will
+  be booked at its true state by a later
+  pass when its deploy lands. Boundaries
+  stand as the receipt states them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC-004 ART 072 — HOLDEN BUILDING DONE
+  2026-11-24 (receipts/RFC004-ART-072.md):
+  fifty-second advance. Holden Building,
+  OSM way 299582433, 16 East Hastings
+  Street — Gastown. A ten-storey masonry
+  Chicago-style office building of
+  1910–1911, designed by William Tuff
+  Whiteway and built by John Coughlan and
+  Sons for owner William Holden, formally
+  recognized 2003/01/14 under Vancouver
+  Charter s.593 (Canadian Register id
+  7982, Fed/Prov/Terr identifier
+  DhRs-128). The Register's other names
+  are Century Tower and Tellier Tower; it
+  served as Vancouver's City Hall
+  1924–1936, and was refurbished in 1988
+  as a DERA cooperative residence for
+  seniors, renamed Tellier Tower.
+  Identity verified four ways: the
+  shipped geometry (573.31 × 1203.32 px,
+  bounds-centre 235.8 m from the Main ×
+  Hastings anchor, heightPx 58), the OSM
+  way itself (16 East Hastings Street,
+  commercial, Chicago style, 10 levels,
+  architect William Tuff Whiteway,
+  start_date 1911, heritage link to
+  Register id 7982), the Canadian Register
+  entry read in full, and the photographs
+  + corroboration (the Wikimedia Commons
+  2011 facade photograph as facade ground
+  truth; a 1936 City Hall-era view, the
+  Register's photograph and two Skyrise
+  construction views corroborating;
+  Heritage BC / BC Gov / PHS Community
+  Services / a BC Housing tender all
+  confirming Tellier Tower = Holden
+  Building, 16 East Hastings, ten
+  storeys, 1911, seniors non-market
+  housing). The Register's
+  character-defining elements fix the
+  dress: siting on the property lines;
+  I-shaped plan with light wells on the
+  west and east facades; Chicago-style
+  tripartite facade; rusticated stone
+  pilasters; the decorated arch entry at
+  the east end of the facade with HOLDEN
+  BUILDING inscribed above the
+  highly-decorated Romanesque arch;
+  one-over-one double-hung sash on the
+  upper storeys; richly-decorated spandrel
+  panels. THE ADDRESS RANGE IS DISCLOSED,
+  NOT SETTLED: the way and the Canadian
+  Register give 16 East Hastings;
+  Wikipedia's heritage list gives 10–16;
+  Heritage Vancouver's watch list gives
+  Nos. 12–16. The portrait carries no
+  number; no source was silently
+  preferred. ORIENTATION PROVEN FROM THE
+  PHOTOGRAPH: the 2011 camera looks from
+  the north-east — the blank side wall
+  with light-well slits at the tower's
+  right is the east wall, and the red
+  building at frame-left is the Con Jones
+  Building at 20 E Hastings — so the arch
+  at the photograph's frame-left is the
+  facade's east end, as the Register
+  states; drawn elevations in this series
+  carry map orientation (east at the
+  portrait's right — ART-063/ART-069
+  precedents), so the arch stands at the
+  portrait's right end. The light wells
+  are on the side facades and are NOT on
+  the drawn elevation — the series draws
+  one elevation per building. SIGN AUDIT:
+  one permanent lettered element stands
+  on the building and it is portrayed
+  letter-exact: the inscribed panel above
+  the arch, reading HOLDEN BUILDING (13
+  glyphs), verified glyph-by-glyph on
+  dedicated crops of the accepted master
+  and of the shipped composite. The
+  Register documents the inscription
+  verbatim as a character-defining
+  element and the inscribed panel with
+  raised capitals is visible in the
+  photographs. LEGIBILITY LIMIT
+  DISCLOSED: the weathered glyphs are not
+  individually crisp in any photograph in
+  hand (Commons 2011, 1936, Register,
+  Skyrise and web sources exhausted), so
+  the portrayal rests on the Register's
+  documented text, glyph-verified in the
+  master — contrast ART-070, where the
+  plaque's text was nowhere documented
+  and was not portrayed. NOT transcribed:
+  tenant and storefront signage, street
+  signs and door numbers (changeable
+  dressing).
+  FIVE masters: master1 REJECTED
+  (two-floor capital, ~13 windows per
+  row, five shaft floors, five-plus lit
+  windows), master2 REJECTED (nine bays
+  against the documented seven, five
+  shaft floors, rustication reading
+  pink), master3 REJECTED (eight bays,
+  two-row capital, three lit windows, the
+  panel set on two lines against the
+  documented single line), master5
+  REJECTED (five shaft floors, three lit
+  windows), master4 ACCEPTED (the
+  documented seven bays on every floor,
+  one capital floor with pilasters and
+  cartouche spandrels, stone second
+  floor, medallion frieze band, three
+  storefront bays west of the arch, the
+  panel in one line reading HOLDEN
+  BUILDING letter-exact). TWO DEFECTS
+  REMEDIED UNDER PRECEDENT, BOTH
+  DISCLOSED: (1) master4 drew SIX shaft
+  floors against the documented SEVEN —
+  one whole shaft floor unit (frame rows
+  446–573) is duplicated in the build's
+  row map, the ART-064 floor-unit
+  precedent in the growth direction; the
+  duplicated unit's rows are used exactly
+  twice and given no further repeats.
+  (2) master4 lit FOUR windows (two
+  strong amber on shaft floor 4, bays 3
+  and 5; two dim warm on shaft floor 5,
+  bays 4 and 5) — the dim pair's window
+  cells were replaced with the same
+  floor's own dark windows (bay 4 ← bay
+  3, bay 5 ← bay 6, frame rows 850–947)
+  before compositing, the ART-068
+  targeted-correction precedent; 21,426
+  px changed, inside the two window cells
+  only. Further accepted-master defects
+  disclosed, not repainted: five narrower
+  storefront bays against the
+  photograph's wider bays; the rusticated
+  stone reading pink-brown against the
+  photograph's light grey; cross-muntin
+  divided lights against the documented
+  1-over-1 sash; one faint warm-tinted
+  pane among the strays below. BUILD:
+  content frame 1075×1559 → 1147×2523 —
+  columns grew 72 by block-proportional
+  repeat over seven measured
+  window-centred segments (quotas
+  15/11/11/11/11/6/7), rows grew 964 (the
+  duplicated floor unit contributes 128
+  and the remaining 836 rides
+  block-proportional repeat over ten
+  measured blocks, quotas
+  36/114/81/92/92/92/93/110/5/121); SIGN
+  INK PROTECTION asserted: every column
+  carrying letter ink in the inscription
+  — 166 columns — and the letter rows are
+  used EXACTLY ONCE in the maps, so no
+  letter is stretched or torn; every
+  source row and column used at most
+  twice, asserted; the lit audit finds
+  EXACTLY TWO lit windows — asserted
+  before compositing by window-cell grid
+  (exactly two cells over threshold, both
+  on shaft floor 4) and after by mapped
+  bounding boxes (1,701 and 1,738 amber
+  px inside the two boxes) — apart from
+  217 amber-test strays outside the boxes
+  (scattered highlight flecks, no third
+  window cell over threshold; counted,
+  not hidden); native pixels only, zero
+  resampling. BUILT:
+  client/assets/buildings/holden-building.png
+  — 1147×2523, 2,020,629 bytes, sha256
+  08ad60ad…, installed by the
+  chunked-append writer (64 KB appends)
+  with readback hash verified
+  byte-identical, EXACTLY 2× its draw
+  rect + registry entry [299582433,
+  'holden-building']. Measured palette:
+  81.9% painted, 32.1% buff, 20.1% stone,
+  9.1% glass, 20.2% dark, 0.35% green,
+  0.13% lit. Proof: rfc004_art072_test
+  20/20 (dressed count 56), ART-021..071
+  superseded in place, WO34 244/244,
+  BOOT OK; full sweep ART-021..072 +
+  WO34 + boot on the final tree green.
+  Commit 8e9f010. TEST-VERIFIED in-tree.
+  NOT in the v14 bundle (landed after its
+  assembly) — rides the next bundle.
+  NEXT IN SLICE ORDER: Orange Hall (way
+  297417375) — ART-073, IN FLIGHT at this
+  pass, not booked. 312 Main (295876023)
+  remains excluded — WO-9's cop shop.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 18): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

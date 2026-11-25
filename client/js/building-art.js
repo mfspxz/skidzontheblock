@@ -1591,6 +1591,71 @@ export const BUILDING_ART = new Map([
   // the slice's sixty-sixth unbuilt entry.
   // Receipts/RFC004-ART-086.md.
   [136962410, 'keefer-block'],
+  // Kwong Man Sang Co., 236 East Pender Street:
+  // the OSM way itself (name Kwong Man Sang
+  // Co., addr 236 East Pender Street,
+  // building:levels 2, start_date 1932, and a
+  // heritage:website tag pointing at the
+  // Vancouver Heritage Foundation's Site Finder
+  // page for this address, read in full: built
+  // 1932, commercial, its main retail space used
+  // in the early years by Yuen Fat Wah Jung Ltd
+  // and Kwong Man Sing Co. Chinese grocery --
+  // the geometry's "Sang" is the company's own
+  // spelling (Kwong Man Sang Company Limited in
+  // the Landscapes of Injustice land-titles
+  // record; the Chinatown Storytelling Centre's
+  // shopfront panel likewise "Kwong Man Sang,
+  // established in 1903 on Carrall Street");
+  // the Site Finder's "Sing" is disclosed as a
+  // variant, not followed. Name traps avoided:
+  // the 509 Carrall Street building (Canadian
+  // Register id 7899) was probably built for
+  // the same merchants in 1901 -- the company's
+  // earlier Carrall Street premises, a different
+  // building; the Wing Sang Building at 51 East
+  // Pender is Yip Sang's, a different company;
+  // the Storytelling Centre's "KWONG MAN SANG
+  // 236 PENDER ST EAST" shopfront is a museum
+  // recreation, not this facade. Since 2013 the
+  // building has been artist-run space (221A
+  // and UNIT/PITT Projects; Or Gallery is the
+  // current tenant of record). Heritage status:
+  // on the Vancouver Heritage Register as a
+  // recognized part of the Chinatown Historic
+  // Area (HA-1; Site Finder protection "M:
+  // Municipal Protection", shown with the
+  // historic-area O marker rather than an A/B/C
+  // category); no Canadian Register entry --
+  // a disclosed negative (the full Vancouver
+  // CRHP list was checked). The facade is
+  // grounded in the Site Finder's own
+  // photograph of this building (Christine
+  // Leviczky Riek), judged against the proof:
+  // the Pender (south, address) elevation in
+  // map orientation -- five fluted piers rising
+  // above the parapet into pointed stepped
+  // finials, four tall upper windows with
+  // transom bars between them, the wide sign
+  // band below, and the full-width dark-framed
+  // storefront between the fluted edge
+  // pilasters. Sign audit: NO lettering
+  // portrayed -- the sign band stands blank
+  // (painted over) in the photograph of the
+  // building itself, no historic photograph of
+  // this storefront with legible lettering was
+  // found (the archival hunt returned
+  // neighbours only), and the museum
+  // recreation's lettering is not the building;
+  // the photographed civic number is not
+  // legible at the record's resolution and is
+  // not portrayed; the ground-floor tenant
+  // vinyl is dressing, not transcribed. One
+  // lit window (third bay) ships as dealt.
+  // 266.3 m from the anchor and the slice's
+  // sixty-seventh unbuilt entry.
+  // Receipts/RFC004-ART-087.md.
+  [297618712, 'kwong-man-sang-co'],
 ]);
 
 export function buildingArtKey(building) {

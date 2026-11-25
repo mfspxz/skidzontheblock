@@ -2670,6 +2670,38 @@ export const BUILDING_ART = new Map([
   // eighty-eighth unbuilt entry.
   // Receipts/RFC004-ART-108.md.
   [292483660, 'chinese-freemasons-building'],
+  // Rice World, 126 Gore Ave: NOT a building name
+  // — the tenant business (Rice World Supermarket,
+  // China Cereals & Oils Co., on the site since
+  // 1985: 'a storefront twice the size of the
+  // original and a warehouse in the back'). The way
+  // is the NORTHERN of the two flush 126 Gore
+  // buildings on the east side of Gore Ave between
+  // Powell and the mid-block lane (its south face
+  // is a party face shared with way 297830099). No
+  // heritage register entry exists for 126 Gore
+  // and no photograph of the building could be
+  // downloaded (the City Archives' 1972-73 survey
+  // photograph CVA 1095-09908 is Cloudflare-gated);
+  // the portrait is grounded in the documented
+  // facts — ONE storey, brown corrugated metal —
+  // with dealt features labelled judgement. The
+  // portrait draws the GORE AVENUE (west, address)
+  // elevation of this way's segment only: vertical
+  // brown corrugated wall under a flat parapet, one
+  // recessed roller-shutter loading bay, one dark
+  // louvered vent, one personnel door. SIGN AUDIT:
+  // NO lettering is portrayed — the RICE WORLD
+  // metallic letters and CHINA CEREALS & OILS
+  // CORPORATION LTD. lettering documented on the
+  // complex are not proven to stand on THIS way's
+  // fabric (recorded, not transcribed); the 'For
+  // Sale' signs are dressing. Exactly one lit
+  // window ships: the personnel door's lit pane,
+  // warm amber (dealt judgement). 304.9 m from the
+  // anchor, the slice's eighty-ninth unbuilt entry.
+  // Receipts/RFC004-ART-109.md.
+  [297830098, 'rice-world'],
 ]);
 
 export function buildingArtKey(building) {

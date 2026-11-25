@@ -20745,3 +20745,342 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 76 SCOPE
+  NOTE 2026-11-25: this pass records
+  the two completions landed since
+  closure pass 75 — the WO34 registry
+  repair (4fab953, 4 paths), which
+  closes the known 'The Edge'
+  EXPECTED_NAMES gap first recorded at
+  pass 74 and confirmed still open at
+  pass 75, and ART-129 (Dr. Sun Yat
+  Sen Classical Chinese Garden Gift
+  Shop), noted in flight at pass 75
+  and landed in a single commit
+  f7dba93 (117 paths). Each entry
+  below was verified the established
+  way: receipt on disk, wsign verify,
+  the receipt's presence inside its
+  named commit, and the committed
+  receipt blob's sha256 matching the
+  signed file. ART-130 (UBC Learning
+  Exchange, way 295869694) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. NOTED WITHOUT
+  BOOKING, carried in the ART-129
+  entry: commit f7dba93 modified
+  tools/wo34_art_test.mjs (the lane's
+  own WO34 registry entry) without re-
+  signing it — the suite runs green
+  (472/472, re-run by this pass) but
+  its committed content at HEAD fails
+  wsign verify; a known signature gap
+  owned by a future repair, NOT an
+  ART-129 receipt defect. Boundaries
+  stand as the receipts state them: no
+  entry below promotes a boundary its
+  receipt did not.
+- WO34 REGISTRY REPAIR — THE EDGE NAME
+  EXPECTATION RESTORED 2026-11-25
+  (receipts/WO34-EDGE-REPAIR.md,
+  commit 4fab953): the dedicated
+  repair lane closes the known
+  registry gap first recorded by
+  closure pass 74 and confirmed still
+  open by closure pass 75. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (3,679 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside 4fab953, and the
+  committed receipt blob sha256
+  1ed0a7bb… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). THE GAP AS FOUND:
+  tools/wo34_art_test.mjs
+  EXPECTED_NAMES carried NO
+  [255837632, 'The Edge'] pair — grep-
+  confirmed at HEAD 4707732 (zero hits
+  for 255837632 / 'The Edge' in the
+  suite; the list ran Tweedale Block,
+  Chinatown Plaza, Double Corridor,
+  Portland Hotel) — while
+  client/js/building-art.js had
+  carried [255837632, 'the-edge']
+  since 9b1af00 (ART-126). Since
+  WO34's name check is gated on
+  EXPECTED_NAMES, a future rename or
+  id collision on The Edge would have
+  passed silently. THE REPAIR
+  (smallest possible, one line):
+  [255837632, 'The Edge'] inserted
+  into EXPECTED_NAMES between
+  Chinatown Plaza (ART-125) and Double
+  Corridor (ART-127) — ART-126's
+  chronological position. The name
+  string is the geometry's own name
+  (ART-126's suite asserts te.name ===
+  'The Edge'; EXPECTED_NAMES is
+  checked against src.name); building-
+  art.js carries the asset key 'the-
+  edge', a different field — no
+  discrepancy, and building-art.js was
+  NOT touched. COUNTS: WO34 467/467
+  before the edit → 468/468 after, the
+  +1 exactly the restored check 'id
+  255837632 is The Edge — got The
+  Edge'. NO assertions superseded:
+  BUILDING_ART untouched (its size
+  assertion stands), and no other
+  suite asserts WO34's check total
+  (grep: '467' hits in tools/*.mjs are
+  way 1364673705 fragments and
+  coordinates). SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on the
+  receipt and on the edited suite AS
+  COMMITTED IN 4fab953 (committed
+  suite blob sha256 c7fe2cca…),
+  manifest entries exactly 1 per
+  sha256, every .sig 152 bytes,
+  committed blobs matching the signed
+  files; exactly 4 paths in the commit
+  (receipt + .sig, suite + .sig — the
+  .sigs force-added per family
+  practice); the lane's paths status-
+  clean after its post-commit restore,
+  sibling dirt untouched. PROOF: full
+  sweep at HEAD 4707732 — ART-021..128
+  sibling suites 108/108, WO34
+  468/468, boot test OK. Ledger entry
+  a5fd8e62344527af. Boundary: TEST-
+  VERIFIED. The gap this repair closed
+  remains closed at this pass's HEAD:
+  the entry is present in the
+  committed suite and WO34 runs
+  472/472 (see the ART-129 entry's
+  WO34 signature note for the suite
+  file's current signature state).
+- RFC004 ART-129 — DR. SUN YAT SEN
+  CLASSICAL CHINESE GARDEN GIFT SHOP
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-129.md, commit
+  f7dba93): the hundred-and-ninth
+  advance of the RFC-004 art slice,
+  dressed 113 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (14,189
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside f7dba93, and the
+  committed receipt blob sha256
+  17cc55a8… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  298855112 v6 = ONE building
+  (building=yes — not a roof fragment,
+  not an amalgamation, no
+  building:part ways), ~22.7 × 11.6 m
+  along the garden's north edge, its
+  east edge shared with China Maple
+  Hall (298855113, ART-121); tags
+  shop=gift, roof:colour #8a8889,
+  toilets=yes; NO levels, street
+  address or wikidata tags — nothing
+  to distrust and nothing to lean on.
+  CRHP id 20664 read in full by the
+  lane: the Gift Shop is NOT
+  individually named in its character-
+  defining elements (the ART-119
+  pattern, not ART-121/127) — the
+  named built elements are China Maple
+  Hall, the double corridor, the Jade
+  Water Pavilion, the Scholar's Study
+  and the Ting; the register does name
+  the enclosure by high white walls
+  with leak windows and bat designs on
+  the drip tiles. TRADING NAME
+  DISCLOSED, not adopted: the shop
+  trades as the Eight Treasures Gift
+  Shop (the operator's own name); the
+  registry keeps the geometry name
+  (the ART-121 variant rule). STOREYS:
+  no source states a count — the
+  portrait follows the photographs:
+  ONE storey, stated plainly. FENCED
+  OFF: China Maple Hall, Hall of One
+  Hundred Rivers & Courtyard, Ting,
+  Moon Gate, Double Corridor, Jade
+  Water Pavilion, Scholar's Study &
+  Courtyard — all seven garden
+  neighbours. PHOTOGRAPHS judged
+  SEQUENTIALLY (ART-105 rule),
+  downloads verified by SHA-1 against
+  the Commons API record held from
+  ART-121's hunt before grounding (no
+  new API call, so no 429 arose):
+  series photograph 01 (6000×4000,
+  sha1 84700027…) GROUNDS the north
+  elevation end to end; the Entrance
+  photograph (5848×3824, sha1
+  e2a4545b…) grounds the west end (the
+  plaque and wall letters glyph-
+  legible in native crops, the roof
+  stepping up in receding tile tiers,
+  the west face's shop window); series
+  14 grounds the SOUTH face from the
+  entrance court (a coin-roundel leak-
+  window row — a different face, not
+  drawn); series 19 is the garden's
+  entrance door on the Carrall lane
+  wall (not this building's fabric);
+  js03 depicts a pond-side garden
+  structure, fenced. ELEVATION DRAWN:
+  the NORTH (lane) elevation, west at
+  LEFT — white plaster wall, grey
+  stone base plinth, moulded cornice +
+  dark grey barrel-tile coping, three
+  large pierced ribbon-lattice leak
+  windows, four smaller triangular-
+  lattice leak windows, one small dark
+  red-brown door under a tiny tiled
+  hood near the east end, exactly ONE
+  lit window. SIGN AUDIT: the bronze
+  plaque (a pavilion motif over four
+  glyphs reading Zhongshan Gongyuan
+  left-to-right, AS INSTALLED) and the
+  wall letters DR. SUN YAT-SEN /
+  CLASSICAL / CHINESE / GARDEN below
+  it ARE portrayed — permanent
+  lettering on the drawn elevation,
+  verified glyph-by-glyph from the
+  Entrance photograph's native crops;
+  the G of GARDEN is worn to a ghost
+  in the photograph and the word is
+  completed from the documented name,
+  disclosed (the ART-120 rule). The
+  west face's 578 / CARRALL STREET
+  letters stand on an undrawn
+  elevation: recorded, not
+  transcribed. The entrance door's
+  wall letters and stone tablet stand
+  on the Carrall lane wall, not on
+  this building: recorded, not
+  transcribed. MASTERS (sequential
+  audit): master-c ACCEPTED (7965f294…
+  — plaque glyphs verified correct at
+  native resolution, English letter-
+  perfect, windows in the upper wall,
+  exactly one lit); master-a REJECTED
+  (4590a505… — its plaque glyphs deal
+  Zhongshan Yuan Ji, a different text:
+  Gong was never dealt and no
+  permutation of the dealt cells
+  repairs it, the ART-116/122
+  situation; its windows also run
+  full-height); master-b REJECTED
+  (913aeb5c… — both window groups
+  dealt in wrong shapes, roof tiers
+  swept into horns). BUILD (native
+  pixels only, zero resampling):
+  content 2479×667; one disclosed
+  targeted correction returned the
+  generator's base stoop and plinth
+  extension west of the documented
+  west face to plum (lit asserted
+  unchanged); background flattening
+  351,209 px (tight asserted
+  unchanged); INTERIOR PLUM POCKETS
+  measured ZERO; a uniform-stride
+  column shed 2479 → 1451 (the lit
+  pane's columns shed at the same
+  rate, 67 of 116 kept) and a row
+  growth plan (lit rows exactly once)
+  667 → 859 to exactly 2× the draw
+  rect (1451×859); DEALT VARIATION
+  DISCLOSED: the windows are dealt
+  longer and lower than the
+  photographs' upper-band placement
+  (counts, patterns, grouping and lit
+  choice are the photographs'); the
+  built asset passed visual audit (the
+  ART-119 rule). LIT INVARIANT: the
+  middle of the three large leak
+  windows glows amber behind its white
+  lattice (the ART-127 leak-window
+  device); the tight box isolates
+  exactly 3,742 px on the asset, ALL
+  inside field x 500..568, y 420..713,
+  zero strays. Asset 1451×859, sha256
+  de79beeb… (461,852 bytes), installed
+  by the chunked-append writer with
+  readback verify; build DETERMINISTIC
+  (two runs byte-identical); the
+  committed asset blob re-verified by
+  this pass from f7dba93 at de79beeb…,
+  matching the signed file. WO34
+  SIGNATURE NOTE (found by this pass,
+  recorded plainly): f7dba93 also
+  modified tools/wo34_art_test.mjs —
+  the lane's own WO34 registry entry,
+  added on the union state left by the
+  WO34-EDGE-REPAIR lane (registry
+  115→116) and re-verified green
+  before committing — but the file was
+  NOT re-signed: its committed .sig at
+  HEAD remains the repair lane's
+  signature over the pre-ART-129
+  content (c7fe2cca…), so the
+  committed suite content at HEAD
+  (sha256 17619d65…) FAILS wsign
+  verify and has NO manifest entry.
+  The suite itself is functionally
+  green (WO34 472/472, re-run by this
+  pass). This is a KNOWN SIGNATURE GAP
+  owned by a future repair, NOT an
+  ART-129 receipt defect — all four of
+  ART-129's own deliverables verify
+  (below). SIGNATURES VERIFIED FOR
+  REAL by the lane and re-verified by
+  this pass: op=verify OK on all four
+  deliverables (receipt, asset, suite,
+  registry), manifest entries exactly
+  1 each, every .sig 152 bytes, all
+  committed inside f7dba93; the lane's
+  117 paths status-clean after its
+  post-commit restore, sibling dirt
+  untouched; concurrency handled — the
+  WO34-EDGE-REPAIR lane landed mid-
+  lane (4fab953) and the worktree WO34
+  was confirmed as the union state
+  (Edge entry + this entry, size 116)
+  and re-verified green before
+  committing. PROOF: suite 26/26
+  (measured palette: 76.1% painted,
+  42.4% white plaster, 41.9% dark,
+  16.1% tile-stone grey; lit exactly
+  3742); supersede run ONCE behind a
+  two-phase count-guard (phase-1
+  totals 108+108+108+107 asserted pre-
+  write; + art128 header + History ×10
+  in 021–030 with all older History
+  blocks byte-untouched; phase-3 grep-
+  verified); full sweep ART-021..129 =
+  109/109 green, WO34 472/472
+  (registry 116), boot test OK. Ledger
+  entry fbfd2dc0f0891d39. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: UBC Learning Exchange (way
+  295869694), ART-130, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 76): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

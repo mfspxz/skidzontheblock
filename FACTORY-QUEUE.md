@@ -17079,3 +17079,210 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 58 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  57 — ART-111 (First United), noted in
+  flight at pass 57 and landed as
+  ecea31b. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-112
+  (Cecilia House, way 297830100) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-111 — FIRST UNITED
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-111.md, commit
+  ecea31b): the ninety-first advance of
+  the RFC-004 art slice, dressed 95 of
+  353 named polygons. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (11,247 bytes, .sig 152
+  bytes), wsign verify OK, present
+  inside ecea31b, and the committed
+  receipt blob sha256 d755e796…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  IDENTITY PROVEN BEFORE ANY MASTER WAS
+  TRUSTED: way 297426484 is ONE building
+  — the NEW First United tower, 320 E
+  Hastings Street, at the SE corner of
+  E Hastings × Gore (live OSM: building=
+  residential, building:levels 11,
+  entrance=main; nodes lat
+  49.2808187..49.2811688, lon
+  -123.097322..-123.096781; ~40×39 m).
+  Eleven storeys, concrete frame,
+  completed June 2026, opened July 2026
+  (first meal served from the new
+  building June 30, 2026); floors 1–4
+  the First United community facility,
+  floors 5–11 the 103–105 social housing
+  units operated by Lu'ma Native Housing
+  Society (residential entrance 438 Gore
+  Ave); NSDA Architects with Arcadis,
+  Indigenous design consultation Dr.
+  Patrick Stewart (Nisga'a) + Chief Ian
+  Campbell (Squamish), DP-2020-00721.
+  Documented exterior art: Debra Sparrow
+  (Musqueam) woven brickwork pattern,
+  Mack Paul (Musqueam) art panels on the
+  Hastings facade, Ocean Hyland
+  (Tsleil-Waututh) sunscreens on the
+  west elevation, carved house posts at
+  the entrance. HERITAGE NEGATIVES
+  DISCLOSED: the 1965 church (James Earl
+  Dudley) demolished from 2022 was NOT
+  on the Vancouver Heritage Register
+  (Heritage Commission minutes Jan 11
+  2021 state it) and NO CRHP entry
+  exists for this address — the Canada's
+  Historic Places listing at 301 E
+  Hastings is the Salvation Army temple,
+  a DIFFERENT building, fenced off, as
+  was every steep-gabled church
+  photograph of the demolished building
+  (they grounded nothing). PHOTOGRAPHS
+  judged SEQUENTIALLY (the ART-105
+  hazard rule): June 2026 completion
+  photo from the NW corner (Hastings
+  face cream with rust-red spandrel
+  bands + regular dark window grid, tall
+  glass base, woven lattice screen,
+  orange house posts — the primary
+  facade evidence), First United's own
+  July 2026 Gore entrance photo, Oct
+  2025 construction photo, 2025 + 2020
+  renderings as design intent only
+  (as-built differs; the photograph
+  governs). ELEVATION DRAWN: the
+  HASTINGS (north, address) elevation,
+  west end at the portrait's LEFT. SIGN
+  AUDIT: NO lettering portrayed — no
+  permanent tower lettering exists.
+  Recorded, not transcribed: the
+  entrance-glass '320 / FIRST UNITED'
+  (door-glass text, the ART-083 rule)
+  and the demolished church's carved
+  name stone + mural gable. PANELS (five
+  generations, sequential audit; build =
+  the ART-098 panel join with disclosed
+  remedies): panel-w2 ACCEPTED (cream
+  tower, full-width rust-red spandrel
+  bands, glass art base, two carved
+  house posts, sloping woven lattice
+  screen, exactly ONE lit window — pale
+  amber, third row, 2,928 tight-box px;
+  dealt ELEVEN window rows); panel-e2
+  ACCEPTED (segmented rust-red
+  spandrels, full-height rust-red accent
+  column at the east edge, glass art
+  base, tower lit 0; dealt THIRTEEN rows
+  at 128 px pitch vs w2's 135);
+  panel-w1 REJECTED (two lit windows,
+  spandrel tabs); panel-e1 REJECTED
+  (stepped parapet, mismatched system);
+  master-full1 REJECTED (coherent single
+  facade but seven dealt rows on a
+  1115-row content — row growth 2.30×
+  over the family 2× bound). REMEDIES
+  DISCLOSED IN FULL (native pixels only,
+  integer translation + monotonic
+  line-repeat maps, zero resampling):
+  (1) ROW-BAND DELETIONS (the
+  ART-104/108/109 precedent) — w2 loses
+  dealt rows 6+9, e2 loses rows
+  3+6+9+12, each one window row + the
+  spandrel below, both panels to the
+  documented NINE tower rows over the
+  two-storey glass base; (2) ZONE
+  ALIGNMENT GROWTH — e2 tower 1249→1308
+  rows (1.047×), base 331→441 (1.332×),
+  shared grade/base-top/parapet lines;
+  (3) STRIP WINDOWS cut at the towers'
+  measured wall lines (w2 x[45,951], e2
+  x[196,983]) so the towers ABUT as one
+  slab — a first full-content join left
+  a plum slot splitting one building
+  into two and was rebuilt; base
+  overhangs (w2 east 86 px, e2 west 64
+  px) fall outside. Dealt join defects
+  disclosed (two spandrel dialects
+  across the seam; e2's red parapet cap
+  slightly proud; base frame step at the
+  seam). LIT SCOPING DISCLOSED: the base
+  is colourful ART GLAZING whose
+  pale-amber panes share the lit
+  window's exact colour family (1,486
+  tight-box content px, measured and
+  suite-checked as disclosed art glass,
+  not hidden), so the lit invariant is
+  scoped to the WINDOW FIELD (tower zone
+  above asset row 1917), where the tight
+  box (r 232–250, g 190–210, b 98–122)
+  isolates exactly one cluster, asserted
+  by exact mask equality pre/post build
+  (asset x 805..859, y 532..650). BUILD:
+  joined content 1695×1749 grown to
+  asset 2512×2562 (2× the draw rect:
+  bounds 1256.17 × 1247.16 px plus
+  heightPx 34) by block-proportional
+  lowest-detail repeat, growth 1.482× /
+  1.465×, every source line at most
+  twice, native pixels only. Asset
+  sha256 0e819c45…, installed by the
+  chunked-append writer with readback
+  verify. SIGNATURES VERIFIED FOR REAL
+  by the lane and re-verified by this
+  pass: op=verify OK on all four
+  deliverables (receipt, asset, suite,
+  registry), manifest entries by
+  artifact sha256 exactly 1 each, every
+  .sig 152 bytes, all committed inside
+  ecea31b, committed blobs byte-identical
+  to the signed files (the other three
+  deliverables re-verified by this pass
+  against their ecea31b blobs: asset
+  0e819c45…, suite a560b7d7…, registry
+  82e74270…); the lane's 99 paths
+  status-clean after its post-commit
+  restore. PROOF: suite 21/21 (audit
+  recomputed: 353 named, exactly 95
+  dressed; null example superseded to
+  Cecilia House, way 297830100);
+  supersede run ONCE with counted
+  assertions (372 substitutions: 90
+  suites 94→95, null id 297426484 →
+  297830100, null label → 'Cecilia
+  House' in 89 with art021's standing
+  generic-label exception, History ×10
+  in 021–030, WO34 registry count 97→98
+  + EXPECTED_NAMES gain of [297426484,
+  'First United']) and grep-verified
+  (91 files carry the new count and null
+  check, 0 stale, exactly 10 ART-111
+  History blocks); full sweep
+  ART-021..111 = 91/91 green, WO34
+  400/400 (registry 98), boot test OK.
+  Ledger entry 404a147b3c6d4811.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the live
+  v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Cecilia House (way 297830100),
+  ART-112, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 58): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

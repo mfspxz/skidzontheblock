@@ -19074,3 +19074,205 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 68 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  67 — ART-121 (China Maple Hall),
+  noted in flight at pass 67 and landed
+  as 6a26af5. The entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file. ART-122
+  (Sam Kee Building, way 147226229) is
+  IN FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as
+  the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-121 — CHINA MAPLE HALL
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-121.md, commit
+  6a26af5): the hundred-and-first
+  advance of the RFC-004 art slice,
+  dressed 105 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (12,304
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 6a26af5, and the
+  committed receipt blob sha256
+  585be779… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way 298855113
+  is ONE building — the main hall of
+  the Dr. Sun Yat-Sen Classical Chinese
+  Garden, 578 Carrall St. Live OSM:
+  building=yes, layer=2, roof:colour
+  #898384, name:zh 華楓堂, alt_name
+  "Hua Feng Tang"; NO levels, street
+  address or wikidata tags — the
+  ART-113 check ran, nothing to distrust
+  or lean on; ~11.1 × 11.6 m at the
+  garden's north end. It shares its
+  west edge with the Garden Gift Shop
+  (way 298855112, a different building,
+  fenced off); the Hall of One Hundred
+  Rivers (298855114, the 2004 addition),
+  Jade Water Pavilion, Ting and Double
+  Corridor are all different structures,
+  fenced off. CRHP id 20664 read in
+  full — UNLIKE the Moon Gate
+  (ART-119), this hall IS individually
+  named in the register's
+  character-defining elements, with the
+  courtyard Taihu rock recorded as
+  positioned to direct qi into it.
+  Documented (Fête Chinoise 2024,
+  Ornamentum 2023, the Garden's own
+  site): the hall stands at the
+  garden's north end facing SOUTH onto
+  the pebble-patterned China Maple
+  Courtyard; a formal reception hall
+  with an ancestral space (altar table,
+  elders' seats), four nan-wood main
+  pillars, three interior sections,
+  mortise-and-tenon with no nails (52
+  Suzhou artisans, opened April 1986);
+  a ginkgo (China) and a maple (Canada)
+  planted outside its door. NAME
+  VARIANT DISCLOSED: grisel.net alone
+  calls it the "China-Maple Friendship
+  Hall" — every other source and the
+  building's own plaque say China Maple
+  Hall. STOREYS: no source states a
+  count — the portrait follows the
+  photographs: ONE, stated plainly.
+  PHOTOGRAPHS judged SEQUENTIALLY
+  (ART-105 rule), downloads
+  SHA-1-verified against the Commons
+  API (category 99 files + 300 m
+  geosearch 205 files hunted; 75
+  thumbnails triaged; six finalists
+  judged full-size one at a time):
+  "Dr. Sun Yat-Sen Classical Chinese
+  Garden 17" (the building's own
+  photograph: face-on south front, the
+  documented ginkgo and maple flanking
+  the door, the ancestral altar visible
+  through the open central bay) GROUNDS
+  the south elevation; "…05" is the
+  view FROM the hall's eave across its
+  courtyard (grounds the courtyard, not
+  the facade); DSC09829 corroborates
+  materials only (its subject front
+  unproven); three pond photographs
+  depict the JADE WATER PAVILION,
+  fenced off. ELEVATION DRAWN: the
+  SOUTH (courtyard) elevation — one
+  storey, three bays of deep red-brown
+  lattice with tan lower panels and
+  lattice railings, round pillars,
+  broad grey-brown curved tile roof
+  with ridge-end ornaments and
+  bat-motif drip tiles (register
+  character-defining), white plaster
+  wall stubs, stone steps and terrace.
+  SIGN AUDIT: NO lettering portrayed —
+  the 華楓堂 plaque hangs on the
+  INTERIOR face above the central
+  doorway (native crops: 堂 and 楓
+  legible glyph-by-glyph, 華 cut by the
+  door frame and fixed by the
+  DOCUMENTED NAME, disclosed — the
+  ART-120 completion situation);
+  interior lettering recorded, not
+  transcribed. MASTERS (sequential
+  audit): master-a ACCEPTED (1920×1280,
+  c1876555…: gentle roof as
+  photographed, drip tiles + rafter
+  tails, exactly one lit pane in the
+  central doors, no lettering);
+  master-b REJECTED (eave ends swept
+  into horns beyond the photographed
+  roofline; white stubs dealt as
+  full-height columns). BUILD (native
+  pixels only, zero resampling):
+  content 1751×971 at dist>45 from the
+  corner-median plum; background
+  flattening dist<=30 to the family
+  plum (1,014,093 px, lit asserted
+  unchanged); INTERIOR-SLOT CORRECTION
+  (the ART-116/120 class) filled 150 px
+  (background showing between the eave
+  drip tiles); UNIFORM-STRIDE column
+  shed (the ART-078/119 precedent — at
+  2.46× one-axis reduction a
+  detail-ranked drop would act as a
+  crop) 1751→713, and a row shed
+  971→844 (stray-bearing rows dropped
+  first — a disclosed plan rule — then
+  lowest-detail; the lit pane's rows
+  protected; pure shed, every source
+  line at most once, asserted) to
+  exactly 2× the draw rect
+  (356.42 × 421.92). The built asset
+  passed visual audit (the ART-119
+  rule); the horizontal squeeze is the
+  draw rect's own, disclosed. LIT
+  INVARIANT EXACT: the tight box
+  isolates exactly 1,552 px on the
+  shipped asset (one lattice pane of
+  the central doors, field x 267..305,
+  y 343..443), zero strays. Asset
+  713×844, sha256 2e921bc0… (595,388
+  bytes), installed by the
+  chunked-append writer with readback
+  verify; build DETERMINISTIC (re-runs
+  byte-identical). SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), manifest entries
+  exactly 1 each, every .sig 152 bytes,
+  all committed inside 6a26af5,
+  committed blobs byte-identical to the
+  signed files (asset blob re-verified
+  by this pass from 6a26af5 at
+  2e921bc0…); the lane's 109 paths
+  status-clean after its post-commit
+  restore, sibling lanes' credits/ui/
+  rust dirt untouched. PROOF: suite
+  27/27 (measured palette: 87.5%
+  painted, 2.8% white plaster, 23.6%
+  roof tile, 23.2% red-brown timber,
+  43.6% dark; lit exactly 1552);
+  supersede run ONCE with counted
+  assertions (399 substitutions +
+  History ×10 in 021–030 + WO34
+  registry 107→108 and EXPECTED_NAMES
+  gain) and grep-verified (101 suites
+  carry "exactly 105" and the Sam Kee
+  null id 147226229; residual "exactly
+  104" only in suite 120's own header
+  comments, the family convention);
+  full sweep ART-021..121 = 101/101
+  green, WO34 440/440 (registry 108),
+  boot test OK. Ledger entry
+  9cae25f9a628f182. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Sam Kee Building (way
+  147226229), ART-122, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 68): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

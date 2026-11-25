@@ -13109,3 +13109,139 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 34): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 35 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 34 —
+  ART-088 (One Ninety Five Alexander),
+  noted in flight at pass 34 and landed as
+  2948ef6. The entry below was verified
+  against its receipt on disk (wsign verify
+  OK), the receipt's presence inside its
+  named commit, and the committed receipt
+  blob's sha256 matching the signed file
+  (7aaf41ad… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 34. ART-089 (Burrard
+  Iron Works, way 295880560) is IN FLIGHT
+  at the time of this pass and is NOT
+  booked. Boundaries stand as the receipt
+  states them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-088 — ONE NINETY FIVE
+  ALEXANDER BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-088.md, commit
+  2948ef6): the sixty-eighth advance of
+  the RFC-004 art slice, dressed 72 of 353
+  named polygons. IDENTITY PROVEN FROM THE
+  WAY'S OWN EVIDENCE BEFORE ANY PHOTOGRAPH
+  WAS TRUSTED: shipped geometry (way
+  136259210, bounds, 266.6 m from the
+  anchor); OSM way read live (195
+  Alexander Street, building office,
+  building:levels 5, building:material
+  brick, height 19, flat roof); Canadian
+  Register id 7863 read in full (the
+  historic place at 191 Alexander Street —
+  the same building under the range's
+  first number, the Vancouver Heritage
+  Register listing the range 191–195
+  Alexander St, class HA; formally
+  recognized 1986/09/23, listed on the
+  Canadian Register 2007/08/01,
+  construction 1910; five-storey plus
+  basement brick and heavy timber frame
+  warehouse built for the Grand Trunk
+  Pacific Coast Steamship Company,
+  designed by Samuel Maclure and Cecil
+  Croker Fox (most likely Fox), built by
+  Baynes and Horie, Edwardian Free
+  Rationalism; converted mid-1970s to
+  offices for law firms and the Toronto
+  Dominion Bank, by 1980 the Legal
+  Services Society of BC;
+  character-defining: three-bay Alexander
+  facade, flat brick transoms defined by
+  projecting string courses, square-headed
+  windows, larger openings at street
+  level, stepped parapet with square
+  pediment over the central bay, lack of
+  any cornice); the operator's own record
+  (ONE NINETY FIVE, 195 Alexander St V6A
+  1B8; "a warehouse for decades, then a
+  bank for decades"). THE NAME: the
+  geometry's name is its own rendering of
+  the civic address, proven from the way's
+  addr tags. NAME TRAPS AVOIDED: the
+  Alexander Residence at 58 Alexander
+  (Canadian Register id 2811, ART-052);
+  One Alexander at 1 Alexander (the first
+  City Hall site); The Alexander Building
+  (way 136251343, a different polygon);
+  and "The Alexander" (only this
+  building's ground-floor event space).
+  FACADE GROUNDING: the facade is grounded
+  in the Register's own photograph of this
+  building (hpimages 26360), judged
+  against two Commons photographs of the
+  same building (WLM 2017 sha256
+  e58983d0…, WLM 2018 sha256 d0bc0cc8…,
+  both carrying Historic Places id 7863)
+  and agreeing in every testable
+  particular: three bays, four upper
+  floors of wide square-headed windows
+  with flat brick transoms and projecting
+  string courses, stepped parapet with
+  square pediment over the central bay, no
+  cornice, taller ground floor with two
+  larger dark openings. ELEVATION: the
+  Alexander Street (north,
+  address/principal) elevation in map
+  orientation. SIGN AUDIT: NO lettering
+  portrayed — the drawn elevation carries
+  no lettering in the Register's
+  photograph. RECORDED, NOT TRANSCRIBED:
+  the painted vertical sign in stacked
+  white capitals on the west face's corner
+  pier (an undrawn elevation, ART-080
+  precedent; also only partly legible at a
+  raking angle — the ART-072 legibility
+  limit); the THE ALEXANDER blade sign
+  (projecting, for the ground-floor event
+  space, ART-080/081 precedent); the glass
+  script (tenant dressing). MASTERS:
+  master-a ACCEPTED (exactly one lit sash
+  — centre sash, second floor, centre bay,
+  cell-audited before and after mapping on
+  its measured warm colour family) with
+  disclosed defects (oversized plain
+  pediment block on a deep parapet band,
+  heavy ledge string courses, full-height
+  ground-floor openings); master-b
+  REJECTED (star-glints in the lit glass,
+  round-arched ground-floor openings);
+  master-c REJECTED (asymmetric one-sided
+  parapet step contradicting the centred
+  pediment). BUILD: native pixels only,
+  zero resampling, composite 1010×1585
+  (PNG sha256 bc8ef878…), installed by the
+  chunked-append writer, readback
+  verified; columns shed by uniform stride
+  (the ART-078 form), every source column
+  at most once; rows grown by
+  block-proportional lowest-detail repeat,
+  every source row at most twice. PROOF:
+  suite 18/18; ART-021..087 + WO34
+  superseded in place and green (WO34
+  308/308, registry 75 footprints); boot
+  test OK. Boundary: TEST-VERIFIED at the
+  data level (headless import only, the
+  family standard). The portrait is NOT in
+  the live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Burrard Iron Works (way
+  295880560) — ART-089, in flight, not
+  booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 35): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

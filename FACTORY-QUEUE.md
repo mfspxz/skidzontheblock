@@ -13536,3 +13536,129 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 37): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 38 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 37 —
+  ART-091 (Boulder Hotel), noted in flight
+  at pass 37 and landed as 81f2163. The
+  entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt blob's
+  sha256 matching the signed file (4c343975…
+  on both sides), before writing — the pass
+  7 standard, held at passes 8 through 37.
+  ART-092 (The Alexander Building, way
+  136251343) is IN FLIGHT at the time of
+  this pass and is NOT booked. Boundaries
+  stand as the receipt states them: no entry
+  below promotes a boundary its receipt did
+  not.
+- RFC004 ART-091 — BOULDER HOTEL BESPOKE ART
+  2026-11-25 (receipts/RFC004-ART-091.md,
+  commit 81f2163): the seventy-first advance
+  of the RFC-004 art slice, dressed 75 of
+  353 named polygons. IDENTITY PROVEN FROM
+  THE WAY'S OWN EVIDENCE BEFORE ANY
+  PHOTOGRAPH WAS TRUSTED: shipped geometry
+  (way 136251320, bounds, 273.1 m from the
+  anchor); OSM way read live (9 West Cordova
+  Street, hotel, building:levels 3, stone,
+  start_date 1890, architect Robert Mackay
+  Fripp, heritage link to Canadian Register
+  id 2530); that Register entry read in full
+  (9 West Cordova, formally recognized
+  2003/01/14, DhRs-192; three-storey
+  stone-faced commercial building at the NW
+  corner of West Cordova and Carrall, built
+  1890 for Arthur G. Ferguson to Fripp's
+  design, third storey added before 1910;
+  character-defining: massive cubic form and
+  flat roof, coursed ashlar rough-dressed
+  sandstone with granite foundation blocks,
+  single sandstone blocks spanning
+  upper-floor openings, continuous sill
+  band, smooth-dressed sandstone cornice
+  over the main entry, 1-over-1 sash); City
+  council reports 2007/2015/2023 agreeing
+  (1-9 W Cordova, “B” listed, designated,
+  SRA rooms closed since 1978, facades
+  rehabilitated; Bauhaus 2015; Kozak at 1 W
+  Cordova by 2025 at the polygon's own
+  centre). THE NAME TRAP AT THE CENTRE OF
+  IT: the Register's own other name for this
+  building is “Ferguson Block” — one of A.G.
+  Ferguson's successive buildings of that
+  name, NOT the Ferguson Block at 6 Powell
+  (Canadian Register id 2522, ART-082).
+  PHOTOGRAPH TRAPS: three of the four
+  photographs on this building's Register
+  page depict OTHER buildings (hpimages
+  25892 = the Chinese Times Building of
+  ART-090; 25896 = a buff-brick arched
+  corner block; 26947 = an ornate
+  curved-corner stone block) and were
+  rejected against the proof; only hpimages
+  4998 depicts this building. FACADE
+  GROUNDING: the Register's one photograph
+  of this building plus five Commons
+  photographs whose camera GPS stands in
+  front of the polygon (2016 ×4, 2026 ×1),
+  agreeing in every testable particular.
+  ELEVATION: the West Cordova Street (south,
+  address) elevation in map orientation, the
+  Carrall corner at the right. CURRENT FORM
+  DEALT: the portrait deals the building's
+  current form per the 2026 photograph
+  (cleaned pale sandstone, black frames —
+  red in 2016, repainted in the
+  DP-2022-00676 rehabilitation — profiled
+  dark parapet cap, 7+7 sash, stone-surround
+  entry right of centre, west-end door,
+  exactly one lit ground-floor window). SIGN
+  AUDIT: NO lettering portrayed — the entry
+  transom's “1 / West Cordova Street” is
+  modern door glass (ART-083 precedent,
+  recorded not transcribed); the BAUHAUS
+  blade sign is a projecting tenant sign on
+  the undrawn Carrall face; Kozak window
+  text is dressing; the rust traces on the
+  2016 parapet cladding resemble letterforms
+  but no word is legible and no source
+  documents parapet lettering (the ART-072
+  limit). MASTERS: master-a ACCEPTED
+  (coursed stone, 7/7 sash, sill band, stone
+  entry surround, exactly one lit window)
+  with disclosed defects (the lit window
+  dealt as a two-pane sash rather than a
+  broad storefront pane, the entry an open
+  black void, ground storefronts narrower
+  than the photographs'); master-b REJECTED
+  (four storeys dealt against the documented
+  three, smooth walls); master-c REJECTED
+  (invented patterned parapet frieze,
+  dithered pale-yellow lit glass). BUILD:
+  native pixels only, zero resampling,
+  composite 1369×1447 (PNG sha256
+  1a290be2…), installed by the
+  chunked-append writer, readback verified;
+  content 1137×1397 by the painted-fraction
+  rule, BOTH axes grown by
+  block-proportional lowest-detail repeats,
+  every source column and row at most twice;
+  the one lit window asserted pre/post by
+  exact mask equality through the index
+  maps. PROOF: suite 19/19; ART-021..090 +
+  WO34 superseded in place and green (WO34
+  320/320, registry 78 footprints); boot
+  test OK. Boundary: TEST-VERIFIED at the
+  data level (headless import only, the
+  family standard). The portrait is NOT in
+  the live v15 bundle (which carries through
+  ART-072); it rides the next deploy. Next:
+  The Alexander Building (way 136251343) —
+  ART-092, in flight, not booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 38): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

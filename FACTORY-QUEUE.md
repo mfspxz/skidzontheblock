@@ -16190,3 +16190,158 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 53 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  52 — ART-106 (Lion Hotel), noted in
+  flight at pass 52 and landed as
+  776432d. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-107
+  (Byrnes Block, way 136251327) is
+  IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand
+  as the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-106 — LION HOTEL
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-106.md, commit
+  776432d): the eighty-sixth advance of
+  the RFC-004 art slice, dressed 90 of
+  353 named polygons. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (13,737 bytes, .sig 152
+  bytes), wsign verify OK, present
+  inside 776432d, and the committed
+  receipt blob sha256 810892c7…
+  matching the signed file. IDENTITY
+  PROVEN BEFORE ANY MASTER WAS TRUSTED:
+  way 297829602 is the Lion Hotel, 324
+  Powell Street — live OSM: hotel, 4
+  levels, operator Lookout Housing and
+  Health Society, nodes lat
+  49.28273..49.28307, lon
+  −123.09724..−123.09701; the City of
+  Vancouver Powell Street (Japantown)
+  Historical and Cultural Review, entry
+  48: '316 Powell Street - Lion Hotel,
+  1912' — Chinese owners/builders, a
+  rooming house continuously since
+  1912, Japanese ownership to 1942.
+  REGISTER NEGATIVE DISCLOSED: NO
+  Canadian Register entry for 316/324
+  Powell — the full CRHP Vancouver list
+  was checked and carries no 300-block
+  Powell entry; no architect is named
+  in any source found, stated plainly.
+  ADDRESS DUALITY DISCLOSED: the
+  directories give 316 (1930 'Lion
+  Rooms', the 1941 Japanese directory's
+  Raion Ryokan, 'Lion Hotel' 1942/43/
+  49); the operator and OSM use 324;
+  City FOI 2024-589 addresses it as
+  '316 POWELL STREET (316 – 324 POWELL
+  STREET)'. NAME TRAPS KEPT OUT:
+  Burrard Rooms at 324½ Powell (Review
+  entry 49 — a separate rooming house
+  inside the same OSM polygon's span,
+  disclosed); King Rooms, 326 Powell
+  (the next way, 297829603); 314
+  Powell's restaurant building — an
+  Instagram post's AI summary
+  misattributes it to the Lion, caught:
+  the Lion appears only at that post's
+  frame edges, read directly. All
+  photographic judgements were made on
+  sequential reads and PIL crops (the
+  ART-105 hazard rule). ELEVATION
+  DRAWN: the Powell Street (south)
+  elevation — the documented west
+  elevation is a blank party wall with
+  NO windows, so the one-lit-window
+  device cannot honestly apply to it,
+  disclosed; five windows per floor is
+  disclosed dealt judgement from
+  partial frame-edge photographs — no
+  straight-on full elevation photograph
+  exists, stated plainly. SIGN AUDIT:
+  two signs ARE portrayed — the SW
+  pier's panel 瑞獅旅館 via the
+  disclosed ART-069 stencil correction
+  (master A dealt the wrong characters;
+  the building's own glyphs were
+  segmented from its 2025 photograph,
+  masks kept in scratch, 館's mask from
+  the glyph as it survives under its
+  blue overpaint; verified
+  glyph-by-glyph on the corrected
+  master and again on the shipped
+  asset; changes confined to the four
+  glyph cells, asserted) — and the east
+  pier's 'Lion' script + HOTEL
+  capitals, dealt glyph-correct.
+  Recorded, not transcribed: the
+  west-wall LION HOTEL band + MONET
+  mural, the King ROOMS panel, the '324
+  POWELL ST.' band, and the 1974 blade
+  sign. Masters B/C/D rejected (C dealt
+  five storeys); five master defects
+  disclosed on the receipt. BUILD:
+  asset lion-hotel.png 1090×2514,
+  sha256 7631fa22…; the build is
+  deterministic — a re-run reproduced
+  it byte-for-byte; the family lit band
+  isolates exactly one window (21,395
+  content px, no recalibration);
+  installed by the chunked-append
+  writer with readback verify.
+  SUPERSEDE SLIP DISCLOSED, not hidden:
+  the lane's script closing-total
+  assert copied 348 from ART-105 —
+  every per-file substitution was
+  individually asserted and the
+  post-state grep-verified: 352 counted
+  substitutions, 0 stale strings, WO34
+  at 93, History ×10 in 021–030,
+  disclosed on the receipt. RESTORE
+  HICCUP DISCLOSED: an initial
+  post-commit git restore --staged
+  attempt silently failed on a pathspec
+  typo and was re-run correctly — the
+  real index verified clean for the
+  lane's 94 paths. SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), manifest entries
+  present, every .sig 152 bytes,
+  committed blobs byte-identical to the
+  signed files; the HEAD blob for
+  building-art.js equals the signed
+  file hash exactly. PROOF: suite
+  20/20 (audit recomputed: 353 named,
+  exactly 90 dressed; null example
+  superseded to Byrnes Block, way
+  136251327); full sweep ART-021..106 =
+  86/86 green, WO34 380/380 (registry
+  93), boot test OK. Ledger entry
+  810b243c99a7a85a. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Byrnes Block (way 136251327),
+  ART-107, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 53): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

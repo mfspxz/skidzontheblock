@@ -16862,3 +16862,220 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 57 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  56 — ART-110 (The McIntosh Block),
+  noted in flight at pass 56 and landed
+  as d323f1a. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-111
+  (First United, way 297426484) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-110 — THE McINTOSH BLOCK
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-110.md, commit
+  d323f1a): the ninetieth advance of
+  the RFC-004 art slice, dressed 94 of
+  353 named polygons. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (11,448 bytes, .sig 152
+  bytes), wsign verify OK, present
+  inside d323f1a, and the committed
+  receipt blob sha256 83216d84…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  IDENTITY PROVEN BEFORE ANY MASTER WAS
+  TRUSTED — THE CENTRAL FINDING: way
+  299755488 is the AMALGAMATED Army &
+  Navy Cordova parcel — ONE OSM polygon
+  covering THREE separately listed
+  buildings, named for the westernmost:
+  McIntosh Block, 36 W Cordova (CRHP
+  8560, built 1890 for Hayes &
+  McIntosh, Mainland Meat Market; three
+  cast iron pillars, rusticated stone
+  pilasters with decorated consoles,
+  semi-circular-arched third-floor
+  windows with architraves + string
+  course); Callister Block, 30 W
+  Cordova (CRHP 8559, built 1891, Sehl
+  Furniture; heavy cornice with central
+  entablature; four bays, west bay
+  doubled; segmented stone lintels,
+  rusticated sills; cast iron columns);
+  Dunn-Miller Block, 8 W Cordova (CRHP
+  8557, built 1888, architect Noble S.
+  Hoffar, other name Lonsdale Block;
+  five bays, twin rooftop pediments,
+  alternating segmental/triangular
+  window pediments, bracketed stone
+  cornices, rusticated stone piers).
+  All three Register listings read in
+  full; corroborated by Heritage
+  Vancouver and the 2025–26 City
+  rezoning file RZ-2025-00014
+  (facade-only retention; the file also
+  calls 36 W Cordova the 'Hayes &
+  McIntosh Block'). NO SEPARATE
+  POLYGONS EXIST for Dunn-Miller or
+  Callister — this portrait dresses all
+  three, and NO FUTURE ADVANCE SHOULD
+  DRESS THEM AGAIN. Fenced off: the
+  A&N Hastings building (different
+  parcel); Sam Kee (ART-097) + Chinese
+  Times (ART-098) across Carrall; the
+  Dunn Block (ART-101) — a DIFFERENT
+  building from Dunn-Miller despite the
+  near-identical names. DISCLOSED
+  CONFLICT, NOT SETTLED: the Register's
+  Dunn-Miller '180 foot (55 metre)'
+  facade cannot fit the measured 64.75
+  m frontage beside the photographed
+  bay counts (it would leave <10 m for
+  McIntosh + Callister against five
+  photographed windows/floor each) —
+  the portrait follows the photographs
+  + measured frontage; dealt shares
+  McIntosh 27.0% / Callister 19.3% /
+  Dunn-Miller 53.6% labelled judgement
+  from the Register bay divisions.
+  PHOTOGRAPHS judged SEQUENTIALLY (the
+  ART-105 hazard rule): Commons
+  X-Files set + the three CRHP
+  thumbnails + a travel-blog
+  Dunn-Miller close-up. vancouver.ca
+  PDFs Cloudflare-gated for curl — the
+  Luxton conservation plans NOT
+  obtained, disclosed. ELEVATION DRAWN:
+  the CORDOVA (north, Register-address)
+  elevation of the whole parcel, west
+  end at the portrait's LEFT: McIntosh,
+  Callister, Dunn-Miller. SIGN AUDIT:
+  NO lettering portrayed — no permanent
+  facade lettering legible on this
+  elevation in any photograph judged.
+  Recorded, not transcribed: A&N SALE
+  posters, hanging banners, storefront
+  sign bands (changeable dressing); no
+  permanent lettering recorded for the
+  undrawn lane elevation. PANELS (five
+  generations, sequential audit; build
+  = the ART-098 panel join, integer
+  translation only, bases aligned on
+  the storefront grade): panel-1b
+  McIntosh ACCEPTED (exactly three
+  levels, arched top floor + string
+  course, five rectangular second-floor
+  windows, rusticated pilasters with
+  consoles, storefront four dark bays
+  on the documented THREE cast-iron
+  pillars, warm red-brown brick,
+  exactly ONE lit window — 34,680
+  strict-band px, second floor);
+  panel-1 REJECTED (four dealt levels
+  for a three-storey building);
+  panel-2 Callister ACCEPTED (heavy
+  cornice + central entablature, two
+  upper floors, cream segmented
+  lintels, cast-iron storefronts, lit
+  0; the dealt left cluster carries two
+  narrow slits flanking the documented
+  double west bay — the join window
+  keeps pair + ONE dealt slit + three
+  singles, the other slit and dealt
+  fourth single fall outside,
+  disclosed); panel-3 Dunn-Miller W
+  ACCEPTED (one rooftop pediment, six
+  windows/floor, alternating caps dealt
+  imperfectly 5 triangular/1 segmental
+  top floor, bracketed band, rusticated
+  pier, lit 0); panel-4b Dunn-Miller E
+  ACCEPTED (second pediment top-right,
+  six windows/floor alternating caps
+  both floors, rusticated end pier,
+  dark storefronts, lit 0; trim dealt
+  brighter than panel-3, disclosed);
+  panel-4 REJECTED (113 strict-band
+  noise px in rusty pediment trim,
+  un-isolable at r≥210 (94) and r≥230
+  (30), blue-grey storefront glass).
+  JOIN DEFECTS DISCLOSED: cornice steps
+  at the seams (dealt facade heights
+  1909..2165 px); the family
+  painted-content rule trims the east
+  pediment needle tip 31 content rows —
+  narrow flat top ships, rule
+  unchanged; McIntosh cornice
+  greenish-rust tint; McIntosh
+  second-floor windows slightly rounded
+  tops; Callister strip vertically
+  cropped to its content rows (its dark
+  plum classifies painted against the
+  joined corner median; the crop
+  removes NO facade pixel; its join sky
+  is the canvas fill). BUILD: content
+  3924×2134 grown to asset 4664×3619
+  (2× the draw rect) by
+  block-proportional lowest-detail
+  repeat, growth 1.189× / 1.696×, every
+  source line at most twice, native
+  pixels only; lit mask exact-equality
+  pre/post (34,680 → 69,965 px as
+  shipped). Asset sha256 9c5c183f…,
+  installed by the chunked-append
+  writer with readback verify.
+  SIGNATURES VERIFIED FOR REAL by the
+  lane and re-verified by this pass:
+  op=verify OK on all four deliverables
+  (receipt, asset, suite, registry),
+  manifest entries by artifact sha256
+  exactly 1 each, every .sig 152 bytes,
+  all committed inside d323f1a,
+  committed blobs byte-identical to the
+  signed files (the committed asset
+  blob re-verified from HEAD at
+  9c5c183f…); the lane's 98 paths
+  status-clean after its post-commit
+  restore. PROOF: suite 18/18 (audit
+  recomputed: 353 named, exactly 94
+  dressed; null example superseded to
+  First United, way 297426484);
+  supersede run ONCE with counted
+  assertions (368 substitutions: 89
+  suites 93→94, null id 299755488 →
+  297426484, null label → 'First
+  United' in 88 with art021's standing
+  generic-label exception, History ×10
+  in 021–030, WO34 registry count
+  96→97 + EXPECTED_NAMES gain of
+  [299755488, 'The McIntosh Block']) and
+  grep-verified (90 files carry the new
+  count and null check, 0 stale,
+  exactly 10 ART-110 History blocks);
+  full sweep ART-021..110 = 90/90
+  green, WO34 396/396 (registry 97),
+  boot test OK. Ledger entry
+  ee5a292257820d62. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: First United (way 297426484),
+  ART-111, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 57): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

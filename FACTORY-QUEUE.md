@@ -14739,3 +14739,202 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 44): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 45 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  44 — ART-098 (Chinese Cultural Centre,
+  main block), noted in flight at pass
+  44 and landed as 211b528. The entry
+  below was verified the established
+  way: receipt on disk, wsign verify,
+  the receipt's presence inside its
+  named commit, and the committed
+  receipt blob's sha256 matching the
+  signed file. ART-099 (North Star
+  Hotel, way 299753771) is IN FLIGHT at
+  the time of this pass and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not. SHARED-INDEX OBSERVATION
+  (recorded here as a warning, NOT
+  repaired by this pass): ART-098's
+  lane flagged that the repo's shared
+  real index holds staged deletions
+  (`D `) on other lanes' paths, and this
+  pass independently observed 17 staged
+  deletions in the real index at pass
+  time: client/assets/buildings/
+  chinatown-manor-iii.png, client/
+  assets/buildings/chinese-cultural-
+  centre.png and its .sig, client/
+  assets/buildings/cooper-place.png,
+  client/assets/buildings/sun-ah-
+  hotel.png, client/assets/buildings/
+  the-view.png, client/assets/buildings/
+  west-hotel.png, receipts/PLAYTEST-HUD-
+  READABILITY.md, receipts/RFC004-ART-
+  063.md, receipts/RFC004-ART-067.md,
+  receipts/RFC004-ART-077.md, receipts/
+  RFC004-ART-084.md, receipts/RFC004-
+  ART-093.md, receipts/RFC004-ART-098.md
+  and its .sig, and tools/
+  rfc004_art098_test.mjs and its .sig.
+  HEAD is untouched and every lane
+  commits via temporary indexes, so
+  nothing is lost; but any future lane
+  committing FROM the real index would
+  carry these deletions with it — the
+  observation stands here so that lane
+  is warned. This pass did NOT unstage
+  or repair any of them: its repair
+  scope is FACTORY-QUEUE.md and its
+  .sig only, per fencing.
+- RFC004 ART-098 — CHINESE CULTURAL
+  CENTRE (MAIN BLOCK) BESPOKE ART
+  2026-11-25 (receipts/RFC004-ART-098.md,
+  commit 211b528): the seventy-eighth
+  advance of the RFC-004 art slice,
+  dressed 82 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (14,840
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 211b528, and the
+  committed receipt blob sha256
+  dba4ba5e… matching the signed file.
+  IDENTITY PROVEN BEFORE ANY MASTER WAS
+  TRUSTED: way 298855110 is the MAIN
+  Chinese Cultural Centre building, 50
+  East Pender Street — live OSM:
+  amenity=community_centre, wikidata
+  Q28224474, its nodes spanning Carrall
+  → Columbia on the Pender frontage, the
+  west/central main block. It is NOT
+  ART-094's East Wing (way 867181096,
+  555 Columbia Street), which ART-094's
+  receipt proved a distinct building
+  sharing the same wikidata item; the
+  two portraits ground in different
+  evidence. This way carries NO
+  architect, date or levels tags of its
+  own. DOCUMENTARY RECORD: the
+  organisation founded 1973; the 1978
+  competition won by James K. M. Cheng;
+  the complex opened September 14, 1980
+  (the building's own plaque); the Lam
+  Auditorium 1986; Joe Wai's 1998
+  building is the East Wing only.
+  ATTRIBUTION RE-EXAMINED FOR THIS WAY
+  SPECIFICALLY (not inherited from
+  ART-094): Cheng rests on the
+  documents, not on OSM tags; the date
+  tension is disclosed, not settled —
+  the plaque's 1980 against Parks
+  Canada's '1981-86' bracket. HERITAGE
+  NEGATIVES DISCLOSED: no Canadian
+  Register entry ('Chinese Cultural'
+  occurs 0 times in the full CRHP
+  Vancouver list, grep-verified); no
+  Vancouver Heritage Register entry
+  found; the building's standing is as
+  a named newer cultural resource of
+  the Chinatown National Historic Site
+  (2011), HA-1. No source states a
+  storey count — stated plainly on the
+  receipt; the photographed Pender
+  elevation is two storeys and the
+  massing follows the photograph.
+  PHOTOGRAPH: Wikimedia '41552-Vancouver
+  (36799644524).jpg' (sha256 23a55078…)
+  — the very file ART-094 rejected for
+  the East Wing because it depicts THIS
+  building. SIGN AUDIT: BOTH signs ARE
+  portrayed, each glyph-verified
+  character-by-character at native
+  crops — the parapet sign (three-
+  diamond logo + 中華文化中心 in brushed
+  silver over CHINESE CULTURAL CENTRE)
+  and the entrance band (red calligraphy
+  中華文化中心 + black CHINESE CULTURAL
+  CENTRE); no stencil needed. The
+  railing banner and gift-shop lettering
+  are changeable dressing, recorded not
+  transcribed; the door-glass '50' is
+  recorded, not transcribed (the
+  ART-083 rule). DISCLOSED BUILD REMEDY
+  — THREE-PANEL JOIN (this build's
+  remedy, named on the receipt): the
+  5829×3426 asset's ≤2× growth bound
+  needs content ≥2915×1713, and three
+  whole-facade masters (1920×1104,
+  2192×1152, 2048×1216) all fell short
+  on both axes; the facade was
+  therefore generated as three
+  1280×1920 panels (west 833e2ec3…,
+  middle edb0fb6b…, east 7d690fab…) and
+  joined by integer vertical translation
+  only — railing centroids measured
+  (1112 / 1055 / 973), dy 0 / −57 / −139,
+  common window 3840×1781 — native
+  pixels only, zero resampling. The
+  content box is 3840×1719 after the
+  ART-097 remedy in row form (+8 of the
+  joined master's own plum rows on a
+  3840×1711 rule box); growth 1.518× /
+  1.993×, every source line at most
+  twice (asserted); the lit mask is
+  exact through both index maps (3,697
+  pre → 11,156 shipped, exactly one lit
+  window). Rejected takes disclosed:
+  master-a (two lit windows, an invented
+  logo pylon), panel-m (the sign block
+  dealt as a stepped pyramid, the logo
+  twice), panel-m2 (correct but a
+  shorter facade span). Dealt defects
+  disclosed: the parapet and base lines
+  step at the two seams (the panels
+  dealt at slightly different vertical
+  scales); plum shades differ slightly
+  at the seams; and THREE lions ship
+  where the building has two — the west
+  panel's entrance lion plus the central
+  passage pair. SIGNATURES VERIFIED FOR
+  REAL (the ART-095 lesson applied):
+  receipt, asset, suite and registry all
+  wsign-signed (key d452a6b7bdefd1ac);
+  op=verify OK on each, manifest entries
+  present, the .sig files 152 bytes.
+  PROOF (as recorded on the receipt):
+  suite 21/21; supersede run once with
+  counted assertions (77 suites 81 → 82,
+  null example moved to North Star Hotel,
+  way 299753771, History blocks in
+  021-030, WO34 registry 84 → 85
+  footprints) and grep-verified on every
+  pattern, with ONE DISCLOSED INCIDENT:
+  the first WO34 anchor missed the
+  St. James' entry's escaped-apostrophe
+  closing bytes (\'], per od), the
+  suites had already landed with exact
+  counts, and WO34 was applied separately
+  with its own counted assertions — no
+  file double-superseded; full sweep
+  ART-021..098 + WO34 = 79/79 green,
+  boot OK, re-confirmed at HEAD (098
+  21/21, WO34 348/348, 021 15/15);
+  native-pixel build, asset 5829×3426,
+  PNG sha256 69b44d73…, installed by the
+  chunked-append writer, readback
+  verified; ledger entry a810a0340110a75b,
+  grep-verified. Boundary: TEST-VERIFIED
+  at the data level (the receipt's own
+  proof, headless suites — the family
+  standard). The portrait is NOT in the
+  live v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: North Star Hotel (way 299753771),
+  ART-099, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 45): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

@@ -20533,3 +20533,215 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 75 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  74 — ART-128 (Portland Hotel), noted
+  in flight at pass 74 and landed in a
+  single commit c621c5a (116 paths).
+  The entry below was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-129
+  (Dr. Sun Yat Sen Classical Chinese
+  Garden Gift Shop, way 298855112) is
+  IN FLIGHT at the time of this pass
+  and is NOT booked. STILL OPEN, noted
+  without booking: WO34's EXPECTED_NAMES
+  still lacks its 'The Edge' entry —
+  re-checked at this pass's HEAD and
+  carried in the entry below.
+  Boundaries stand as the receipt
+  states them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-128 — PORTLAND HOTEL
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-128.md, commit
+  c621c5a): the hundred-and-eighth
+  advance of the RFC-004 art slice,
+  dressed 112 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (10,266
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside c621c5a, and the
+  committed receipt blob sha256
+  602b6554… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  224056913 = ONE building, the NEW
+  Portland Hotel, 20 West Hastings
+  Street — live OSM building=hotel,
+  levels=10, flats=88, operator
+  Portland Hotel Society Community
+  Services Society; the
+  operator:wikidata tag Q17092512
+  denotes the OPERATOR SOCIETY, not
+  the building (checked, not
+  inherited — the ART-123 rule); the
+  building carries NO wikidata or
+  heritage tag of its own. Ten storeys
+  of supportive housing by Nick
+  Milkovich Architects Inc. with
+  Arthur Erickson, landscape Cornelia
+  Hahn Oberlander, structure C.Y. Loh
+  & Associates. HERITAGE NEGATIVE
+  stated plainly: NO CRHP entry for
+  this building, not on the Vancouver
+  Heritage Register. NAME TRAP (the
+  ART-092 pattern in new form): CRHP
+  id 5095, the Pennsylvania Hotel, 412
+  Carrall Street, lists 'Portland
+  Hotel' among its OTHER NAMES — PHS
+  bought THAT building in 2001; a
+  DIFFERENT building, fenced off
+  entirely with its photographs. The
+  society's name descends from the
+  ORIGINAL Portland Hotel; City
+  records call this building the NEW
+  Portland Hotel. CONFLICTS DISCLOSED,
+  not settled: completion 1999
+  (Guidebook; Canadian Architect;
+  TCLF) vs 2000 (City inventory/
+  strategy; Erickson obituary);
+  storeys 10 (OSM; City strategy;
+  TCLF; 2023 DP report) vs 9 (one
+  press account) — portrait follows
+  10; units 86 (City inventory/
+  strategy) vs 87 (1998 City doc; one
+  press account) vs 88 (OSM flats;
+  2023 DP report); the 1997 council
+  lease report's 72 units are
+  planning-stage. PHOTOGRAPHS judged
+  SEQUENTIALLY (ART-105 rule),
+  downloads hash-verified: the
+  OPERATOR'S OWN photograph (PHS
+  listing, sha256 8f28ab44…) GROUNDS
+  the north elevation; FENCED: the
+  Commons '18 West Hastings' photo
+  depicts the Burns Block (ART-113's
+  building); both panoramio 'Skid Row'
+  frames are East Hastings scenes with
+  junk GPS; Commons geosearch 300 m /
+  50 files found NO photograph of this
+  building — the portrait rests on the
+  operator's photograph + the
+  Guidebook description (ART-123
+  precedent). ELEVATION DRAWN: the
+  NORTH (West Hastings, address)
+  elevation, west at LEFT — pale
+  silvery-grey vertically ribbed metal
+  panel cladding, four projecting
+  glazed bay stacks with warm
+  bronze-brown spandrel panels, narrow
+  vertical slit windows in the flat
+  fields, the top two floors stepped
+  back under a sloped metal mansard
+  cap with dormer windows, the tall
+  glazed cafeteria ground floor with a
+  recessed central entrance, exactly
+  ONE lit window. SIGN AUDIT: NO
+  lettering portrayed — none
+  documented or glyph-legible (the
+  bunting across the bays is
+  dressing). MASTERS (sequential
+  audit): master-a ACCEPTED
+  (17f44f6a… — on-brief in every
+  particular); master-b REJECTED
+  (06b86cfe… — square punched windows
+  dealt across the flat fields where
+  the photograph carries only slit
+  windows, three bay stacks for the
+  photographed four-plus, entrance
+  dealt at the far left). BUILD
+  (native pixels only, zero
+  resampling): content 1331×1425;
+  background flattening 144,131 px
+  (tight + flat-core masks asserted
+  unchanged); INTERIOR PLUM POCKETS
+  1,749 px in 334 components (largest
+  53) classified anti-alias speckle in
+  the glass/mullion texture — the
+  ART-120 leak class measured ZERO,
+  correction 0 px; uniform growth
+  plans on both axes (the lit pane's
+  lines at exactly once, every other
+  line at most twice) to exactly 2×
+  the draw rect (2479×2458). The built
+  asset passed visual audit (the
+  ART-119 rule). LIT INVARIANT
+  HONESTLY SCOPED (ART-122/125
+  precedent): the bronze spandrels are
+  amber-family — the family tight box
+  counts 94,192 px on the asset,
+  disclosed; the calibrated flat-core
+  box (pane fill median (253,190,114)
+  vs spandrels' (235,158,121)) isolates
+  exactly 1,157 px in the one lit
+  pane's 8 mullion components, ALL
+  inside field x 857..985, y 771..823,
+  zero strays. Asset 2479×2458, sha256
+  f32ed6ec… (1,774,653 bytes),
+  installed by the chunked-append
+  writer with readback verify; build
+  DETERMINISTIC (two runs
+  byte-identical); the committed asset
+  blob re-verified by this pass from
+  c621c5a at f32ed6ec…, matching the
+  signed file. WO34 NOTE (re-checked
+  by this pass at HEAD c621c5a): the
+  known registry gap is STILL OPEN —
+  tools/wo34_art_test.mjs
+  EXPECTED_NAMES carries NO
+  [255837632, 'The Edge'] pair (the
+  list runs Tweedale Block, Chinatown
+  Plaza, Double Corridor, Portland
+  Hotel with no Edge entry), while
+  BUILDING_ART in client/js/
+  building-art.js has carried
+  [255837632, 'the-edge'] since
+  9b1af00 — the gap is WO34's name
+  expectation only, remains a KNOWN
+  REGISTRY GAP owned by a future
+  repair, NOT an ART-128 defect.
+  SIGNATURES VERIFIED FOR REAL by the
+  lane and re-verified by this pass:
+  op=verify OK on all four
+  deliverables (receipt, asset, suite,
+  registry), manifest entries exactly
+  1 each, every .sig 152 bytes, all
+  committed inside c621c5a; the lane's
+  116 paths status-clean after its
+  post-commit restore, sibling dirt
+  untouched. PROOF: suite 26/26
+  (measured palette: 92.2% painted,
+  30.5% pale metal, 40.3% dark, 4.0%
+  bronze spandrel; flat-core lit
+  exactly 1157, zero outside the
+  field); supersede run ONCE behind a
+  two-phase count-guard (phase-1
+  totals 107/107/107/106 asserted
+  pre-write; one abort-and-fix cycle
+  on a wrapped header phrase,
+  disclosed in scratch); full sweep
+  ART-021..128 = 108/108 green, WO34
+  467/467 (registry 115), boot test
+  OK. Ledger entry 164af277632f187a.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Dr. Sun Yat Sen
+  Classical Chinese Garden Gift Shop
+  (way 298855112), ART-129, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 75): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

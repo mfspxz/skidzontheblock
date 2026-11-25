@@ -18674,3 +18674,198 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 66 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  65 — ART-119 (Moon Gate), noted in
+  flight at pass 65 and landed as
+  e0a313b. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-120
+  (Water Street Garage, way 136571589)
+  is IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand as
+  the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-119 — MOON GATE
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-119.md, commit
+  e0a313b): the ninety-ninth advance
+  of the RFC-004 art slice, dressed 103
+  of 353 named polygons. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (13,515 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside e0a313b, and the
+  committed receipt blob sha256
+  fb7254b9… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way
+  1369715858 is a STRUCTURE, not a
+  building — live OSM: building=roof,
+  layer=2, roof:colour #716c72, the
+  ~5.0 × 4.9 m roof polygon over the
+  Moon Gate inside the Dr. Sun Yat-Sen
+  Classical Chinese Garden, 578 Carrall
+  Street (garden way 456158488; CRHP id
+  20664 read in full: completed 1986,
+  the first authentic Ming
+  Dynasty-style scholar's garden built
+  outside China; the Moon Gate is NOT
+  individually named in the register's
+  character-defining elements,
+  disclosed); NO levels/address/
+  wikidata tags — the ART-113 check
+  ran, nothing to distrust and nothing
+  to lean on; the gate touches the Main
+  Courtyard (way 1369715857) west and
+  the Double Corridor (way 1369715859)
+  south; the Jade Water Pavilion (way
+  1369715860) is a different structure,
+  fenced off. PHOTOGRAPHS judged
+  SEQUENTIALLY (the ART-105 hazard
+  rule): DISCLOSED NEGATIVE — NO
+  verified face-on photograph of this
+  exact gate after an exhausted hunt
+  (Commons category ~110 files + 300 m
+  geosearch reviewed; the official
+  Visitor Guide PDF truncated on every
+  download and grounded nothing); the
+  portrait rests on the OSM record, the
+  register entry and the complex's
+  documented moon-gate type (a Commons
+  through-the-gate photograph — its
+  Flickr GPS falls outside both garden
+  polygons, disclosed: it proves the
+  TYPE, not this gate); two grisel.net
+  circular-opening photographs fenced
+  off as pavilion-screen fabric.
+  ELEVATION DRAWN: the WEST elevation
+  facing the Main Courtyard — white
+  plastered wall, centred circular
+  opening with grey stone ring
+  surround, dark grey tile roof band
+  with upturned eave ends, dark
+  red-brown lattice doors opened flat
+  against the wall, grey stone
+  threshold step, ONE amber lantern
+  glowing in the dark passage inside
+  the circle; dealt specifics beyond
+  the documented type labelled
+  JUDGEMENT. SIGN AUDIT: NO lettering
+  portrayed — the one photographed wall
+  plaque is illegible AND that
+  photograph's gate identity is
+  unproven, so the plaque is OMITTED
+  entirely, recorded, not transcribed.
+  MASTERS (sequential audit): master-a
+  ACCEPTED (1280×1920, 9c9c7c92…:
+  square wall, single roof, ring,
+  doors, step, exactly one lantern, no
+  lettering); master-b REJECTED
+  (1920×1280, 55118488…: a triple-roof
+  gatehouse range for a square 5×5 m
+  gate block). BUILD (native pixels
+  only, zero resampling): content =
+  master-a's bbox at dist>45 from its
+  corner-median plum (68,29,72),
+  1244×1451 — then TWO DISCLOSED
+  EVENTS: (1) a first build on the
+  ART-116 detail-ranked drop plan was
+  REJECTED ON VISUAL AUDIT
+  (deterministic and lit-exact, but at
+  ~4× reduction the drop acted as a
+  detail-maximizing crop — wall shed
+  entire, ring vanished, doors
+  survived, composition collapsed;
+  discarded); (2) the shipped build =
+  measured BACKGROUND FLATTENING (the
+  ART-117 precedent, threshold dist
+  ≤30: 352,465 px to the family plum
+  (89,25,91), zero of them inside the
+  circular opening) + UNIFORM-STRIDE
+  SHED (the ART-078 precedent): evenly
+  spaced lines to 287×368, composition
+  preserved; built content pasted
+  centred (16 px margins) on a plum
+  canvas. LIT ELEMENT: exactly one
+  ships — the amber lantern in the
+  passage (the gate has no windows);
+  the tight box (r>=200, g 120..195, b
+  55..135, r-b>=85) isolates exactly
+  2,857 px on the master, all inside
+  the lantern, zero strays; the shed
+  sheds lit lines at the uniform rate —
+  protection DECLINED because the
+  lantern's 88 source columns would
+  consume 28% of the width budget (the
+  ART-078 starvation lesson) — so the
+  shipped count is the measured shed
+  subset: exactly 161 px (field x
+  168..187, y 210..241), zero strays,
+  asserted in build and suite. Asset
+  319×400 = exactly 2× the draw rect
+  (bounds 159.53 × 158.16 px plus
+  heightPx 42), sha256 4c9df8c5…
+  (134,379 bytes), installed by the
+  chunked-append writer with readback
+  verify; build DETERMINISTIC (a re-run
+  reproduced the asset byte-for-byte).
+  ONE IN-FLIGHT CORRECTION recorded:
+  the suite's first heightPx
+  replication was a wrong name-based
+  variant (39 vs the family's id-based
+  42) — caught by the suite's own
+  height check, fixed to the
+  WO34/ART-suite formula, asset
+  unchanged. SIGNATURES VERIFIED FOR
+  REAL by the lane and re-verified by
+  this pass: op=verify OK on all four
+  deliverables (receipt, asset, suite,
+  registry), manifest entries by
+  artifact sha256 exactly 1 each, every
+  .sig 152 bytes, all committed inside
+  e0a313b, committed blobs
+  byte-identical to the signed files
+  (asset blob re-verified by this pass
+  from HEAD at 4c9df8c5…); the lane's
+  107 paths status-clean after its
+  post-commit restore. PROOF: suite
+  27/27 (palette floors floored below
+  measured: 66.5% painted, 11.2% white
+  plaster, 11.7% roof grey, 4.0% door
+  red-brown, 71.8% dark; lit ≥120 of
+  the measured 161, all inside the
+  lantern field); supersede run ONCE
+  with counted assertions (391
+  substitutions + History ×10 in
+  021–030 + WO34 registry count 105→106
+  and EXPECTED_NAMES gain) and
+  grep-verified (99 files carry the new
+  count + null check, null example
+  superseded to Water Street Garage,
+  way 136571589; 0 stale, exactly 10
+  ART-119 History blocks); full sweep
+  ART-021..119 = 99/99 green, WO34
+  432/432 (registry 106), boot test
+  OK. Ledger entry 8511ab1235c7111a.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Water Street Garage
+  (way 136571589), ART-120, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 66): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

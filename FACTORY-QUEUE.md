@@ -15736,3 +15736,140 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 50 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  49 — ART-103 (Beacon Hotel), noted in
+  flight at pass 49 and landed as
+  388a25d. The entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file. ART-104
+  (British Columbia Electric Railway
+  Company Terminal, way 224056914) is
+  IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand
+  as the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-103 — BEACON HOTEL
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-103.md, commit
+  388a25d): the eighty-third advance of
+  the RFC-004 art slice, dressed 87 of
+  353 named polygons. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (11,179 bytes, .sig 152
+  bytes), wsign verify OK, present
+  inside 388a25d, and the committed
+  receipt blob sha256 fef23163…
+  matching the signed file. IDENTITY
+  PROVEN BEFORE ANY MASTER WAS TRUSTED:
+  way 299753772 is the Beacon Hotel,
+  7 West Hastings Street — live OSM:
+  building:levels 4, brick, Victorian
+  Italianate, start_date 1900, operator
+  Portland Hotel Society, heritage link
+  to Canadian Register id 8617. Register
+  id 8617 read in full (Fed/Prov/Terr
+  identifier DhRs-212; formally
+  recognized 2003/01/14);
+  character-defining: six-bay
+  fenestration, arched openings on the
+  second storey, three large squared
+  bays on the fourth, ornate sheet-metal
+  cornice with finialed brick pilasters,
+  ornamental brickwork above
+  third-storey windows. EARLIER NAMES
+  DISCLOSED as this building's own name
+  history, never normalized: Pacific
+  Rooms, Shasta Hotel, Grand Central
+  Rooms. NEIGHBOURS KEPT OUT AND PROVEN
+  DISTINCT: North Star Hotel (5 West
+  Hastings, ART-099) stands east and
+  appears at the facade photograph's
+  east edge, contributing no fabric;
+  Merchants Bank (1 West Hastings,
+  ART-095) is further east at Carrall
+  and not in frame. PHOTOGRAPH TRAP
+  CAUGHT: Commons '7 West Hastings
+  Vancouver.jpg' (Mpeel 2022, GPS on
+  this frontage) — the same file
+  ART-099's lane set aside as 'the
+  neighbour' — depicts THIS building
+  and grounds the facade; a first
+  EXIF-rotated presentation briefly
+  suggested a vertical blade sign that
+  does not exist, and all facts were
+  taken from the transposed image
+  (recorded on the receipt). SIGN
+  AUDIT: the fascia BEACON HOTEL IS
+  portrayed — glyph-verified in the
+  photograph, on the accepted master,
+  and on the shipped asset at native
+  crop (B-E-A-C-O-N H-O-T-E-L; no
+  stencil needed). The three '7 WEST
+  HASTINGS ST' plaques recorded, not
+  transcribed (the ART-083 rule).
+  MASTERS — five generated: E ACCEPTED
+  (exactly four floors in the
+  Register's order; six master-E
+  defects disclosed on the receipt).
+  A, B, C and D REJECTED (storey count,
+  swapped arch/rectangular floors, and
+  slab defects). Exactly one lit window
+  ships: the second storey's fifth
+  arched window (strict band isolates
+  11,928 px on the master, 18,326 px
+  as shipped, exact mask equality
+  pre/post). BUILD: content 964×2077
+  grown to the asset 1448×2809 (2× the
+  draw rect) by block-proportional
+  repeat of the lowest-detail lines,
+  native pixels only, zero resampling;
+  the lit mask is exact-equality
+  pre/post (18,326 px as shipped).
+  Asset sha256 c97ae407…, installed by
+  the chunked-append writer with
+  readback verify. SIGNATURES VERIFIED
+  FOR REAL by the lane: op=verify OK
+  on all four deliverables (receipt,
+  asset, suite, registry), manifest
+  entries present by artifact sha256
+  (exactly one each), every .sig 152
+  bytes, all committed inside 388a25d,
+  the committed asset blob
+  byte-identical to the signed asset;
+  the lane's 91 committed paths were
+  status-clean after its post-commit
+  git restore --staged, and the suite
+  re-ran 21/21 post-commit. PROOF:
+  suite 21/21 (audit recomputed: 353
+  named, exactly 87 dressed; null
+  example superseded to British
+  Columbia Electric Railway Company
+  Terminal, way 224056914); supersede
+  run ONCE with counted assertions
+  (340 substitutions) and grep-verified;
+  full sweep ART-021..103 = 83/83
+  green, WO34 368/368 (registry 90),
+  boot test OK. Ledger entry
+  8f07e2e02eb75689. Boundary:
+  TEST-VERIFIED at the data level.
+  The portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: British Columbia Electric
+  Railway Company Terminal (way
+  224056914), ART-104, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 50): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

@@ -9301,3 +9301,207 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 12): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 13 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 12 —
+  ART-067 (the art slice continuing
+  outward). The entry below was verified
+  against its receipt on disk (wsign
+  verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file, before writing — the
+  pass 7 standard, held at passes 8, 9,
+  10, 11 and 12. ART-067 landed after the
+  v14 bundle was assembled (from HEAD
+  95a4fc3) and is NOT in it; it rides the
+  next bundle, stated on its entry.
+  ART-068 (Town and Robinson Block, way
+  136571585) is IN FLIGHT at the time of
+  this pass and is NOT booked. Boundaries
+  stand as the receipt states them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC-004 ART 067 — THE VIEW DONE
+  2026-11-24 (receipts/RFC004-ART-067.md):
+  forty-seventh advance. The View, OSM
+  way 482919232, 250 Powell Street (the
+  corner of Powell Street and Gore
+  Avenue; also 211 Gore Avenue and 275
+  Cordova Street per the City record) —
+  the former Vancouver Remand Centre,
+  built 1981 to the design of Richard
+  Henriquez (founding partner, Henriquez
+  Partners), closed 2002, renovated
+  2014-15 by Henriquez Partners (Gregory
+  Henriquez; contractor Mierau) into
+  affordable housing on floors 2-7 over
+  the Downtown Community Court (level 1
+  and the lower level), operated by The
+  Bloom Group in partnership with
+  BladeRunners. HERITAGE STATUS — A
+  DISCLOSED NEGATIVE: no Canadian
+  Register entry names this building
+  (the Register's Vancouver Powell
+  Street listings are 34/52/58/100-102
+  Powell, other buildings) and no
+  Vancouver Heritage Site Finder entry
+  was found — a 1981 institutional
+  block, never listed. There is
+  therefore no register statement of
+  character-defining elements to ground
+  the dress; the facade is grounded in
+  the photographic evidence of the
+  building itself (the Mierau contractor
+  gallery). ELEVATION DISCLOSED: the
+  portrait draws the Gore Avenue
+  elevation — the principal, fully
+  photographed facade (Mierau 2475,
+  straight-on, is the ground truth: a
+  glass curtain-wall block of five
+  window rows bookended by red-brick end
+  walls, over one tall blank red-brick
+  podium band, a grey louver band
+  interrupted at centre by the court
+  entrance canopy, and a glazed ground
+  floor); the Powell Street (address)
+  elevation is the slab's brick north
+  end, documented only obliquely, and
+  is NOT the drawn elevation.
+  DISCREPANCIES DISCLOSED, NOT SETTLED:
+  the unit count — the way and the
+  Province say 96 units, the City
+  housing-covenant text in FOI release
+  2020-321 says 95 (the portrait carries
+  no number; the registry comment
+  records the way's 96); the youth
+  units — 37 in the Province's 2014
+  release vs 38 in its 2015 factsheet;
+  the build date — the Province says
+  built 1981, a UCLA Luskin account
+  calls it a "1973 former remand
+  center" (the provincial record is
+  followed; the portrait carries no
+  date); the storey count — the way
+  tags 7 levels and the sources put the
+  housing on floors 2-7 over the court
+  level, but the photographed Gore glass
+  block shows five window rows over the
+  podium band (the portrait carries the
+  photograph's five rows); the way's
+  website tag now returns 404 (the
+  operator attribution is corroborated
+  by the provincial record independently
+  of the dead link). BUILT:
+  client/assets/buildings/the-view.png —
+  1839×4321, 1,637,086 bytes, sha256
+  92a7739e…, EXACTLY 2× its draw rect +
+  registry entry [482919232, 'the-view'].
+  SIGN AUDIT: NO permanent building-name
+  lettering stands on the building —
+  "THE VIEW" appears in no photograph —
+  and none was portrayed. The one
+  lettered element fixed to the building
+  is the court entrance canopy's
+  DOWNTOWN COMMUNITY COURT lettering
+  with the 211 number: fixed
+  institutional signage for the
+  ground-floor court tenancy, NOT
+  transcribed (the masters were prompted
+  with a blank canopy and the accepted
+  master carries none). Tenant and
+  dressing signage on the ground-floor
+  glass was not transcribed either.
+  SEVEN masters: master2 REJECTED on
+  massing (the glass block steps in, the
+  brick end walls detached red slabs
+  floating at the top corners, the brick
+  reading as horizontal siding, lit
+  windows carrying sparkle highlights),
+  master3 REJECTED on massing and
+  fenestration (the block steps in at
+  mid-height, end walls flanking only
+  the top two rows, small-paned grid
+  windows against the photographed wide
+  windows, lit windows subdivided into
+  panes), master4 REJECTED on
+  fenestration (a dense small-pane plaid
+  grid of some seven rows against the
+  documented five rows of wide windows,
+  its amber reading as two double-width
+  units spanning two bays each),
+  master5 REJECTED on dress and light
+  (flat salmon brick with sparse glyph
+  marks against the photograph's coursed
+  brick, three lit windows), master6 and
+  master7 REJECTED on geometry (content
+  rows cannot reach the target under the
+  two-copies cap; a landscape-format
+  return), master1 ACCEPTED — the
+  correct band sequence (brick end
+  towers above the roofline, five rows
+  of wide blue-grey windows in the pale
+  spandrel checker, some with cream
+  blinds, the blank coursed brick podium
+  band, the grey louver band, the blank
+  canopy, the glazed ground floor with
+  centre doors) and EXACTLY TWO flat
+  amber lit windows (12,722 and 9,387
+  lit px asserted by the build before
+  compositing; 0 lit px anywhere else).
+  Accepted-master defects disclosed, not
+  repainted: the brick end towers stand
+  only above the roofline as two narrow
+  shafts, detached from the glass block
+  by black wedges, where the photographed
+  brick ends flank the glass block at
+  full height; each tower face carries
+  two small windows where the
+  photographed tower face is blank (the
+  building's small tower windows stand
+  in the cheek beside the glass and the
+  master moved them onto the face); five
+  window bays against the photographed
+  frontage's roughly eleven — the
+  standing rect-fiction compression.
+  BUILD NOTE — THE FIRST IN THE SLICE:
+  the target height (4321) exceeds twice
+  the accepted master's content height
+  (2091 → at most 4182 under the series'
+  every-source-row-at-most-twice cap,
+  short 139), because this building's
+  plan depth (footprint 2102.40 px deep)
+  forces it. The source frame is
+  therefore the master's full height ×
+  its content width, and the master's
+  black head margin (74 rows) and foot
+  margin (75 rows) are carried as
+  surround blocks inside the asset; the
+  cap itself is NOT broken — every
+  source row and column is still used at
+  most twice, asserted by the build.
+  The painted share (67.5%) stands below
+  the family norm for that reason, and
+  the suite's palette floors are set to
+  this portrait's measured reality.
+  Build: columns grew 902 by
+  block-proportional repeat over five
+  measured segments, rows grew 2081 by
+  block-proportional repeat over seven
+  measured blocks, native pixels only,
+  zero resampling. Proof:
+  rfc004_art067_test 19/19 (dressed
+  count 51), ART-021..066 superseded in
+  place, WO34 224/224, BOOT OK; full
+  sweep on the final tree 49/49 suites
+  green. Commit 1036953. TEST-VERIFIED
+  in-tree. NOT in the v14 bundle (landed
+  after its assembly) — rides the next
+  bundle. NEXT IN SLICE ORDER: Town and
+  Robinson Block (way 136571585) —
+  ART-068, IN FLIGHT at this pass, not
+  booked.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 13): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

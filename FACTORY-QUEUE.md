@@ -10117,3 +10117,242 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 16): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 17 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 16 —
+  ART-071 (the art slice continuing
+  outward). The entry below was verified
+  against its receipt on disk (wsign
+  verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file, before writing — the
+  pass 7 standard, held at passes 8, 9,
+  10, 11, 12, 13, 14, 15 and 16. ART-071
+  landed after the v14 bundle was
+  assembled (from HEAD 95a4fc3) and is NOT
+  in it; it rides the next bundle, stated
+  on its entry. ART-072 (Holden Building,
+  way 299582433) is IN FLIGHT at the time
+  of this pass and is NOT booked.
+  Boundaries stand as the receipt states
+  them: no entry below promotes a boundary
+  its receipt did not.
+- RFC-004 ART 071 — ABRAMS BLOCK DONE
+  2026-11-24 (receipts/RFC004-ART-071.md):
+  fifty-first advance. Abrams Block, OSM
+  way 136571588, 212 Carrall Street — the
+  east side of Carrall Street between
+  Powell and Cordova in Gastown. A
+  two-storey masonry commercial building
+  of 1887, Victorian Italianate, formally
+  recognized 2003/01/14 under Vancouver
+  Charter s.593 (Canadian Register id
+  2512, Fed/Prov/Terr identifier
+  DhRs-106), one of the oldest buildings
+  in Vancouver still standing at its
+  original location; the Register's other
+  names are the Tremont Hotel and the
+  Kings Hotel, and it records that "the
+  Abrams Block was advertised as
+  Vancouver's first brick-clad hotel, the
+  Tremont". The Register names no
+  architect or builder and none is
+  claimed. Identity verified four ways:
+  the shipped geometry, the OSM way
+  itself (212 Carrall Street, commercial,
+  Victorian Italianate, 2 levels, masonry,
+  start_date 1887, heritage link to
+  Register id 2512, Wikidata Q102338458),
+  the Canadian Register entry read in
+  full, and the photographs + City record
+  (two Wikimedia Commons photographs of
+  the Carrall facade as facade ground
+  truth, a third Commons photograph of
+  the lane elevation corroborating the
+  Register's side-and-rear description,
+  the Register's own front-elevation
+  photograph agreeing; the Vancouver
+  Heritage Register line "210-212 CARRALL
+  ST — Abrams Block — M, HRA, HA"; the
+  City's 2006 council report on the
+  rehabilitation recording the site as
+  two structures, and Merrick
+  Architecture's project record of the
+  rehabilitation completed 2008). The
+  Register's character-defining elements
+  fix the dress: low scale and
+  symmetrical two-storey massing,
+  rectangular plan, flat roof, siting on
+  the property lines; masonry
+  construction — flush-struck painted
+  brick on the front facade (see the
+  disclosure below), common red brick
+  side and rear walls; bracketed
+  pediments over the front facade's
+  second-floor window openings;
+  double-hung 1-over-1 wood-sash windows
+  on the front facade (2-over-2 on side
+  and rear); a heavy bracketed wooden
+  cornice with panel detail between the
+  brackets; and a recessed horizontal
+  sign band on the upper facade above the
+  window pediments. The original wooden
+  balcony projecting from the second
+  floor is long gone; the portrait
+  carries the photographed form — the
+  small iron Juliet balconies at two
+  windows — not the documented
+  full-width balcony. THE ADDRESS IS
+  DISCLOSED, NOT SETTLED: the way and the
+  Canadian Register give 212 Carrall
+  Street; the City register lists the
+  range 210-212, and the Commons
+  photograph's two storefront doors are
+  numbered 210 and 212 — the building
+  spans both numbers. The portrait
+  carries no number; no source was
+  silently preferred. Storeys, date,
+  material and style agree across every
+  source (2 levels, 1887, masonry,
+  Victorian Italianate). ONE FURTHER
+  DISCLOSURE — "PAINTED BRICK": the
+  Register's character-defining text
+  describes the front facade as
+  flush-struck PAINTED brick; the
+  photographs show variegated natural
+  red-brown brick tones. The portrait
+  follows the photographs (the building
+  as it stands); the Register wording
+  stands on the receipt, not hidden.
+  ELEVATION: the portrait draws the
+  Carrall Street (address) elevation —
+  the Register's first-named elevation
+  and the elevation both Commons front
+  photographs document. The lane
+  elevation and the rear three-storey
+  structure across the courtyard (the
+  second of the site's two structures in
+  the 2006 council report) are NOT on the
+  drawn elevation — the series draws one
+  elevation per building. SIGN AUDIT: one
+  permanent lettered element stands on
+  the building and it is portrayed
+  letter-exact: the recessed horizontal
+  sign band's raised letters — large dark
+  serif capitals set into the brick above
+  the window pediments, reading ABRAMS
+  BLOCK (11 glyphs, widely spaced). The
+  Register names the band a
+  character-defining element, and the
+  lettering was verified glyph-by-glyph
+  on dedicated crops of the photograph,
+  the accepted master, and the shipped
+  composite. NOT transcribed: the
+  ground-floor café's window lettering
+  (tenant signage on glass), the yellow
+  FOR LEASE banner hung on the second
+  floor in the photographs (changeable
+  dressing), the door numbers 210 and
+  212, and the neighbouring buildings'
+  signs. TWO masters: master2 REJECTED on
+  the documented details (its windows
+  drawn four-paned with a vertical
+  mullion against the Register's
+  documented 1-over-1 sashes; its frieze
+  flattened into a plain olive band, the
+  panel-and-corbel detail — a
+  character-defining element — lost; its
+  storefront reduced to three bays with a
+  single central double door against the
+  photograph's full glazing run; invented
+  octagon medallions on its storefront
+  band; its variegated brick was the
+  better of the two, but the load-bearing
+  details were wrong), master1 ACCEPTED
+  (the panelled frieze with olive-grey
+  trim, recessed panels and fluted
+  corbels; the sign ABRAMS BLOCK verified
+  glyph-by-glyph; six pedimented 1-over-1
+  windows; iron Juliet balconies at the
+  second and fifth windows; the dark
+  storefront band; the glazed storefront
+  between brick piers; and exactly two
+  lit windows — the second window's lower
+  sash and the fourth window).
+  Accepted-master defects disclosed, not
+  repainted: the brick is drawn in a flat
+  salmon-red where the photographs show
+  variegated red-brown brick, each brick
+  a slightly different shade; the
+  recessed sign band is drawn with a hard
+  rectangular outline where the
+  photograph's band is a subtler recessed
+  strip in the brick; the frieze panels
+  are drawn brown-filled where the
+  photograph's panels read as brick
+  fields inside the painted trim
+  outlines; the second window is lit in
+  its lower sash only, where the fourth
+  is lit in both — the count is the
+  series' two, the placement and the
+  degree are the master's; the storefront
+  is drawn as two glazed units with a
+  narrow centre door where the
+  photograph's glazing runs more
+  continuously across both street
+  numbers. BUILD: content 1485×1200 →
+  2410×903 — columns grew 925 by
+  block-proportional repeat over six
+  measured window-centred segments
+  (quotas allocated over each segment's
+  unprotected columns), rows shed 297 by
+  block-proportional lowest-detail drop
+  over five measured blocks (drop quotas
+  [37, 19, 72, 12, 157]); every source
+  column and row used at most twice,
+  asserted; SIGN INK PROTECTION asserted:
+  every column carrying letter ink in the
+  sign band's row band — 494 columns — is
+  used EXACTLY ONCE in the column map,
+  and the letter rows are EXEMPT from the
+  row shed, so no letter is stretched or
+  torn — with the caveat disclosed on the
+  receipt: the letters sit directly on
+  brick with no board behind them, the
+  ink test is calibrated to the letter
+  cores, and columns whose dark count
+  falls below the threshold are soft
+  shadow edges which may take a second
+  copy; the lit audit finds EXACTLY TWO
+  lit windows (9,351 and 23,236 lit px
+  pre-build; 9,900 and 26,146 post-build
+  inside the two windows' mapped boxes),
+  apart from 12 amber-test pixels outside
+  the boxes (trim highlights — the
+  ART-069/070 stray class, counted, not
+  hidden); native pixels only, zero
+  resampling. BUILT:
+  client/assets/buildings/abrams-block.png
+  — 2410×903, 992,361 bytes, sha256
+  5ecd4513…, EXACTLY 2× its draw rect +
+  registry entry [136571588,
+  'abrams-block']. Measured palette:
+  85.8% painted, 37.6% brick, 22.6%
+  glass, 17.7% dark, 7.4% olive, 1.66%
+  lit. Proof: rfc004_art071_test 19/19
+  (dressed count 55), ART-021..070
+  superseded in place, WO34 240/240,
+  BOOT OK; full sweep on the final tree
+  53/53 suites green. Commit e430d34.
+  TEST-VERIFIED in-tree. NOT in the v14
+  bundle (landed after its assembly) —
+  rides the next bundle. NEXT IN SLICE
+  ORDER: Holden Building (way 299582433)
+  — ART-072, IN FLIGHT at this pass, not
+  booked. 312 Main (295876023) remains
+  excluded — WO-9's cop shop.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 17): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

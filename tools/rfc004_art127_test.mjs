@@ -63,8 +63,8 @@
 // 2,180 px on the asset (the shed's stride subset of the master's
 // 6,628 px, disclosed), ALL inside the window field x 312..343,
 // y 575..791, zero strays. The audit invariant counts 353 named
-// polygons with exactly 111 dressed; the null example moves to
-// Portland Hotel (way 224056913).
+// polygons with exactly 112 dressed; the null example moves to
+// Dr. Sun Yat Sen Classical Chinese Garden Gift Shop (way 298855112).
 
 import { readFileSync, existsSync } from 'node:fs';
 import { DTES_BUILDINGS } from '../client/js/dtes-geometry.js';
@@ -113,11 +113,11 @@ check('WO-4 storefront card funky-winker-beans still present',
 check('WO-4 storefront card the-44 still present',
   STOREFRONT_CARDS.some((c) => c.key === 'the-44'));
 
-// audit: 353 named polygons, exactly 111 dressed
+// audit: 353 named polygons, exactly 112 dressed
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 111 named polygons dressed', dressedNamed.length === 111);
+check('exactly 112 named polygons dressed', dressedNamed.length === 112);
 
 // Double Corridor identity
 const dc = DTES_BUILDINGS.find((b) => Number(b.id) === 1369715859);
@@ -125,8 +125,8 @@ check('geometry carries way 1369715859', !!dc);
 check('way 1369715859 is named Double Corridor', dc && dc.name === 'Double Corridor');
 check('buildingArtKey resolves Double Corridor to double-corridor',
   buildingArtKey({ id: 1369715859 }) === 'double-corridor');
-check('buildingArtKey stays null for the next unbuilt slice entry (Portland Hotel)',
-  buildingArtKey({ id: 224056913 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Dr. Sun Yat Sen Classical Chinese Garden Gift Shop)',
+  buildingArtKey({ id: 298855112 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/double-corridor.png';

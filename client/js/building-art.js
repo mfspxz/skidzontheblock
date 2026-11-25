@@ -4139,6 +4139,147 @@ export const BUILDING_ART = new Map([
   // 334.2 m from the anchor.
   // Receipts/RFC004-ART-127.md.
   [1369715859, 'double-corridor'],
+  // ART-128: Portland Hotel -- way
+  // 224056913 is ONE building, the NEW
+  // Portland Hotel, 20 West Hastings
+  // Street (live OSM: building=hotel,
+  // building:levels=10, building:flats
+  // =88, amenity=social_facility,
+  // operator Portland Hotel Society
+  // Community Services Society; the
+  // operator:wikidata tag Q17092512
+  // denotes the OPERATOR society, not
+  // the building -- checked, not
+  // inherited (the ART-123 rule); the
+  // building carries NO wikidata or
+  // heritage tag of its own). Ten
+  // storeys of supportive housing by
+  // Nick Milkovich Architects Inc.
+  // with Arthur Erickson, landscape
+  // Cornelia Hahn Oberlander, on a
+  // City-owned site leased to the
+  // Portland Hotel Society (the 1997
+  // council lease report). HERITAGE
+  // NEGATIVE stated plainly: NO CRHP
+  // entry for this building and not
+  // on the Vancouver Heritage
+  // Register. NAME TRAP (the ART-092
+  // pattern): CRHP id 5095, the
+  // Pennsylvania Hotel, 412 Carrall
+  // Street (1906, William T.
+  // Whiteway), lists "Portland Hotel"
+  // among its OTHER NAMES -- that
+  // building was once called the
+  // Portland and PHS bought it in
+  // 2001 for restoration; it is a
+  // DIFFERENT building, fenced off
+  // entirely, as are its photographs.
+  // The society's name descends from
+  // the ORIGINAL Portland Hotel (the
+  // 1991 DERA conversion named after
+  // Portland, Oregon; PHS founded
+  // 1993); PHS's own listing for this
+  // building: "Named after our first
+  // establishment"; City records call
+  // it the NEW Portland Hotel.
+  // CONFLICTS DISCLOSED, not settled:
+  // completed 1999 (Guidebook to
+  // Contemporary Architecture in
+  // Vancouver; Canadian Architect;
+  // TCLF "relocated a short distance
+  // in 1999") vs 2000 (City Non-
+  // Market Housing Inventory; the
+  // City's 2007 supportive-housing
+  // strategy; the Erickson obituary);
+  // storeys 10 (OSM; City strategy;
+  // TCLF; a 2023 City DP report) vs
+  // 9 (one press account); units 86
+  // (City inventory + strategy) vs
+  // 87 (a 1998 City program doc; one
+  // press account) vs 88 (OSM flats;
+  // the 2023 DP report); the 1997
+  // lease report's 72 units are a
+  // planning-stage number. Portrait
+  // follows 10 storeys. FENCED OFF:
+  // the Pennsylvania Hotel (above);
+  // the Burns Block, 18 West Hastings
+  // (ART-113's building -- the
+  // Commons "18 West Hastings" photo
+  // depicts IT, not this way); the
+  // white-brick neighbour at the
+  // grounding photograph's left edge.
+  // Portrait: the NORTH (West
+  // Hastings, address) elevation,
+  // west at LEFT -- pale silvery-grey
+  // vertically ribbed metal panel
+  // cladding (the Guidebook's "robust
+  // metal cladding" and "variegated
+  // street elevation"), four
+  // projecting glazed bay stacks with
+  // warm bronze-brown spandrel
+  // panels, narrow vertical slit
+  // windows in the flat fields, the
+  // top two floors stepped back under
+  // a sloped metal mansard cap with
+  // dormer windows, the tall glazed
+  // cafeteria ground floor with a
+  // recessed central entrance.
+  // Grounded in the OPERATOR'S OWN
+  // photograph of this elevation
+  // (PHS's Portland Hotel listing,
+  // sha256 8f28ab44...) judged
+  // sequentially with native PIL
+  // sampling, plus the Guidebook's
+  // description; the Commons
+  // geosearch's two panoramio "Skid
+  // Row" frames depict East Hastings
+  // scenes (junk GPS, fenced), and
+  // no Commons file depicts this
+  // building. SIGN AUDIT: NO
+  // lettering portrayed -- no
+  // permanent facade lettering is
+  // documented or glyph-legible in
+  // the grounding photograph (the
+  // bunting flags across the bays
+  // are dressing). Build: master-a
+  // accepted (master-b rejected:
+  // square punched windows dealt
+  // across the flat fields where the
+  // photograph carries only slit
+  // windows, three bay stacks for
+  // the photographed four-plus, the
+  // entrance dealt at the far left);
+  // background flattening (144,131
+  // px); interior plum pockets 1,749
+  // px in 334 components, largest 53,
+  // classified anti-alias speckle in
+  // the glass/mullion texture -- the
+  // ART-120 leak class measured
+  // ZERO, correction 0 px; uniform
+  // growth plans on both axes (lit
+  // lines at exactly once, every
+  // other line at most twice) to
+  // exactly 2x the draw rect
+  // (2479x2458); the built asset
+  // passed visual audit (the ART-119
+  // rule). LIT INVARIANT HONESTLY
+  // SCOPED (the ART-122/125
+  // precedent): the bronze spandrels
+  // are amber-family -- the family
+  // tight box counts 94,192 px on
+  // the asset (disclosed); the
+  // calibrated flat-core box
+  // (r>=242, g 175..215, b 70..125,
+  // r-b>=125; the pane's fill median
+  // (253,190,114) against the
+  // spandrels' (235,158,121))
+  // isolates exactly 1,157 px in the
+  // one lit pane's 8 mullion
+  // components, ALL inside field
+  // x 857..985, y 771..823, zero
+  // strays. 334.9 m from the anchor.
+  // Receipts/RFC004-ART-128.md.
+  [224056913, 'portland-hotel'],
 ]);
 
 export function buildingArtKey(building) {

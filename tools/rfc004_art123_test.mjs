@@ -141,7 +141,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 111 named polygons dressed', dressedNamed.length === 111);
+check('exactly 112 named polygons dressed', dressedNamed.length === 112);
 
 // Swift Canadian Packing House Extension identity
 const sw = DTES_BUILDINGS.find((b) => Number(b.id) === 136251324);
@@ -149,8 +149,8 @@ check('geometry carries way 136251324', !!sw);
 check('way 136251324 is named Swift Canadian Packing House Extension', sw && sw.name === 'Swift Canadian Packing House Extension');
 check('buildingArtKey resolves Swift Canadian Packing House Extension to swift-canadian-packing-house-extension',
   buildingArtKey({ id: 136251324 }) === 'swift-canadian-packing-house-extension');
-check('buildingArtKey stays null for the next unbuilt slice entry (Portland Hotel)',
-  buildingArtKey({ id: 224056913 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Dr. Sun Yat Sen Classical Chinese Garden Gift Shop)',
+  buildingArtKey({ id: 298855112 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/swift-canadian-packing-house-extension.png';

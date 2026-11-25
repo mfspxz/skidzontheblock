@@ -19276,3 +19276,190 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 69 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  68 — ART-122 (Sam Kee Building),
+  noted in flight at pass 68 and landed
+  as 5763401. The entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file. ART-123
+  (Swift Canadian Packing House
+  Extension, way 136251324) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as
+  the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-122 — SAM KEE BUILDING
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-122.md, commit
+  5763401): the hundred-and-second
+  advance of the RFC-004 art slice,
+  dressed 106 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (14,054
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 5763401, and the
+  committed receipt blob sha256
+  c202db0d… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: way 147226229
+  is ONE building — the Sam Kee
+  Building, 8 West Pender Street. Live
+  OSM: building=commercial, levels=2,
+  start_date=1913, width=1.5m; live
+  edges 1.68/28.47/1.90/29.01 m. CRHP
+  id 2814 read in full (1913, Bryan and
+  Gillam for Chang Toy's Sam Kee
+  Company, after the City expropriated
+  most of the lot for the Pender
+  widening; Guinness "shallowest
+  commercial building in the world";
+  character-defining elements incl.
+  the shallow envelope, projecting
+  second-floor bays, the sloping roof
+  over the bays with central pediment,
+  the central curved parapet with the
+  date 1913, the wood dado, blank side
+  walls with single arched ground
+  windows and corner quoins).
+  WIKIDATA VERIFIED: the way's tag
+  Q4263314 is THIS building (label +
+  coords inside the bbox + P477 =
+  2814 — the ART-116 outcome, not the
+  ART-113 trap). CONFLICTS DISCLOSED,
+  not settled: depths 1.50 m (ground;
+  = the way's width tag) vs 1.8 m
+  (upper, through the bays) vs the
+  way's own 1.68/1.90 m short edges;
+  the owner's renaming "World's Famous
+  Building" and the trading name Jack
+  Chow Insurance Building stand beside
+  the register's name; NO storey
+  conflict (register/Wikipedia/OSM
+  all say 2 + basement).
+  PHOTOGRAPHS judged SEQUENTIALLY
+  (ART-105 rule), downloads
+  SHA-1-verified against the Commons
+  API (category = 19 files): the two
+  2024 near-face-on Pender elevations
+  GROUND the facade; the Carrall side
+  view grounds the end wall (blank,
+  blue-grey quoins, one arched ground
+  window) and the blade sign's
+  placement; the older oblique
+  corroborates; the teal mass behind
+  the parapet is a taller NEIGHBOUR,
+  fenced off; the 1937 photograph
+  documents the since-altered
+  storefront and grounded nothing.
+  ELEVATION DRAWN: the PENDER STREET
+  (north, address) elevation, west
+  (Carrall) at LEFT. SIGN AUDIT: the
+  gold serif 1913 on the central
+  curved parapet IS portrayed —
+  permanent facade lettering, register
+  character-defining, glyph-verified
+  on native crops of the photograph,
+  the accepted master and the shipped
+  asset; the white 8 on the transom
+  GLASS is recorded, not transcribed
+  (the ART-083/120 rule); the
+  projecting Jack Chow Insurance neon
+  blade sign and all window neon are
+  tenant dressing, recorded not
+  transcribed. MASTERS (sequential
+  audit): master-b ACCEPTED
+  (glyph-perfect 1913, wicket booths,
+  dado grilles, exactly one lit pane);
+  master-a REJECTED (its third date
+  glyph malformed beyond reading —
+  "19?3" — and no wicket booths; no
+  permutation can repair a glyph never
+  dealt).
+  BUILD (native pixels only, zero
+  resampling): content 2154×713 (bbox
+  measured on the ORIGINAL master —
+  the flattened background sits at
+  dist 50 from the master's own plum,
+  disclosed); background flattening
+  738,322 px; INTERIOR-SLOT CORRECTION
+  measured at ZERO px (this master
+  dealt no interior slots); protected
+  shed on both axes (sign + lit lines
+  at exactly once, 176 columns + 215
+  rows protected, every source line at
+  most once) to 1795×658 = exactly 2×
+  the draw rect; the built asset
+  passed visual audit (the ART-119
+  rule). LIT INVARIANT HONESTLY SCOPED
+  (the ART-111/116/118 precedent): the
+  building's gold trim shares the
+  amber family — the family tight box
+  counts 17,285 px on the asset, of
+  which the lit pane's own component
+  is exactly 5,510 px (unchanged from
+  the master) and 11,775 px are the
+  building's own gold trim, disclosed;
+  the calibrated flat-core box
+  isolates exactly 4,937 px, one
+  component (field x 856..903,
+  y 208..311), zero strays. Asset
+  1795×658, sha256 ff742f3e… (796,202
+  bytes), installed by the
+  chunked-append writer with readback
+  verify; build DETERMINISTIC (re-runs
+  byte-identical). SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  four deliverables (receipt, asset,
+  suite, registry), manifest entries
+  exactly 1 each, every .sig 152 bytes,
+  all committed inside 5763401,
+  committed blobs byte-identical to
+  the signed files (asset blob
+  re-verified by this pass from
+  5763401 at ff742f3e…); the lane's
+  110 paths status-clean after its
+  post-commit restore, sibling lanes'
+  credits/ui/rust dirt untouched;
+  closure pass 68 landed mid-lane
+  touching only FACTORY-QUEUE.md — no
+  path overlap. PROOF: suite 27/27
+  (measured palette: 92.4% painted,
+  13.8% red-brown bay timber, 2.5%
+  gold trim, 6.6% canopy glass, 72.9%
+  dark; flat-core lit exactly 4937);
+  supersede run ONCE with counted
+  assertions (403 substitutions +
+  History ×10 in 021–030 + WO34
+  registry 108→109 and EXPECTED_NAMES
+  gain) and grep-verified (102 suites
+  carry "exactly 106" and the Swift
+  Canadian Packing House Extension
+  null id 136251324, 0 stale); full
+  sweep ART-021..122 = 102/102 green,
+  WO34 444/444 (registry 109), boot
+  test OK. Ledger entry
+  8f5974e4f2a7e5b7. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Swift Canadian Packing House
+  Extension (way 136251324), ART-123,
+  in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 69): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

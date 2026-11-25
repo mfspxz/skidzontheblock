@@ -10677,3 +10677,104 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 19): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 20 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 19 —
+  ART-073 (Orange Hall), noted in flight
+  at pass 19 and landed as d6973ec during
+  that pass's own commit step, so it
+  stood landed but unbooked. The entry
+  below was verified against its receipt
+  on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed file,
+  before writing — the pass 7 standard,
+  held at passes 8 through 19. ART-074
+  (Vancouver Film School, way 298855107)
+  is IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand as
+  the receipt states them: no entry below
+  promotes a boundary its receipt did not.
+- RFC004 ART-073 — ORANGE HALL BESPOKE
+  ART 2026-11-24 (receipts/RFC004-ART-073.md,
+  commit d6973ec): the fifty-third
+  advance of the RFC-004 art slice,
+  dressed 57 of 353 named polygons.
+  IDENTITY VERIFIED FOUR WAYS (shipped
+  geometry; OSM way 297417375 fetched
+  live; Canadian Register id 8554 read in
+  full; the McGinn SRO conservation plan
+  read in full, drawings and photographs
+  included): Orange Hall, 341 Gore Ave —
+  the address range 329–341 is disclosed
+  and the portrait carries no number. The
+  1904–07 Loyal Orange Lodge hall by
+  William Tuff Whiteway (DhRs-482,
+  formally recognized 1994); the 1944
+  Gardiner conversion made it 27
+  apartments; today S.U.C.C.E.S.S. SRO
+  housing. GEOGRAPHY SETTLED BY THE PLAN:
+  the building stands at the NW corner of
+  Gore × Hastings; the Gore facade is its
+  EAST facade and the west wall is a
+  lane/party wall — the Register's
+  "corner view from southeast" caption is
+  correct. STOREYS RECONCILED: originally
+  3 + basement; the 1944 insertion turned
+  the top two floors into three, so 4
+  above grade today (way levels=4); the
+  portrait draws the current form — the
+  lost Romanesque arched top floor is NOT
+  drawn. SIGN AUDIT: the ORANGE HALL
+  panel and the 1907 crown tablet are
+  portrayed letter-exact — 14 glyphs,
+  Register-documented as
+  character-defining and legible in the
+  plan's entrance photographs; 188
+  letter-ink columns protected at exactly
+  one copy. Tenant signage, Reed's
+  Grocery and the modern 341 gate number
+  were not transcribed. MASTERS: master2
+  and master3 rejected (arch misplaced
+  against the ground plan's measured
+  position, an arcade ground floor and
+  cobbled piers; 14–15 bays with a
+  doubled pair and a cream palette);
+  master1 accepted with disclosed defects
+  and one precedent remedy — a surplus
+  short floor unit deleted from the build
+  frame (ART-064 precedent), 14 bays
+  against 12–13 photographed, the 1907
+  tablet stacked above the panel
+  inverting the photographed arrangement,
+  cross-muntin lights against documented
+  sash, the O's small counter notch not
+  repainted. BUILD: native pixels only,
+  composite 1172×2563 (sha256
+  d20e57ae…); columns shed by segment
+  drop with the letter columns protected;
+  rows grow by block repeat with letter
+  rows protected, every painted source
+  row/column at most twice; ART-067
+  black-surround padding (320 + 390 rows,
+  painted share 50.4%, disclosed);
+  exactly two lit windows asserted by
+  cell grid pre/post (cell-relative audit
+  — the buff brick trips a global warm
+  mask, disclosed). PROOF: suite 19/19;
+  ART-021..072 + WO34 superseded in place
+  and green (WO34 248/248, registry 60);
+  the full sweep ART-021..073 + WO34 +
+  boot test is green on the final tree.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the live
+  v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Vancouver Film School (way
+  298855107) — ART-074, in flight, not
+  booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 20): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

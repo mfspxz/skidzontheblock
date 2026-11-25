@@ -711,12 +711,18 @@ const POPULATION_COLORS = {
   // WO-10 roles: the mutant's sick green, the crew's rust,
   // the conga's cardboard tan.
   mutant: '#8bd450', crew: '#b0563a', conga: '#d9c08a',
+  // The Wave-3/4 dealt layers, drawn from the same pass:
+  // the grandmother's gold, the tribe's earth, the
+  // Connection's pale suit.
+  grandmother: '#c9a227', tribe: '#8a6d4f', connection: '#e8e3d9',
 };
 
 // New per-frame draw, wired by the integration pass and
 // measured (PERF5 caution): simple glyphs for the dealt
-// population only — Entities.draw/drawOverlay remain
-// uncalled, as shipped.
+// population only. Entities.draw stays uncalled as a whole
+// (its ride pass is v1.js's own, U-047) — the traffic,
+// service and legacy-people passes run through drawWorld
+// below, called from the same loop.
 function drawPopulation(ctx) {
   // RENDERER-SPEC §4.3: bodies draw in feet order across
   // every census layer — in a crowd, the body in front
@@ -726,6 +732,12 @@ function drawPopulation(ctx) {
     ...population, ...barCrowdBodies,
     // WO-10 layers draw with the census they belong to.
     ...streetCornerBodies, ...serviceDoorBodies, ...congaBodies, ...streetLifeNow.bodies,
+    // The Wave-3/4 dealt layers join the draw: stall crowds,
+    // grandmothers, the dealer court and the tribes were in
+    // the census (populationBodies) — counted, targetable,
+    // summonable — but never in this list, so they stood
+    // invisible (probe, receipts/PLAYTEST-NPC-DENSITY.md).
+    ...stallCrowdBodies, ...grandmotherBodies, ...courtBodies, ...tribeBodies,
   ].sort((a, b) => a.y - b.y);
   for (const body of bodies) drawPopulationBody(ctx, body);
 }
@@ -1210,7 +1222,13 @@ function init(entityContext) {
   const hastingsY = hastings.centerY;
   for (let index = 0; index < 96; index += 1) {
     const role = index % 9 === 0 ? 'vendor' : 'neighbor';
-    const x = 200 + random(index * 53 + 17) * (Map.width - 400);
+    // The band runs on Hastings' own extent — the F-02 shape.
+    // The deal used to span the whole WORLD frame (Map.width),
+    // but the dealt avenue network spans only the slice, so
+    // most of the band stood west of it, on ground the world
+    // compiler has not dealt (probe, receipts/PLAYTEST-NPC-DENSITY.md:
+    // 96 of 202 legacy people stood outside the slice).
+    const x = hastings.x + random(index * 53 + 17) * hastings.width;
     const y = hastingsY + (index % 2 ? -48 : 48) + (random(index * 67 + 19) - 0.5) * 28;
     addPerson(role, x, y, index);
   }
@@ -1220,8 +1238,24 @@ function init(entityContext) {
   }
   for (let index = 0; index < 52; index += 1) {
     const role = PEOPLE_ROLES[index % PEOPLE_ROLES.length];
-    const x = 150 + random(index * 73 + 23) * (Map.width - 300);
-    const y = 150 + random(index * 79 + 29) * (Map.height - 300);
+    // The scatter batch gets the same treatment: dealt onto
+    // the street network's own ground — avenues and cross
+    // streets in the traffic deal's own rotation, standing in
+    // each road's edge band — never scattered across the open
+    // frame, where most of the batch stood on undealt ground
+    // (the roster's only pig-cops and sex-workers among them:
+    // 1 of 4 pig-cops stood inside the slice).
+    const horizontal = index % 4 !== 0;
+    const road = horizontal
+      ? Map.streets[index % Map.streets.length]
+      : Map.crossStreets[index % Map.crossStreets.length];
+    const side = index % 2 ? -1 : 1;
+    const x = horizontal
+      ? road.x + random(index * 73 + 23) * road.width
+      : road.centerX + side * (48 + random(index * 73 + 23) * 28);
+    const y = horizontal
+      ? road.centerY + side * (48 + random(index * 79 + 29) * 28)
+      : road.y + random(index * 79 + 29) * road.height;
     addPerson(role, x, y, personSequence);
   }
   updateClock();
@@ -1807,6 +1841,19 @@ function draw(ctx, state) {
     if (state.mounted && state.ride === ride) continue;
     drawRide(ctx, ride);
   }
+  drawWorld(ctx);
+}
+
+// draw() minus the parked rides: the traffic, the service
+// vehicles and the legacy street people. The rides stay
+// v1.js's own pass (U-047 — dealt angles and name labels
+// this module's drawRide does not carry), so the shipped
+// loop calls THIS, from the same frame as drawPopulation.
+// Until it existed, draw() had no caller at all: every dealt
+// car, pedicab, patrol car and legacy pedestrian simulated —
+// colliding, arresting, offering — invisibly
+// (receipts/PLAYTEST-NPC-DENSITY.md).
+function drawWorld(ctx) {
   for (const vehicle of traffic) if (vehicle.active) drawTraffic(ctx, vehicle);
   for (const vehicle of serviceVehicles) drawService(ctx, vehicle);
   for (const person of people) drawPerson(ctx, person);
@@ -1964,7 +2011,7 @@ function getDebug() {
 
 export const Entities = {
   init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug,
-  populationBodies, populationPrompt, encounterInteract, dialogueChoose, drawPopulation,
+  populationBodies, populationPrompt, encounterInteract, dialogueChoose, drawPopulation, drawWorld,
   // WO-10: the ambient street's witness acts — the loop
   // feeds these to the same witness system as the
   // player's acts (main.js stepIntegration).

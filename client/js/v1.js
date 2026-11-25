@@ -1303,6 +1303,11 @@ function draw(ctx, camera) {
     ctx.fillText(dig.dug ? '·' : 'X', dig.x - 4, dig.y + 5);
   }
   for (const npc of npcs) drawPerson(ctx, npc);
+  // The entities module's own world: traffic (pedicabs
+  // included), service vehicles (the PIGGY patrol cars) and
+  // the legacy street people. drawWorld is draw() minus the
+  // parked rides — those stay drawRides below (U-047).
+  Entities.drawWorld(ctx);
   Entities.drawPopulation(ctx);
   drawRival(ctx);
   drawRides(ctx);

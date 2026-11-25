@@ -466,6 +466,28 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's thirty-fourth unbuilt
   // entry. Receipts/RFC004-ART-054.md.
   [1307085042, 'the-globe'],
+  // Bank of Commerce, 501 Main St: the three-storey
+  // stone temple bank on the southwest corner of Main
+  // and East Pender (Canadian Register id 2752), built
+  // 1914-15 to Victor Daniel Horsburgh's design with
+  // W.F. Gardiner supervising — monumental Edwardian
+  // Baroque, and still CIBC's Main and Pender Banking
+  // Centre. The portrait draws the long Pender Street
+  // elevation the footprint's width represents:
+  // rusticated stone ground floor with tall banking
+  // windows and the pedimented Pender entrance, two
+  // smooth stone office floors divided by pilasters
+  // into nine bays of paired windows with stone
+  // surrounds, the carved frieze inscription THE
+  // CANADIAN BANK OF COMMERCE with the clock and its
+  // curved hood moulding at the band's right end, and
+  // a triglyph cornice under the parapet. The Main
+  // Street facade's pediment and corner column pairs
+  // belong to the other elevation and are not
+  // portrayed. 208 m from the anchor and the slice's
+  // thirty-fifth unbuilt entry. Receipts/
+  // RFC004-ART-055.md.
+  [136962434, 'bank-of-commerce'],
 ]);
 
 export function buildingArtKey(building) {

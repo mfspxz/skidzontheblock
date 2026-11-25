@@ -320,6 +320,13 @@
 // superseded in place to match, per this file's
 // convention.
 // The ART-22 checks proper are unchanged.
+// History: RFC004-ART-075 (2026-11-25) registered a
+// fifty-ninth dressed named polygon (Hotel
+// Europe, way 363651940); the audit
+// count and the next-unbuilt example below were
+// superseded in place to match, per this file's
+// convention.
+// The ART-22 checks proper are unchanged.
 //// Proven here, at the data level (the WO34 suite's standard):
 //   - the audit invariants: every WO-4 named building resolves
 //     to bespoke art (registry footprint or storefront card);
@@ -377,7 +384,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 58 named polygons dressed after ART-074', dressedNamed.length === 58,
+check('audit: exactly 59 named polygons dressed after ART-075', dressedNamed.length === 59,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Maple Hotel: registry, geometry, asset, placement ---
@@ -386,8 +393,8 @@ const src = byId.get(ID);
 check('geometry carries way 299338913', Boolean(src));
 check('way 299338913 is Maple Hotel', src && src.name === 'Maple Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to maple-hotel', buildingArtKey({ id: ID }) === 'maple-hotel');
-check('buildingArtKey stays null for the next unbuilt slice entry (Hotel Europe)',
-  buildingArtKey({ id: 363651940 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Filion Block)',
+  buildingArtKey({ id: 136571593 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'maple-hotel.png');
 check('asset maple-hotel.png exists', existsSync(file));

@@ -1173,6 +1173,41 @@ export const BUILDING_ART = new Map([
   // the slice's fifty-fourth unbuilt entry.
   // Receipts/RFC004-ART-074.md.
   [298855107, 'vancouver-film-school'],
+  // Hotel Europe (way 363651940, 43 Powell
+  // Street): the 1908-09 six-storey flatiron
+  // of reinforced concrete by Parr and Fee
+  // for Angelo B. Calori -- the first
+  // reinforced-concrete building in Canada
+  // and the earliest fireproof hotel in
+  // western Canada (Canadian Register id
+  // 7960) -- restored 1983 as affordable
+  // housing. The Alexander Street (south)
+  // elevation is drawn, not the Powell
+  // (address) elevation, because the
+  // building's only permanent lettering
+  // stands at the Alexander entrance and
+  // the Powell facade carries none (the
+  // ART-067 precedent): buff-brown brick
+  // pierced with ranks of flat-headed sash
+  // under a sweeping sheet-metal cornice
+  // that curves around the apex, a curved
+  // three-light corner bay stack at the
+  // portrait's right (west) end, and a tall
+  // ground floor between granite columns
+  // with anthemion capitals over mosaic
+  // panels, the entrance left of centre
+  // with ANGELO CALORI. 1908-9 carved in
+  // the stone lintel and HOTEL EUROPE in
+  // gold on the transom glass with the
+  // gold number 43 below it, portrayed
+  // letter-exact -- the signs ART-061 set
+  // aside as this building's, not the
+  // annex's; tenant storefront signage is
+  // dressing and was not transcribed.
+  // 238.6 m from the anchor and the slice's
+  // fifty-fifth unbuilt entry.
+  // Receipts/RFC004-ART-075.md.
+  [363651940, 'hotel-europe'],
 ]);
 
 export function buildingArtKey(building) {

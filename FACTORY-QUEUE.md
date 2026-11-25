@@ -12737,3 +12737,235 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 32): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 33 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 32 —
+  ART-086 (Keefer Block), noted in flight at
+  pass 32 and landed as 8d46fb5. The entry
+  below was verified against its receipt on
+  disk (wsign verify OK), the receipt's
+  presence inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file (8b101f4b… on both
+  sides), before writing — the pass 7
+  standard, held at passes 8 through 32.
+  ART-087 (Kwong Man Sang Co., way
+  297618712) is IN FLIGHT at the time of
+  this pass and is NOT booked. Boundaries
+  stand as the receipt states them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC004 ART-086 — KEEFER BLOCK BESPOKE
+  ART 2026-11-25
+  (receipts/RFC004-ART-086.md, commit
+  8d46fb5): the sixty-sixth advance of the
+  RFC-004 art slice, dressed 70 of 353
+  named polygons. COMPLETION-LANE
+  PROVENANCE, DISCLOSED ON THE RECEIPT:
+  the original ART-086 lane died silently
+  (platform failure, no report) after doing
+  most of the work; an audit-first
+  completion lane recovered its durable
+  work — the identity research and its
+  conclusions (recorded in the header of
+  tools/rfc004_art086_test.mjs and the
+  docstring of build.py in the lane's
+  scratch), the three generated masters,
+  master A's build, the built asset and
+  its install into the worktree (bytes
+  verified identical to the scratch build
+  output), the registry entry in
+  client/js/building-art.js, the ART-086
+  suite itself, and the complete family
+  supersession (verified complete and
+  consistent individually by the
+  completion lane: all 66 suites 021–086
+  assert 70 dressed, null example way
+  297618712, History blocks present in
+  021–030, WO34 at 73 footprints — no
+  half-superseded suite found) — and
+  established itself: the OSM way tags
+  re-read from the original lane's own
+  extract, the geometry bounds and
+  heightPx recomputed from the shipped
+  geometry, an independent visual audit of
+  all three masters (the B and C
+  rejections are the completion lane's
+  own, from the masters as preserved),
+  the full verification run on the final
+  tree, the receipt, the signatures, and
+  the commit. The receipt itemizes
+  recovered vs self-established facts.
+  IDENTITY PROVEN FROM THE WAY'S OWN
+  EVIDENCE BEFORE ANY PHOTOGRAPH WAS
+  TRUSTED (shipped geometry: way
+  136962410, "Keefer Block", bounds
+  1208.37 × 810.08 px, bounds-centre
+  264.1 m from the Main × Hastings anchor,
+  heightPx 58, draw rect 1208 × 868, asset
+  target 2417 × 1736; OSM way read from
+  the lane's live extract: name Keefer
+  Block, building:levels 9, start_date
+  2015, website tag pointing at the Blu
+  Realty building page, which names 189
+  Keefer Street, nine storeys, 81
+  condominiums, strata EPS2384, Solterra
+  Group, Rafii Architects, completed 2014;
+  the way's nodes span the northwest
+  corner of Main and Keefer; City of
+  Vancouver development permit staff
+  report DE415496 (April 4, 2012) READ IN
+  FULL: its zoning site plan puts the 189
+  Keefer site at that same northwest
+  corner, its text records the proposal
+  (ten storeys: two commercial plus eight
+  residential, 82 units, over three levels
+  of underground parking), the December
+  2011 Rafii Architects elevation set
+  bound into the same report, and the
+  Chinatown panel minutes (81 residential
+  units on the 2nd to 9th floors), and it
+  records that the site itself previously
+  held only a two-storey commercial
+  building; the structural contractor's
+  as-built description (The Quorum Group):
+  brick podium and precast concrete
+  cornice at the street, a tower of
+  vertical boxes in varying heights with
+  board-formed concrete feature walls and
+  red back-painted glazing panels on the
+  lower portion along Keefer Street).
+  NAME TRAPS AVOIDED, EACH PROVEN A
+  DIFFERENT BUILDING FROM ITS OWN
+  COORDINATES: the Vancouver Gas Company
+  Warehouse at 135 Keefer (way 136962416,
+  ART-079), the Keefer House apart-hotel
+  at 123 Keefer (way 1364673705, ART-080),
+  the Keefer Rooms east of Main (way
+  297610727), and the 188 Keefer tower
+  across the street (way 136962402).
+  PHOTOGRAPH REJECTED: the Commons
+  photograph titled 'Keefer & Main' was
+  judged against this proof and REJECTED
+  as a depiction of this building (red
+  brick, a rounded glazed corner turret,
+  Greek-key spandrel panels, five-to-six
+  levels at the same intersection — a
+  different building, failing Keefer
+  Block's storey, massing and material
+  record in every testable particular).
+  FACADE GROUNDING: the facade is grounded
+  in the developer's rendering (Solterra's
+  presale image, preserved in the UBC blog
+  record) judged against the permit
+  elevations and the as-built description,
+  agreeing in every testable particular:
+  the corner bay and its stepped rooftop
+  lantern, the brick podium, the vertical
+  box modules, the red Keefer panels, the
+  ground-floor retail. DISCLOSED, NOT
+  SETTLED: nine levels (OSM, strata
+  EPS2384 via the realty record, Blu
+  Realty) against ten in the 2012 permit
+  application and the presale marketing;
+  completed 2014 (Blu Realty, the strata
+  tables) against built 2015 in the MLS
+  record and the way's start_date; 81
+  homes (Blu Realty, the panel minutes)
+  against 82 in the permit proposal — no
+  unit count is portrayed. THE CLOCK
+  TOWER: a clock tower drawn in the
+  December 2011 permit set was questioned
+  through the permit process (a detailed
+  clock-tower elevation is a named
+  submission item in the report's
+  conditions; the Chinatown panel recorded
+  reservations about a clock tower as an
+  icon) and does not stand on the built
+  building; none is portrayed — the
+  stepped feature above the corner bay is
+  the corner lantern of the rendering and
+  the as-built record. HERITAGE STATUS —
+  A DISCLOSED NEGATIVE: a 2014 building
+  with no Canadian Register entry and no
+  Vancouver Heritage Register listing; it
+  stands in the Chinatown HA-1A historic
+  area, a zoning district, which is not a
+  listing of this building. ELEVATION: the
+  Keefer Street (south, address) elevation
+  in map orientation (the Main Street
+  corner at the portrait's left). SIGN
+  AUDIT: NO name lettering portrayed — no
+  permanent facade name lettering stands
+  on the building in the record (the name
+  lives in the strata and marketing
+  record), and the ground-floor signage is
+  tenant dressing, not transcribed; the
+  accepted master carries no lettering
+  either, so no glyph question arises.
+  MASTERS: master-a ACCEPTED (sha256
+  eb6e60a2…: the full-height glazed corner
+  bay under the stepped rooftop lantern,
+  the entrance under its canopy at the
+  left, the tall glazed ground floor
+  between brick piers, nine residential
+  bands of grey-blue panel slabs and dark
+  windows with thin brick piers and inset
+  balconies, the deep-red back-painted
+  panels on the lowest three bands, and
+  exactly one lit window; no master
+  correction — the one lit window the
+  generator dealt, fifth band down /
+  fourth window cluster, ships as dealt);
+  master-b REJECTED (sha256 d811fea4…; the
+  completion lane's verdict: three lit
+  windows, a narrow portrait-format
+  composition against the building's wide
+  Keefer elevation, heavy full-height
+  brick piers dominating the facade where
+  the record's piers are thin, the red
+  panels spread across the bands rather
+  than confined to the lowest three);
+  master-c REJECTED (sha256 8db07b63…; the
+  completion lane's verdict: pale cream
+  slab boxes against the documented
+  grey-blue panels, small punched square
+  windows instead of the documented window
+  bands, no lit window, the corner bay
+  reading as a separate dark tower
+  detached from the slab rhythm). BUILD:
+  native pixels only, zero resampling,
+  composite 2417×1736 (PNG sha256
+  41fb0263…; content box by the
+  painted-fraction rule, 1238 × 1228),
+  installed to
+  client/assets/buildings/keefer-block.png
+  by the chunked-append writer, readback
+  verified byte-identical; columns grown
+  1238 → 2417 and rows 1228 → 1736 by
+  block-proportional repeat of the
+  lowest-detail columns and rows within
+  eight blocks (the ART-083 growth form),
+  every source column and row at most
+  twice; the one lit window located by the
+  measured window grid before mapping and
+  asserted lit at its mapped cell after
+  mapping — grid cell (4, 3), fifth band
+  down, fourth window cluster — isolated
+  on its measured warm colour family
+  (189, 115, 64), the ART-083/085 pattern.
+  PROOF: suite 20/20; ART-021..085 + WO34
+  superseded in place and green (WO34
+  300/300, registry 73 footprints); boot
+  test OK. Boundary: TEST-VERIFIED at the
+  data level (headless import only, the
+  family standard). The portrait is NOT
+  in the live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Kwong Man Sang Co. (way
+  297618712) — ART-087, in flight, not
+  booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 33): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

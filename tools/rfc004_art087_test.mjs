@@ -155,7 +155,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 89 named polygons dressed after ART-087', dressedNamed.length === 89,
+check('audit: exactly 90 named polygons dressed after ART-087', dressedNamed.length === 90,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Kwong Man Sang Co.: registry, geometry, asset, placement ---
@@ -164,8 +164,8 @@ const src = byId.get(ID);
 check('geometry carries way 297618712', Boolean(src));
 check('way 297618712 is Kwong Man Sang Co.', src && src.name === 'Kwong Man Sang Co.', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to kwong-man-sang-co', buildingArtKey({ id: ID }) === 'kwong-man-sang-co');
-check('buildingArtKey stays null for the next unbuilt slice entry (Lion Hotel)',
-  buildingArtKey({ id: 297829602 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Byrnes Block)',
+  buildingArtKey({ id: 136251327 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'kwong-man-sang-co.png');
 check('asset kwong-man-sang-co.png exists', existsSync(file));

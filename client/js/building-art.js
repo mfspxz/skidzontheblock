@@ -2568,6 +2568,40 @@ export const BUILDING_ART = new Map([
   // eighty-fifth unbuilt entry.
   // Receipts/RFC004-ART-105.md.
   [866403639, 'the-iron-works'],
+  // Lion Hotel, 324 Powell St (also 316 Powell):
+  // the 1912 four-storey brick rooming house of
+  // Japantown (City of Vancouver Powell Street
+  // Historical and Cultural Review, entry 48: built
+  // for Chinese owners, a rooming house continuously
+  // since 1912, Japanese ownership to 1942), today
+  // the Lookout Housing and Health Society's Lion
+  // Hotel SRO. NO Canadian Register entry exists for
+  // 316/324 Powell and no architect is named in any
+  // source found. The portrait draws the POWELL
+  // STREET (south, address) elevation, west end at
+  // the LEFT: buff brick, three upper floors of wide
+  // windows with dark red-brown frames over dark
+  // storefronts, a cream-painted pier panel at each
+  // end. The documented WEST elevation is a blank
+  // party wall with no windows and was NOT drawn.
+  // The same polygon's span also carried Burrard
+  // Rooms at 324 1/2 Powell — a separate rooming
+  // house, disclosed on the receipt — and the King
+  // Rooms building east is the next way, kept out.
+  // SIGN AUDIT: both pier panels ARE portrayed —
+  // the SW pier's four characters (RUI SHI LU GUAN,
+  // Lion Hotel) via the disclosed ART-069 stencil
+  // correction from the building's own photograph,
+  // and the east pier's 'Lion' script over HOTEL
+  // capitals, glyph-verified; the west wall's LION
+  // HOTEL band and MONET mural, the King ROOMS
+  // panel and the '324 POWELL ST.' storefront band
+  // are recorded, not transcribed. Exactly one lit
+  // window ships: the second upper floor's centre
+  // window, warm amber. 297.0 m from the anchor,
+  // the slice's eighty-sixth unbuilt entry.
+  // Receipts/RFC004-ART-106.md.
+  [297829602, 'lion-hotel'],
 ]);
 
 export function buildingArtKey(building) {

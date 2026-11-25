@@ -155,7 +155,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 89 named polygons dressed after ART-080', dressedNamed.length === 89,
+check('audit: exactly 90 named polygons dressed after ART-080', dressedNamed.length === 90,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Holden Building: registry, geometry, asset, placement ---
@@ -164,8 +164,8 @@ const src = byId.get(ID);
 check('geometry carries way 299582433', Boolean(src));
 check('way 299582433 is Holden Building', src && src.name === 'Holden Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to holden-building', buildingArtKey({ id: ID }) === 'holden-building');
-check('buildingArtKey stays null for the next unbuilt slice entry (Lion Hotel)',
-  buildingArtKey({ id: 297829602 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Byrnes Block)',
+  buildingArtKey({ id: 136251327 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'holden-building.png');
 check('asset holden-building.png exists', existsSync(file));

@@ -12043,3 +12043,231 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 28): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 29 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 28 —
+  ART-082 (Ferguson Block), noted in
+  flight at pass 28 and landed as 17a8b9b.
+  The entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt blob's
+  sha256 matching the signed file
+  (9d9677ee… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 28. ART-083 (The
+  Captian French, way 313316057) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did not.
+- RFC004 ART-082 — FERGUSON BLOCK
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-082.md, commit
+  17a8b9b): the sixty-second advance of
+  the RFC-004 art slice, dressed 66 of 353
+  named polygons. IDENTITY PROVEN FROM
+  THE WAY FIRST, FOUR WAYS (shipped
+  geometry: way 136571592, bounds
+  768.13 × 470.20 px, bounds-centre
+  252.4 m from the Main × Hastings anchor;
+  OSM way read live: addr 6 Powell Street,
+  architect William Tuff Whiteway,
+  building:levels 2, building:material
+  masonry, start_date 1887,
+  heritage:website to Canadian Register
+  id 2522; Canadian Register id 2522 read
+  in full: Ferguson Block, 6 Powell
+  Street, formally recognized 2003/01/14,
+  other name Chamberlain Block,
+  construction 1886–87, a two-storey
+  masonry Victorian Italianate commercial
+  structure on Maple Tree Square at the
+  irregular intersection of Alexander,
+  Powell, Water and Carrall Streets in
+  Gastown, among the oldest buildings in
+  Vancouver on its original site, built
+  for Alfred Graham Ferguson and sold
+  almost immediately to Hugh Whitmore
+  Chamberlain, who added the side and
+  rear additions by 1889; Whiteway's
+  earliest Vancouver commission;
+  character-defining elements including
+  the segmental-arched second-floor
+  windows with elaborate incised hoods,
+  the projecting sheet-metal cornice with
+  alternating large and small eave
+  brackets, 1-over-1 double-hung sash,
+  vermiculated parging over brickwork on
+  the ground-floor quoins, and the
+  cornerstone at the junction of Carrall
+  and Powell Streets inscribed 'Whiteway
+  Arct'; the photographs, judged against
+  that proof — below). THE ART-076
+  WARNING RESOLVED BY PROOF: the Commons
+  file "Ferguson Block.jpg" depicts THIS
+  building, id 2522 — its description and
+  categories name the Ferguson Block at
+  Maple Tree Square and Whiteway; its
+  camera GPS (49.283328, −123.104328) is
+  a standpoint across Maple Tree Square
+  northwest of the footprint; the Carrall
+  St street sign stands in frame; the
+  building agrees with id 2522 in every
+  testable particular and cross-agrees
+  with the Register's own 2004 oblique
+  photograph; and Wikipedia's list of
+  historic places in Vancouver ties the
+  same image to "Ferguson Block, 6 Powell
+  Street, CRHP № 2522" — a fifth
+  corroboration. ART-076's warning was
+  CORRECT and is honoured: the photograph
+  is not the Filion Block (id 2511); it
+  is id 2522, this way. THE NAME TRAP IS
+  DOCUMENTED IN THE REGISTER ITSELF:
+  A.G. Ferguson built a series of
+  buildings in the area and named each,
+  in turn, the "Ferguson Block" — the
+  Filion Block's 1889 predecessor at 204
+  Carrall among them (id 2511's own entry
+  lists "Ferguson Block" as its other
+  name). No Ferguson name was trusted
+  anywhere in the lane without
+  coordinates behind it. DISCLOSED
+  GEOMETRY NOTE: the shipped way is
+  L-shaped, and the Powell-fronting
+  frontage of the one-storey 1889
+  addition — which the Register counts as
+  part of the historic place — rides in
+  the shipped geometry as a separate
+  unnamed polygon, way 731216353;
+  disclosed, not settled — the portrait
+  draws the two-storey block the way
+  itself carries. ELEVATION AND
+  ORIENTATION: the Powell Street (north,
+  address) elevation is drawn in map
+  orientation — east at the portrait's
+  right, the Carrall × Powell corner pier
+  at the portrait's left; six tall
+  segmental-arched second-floor windows
+  counted from both photographs (the
+  corner window plus five, the sixth
+  partly tree-hidden at the east end of
+  the 2019 photograph); the ground floor:
+  the corner pier with vermiculated
+  quoins in alternating rust-red and
+  grey-brown blocks, large rectangular
+  storefront windows divided by slender
+  cast-iron columns, and a recessed
+  entrance near the corner. SIGN AUDIT:
+  WHITEWAY ARCT portrayed — the
+  cornerstone inscription on the corner
+  pier, documented verbatim by the
+  Register ('Whiteway Arct') as a
+  character-defining element, the
+  architect's own name cut into his
+  earliest Vancouver commission; the
+  Register's detail photograph legibly
+  shows "WHIT…", and the full text rests
+  on the Register's documented wording
+  with that photographic-legibility limit
+  disclosed (the ART-072 pattern);
+  master2's setting verified glyph by
+  glyph on the master and again on the
+  shipped composite (W-H-I-T-E-W-A-Y /
+  A-R-C-T, correct letters, correct
+  reading direction). DISCLOSED: the
+  inscription is set on TWO lines
+  (WHITEWAY / ARCT) against the
+  documented single line — all three
+  masters stacked it, and master2 was
+  otherwise the only master carrying the
+  documented 1-over-1 sash; kept under
+  the ART-075 precedent (Hotel Europe's
+  lintel, set on two lines against the
+  documented one, kept because the
+  alternative broke worse facts) and
+  disclosed here the same way. NOT
+  TRANSCRIBED: "The DIAMOND" hanging sign
+  (a projecting tenant sign — the ART-080
+  precedent), the Coca-Cola awning, all
+  tenant and storefront text, and the
+  street signs — changeable dressing is
+  never transcribed. MASTERS: master1
+  REJECTED (the inscription garbled
+  "WHITEWAY / AR-CT", and single-pane
+  windows against the documented 1-over-1
+  sash), master3 REJECTED (cross-muntin
+  four-pane windows against the
+  documented sash, and a busy spiral
+  cornice), master2 ACCEPTED (six
+  second-floor windows with the correct
+  1-over-1 meeting rails and elaborate
+  hoods; a cornice with alternating large
+  scroll brackets, small blocks and a
+  panelled frieze, per the Register's
+  bracket description; the break-formed
+  mid band; the corner pier with
+  vermiculated rust/grey blocks; the
+  inscription tablet glyph-correct; four
+  storefront bays between cast-iron
+  columns; exactly two lit windows as
+  generated, bays 3 and 4, cell-audited
+  pre- and post-build) with disclosed
+  defects (the two-line inscription
+  setting; a door set into the pier's
+  east face, where the photographs recess
+  the entrance beside the pier — the
+  corner placement reads as the corner
+  entrance and was kept; the stucco reads
+  smooth where the record describes
+  parging texture). BUILD: native pixels
+  only, zero resampling, composite
+  1536×1040 (PNG sha256 a858764c…; draw
+  rect 768.13 × 520.20 px, exactly 2×),
+  installed to
+  client/assets/buildings/ferguson-block.png
+  by the chunked-append writer (64 KB
+  appends), readback hash verified
+  byte-identical; content box by the
+  painted-fraction rule (x 229–1866,
+  y 69–1116 → 1638 × 1048); columns shed
+  1638 → 1536 by uniform stride within
+  six measured window-centred segments
+  (segment ratios 0.9363–0.9401, so the
+  inscription tablet, which stands in
+  segment 1, keeps its proportion; every
+  source column used at most once; 118 of
+  the tablet span's 126 letter-ink
+  columns survive in stride order, the
+  inscription verified letter-exact on
+  the shipped composite); rows shed
+  1048 → 1040 by block-proportional drop
+  of each block's lowest-detail rows over
+  four measured blocks (cornice / second
+  floor / mid band / ground floor; drops
+  2/3/1/2), the inscription's rows never
+  candidates (the ART-072 letter-row
+  rule, shed form); exactly two lit cells
+  asserted on the master and on the
+  composite. Measured palette: 81.6%
+  painted, 21.5% tan stucco, 52.7% dark,
+  6.2% glass, 3.3% rust, 0.87% lit
+  (strict bright-amber test). PROOF:
+  suite 19/19; ART-021..081 + WO34
+  superseded in place and green (WO34
+  284/284, registry 69 footprints); the
+  family sweep ART-021..082 + WO34 + boot
+  test is green on the final tree.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the live
+  v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: The Captian French (way
+  313316057) — ART-083, in flight, not
+  booked here (the spelling is the
+  shipped geometry's own).
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 29): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

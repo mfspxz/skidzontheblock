@@ -93,7 +93,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 79 named polygons dressed after ART-080', dressedNamed.length === 79,
+check('audit: exactly 80 named polygons dressed after ART-080', dressedNamed.length === 80,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Columbia House: registry, geometry, asset, placement ---
@@ -102,8 +102,8 @@ const src = byId.get(ID);
 check('geometry carries way 136259219', Boolean(src));
 check('way 136259219 is Columbia House', src && src.name === 'Columbia House', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to columbia-house', buildingArtKey({ id: ID }) === 'columbia-house');
-check('buildingArtKey stays null for the next unbuilt slice entry (Bodega Studios)',
-  buildingArtKey({ id: 136251330 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (St. James\')',
+  buildingArtKey({ id: 297829054 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'columbia-house.png');
 check('asset columbia-house.png exists', existsSync(file));

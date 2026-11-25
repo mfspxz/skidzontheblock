@@ -167,7 +167,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 79 named polygons dressed after ART-091', dressedNamed.length === 79,
+check('audit: exactly 80 named polygons dressed after ART-091', dressedNamed.length === 80,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Boulder Hotel: registry, geometry, asset, placement ---
@@ -176,8 +176,8 @@ const src = byId.get(ID);
 check('geometry carries way 136251320', Boolean(src));
 check('way 136251320 is Boulder Hotel', src && src.name === 'Boulder Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to boulder-hotel', buildingArtKey({ id: ID }) === 'boulder-hotel');
-check('buildingArtKey stays null for the next unbuilt slice entry (Bodega Studios)',
-  buildingArtKey({ id: 136251330 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (St. James\')',
+  buildingArtKey({ id: 297829054 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'boulder-hotel.png');
 check('asset boulder-hotel.png exists', existsSync(file));

@@ -2126,6 +2126,51 @@ export const BUILDING_ART = new Map([
   // unbuilt, passed over without a recorded reason; the
   // geometry proves it a distinct, genuine building.
   [299753768, 'merchants-bank'],
+  // ART-096: Bodega Studios (way 136251330) -- the Bodega
+  // Hotel of 1900 at 225-233 Carrall Street, west side of
+  // Carrall in Gastown, its north side on Trounce (Blood)
+  // Alley; the geometry's civic address is 229 Carrall and
+  // its alt_name 'Bodega Hotel and Saloon'. Canadian
+  // Register id 2514 (read in full): Bodega Hotel (other
+  // names Fraser Hotel, Bodega Hotel and Saloon), formally
+  // recognized 2003/01/14, construction 1900, architect
+  // John Wesley Mallory for owner John Badcock Lovell,
+  // DhRs-108; it replaced the wood-frame Bodega Hotel
+  // built on the site in 1886 after the Great Fire. The
+  // Vancouver Heritage Register (Feb 2026) lists the same
+  // range, 225-233 Carrall St, class M, HA. The Carrall
+  // Street (east, address) elevation is drawn in map
+  // orientation, the Trounce Alley (north, 225) end at
+  // the portrait's right: the four-bay front facade, its
+  // fenestration in sets of three windows a bay --
+  // rectangular on the second floor, round-arched on the
+  // third with running white dentil arcs above, returning
+  // onto the alley facade in the photograph -- over black
+  // storefronts between round cast-iron columns, the
+  // central entry under the fascia sign. The facade
+  // grounds in the building's own Commons photographs
+  // (Bodega Hotel 01/02.JPG, 2012), judged against the
+  // Register's character-defining elements. SIGN AUDIT:
+  // the fascia sign BODEGA STUDIOS 229 over the central
+  // entry IS portrayed -- the building's current strata
+  // name (LMS738, converted 1992), permanent fascia
+  // lettering legible letter-by-letter in the photograph
+  // and glyph-verified in the master; disclosed as the
+  // strata-era sign, not 1900 fabric (the ART-083
+  // pattern). Door-glass numbers and tenant text are
+  // recorded, not transcribed; the interior 'Bodega
+  // Hotel' mosaic floor inset is not portrayed. Exactly
+  // one lit window ships: the second floor's second
+  // window. Disclosed build remedy: the accepted master
+  // dealt two rectangular floors (four storeys) against
+  // the documented three; the lower rectangular floor was
+  // deleted entire in the build (the family's
+  // band-deletion massing remedy). Further disclosed
+  // defect: the fenestration is dealt as single windows
+  // in a regular rhythm, not the documented threes.
+  // 276.3 m from the anchor, the slice's seventy-sixth
+  // unbuilt entry.
+  [136251330, 'bodega-studios'],
 ]);
 
 export function buildingArtKey(building) {

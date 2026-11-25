@@ -266,6 +266,10 @@
 // polygon (Merchants Bank, way 299753768), resolving the ordering
 // flag ART-094 raised; the audit invariant moves 78 -> 79 and the
 // null example stays at Bodega Studios (way 136251330).
+// History: ART-096 (2026-11-25) dressed the eightieth named
+// polygon (Bodega Studios, way 136251330); the audit invariant
+// moves 79 -> 80 and the null example moves to St. James'
+// (way 297829054).
 // History: RFC004-ART-067 (2026-11-24) registered a
 // fifty-first dressed named polygon (The View,
 // way 482919232); the audit count and the
@@ -489,7 +493,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 79 named polygons dressed after ART-080', dressedNamed.length === 79,
+check('audit: exactly 80 named polygons dressed after ART-080', dressedNamed.length === 80,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Dawson Building: registry, geometry, asset, placement ---
@@ -498,8 +502,8 @@ const src = byId.get(ID);
 check('geometry carries way 295876029', Boolean(src));
 check('way 295876029 is Dawson Building', src && src.name === 'Dawson Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to dawson-building', buildingArtKey({ id: ID }) === 'dawson-building');
-check('buildingArtKey stays null for the next unbuilt slice entry (Bodega Studios)',
-  buildingArtKey({ id: 136251330 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (St. James\')',
+  buildingArtKey({ id: 297829054 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'dawson-building.png');
 check('asset dawson-building.png exists', existsSync(file));

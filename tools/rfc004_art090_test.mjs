@@ -158,7 +158,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 97 named polygons dressed after ART-090', dressedNamed.length === 97,
+check('audit: exactly 98 named polygons dressed after ART-090', dressedNamed.length === 98,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Chinese Times Building: registry, geometry, asset, placement ---
@@ -167,8 +167,8 @@ const src = byId.get(ID);
 check('geometry carries way 299568573', Boolean(src));
 check('way 299568573 is Chinese Times Building', src && src.name === 'Chinese Times Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to chinese-times-building', buildingArtKey({ id: ID }) === 'chinese-times-building');
-check('buildingArtKey stays null for the next unbuilt slice entry (188 Keefer)',
-  buildingArtKey({ id: 136962402 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Saint James Place)',
+  buildingArtKey({ id: 1356080984 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'chinese-times-building.png');
 check('asset chinese-times-building.png exists', existsSync(file));

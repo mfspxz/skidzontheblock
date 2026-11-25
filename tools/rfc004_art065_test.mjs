@@ -114,7 +114,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 97 named polygons dressed after ART-080', dressedNamed.length === 97,
+check('audit: exactly 98 named polygons dressed after ART-080', dressedNamed.length === 98,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Firehall Number 1: registry, geometry, asset, placement ---
@@ -123,8 +123,8 @@ const src = byId.get(ID);
 check('geometry carries way 297829050', Boolean(src));
 check('way 297829050 is Firehall Number 1', src && src.name === 'Firehall Number 1', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to firehall-number-1', buildingArtKey({ id: ID }) === 'firehall-number-1');
-check('buildingArtKey stays null for the next unbuilt slice entry (188 Keefer)',
-  buildingArtKey({ id: 136962402 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Saint James Place)',
+  buildingArtKey({ id: 1356080984 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'firehall-number-1.png');
 check('asset firehall-number-1.png exists', existsSync(file));

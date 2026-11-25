@@ -2849,6 +2849,48 @@ export const BUILDING_ART = new Map([
   // from the anchor, the slice's ninety-third
   // unbuilt entry. Receipts/RFC004-ART-113.md.
   [264402765, 'burns-block'],
+  // 188 Keefer (formerly 611 Main Street):
+  // Westbank's 2016 mixed-use development by
+  // W.T. Leung Architects Inc. -- a 17-storey
+  // tower behind a 6-storey streetwall on
+  // Main stepping down along Keefer (UDP and
+  // CHAPC records, 2013; the first application
+  // under the Rezoning Policy for Chinatown
+  // South). Storey counts are DISCLOSED, not
+  // settled: design record 17, a 2018 council
+  // memo 16, rental listings 14, strata
+  // marketing 21; OSM's levels=6 is the
+  // streetwall count only; the portrait
+  // follows the design record's 17 (6 + 11).
+  // NO CRHP entry exists for this address
+  // (the Keefer Street listing, id 2746, is
+  // 218 Keefer / Keefer Rooms -- a different
+  // building, fenced off on the receipt).
+  // 134 market condos + 22 seniors rental
+  // units. The KEEFER (north, address)
+  // elevation, west at LEFT, from the
+  // building's own listing photographs: dark
+  // charcoal-brick streetwall with a precast
+  // cornice, stepping down east to the red
+  // back-painted-glass section carrying the
+  // residential entrance (bronze lattice
+  // screen, carved stone guardians), the
+  // white tower set back behind with its
+  // vertical red accent strip and podium-roof
+  // trees. SIGN AUDIT: the gold '188'
+  // numerals on the entrance transom ARE
+  // portrayed, glyph-verified on the asset;
+  // tenant signage (BMO at grade, the JUKE
+  // blade sign) is changeable dressing,
+  // recorded not transcribed. Exactly one lit
+  // window ships: a tower window, warm amber;
+  // 3 px of the '188' numeral ink fall inside
+  // the lit box's colour family and are
+  // measured and disclosed on the receipt
+  // (the ART-111 scoping). 316.4 m from the
+  // anchor, the slice's ninety-fourth
+  // unbuilt entry. Receipts/RFC004-ART-114.md.
+  [136962402, '188-keefer'],
 ]);
 
 export function buildingArtKey(building) {

@@ -229,7 +229,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 97 named polygons dressed after ART-107', dressedNamed.length === 97,
+check('audit: exactly 98 named polygons dressed after ART-107', dressedNamed.length === 98,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Byrnes Block: registry, geometry, asset, placement ---
@@ -238,8 +238,8 @@ const src = byId.get(ID);
 check('geometry carries way 136251327', Boolean(src));
 check('way 136251327 is Byrnes Block', src && src.name === 'Byrnes Block', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to byrnes-block', buildingArtKey({ id: ID }) === 'byrnes-block');
-check('buildingArtKey stays null for the next unbuilt slice entry (188 Keefer)',
-  buildingArtKey({ id: 136962402 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Saint James Place)',
+  buildingArtKey({ id: 1356080984 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'byrnes-block.png');
 check('asset byrnes-block.png exists', existsSync(file));

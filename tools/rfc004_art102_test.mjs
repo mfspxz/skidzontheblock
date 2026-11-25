@@ -239,7 +239,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 87 named polygons dressed after ART-102', dressedNamed.length === 87,
+check('audit: exactly 88 named polygons dressed after ART-102', dressedNamed.length === 88,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- May Wah Hotel: registry, geometry, asset, placement ---
@@ -248,8 +248,8 @@ const src = byId.get(ID);
 check('geometry carries way 297618716', Boolean(src));
 check('way 297618716 is May Wah Hotel', src && src.name === 'May Wah Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to may-wah-hotel', buildingArtKey({ id: ID }) === 'may-wah-hotel');
-check('buildingArtKey stays null for the next unbuilt slice entry (British Columbia Electric Railway Company Terminal)',
-  buildingArtKey({ id: 224056914 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (The Iron Works)',
+  buildingArtKey({ id: 866403639 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'may-wah-hotel.png');
 check('asset may-wah-hotel.png exists', existsSync(file));

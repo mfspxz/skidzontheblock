@@ -2496,6 +2496,41 @@ export const BUILDING_ART = new Map([
   // 293.7 m from the anchor, the slice's eighty-third
   // unbuilt entry. Receipts/RFC004-ART-103.md.
   [299753772, 'beacon-hotel'],
+  // British Columbia Electric Railway Company
+  // Terminal, 425 Carrall St: the 1911 six-storey
+  // Second Empire Renaissance interurban terminal
+  // and head office (Canadian Register id 2609,
+  // DhRs-211; Somervell and Putnam), wire-cut grey
+  // pressed brick with terra cotta spandrels over a
+  // granite foundation, its upper area remodelled
+  // in 1945 (Sharp and Thompson) — the high roof
+  // removed and a final storey added mirroring the
+  // fifth. The Register and VHF count six storeys
+  // and the photographed current form counts six;
+  // OSM's building:levels 7 is carried as a
+  // disclosed disagreement and the portrait follows
+  // six. The portrait draws the Carrall Street
+  // (east, address) elevation in portrait
+  // composition (the ART-094 precedent): the south
+  // (Hastings) end stands at the LEFT and the north
+  // (Pender) end at the RIGHT, as seen from Carrall
+  // looking west — a rounded-arch ground floor with
+  // iron gates, three tall office floors, and the
+  // two shorter top floors under a heavy cornice.
+  // SIGN AUDIT: NO lettering is portrayed — current-
+  // form photographs show no legible permanent
+  // lettering on the Carrall elevation; the historic
+  // fascia lettering (BRITISH COLUMBIA ELECTRIC
+  // RAILWAY CO. / INTERURBAN STATION / MOTOR
+  // COACHES) and the script 'B.C. Electric'
+  // trainshed-portal sign belong to the pre-1958
+  // station fabric and the Hastings face — recorded,
+  // not transcribed. Exactly one lit window ships:
+  // the lowest office floor's second-bay window in
+  // the north segment, warm amber. 294.0 m from the
+  // anchor, the slice's eighty-fourth unbuilt entry.
+  // Receipts/RFC004-ART-104.md.
+  [224056914, 'british-columbia-electric-railway-company-terminal'],
 ]);
 
 export function buildingArtKey(building) {

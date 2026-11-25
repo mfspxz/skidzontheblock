@@ -291,6 +291,10 @@
 // polygon (Beacon Hotel, way 299753772); the audit invariant
 // moves 86 -> 87 and the null example moves to British Columbia
 // Electric Railway Company Terminal (way 224056914).
+// History: ART-104 (2026-11-25) dressed the eighty-eighth named
+// polygon (British Columbia Electric Railway Company Terminal,
+// way 224056914); the audit invariant moves 87 -> 88 and the
+// null example moves to The Iron Works (way 866403639).
 // History: RFC004-ART-067 (2026-11-24) registered a
 // fifty-first dressed named polygon (The View,
 // way 482919232); the audit count and the
@@ -514,7 +518,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 87 named polygons dressed after ART-080', dressedNamed.length === 87,
+check('audit: exactly 88 named polygons dressed after ART-080', dressedNamed.length === 88,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Columbia Hotel: registry, geometry, asset, placement ---
@@ -523,8 +527,8 @@ const src = byId.get(ID);
 check('geometry carries way 299585390', Boolean(src));
 check('way 299585390 is Columbia Hotel', src && src.name === 'Columbia Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to columbia-hotel', buildingArtKey({ id: ID }) === 'columbia-hotel');
-check('buildingArtKey stays null for the next unbuilt slice entry (British Columbia Electric Railway Company Terminal)',
-  buildingArtKey({ id: 224056914 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (The Iron Works)',
+  buildingArtKey({ id: 866403639 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'columbia-hotel.png');
 check('asset columbia-hotel.png exists', existsSync(file));

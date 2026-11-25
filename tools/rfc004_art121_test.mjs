@@ -95,7 +95,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 106 named polygons dressed', dressedNamed.length === 106);
+check('exactly 107 named polygons dressed', dressedNamed.length === 107);
 
 // China Maple Hall identity
 const cmh = DTES_BUILDINGS.find((b) => Number(b.id) === 298855113);
@@ -103,8 +103,8 @@ check('geometry carries way 298855113', !!cmh);
 check('way 298855113 is named China Maple Hall', cmh && cmh.name === 'China Maple Hall');
 check('buildingArtKey resolves China Maple Hall to china-maple-hall',
   buildingArtKey({ id: 298855113 }) === 'china-maple-hall');
-check('buildingArtKey stays null for the next unbuilt slice entry (Swift Canadian Packing House Extension)',
-  buildingArtKey({ id: 136251324 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Tweedale Block)',
+  buildingArtKey({ id: 297424755 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/china-maple-hall.png';

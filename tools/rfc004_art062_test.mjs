@@ -90,7 +90,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 106 named polygons dressed after ART-080', dressedNamed.length === 106,
+check('audit: exactly 107 named polygons dressed after ART-080', dressedNamed.length === 107,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Walton Residence: registry, geometry, asset, placement ---
@@ -99,8 +99,8 @@ const src = byId.get(ID);
 check('geometry carries way 297417374', Boolean(src));
 check('way 297417374 is Walton Residence', src && src.name === 'Walton Residence', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to walton-residence', buildingArtKey({ id: ID }) === 'walton-residence');
-check('buildingArtKey stays null for the next unbuilt slice entry (Swift Canadian Packing House Extension)',
-  buildingArtKey({ id: 136251324 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Tweedale Block)',
+  buildingArtKey({ id: 297424755 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'walton-residence.png');
 check('asset walton-residence.png exists', existsSync(file));

@@ -3677,6 +3677,99 @@ export const BUILDING_ART = new Map([
   // 116 situation). 323.6 m from the
   // anchor. Receipts/RFC004-ART-118.md.
   [963624584, 'brixton-flats'],
+
+  // ART-123: Swift Canadian Packing House
+  // Extension -- way 136251324 is the
+  // 1918 two-storey EAST ADDITION of the
+  // Swift Canadian Packing House and
+  // Office Building (CRHP id 2523, read
+  // in full; the register lists the whole
+  // complex at 21 Water Street and names
+  // this fabric in its character-defining
+  // elements: the two-storey flat-roofed
+  // block to the east, stepped parapets,
+  // precast concrete sills, brick and
+  // concrete raised cross patterns on the
+  // addition, tan brick on the addition's
+  // two main facades, triple assembly
+  // double-hung 3-over-1 wood sash
+  // windows, ghosting of 'Swift Canadian
+  // Co.' signs). The PARENT six-storey
+  // main block is the neighbouring way
+  // 136251338 ('The Packing House', 21
+  // Water Street, wikidata Q102361160 =
+  // the whole complex, P477 = 2523) --
+  // a different polygon sharing the
+  // party edge, fenced off. This way
+  // carries NO wikidata tag of its own
+  // (the ART-113 check ran). ADDRESSES
+  // DISCLOSED: 1 Water Street (OSM, this
+  // way; gastown.org for the complex)
+  // vs 21 Water Street (register; the
+  // parent way). Portrait: the EAST
+  // elevation facing Maple Tree Square,
+  // south (Water Street) at LEFT --
+  // stepped parapet with concrete
+  // coping, recessed concrete panels,
+  // a frieze band of raised brick
+  // crosses and iron tie plates, ONE
+  // row of three triple 3-over-1 sash
+  // windows in mauve-brown frames with
+  // soldier-course lintels, corner
+  // blocks and concrete sills, a tall
+  // plain tan-brick field, and the
+  // ground-floor restaurant storefront
+  // with plain black awnings. Grounded
+  // in the operator's own gallery
+  // photograph of this elevation (Low
+  // Tide Properties, 2022), the CRHP
+  // oblique and the 1944 VPL photograph
+  // (judged sequentially; the Commons
+  // hunt was cut off by an HTTP 429
+  // rate-limit stop, disclosed on the
+  // receipt; the operator's second
+  // gallery photograph depicts the
+  // PARENT's Water Street facade and
+  // was fenced to corroboration).
+  // SIGN AUDIT: NO lettering portrayed
+  // -- the documented 'Swift Canadian
+  // Co.' ghost signs are not glyph-
+  // legible on this elevation in any
+  // photograph that could be inspected
+  // (native crops of the frieze band
+  // read clean brick), so they are
+  // recorded, not transcribed; the
+  // tenant awning lettering is dressing,
+  // recorded not transcribed. Build:
+  // master-a accepted (stepped parapet,
+  // crosses, panels, one lit window);
+  // master-b rejected (single windows
+  // for the documented triple
+  // assemblies, a siding-textured
+  // field); a disclosed WINDOW-ROW
+  // DELETION removes master-a's second
+  // dealt window row (the ART-114/117
+  // floor-unit class) so the portrait
+  // carries the documented ONE upper
+  // floor; background flattening;
+  // interior-slot correction 103 px;
+  // growth plans on both axes (every
+  // source line at most twice, the lit
+  // window's lines at exactly once).
+  // Exactly one lit window ships (the
+  // middle triple window); the lit
+  // invariant uses the calibrated
+  // flat-core box (the ART-122
+  // precedent): exactly 15,798 px in
+  // the window's 7 sash components,
+  // field x 478..614, y 1551..1768,
+  // zero strays; the family tight box's
+  // 31,207 px are this building's own
+  // amber-family tan brick and panels,
+  // disclosed on the receipt. 326.4 m
+  // from the anchor.
+  // Receipts/RFC004-ART-123.md.
+  [136251324, 'swift-canadian-packing-house-extension'],
 ]);
 
 export function buildingArtKey(building) {

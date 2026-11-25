@@ -6435,3 +6435,978 @@ U-002 lands and the tree is worth mirroring.
   (pass 5 errata): this errata re-signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 6 SCOPE NOTE
+  2026-11-24: this pass records the completions
+  landed since closure pass 5 — ART-038 through
+  ART-049 (the art slice continuing outward
+  past the 021–040 subproject range), the jobs
+  dials frame fix and its budget dial-read
+  completion, the credits wall repair, the
+  explorer-route and corners-drift
+  supersessions, the start-screen red family
+  repair, playtest wave 2, the playtest tooling
+  repair with the wave-2 runs landing, and the
+  F-02 traffic fix. Every entry below was
+  verified against its receipt on disk (wsign
+  verify OK) and its commit in HEAD's history
+  before writing. ART-034 through ART-037 and
+  the playtest docs close-out (ab3d2d8) with
+  the v13.0 runs landing (722e009) were
+  already booked by closure pass 5 and its
+  errata — verified again at this pass, not
+  re-booked. ART-050 (The Van Horne, way
+  136571591) is IN FLIGHT at the time of this
+  pass and is NOT booked. Boundaries stand as
+  each receipt states them: TEST-VERIFIED
+  in-tree is not deployed, and no entry below
+  promotes a boundary its receipt did not.
+- RFC-004 ART 038 — HOTEL EMPRESS DONE
+  2026-11-24 (receipts/RFC004-ART-038.md):
+  eighteenth advance of the art slice. Hotel
+  Empress, OSM way 297417367, 235 E Hastings —
+  1912–13, eight-storey Edwardian hotel for
+  L. L. Mills by F. N. Bender (Canadian
+  Register place 8465), tallest on the north
+  side of the block, known by the painted
+  sign on its west corner. BUILT:
+  client/assets/buildings/hotel-empress.png —
+  636×2634, sha256 f618e6d4…, EXACTLY 2× its
+  draw rect + registry entry [297417367,
+  'hotel-empress']. FIVE masters: master 2
+  REJECTED on a misspelled blade ("HOTEL
+  EMPRES", final S missing); master 3 taken
+  to a full composite and REJECTED there —
+  it drew nine window rows against the
+  documented eight storeys, and deleting two
+  floor bands amputated the painted sign,
+  which runs the full height with a letter in
+  every band (the experiment is the proof
+  that floor deletion and sign integrity are
+  mutually exclusive on this building);
+  master 5 ACCEPTED (painted sign H-O-T-E-L-
+  E-M-P-R-E-S-S letter-exact, brick showing
+  through the weathered paint). DISCLOSED:
+  the portrait reads nine apparent levels
+  (eight window floors over the ground
+  floor) against the register's eight
+  storeys — the one-storey divergence stands
+  because the alternative was proven to
+  amputate the building's defining sign.
+  Proof: rfc004_art038_test 17/17 (79.4%
+  painted), ART-021..037 superseded in place
+  (dressed count 22), WO34 109/109, BOOT OK.
+  Commit f94b00d. TEST-VERIFIED in-tree. NOT
+  deployed.
+- RFC-004 ART 039 — RBC ROYAL BANK DONE
+  2026-11-24 (receipts/RFC004-ART-039.md):
+  nineteenth advance. RBC Royal Bank, OSM
+  way 295874234, 400 Main St — the c.1907
+  East End Branch (Canadian Register place
+  2747), Beaux-Arts Classicism, cut ashlar
+  stone, architect Howard Colton Stone;
+  collisions excluded on the record (the
+  1903 headquarters at 400 W Hastings,
+  ART-033's Bank of Montreal at 390 Main,
+  the 1929 Royal Bank Tower). BUILT:
+  client/assets/buildings/rbc-royal-bank.png
+  — 2417×1752, sha256 fdae8445…, EXACTLY 2×
+  its draw rect + registry entry
+  [295874234, 'rbc-royal-bank']. Master 1
+  REJECTED on fenestration (mezzanine-like
+  second floor, short frieze name — its
+  lettering was exact); master 2 ACCEPTED:
+  pilaster treatment of the Hastings
+  elevation, frieze ROYAL BANK OF CANADA —
+  all nineteen letters verified one by one
+  in the master and again in the shipped
+  composite; every frieze letter column
+  protected at repeat exactly 1 (792
+  asserted undropped). DISCLOSED: windows
+  and door read tall (the standing rect
+  fiction); the portrait takes the pilaster
+  treatment across the whole frontage, so
+  the Main Street colonnade is not
+  separately shown. Proof: rfc004_art039
+  _test 17/17 (81.0% painted), ART-021..038
+  superseded in place (dressed count 23),
+  WO34 113/113, BOOT OK. Commit c2634b5.
+  TEST-VERIFIED in-tree. NOT deployed.
+- RFC-004 ART 040 — COLUMBIA HOUSE DONE
+  2026-11-24 (receipts/RFC004-ART-040.md):
+  twentieth advance — WITH THIS ENTRY THE
+  RFC-004 021–040 ART SUBPROJECT RANGE IS
+  COMPLETE (twenty advances, ART-021..040);
+  the slice continues outward past the
+  range (ART-041 onward, below). Columbia
+  House, OSM way 136259219, 103 Powell St —
+  the Fleck Brothers Building (1910–11,
+  James Macfarlane McLuckie; Canadian
+  Register place 7893), six-storey warehouse
+  for Boyd and Fordham, hardware and
+  chandlery suppliers; 85 singles today
+  (operator Affordable Housing Societies;
+  the way's flats=85 exactly). BUILT:
+  client/assets/buildings/columbia-house
+  .png — 2458×2041, sha256 44704118…,
+  EXACTLY 2× its draw rect + registry entry
+  [136259219, 'columbia-house']. The sign
+  stack was transcribed from the operator's
+  own then-and-now photograph (the register
+  lists painted-signage remains as
+  character-defining but does not transcribe
+  them): GORDON & BELYEA / SHIP CHANDLERY /
+  ENGINEERING MINING / MILL & LOGGING
+  SUPPLIES / IRON PIPE & FITTINGS /
+  WATERWORKS SUPPLIES — all 95 letters and
+  3 ampersands verified in the master and
+  again in the composite; 392 letter columns
+  protected at repeat exactly 1. Master 1
+  REJECTED on massing (four upper rows
+  against the documented five; its
+  lettering was exact); master 2 ACCEPTED.
+  DISCLOSED: window grouping reads 3-3-3
+  against the documented five-window centre
+  group — both masters drew it so against an
+  explicit prompt; generation demonstrably
+  does not converge, recorded rather than
+  silently shipped. Proof: rfc004_art040
+  _test 17/17 (68.8% painted), ART-021..039
+  superseded in place (dressed count 24),
+  WO34 117/117, BOOT OK. Commit 621b913.
+  TEST-VERIFIED in-tree. NOT deployed.
+- RFC-004 ART 041 — PHOENIX HOTEL DONE
+  2026-11-24 (receipts/RFC004-ART-041.md):
+  twenty-first advance (the slice past the
+  021–040 range). Phoenix Hotel, OSM way
+  297417368, 237 E Hastings — 1908, Henry B.
+  Watson for V.W. Haywood (Canadian Register
+  place 8501), five-storey glazed-brick
+  hotel, built as the Empress Hotel and the
+  "Old Hotel Empress" after 1912 (the Hotel
+  Empress collision excluded on the record —
+  ART-038's building, across the shared
+  party wall); Toi Shan Benevolent Society
+  apartments today. LANE HISTORY, on the
+  record: the original lane died silently at
+  the finish line — asset built and signed,
+  registration, suite and receipt durable
+  but uncommitted; the completion lane
+  audited every claim firsthand (including
+  visual sign inspection: PHOENIX HOTEL
+  exact) and committed the exact 25-path
+  delta. BUILT: client/assets/buildings/
+  phoenix-hotel.png — 474×2578, sha256
+  6334bf5c…, EXACTLY 2× its draw rect +
+  registry entry [297417368,
+  'phoenix-hotel']. FOUR masters: master 3
+  REJECTED as a build source on arithmetic —
+  its fascia letters span ~485 px against
+  the entire 474 px draw target, so no
+  native-pixel plan could carry the sign
+  without amputating the facade; master 4
+  ACCEPTED (documented massing: three bay
+  floors over a flat sash floor over the
+  storefront; sign letter-exact; 212 letter
+  columns protected). DISCLOSED: the fascia
+  sign is hotel-era dress — the register
+  lists no signage as character-defining;
+  the name it carries is the building's own
+  documented name, letter-exact. Proof:
+  rfc004_art041_test 17/17 (91.4% painted),
+  ART-021..040 superseded in place (dressed
+  count 25), WO34 121/121, BOOT OK. Commit
+  689d0e0. TEST-VERIFIED in-tree. NOT
+  deployed.
+- RFC-004 ART 042 — VANCOUVER POLICE ANNEX
+  DONE 2026-11-24 (receipts/RFC004-ART
+  -042.md): twenty-second advance.
+  Vancouver Police Annex, OSM way 297829048,
+  236 E Cordova — the 312 Main complex's
+  Cordova Annex, opened 1978 (City Council
+  report RTS 0990; RFP PS20110558). BUILT:
+  client/assets/buildings/vancouver-police
+  -annex.png — 2899×2184, sha256 e09d50bd…,
+  EXACTLY 2× its draw rect + registry entry
+  [297829048, 'vancouver-police-annex'].
+  Master 1 ACCEPTED (fascia VANCOUVER
+  POLICE letter-exact; the crest is the
+  department's own — crown, wreath, shield,
+  dogwood, its scroll in miniature);
+  master 2 REJECTED (its crest scroll read
+  SERVAMUS, not this department's; an
+  extraneous dogwood device; an undocumented
+  darker slab). 984 letter/crest columns
+  and 204 rows protected at repeat exactly
+  1. FLOORS DISCREPANCY DISCLOSED, not
+  silently picked: the City's documents say
+  four floors, the OSM way tags
+  building:levels=3 — the portrait carries
+  four window bands per the City's record
+  for its own building. Collisions excluded:
+  312 Main itself (WO-9's, a different way),
+  the demolished 1914 headquarters, the
+  1932 Coroner's Court next door. Proof:
+  rfc004_art042_test 16/16 (82.2% painted),
+  ART-021..041 superseded in place (dressed
+  count 26), WO34 125/125, BOOT OK. Commit
+  b3c0175. TEST-VERIFIED in-tree. NOT
+  deployed.
+- RFC-004 ART 043 — OLIVIA SKYE DONE
+  2026-11-24 (receipts/RFC004-ART-043.md):
+  twenty-third advance. Olivia Skye, OSM
+  way 299584083, 41 E Hastings — 2018,
+  Perkins+Will for the Atira Development
+  Society, 13 storeys in every source, 198
+  homes on the former United We Can bottle
+  depot site; named for Marnie
+  Crassweller's daughters. BUILT:
+  client/assets/buildings/olivia-skye.png —
+  1993×2456, sha256 fa445c09…, EXACTLY 2×
+  its draw rect + registry entry
+  [299584083, 'olivia-skye']. THE SIGN
+  AUDIT IS A NEGATIVE: the facade carries
+  NO name sign in the developer's record or
+  photograph, so none was portrayed — a
+  master inventing lettering would have
+  been rejected, and neither master did.
+  Protection was measured on the artwork
+  itself: cell-grid detection found exactly
+  the documented FOURTEEN Judy Chartrand
+  art-glass panels at their documented
+  positions; 408 columns and 872 rows
+  intersecting them protected at repeat
+  exactly 1. Master 1 ACCEPTED (thirteen
+  levels in documented order, panels whole,
+  daytime palette); master 2 REJECTED
+  (evening palette against the documented
+  daytime building; red band one floor
+  below the crown). Proof:
+  rfc004_art043_test 18/18 (87.9% painted),
+  ART-021..042 superseded in place (dressed
+  count 27), WO34 129/129, BOOT OK. Commit
+  676e299. TEST-VERIFIED in-tree. NOT
+  deployed.
+- RFC-004 ART 044 — BEIJING BUILDING DONE
+  2026-11-24 (receipts/RFC004-ART-044.md):
+  twenty-fourth advance. Beijing Building,
+  OSM way 299568581, 87 E Pender — 1901,
+  two storeys of warm red brick at Pender
+  and Columbia (the operator Prospero's own
+  record and its three facade photographs;
+  no individual Canadian Register entry
+  exists in the sources consulted, stated
+  as found). BUILT: client/assets/
+  buildings/beijing-building.png — 952×2470,
+  sha256 f84a8a76…, EXACTLY 2× its draw
+  rect + registry entry [299568581,
+  'beijing-building']. Identity verified
+  three ways before art was trusted (shipped
+  geometry, the OSM way's own tags incl.
+  its website tag to the operator's page,
+  the operator's photographs). THE SIGN
+  AUDIT IS A NEGATIVE: the facade carries
+  no building name sign — only tenant
+  signage — so none was portrayed (the
+  ART-043 rule); no master invented one.
+  Master 3 ACCEPTED (two storeys exactly,
+  textured brick, six tall windows, triple
+  recessed banding, continuous white
+  canopy); masters 1, 2, 4 REJECTED (flat
+  salmon brick and a flying cornice;
+  three-storey massing in perspective; the
+  chamfer drawn as a second elevation
+  plane). No protected feature exists on
+  this building, so no line was held at
+  repeat 1; width by a −58 column drop
+  plan, height by a block-proportional
+  +417 row plan. DISCLOSED: the master's
+  stepped parapet cap stands in place of
+  the real chamfered cornice (chamfer and
+  its window not portrayed); a doubled
+  canopy slab; a three-bay ground floor
+  against the documented five-plus bays.
+  Proof: rfc004_art044_test 17/17 (80.4%
+  painted), ART-021..043 superseded in
+  place (dressed count 28), WO34 133/133,
+  BOOT OK. Commit a2874b1. TEST-VERIFIED
+  in-tree. NOT deployed.
+- RFC-004 ART 045 — CHENG WING YEONG TONG
+  SOCIETY BUILDING DONE 2026-11-24
+  (receipts/RFC004-ART-045.md): twenty-fifth
+  advance. Cheng Wing Yeong Tong Society
+  Building, OSM way 299568582, 79 E Pender —
+  Canadian Register id 7836: Italianate
+  lower floors built 1911 for Lang Kwan
+  (Campbell and Dawson; 1915 drawings
+  signed by W.H. Chow), third-storey
+  extension 1925–26 by Henry Holdsby
+  Simmonds as the Tong's purpose-built
+  hall; three storeys in every source.
+  BUILT: client/assets/buildings/
+  cheng-wing-yeong-tong.png — 731×2500,
+  sha256 f72b0668…, EXACTLY 2× its draw
+  rect + registry entry [299568582,
+  'cheng-wing-yeong-tong']. THE GLYPH
+  AUDIT, settled on evidence: the
+  building's only permanent lettering is
+  the pediment inscription, and it is
+  Latin — "1926" over "CHENG WING YEONG
+  TONG" (digits exact; all 19 letters
+  exact, verified in the master and again
+  in the shipped composite; 447 name-band
+  letter columns measured and protected).
+  The Chinese calligraphy in the
+  photographic record (balcony banners, the
+  Ho Inn-era signboard) is changeable
+  dressing transcribed by no source, so no
+  glyphs were invented — the signboard is
+  portrayed present and blank (the ART-043
+  no-invention rule applied to glyphs).
+  Master 2 ACCEPTED (three-light sash row,
+  recessed loggia with balustrade, blank
+  signboard, asymmetrical storefront);
+  masters 1, 3, 4 REJECTED (window form;
+  two-light windows and floating lit
+  rectangles; white surround and
+  undocumented bricked-up patches).
+  DISCLOSED: the digit-band protection
+  measurement returned only 5 columns —
+  weak, recorded as such; the digits
+  survived on detail-energy steering and
+  were verified exact in the composite
+  rather than assumed. Proof:
+  rfc004_art045_test 18/18 (70.0% painted),
+  ART-021..044 superseded in place (dressed
+  count 29), WO34 137/137, BOOT OK. Commit
+  e277732. TEST-VERIFIED in-tree. NOT
+  deployed.
+- RFC-004 ART 046 — AFTON HOTEL DONE
+  2026-11-24 (receipts/RFC004-ART-046.md):
+  twenty-sixth advance. Afton Hotel, OSM
+  way 297417371, 249 E Hastings — 1912,
+  Arthur Julius Bird for R. B. Hamilton
+  (Canadian Register place 8507), four
+  storeys; the Ovaltine Café at grade from
+  1942, its projecting sign a 1942 Wallace
+  Neon arrow — both neon signs
+  register-listed character-defining
+  elements. BUILT: client/assets/
+  buildings/afton-hotel.png — 562×2522,
+  sha256 5f14d44c…, EXACTLY 2× its draw
+  rect + registry entry [297417371,
+  'afton-hotel']. THREE permanent signs
+  and a plaque, all letter-exact in the
+  master and again in the composite:
+  the blade's OVALTINE and the arrow's
+  CAFE, the panel's AFTON over HOTEL, the
+  storefront script "Ovaltine Cafe", the
+  249 plaque. SIX masters: master 1
+  ACCEPTED; the rest REJECTED (casement
+  window form and panel placement; the
+  script reading "Gafe" — G for C; five
+  storeys against the documented four; a
+  ribbon sign scrambling word order; the
+  blade misspelling OVALTINNE). THE
+  SURGERY WAS THE SERIES' HARDEST,
+  disclosed: the master's measured sign
+  ink (~600 columns) overruns the 562
+  budget and four global builds were
+  composed and rejected on inspection
+  (door erased by the detail drop; the
+  script's C arc lost; protection
+  arithmetic overrun) — the shipped build
+  is BAND-SEGMENTED column surgery, seams
+  inside the string course, storefront
+  cornice and fascia, no sign crossing a
+  seam, per-band protection incl. the door
+  leaf and 249 plaque. Proof:
+  rfc004_art046_test 19/19 (81.8%
+  painted), ART-021..045 superseded in
+  place (dressed count 30), WO34 137/137
+  (registry 33 footprints), BOOT OK.
+  Commit 72b2208. TEST-VERIFIED in-tree.
+  NOT deployed.
+- RFC-004 ART 047 — A. MacDONALD AND
+  COMPANY BUILDING DONE 2026-11-24
+  (receipts/RFC004-ART-047.md):
+  twenty-seventh advance. A. MacDonald and
+  Company Building, OSM way 136251319, 40
+  Powell St — the Winnipeg wholesale
+  grocer's West Coast depot, built 1898 to
+  William Blackmore's design (Canadian
+  Register place 2257), extended upward in
+  1912 by his son Edward Evans Blackmore;
+  envelope virtually unaltered. BUILT:
+  client/assets/buildings/
+  a-macdonald-building.png — 1027×2515,
+  sha256 a61b4d53…, EXACTLY 2× its draw
+  rect + registry entry [136251319,
+  'a-macdonald-building']. THE SIGN AUDIT
+  IS A NEGATIVE: no permanent sign in the
+  register's elements or either photograph,
+  so none was portrayed; the 1910s painted
+  "A. MACDONALD WHOLESALE." wall sign
+  stands on a side wall in a Hotel Europe
+  photograph — not this facade, neither
+  transcribed nor invented (the ART-045
+  rule). FIVE masters: master 5 ACCEPTED
+  (five fenestration rows exactly, clean
+  two-pane double-hung sashes, three shop
+  windows with the centre widest,
+  full-height end doorways, basement
+  slots, exactly two windows lit); the
+  rest REJECTED (four-pane top lights;
+  doorways demoted into the basement band;
+  six levels, twice, one with an invented
+  face in a lit window). FLOORS
+  DISCREPANCY DISCLOSED: the register's
+  Description says "five storey" while its
+  own narrative says the 1912 work
+  extended it "to six storeys"; OSM tags
+  6 and a 2025 City DPB report calls it
+  six-storey — both photographs show FIVE
+  fenestration rows on the Powell
+  elevation, matching the register's
+  description, and the portrait carries
+  five; the six-counts stand unreconciled
+  on the record. The surgery was the
+  gentlest of the series: repeat only
+  (+30 columns, +459 rows, nothing
+  dropped). Proof: rfc004_art047_test
+  18/18 (71.0% painted), ART-021..046
+  superseded in place (dressed count 31),
+  WO34 145/145, BOOT OK. Commit 665bca2.
+  TEST-VERIFIED in-tree. NOT deployed.
+- RFC-004 ART 048 — THE ANCHOR DONE
+  2026-11-24 (receipts/RFC004-ART-048.md):
+  twenty-eighth advance. The Anchor, OSM
+  way 136251321, 189 Columbia St — the
+  City Hotel, 90 Alexander (Canadian
+  Register place 2812): four-storey brick
+  hotel built in stages 1905–1912, first
+  City Hotel then Anchor Hotel, Bill
+  Swanson's hotel; three-street frontages,
+  the flattened corner at Powell &
+  Columbia cut for the CPR right-of-way.
+  BUILT: client/assets/buildings/
+  the-anchor.png — 1755×2323, sha256
+  f95506f5…, EXACTLY 2× its draw rect +
+  registry entry [136251321, 'the-anchor'].
+  THE SIGN AUDIT IS A NEGATIVE: no
+  permanent name sign in the register's
+  elements or on any facade in the
+  photographic record, so none was
+  portrayed; tenant banners at the arcade
+  are changeable dressing, not portrayed.
+  Master 2 ACCEPTED (four storeys exactly,
+  six bays plus the chamfered corner bay
+  as a flat angled face, cornice wrapping
+  the chamfer, six-arch arcade, exactly
+  four windows lit); masters 1, 3, 4
+  REJECTED (the chamfer drawn as a rounded
+  turret, twice; five storeys; perspective
+  skew). Repeat-only surgery (+697
+  columns, +150 rows, nothing dropped).
+  STOREYS DISCLOSED: register + OSM count
+  four heritage storeys and the portrait
+  carries four; the 2016–2021 redevelopment
+  added two setback glass storeys above
+  the parapet (real, standing today, NOT
+  portrayed) while the current leasing
+  record lists five storeys in the same
+  breath as describing two added levels —
+  the contradiction stands on the record.
+  Proof: rfc004_art048_test 18/18 (65.5%
+  painted), ART-021..047 superseded in
+  place (dressed count 32), WO34 149/149,
+  BOOT OK. Commit 8aa1d8e. TEST-VERIFIED
+  in-tree. NOT deployed.
+- RFC-004 ART 049 — MISSION HOUSE DONE
+  2026-11-24 (receipts/RFC004-ART-049.md):
+  twenty-ninth advance. Mission House, OSM
+  way 136259207, 150 Alexander St —
+  Canadian Register place 7951: five-storey
+  brick, 1912, Braunton & Leibert for the
+  Vancouver Rescue Mission (B.C. Protective
+  Association), designed for 300 men a
+  night; condo conversion 1982. BUILT:
+  client/assets/buildings/mission-house
+  .png — 1010×2085, sha256 c7993f2c…,
+  EXACTLY 2× its draw rect + registry
+  entry [136259207, 'mission-house']. THE
+  SIGN AUDIT IS A NEGATIVE: no permanent
+  name sign in the register's
+  character-defining elements, so none was
+  portrayed. Master 2 ACCEPTED (five
+  storeys exactly, brick pilasters with
+  pale cement cap mouldings at each floor
+  band, string courses, stone lintels and
+  sills, corbelled cornice, ground floor
+  of two huge multi-pane windows flanking
+  the central door with transom, exactly
+  four windows lit); master 1 REJECTED on
+  material (pilasters drawn as full-height
+  pale stone classical columns, where the
+  register documents brick pilasters with
+  stone confined to lintels/sills);
+  master 3 REJECTED on invented interior
+  vignettes (amber barrel/crate shapes in
+  the glass) and an undocumented awning.
+  STOREYS DISCLOSED: register + OSM count
+  five and the portrait carries five; a
+  current strata listing record calls it
+  six storeys in the same breath as
+  agreeing on 1912/1982 — the six-count
+  stands unreconciled on the record.
+  Proof: rfc004_art049_test 18/18 (76.6%
+  painted), ART-021..048 superseded in
+  place (dressed count 33), WO34 153/153,
+  BOOT OK. Commit 275a9e4. TEST-VERIFIED
+  in-tree. NOT deployed. NEXT IN SLICE
+  ORDER: The Van Horne (way 136571591) —
+  ART-050, IN FLIGHT at this pass, not
+  booked.
+- JOBS DIALS FRAME FIX DONE 2026-11-24
+  (receipts/JOBS-DIALS-FRAME.md): F-15's
+  routed finding closed in the source.
+  TWO HALVES, TWO AGES: the pixelsPerMeter
+  half was ALREADY fixed in client source
+  by the earlier JOBS-SCALE-FIX lane
+  (commit d2d485c — client/js/jobs.js reads
+  DTES_DATA.meta = 32); the live defect was
+  the walk speed: walkPxPerSec 111 →
+  44.44 in client/js/jobs.js. Canon twice
+  over: DESIGN-SPEC §3.4 "Walk 5 km/h" and
+  the DIAL-SHEET's walkMetersPerSec 1.389 —
+  5 km/h = 25/18 m/s × 32 px/m = 400/9 =
+  44.44 px/s. The old value in the shipped
+  frame was 3.47 m/s = 12.49 km/h, 2.5× the
+  intent. RECORDED ODDITY: 111 was never
+  5 km/h in ANY frame — at 8 px/m it is
+  ≈50 km/h, and 5 km/h there would have
+  been 11.11; the value reads as a ×10
+  slip from its own comment, preserved
+  through two restatements. PROBE (seeded,
+  a 45,727 px errand on the job machine's
+  own clock): marker 110.99 px/s =
+  12.49 km/h → 44.44 px/s = 5.00 km/h;
+  completion 412 → 1,029 game-s. PRICING
+  WAS ALREADY TRUE and no rate was
+  touched (the scale-fix half had done
+  it). The DIAL-SHEET row + canonical
+  snapshot and the credits jobs wall were
+  re-captured in the same change (both
+  re-capture-by-design surfaces). Proof:
+  the lane's full baseline battery
+  identical before and after (jobs 47/47,
+  jobs2 26/26, dial_sheet 203/203,
+  budget_test 26/26, BOOT OK, and the rest
+  of the named set). FINDINGS ROUTED FROM
+  THIS LANE, all since closed: budget.mjs's
+  hardcoded 111 (next entry), the credits
+  stain/sleep wall reds (entry after), the
+  explorer_route stale pins (entry below).
+  Commit 48d3fe4. TEST-VERIFIED in-tree;
+  the shipped dist still carries 111 until
+  the next assembly. NOT deployed.
+- BUDGET DIAL-READ COMPLETION DONE
+  2026-11-24 (receipts/BUDGET-DIAL-READ
+  .md): the jobs-dials lane's routed
+  finding closed. LANE HISTORY, on the
+  record: the first lane died silently
+  AFTER implementing — budget.mjs and
+  budget_test.mjs sat modified and
+  uncommitted in the worktree; the
+  completion lane audited the inherited
+  diff rather than redoing it, and the
+  audit verdict was SOUND AS INHERITED, no
+  repair needed or made. THE FIX:
+  tools/playtest/budget.mjs imports
+  JOBS_DIALS from dist/js/jobs.js — the
+  TESTED tree, which is the correct tree:
+  the harness budgets the shipped bundle,
+  and reading client instead would budget
+  against a dial the tested game does not
+  carry — and derives JOB_LEG_SPEED_PX_S
+  from it; the suite's pinned equality is
+  replaced by an identity check against
+  the tested tree's own dial, so the suite
+  now proves DERIVATION, not a number.
+  PROOF, BOTH TREES 26/26: shipped dist
+  (dial 111) → pure ride 444 s, phase
+  budget 1,391 s — bit-identical to the
+  pre-fix figures; scratch assembly at
+  44.44 → ride 1,108 s, budget 3,384 s,
+  nothing restated by hand. At the next
+  dist assembly the harness self-adapts —
+  no restatement owed by that lane, which
+  is the point of the fix. Commit 7045539.
+  TEST-VERIFIED in-tree, harness tooling
+  only. NOT deployed.
+- CREDITS WALL REPAIR DONE 2026-11-24
+  (receipts/CREDITS-WALL-REPAIR.md):
+  credits_test 91/91 ALL PASS. TWO
+  DISTINCT DEBTS, diagnosed hash by hash:
+  (1) STAIN — commit 43ce4e4 (death-cause
+  wiring) changed stain.js and that lane
+  DID re-sign it (manifest latest == disk,
+  f99418b9…), but nobody re-captured the
+  wall; the wall still carried the
+  v13-integration hash. (2) SLEEP —
+  commit 13794d9 (the sleep projection
+  fix) changed sleep.js, receipted but
+  never re-signed and never wall-captured;
+  the change was verified legitimate
+  landed work, not a regression (its own
+  suite passes 12/12 on the current file),
+  so sleep.js was re-signed as it stands
+  (sha256 854286ad…) and both wall entries
+  re-captured from the signed files on
+  disk. NO SOURCE FILE EDITED by this
+  lane. Proof: credits_test 91/91 (wall
+  section 7/7 organelles: wall ==
+  manifest == disk), stain 38/38,
+  death_causes OK, night_loop_space 12/12,
+  BOOT OK. NAMED REMAINDER at booking:
+  credits_test exited 1 despite ALL PASS —
+  an async straggler crash at
+  start-screen.js:124 under the test's DOM
+  stub — since closed by the start-screen
+  red family repair (entry below).
+  Commit 0f73524. TEST-VERIFIED in-tree.
+  NOT deployed.
+- EXPLORER-ROUTE SUPERSESSION DONE
+  2026-11-24 (receipts/EXPLORER-ROUTE
+  -SUPERSESSION.md): test-expectation work
+  only — no game code changed. F-13's
+  pinned split (529 reachable / 277
+  unreachable, booked in pass 5) was
+  superseded by F-16's street carve: the
+  pins now read 661 REACHABLE / 145
+  UNREACHABLE. THE EVIDENCE: an old-tree
+  reproduction (the current dist tree with
+  ONLY the pre-carve map.js swapped back
+  in) measures EXACTLY 529/277 — the pin
+  was true when written; between F-13's
+  pin (3cbf489) and HEAD exactly one
+  commit touches the map (21cce57, F-16);
+  the per-waypoint delta reconciles cell
+  by cell — 132 flipped unreachable →
+  reachable, 0 flipped back, and EVERY
+  cell that blocked a flipped waypoint in
+  the old tree is a cell the carve cleared
+  (378,039 cells recomputed from the
+  shipped semantics), 132/132 fully
+  explained, no other mechanism needed.
+  130 of the 132 flipped stand-points sit
+  under dealt footprint polygons — the
+  swallowed ground itself, which is
+  precisely what the carve yields back.
+  The suite's convictions are unchanged
+  (as-run shape ≤1 visit; fixed shape ≥30,
+  measured 50 in the same 12 sim-minutes).
+  Proof: explorer_route_test 14/14,
+  budget_test 26/26, BOOT OK. Commit
+  b3675f8. TEST-VERIFIED in-tree. NOT
+  deployed.
+- CORNERS DRIFT ADJUDICATION DONE
+  2026-11-24 (receipts/CORNERS-DRIFT.md):
+  the two reds were TWO DIFFERENT THINGS.
+  (a) zone_derivation_test was never a
+  count dispute — its only FAIL was the
+  build-corners compiler binary MISSING
+  (ENOENT): collateral of the Nov 24
+  estate-wide stale-target sweep, which
+  wiped tools/rust/target. The compiler
+  was rebuilt from HEAD (cargo build
+  --release --bin build-corners) and the
+  suite passes 42/42, exit 0. NAMED
+  REMAINDER: any future target-dir sweep
+  re-breaks that one check until the
+  compiler is rebuilt; the failure mode
+  is loud (ENOENT in the check name),
+  never silent. (b) bundle_test was a
+  STALE EXPECTATION: the Garlane Pharmacy
+  face (pender-street_n_main-street-gore
+  -avenue) carried two derived entries at
+  65196b7 (8 px/m; pieces of 3 + 5
+  members); the WORLD-SCALE commit
+  cff6297 (8 → 32 px/m) regenerated the
+  corners from converted anchors and the
+  rescaled geometry decomposes into ONE
+  piece holding all 8 members — members
+  conserved exactly (3 + 5 = 8, the union
+  list), ground conserved (the merged
+  polygon spans the union), compiler
+  source UNCHANGED across the range, and
+  the HEAD compiler reproduces the
+  shipped client/data/corners.json BYTE
+  FOR BYTE (sha256 1c96a271…). VERDICT:
+  legitimate world change, not a
+  derivation regression. The pins were
+  superseded in place in bundle_test.mjs:
+  derived 74 → 73, all-zones 80 → 79,
+  anchored-retail 15 → 14, with a
+  SUPERSEDED comment block recording the
+  old values, the causing commit and the
+  conservation evidence. Proof:
+  bundle_test 63/63 exit 0 (was 61/63
+  exit 1), zone_derivation 42/42 exit 0,
+  corners 45/45, dial_sheet 203/203, BOOT
+  OK; the before/after sweep shows the
+  only suite-state changes are these two
+  suites, red → green. Commit 2f16456.
+  TEST-VERIFIED in-tree. NOT deployed.
+- START-SCREEN RED FAMILY REPAIR DONE
+  2026-11-24 (receipts/START-SCREEN-REDS
+  .md): the credits_test exit-1 straggler
+  and four loop-suite crashes were ONE
+  FAMILY with ONE cause. SURVEY: of 163
+  suites, exactly 5 reds carried
+  start-screen.js frames (credits_test —
+  91/91 ALL PASS but exit 1 on the
+  straggler — plus integration_closure,
+  respawn_body, secret_loop and
+  unwired_world_loop, all crashing at
+  start-screen's dismissal). DIAGNOSIS:
+  THE STUB SIDE OWNS IT. start-screen.js's
+  boot entry fires at import wherever a
+  suite's document stub answers
+  getElementById('start-screen'), and it
+  dereferences classList, setAttribute and
+  getAttribute on the root — members the
+  replicated per-suite elStub lacked
+  (census: 44 copies lacked setAttribute;
+  exactly ONE, credits_test's, lacked
+  classList). In a real browser the root
+  is index.html's section element and
+  carries all three unconditionally — the
+  game code is sound and was NOT TOUCHED.
+  FIX: the canonical stub contract in
+  tools/boot_test.mjs completed
+  (setAttribute, getAttribute: () => null)
+  and the 5 red copies brought to it —
+  6 files, +13/−0, insertions only; no
+  suite logic, no expectation, no game
+  file changed. PROOF: all five suites
+  green INCLUDING EXIT CODES (credits
+  91/91 exit 0; integration_closure 21,
+  respawn_body 32, secret_loop 21/21,
+  unwired_world_loop 8/8); the after-sweep
+  ran 165 suites with 3 red and ZERO
+  start-screen frames — bundle_test and
+  zone_derivation_test (the corners drift,
+  since closed by the adjudication above)
+  and transit_live_test. NAMED REMAINDERS:
+  transit_live's one red is a LIVE-FEED
+  VARIANCE check ("rider ends at stop B"
+  against live vehicle 8101's geometry at
+  run time; every other live check
+  passes) — recorded for the transit
+  owner, not a code red and not repaired
+  here; and 38 further elStub copies
+  still lack the members but never load
+  start-screen — the canonical contract
+  now carries them; not churned. Commit
+  6ca42dc. TEST-VERIFIED in-tree. NOT
+  deployed.
+- PLAYTEST WAVE 2 DONE 2026-11-24
+  (receipts/PLAYTEST-WAVE2.md): embodied
+  re-tests on a FRESH dist build of HEAD
+  3121340 (Build-Id skidz-bundle-wave2
+  -9bc0f1b59364, 466 files, inventory
+  sha256 9bc0f1b5…), built the repo's own
+  way; dist/ restored byte-identical to
+  shipped v13.1 afterwards. NOT deployed.
+  STEP 0 SETTLED THE BROWSER QUESTION:
+  the harness's Chromium launches and
+  boots the wave build (full chrome
+  5,417 ms; headless shell 1,095 ms) —
+  F-16's receipt's SIGTRAP claim did not
+  reproduce in any session all wave.
+  VERDICTS: (a) X1 explorer — F-13
+  PROVEN-FIXED EMBODIED: PASS, 45 of 811
+  waypoints visited (v13.1 as-run: 0;
+  F-13's prediction ≥30; its headless
+  mirror 35); the run's own plan counts
+  666 routable / 145 named unreachable,
+  reported with provenance alongside
+  F-13's ceiling figures, not merged;
+  zero deaths, zero crash-oracle hits.
+  (b) S9 recovery — F-10 PROVEN-FIXED on
+  this build: PASS 3/3 (UNREACHED on
+  v13.1; the navigation race did not
+  recur); wipe minted a new account,
+  restore returned the original —
+  sameAccount=true. (c) F-02 traffic
+  probe — STILL-PRESENT, BAND-WIDE: zero
+  vehicle contact at all five spots
+  across game hours 7–12; S6's dead tile
+  is not a tile defect (the one health
+  loss, at Carter-Cotton, is proven
+  starvation from the snap trail, not
+  traffic). Side-proof: post-F-16 the
+  pilot could stand on the band centre
+  and both Main lanes — the carve holds
+  embodied. DISCLOSED IN THE RECEIPT: the
+  committed traffic-probe.mjs could not
+  run as written (session.ctx() /
+  session.close() do not exist on the
+  harness Session) — a faithful port ran
+  instead; that debt is closed by the
+  tooling repair entry below. (d) 03:00
+  DARKNESS — CAPTURED, the capture owed
+  since v12: 001-night-0300.png, sha256
+  9e49ea84…, in-frame HUD reads DAY 1
+  03:00, tap agrees (state play,
+  exposureBand hidden); near-black beyond
+  the player's light radius, all UI
+  draws, materially darker than the
+  evening frame; the v12-era renderer
+  crashes around this capture did not
+  recur in any of three runs (run 1
+  passed 03:00 unshot — its driver's
+  day≥2 condition, the day counter rolls
+  at dawn; run 2 killed by a runtime
+  restart at hour 2; run 3 completed in
+  40.2 wall-min). The harness cannot set
+  the clock, so 03:00 was reached by
+  playing through the night. Commit
+  c4b7f30. TEST-VERIFIED in-tree at
+  3121340. OPERATIONALLY-VERIFIED still
+  waits on a post-v13.1 deploy + Zack's
+  reload.
+- PLAYTEST TOOLING REPAIR + WAVE-2 RUNS
+  LANDING DONE 2026-11-24
+  (receipts/PLAYTEST-TOOLING-REPAIR.md):
+  wave 2's two tooling debts closed.
+  (1) PROBE REPAIRED AND PROVEN RUNNING:
+  tools/playtest/traffic-probe.mjs now
+  follows the wave-2 scratch port exactly
+  — session.page + session.tap() +
+  makePilot(session, 'survivor') from
+  personas.mjs in place of the
+  nonexistent session.ctx(), and
+  session.finish('traffic-probe', []) in
+  place of session.close(); the dead
+  OUT/mkdir block dropped; per-spot
+  records also written via session.log.
+  PROOF RUN of the committed file against
+  a scratch dist assembled from HEAD
+  c4b7f30 (Build-Id skidz-bundle-tooling
+  -repair-c4b7f30, DWELL_MS=10000): exit 0,
+  no API errors, all five spots executed,
+  session.jsonl + summary.json written;
+  measured zero vehicle contact at every
+  spot (hours 7–10) — consistent with
+  wave 2's F-02 verdict; the short dwell
+  claims no new F-02 evidence either way,
+  named in the receipt. (2) WAVE-2 RUNS
+  LANDED in git under tools/playtest/
+  runs/skidz-bundle-wave2-9bc0f1b59364/
+  (the v13.0 precedent, 722e009):
+  runs-index.json + scorecards.json/.md
+  REGENERATED from all completed scratch
+  summaries through run.mjs's own
+  scorecards code path — the set sitting
+  in the tree covered only S9 + X1
+  (generated before traffic and night
+  finished); the landed set covers all
+  four completed sessions (S9 PASS, X1
+  PASS, traffic-probe, night-0300-capture
+  CAPTURED-0300; the two aborted night
+  runs have no summary.json and stay
+  unindexed, per collectSummaries' own
+  rule). Regeneration also put the 03:00
+  luminance into the scorecards' visual
+  section (night-0300 mean 41.4,
+  brightFraction 0.035). The darkness
+  capture landed at its scratch-mirrored
+  path with sha256 9e49ea84… — identical
+  to the scratch original, the wave-2
+  receipt's published hash, and the
+  committed blob. dist/ restored and
+  verified byte-identical to shipped
+  v13.1 after the proof run. Commit
+  2b32c13. TEST-VERIFIED in-tree. NOT
+  deployed.
+- F-02 — TRAFFIC DIAGNOSED + FIXED
+  2026-11-24 (receipts/F02-TRAFFIC-FIX
+  .md): wave 2's STILL-PRESENT band-wide
+  verdict (booked above) is SUPERSEDED
+  IN-TREE by this fix; the wave's verdict
+  stands as the true record of the
+  pre-fix build. DIAGNOSIS — THE DEFECT
+  WAS THE LOOP, NOT THE COLLISION: the
+  collision check exists and fires —
+  headless at hour 10 with 360 s dwells,
+  the UNMODIFIED code ran the player over
+  at the centre spots (Cambie 2 hits,
+  Main-centre 3 hits, every hit exactly
+  CAR_TUNING.hitDamage 20, cause
+  'traffic'). But avenue vehicles were
+  dealt across and wrapped around the
+  whole WORLD frame (Map.width 220,589
+  px) while the dealt avenue network
+  spans only x ∈ [134,675, 220,589]
+  (85,914 px) — 61% of every car's loop
+  ran off-network through open territory
+  (cross streets: 70% off-network), so
+  under the wave's embodied conditions
+  (rush hour, 0.05 s frame clamp, 45
+  game-s dwells) the unmodified code
+  reproduces wave 2 exactly: zero contact
+  at all five spots, nearest Hastings car
+  8,028 px away. The bus deck had this
+  exact defect and was already fixed for
+  it in map.js ("enters and leaves at the
+  dealt street network's own edges, not
+  the world frame's"); cars never got the
+  same fix. Spawn counts, routes, speeds,
+  lanes and CAR_TUNING were all innocent
+  and untouched. FIX (client/js/
+  v1-entities.js only, 3 sites): each
+  vehicle now deals and wraps on its own
+  road's extent ±150 px — init spawn,
+  updateTraffic wrap, and the cybertruck
+  cruise wrap — the bus deck's shape.
+  PROOF (same probe shape, before →
+  after, hour 10 / 360 s): Cambie-centre
+  2 → 6 hits; Main-centre 3 → 6 hits;
+  Carter-Cotton 0 passes → 4 passes /
+  4 run-overs; lane-line controls up
+  likewise. Embodied shape post-fix:
+  Carter-Cotton takes a run-over inside a
+  single 45 game-s rush dwell. SIDEWALK
+  CONTROL (spawn point 0): zero contact,
+  nearest car 206 px — legitimate
+  behaviour intact. Suites identical
+  before/after, no expectation moved:
+  BOOT OK, spawn_traffic 52/52,
+  stale_traffic 10/10, transit OK, fare
+  18/18, integration OK, live_defects
+  16/16, integration_closure 21/21,
+  last_remainders 39/39. NAMED REMAINDERS
+  on the receipt: a single short rush
+  dwell is still a coin flip per spot
+  (per-direction pass interval on
+  Hastings is now ~1–2 min at rush speed;
+  contact is routine on game-minute
+  timescales, not guaranteed inside one
+  short dwell); and the two lane-named
+  spots (y 137065 / 137175) remain outside
+  every vehicle's path under the shipped
+  ±18/±15 lane convention — documented,
+  suite-pinned design that spawn-safety
+  proofs and the service vehicles' lane
+  snap also ride on; moving lane lines is
+  a geometry decision above this lane,
+  recorded as a fact for that call.
+  Commit 3e8232a. TEST-VERIFIED in-tree.
+  NOT deployed — OPERATIONALLY-VERIFIED
+  waits on a post-v13.1 deploy + embodied
+  re-probe.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 6): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

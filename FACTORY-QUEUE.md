@@ -14938,3 +14938,255 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 45): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 46 SCOPE NOTE
+  2026-11-25: this pass records the two
+  completions landed since closure pass
+  45 — GIT INDEX HYGIENE (39511fa), the
+  repair of the 17 staged deletions
+  pass 45's scope note recorded, and
+  ART-099 (North Star Hotel), noted in
+  flight at pass 45 and landed as
+  a9b5be5 by an audit-first completion
+  lane after the original lane died
+  silently. Each entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file. ART-100
+  (Byrnes Block addition, way 136251341)
+  is IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand
+  as the receipts state them: no entry
+  below promotes a boundary its receipt
+  did not. The hygiene booking below
+  DISCHARGES pass 45's shared-index
+  observation: the 17 staged deletions
+  are repaired, and the mechanism is
+  now confirmed on the record — a
+  temporary-index commit advances HEAD
+  past the real index, orphaning every
+  path in that commit as a staged
+  deletion in the real index until it
+  is unstaged; lanes close the loop
+  with git restore --staged on exactly
+  their own committed paths after
+  committing (ART-099's completion lane
+  did; this pass does the same for its
+  two paths).
+- GIT INDEX HYGIENE 2026-11-25
+  (receipts/INDEX-HYGIENE-2026-11-25.md,
+  commit 39511fa): the repair of the 17
+  staged deletions recorded in closure
+  pass 45's scope note. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (3,865 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  39511fa, and the committed receipt
+  blob sha256 13bc45d3… matching the
+  signed file. THE REPAIR: at repair
+  start the shared real index held
+  exactly the 17 staged deletions
+  (`D `) pass 45 named — no more, no
+  fewer. Each of the 17 paths was
+  verified present in the worktree and
+  byte-identical to its HEAD blob
+  (sha256 compared per path) BEFORE
+  anything was unstaged; exceptions:
+  none — no path missing, no bytes
+  differing. Each path was then
+  unstaged individually by explicit
+  pathspec (git restore --staged) — no
+  blanket restore, no reset/stash/
+  clean/force. The repair was
+  index-only: no file content created,
+  modified or deleted, and HEAD was
+  unchanged by it (8a1e43e before and
+  after). Post-repair verification:
+  zero staged deletions anywhere in
+  the index, and the 17 paths produce
+  no status lines at all (index ==
+  HEAD == worktree for each). THE
+  MECHANISM, CONFIRMED LIVE: the
+  hygiene lane's own temporary-index
+  commit of its note immediately
+  reproduced the disease — its two new
+  paths appeared as fresh staged
+  deletions in the real index, because
+  a temporary-index commit advances
+  HEAD past the real index, orphaning
+  every path in that commit until
+  someone unstages them; the lane
+  repaired its own two paths the same
+  way, so the index ended clean. This
+  is the recurring pattern's origin:
+  every lane's temporary-index commit
+  leaves its own paths as staged
+  deletions in the shared real index
+  for the next lane to find. STANDING
+  WARNING, carried forward: the real
+  index still holds other lanes'
+  staged supersede edits, so future
+  commits must keep using temporary
+  indexes built from current HEAD, and
+  each lane unstages exactly its own
+  committed paths after committing.
+  Ledger entry 22fcdf1cd359c180. This
+  booking discharges pass 45's
+  shared-index observation.
+- RFC004 ART-099 — NORTH STAR HOTEL
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-099.md, commit
+  a9b5be5): the seventy-ninth advance
+  of the RFC-004 art slice, dressed 83
+  of 353 named polygons. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (11,650 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside a9b5be5, and the
+  committed receipt blob sha256
+  d72767bc… matching the signed file.
+  COMPLETION-LANE PROVENANCE, stated
+  plainly: the original ART-099 lane
+  died silently at ~12:44Z (04:44 PST)
+  with no report, after the build, the
+  supersede, the suite and three of
+  the four signatures had landed
+  durably, but before the receipt was
+  signed, the ledger entry appended or
+  the commit made — the ART-086
+  pattern. An audit-first completion
+  lane then verified each piece
+  individually against primary evidence
+  — identity re-checked against live
+  OSM, the Register page and the facade
+  photograph; asset byte-identity
+  (worktree == scratch build); registry
+  entry; suite run; supersede audited
+  as run completely and exactly once;
+  the full sweep re-run — and every
+  claim held: the completion lane
+  corrected NOTHING, and supplied only
+  the receipt signature (signed as-is,
+  byte-for-byte as the original lane
+  wrote it), ledger entry
+  0085c002382857b4, and the commit; it
+  also closed the index loop on its
+  own 87 paths after committing (git
+  restore --staged on exactly those
+  paths — the hygiene mechanism).
+  IDENTITY PROVEN BEFORE ANY MASTER WAS
+  TRUSTED: way 299753771 is the North
+  Star Hotel, 5 West Hastings Street —
+  live OSM: building:levels 4, material
+  brick, architecture Victorian
+  Italianate, wikidata Q17017015,
+  heritage link to Canadian Register
+  id 8616, read in full (5 West
+  Hastings Street, formally recognized
+  2003/01/14, DhRs-505; construction
+  date not stated). Wikipedia read in
+  full: four-storey red brick Victorian
+  Italianate, completed at an
+  unidentified date between the 1890s
+  and 1904, possibly designed by George
+  William Grant (the article's own
+  hedge, carried as attributed); called
+  'Drexel Rooms' from 1913 to the
+  1980s, then North Star Hotel/Rooms
+  SRO; closed 1999; squatted 2006;
+  Solterra renovation application 2014.
+  City council report RTS 10722 ('the
+  Canadian North Star', 31 SRA rooms).
+  NAME TRAPS AVOIDED: 'North Star
+  Hotel' is the building's LATEST name,
+  not its original; the Alchetron
+  mirror's '8 West Hastings' rejected
+  against OSM/Register/Wikipedia/City
+  (all say 5); neighbours proven
+  distinct (Merchants Bank way
+  299753768, ART-095; Beacon Hotel way
+  299753772). PHOTOGRAPH: the facade
+  grounds in the building's own
+  Commons photograph '5 West Hastings
+  .jpg' (sha256 a1438408…) — four-
+  storey red brick, the round-arched
+  row with notched brick arch rings and
+  stone panels below, the dark
+  storefront with the '5 W.' door mark
+  and a Colliers For Lease sign, the
+  pale Merchants Bank at one side and
+  the green-storefront 7 W Hastings
+  neighbour at the other — agreeing
+  with the record in every testable
+  particular. Commons '7 West Hastings
+  Vancouver.jpg' REJECTED: it depicts
+  the west neighbour, not this building.
+  DISCLOSED CONFLICT, left unresolved
+  on the record: the Register's
+  character-defining text places the
+  semi-circular arches over the
+  FOURTH-storey windows; the building's
+  own photographs (2006 and 2022) show
+  the round-arched row on the THIRD
+  storey with rectangular windows on
+  the fourth — the portrait follows the
+  photographs, and the tension stands.
+  SIGN AUDIT: NO lettering portrayed —
+  neither photograph shows permanent
+  facade lettering; the '5 W.' door
+  mark, the '101-5W' grille text, the
+  Colliers 'For Lease' sign and the
+  2006 protest banners are recorded,
+  not transcribed. MASTERS: A accepted
+  (four storeys, four bays, exactly one
+  lit window — the strict band isolates
+  10,050 px, ALL inside the second
+  floor's second window); B rejected on
+  measure (its content height breaks
+  the ≤2× growth bound); C rejected
+  (over-tall triple-division arches,
+  corbel-table dentil). Disclosed
+  master-A defects: a full-width string
+  band, pale lintel caps, uniform
+  red-orange brick, a plain ground
+  floor. BUILD: content 800×1509 grown
+  to the asset 878×1677 (2× the draw
+  rect) by block-proportional
+  lowest-detail repeat — native pixels
+  only, zero resampling; the lit mask
+  is exact-equality pre/post (10,050
+  px). Asset sha256 0c3bff72…,
+  installed by the chunked-append
+  writer with readback verify.
+  SIGNATURES: the asset, suite and
+  registry were signed by the original
+  lane at 12:44Z and verified real by
+  the completion lane (op=verify OK +
+  manifest entries + 152-byte .sig
+  files); the receipt was signed by
+  the completion lane as-is. PROOF:
+  suite 20/20; supersede run once with
+  counted assertions (324 substitutions:
+  78 suites 82 → 83, null example moved
+  to Byrnes Block addition, way
+  136251341, History blocks ×10 in
+  021–030, WO34 registry 85 → 86) and
+  grep-verified; full sweep
+  ART-021..099 + WO34 green (80/80),
+  boot OK, re-run by the completion
+  lane. Boundary: TEST-VERIFIED at the
+  data level. The portrait is NOT in
+  the live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: Byrnes Block addition
+  (way 136251341), ART-100, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 46): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

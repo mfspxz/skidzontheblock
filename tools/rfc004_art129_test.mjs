@@ -86,9 +86,9 @@
 // b 55..135, r-b>=85; pane fill median (221,152,69))
 // isolates exactly 3,742 px on the asset, ALL inside field
 // x 500..568, y 420..713, zero strays. The audit invariant
-// counts 353 named polygons with exactly 113 dressed; the
-// null example moves to UBC Learning Exchange
-// (way 295869694).
+// counts 353 named polygons with exactly 114 dressed; the
+// null example moves to Santiago Lodge
+// (way 297830102).
 
 import { readFileSync, existsSync } from 'node:fs';
 import { DTES_BUILDINGS } from '../client/js/dtes-geometry.js';
@@ -137,11 +137,11 @@ check('WO-4 storefront card funky-winker-beans still present',
 check('WO-4 storefront card the-44 still present',
   STOREFRONT_CARDS.some((c) => c.key === 'the-44'));
 
-// audit: 353 named polygons, exactly 113 dressed
+// audit: 353 named polygons, exactly 114 dressed
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 113 named polygons dressed', dressedNamed.length === 113);
+check('exactly 114 named polygons dressed', dressedNamed.length === 114);
 
 // Garden Gift Shop identity
 const gs = DTES_BUILDINGS.find((b) => Number(b.id) === 298855112);
@@ -150,8 +150,8 @@ check('way 298855112 is named Dr. Sun Yat Sen Classical Chinese Garden Gift Shop
   gs && gs.name === 'Dr. Sun Yat Sen Classical Chinese Garden Gift Shop');
 check('buildingArtKey resolves Garden Gift Shop to garden-gift-shop',
   buildingArtKey({ id: 298855112 }) === 'garden-gift-shop');
-check('buildingArtKey stays null for the next unbuilt slice entry (UBC Learning Exchange)',
-  buildingArtKey({ id: 295869694 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Santiago Lodge)',
+  buildingArtKey({ id: 297830102 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/garden-gift-shop.png';

@@ -4402,6 +4402,182 @@ export const BUILDING_ART = new Map([
   // anchor.
   // Receipts/RFC004-ART-129.md.
   [298855112, 'garden-gift-shop'],
+
+  // ART-130: UBC Learning Exchange
+  // -- way 295869694, 612 Main
+  // Street, Vancouver BC V6A 2V3.
+  // Live OSM: building=yes,
+  // amenity=university,
+  // addr:housenumber 612,
+  // addr:street Main Street; the
+  // email/website/phone tags are
+  // the TENANT program's; NO
+  // levels, wikidata or heritage
+  // tags -- the ART-113 check ran,
+  // nothing to distrust or lean
+  // on. ONE building: a closed
+  // rectangle ~35.9 x 8.4 m, Main
+  // Street frontage west, rear
+  // lane east; the north and
+  // south neighbours' polygons
+  // overlap its lot lines (party
+  // walls) -- way 295869693 north
+  // (levels=4, the Keefer-corner
+  // turret building) and way
+  // 295869695 south, both fenced
+  // off, as is the Chinatown
+  // Plaza mass behind the lane.
+  // The geometry's name is the
+  // TENANT, not the building (the
+  // ART-109 pattern): the UBC
+  // Learning Exchange (est. 1999;
+  // first storefront at 121 Main
+  // in 2000 -- a different
+  // building, fenced) moved here
+  // ~2008. The building itself is
+  // an early-1900s red-brick
+  // block: T. Edwards & Co.,
+  // undertakers, stood at 612
+  // Main by 1919, and the
+  // Heritage Vancouver permits
+  // database carries permit A-139
+  // (1921-01-28) to T. Edwards &
+  // Company, $200, Office/Store
+  // repairs -- the building
+  // already stood; no original
+  // construction permit is in the
+  // database and no architect was
+  // found (negative stated
+  // plainly). HERITAGE NEGATIVE,
+  // proven two ways: the City's
+  // heritage-sites dataset
+  // distance query (300 m)
+  // returned 83 register sites,
+  // none at 612 Main; the full
+  // CRHP Vancouver list carries
+  // no 612 Main and no Learning
+  // Exchange -- not on the
+  // Vancouver Heritage Register,
+  // no CRHP entry. Name traps
+  // fenced: secondary sources'
+  // 'UBC Learning Centre' variant
+  // is disclosed, not adopted;
+  // the Exchange's future home at
+  // 315 Main (opening 2029) is a
+  // different building -- its
+  // renderings are not this
+  // building (the ART-117 rule).
+  // STOREYS: three -- UBC's own
+  // Oct 2020 description ('the
+  // three-story, red brick
+  // building near Main and Keefer
+  // ... UBC-blue awning'),
+  // corroborated by both
+  // photographs (ground floor,
+  // arched second floor, set-back
+  // third level with terrace).
+  // Portrait: the WEST (Main
+  // Street) elevation, north at
+  // LEFT -- the building's only
+  // public elevation; the long
+  // north/south faces are party
+  // walls with no public
+  // elevation and no photographs.
+  // Composed across the draw rect
+  // per family convention (the
+  // rect follows the footprint's
+  // long axis; the ART-122
+  // precedent). Grounded in the
+  // operator's own photograph
+  // (learningexchange.ubc.ca,
+  // photos by Paul Joseph --
+  // ground floor, awning, second
+  // floor feet) and the Commons
+  // Keefer & Main photograph
+  // (sha1 b1ac81e7... -- upper
+  // floors, terrace and penthouse
+  // in native crops): red brick;
+  // ground floor THREE round
+  // arches (a recessed plain
+  // light-grey door, black
+  // glass entrance doors, an
+  // arched display window); the
+  // UBC-blue awning above; second
+  // floor THREE tall round-arched
+  // windows, the centre widest;
+  // the set-back third level a
+  // roof terrace with a dark
+  // railing (horizontal rails,
+  // pale translucent panels), a
+  // white penthouse with dark
+  // windows, a sloped dark tile
+  // roof, and a taller brick pier
+  // at the south end. SIGN AUDIT:
+  // no lettering portrayed. The
+  // awning's crest and 'UBC
+  // Learning Exchange' lettering
+  // are tenant applied signage
+  // (dressing) -- the awning is
+  // dealt as a plain blue band
+  // (the ART-118/125 plain-panel
+  // precedent). The entrance
+  // transom's 612 numerals are
+  // entrance-glass text: recorded,
+  // not transcribed (the ART-083
+  // rule). Door posters, display
+  // contents and newspaper boxes
+  // are dressing. BUILD: master-a
+  // accepted (master-b rejected --
+  // the penthouse dealt as a
+  // white slope with a tile
+  // fringe, its windows half-
+  // hidden behind the railing;
+  // master-c rejected -- the
+  // penthouse dealt as a gable-
+  // front house and the content
+  // clipped at the frame's top
+  // edge; master-d rejected --
+  // the penthouse wall dealt as
+  // the roof slope itself with
+  // its windows clustered at the
+  // south end, against the
+  // photograph's flat white wall
+  // with glazing toward the north
+  // end); background flattening
+  // 212,355 px; interior plum
+  // pockets 8,394 px in 6
+  // components, ALL in the
+  // terrace-railing band at the
+  // north end -- dealt see-through
+  // where the railing stands in
+  // front of open sky (the
+  // penthouse is narrower than
+  // the terrace), classified, not
+  // a leak (the ART-120 measure-
+  // and-classify rule); a column
+  // growth plan (lit columns
+  // exactly once, every other
+  // column <=2x -- the ART-128
+  // plan) 1232 -> 2300 and a
+  // uniform-stride row shed
+  // (the ART-129 precedent) 1224
+  // -> 655 to exactly 2x the draw
+  // rect (2300x655). Dealt
+  // variation disclosed: the grey
+  // door is dealt with a shallow
+  // arched top; the photograph's
+  // door leaf is flat-topped.
+  // LIT INVARIANT: the centre
+  // second-floor arched window
+  // glows amber (one lit window);
+  // the tight box isolates
+  // exactly 12,174 px on the
+  // asset, ALL inside field
+  // x 1065..1234, y 229..361,
+  // zero strays. 335.8 m from
+  // the anchor.
+  // Receipts/RFC004-ART-130.md.
+  [295869694, 'ubc-learning-exchange'],
 ]);
 
 export function buildingArtKey(building) {

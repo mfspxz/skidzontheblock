@@ -148,7 +148,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 113 named polygons dressed after ART-080', dressedNamed.length === 113,
+check('audit: exactly 114 named polygons dressed after ART-080', dressedNamed.length === 114,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Chinatown Manor III: registry, geometry, asset, placement ---
@@ -157,8 +157,8 @@ const src = byId.get(ID);
 check('geometry carries way 295880559', Boolean(src));
 check('way 295880559 is Chinatown Manor III', src && src.name === 'Chinatown Manor III', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to chinatown-manor-iii', buildingArtKey({ id: ID }) === 'chinatown-manor-iii');
-check('buildingArtKey stays null for the next unbuilt slice entry (UBC Learning Exchange)',
-  buildingArtKey({ id: 295869694 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Santiago Lodge)',
+  buildingArtKey({ id: 297830102 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'chinatown-manor-iii.png');
 check('asset chinatown-manor-iii.png exists', existsSync(file));

@@ -216,7 +216,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 88 named polygons dressed after ART-093', dressedNamed.length === 88,
+check('audit: exactly 89 named polygons dressed after ART-093', dressedNamed.length === 89,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Cooper Place: registry, geometry, asset, placement ---
@@ -225,8 +225,8 @@ const src = byId.get(ID);
 check('geometry carries way 297829599', Boolean(src));
 check('way 297829599 is Cooper Place', src && src.name === 'Cooper Place', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to cooper-place', buildingArtKey({ id: ID }) === 'cooper-place');
-check('buildingArtKey stays null for the next unbuilt slice entry (The Iron Works)',
-  buildingArtKey({ id: 866403639 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Lion Hotel)',
+  buildingArtKey({ id: 297829602 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'cooper-place.png');
 check('asset cooper-place.png exists', existsSync(file));

@@ -2531,6 +2531,43 @@ export const BUILDING_ART = new Map([
   // anchor, the slice's eighty-fourth unbuilt entry.
   // Receipts/RFC004-ART-104.md.
   [224056914, 'british-columbia-electric-railway-company-terminal'],
+  // The Iron Works, 235 Alexander St: the 1923
+  // two-storey parged-concrete industrial plant of
+  // Burrard Iron Works Limited (City of Vancouver
+  // Railtown Historical Context Report, Priority
+  // Places entry 3; city directories 1930-1949),
+  // engineers, machinists, coppersmiths and boiler
+  // makers to the shipping industry; today The Iron
+  // Works, a film, performance and studio venue. No
+  // Canadian Register entry exists for 235 Alexander
+  // (the Register's Alexander Street iron works is
+  // 144-146 Alexander, the Terminal City Iron Works
+  // facade wall — a different building), and no
+  // architect is named in any source found. The
+  // portrait draws the WEST elevation (the long
+  // elevation) as photographed from Wendy Poole
+  // Park, the north end at the LEFT: a near-blank
+  // weathered stucco wall under the giant painted
+  // sign, five small narrow windows in a mid-wall
+  // row, two small square windows low on the wall, a
+  // concrete base skirt. The company's later plant
+  // across the street at 220 Alexander (its own OSM
+  // way, named 'Burrard Iron Works') is a different
+  // building, kept out. SIGN AUDIT: the painted wall
+  // sign IS portrayed — BURRARD IRON WORKS in huge
+  // weathered white capitals on the black band,
+  // LIMITED in smaller white capitals beneath —
+  // permanent painted lettering of the building's
+  // historic occupant, glyph-verified against the
+  // building's own photographs; the south face's
+  // '235' door numerals and 'IRONWORKS STUDIO'
+  // window painting are recorded, not transcribed
+  // (the ART-083 rule). Exactly one lit window
+  // ships: the right-hand low square window, warm
+  // amber. 295.4 m from the anchor, the slice's
+  // eighty-fifth unbuilt entry.
+  // Receipts/RFC004-ART-105.md.
+  [866403639, 'the-iron-works'],
 ]);
 
 export function buildingArtKey(building) {

@@ -45,10 +45,13 @@ const canvasStub = {
 };
 const elStub = () => ({
   classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
-  style: {}, dataset: {}, hidden: false, textContent: '', value: '',
-  addEventListener() {}, removeEventListener() {}, appendChild() {},
+  style: {}, dataset: {}, children: [], hidden: false, textContent: '', innerHTML: '', value: '',
+  addEventListener() {}, removeEventListener() {}, appendChild() {}, remove() {}, focus() {},
   querySelector: () => null, querySelectorAll: () => [],
   getContext: () => ctxStub, getBoundingClientRect: canvasStub.getBoundingClientRect,
+  // every real Element carries these; start-screen's boot entry uses them
+  setAttribute() {}, getAttribute: () => null,
+  setPointerCapture() {},
 });
 globalThis.document = {
   getElementById: () => elStub(), createElement: () => elStub(),

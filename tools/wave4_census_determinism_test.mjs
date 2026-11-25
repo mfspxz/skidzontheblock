@@ -69,7 +69,7 @@ if (historyArg) {
     return typeof k === 'string' ? (() => {}) : undefined;
   }, set: () => true });
   const canvasStub = { width: 960, height: 540, getContext: () => ctxStub, addEventListener() {}, removeEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0, width: 960, height: 540 }), setPointerCapture() {} };
-  const elStub = () => ({ classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, style: {}, dataset: {}, children: [], textContent: '', innerHTML: '', addEventListener() {}, removeEventListener() {}, appendChild() {}, remove() {}, focus() {}, querySelector: () => elStub(), querySelectorAll: () => [], getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }), setPointerCapture() {} });
+  const elStub = () => ({ classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, style: {}, dataset: {}, children: [], textContent: '', innerHTML: '', addEventListener() {}, removeEventListener() {}, appendChild() {}, remove() {}, focus() {}, querySelector: () => elStub(), querySelectorAll: () => [], getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }), setAttribute() {}, getAttribute: () => null, setPointerCapture() {} });
   globalThis.document = { getElementById: (id) => (id === 'game' ? canvasStub : elStub()), querySelector: () => elStub(), querySelectorAll: () => [], createElement: (tag) => (tag === 'canvas' ? { ...canvasStub } : elStub()), addEventListener: addListener, removeEventListener() {}, body: elStub(), documentElement: elStub(), hidden: false };
   globalThis.window = globalThis;
   globalThis.addEventListener = addListener;

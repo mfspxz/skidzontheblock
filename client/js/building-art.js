@@ -3002,6 +3002,66 @@ export const BUILDING_ART = new Map([
   // 321.7 m from the anchor.
   // Receipts/RFC004-ART-116.md.
   [297618721, 'chinese-nationalist-league-building'],
+
+  // ART-117: Sparrow Chinatown, 239 Keefer
+  // Street (south side of Keefer, mid-block
+  // between Columbia and Gore), a MODERN
+  // mixed-use building completed 2024 --
+  // Rendition Developments, Mallen Gowing
+  // Berzins Architecture (MGBA). The City
+  // permit record (UDP minutes 2017-09-06,
+  // RZ-2017-00703; CHAPC DP-2017-00703):
+  // an 8-storey building, retail on the
+  // first storey with a mezzanine above,
+  // general office on the second and third
+  // storeys, 25 market dwelling units on
+  // the fourth through eighth, over two
+  // levels of underground parking reached
+  // by car elevator from the lane; the OSM
+  // way agrees (building=apartments,
+  // building:flats 25, building:levels 8).
+  // STOREY CONFLICT DISCLOSED, not
+  // settled: some resale marketing says 9
+  // storeys and a strata unit numbered 903
+  // exists; the portrait follows the
+  // permit record's EIGHT. Earlier project
+  // name "Keefer Gardens" (2017 proposal).
+  // HERITAGE NEGATIVE: NO CRHP entry for
+  // 239 Keefer (the Keefer entries are
+  // other addresses -- 135, 218, 658, 828,
+  // 1024); the site's predecessor was a
+  // single-storey Chinatown Supermarket,
+  // demolished for this building. NO
+  // Commons photograph of the building
+  // exists; the facade is grounded in the
+  // building's own MLS listing photographs
+  // (R3170614: two aerials of the built
+  // building). The KEEFER (north, address)
+  // elevation, west at LEFT: light
+  // board-formed concrete frame, three
+  // bays of full-height dark glass with
+  // balconies and dark slat screens, pale
+  // blinds in a few windows, dark retail
+  // storefronts under flat black canopies,
+  // a thick black parapet band, a rooftop
+  // terrace with planters and small trees
+  // and a set-back penthouse. SIGN AUDIT:
+  // NO lettering is portrayed -- no
+  // permanent facade lettering is legible
+  // on the built building in any
+  // photograph; the 2017 PROPOSAL
+  // rendering's Chinese-character band was
+  // never built and is NOT portrayed; the
+  // ground-floor leasing posters are
+  // changeable dressing, recorded not
+  // transcribed; the neighbours' awning
+  // signs stand on their own fabric.
+  // Exactly one lit window ships (centre
+  // bay); the tight box isolates it with
+  // zero strays -- no amber-family fabric
+  // competes. 322.3 m from the anchor.
+  // Receipts/RFC004-ART-117.md.
+  [297614066, 'sparrow-chinatown'],
 ]);
 
 export function buildingArtKey(building) {

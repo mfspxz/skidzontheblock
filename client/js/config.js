@@ -50,7 +50,11 @@ export const SW_CACHE = {
   // so returning browsers kept cache-first v12 shell files
   // under the v2 cache name. Bump on every bundle that changes
   // the shell — that is what this knob is for.
-  version: 3,
+  // Version 4 (2026-11-24, SOUNDTRACK-REMOVAL): the shell lost
+  // the four music wavs from its precache; without this bump
+  // returning browsers would keep serving the removed
+  // soundtrack out of the v3 cache indefinitely.
+  version: 4,
   weatherKey: 'last-known-weather',
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',

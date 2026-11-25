@@ -152,6 +152,7 @@ const EXPECTED_NAMES = new Map([
   [298855110, 'Chinese Cultural Centre'],
   [299753771, 'North Star Hotel'],
   [136251341, 'Byrnes Block addition'],
+  [136251329, 'Dunn Block'],
 ]);
 for (const [id, key] of BUILDING_ART) {
   const src = byId.get(id);
@@ -171,7 +172,7 @@ for (const [id, key] of BUILDING_ART) {
       size ? `${size.width}x${size.height} vs rect ${Math.round(rect.width)}x${Math.round(rect.height)}` : 'unreadable png');
   }
 }
-check('registry dresses exactly 87 footprints', BUILDING_ART.size === 87, `${BUILDING_ART.size}`);
+check('registry dresses exactly 88 footprints', BUILDING_ART.size === 88, `${BUILDING_ART.size}`);
 
 // --- WO-4 cards: files + clear ground ---
 const allBounds = DTES_BUILDINGS.map(b => boundsOf(b.points));

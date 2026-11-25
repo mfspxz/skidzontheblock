@@ -158,7 +158,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 84 named polygons dressed after ART-088', dressedNamed.length === 84,
+check('audit: exactly 85 named polygons dressed after ART-088', dressedNamed.length === 85,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- One Ninety Five Alexander: registry, geometry, asset, placement ---
@@ -167,8 +167,8 @@ const src = byId.get(ID);
 check('geometry carries way 136259210', Boolean(src));
 check('way 136259210 is One Ninety Five Alexander', src && src.name === 'One Ninety Five Alexander', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to one-ninety-five-alexander', buildingArtKey({ id: ID }) === 'one-ninety-five-alexander');
-check('buildingArtKey stays null for the next unbuilt slice entry (Dunn Block)',
-  buildingArtKey({ id: 136251329 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (May Wah Hotel)',
+  buildingArtKey({ id: 297618716 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'one-ninety-five-alexander.png');
 check('asset one-ninety-five-alexander.png exists', existsSync(file));

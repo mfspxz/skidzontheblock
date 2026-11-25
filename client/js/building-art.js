@@ -2412,6 +2412,34 @@ export const BUILDING_ART = new Map([
   // 289.5 m from the anchor, the slice's
   // eightieth unbuilt entry.
   [136251341, 'byrnes-block-addition'],
+  // Dunn Block, 1 Alexander St / 110 Carrall St: the
+  // 1899-1900 MAIN block of the Dunn Block complex
+  // (Register id 2506, DhRs-90) — three storeys plus
+  // lower level and attic, Romanesque Revival, Noble
+  // Stonestreet Hoffar for Thomas Dunn. The Register
+  // treats block + subsidiary block + the 1907-08
+  // Parr & Fee addition to the east as ONE listing;
+  // this way is the main block only (OSM: 3 levels,
+  // start_date 1899) — the addition's ribbon-window
+  // fabric stands east under a separate polygon and
+  // is NOT dressed here. The portrait draws the
+  // Carrall Street (west, Register-address) elevation:
+  // the ornate Maple Tree Square section at the
+  // portrait's left (patterned red brick, paired
+  // windows, continuous granite courses, slate
+  // spandrel panels, semi-circular attic fanlights,
+  // rusticated sandstone ground floor) and the plain
+  // northern section at the right (single windows,
+  // stone lintels). SIGN AUDIT: NO lettering is
+  // portrayed — no photograph shows permanent facade
+  // lettering on the main block; tenant signage
+  // (LOCAL, the Portside neon on the ADDITION) is
+  // recorded, not transcribed (the ART-083 rule).
+  // Exactly one lit window ships: the first floor's
+  // left pair's left sash, warm amber. 290.0 m from
+  // the anchor, the slice's eighty-first unbuilt
+  // entry. Receipts/RFC004-ART-101.md.
+  [136251329, 'dunn-block'],
 ]);
 
 export function buildingArtKey(building) {

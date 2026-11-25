@@ -756,6 +756,44 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's forty-third unbuilt
   // entry. Receipts/RFC004-ART-063.md.
   [298845666, 'sun-ah-hotel'],
+  // Framework (OSM way 297295627), 231 East Pender
+  // Street: a strata condominium completed in 2016
+  // by Porte (built by Marcon, architects Bingham
+  // & Hill, strata plan EPS3098), on the north
+  // side of East Pender between Main and Gore.
+  // Verified against the OSM way itself
+  // (building=apartments, building:levels 9,
+  // building:flats 64, building:material brick,
+  // start_date 2016, East Pender Street) and the
+  // trade record (61 homes over 8 storeys, 4,039
+  // sf of retail at grade). The portrait draws the
+  // East Pender elevation on Marcon's portfolio
+  // photograph: three brick slabs (the west slab
+  // darker red-brown, the middle and east slabs
+  // buff), recessed balconies with metal railings,
+  // the red-framed glass balcony slot between the
+  // middle and east slabs over the entrance, a
+  // set-back penthouse in salmon-orange volumes,
+  // three ground-floor storefronts, exactly two
+  // lit windows. The counts are disclosed, not
+  // settled: the way says 9 levels and 64 flats,
+  // the trade record says 8 storeys and 61 homes;
+  // the portrait carries the photograph's eight
+  // visible levels (ground, six balcony floors,
+  // penthouse). The address's Vancouver Heritage
+  // Register listing (municipal id 7791) belongs
+  // to the site's predecessor, the 1931 Lion's
+  // Gate (Shell) Service Station, demolished for
+  // this building -- Framework itself carries no
+  // heritage designation, and the station's
+  // photographs were not used as reference. No
+  // permanent sign stands on the facade and none
+  // is portrayed; the tenant signage, the FOR
+  // LEASE poster and the 231 door number are not
+  // transcribed. 223.2 m from the anchor and the
+  // slice's forty-fourth unbuilt entry.
+  // Receipts/RFC004-ART-064.md.
+  [297295627, 'framework'],
 ]);
 
 export function buildingArtKey(building) {

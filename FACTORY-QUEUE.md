@@ -11004,3 +11004,136 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 22): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 23 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 22 —
+  ART-076 (Filion Block), noted in
+  flight at pass 22 and landed as b2d56bf.
+  The entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed file
+  (8acb415d… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 22. ART-077 (Chinatown
+  Manor III, way 295880559) is IN FLIGHT at
+  the time of this pass and is NOT booked.
+  Boundaries stand as the receipt states
+  them: no entry below promotes a boundary
+  its receipt did not.
+- RFC004 ART-076 — FILION BLOCK BESPOKE
+  ART 2026-11-25
+  (receipts/RFC004-ART-076.md, commit
+  b2d56bf): the fifty-sixth advance of
+  the RFC-004 art slice, dressed 60 of
+  353 named polygons. IDENTITY VERIFIED
+  FOUR WAYS (shipped geometry; OSM way
+  136571593 fetched live; Canadian
+  Register id 2511 read in full; the
+  photographic record incl. the
+  Register's own front-elevation
+  photograph, hpimages 5274): Filion
+  Block, 204 Carrall Street — a
+  three-storey masonry hotel, building
+  levels 3, start date 1889, formally
+  recognized 2003 (DhRs-105). Arthur G.
+  Ferguson built the original one-storey
+  retail structure in 1889; pioneer
+  grocer Frank Filion bought it, and his
+  two-storey addition of 1909 by Parr
+  and Fee gave the building its existing
+  form, re-opened as a hotel.
+  Character-defining: the distinctive
+  white glazed brick front facade,
+  sandstone lintels, the articulated
+  sheet-metal cornice, centre-pivot
+  wood-sash windows with double transoms.
+  ADDRESS RANGE DISCLOSED, NOT SETTLED:
+  the way and the Canadian Register say
+  204; the City of Vancouver Heritage
+  Register lists 202–206 Carrall St; the
+  portrait carries no number.
+  MISIDENTIFICATION CAUGHT AND RESOLVED:
+  the Wikimedia Commons file "Ferguson
+  Block.jpg" — the obvious candidate
+  under the building's other name —
+  does NOT depict this building. Its own
+  Commons coordinates stand across Maple
+  Tree Square at the separate Canadian
+  Register place "Ferguson Block", 6
+  Powell Street (two-storey Victorian
+  Italianate, 1886–87, Whiteway, later
+  the Chamberlain Block), and it
+  contradicts id 2511 in storeys (two
+  against three), material (stucco
+  against white glazed brick) and
+  fenestration (hooded sash against
+  centre-pivot windows with double
+  transoms). Discarded as evidence; the
+  Register's front-elevation photograph
+  governs. ELEVATION: the Carrall Street
+  (address) elevation is drawn; by the
+  series' map-orientation rule the north
+  end stands at the portrait's right,
+  and the entrance pair photographed at
+  some 40 percent from the left stands
+  at some 60 percent from the portrait's
+  left. SIGN AUDIT: NO permanent facade
+  lettering exists — the Register names
+  no inscription, sign band or date
+  stone, and every text legible in the
+  ground-truth photograph is tenant
+  dressing (the Pepsi fascia and red
+  awning, the "access" fascia, the BOOKS
+  banners, the OPEN neon), none
+  transcribed; the portrait carries no
+  lettering, no awning and no civic
+  number. MASTERS: master1 rejected
+  (invented projecting string-course
+  band between the upper floors),
+  master2 rejected (dense modern 3×3
+  storefront glazing grids, scattered
+  raised header blocks), master3
+  accepted with defects disclosed not
+  repainted — one added narrow glazed
+  door the photograph does not show, the
+  entrance pair at some 51 percent
+  against the photographed 60 percent
+  (portrait orientation), small centred
+  keystone tabs on the lintels where the
+  photograph shows plain sandstone
+  strips, the parapet thin after the
+  build's row quotas. Master3 already
+  carried exactly two lit windows, so no
+  ART-068 lit correction was needed
+  (cell grid 0.69/0.68 master, 0.63/0.66
+  shipped). BUILD: native pixels only,
+  composite 2416×1080 (PNG sha256
+  317271fe…); the content box is the
+  facade's wall face by the
+  painted-fraction rule (the raw
+  non-black bbox would carry ~30 px
+  black surround slivers, disclosed);
+  columns grow by block-proportional
+  repeat over four measured
+  window-centred segments, rows shed by
+  block-proportional drop over six floor
+  blocks; every source column used at
+  most twice, every kept source row
+  exactly once (asserted). PROOF: suite
+  18/18; ART-021..075 + WO34 superseded
+  in place and green (WO34 260/260,
+  registry 63); the full sweep
+  ART-021..076 + WO34 + boot test is
+  green on the final tree. Boundary:
+  TEST-VERIFIED at the data level. The
+  portrait is NOT in the live v15 bundle
+  (which carries through ART-072); it
+  rides the next deploy. Next: Chinatown
+  Manor III (way 295880559) — ART-077, in
+  flight, not booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 23): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

@@ -1656,6 +1656,77 @@ export const BUILDING_ART = new Map([
   // sixty-seventh unbuilt entry.
   // Receipts/RFC004-ART-087.md.
   [297618712, 'kwong-man-sang-co'],
+  // One Ninety Five Alexander, 195 Alexander
+  // Street: the geometry's name is its own
+  // rendering of the civic address (the
+  // building's operator brands it ONE NINETY
+  // FIVE at the same address). The OSM way
+  // itself (name One Ninety Five Alexander,
+  // addr 195 Alexander Street, building
+  // office, building:levels 5,
+  // building:material brick, height 19, flat
+  // roof). Canadian Register id 7863, read in
+  // full: the historic place at 191 Alexander
+  // Street -- the same building under the
+  // range's first number (the Vancouver
+  // Heritage Register lists the range
+  // 191-195 Alexander St, class HA) -- a
+  // five-storey plus basement brick and
+  // heavy timber frame warehouse built in
+  // 1910 for the Grand Trunk Pacific Coast
+  // Steamship Company, designed by Samuel
+  // Maclure and Cecil Croker Fox (most
+  // likely Fox), built by Baynes and Horie,
+  // an Edwardian Free Rationalist design;
+  // converted in the mid-1970s to offices
+  // (law firms and the Toronto Dominion
+  // Bank; by 1980 the Legal Services Society
+  // of BC). Name traps avoided: the
+  // Alexander Residence at 58 Alexander
+  // (Canadian Register id 2811, ART-052) is
+  // a different building; One Alexander at
+  // 1 Alexander is a different building; The
+  // Alexander Building (way 136251343) is a
+  // different polygon; "The Alexander" is
+  // only this building's ground-floor event
+  // space, not the building. The facade is
+  // grounded in the Register's own photograph
+  // of this building (hpimages 26360), judged
+  // against two Commons photographs of the
+  // same building (Wiki Loves Monuments 2017
+  // and 2018, both carrying Historic Places
+  // id 7863) and agreeing in every testable
+  // particular: the Alexander Street (north,
+  // address) elevation in map orientation --
+  // three bays, four upper floors of wide
+  // square-headed windows with flat brick
+  // transoms defined by projecting string
+  // courses, the stepped parapet with its
+  // square pediment over the central bay, no
+  // cornice, and the larger openings at
+  // street level. Sign audit: NO lettering
+  // portrayed -- the drawn elevation carries
+  // no lettering in the Register's own
+  // photograph; the painted vertical sign in
+  // stacked white capitals on the west
+  // face's corner pier (partly legible only
+  // at a raking angle in the 2017 Commons
+  // photograph; the operator's "bold
+  // vertical sign") stands on an elevation
+  // the portrait does not draw and is
+  // recorded, not transcribed (the ART-080
+  // precedent); the THE ALEXANDER blade sign
+  // at the south-west corner is a projecting
+  // sign for the ground-floor event space,
+  // not transcribed (the ART-080/081
+  // precedent); the script on the
+  // ground-floor glass is tenant branding,
+  // dressing. One lit sash (second floor,
+  // centre bay) ships as dealt. 266.6 m from
+  // the anchor and the slice's sixty-eighth
+  // unbuilt entry.
+  // Receipts/RFC004-ART-088.md.
+  [136259210, 'one-ninety-five-alexander'],
 ]);
 
 export function buildingArtKey(building) {

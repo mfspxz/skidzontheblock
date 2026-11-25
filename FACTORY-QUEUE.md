@@ -9898,3 +9898,222 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 15): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 16 SCOPE NOTE
+  2026-11-24: this pass records the
+  completion landed since closure pass 15 —
+  ART-070 (the art slice continuing
+  outward). The entry below was verified
+  against its receipt on disk (wsign
+  verify OK), the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file, before writing — the
+  pass 7 standard, held at passes 8, 9,
+  10, 11, 12, 13, 14 and 15. ART-070 landed
+  after the v14 bundle was assembled
+  (from HEAD 95a4fc3) and is NOT in it;
+  it rides the next bundle, stated on
+  its entry. ART-071 (Abrams Block, way
+  136571588) is IN FLIGHT at the time of
+  this pass and is NOT booked. Boundaries
+  stand as the receipt states them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC-004 ART 070 — SHILOH PLACE DONE
+  2026-11-24 (receipts/RFC004-ART-070.md):
+  fiftieth advance. Shiloh Place, OSM way
+  295880561, 245 Powell Street — the south
+  side of Powell Street just west of Gore
+  Avenue in the Downtown Eastside. A
+  four-storey building of one-bedroom
+  apartments, rents geared to income (RGI)
+  through a partnership with BC Housing,
+  operated by The Broadway Group: its own
+  page ("a four-storey building offering
+  one-bedroom apartments located in
+  Vancouver's Downtown Eastside, near
+  Chinatown") and the Group's community
+  copy ("54 low-income seniors living at
+  Shiloh Place", with Whole Way House
+  bringing community-building programs —
+  Games & Afternoon Tea, Thanksgiving
+  dinner, document help — to its tenants);
+  BC Housing's Zone 6 housing listing
+  carries "Shiloh Place, 245 Powell St"
+  and City of Vancouver councillor
+  calendars for March 2024 record a Whole
+  Way House tour of DTES seniors housing
+  "Starting the tour at Shiloh Place (245
+  Powell St)". Identity verified four
+  ways: the shipped geometry, the OSM way
+  itself (245 Powell Street, building
+  yes, 4 levels, website pointing at the
+  operator's own page), the operator's
+  record read in full, and the BC Housing
+  listing + City calendars. HERITAGE
+  STATUS IS A DISCLOSED NEGATIVE: the way
+  carries no heritage tag and no Canadian
+  Register or Vancouver Heritage Site
+  Finder entry naming this building was
+  found in any source in hand — this is
+  not a register building (the ART-067
+  disclosed-negative shape), so there is
+  no register text to fix the dress; the
+  facade is grounded in the operator's
+  own street photograph. NO CONSTRUCTION
+  DATE was found in any source in hand
+  either; no date is claimed or portrayed.
+  The site's longer history — 245 Powell
+  was a Japanese Canadian residence
+  address before the 1942 uprooting (the
+  Landscapes of Injustice records) and
+  stands on the 360 Riot Walk route —
+  belongs to the site and its predecessor
+  buildings, NOT to this building, and
+  none of it is portrayed. ELEVATION: the
+  portrait draws the Powell Street
+  (address) elevation on the operator's
+  own street photograph: a red-brick
+  ground floor with large white-framed
+  grid windows, a pale turquoise double
+  door left of centre and a dark recessed
+  doorway right of centre, under a wide
+  sloped green patinated-metal cornice
+  band; three grey stucco floors above,
+  their large white-framed windows
+  carrying red-brown lintel bands and
+  sills, recessed centre balconies with
+  pale glass railings, wrap-around corner
+  bays at both ends, and a stepped
+  parapet with red coping and grey
+  louvered vent boxes along the roofline,
+  the largest at the west end. The rear
+  courtyard elevation is documented only
+  by the operator's garden photograph
+  (mostly trees) and is NOT drawn — the
+  series draws one elevation per
+  building. SIGN AUDIT — NEGATIVE: no
+  legible permanent building-name
+  lettering stands on the drawn Powell
+  elevation and none was portrayed. The
+  small arched plaque above the dark
+  doorway (a pale plaque with green and
+  red graphics, visible in the street
+  photograph) is ILLEGIBLE in every source
+  in hand — it was not transcribed and is
+  not drawn lettered. One social-media
+  photo description found in search
+  speaks of large dark letters spelling
+  SHILOH in a slight arc over the words
+  "A Place Of Peace" on a BROWN BRICK
+  upper facade; this building's Powell
+  facade is grey stucco, the description
+  could not be verified against any
+  photograph of this building in hand,
+  and per the discipline (portray only
+  lettering verified legible in a
+  photograph of the building) NOTHING was
+  portrayed from it — disclosed on the
+  receipt. NOT transcribed: the plaque,
+  the street-name and traffic signs in
+  the photograph, tenant postings, and
+  the neighbouring buildings' signs.
+  THREE masters: master1 REJECTED on
+  massing (only TWO grey residential
+  floors over the ground floor — three
+  storeys against the documented four —
+  and three lit windows; its vent boxes
+  and corner bays were the best of the
+  three, but the floor count is
+  load-bearing and the build does not
+  invent floors), master2 REJECTED on
+  massing and light (three grey floors
+  but its balcony bays stand on only two
+  of them — the top floor carries plain
+  windows at the centre bays where the
+  photograph's balconies stack three
+  high — FOUR windows lit, and its
+  roofline vent boxes read as red railed
+  cages rather than the photograph's grey
+  louvered boxes), master3 ACCEPTED (the
+  stepped parapet with red coping, grey
+  louvered vent boxes with red trim,
+  three grey floors of wide white-framed
+  windows with red-brown lintel and sill
+  bands, wrap-around corner bays, the
+  green cornice band, the red-brick
+  ground floor with grid windows,
+  turquoise double door, dark doorway and
+  turquoise west panel — and exactly two
+  lit window units). Accepted-master
+  defects disclosed, not repainted: the
+  centre balcony bays stand on TWO of the
+  three grey floors — the top floor
+  carries plain wide windows at the
+  centre where the photograph's balconies
+  stack three high (the generator drew
+  this in ALL THREE masters; master1 and
+  master2 were rejected on the worse
+  defects above and the build does not
+  repaint); BOTH lit windows stand on the
+  middle floor — the count is the series'
+  two, the placement is the master's; the
+  corner bays are drawn as glazed
+  wrap-around windows on all three
+  floors, where the photograph's west
+  corner bays are open balconies behind
+  glass railings; the parapet's stepping
+  is drawn more regular and crenellated
+  than the photograph's irregular steps,
+  and the roofline vent boxes are drawn
+  as flat louver panels where the
+  photograph's stand proud as small
+  dormers; the arched plaque over the
+  dark doorway is omitted entirely
+  (illegible in every source — see the
+  sign audit); black surround wedges at
+  the parapet steps (the series' standing
+  artifact). BUILD: content 1846×1224 →
+  2570×1494 — columns grew 724 by
+  block-proportional repeat over seven
+  measured segments, rows grew 270 by
+  block-proportional repeat over six
+  measured blocks (weights [0.6, 1.0,
+  1.0, 1.0, 0.5, 1.0]); NO column or row
+  was dropped; every source column and
+  row used at most twice, asserted; the
+  lit audit finds EXACTLY TWO lit window
+  units (the middle floor's two wide
+  windows; 13,536 and 13,542 lit px
+  pre-build, 23,634 and 23,355 post-build
+  inside the mapped boxes), apart from
+  the disclosed strays — 522 px pre-build
+  / 1,207 px post-build of amber-test
+  sill and trim highlights along the
+  cornice-top sill line (the ART-069
+  stray class, counted, not hidden);
+  native pixels only, zero resampling.
+  BUILT: client/assets/buildings/shiloh-place.png
+  — 2570×1494, 1,509,940 bytes, sha256
+  e32687f3…, EXACTLY 2× its draw rect +
+  registry entry [295880561,
+  'shiloh-place']. Measured palette:
+  77.8% painted, 28.1% grey, 12.9% red,
+  18.6% glass, 6.3% green, 23.0% dark,
+  1.26% lit. Proof: rfc004_art070_test
+  20/20 (dressed count 54), ART-021..069
+  superseded in place, WO34 236/236,
+  BOOT OK; full sweep on the final tree
+  52/52 suites green. Commit c669608.
+  TEST-VERIFIED in-tree. NOT in the v14
+  bundle (landed after its assembly) —
+  rides the next bundle. NEXT IN SLICE
+  ORDER: Abrams Block (way 136571588) —
+  ART-071, IN FLIGHT at this pass, not
+  booked; then Holden Building
+  (299582433). 312 Main (295876023)
+  remains excluded — WO-9's cop shop.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-24
+  (closure pass 16): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

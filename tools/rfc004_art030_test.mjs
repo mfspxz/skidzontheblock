@@ -325,6 +325,11 @@
 // moves 111 -> 112 and the null example moves to Dr. Sun Yat Sen
 // Classical Chinese Garden Gift Shop
 // (way 298855112).
+// History: ART-129 (2026-11-25) dressed the hundred-and-thirteenth
+// named polygon (Dr. Sun Yat Sen Classical Chinese Garden Gift
+// Shop, way 298855112); the audit invariant moves 112 -> 113 and
+// the null example moves to UBC Learning Exchange
+// (way 295869694).
 // History: ART-124 (2026-11-25) dressed the hundred-and-eighth named
 // polygon (Tweedale Block, way 297424755); the audit invariant
 // moves 107 -> 108 and the null example moves to the Chinatown
@@ -612,7 +617,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 112 named polygons dressed after ART-080', dressedNamed.length === 112,
+check('audit: exactly 113 named polygons dressed after ART-080', dressedNamed.length === 113,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Molson Hotel: registry, geometry, asset, placement ---
@@ -621,8 +626,8 @@ const src = byId.get(ID);
 check('geometry carries way 298465046', Boolean(src));
 check('way 298465046 is Molson Hotel', src && src.name === 'Molson Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to molson-hotel', buildingArtKey({ id: ID }) === 'molson-hotel');
-check('buildingArtKey stays null for the next unbuilt slice entry (Dr. Sun Yat Sen Classical Chinese Garden Gift Shop)',
-  buildingArtKey({ id: 298855112 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (UBC Learning Exchange)',
+  buildingArtKey({ id: 295869694 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'molson-hotel.png');
 check('asset molson-hotel.png exists', existsSync(file));

@@ -80,9 +80,9 @@
 // spandrels' (235,158,121)) isolates exactly 1,157 px in the
 // one lit pane's 8 mullion components, ALL inside field
 // x 857..985, y 771..823, zero strays. The audit invariant
-// counts 353 named polygons with exactly 112 dressed; the
-// null example moves to the Dr. Sun Yat Sen Classical Chinese
-// Garden Gift Shop (way 298855112).
+// counts 353 named polygons with exactly 113 dressed; the
+// null example moves to UBC Learning Exchange
+// (way 295869694).
 
 import { readFileSync, existsSync } from 'node:fs';
 import { DTES_BUILDINGS } from '../client/js/dtes-geometry.js';
@@ -131,11 +131,11 @@ check('WO-4 storefront card funky-winker-beans still present',
 check('WO-4 storefront card the-44 still present',
   STOREFRONT_CARDS.some((c) => c.key === 'the-44'));
 
-// audit: 353 named polygons, exactly 112 dressed
+// audit: 353 named polygons, exactly 113 dressed
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 112 named polygons dressed', dressedNamed.length === 112);
+check('exactly 113 named polygons dressed', dressedNamed.length === 113);
 
 // Portland Hotel identity
 const ph = DTES_BUILDINGS.find((b) => Number(b.id) === 224056913);
@@ -143,8 +143,8 @@ check('geometry carries way 224056913', !!ph);
 check('way 224056913 is named Portland Hotel', ph && ph.name === 'Portland Hotel');
 check('buildingArtKey resolves Portland Hotel to portland-hotel',
   buildingArtKey({ id: 224056913 }) === 'portland-hotel');
-check('buildingArtKey stays null for the next unbuilt slice entry (Dr. Sun Yat Sen Classical Chinese Garden Gift Shop)',
-  buildingArtKey({ id: 298855112 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (UBC Learning Exchange)',
+  buildingArtKey({ id: 295869694 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/portland-hotel.png';

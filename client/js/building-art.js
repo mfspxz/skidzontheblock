@@ -4280,6 +4280,128 @@ export const BUILDING_ART = new Map([
   // strays. 334.9 m from the anchor.
   // Receipts/RFC004-ART-128.md.
   [224056913, 'portland-hotel'],
+
+  // ART-129: Dr. Sun Yat Sen
+  // Classical Chinese Garden Gift
+  // Shop -- way 298855112, the gift
+  // shop building of the Dr. Sun
+  // Yat-Sen Classical Chinese
+  // Garden, 578 Carrall Street.
+  // Live OSM: building=yes,
+  // shop=gift, roof:colour #8a8889,
+  // toilets=yes; NO levels, street
+  // address or wikidata tags --
+  // the ART-113 check ran, nothing
+  // to distrust or lean on. ONE
+  // building, ~22.7 x 11.6 m along
+  // the garden's north edge, its
+  // east edge shared with China
+  // Maple Hall (298855113, ART-121);
+  // the Hall of One Hundred Rivers
+  // (298855114), the Ting, Moon
+  // Gate, Double Corridor, Jade
+  // Water Pavilion and Scholar's
+  // Study are different structures,
+  // fenced off. The garden's
+  // register entry is CRHP id
+  // 20664 (read in full): the Gift
+  // Shop is NOT individually named
+  // in its character-defining
+  // elements (the ART-119 pattern,
+  // not ART-121/127) -- the named
+  // built elements are China Maple
+  // Hall, the double corridor, the
+  // Jade Water Pavilion, the
+  // Scholar's Study and the Ting;
+  // the register does name the
+  // enclosure by high white walls
+  // with leak windows and bat
+  // designs on the drip tiles. The
+  // shop trades as the Eight
+  // Treasures Gift Shop (the
+  // operator's name -- disclosed,
+  // not adopted; the registry
+  // keeps the geometry name).
+  // STOREYS: no source states a
+  // count; every photograph shows
+  // one storey, stated plainly.
+  // Portrait: the NORTH (lane)
+  // elevation, west at LEFT -- the
+  // shop's public face, grounded
+  // in the Commons series
+  // photograph 01 (sha1
+  // 84700027...) and the Commons
+  // Entrance photograph (sha1
+  // e2a4545b...) for the west end:
+  // white plaster wall, grey stone
+  // base, dark tile coping, the
+  // roof stepping up in receding
+  // tiers over the west end, three
+  // large pierced ribbon-lattice
+  // leak windows, four smaller
+  // triangular-lattice leak
+  // windows, one small red-brown
+  // door under a tiled hood at the
+  // east end. SIGN AUDIT: the
+  // bronze plaque (a pavilion
+  // motif over four glyphs reading
+  // Zhongshan Gongyuan left to
+  // right, as installed) and the
+  // wall letters DR. SUN YAT-SEN /
+  // CLASSICAL / CHINESE / GARDEN
+  // below it ARE portrayed --
+  // permanent lettering, glyph-
+  // verified from the Entrance
+  // photograph's native crops; the
+  // G of GARDEN is worn to a ghost
+  // in the photograph and the word
+  // is completed from the
+  // documented name, disclosed
+  // (the ART-120 rule). The west
+  // face's 578 / CARRALL STREET
+  // letters stand on an undrawn
+  // elevation: recorded, not
+  // transcribed. The garden
+  // entrance door's wall letters
+  // and stone tablet stand on the
+  // Carrall lane wall, not on this
+  // building: recorded, not
+  // transcribed. BUILD: master-c
+  // accepted (master-a rejected --
+  // its plaque glyphs deal a
+  // different text and its windows
+  // run full-height; master-b
+  // rejected -- both window groups
+  // dealt in wrong shapes, roof
+  // tiers swept into horns); one
+  // disclosed targeted correction
+  // returned the generator's base
+  // stoop and plinth extension
+  // west of the documented west
+  // face to plum (lit asserted
+  // unchanged); background
+  // flattening 351,209 px; interior
+  // plum pockets ZERO; a uniform-
+  // stride column shed 2479 ->
+  // 1451 and a row growth plan
+  // (lit rows exactly once) 667 ->
+  // 859 to exactly 2x the draw
+  // rect (1451x859); dealt
+  // variation disclosed: the
+  // windows are dealt longer and
+  // lower than the photographs'
+  // upper-band placement. LIT
+  // INVARIANT: the middle large
+  // leak window glows amber behind
+  // its white lattice (the ART-127
+  // leak-window device); the tight
+  // box isolates exactly 3,742 px
+  // on the asset, ALL inside field
+  // x 500..568, y 420..713, zero
+  // strays. 335.6 m from the
+  // anchor.
+  // Receipts/RFC004-ART-129.md.
+  [298855112, 'garden-gift-shop'],
 ]);
 
 export function buildingArtKey(building) {

@@ -160,7 +160,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 112 named polygons dressed', dressedNamed.length === 112);
+check('exactly 113 named polygons dressed', dressedNamed.length === 113);
 
 // Chinatown Plaza identity
 const cp = DTES_BUILDINGS.find((b) => Number(b.id) === 136962423);
@@ -168,8 +168,8 @@ check('geometry carries way 136962423', !!cp);
 check('way 136962423 is named Chinatown Plaza', cp && cp.name === 'Chinatown Plaza');
 check('buildingArtKey resolves Chinatown Plaza to chinatown-plaza',
   buildingArtKey({ id: 136962423 }) === 'chinatown-plaza');
-check('buildingArtKey stays null for the next unbuilt slice entry (Dr. Sun Yat Sen Classical Chinese Garden Gift Shop)',
-  buildingArtKey({ id: 298855112 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (UBC Learning Exchange)',
+  buildingArtKey({ id: 295869694 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/chinatown-plaza.png';

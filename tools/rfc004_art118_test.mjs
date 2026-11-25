@@ -295,7 +295,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 112 named polygons dressed after ART-118', dressedNamed.length === 112,
+check('audit: exactly 113 named polygons dressed after ART-118', dressedNamed.length === 113,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Brixton Flats: registry, geometry, asset, placement ---
@@ -304,8 +304,8 @@ const src = byId.get(ID);
 check('geometry carries way 963624584', Boolean(src));
 check('way 963624584 is Brixton Flats', src && src.name === 'Brixton Flats', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to brixton-flats', buildingArtKey({ id: ID }) === 'brixton-flats');
-check('buildingArtKey stays null for the next unbuilt slice entry (Dr. Sun Yat Sen Classical Chinese Garden Gift Shop)',
-  buildingArtKey({ id: 298855112 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (UBC Learning Exchange)',
+  buildingArtKey({ id: 295869694 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'brixton-flats.png');
 check('asset brixton-flats.png exists', existsSync(file));

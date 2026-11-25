@@ -3943,6 +3943,98 @@ export const BUILDING_ART = new Map([
   // receipt. 329.0 m from the anchor.
   // Receipts/RFC004-ART-125.md.
   [136962423, 'chinatown-plaza'],
+
+  // ART-126: The Edge -- way 255837632
+  // is ONE building, the live/work
+  // strata The Edge at 289 Alexander
+  // Street (live OSM: building=
+  // residential, building:levels=12,
+  // addr 289 Alexander Street V6A 4H6,
+  // note tag: one of few Live-Work
+  // buildings in Vancouver; NO wikidata
+  // or heritage tags -- nothing to
+  // distrust and nothing to lean on).
+  // Strata LMS3818, built 1999, concrete
+  // construction, 165 homes; ~7,000 sq
+  // ft of workshop/studio amenity space
+  // (woodshop, metal shop, pottery,
+  // print, darkroom, recording studios).
+  // HERITAGE NEGATIVE, stated plainly:
+  // NO CRHP entry (the register's
+  // Alexander Street hits are 25
+  // Alexander and 475 Alexander --
+  // different buildings) and not on the
+  // Vancouver Heritage Register.
+  // DISCLOSED conflicts: storeys 12
+  // (OSM) vs 11 (MLS building data) vs
+  // 10 (a rental listing) -- the
+  // portrait follows the photographs;
+  // units 165 (strata/MLS-derived) vs
+  // 120 (the rental listing). Portrait:
+  // the SOUTH (Alexander Street,
+  // address) elevation, west at LEFT --
+  // the red-brown brick west wing with
+  // recessed balcony loggias and its
+  // narrow window strip, the central
+  // pale glazed bay (curtain wall with
+  // ribbed spandrel bands), the brick
+  // east wing of punched white-framed
+  // windows, the set-back penthouse
+  // level, the entrance recessed under
+  // the glazed bay between concrete
+  // planters, and the ground-floor
+  // louvre panel in the east wing.
+  // Grounded in the building's own
+  // photograph (the MLS R3165969
+  // gallery's street elevation,
+  // download hash-verified, judged
+  // sequentially with native PIL
+  // crops); a gallery photograph of the
+  // St. Lawrence restaurant building is
+  // a NEIGHBOUR, fenced off, and the
+  // rooftop parking-court photograph
+  // grounds the roof character only.
+  // SIGN AUDIT: NO lettering is
+  // portrayed -- no permanent facade
+  // lettering is glyph-verifiable in
+  // any inspectable photograph; the
+  // entrance transom numerals are
+  // recorded, not transcribed (the
+  // ART-118 rule), and storefront
+  // posters are dressing. Build: six
+  // generated panels joined by integer
+  // translation only (3 cols x 2 rows,
+  // per-column stacking; disclosed base
+  // shortfalls of 132 and 33 background
+  // rows under the west and centre
+  // columns; a disclosed roofline step
+  // at the east penthouse fragment);
+  // background flattening (1,161,864
+  // px); interior plum pockets measured
+  // (52,282 px) and classified dealt
+  // window glass, loggia depth and
+  // see-through texture -- the ART-120
+  // leak class measured ZERO, correction
+  // 0 px; uniform-stride line plans to
+  // exactly 2x the draw rect (3868x4519),
+  // every source line used at most
+  // twice; the built asset passed
+  // visual audit (the ART-119 rule).
+  // Exactly one lit window ships (a
+  // glazed-bay pane). The lit invariant
+  // is field-scoped (the ART-111/116
+  // precedent): the calibrated flat-core
+  // box (r 200..240, g 125..170, b
+  // 55..100, r-b>=115, r-g>=55 --
+  // calibrated to the pane's measured
+  // fill (219,144,77); the brick sits at
+  // g<=110 and is excluded) counts
+  // exactly 23,101 px, ALL inside the
+  // pane field x 1853..2064, y
+  // 2702..2917, zero outside it.
+  // 329.7 m from the anchor.
+  // Receipts/RFC004-ART-126.md.
+  [255837632, 'the-edge'],
 ]);
 
 export function buildingArtKey(building) {

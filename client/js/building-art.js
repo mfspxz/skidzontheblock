@@ -2469,6 +2469,33 @@ export const BUILDING_ART = new Map([
   // from the anchor, the slice's eighty-second
   // unbuilt entry. Receipts/RFC004-ART-102.md.
   [297618716, 'may-wah-hotel'],
+  // Beacon Hotel, 7 West Hastings St: the 1900
+  // four-storey red brick Victorian Italianate
+  // building (Canadian Register id 8617, DhRs-212;
+  // other names Pacific Rooms, Shasta Hotel, Grand
+  // Central Rooms), built as an apartment block with
+  // street-level shops, now a residential hotel run
+  // by the Portland Hotel Society. The portrait draws
+  // the West Hastings Street (south, address)
+  // elevation: six round-arched windows on the second
+  // storey, six rectangular windows with ornamental
+  // brickwork above on the third, three large squared
+  // bays on the fourth, an ornate sheet-metal cornice
+  // with decorated finials over brick pilasters, and
+  // the dark-green painted storefront. The North Star
+  // Hotel (5 West Hastings) stands east of it and the
+  // Merchants Bank (1 West Hastings) further east at
+  // Carrall — different buildings, kept out. SIGN
+  // AUDIT: the storefront fascia BEACON HOTEL in
+  // white capitals IS portrayed, glyph-verified
+  // against the building's own 2022 photograph; the
+  // three small '7 WEST HASTINGS ST' plaques below
+  // the fascia are recorded, not transcribed (the
+  // ART-083 rule). Exactly one lit window ships: the
+  // second storey's fifth arched window, warm amber.
+  // 293.7 m from the anchor, the slice's eighty-third
+  // unbuilt entry. Receipts/RFC004-ART-103.md.
+  [299753772, 'beacon-hotel'],
 ]);
 
 export function buildingArtKey(building) {

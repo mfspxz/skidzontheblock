@@ -104,7 +104,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 86 named polygons dressed after ART-080', dressedNamed.length === 86,
+check('audit: exactly 87 named polygons dressed after ART-080', dressedNamed.length === 87,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Olivia Skye: registry, geometry, asset, placement ---
@@ -113,8 +113,8 @@ const src = byId.get(ID);
 check('geometry carries way 299584083', Boolean(src));
 check('way 299584083 is Olivia Skye', src && src.name === 'Olivia Skye', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to olivia-skye', buildingArtKey({ id: ID }) === 'olivia-skye');
-check('buildingArtKey stays null for the next unbuilt slice entry (Beacon Hotel)',
-  buildingArtKey({ id: 299753772 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (British Columbia Electric Railway Company Terminal)',
+  buildingArtKey({ id: 224056914 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'olivia-skye.png');
 check('asset olivia-skye.png exists', existsSync(file));

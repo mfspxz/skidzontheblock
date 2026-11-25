@@ -15873,3 +15873,179 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 51 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  50 — ART-104 (British Columbia
+  Electric Railway Company Terminal),
+  noted in flight at pass 50 and landed
+  as be40804, finished by an audit-first
+  COMPLETION LANE after the original
+  lane died silently (the provenance is
+  carried plainly in the entry below).
+  The entry below was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file. ART-105
+  (The Iron Works, way 866403639) is
+  IN FLIGHT at the time of this pass
+  and is NOT booked. Boundaries stand
+  as the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-104 — BRITISH COLUMBIA
+  ELECTRIC RAILWAY COMPANY TERMINAL
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-104.md, commit
+  be40804): the eighty-fourth advance of
+  the RFC-004 art slice, dressed 88 of
+  353 named polygons. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (14,333 bytes, .sig 152
+  bytes), wsign verify OK, present
+  inside be40804, and the committed
+  receipt blob sha256 ac166957…
+  matching the signed file.
+  PROVENANCE, carried plainly: the
+  original ART-104 lane died silently
+  after research, generation, and build
+  in ~/workspace/skidz-art104-scratch/.
+  The completion lane audited and held
+  its work byte-for-byte — identity
+  re-verified independently against the
+  live OSM way XML and the Register
+  page saved in scratch; panels n2
+  (sha256 3b978eb3…) and n4 (sha256
+  8ff5cd9c…) match build.py's recorded
+  hashes; build.py re-run reproduced
+  the asset exactly (sha256 de212955…,
+  4,082,087 bytes), proving the build
+  deterministic. The completion lane
+  supplied only the missing legs:
+  install, registry entry, suite,
+  supersede, receipt, signatures,
+  ledger, commit. One paperwork gap
+  closed, not a correction: the
+  rejected masters' hashes, unrecorded
+  by the original lane, were measured
+  and put on the receipt. IDENTITY
+  PROVEN BEFORE ANY MASTER WAS TRUSTED:
+  way 224056914 is 425 Carrall Street —
+  live OSM: commercial, brick, Second
+  Empire Renaissance, start_date 1911,
+  architects Somervell & Putnam,
+  heritage link to Canadian Register
+  id 2609. Register id 2609 read in
+  full (Fed/Prov/Terr identifier
+  DhRs-211; formally recognized
+  2003/01/14); BCER interurban terminal
+  and head office; the 1945 Sharp &
+  Thompson remodel added a final storey
+  mirroring the fifth;
+  character-defining: heavy cornice,
+  rounded archways at the lower level,
+  granite foundation, wire-cut grey
+  pressed brick, terra-cotta
+  decoration, decorative spandrels,
+  lobby behind three iron gates.
+  STOREY CONFLICT DISCLOSED, NOT
+  SETTLED: the Register and VHF say six
+  and the photographed current form
+  counts six; OSM's levels 7 is the
+  outlier — the portrait follows six.
+  NAME TRAPS KEPT OUT: the Electra
+  Building (a different building); the
+  Archives '435 Carrall' caption
+  variant disclosed; the Register's
+  Merchants Bank 'Abbott' slip; the
+  c.1920s photograph depicts the
+  pre-1945 form, and two of the
+  Register page's four images depict
+  DIFFERENT buildings and were rejected
+  (the ART-091/092 Register-photograph
+  trap). ELEVATION DRAWN: the Carrall
+  Street (east, address) elevation in
+  portrait composition (the ART-094
+  precedent); the south (Hastings) end
+  stands at the portrait's LEFT and
+  the north (Pender) end at the RIGHT.
+  SIGN AUDIT: NO lettering is portrayed
+  — no legible permanent lettering on
+  the Carrall elevation in current-form
+  photographs; the historic Hastings-
+  face fascia lettering and the script
+  trainshed sign are recorded, not
+  transcribed; the film-set crest and
+  letters are dressing. MASTERS — six
+  whole-facade masters generated and
+  ALL REJECTED (seven levels each
+  against the documented six; the
+  single master also fails the ≤2×
+  growth bound), so the ART-098 panel
+  join: panel-n2 (south, five rows,
+  0 lit) + panel-n4 (north, six rows
+  dealt, ONE DISCLOSED BAND DELETION
+  → five rows reading as the documented
+  two-short-over-three-tall split,
+  exactly one lit window). JOIN:
+  integer translation only, no
+  resampling; granite bases aligned
+  (dy=+171); panel-n4 extended upward
+  by repetitions of its own top row
+  (the ART-097 remedy at the join).
+  Join defects disclosed on the
+  receipt: the cornice steps ~217 rows
+  at the seam; panel-n2's string band
+  ends at the seam; the gate colour
+  differs across the seam; bay counts
+  compressed 5 + 3. BUILD: content
+  2109×2153 grown to the asset
+  2876×4273 (2× the draw rect), growth
+  1.364× / 1.985×, native pixels only,
+  zero resampling; the lit mask is
+  exact-equality pre/post (10,169
+  content px → 25,088 px as shipped,
+  one window only). Asset sha256
+  de212955…, installed by the
+  chunked-append writer with readback
+  verify. SIGNATURES VERIFIED FOR REAL
+  by the completion lane: op=verify OK
+  on all four deliverables (receipt,
+  asset, suite, registry), manifest
+  entries present by artifact sha256
+  (exactly one each), every .sig 152
+  bytes, all committed inside be40804,
+  the committed asset and receipt blobs
+  byte-identical to the signed files;
+  the lane's 92 committed paths were
+  status-clean after its post-commit
+  git restore --staged, and the ART-104
+  suite re-ran 21/21 with WO34 372/372
+  at HEAD. PROOF: suite 21/21 (audit
+  recomputed: 353 named, exactly 88
+  dressed; null example superseded to
+  The Iron Works, way 866403639);
+  supersede run ONCE with counted
+  assertions (343 substitutions + the
+  WO34 EXPECTED_NAMES gain) and
+  grep-verified; full sweep
+  ART-021..104 = 84/84 green, WO34
+  372/372 (registry 91), boot test OK.
+  Ledger entry 10770fc79f91d570.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy. Next: The Iron Works (way
+  866403639), ART-105, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 51): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

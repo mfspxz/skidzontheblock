@@ -122,6 +122,13 @@
 // convention. The ART-026 checks proper are
 // unchanged.
 //
+// History: RFC004-ART-048 (2026-11-24) registered a
+// thirty-second dressed named polygon (The Anchor,
+// way 136251321); the audit count and the next-
+// unbuilt example below were superseded in place
+// to match, per this file's convention. The ART-026 checks
+// proper are unchanged.
+//
 // Proven here, at the data level (the WO34 suite's standard):
 //   - the audit invariants: every WO-4 named building resolves
 //     to bespoke art (registry footprint or storefront card);
@@ -179,7 +186,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 31 named polygons dressed after ART-047', dressedNamed.length === 31,
+check('audit: exactly 32 named polygons dressed after ART-048', dressedNamed.length === 32,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Sequel 138: registry, geometry, asset, placement ---
@@ -188,8 +195,8 @@ const src = byId.get(ID);
 check('geometry carries way 298465053', Boolean(src));
 check('way 298465053 is Sequel 138', src && src.name === 'Sequel 138', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to sequel-138', buildingArtKey({ id: ID }) === 'sequel-138');
-check('buildingArtKey stays null for the next unbuilt slice entry (The Anchor)',
-  buildingArtKey({ id: 136251321 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Mission House)',
+  buildingArtKey({ id: 136259207 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'sequel-138.png');
 check('asset sequel-138.png exists', existsSync(file));

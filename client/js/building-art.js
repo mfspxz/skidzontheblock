@@ -345,6 +345,23 @@ export const BUILDING_ART = new Map([
   // from the anchor and the slice's twenty-seventh
   // unbuilt entry. Receipts/RFC004-ART-047.md.
   [136251319, 'a-macdonald-building'],
+  // The Anchor, 189 Columbia St: the City Hotel,
+  // later the Anchor Hotel — the four-storey brick
+  // hotel built in stages 1905-1912 at the Columbia,
+  // Powell and Alexander corner, its wide chamfered
+  // corner at Powell and Columbia cut for the old
+  // CPR right-of-way; plain red-brown brick upper
+  // floors with pilasters, cambered arches over the
+  // double-hung sashes and discontinuous string
+  // courses, a heavy dark cornice wrapping the
+  // chamfer, and a ground floor of brick arcading
+  // with generous arched windows and entries;
+  // Canadian Register place 2812; no permanent name
+  // sign on the facades in the register's elements
+  // or the photographic record, and none portrayed.
+  // 197 m from the anchor and the slice's twenty-
+  // eighth unbuilt entry. Receipts/RFC004-ART-048.md.
+  [136251321, 'the-anchor'],
 ]);
 
 export function buildingArtKey(building) {

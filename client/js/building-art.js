@@ -2936,6 +2936,72 @@ export const BUILDING_ART = new Map([
   // slice's ninety-fifth unbuilt entry.
   // Receipts/RFC004-ART-115.md.
   [1356080984, 'saint-james-place'],
+  // ART-116: the Chinese Nationalist League
+  // Building, 525 Gore Avenue (SE corner of
+  // Gore Ave x E Pender St), the Canadian
+  // Register of Historic Places id 2744
+  // ("Nationalist League Building", other
+  // names Kuomintang Building / Chinese
+  // Nationalist League Building, DhRs-153,
+  // formally recognized 2003/01/14): built
+  // 1920 as the Kuomintang's western
+  // Canadian headquarters, architect
+  // William Edwardes Sproat, FOUR storeys
+  // (the OSM way's building:levels 4 agrees
+  // with the Register and the photographs;
+  // no storey conflict). The way's
+  // wikidata tag Q130362887 was VERIFIED
+  // as THIS building before it was trusted
+  // (its CRHP id statement is 2744, its
+  // coordinates sit inside the way's bbox,
+  // its Borden number is DhRs-153, its
+  // address is 525 Gore Avenue) -- the
+  // ART-113 trap does not fire here. ONE
+  // building on ONE polygon: no
+  // amalgamation (the ART-110 case does
+  // not apply), no demolished predecessor,
+  // no name trap. The GORE (east, address)
+  // elevation, south at LEFT, the
+  // chamfered corner bay dealt face-on at
+  // RIGHT: pale yellow painted brick,
+  // white pilasters with capitals and a
+  // pressed-metal cornice, two round-
+  // arched Diocletian windows on the
+  // fourth floor, stores with an awning
+  // at street level and the main store's
+  // entry through the door on the corner
+  // chamfer -- the Register's character-
+  // defining elements. SIGN AUDIT: the
+  // gold frieze band between the fourth
+  // and third floors reads
+  // 中國國民黨駐加拿大總支部 (Chinese
+  // Nationalist League, Canada head
+  // office), RIGHT-TO-LEFT as both
+  // photographs prove, verified glyph by
+  // glyph from the building's own 2025
+  // photograph; the generator dealt the
+  // band in modern left-to-right order, so
+  // a DISCLOSED CORRECTION permuted the
+  // master's own twelve glyph cells into
+  // the photograph's order (nothing
+  // mirrored, redrawn or imported; the
+  // same band on the undrawn Pender face
+  // is recorded, not transcribed). The
+  // small blue plaque on the Gore face
+  // could not be glyph-verified from any
+  // photograph and is dealt as a plain
+  // blue panel -- recorded, not
+  // transcribed; the awning's tenant
+  // lettering is changeable dressing,
+  // recorded, not transcribed. Exactly
+  // one lit window ships: a third-floor
+  // window, warm amber; its invariant is
+  // zone-scoped and disclosed on the
+  // receipt (the band glyphs and yellow
+  // palette share the amber family).
+  // 321.7 m from the anchor.
+  // Receipts/RFC004-ART-116.md.
+  [297618721, 'chinese-nationalist-league-building'],
 ]);
 
 export function buildingArtKey(building) {

@@ -2816,6 +2816,39 @@ export const BUILDING_ART = new Map([
   // ninety-second unbuilt entry.
   // Receipts/RFC004-ART-112.md.
   [297830100, 'cecilia-house'],
+  // Burns Block, 18 W Hastings: the 1909-10
+  // six-storey white glazed-brick Edwardian
+  // block built for Patrick Burns (P. Burns &
+  // Company), Canadian Register id 8618. NOT
+  // the other Burns Block at 342 Water Street
+  // (DhRs-252, 1899) that the way's wikidata
+  // tag points at -- that is a different
+  // building, fenced off on the receipt.
+  // Dates disclosed: the Register, the Site
+  // Finder and OSM say 1909-10; a 2021 BC
+  // Housing release says 1908-09; the portrait
+  // follows the Register. No original
+  // architect is named anywhere (the 2011
+  // micro-loft rehabilitation was Bruce
+  // Carscadden Architect). The HASTINGS
+  // (south, address) elevation from the
+  // building's own 2022 Commons photograph:
+  // five upper floors of four wide dark-framed
+  // windows (three-pane transom over one large
+  // pane), a massive dentilled sheet-metal
+  // cornice, a dark storefront band, barred
+  // storefronts between white brick pilasters,
+  // and the entrance at the east end carrying
+  // the white serif '18' numerals on its dark
+  // transom panel, portrayed letter-by-letter
+  // and glyph-verified. Later life: SRO closed
+  // 2006, 30 micro-lofts 2011, provincially
+  // owned Atira women's supportive housing
+  // since 2021. Exactly one lit window ships:
+  // a third-floor window, pale amber. 312.0 m
+  // from the anchor, the slice's ninety-third
+  // unbuilt entry. Receipts/RFC004-ART-113.md.
+  [264402765, 'burns-block'],
 ]);
 
 export function buildingArtKey(building) {

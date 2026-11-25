@@ -433,6 +433,24 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's thirty-second unbuilt
   // entry. Receipts/RFC004-ART-052.md.
   [136251344, 'alexander-residence'],
+  // Coroner's Court, 238-240 E Cordova St: the 1932
+  // Georgian Revival civic building by City Architect
+  // Arthur J. Bird, purpose-built for the City
+  // Coroner's services (court, morgue and autopsy
+  // suite) with the City Analyst's Laboratory —
+  // municipally designated Class A heritage, the
+  // Vancouver Police Museum's home from 1986 —
+  // variegated brown brick with artificial-stone
+  // banding courses and trim, two brick floors over a
+  // raised rusticated stone basement, the entrance
+  // bay's tall round-arched window over a stone
+  // doorway whose carved tablet reads CORONER'S
+  // COURT, carved apron panels under the ground-floor
+  // sashes, and an oval window over the secondary
+  // door. 204 m from the anchor and the slice's
+  // thirty-third unbuilt entry. Receipts/
+  // RFC004-ART-053.md.
+  [297829049, 'coroners-court'],
 ]);
 
 export function buildingArtKey(building) {

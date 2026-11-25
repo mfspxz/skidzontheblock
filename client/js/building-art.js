@@ -837,6 +837,47 @@ export const BUILDING_ART = new Map([
   // forty-fifth unbuilt entry.
   // Receipts/RFC004-ART-065.md.
   [297829050, 'firehall-number-1'],
+  // Templeton Building, 9 East Hastings Street
+  // (the Site Finder address is 1-15 E Hastings):
+  // the OSM way itself (addr 9 East Hastings
+  // Street, building=commercial, building:levels
+  // 2, building:material brick, heritage link to
+  // Canadian Register id 8270) and the Register
+  // entry read in full: a two-storey masonry
+  // Edwardian commercial building at the northeast
+  // corner of East Hastings and Carrall, built
+  // c. 1895 as a grocery store for William
+  // Templeton, later Vancouver's sixth mayor,
+  // enlarged early in the 1900s by Mrs. Templeton,
+  // E.S. Knowlton's drug store from 1910, renovated
+  // in 2001 by the Portland Hotel Society (the
+  // Interurban), designated in 2003 under the
+  // Vancouver Charter; the Site Finder records
+  // protection M. The portrait draws the East
+  // Hastings (address) elevation on the Site
+  // Finder photograph: a sheet-metal cornice and
+  // stepped brick corbel course over the deep
+  // rusticated stone band at the second-storey
+  // window heads, seven tall one-over-one sashes
+  // with dark green frames and rusticated stone
+  // sills in plain red brick, dark green
+  // storefronts with transoms between brick piers
+  // at grade, and the chamfered corner entry with
+  // brick quoins at the west end, flattened into
+  // the drawn elevation per the series convention.
+  // Three windows are lit, against the series'
+  // two-lit habit -- disclosed, not repainted
+  // (ART-059 precedent). The Carrall Street facade
+  // is the more ornate one (pilasters, stepped
+  // brick under the cornice) and is not the drawn
+  // elevation; the series draws one elevation per
+  // building. No permanent name lettering stands
+  // on the building and none was portrayed; the
+  // corner shop's transom tenant name is signage
+  // on glass and was not transcribed. 225.9 m
+  // from the anchor and the slice's forty-sixth
+  // unbuilt entry. Receipts/RFC004-ART-066.md.
+  [299584078, 'templeton-building'],
 ]);
 
 export function buildingArtKey(building) {

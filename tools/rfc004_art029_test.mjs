@@ -240,6 +240,12 @@
 // next-unbuilt example below were superseded in
 // place to match, per this file's convention.
 // The ART-029 checks proper are unchanged.
+// History: RFC004-ART-066 (2026-11-24) registered a
+// fiftieth dressed named polygon (Templeton
+// Building, way 299584078); the audit count and the
+// next-unbuilt example below were superseded in
+// place to match, per this file's convention.
+// The ART-029 checks proper are unchanged.
 //// Proven here, at the data level (the WO34 suite's standard):
 //   - the audit invariants: every WO-4 named building resolves
 //     to bespoke art (registry footprint or storefront card);
@@ -297,7 +303,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 49 named polygons dressed after ART-065', dressedNamed.length === 49,
+check('audit: exactly 50 named polygons dressed after ART-066', dressedNamed.length === 50,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Hampton Hotel: registry, geometry, asset, placement ---
@@ -306,8 +312,8 @@ const src = byId.get(ID);
 check('geometry carries way 299348074', Boolean(src));
 check('way 299348074 is Hampton Hotel', src && src.name === 'Hampton Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to hampton-hotel', buildingArtKey({ id: ID }) === 'hampton-hotel');
-check('buildingArtKey stays null for the next unbuilt slice entry (Templeton Building)',
-  buildingArtKey({ id: 299584078 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (The View)',
+  buildingArtKey({ id: 482919232 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'hampton-hotel.png');
 check('asset hampton-hotel.png exists', existsSync(file));

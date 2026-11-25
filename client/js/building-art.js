@@ -1071,6 +1071,37 @@ export const BUILDING_ART = new Map([
   // fifty-first unbuilt entry.
   // Receipts/RFC004-ART-071.md.
   [136571588, 'abrams-block'],
+  // Holden Building (1910-1911, William Tuff
+  // Whiteway), 16 East Hastings Street -- the
+  // ten-storey masonry Chicago-style office
+  // building that served as Vancouver's City
+  // Hall 1924-1936, refurbished 1988 as a DERA
+  // cooperative residence for seniors and
+  // renamed Tellier Tower (Canadian Register
+  // id 7982, DhRs-128, designated 2003). The
+  // Hastings (address) elevation is drawn on
+  // the 2011 Commons photograph: a rusticated
+  // stone base (ground and second floors, the
+  // second floor's tall windows under carved
+  // cartouches over a medallion frieze band),
+  // seven bays of 1-over-1 sash windows in
+  // buff brick over the seven shaft floors, a
+  // capital floor with stone pilasters and
+  // decorated spandrel panels under a heavy
+  // projecting cornice, and the decorated
+  // Romanesque arch entry at the facade's east
+  // end (the portrait's right) with HOLDEN
+  // BUILDING inscribed above it, portrayed
+  // letter-exact -- the Register names the
+  // inscription a character-defining element;
+  // tenant and storefront signage is dressing
+  // and was not transcribed, and the I-shaped
+  // plan's light wells are on the side
+  // facades, not the drawn elevation. 235.8 m
+  // from the anchor and the slice's
+  // fifty-second unbuilt entry.
+  // Receipts/RFC004-ART-072.md.
+  [299582433, 'holden-building'],
 ]);
 
 export function buildingArtKey(building) {

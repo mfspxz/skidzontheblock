@@ -120,6 +120,71 @@
       </div>
     </section>
   </main>
+  <script>
+    // Boot watchdog (DEPLOY-V15, black-screen fix). A classic
+    // script on purpose: it must run even when the game's ES
+    // module graph fails to link — the exact failure it guards.
+    // That failure (receipts/DEPLOY-V15.md): after a deploy, a
+    // returning browser's OLD service worker serves its precached
+    // shell cache-first while the modules outside the shell come
+    // fresh from the network; the mixed-version graph dies on its
+    // first cross-version import, boot() never runs, and the
+    // player gets live touch controls over a black canvas,
+    // forever — the new worker only waits, because nothing ever
+    // told it to take over. The healthy boot sets
+    // body[data-game-ready="true"] (main.js); if that flag is
+    // missing seconds after load on a service-worker-CONTROLLED
+    // page (only a controlled page can be running a stale shell),
+    // heal once per session: unregister every worker and delete
+    // every cache, then reload — the next load has no controller,
+    // so the whole bundle arrives from the network as one
+    // consistent build and the game re-registers its worker
+    // during boot. A second failure in the same session shows an
+    // honest message instead of looping or sitting black.
+    (function () {
+      var HEAL_KEY = 'skidz.bootHeal.v1';
+      function healed() {
+        try { return sessionStorage.getItem(HEAL_KEY) === '1'; } catch (e) { return false; }
+      }
+      function markHealed() {
+        try { sessionStorage.setItem(HEAL_KEY, '1'); } catch (e) { /* private mode: the reload still happens once */ }
+      }
+      function showFailure() {
+        var el = document.createElement('div');
+        el.id = 'boot-failure';
+        el.setAttribute('role', 'alert');
+        el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:96px;z-index:60;background:#14101f;border:2px solid #ff2e9a;color:#e8e4da;font-family:monospace;font-size:13px;line-height:1.5;padding:12px 14px;';
+        el.textContent = 'SKIDZ FAILED TO START — the game code did not load cleanly. Close the game completely and reopen it. If this note is still here, try again in a few minutes.';
+        document.body.appendChild(el);
+      }
+      function heal() {
+        var jobs = [];
+        if ('serviceWorker' in navigator) {
+          jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+            return Promise.all(regs.map(function (r) { return r.unregister().catch(function () { return false; }); }));
+          }).catch(function () { /* reload regardless */ }));
+        }
+        if (window.caches && caches.keys) {
+          jobs.push(caches.keys().then(function (names) {
+            return Promise.all(names.map(function (n) { return caches.delete(n).catch(function () { return false; }); }));
+          }).catch(function () { /* reload regardless */ }));
+        }
+        Promise.all(jobs).then(function () { location.reload(); }, function () { location.reload(); });
+      }
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          if (document.body && document.body.dataset && document.body.dataset.gameReady === 'true') {
+            try { sessionStorage.removeItem(HEAL_KEY); } catch (e) { /* flag hygiene only */ }
+            return;
+          }
+          if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
+          if (healed()) { showFailure(); return; }
+          markHealed();
+          heal();
+        }, 7000);
+      });
+    })();
+  </script>
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/start-screen.js"></script>
 </body>

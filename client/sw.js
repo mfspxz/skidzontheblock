@@ -72,7 +72,20 @@ const SHELL = [
 const SHELL_SET = new Set(SHELL);
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(SHELL);
+    // DEPLOY-V15 (black-screen fix): activate immediately, never
+    // wait for every old client to close. A waiting worker leaves
+    // the OLD worker in control, and the old worker serves its
+    // precached shell cache-first while non-shell modules arrive
+    // fresh from the network — a mixed-version module graph whose
+    // first cross-version import kills the game's boot and paints
+    // the canvas black (v13.1 -> v14, receipts/DEPLOY-V15.md).
+    // The activate handler below purges the old caches and claims
+    // clients, so activation is the consistency point.
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {

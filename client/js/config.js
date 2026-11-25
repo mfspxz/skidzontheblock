@@ -54,7 +54,11 @@ export const SW_CACHE = {
   // the four music wavs from its precache; without this bump
   // returning browsers would keep serving the removed
   // soundtrack out of the v3 cache indefinitely.
-  version: 4,
+  // Version 5 (2026-11-24, DEPLOY-V15 black-screen fix): the SW
+  // gained install-time skipWaiting and the shell gained the
+  // boot watchdog; the bump gives the fixed worker a clean cache
+  // namespace and retires every v4 cache on activate.
+  version: 5,
   weatherKey: 'last-known-weather',
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',

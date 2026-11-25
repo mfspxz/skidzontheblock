@@ -11643,3 +11643,172 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 26): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 27 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 26 —
+  ART-080 (Keefer House), noted in flight
+  at pass 26 and landed as b6847d0. The
+  entry below was verified against its
+  receipt on disk (wsign verify OK), the
+  receipt's presence inside its named
+  commit, and the committed receipt blob's
+  sha256 matching the signed file
+  (1a7bfa06… on both sides), before
+  writing — the pass 7 standard, held at
+  passes 8 through 26. ART-081
+  (Pennsylvania Hotel, way 299582431) is
+  IN FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did not.
+- RFC004 ART-080 — KEEFER HOUSE BESPOKE
+  ART 2026-11-25
+  (receipts/RFC004-ART-080.md, commit
+  b6847d0): the sixtieth advance of the
+  RFC-004 art slice, dressed 64 of 353
+  named polygons. IDENTITY VERIFIED FOUR
+  WAYS (shipped geometry; OSM way
+  1364673705 read live: addr 123 Keefer
+  Street, building=construction,
+  building:levels 10, construction=hotel,
+  check_date 2026-09-29; City of Vancouver
+  building permit BP-2021-00364 issued
+  15 May 2025: a 10-storey (9 levels Z&D)
+  hotel with offices, parking, a
+  neighbourhood pub and shops,
+  $14,710,421, strata plan EPS11665, 65
+  strata lots; photographs and press:
+  Kalido Hospitality Group opened the
+  58-suite apart-hotel 22 October 2025,
+  builder Togala Construction, owner
+  Chris Evans (Kalido), the Hotel Scoop
+  exterior photograph showing the
+  matte-black tower immediately west of
+  the Gas Warehouse with its pale glazed
+  brick at the frame's right edge): a
+  2025 new build inside the HA-1
+  Chinatown Historic Area, on the lot
+  immediately west of the Vancouver Gas
+  Company Warehouse (ART-079). NAME TRAPS
+  AVOIDED, DISCLOSED: the Keefer Rooms,
+  218 Keefer Street (Canadian Register id
+  2746, 1912, four-storey) is NOT this
+  building; The Keefer, 133/135 Keefer
+  Street (the 1910 Gas Warehouse of
+  ART-079) is NOT this building. NO
+  HERITAGE REGISTER ENTRY EXISTS for 123
+  Keefer Street — a negative stated with
+  its scope: the Canadian Register's
+  Keefer Street entries are 218 Keefer
+  (id 2746) and 135 Keefer (id 2049); the
+  CHAPC reviewed the building's mural on
+  11 September 2025. STOREY COUNT
+  DISCLOSED, NOT SETTLED: the OSM way
+  tags 10 levels and the permit describes
+  a "10-storey (9 levels Z&D)" hotel; the
+  portrait draws ten levels — ground
+  floor plus nine upper floors. SUITE
+  COUNT DISCLOSED: 58 suites (operator
+  and press) against 65 strata lots
+  (EPS11665) — different countings;
+  neither is portrayed. ARCHITECT
+  ATTRIBUTION: the attribution to Michael
+  Ferber Architectural Services Ltd.
+  rests on a single source (a UBC GEOG350
+  course table) and is recorded as an
+  attribution, NOT PROVEN; Eleman
+  Engineering's "Keefer Street" LCA page
+  was judged a different project (its
+  2,874 m² GFA incompatible with this
+  footprint) and excluded. ELEVATION AND
+  ORIENTATION: the Keefer Street (north,
+  address) elevation is drawn in map
+  orientation — the east end at the
+  portrait's right, the grey-brick
+  northwest corner pier at the portrait's
+  left. Facade, west to east: grey-brick
+  corner pier, tall window bay, wide
+  balcony bay, grey-brick pier, tall
+  window bay, wide balcony bay, tall
+  window bay; tall dark-framed windows,
+  many with pale blue-grey sheer
+  curtains; balconies with dark railings
+  and pale slab edges; the ground floor
+  of tall dark storefront glazing with
+  dark louvre panels in the middle bays
+  and the recessed entrance at the west
+  (left) end — the ground floor is partly
+  obscured by the street tree in the
+  photograph, and the entrance placement
+  is disclosed as read from that
+  photograph; flat dark parapet with a
+  thin pale cap and a low rooftop
+  railing. SIGN AUDIT: NO permanent
+  lettering stands on the drawn
+  elevation; the portrait carries no
+  lettering. The building's name
+  lettering — KEEFER HOUSE in large white
+  capitals painted VERTICALLY on the
+  corner pier's WEST face — and the
+  "Humanity Heals" mural (artist Rory
+  Doyle with the Dr. Peter Centre) both
+  stand on the WEST elevation — a
+  different elevation, not portrayed (the
+  ART-079 west-wall precedent). The
+  hanging stylized-K sign is a projecting
+  tenant sign, not facade lettering, and
+  was not transcribed. MASTERS: master1
+  rejected (seven upper floors against
+  the documented nine, three lit windows,
+  window bays reading as full-height
+  glass strips), master3 rejected (eleven
+  upper rows, three glass corner bays —
+  a different building), master2 accepted
+  with the ART-068 lit correction (it lit
+  THREE window cells — floor rows (4,1),
+  (5,2), (5,3) → floor row 5's lit
+  window-bay-3 cell replaced by the same
+  floor's dark window-bay-1 cell, 111×157
+  px pasted once, leaving exactly two lit
+  cells: (4,1), (5,2)) and disclosed
+  defects (a raised rooftop block stands
+  full-width behind the parapet — the
+  mural photograph shows a set-back
+  rooftop volume — balcony railings
+  reading as balustrade pickets against
+  the photograph's dark railings, the
+  ground-floor panelling heavier than the
+  photograph's glazing). BUILD: native
+  pixels only, composite 1020×2432 (PNG
+  sha256 0b3f0bcc…; 1,462,330 bytes),
+  installed to
+  client/assets/buildings/keefer-house.png
+  by the chunked-append writer (64 KB
+  appends), readback hash verified
+  byte-identical; the content box by the
+  painted-fraction rule (890×1929);
+  columns grow 890 → 1020 by
+  block-proportional repeat over seven
+  measured segments; rows grow 1929 →
+  2432 over eleven measured blocks; every
+  source column and every source row is
+  used at most twice (asserted); exactly
+  two lit cells asserted before and after
+  compositing. Measured palette: 74.4%
+  painted, 17.8% grey brick, 37.1% glass,
+  0.67% lit. PROOF: suite 17/17;
+  ART-021..079 + WO34 superseded in place
+  and green (WO34 276/276, registry 67);
+  the family sweep ART-021..080 + WO34 +
+  boot test is green on the final tree.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the live
+  v15 bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Pennsylvania Hotel (way
+  299582431) — ART-081, in flight, not
+  booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 27): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

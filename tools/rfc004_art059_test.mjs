@@ -94,7 +94,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 46 named polygons dressed after ART-062', dressedNamed.length === 46,
+check('audit: exactly 47 named polygons dressed after ART-063', dressedNamed.length === 47,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Carrall Station: registry, geometry, asset, placement ---
@@ -103,8 +103,8 @@ const src = byId.get(ID);
 check('geometry carries way 871801428', Boolean(src));
 check('way 871801428 is Carrall Station', src && src.name === 'Carrall Station', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to carrall-station', buildingArtKey({ id: ID }) === 'carrall-station');
-check('buildingArtKey stays null for the next unbuilt slice entry (Sun Ah Hotel)',
-  buildingArtKey({ id: 298845666 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Framework)',
+  buildingArtKey({ id: 297295627 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'carrall-station.png');
 check('asset carrall-station.png exists', existsSync(file));

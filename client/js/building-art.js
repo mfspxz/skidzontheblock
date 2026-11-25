@@ -721,6 +721,41 @@ export const BUILDING_ART = new Map([
   // from the anchor and the slice's forty-second
   // unbuilt entry. Receipts/RFC004-ART-062.md.
   [297417374, 'walton-residence'],
+  // Sun Ah Hotel, 100 E Pender: the OSM way itself
+  // (addr 100 East Pender Street, building=hotel,
+  // building:levels 5, building:material brick,
+  // start_date 1912, heritage link to Canadian
+  // Register id 7761) and the Register entry read in
+  // full: a brick building on the southeast corner
+  // of East Pender and Columbia, built 1911-12 for
+  // Loo Gee Wing, owned by the Lung Kong Kung Shaw
+  // Association since 1926, the Ho Ho Restaurant at
+  // the ground floor and mezzanine from 1954 and
+  // the hotel's 48 rooms above, designed by R.T.
+  // Perry and R.A. Nicolais. The portrait draws the
+  // Pender (principal) elevation on the 2012
+  // photograph: three bays of wide double-hung
+  // sashes in deep reveals over the mezzanine
+  // ribbon and the storefront, variegated brick,
+  // soldier-course string courses, sword-motif
+  // relief panels and a curbed parapet, exactly two
+  // lit windows. The storey count is disclosed, not
+  // settled: the way and the Register description
+  // say five levels, the Register's own narrative
+  // says four storeys and a mezzanine; the portrait
+  // carries the photograph's five visible levels
+  // (three brick floors, mezzanine, storefront).
+  // The corner blade sign is portrayed letter-exact
+  // (NEW / SUN / AH / HOTEL, gold on green) -- the
+  // Register names it a character-defining element
+  // and it is legible in the photograph; the
+  // smaller lines beneath HOTEL are illegible in
+  // every source in hand and were not transcribed,
+  // and the Ho Ho window lettering is tenant
+  // signage, not transcribed. 221.6 m from the
+  // anchor and the slice's forty-third unbuilt
+  // entry. Receipts/RFC004-ART-063.md.
+  [298845666, 'sun-ah-hotel'],
 ]);
 
 export function buildingArtKey(building) {

@@ -451,6 +451,21 @@ export const BUILDING_ART = new Map([
   // thirty-third unbuilt entry. Receipts/
   // RFC004-ART-053.md.
   [297829049, 'coroners-court'],
+  // The Globe, 34 Powell St: the six-storey Edwardian
+  // Commercial brick warehouse built c.1913 (Canadian
+  // Register id 7876), first occupied by Henry Disston
+  // and Sons' saw works, rehabilitated 1993-95 to a
+  // ground-floor cafe with residential lofts above —
+  // warm red-brown brick with stone sills and a stone
+  // string course, grooved rusticated brick on the top
+  // floor, a projecting ornamented metal classical
+  // cornice, double-hung wood sash windows, and a
+  // large shop window with a recessed door at the
+  // ground floor. The facade carries no permanent
+  // name sign, and none was portrayed. 205 m from the
+  // anchor and the slice's thirty-fourth unbuilt
+  // entry. Receipts/RFC004-ART-054.md.
+  [1307085042, 'the-globe'],
 ]);
 
 export function buildingArtKey(building) {

@@ -1385,6 +1385,31 @@ export const BUILDING_ART = new Map([
   // sixty-first unbuilt entry.
   // Receipts/RFC004-ART-081.md.
   [299582431, 'pennsylvania-hotel'],
+  // Ferguson Block, 6 Powell Street: the two-storey
+  // Victorian Italianate masonry block of 1886-87
+  // by W.T. Whiteway (Canadian Register id 2522;
+  // sold almost at once and renamed the Chamberlain
+  // Block) on Maple Tree Square at Carrall, among
+  // the oldest buildings in Vancouver on its
+  // original site. (A.G. Ferguson named a whole
+  // series of his buildings "Ferguson Block"; the
+  // Register place of that name at 6 Powell is this
+  // building, proven from the way's coordinates --
+  // see the receipt.) Drawn on its Powell Street
+  // (address) elevation in map orientation, the
+  // Carrall corner pier at the portrait's left:
+  // tan stucco over masonry, six segmental-arched
+  // 1-over-1 sash with elaborate incised hoods, a
+  // projecting sheet-metal cornice on alternating
+  // large and small brackets, a break-formed band
+  // between the floors, ground-floor storefronts
+  // between cast-iron columns, and the vermiculated
+  // corner pier carrying the architect's own
+  // inscribed cornerstone, WHITEWAY ARCT. Tenant
+  // signage is not portrayed. 252.4 m from the
+  // anchor and the slice's sixty-second unbuilt
+  // entry. Receipts/RFC004-ART-082.md.
+  [136571592, 'ferguson-block'],
 ]);
 
 export function buildingArtKey(building) {

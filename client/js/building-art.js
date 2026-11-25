@@ -1102,6 +1102,38 @@ export const BUILDING_ART = new Map([
   // fifty-second unbuilt entry.
   // Receipts/RFC004-ART-072.md.
   [299582433, 'holden-building'],
+  // Orange Hall (1904-1907, William Tuff
+  // Whiteway), 341 Gore Avenue (address range
+  // 329-341) -- the four-storey Richardsonian
+  // Romanesque former Loyal Orange Lodge hall
+  // at the north-west corner of Gore and East
+  // Hastings, converted 1944 to 27 apartments
+  // (the top two floors became three and the
+  // round-headed top-storey windows were lost),
+  // SRO housing operated by S.U.C.C.E.S.S.
+  // (Canadian Register id 8554, DhRs-482,
+  // recognized 1994). The Gore Avenue (east,
+  // address) elevation is drawn on the
+  // conservation plan's photographs: buff face
+  // brick with two running sandstone belt
+  // courses, a bracketed sheet-metal cornice
+  // with the two pyramidal ventilation cupolas
+  // above it, a tall 1907 first floor and two
+  // shorter 1944 floors of rectangular sash
+  // over wood storefronts divided by rock-
+  // faced sandstone piers, and the sandstone
+  // arch entrance on clustered columns at the
+  // portrait's centre-left with ORANGE HALL
+  // carved in the panel above it and 1907 on
+  // the tablet at its crown, portrayed
+  // letter-exact -- the Register names the
+  // name and date in the archway a character-
+  // defining element; tenant signage and the
+  // modern gate number are dressing and were
+  // not transcribed. 236.4 m from the anchor
+  // and the slice's fifty-third unbuilt entry.
+  // Receipts/RFC004-ART-073.md.
+  [297417375, 'orange-hall'],
 ]);
 
 export function buildingArtKey(building) {

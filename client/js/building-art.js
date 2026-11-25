@@ -2036,6 +2036,55 @@ export const BUILDING_ART = new Map([
   // both sashes lit. 273.8 m from the anchor, the slice's
   // seventy-third unbuilt entry.
   [297829599, 'cooper-place'],
+  // Chinese Cultural Centre - East Wing, 555 Columbia
+  // Street: the eastern building of the Chinese Cultural
+  // Centre of Greater Vancouver complex, fronting Columbia
+  // Street (OSM building:levels 3, start_date 1980,
+  // architect James K. M. Cheng, roof:colour #5f7b81) --
+  // NOT the main building (way 298855110, 50 East Pender
+  // Street), which carries a flat concrete parapet sign
+  // and stone lions and no tile roof; the two ways share
+  // one wikidata item, so the name settles nothing and the
+  // geography settles it: this way is the block's eastern
+  // building, and its own sign panel reads EAST WING. The
+  // Columbia (east, address) elevation is drawn in
+  // portrait composition, the Pender (north) end at the
+  // portrait's right: the double-eave green-glazed-tile
+  // hip roof with its ridge ornaments, the clerestory band
+  // of red-brown framed sashes alternating with dark
+  // lattice screens, the lower tile eave, the colonnade
+  // band of blank grey brick panels with cream tile
+  // borders between massive round concrete columns, and
+  // the ground-floor colonnade of dark red-brown
+  // storefronts with circular-lattice transoms. The
+  // facade grounds in the Wikimedia Commons photograph of
+  // the building itself (the Wikipedia image for the CCC
+  // Museum at this address). Attribution disclosed, not
+  // settled: OSM tags the way to Cheng, 1980; the
+  // documentary record gives the complex to Cheng's
+  // 1981-86 competition design AND a Museum and Archives
+  // building added in 1998 to Joe Wai's Ming-inspired
+  // design at this same address. Heritage: no Canadian
+  // Register entry; the building stands in the Chinatown
+  // Historic Area (HA-1), a National Historic Site since
+  // 2011. Disclosed master defects: five bays are dealt
+  // against the photograph's seven, the facade full-bleed
+  // with its end bays and roof hips cropped at the frame
+  // edges; the clerestory sashes are dealt frosted-pale;
+  // small wall lights are dealt on the panel-band columns,
+  // which the photograph does not show. SIGN AUDIT: the
+  // centre panel's raised black lettering IS portrayed,
+  // glyph-verified against the building's own photograph:
+  // the Chinese line (six characters), CHINESE CULTURAL
+  // CENTRE, EAST WING, and S. K. LEE ACADEMY with the
+  // academy's five Chinese characters; the ground-floor
+  // tenant signs are changeable dressing, never
+  // transcribed, and the entrance door-glass numbers are
+  // recorded not transcribed (the ART-083 rule). Exactly
+  // one lit window ships: the centre (museum) entrance,
+  // its doors and circular transom lit. 274.6 m from the
+  // anchor, the slice's seventy-fourth unbuilt entry.
+  [867181096, 'chinese-cultural-centre-east-wing'],
 ]);
 
 export function buildingArtKey(building) {

@@ -356,6 +356,12 @@
 // the next-unbuilt example below were superseded
 // in place to match, per this file's convention.
 // The ART-21 checks proper are unchanged.
+// History: RFC004-ART-080 (2026-11-25) registered a
+// sixty-fourth dressed named polygon (Keefer
+// House, way 1364673705); the audit count and
+// the next-unbuilt example below were superseded
+// in place to match, per this file's convention.
+// The ART-21 checks proper are unchanged.
 //// Proven here, at the data level (the WO34 suite's standard):
 //   - the audit invariants: every WO-4 named building resolves
 //     to bespoke art (registry footprint or storefront card);
@@ -413,7 +419,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 63 named polygons dressed after ART-079', dressedNamed.length === 63,
+check('audit: exactly 64 named polygons dressed after ART-080', dressedNamed.length === 64,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Harbour Light: registry, geometry, asset, placement ---
@@ -422,7 +428,7 @@ const src = byId.get(ID);
 check('geometry carries way 299339678', Boolean(src));
 check('way 299339678 is The Salvation Army - Harbour Light', src && src.name === 'The Salvation Army - Harbour Light', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to harbour-light', buildingArtKey({ id: ID }) === 'harbour-light');
-check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 1364673705 }) === null);
+check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 299582431 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'harbour-light.png');
 check('asset harbour-light.png exists', existsSync(file));

@@ -1329,6 +1329,32 @@ export const BUILDING_ART = new Map([
   // anchor and the slice's fifty-ninth
   // unbuilt entry. Receipts/RFC004-ART-079.md.
   [136962416, 'vancouver-gas-company-warehouse'],
+  // Keefer House, 123 Keefer Street: the ten-storey
+  // matte-black apartment hotel built in 2025 for
+  // Kalido Hospitality Group (opened 22 October
+  // 2025; 58 suites; City building permit
+  // BP-2021-00364; the OSM way still tags it
+  // building=construction) -- NOT the Keefer Rooms
+  // (218 Keefer Street, Canadian Register id 2746)
+  // and NOT The Keefer next door (135 Keefer
+  // Street, ART-079). No heritage register entry
+  // exists for this 2025 building. Drawn on its
+  // Keefer Street (address) elevation in map
+  // orientation (the grey-brick corner pier at
+  // the portrait's left): matte-black cladding
+  // and grey-brick piers, nine upper floors of
+  // tall window bays and balcony bays with dark
+  // railings and pale slab edges, and a ground
+  // floor of dark storefront glazing and louvre
+  // panels with the entrance at the west end.
+  // The "Humanity Heals" mural and the vertical
+  // KEEFER HOUSE lettering stand on the west
+  // elevation -- a different elevation, not
+  // portrayed (the ART-079 west-wall precedent).
+  // 250.9 m from the anchor and the slice's
+  // sixtieth unbuilt entry.
+  // Receipts/RFC004-ART-080.md.
+  [1364673705, 'keefer-house'],
 ]);
 
 export function buildingArtKey(building) {

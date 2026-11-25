@@ -594,6 +594,43 @@ export const BUILDING_ART = new Map([
   // Receipts/RFC004-ART-058.md.
   [299568579, 'wing-sang-building'],
   [295882769, 'f-morgan-building'],
+  // Carrall Station (ART-059) — way 871801428,
+  // 1 East Cordova Street, verified against the
+  // OSM way itself: its own tags give the address,
+  // the name, building:levels 5, building:flats
+  // 81, building:material brick and start_date
+  // 1997. The name is the trap this slice exists
+  // to catch: there is no railway station on this
+  // footprint and never was — the way is a
+  // five-storey brick-faced condominium of 1997
+  // (Kasian Kennedy Architecture; strata plan
+  // LMS2854), its brick facade designed to match
+  // the real heritage buildings of Gastown
+  // (Vancouver Heritage Site Finder, 1 E Cordova
+  // St; the site held the Gilmore and Clark Block
+  // until 1963 and then a parking lot). The
+  // portrait draws the East Cordova elevation of
+  // the main building (the development is two
+  // buildings across a courtyard under one way):
+  // a pale sage-and-cream finned glass curtain
+  // wall, the rounded glass corner bay at the
+  // Carrall Street end under one continuous
+  // curved cornice cap with the fin tops standing
+  // in an open screen beneath it, ground-floor
+  // commercial units in dark red-brown storefront
+  // framing with the residential entrance's
+  // circular canopy near the corner, a
+  // standard-height second floor with Juliet
+  // balconies, and three floors of tall loft
+  // glass above (the upper floors are two-storey
+  // lofts, which is why five levels read at this
+  // height). No permanent building-name lettering
+  // stands on the photographed facade and none
+  // was portrayed; the ground-floor tenant
+  // signage was not transcribed. 217.4 m from the
+  // anchor and the slice's thirty-ninth unbuilt
+  // entry. Receipts/RFC004-ART-059.md.
+  [871801428, 'carrall-station'],
 ]);
 
 export function buildingArtKey(building) {

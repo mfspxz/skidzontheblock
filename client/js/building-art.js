@@ -3291,6 +3291,151 @@ export const BUILDING_ART = new Map([
   // Receipts/RFC004-ART-120.md.
   [136571589, 'water-street-garage'],
 
+  // ART-121: China Maple Hall -- the
+  // main hall of the Dr. Sun Yat-Sen
+  // Classical Chinese Garden, 578
+  // Carrall Street. Live OSM way
+  // 298855113: building=yes, layer=2,
+  // roof:colour #898384, name "China
+  // Maple Hall", name:zh the three
+  // glyphs Hua Feng Tang, alt_name
+  // "Hua Feng Tang"; NO levels,
+  // address or wikidata tags -- the
+  // ART-113 check ran, nothing to
+  // distrust or lean on. A ~11.1 x
+  // 11.6 m polygon at the garden's
+  // north end; it shares its west
+  // edge with the Garden Gift Shop
+  // (way 298855112, a different
+  // building, fenced off), and the
+  // Hall of One Hundred Rivers
+  // (298855114, the 2004 addition)
+  // and the Jade Water Pavilion
+  // (1369715860) are different
+  // structures, fenced off. The
+  // garden's register entry is CRHP
+  // id 20664 (read in full) -- and
+  // unlike the Moon Gate (ART-119),
+  // this hall IS individually named
+  // in its character-defining
+  // elements: "the form, character,
+  // materials and craftsmanship of
+  // the built elements in the
+  // Garden: China Maple Hall, the
+  // double corridor, the Jade Water
+  // Pavilion, the Scholar's Study,
+  // the Ting"; a free-standing Lake
+  // Tai rock in the main courtyard
+  // is positioned to direct qi "into
+  // the China Maple Hall". The
+  // garden was completed in 1986,
+  // built by 52 Suzhou artisans in
+  // the Ming Dynasty manner --
+  // wooden posts, beams, sills and
+  // latticework assembled without
+  // nails, screws or glue. The hall
+  // stands at the north end facing
+  // SOUTH onto the China Maple
+  // Courtyard (pebble-and-tile
+  // flower patterns, the three-metre
+  // Taihu rock); it is one of the
+  // garden's two furnished rooms, a
+  // formal reception hall with a
+  // traditional ancestral space
+  // (seats for elders, an altar
+  // table) and four nan-wood main
+  // pillars; a ginkgo (China) and a
+  // maple (Canada) are planted
+  // outside its door. Name variant
+  // disclosed: one garden photo site
+  // calls it the "China-Maple
+  // Friendship Hall" -- the
+  // geometry, the register, the
+  // Garden's own site and the
+  // building's own plaque all say
+  // China Maple Hall. Storeys: ONE
+  // (no source states a count; the
+  // single-storey form is what
+  // every photograph shows).
+  // PHOTOGRAPHS judged SEQUENTIALLY
+  // (the ART-105 rule), downloads
+  // SHA-1-verified against the
+  // Commons API: "Dr. Sun Yat-Sen
+  // Classical Chinese Garden 17"
+  // grounds the SOUTH elevation --
+  // the face-on three-bay timber
+  // front with the documented
+  // ginkgo and maple flanking its
+  // door, the ancestral altar table
+  // and chairs visible through the
+  // open central bay, the pebble
+  // courtyard and Taihu rocks in
+  // front; "Dr. Sun Yat-Sen
+  // Classical Chinese Garden 05" is
+  // the view FROM the hall's own
+  // eave across that courtyard
+  // (grounds the courtyard, not the
+  // facade); DSC09829 corroborates
+  // the garden's materials (its own
+  // subject front is unproven,
+  // grounded nothing further); the
+  // Jade Water Pavilion photographs
+  // (Chinese Garden(Vancouver)10(js),
+  // Vancouver Chinatown Classic
+  // Gardens, Chinese Gardens in
+  // Vancouver Chinatown) depict a
+  // pond pavilion, fenced off.
+  // ELEVATION DRAWN: the SOUTH
+  // (courtyard) elevation -- one
+  // storey, three bays of deep
+  // red-brown lattice doors and
+  // windows with tan lower panels
+  // and lattice railings, round
+  // red-brown pillars, a broad
+  // grey-brown curved tile roof
+  // with ridge-end ornaments and
+  // bat-motif drip tiles (the
+  // register names bat designs on
+  // the garden's drip tiles),
+  // white plaster wall stubs at the
+  // edges, stone steps and terrace.
+  // SIGN AUDIT: NO lettering is
+  // portrayed. The hall's name
+  // plaque hangs on the INTERIOR
+  // face above the central doorway,
+  // visible only through the open
+  // doors in the grounding
+  // photograph: two glyphs are
+  // legible there (Tang, Feng) and
+  // the third (Hua) is cut by the
+  // door frame, its identity fixed
+  // by the documented name (the
+  // way's own name:zh) -- interior
+  // lettering, recorded, not
+  // transcribed (the ART-120
+  // courtyard-letters precedent).
+  // BUILD: master-a accepted
+  // (master-b rejected: eave ends
+  // swept into horns beyond the
+  // photographed roofline);
+  // background flattening (dist<=30
+  // to the family plum) 1,014,093
+  // px, an interior-slot correction
+  // filled 150 px, columns shed by
+  // a uniform stride (the ART-078/
+  // 119 precedent) 1751 -> 713 and
+  // rows shed 971 -> 844 (stray-
+  // bearing rows dropped first, the
+  // lit pane's rows protected).
+  // Exactly one lit window ships --
+  // one lattice pane of the central
+  // doors; the tight box isolates
+  // exactly 1,552 px (field x
+  // 267..305, y 343..443), zero
+  // strays. 324.8 m from the anchor.
+  // Receipts/RFC004-ART-121.md.
+  [298855113, 'china-maple-hall'],
+
   // ART-119: Moon Gate -- the way is a
   // STRUCTURE, not a whole building: live
   // OSM way 1369715858 is building=roof,

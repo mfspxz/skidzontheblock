@@ -241,7 +241,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 104 named polygons dressed after ART-117', dressedNamed.length === 104,
+check('audit: exactly 105 named polygons dressed after ART-117', dressedNamed.length === 105,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Sparrow Chinatown: registry, geometry, asset, placement ---
@@ -250,8 +250,8 @@ const src = byId.get(ID);
 check('geometry carries way 297614066', Boolean(src));
 check('way 297614066 is Sparrow Chinatown', src && src.name === 'Sparrow Chinatown', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to sparrow-chinatown', buildingArtKey({ id: ID }) === 'sparrow-chinatown');
-check('buildingArtKey stays null for the next unbuilt slice entry (China Maple Hall)',
-  buildingArtKey({ id: 298855113 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Sam Kee Building)',
+  buildingArtKey({ id: 147226229 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'sparrow-chinatown.png');
 check('asset sparrow-chinatown.png exists', existsSync(file));

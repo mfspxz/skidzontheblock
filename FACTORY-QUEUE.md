@@ -15608,3 +15608,131 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 49 SCOPE NOTE
+  2026-11-25: this pass records the one
+  completion landed since closure pass
+  48 — ART-102 (May Wah Hotel), noted in
+  flight at pass 48 and landed as
+  8657b69. The entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file. ART-103
+  (Beacon Hotel, way 299753772) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as
+  the receipt states them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-102 — MAY WAH HOTEL
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-102.md, commit
+  8657b69): the eighty-second advance of
+  the RFC-004 art slice, dressed 86 of
+  353 named polygons. BOOKING VERIFIED
+  on all four legs by this pass: receipt
+  on disk (13,939 bytes, .sig 152
+  bytes), wsign verify OK, present
+  inside 8657b69, and the committed
+  receipt blob sha256 2f6bfe9e…
+  matching the signed file. IDENTITY
+  PROVEN BEFORE ANY MASTER WAS TRUSTED:
+  way 297618716 is the May Wah Hotel,
+  258 East Pender Street — live OSM:
+  building=hotel, building:levels 4,
+  brick, architect William Frederick
+  Gardiner, start_date 1913, heritage
+  link to Canadian Register id 7861,
+  nodes lat 49.27993–49.28027 / lon
+  −123.09842..−123.09809, the
+  lightwell-notched three-lot parcel.
+  Register id 7861 read in full (other
+  name Loyal Hotel; Fed/Prov/Terr
+  identifier DhRs-152; formally
+  recognized 2003/01/14). City 2012
+  façade-grant report DB 437489: VHR
+  class B, designated, five bays, six
+  Ionic pilasters. NAME TRAPS LIVE AND
+  DISCLOSED, never normalized: opened
+  1915 as the Loyal Hotel, renamed May
+  Wah in 1980 (VHF Map Guide); the 2005
+  society-buildings study calls it
+  five-storey counting the basement and
+  writes the Chinese name with the
+  modern hotel word, while the façade
+  panel uses the older word — the panel
+  governed; a BC guide's '1914' carried
+  against Register/OSM 1913; Site
+  Finder's 254–262 range = the three
+  lots; the Register's own caveat —
+  original fenestration replaced with
+  modern units — carried into the
+  portrait. SIGN AUDIT: both red
+  centre-bay panels ARE portrayed —
+  MAY WAH HOTEL and the four Chinese
+  characters 美華旅店 — each verified
+  glyph-by-glyph from the building's
+  own 2024 Commons photograph at native
+  crop, and again on the accepted
+  master (correct shape and order; no
+  stencil needed). Tenant awnings, the
+  Wankow blade sign, entrance-pier
+  panels, and the 'MAY WAH HOTEL 258'
+  door glass recorded, not transcribed
+  (the ART-083 rule). MASTERS — five
+  generated: C ACCEPTED (the only one
+  with six pilasters / five bays / four
+  storeys and exactly one lit window —
+  third floor, second-bay pair's right
+  pane; the strict band isolates 5,139
+  px, ALL inside the pane). A REJECTED
+  (3 bays, three lit windows). B
+  REJECTED (stacked two-block
+  composition). D REJECTED (3 bays,
+  continuous bands). E REJECTED (3 bays,
+  four window rows). Five master-C
+  defects disclosed on the receipt.
+  BUILD: content 1322×1445 grown to the
+  asset 1528×2481 (2× the draw rect) by
+  block-proportional repeat of the
+  lowest-detail lines, native pixels
+  only, zero resampling; the lit mask
+  is exact-equality pre/post (8,262 px
+  as shipped). Asset sha256 7f377221…,
+  installed by the chunked-append
+  writer with readback verify.
+  SIGNATURES VERIFIED FOR REAL by the
+  lane: op=verify OK on all four
+  deliverables (receipt, asset, suite,
+  registry), manifest entries present,
+  every .sig 152 bytes, and the
+  committed blobs byte-identical to the
+  signed files; the lane's 90 committed
+  paths were status-clean after its
+  post-commit git restore --staged.
+  PROOF: suite 21/21 (audit recomputed:
+  353 named, exactly 86 dressed; null
+  example superseded to Beacon Hotel,
+  way 299753772); supersede run ONCE
+  with counted assertions (336
+  substitutions) and grep-verified;
+  full sweep ART-021..102 = 82/82
+  green, WO34 364/364 (registry 89),
+  boot test OK. Ledger entry
+  8ebaddc4adb4a558. Boundary:
+  TEST-VERIFIED at the data level.
+  The portrait is NOT in the live v15
+  bundle (which carries through
+  ART-072); it rides the next deploy.
+  Next: Beacon Hotel (way 299753772),
+  ART-103, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 49): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+  After committing, this pass also runs
+  git restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

@@ -13818,3 +13818,164 @@ U-002 lands and the tree is worth mirroring.
   (closure pass 39): this pass signs the
   updated file and commits BOTH
   FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.
+- FACTORY-QUEUE CLOSURE PASS 40 SCOPE NOTE
+  2026-11-25: this pass records the
+  completion landed since closure pass 39 —
+  ART-093 (Cooper Place), noted in flight at
+  pass 39 and landed as cd8ec72. The entry
+  below was verified against its receipt on
+  disk (wsign verify OK), the receipt's
+  presence inside its named commit, and the
+  committed receipt blob's sha256 matching
+  the signed file (540e9aa8… on both sides),
+  before writing — the pass 7 standard,
+  held at passes 8 through 39. ART-094
+  (Chinese Cultural Centre - East Wing, way
+  867181096) is IN FLIGHT at the time of
+  this pass and is NOT booked. Boundaries
+  stand as the receipt states them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC004 ART-093 — COOPER PLACE BESPOKE ART
+  2026-11-25 (receipts/RFC004-ART-093.md,
+  commit cd8ec72): the seventy-third
+  advance of the RFC-004 art slice, dressed
+  77 of 353 named polygons. IDENTITY PROVEN
+  FROM THE WAY'S OWN EVIDENCE BEFORE ANY
+  PHOTOGRAPH WAS TRUSTED: shipped geometry
+  (way 297829599, 273.8 m from the anchor);
+  OSM way read live (306 East Cordova
+  Street, building:levels 5, building:flats
+  69, amenity social_facility / assisted
+  living, operator Providence Living);
+  geography settled by an OSM bounding-box
+  fetch (Gore Avenue at the polygon's west
+  edge — the southeast corner of East
+  Cordova × Gore, exactly as the operator
+  and Vancouver Coastal Health describe it;
+  the lane's early avenue-order assumption
+  was wrong and the fetch corrected it, not
+  preference); Providence Living's own
+  page, the BC Assisted Living registry and
+  VCH all agree (five storeys, 69 units).
+  HISTORY: operated by the Wilberforce
+  Cooper Care Society, opened 1983 as an
+  intermediate care facility; City Centre
+  Care Society amalgamation 1997;
+  Providence Living merger 2022-12-24; the
+  c.2000 addition by Scott Gordon Architect
+  under DE 404809 (City Public Hearing
+  Minutes 2000-04-06); the City's CD-1 list
+  gives By-law 8088 for the site and spells
+  the name 'Cooper's Place' — an apostrophe
+  variant in City records, disclosed, not
+  adopted. HERITAGE — DISCLOSED NEGATIVE,
+  WITH SCOPE: 'Cooper Place' occurs 0 times
+  in the full Canadian Register list for
+  Vancouver and no Vancouver Heritage
+  Foundation Site Finder page exists for
+  306 E Cordova — the building stands in no
+  heritage register. THE NEIGHBOUR TRAP,
+  NAMED: the heritage building on this
+  corner is St. Luke's Home, 309 East
+  Cordova Street — across the street on the
+  north side, its facade and roof protected
+  under the City's Heritage By-law Schedule
+  B — named, not drawn; the addition's
+  'complement St. Lukes Home' approval
+  condition refers to it. PHOTOGRAPH: the
+  Wikimedia Commons holds NO photograph of
+  this building (a 350 m geosearch around
+  the polygon and a title search both
+  returned neighbours only — Tweedale
+  Block, Afton Hotel, Rickshaw Theatre,
+  Hotel Empress, others); the facade
+  grounds in the operator's own exterior
+  photograph (the operator page's only
+  Cooper Place exterior image, content-proven
+  against the documented facts — five
+  storeys, the Cordova × Gore corner with
+  its signal, the assisted-living
+  courtyard): sage-green stucco, ground-floor
+  podium carrying a sloped glass skylight
+  band under a rust-red metal frieze with a
+  circle motif, a rust-red circle-motif
+  courtyard gate at the Gore (west) end,
+  tall white-framed multi-pane grid
+  windows, a dark red door, a louvred vent,
+  four upper floors of paired white sashes;
+  the photograph's east end is tree-occluded
+  and frame-cut, so the full bay count of
+  the north elevation is not legible from
+  the single photograph and the portrait
+  deals a regular rhythm, disclosed as
+  judgement (the ART-072 pattern).
+  ELEVATION: the East Cordova (north,
+  address) elevation in map orientation.
+  SIGN AUDIT: NO lettering portrayed — no
+  facade lettering appears anywhere in the
+  operator's photograph (no name sign, no
+  address numerals, no plaque); the small
+  paper notice inside one ground-floor
+  window is changeable dressing, never
+  transcribed (the ART-072/083 rule);
+  street signs and the traffic signal in
+  the photograph are street furniture, not
+  the building, and none is drawn. MASTERS:
+  master-a ACCEPTED (five storeys as
+  documented — podium ground floor with the
+  gate at the west end, red door, two grid
+  windows, louvre; sloped skylight band;
+  rust-red circle frieze; four upper floors
+  of sage-green stucco with thin string
+  lines and eight white-framed sash windows
+  per floor under a plain parapet; exactly
+  one lit window — the easternmost paired
+  unit of the third upper floor, BOTH
+  sashes lit, isolated on its strict
+  measured band (median (233,151,86)) and
+  asserted pre/post build by exact mask
+  equality through the index maps) with
+  four disclosed defects (the circle frieze
+  dealt above the skylight slope where the
+  photograph shows it at the slope's eave,
+  below the glass; the louvred vent dealt
+  at the east end where the photograph
+  shows it between the gate and the door at
+  the west end; a blank attic band above
+  the top floor and the west notch's dormer
+  cheeks not dealt; two grid windows east
+  of the door where the photograph's tree
+  cover leaves the full count judged, not
+  counted); master-b REJECTED (six storeys
+  against the documented five — OSM, the
+  operator and VCH all agree on five);
+  master-c REJECTED (four storeys, two lit
+  windows, vertical panel divisions the
+  photograph does not show). BUILD: native
+  pixels only, zero resampling, composite
+  2280×2468 (PNG sha256 0b56b199…),
+  installed by the chunked-append writer,
+  readback verified; content 1260×1566 by
+  the painted-fraction rule; columns grown
+  1260→2280 and rows grown 1566→2468, both
+  by block-proportional lowest-detail
+  repeats within eight blocks, every source
+  column and row at most twice. PROOF:
+  suite 21/21; ART-021..092 + WO34
+  superseded in place and green (supersede
+  run once with 300 counted
+  substitutions/insertions, grep-verified;
+  WO34 registry 80 footprints); boot test
+  OK. Boundary: TEST-VERIFIED at the data
+  level (headless import only, the family
+  standard). The portrait is NOT in the
+  live v15 bundle (which carries through
+  ART-072); it rides the next deploy. Next:
+  Chinese Cultural Centre - East Wing (way
+  867181096) — ART-094, in flight, not
+  booked here.
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 40): this pass signs the
+  updated file and commits BOTH
+  FACTORY-QUEUE.md and FACTORY-QUEUE.md.sig.

@@ -314,6 +314,21 @@ export const BUILDING_ART = new Map([
   // the slice's twenty-fifth unbuilt entry. Receipts/
   // RFC004-ART-045.md.
   [299568582, 'cheng-wing-yeong-tong'],
+  // Afton Hotel, 249 E Hastings St: the four-storey
+  // Edwardian Italian Renaissance Revival masonry
+  // hotel of 1912 (Arthur Julius Bird for R. B.
+  // Hamilton; Canadian Register place 8507) — three
+  // brick upper floors of sash windows under stone
+  // string courses and a medallion cornice, curved
+  // pediments over the window rows, a rusticated
+  // stone ground floor; the Ovaltine Cafe's 1942
+  // Wallace Neon blade-and-arrow (OVALTINE down the
+  // blade, CAFE on the arrow) over the red AFTON /
+  // HOTEL panel, the cafe's cursive storefront
+  // script, and the green 249 door at the left. 194 m
+  // from the anchor and the slice's twenty-sixth
+  // unbuilt entry. Receipts/RFC004-ART-046.md.
+  [297417371, 'afton-hotel'],
 ]);
 
 export function buildingArtKey(building) {

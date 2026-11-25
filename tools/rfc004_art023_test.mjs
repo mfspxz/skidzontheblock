@@ -375,6 +375,12 @@
 // the next-unbuilt example below were superseded
 // in place to match, per this file's convention.
 // The ART-23 checks proper are unchanged.
+// History: RFC004-ART-085 (2026-11-25) registered a
+// sixty-ninth dressed named polygon (Alexander-Alexis
+// Building, way 313315747); the audit count and
+// the next-unbuilt example below were superseded
+// in place to match, per this file's convention.
+// The ART-23 checks proper are unchanged.
 //// Proven here, at the data level (the WO34 suite's standard):
 //   - the audit invariants: every WO-4 named building resolves
 //     to bespoke art (registry footprint or storefront card);
@@ -432,7 +438,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 68 named polygons dressed after ART-080', dressedNamed.length === 68,
+check('audit: exactly 69 named polygons dressed after ART-080', dressedNamed.length === 69,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- United Rooms: registry, geometry, asset, placement ---
@@ -441,8 +447,8 @@ const src = byId.get(ID);
 check('geometry carries way 299346078', Boolean(src));
 check('way 299346078 is United Rooms', src && src.name === 'United Rooms', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to united-rooms', buildingArtKey({ id: ID }) === 'united-rooms');
-check('buildingArtKey stays null for the next unbuilt slice entry (Alexander-Alexis Building)',
-  buildingArtKey({ id: 313315747 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Keefer Block)',
+  buildingArtKey({ id: 136962410 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'united-rooms.png');
 check('asset united-rooms.png exists', existsSync(file));

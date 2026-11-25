@@ -1476,6 +1476,54 @@ export const BUILDING_ART = new Map([
   // sixty-fourth unbuilt entry.
   // Receipts/RFC004-ART-084.md.
   [299568574, 'west-hotel'],
+  // Alexander-Alexis Building, 27 Alexander
+  // Street: the OSM way itself (addr 27
+  // Alexander Street, building:levels 8,
+  // residential) and Canadian Register id
+  // 10744 read in full (DhRs-93; formally
+  // recognized 1974/12/17): a five-storey
+  // masonry facade of c.1907 retained as part
+  // of the 1996 residential conversion -- the
+  // Vancouver Supply Company Warehouse, also
+  // The Alexander Building; first Knowler and
+  // McCauley, candy distributors, then the
+  // Vancouver Supply grocery warehouse; the
+  // conversion added two distinguishable
+  // storeys. The name is two eras in one: the
+  // Alexander (27) and the Alexis (the
+  // adjoining 25 Alexander, B.C. Market
+  // Company Building, Register id 2507,
+  // DhRs-92) are two interconnected buildings
+  // sharing one address and lobby today, and
+  // this way's footprint is the 27 facade's
+  // building. The portrait draws the Alexander
+  // Street elevation on the Commons
+  // photographs: buff-yellow brick, three bays
+  // (narrow single, wide paired centre, narrow
+  // single), four upper floors divided by the
+  // heavy rock-faced stone bands the Register
+  // names character-defining, the plain black
+  // metal cornice, one added floor above it
+  // with three wide windows and the rooftop
+  // pergola, and the ground floor's central
+  // double door with its two small square
+  // windows and recessed side doorways.
+  // Storeys disclosed, not settled: the
+  // Register's original five plus two added,
+  // OSM's eight, the realty record's eight
+  // levels and 26-34 homes in two strata
+  // (LMS1862 / LMS2650). No permanent facade
+  // name lettering stands on the building
+  // today and none was portrayed: the single
+  // sign that once stretched across both
+  // facades in the Vancouver Supply tenure is
+  // gone, the entrance transom's faint glass
+  // text is door glass (not transcribed, the
+  // ART-083 precedent), and the 27 threshold
+  // numeral is not portrayed. 263.6 m from the
+  // anchor and the slice's sixty-fifth
+  // unbuilt entry. Receipts/RFC004-ART-085.md.
+  [313315747, 'alexander-alexis-building'],
 ]);
 
 export function buildingArtKey(building) {

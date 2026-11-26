@@ -9429,6 +9429,7 @@ export const BUILDING_ART = new Map([
   [390908516, 'grand-union-hotel'],
   [136258919, 'leeson-dickie-gross-co-warehouse'],
   [1190904678, 'strathcona-edge'],
+  [299756769, 'arco-hotel'],
 ]);
 
 export function buildingArtKey(building) {

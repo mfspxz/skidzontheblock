@@ -208,7 +208,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 166 named polygons dressed', dressedNamed.length === 166);
+check('exactly 167 named polygons dressed', dressedNamed.length === 167);
 
 // Malkin Building identity — the geometry name is
 // the register name (CRHP 2604; the City dataset
@@ -222,7 +222,7 @@ check('buildingArtKey resolves Malkin Building to malkin-building',
 const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136255880);
 check('geometry carries way 136255880 (the next unbuilt slice entry)', !!nx);
 check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136255880'})`,
-  buildingArtKey({ id: 299756769 }) === null);
+  buildingArtKey({ id: 295769098 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/malkin-building.png';

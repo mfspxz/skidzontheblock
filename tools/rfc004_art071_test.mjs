@@ -122,7 +122,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 166 named polygons dressed after ART-080', dressedNamed.length === 166,
+check('audit: exactly 167 named polygons dressed after ART-080', dressedNamed.length === 167,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Abrams Block: registry, geometry, asset, placement ---
@@ -132,7 +132,7 @@ check('geometry carries way 136571588', Boolean(src));
 check('way 136571588 is Abrams Block', src && src.name === 'Abrams Block', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to abrams-block', buildingArtKey({ id: ID }) === 'abrams-block');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 299756769 }) === null);
+  buildingArtKey({ id: 295769098 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'abrams-block.png');
 check('asset abrams-block.png exists', existsSync(file));

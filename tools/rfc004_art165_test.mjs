@@ -149,7 +149,7 @@ const seenPts = new Map();
 for (const p of src.points) seenPts.set(p[0] + ',' + p[1], p);
 check('way has 6 distinct nodes', seenPts.size === 6, `${seenPts.size}`);
 check('registry maps the way to its asset key', BUILDING_ART.get(Number(WAY_ID)) === KEY);
-check('registry holds 169 entries', BUILDING_ART.size === 169, `${BUILDING_ART.size}`);
+check('registry holds 170 entries', BUILDING_ART.size === 170, `${BUILDING_ART.size}`);
 
 let named = 0, dressed = 0;
 for (const b of DTES_BUILDINGS) {
@@ -157,7 +157,7 @@ for (const b of DTES_BUILDINGS) {
   named++;
   if (BUILDING_ART.has(Number(b.id))) dressed++;
 }
-check('audit: 166 named polygons dressed', dressed === 166, `${dressed}`);
+check('audit: 167 named polygons dressed', dressed === 167, `${dressed}`);
 check('audit: 353 named polygons total', named === 353, `${named}`);
 
 const png = readFileSync(new URL(`../client/assets/buildings/${KEY}.png`, import.meta.url));

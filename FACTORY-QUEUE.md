@@ -22153,4 +22153,374 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 81 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 80 — ART-134 (The Packing House),
+  landed in a single commit f4894f1 (123
+  paths). The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; the WO34
+  signature leg was additionally
+  verified from the commit itself, per
+  pass 77's method. ART-135 (Stanley
+  Hotel, way 136251337) is IN FLIGHT at
+  the time of this pass and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-134 — THE PACKING HOUSE
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-134.md, commit
+  f4894f1): the hundred-and-fourteenth
+  advance of the RFC-004 art slice,
+  dressed 118 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (11,691
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside f4894f1, and the
+  committed receipt blob sha256
+  b3999516… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY RE-VERIFIED
+  AGAINST THIS WAY, NOT INHERITED FROM
+  ART-123: live OSM way 136251338
+  (re-fetched this lane; scratch
+  way-full.xml sha256 c000de39…): name
+  "The Packing House", addr 21 Water
+  Street, Vancouver BC V6B 1A1,
+  building=yes, building:levels=6,
+  height=21, operator Low Tide
+  Properties, website
+  lowtideproperties.com/property/929/,
+  wikidata Q102361160. The way is the
+  six-storey MAIN BLOCK of the Swift
+  Canadian Packing House and Office
+  Building (Canadian Register of
+  Historic Places 2523, the WHOLE
+  COMPLEX, 21 Water St, DhRs-219,
+  recognized 2003/01/14). The fencing
+  from ART-123 INVERTS: the 1918
+  two-storey EAST ADDITION (way
+  136251324, ART-123's subject) is this
+  lane's fenced neighbour sharing the
+  party edge; nothing of the addition's
+  fabric is dealt here. The way's
+  wikidata Q102361160 denotes the WHOLE
+  COMPLEX (ART-123's check; re-verified
+  this lane — its coordinates fall
+  inside this way's polygon, and the
+  register entry it matches covers both
+  blocks). Checked, not inherited as
+  this block alone. HISTORY (the
+  register's statement of significance,
+  read in full): the original 1912
+  building was designed by Swift and
+  Company's own Construction Department
+  as a four-storey meat warehouse and
+  packing plant; two storeys were added
+  in 1925; the two-storey east addition
+  was built in 1918. No external
+  architect is named in any inspected
+  source — stated plainly: the designer
+  on record is the company's in-house
+  Construction Department. The main
+  block's own character-defining
+  elements (the register's list,
+  separated from the addition's): "six
+  storey plus basement flat-roofed block
+  to the west"; "stepped parapets,
+  decorative precast concrete sills …
+  window corner block detailing";
+  "high-fire pressed brick with narrow
+  mortar joints on the front facade of
+  the original building; … common red
+  brick on the rear and west side
+  facades"; "regular grid of window
+  openings on the front facade of the
+  original building"; "ghosting of
+  'Swift Canadian Co.' signs on front
+  and side facades"; octagonal columns
+  with flared caps (interior — not
+  dealt). NAME VARIANTS, disclosed and
+  never normalized: Swift Canadian
+  Packing House (and Office Building) /
+  The Packing House / 21 Water. The
+  register's other names "Swift Canada
+  Building No. 1" / "No. 2" do not say,
+  in any inspected source, which number
+  denotes which block — unresolved.
+  ADDRESS CONFLICT, disclosed and never
+  settled: 21 Water (the register; this
+  way; the operator) vs 1 Water (the
+  addition way's tag; gastown.org's
+  address for the whole complex; the
+  former Secret Location tenancy). The
+  portrait carries no address numerals
+  (none are permanent facade lettering
+  on the drawn elevation — the "21" on
+  the entrance canopy and banner is
+  operator dressing). PHOTOGRAPHS judged
+  SEQUENTIALLY (ART-105 rule): the
+  operator's (Low Tide Properties) own
+  gallery frame "21-Water-2" (1800×1350,
+  sha256 32b2c9cd…, taken from ART-123's
+  hash-verified scratch; the gallery
+  holds exactly two frames — "21-Water-1"
+  is the ADDITION, fenced): the main
+  block's Water Street elevation at
+  dusk, ground floor through the fourth
+  floor — pressed red-brown brick, the
+  regular grid of large industrial sash
+  windows, the ghost-sign band, the
+  entrance canopy and Aesop storefront
+  (dressing). Wikimedia Commons, three
+  frames by Joe Mabel, fetched this lane
+  (ART-123's Commons 429 did NOT recur;
+  the API answered — no hunt limit this
+  lane): 01 (1770×2991 original, sha1
+  d20742e51bbbab9b9ec54f03bae5863c7979acfc
+  VERIFIED against the Commons record;
+  sha256 e532e14e…) — the whole complex
+  from Maple Tree Square, the main block
+  at full six-storey height beside the
+  fenced addition; 02 (1920px thumb,
+  sha256 6556a0d7…) — the Water Street
+  elevation from the west, the raised
+  "CANA…" letters visible between the
+  window rows; 03 (1920px thumb, sha256
+  ae4deae8…) — a close-up of the raised
+  sign itself (see the sign audit). The
+  register's own "oblique view" (216×176,
+  sha256 cf114375…): massing
+  corroboration only. A 1944 Vancouver
+  Public Library frame (no. 26331, via
+  gastown.org; 500×433, sha256
+  fc2ff8d0…): HISTORIC STATE — massing
+  only (the ART-122/123 rule). A proposed
+  "Seesaw Unicorn" mural for the
+  complex's east elevation
+  (DP-2026-00279; Gastown Historic Area
+  Planning Committee minutes/agenda,
+  2026-05-20) is a TEMPORARY-installation
+  PROPOSAL — not fabric, not portrayed
+  (the ART-117 rule). The operator's
+  2021 historical-marker text (marker
+  listed at 45 Water St — a
+  marker-placement address, not the
+  building's) corroborates the east
+  façade's painted signage historically;
+  it grounds no pixels. ELEVATION DRAWN:
+  the SOUTH (Water Street) elevation —
+  the register's "front facade of the
+  original building" and the address
+  frontage — west at LEFT: pale
+  ground-floor storefront band with
+  large dark shop windows; five rows of
+  triple industrial windows with precast
+  concrete sills; small square precast
+  panels on the brick piers; a plain
+  dark barrel entrance canopy at the
+  west (left) end; a stepped parapet.
+  SIGN AUDIT: PORTRAYED — the raised
+  brass serif letters CANADIAN with
+  LIMITED centred beneath, mounted on
+  the bare brick between the floor-3 and
+  floor-4 window rows. In Commons 03
+  every letter of both words is
+  glyph-legible (C-A-N-A-D-I-A-N;
+  L-I-M-I-T-E-D), verified letter-by-
+  letter on the native frame and on PIL
+  crops, and re-verified in the built
+  asset. RECORDED, NOT TRANSCRIBED:
+  "SWIFT" — the first word of the
+  register's documented 'Swift Canadian
+  Co.' ghosting. In the operator's
+  photograph only a faint painted patch
+  survives on the west bay, and in
+  Commons 02 the band's west end is
+  tree-occluded; the word is not
+  glyph-legible letter-by-letter in any
+  inspectable photograph of this
+  elevation. The ART-123 rule decides
+  it: documented but not legible ⇒
+  recorded, not transcribed. (The
+  legible raised remnant — CANADIAN /
+  LIMITED — is what the wall actually
+  shows, and it is what the portrait
+  deals.) RECORDED, NOT TRANSCRIBED: the
+  1944 east elevation's "SILVERLEAF
+  LARD" painted sign and "Swift's
+  Premium BACON" billboard (historic
+  state, undrawn elevation); the
+  addition's fabric and signage wherever
+  it appears in the frames (ART-123's
+  subject, fenced); the entrance
+  canopy's "21 / THE PACKING HOUSE", the
+  Aesop storefront, and the pink "21"
+  banner (tenant/operator dressing — the
+  canopy is dealt plain); the proposed
+  mural (above). MASTERS (sequential
+  audit): master-a REJECTED (five
+  correct rows and a correct sign text,
+  but the sign was dealt as a gold
+  PLAQUE PANEL spanning the facade — the
+  photographs show individual raised
+  letters on bare brick; no panel
+  exists); master-c REJECTED (five rows
+  and letters on brick, but TWO lit
+  windows and the sign band one floor
+  too high); master-b ACCEPTED
+  (1280×1920, sha256 e20bf3fa…): letters
+  on bare brick, glyph-verified
+  C-A-N-A-D-I-A-N / L-I-M-I-T-E-D,
+  exactly one lit window, the closest
+  brick tone of the three. DISCLOSED
+  REMEDY (the ART-117/118 floor-unit
+  precedent): master-b dealt FOUR upper
+  window rows against the documented six
+  storeys (ground + five). A copy of the
+  top floor unit (source rows 331..635)
+  was inserted above the second row,
+  giving the five rows and landing the
+  sign band between the floor-3 and
+  floor-4 window rows exactly as
+  photographed (Commons 02/03 + the
+  operator frame). DEALT VARIATION
+  disclosed: the master's stepped
+  parapet is more pronounced than the
+  shallow step the photographs show
+  (Commons 01); it follows the
+  register's "stepped parapets" element
+  in kind, not in degree. BUILD (native
+  pixels only, zero resampling):
+  flattening, measured (the ART-132/133
+  rule): the master's background is flat
+  (90,36,86) (corner and grid samples
+  identical); content bbox at Chebyshev
+  dist > 30 from family plum (89,25,91) =
+  x 160..1121, y 89..2152 of the edited
+  master; outside → plum; inside the
+  bbox only dist ≤ 20 → plum; the
+  calibrated lit count is asserted
+  unchanged by the flattening (24,261 px
+  master-wide under the suite predicate;
+  12,905 px inside the lit field);
+  interior plum pockets measured and
+  classified (ART-120 rule): 1,752 px,
+  diffuse anti-alias and shadow speckle
+  spread across every floor band
+  (largest 100-row bin 528 px at the
+  ground floor) — no coherent
+  see-through region; leak class ZERO;
+  GROWTH on both axes: columns 1280 →
+  1901 and rows 2225 → 2934 by the
+  uniform plan — lines intersecting the
+  lit-window field emitted exactly once,
+  every other line at most twice, to
+  exactly 2× the draw rect (1901×2934);
+  the asset was written via the
+  chunked-append writer (64 KB appends)
+  and verified by readback hash; the
+  built asset passed visual audit (the
+  ART-119 rule): five rows present,
+  nothing clipped, no detail-crop
+  distortion, the sign glyph-correct in
+  the asset itself, exactly one lit
+  window, the duplicated floor unit
+  indistinguishable. LIT INVARIANT
+  (FIELD-scoped, the ART-123/128
+  practice): one window in the third row
+  from the top, second bay from the
+  left, glows amber — exactly 12,905 px
+  inside field x 718..846, y 1302..1441
+  under the calibrated predicate (R≥235,
+  G≥150, 80≤B≤130, R−B≥120). Facade-wide
+  the same predicate counts 34,546 px;
+  the difference is the sign's own
+  brass, whose highlight colour
+  (255,206,90)-family shares the lit
+  fill's (255,206,105) amber family —
+  the sign is documented permanent
+  fabric, not a stray light, and the
+  split is disclosed rather than hidden.
+  Palette on the asset: painted 64.7%,
+  pressed brick 23.7%, sign brass 0.6%.
+  Asset 1901×2934, sha256 9dfe7086…
+  (1,408,261 bytes); the committed asset
+  blob re-verified by this pass from
+  f4894f1 at 9dfe7086…, matching the
+  signed file (manifest entry exactly
+  1). WO34 SIGNATURE LEG — verified by
+  this pass from the commit itself (pass
+  77's method): the lane added its entry
+  ([136251338, 'The Packing House'] at
+  the end of EXPECTED_NAMES, the
+  registry-size assertion moved 120→121)
+  and RE-SIGNED tools/wo34_art_test.mjs
+  at final content per the standing WO34
+  entry rule — the suite content
+  extracted from f4894f1 (sha256
+  874c37c2…) verifies OK against the
+  .sig extracted from f4894f1, manifest
+  entry for 874c37c2… exactly 1, .sig
+  152 bytes. The ART-129 failure mode
+  did not recur. SIGNATURES VERIFIED FOR
+  REAL by the lane and re-verified by
+  this pass: op=verify OK on all five
+  deliverables (receipt, asset, suite,
+  registry, WO34), manifest entries
+  exactly 1 each, every .sig 152 bytes,
+  all committed inside f4894f1; the
+  lane's 123 paths status-clean after
+  its post-commit restore (closure pass
+  80 landed mid-lane touching only
+  FACTORY-QUEUE.md — no path overlap),
+  sibling dirt untouched. PROOF: suite
+  27/27 (the ART-134 suite and WO34
+  re-run green by this pass: 27 passed,
+  0 failed; WO34 492/492); supersede run
+  ONCE behind a two-phase count-guard
+  (expected occurrence counts asserted
+  for all 113 older suites BEFORE any
+  write; the guard passed): audit
+  117 → 118 and the null example
+  136251338 → 136251337 across
+  ART-021..133, History blocks appended
+  in ART-021..030, ART-123's fencing
+  prose about this way left
+  byte-untouched, and the maintained
+  header sentences of ART-131/132/133
+  moved to the Stanley Hotel;
+  post-supersede grep classified every
+  remaining 136251338 mention in the
+  older suites: History tails (021–030),
+  ART-123's fencing prose, and this
+  lane's own new History lines — nothing
+  else; full sweep ART-021..134 all
+  green (114/114), WO34 492/492
+  (registry 121), boot test OK. Ledger
+  entry 1329b711bc3fdfed, verified
+  present by grep in the ledger by this
+  pass. Boundary: TEST-VERIFIED at the
+  data level. The portrait is NOT in the
+  live v15 bundle (which carries through
+  ART-072); it rides the next deploy
+  (v16, with ART-073..134). Next: The
+  Stanley Hotel (way 136251337),
+  ART-135, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 81): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).
 

@@ -40966,3 +40966,244 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 138 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 137 — ART-190 (Phnom Penh
+  Restaurant), landed in a single commit
+  6f1028c (179 paths) on parent c406509
+  (pass 137). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  TWO scope items are carried here, NOT
+  booked: (1) ART-191 (Brickhouse, way
+  295769099 — the chain's next, computed
+  from the shipped geometry by the
+  ART-190 lane) is IN FLIGHT at the time
+  of this pass and is NOT booked. (2)
+  The gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–137, and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-190 — PHNOM PENH RESTAURANT
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-190.md, commit
+  6f1028c): the hundred-and-seventieth
+  advance of the RFC-004 art slice,
+  dressed 174 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (10,778
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 6f1028c, and the
+  committed receipt blob sha256
+  abf73df0… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from 6f1028c is 152
+  bytes and verifies OK against the
+  extracted committed content, manifest
+  entries exactly 1 each (receipt
+  abf73df0…, asset
+  phnom-penh-restaurant.png 10520238…,
+  building-art.js 7f301f01…, suite 190
+  bde452ba…, WO34 5bb16541…). IDENTITY:
+  the stored name 'Phnom Penh
+  Restaurant', read programmatically
+  from the shipped geometry, is a TENANT
+  name (the ART-169 shape), carried
+  verbatim in registry/WO34: the
+  restaurant of the Huynh family,
+  Cambodian refugees, at 244 East
+  Georgia Street since 1985 ('mid-1980s'
+  in some profiles — variance carried,
+  never settled); Michelin Bib Gourmand
+  2024 + 2025. The building underneath
+  is a ONE-STOREY retail building (live
+  OSM way v21: building=retail,
+  building:levels=1, flat roof) with NO
+  name of its own in any source hunted.
+  Construction date NOT FOUND and
+  architect NOT FOUND — stated negatives
+  after the hunt. HERITAGE: NEGATIVE,
+  proven three ways. (1) The City of
+  Vancouver heritage-sites dataset was
+  RUN LIVE (full pull, 2,495 records):
+  ZERO records inside the way by
+  point-in-polygon (affine max residual
+  0.014 px); no record at 244 E Georgia
+  (the 200-block runs 208-212 → 222-226
+  → gap → 252-260); nearest id 662 at
+  21.8 m outside, fenced, not inherited.
+  (2) The cached CRHP list (sha256
+  d9f06814…, Lipsett idm 2525 verified)
+  holds no row for the address. (3) The
+  VHF slug for the address 404s.
+  PHOTOGRAPHS: Commons holds NO
+  photograph of this building — the
+  Commons 'Fresh Egg Mart' frame depicts
+  a neighbouring 2-storey shop (fenced
+  by subject), and the Wikipedia 'Phnom
+  Penh (restaurant)' file is the tenant
+  logo only. Fabric grounded in two
+  photographs of the building itself
+  (Foodie Tours sha256 ce35842c…,
+  Chinatown BIA sha256 12d33476…,
+  sequential reads + PIL crops):
+  charcoal-grey painted brick, low plain
+  parapet, two plate-glass windows
+  flanking recessed glass double doors,
+  folded accordion grille. SIGNS: ALL
+  lettered signage is tenant dressing —
+  recorded, not transcribed, awnings
+  dealt plain; the gold '244' address
+  numerals were glyph-verified
+  digit-by-digit (2, 4, 4) on PIL crops
+  of BOTH the photograph and the chosen
+  master, and are PORTRAYED. BUILD: 4
+  generation calls, 4 masters landed, 0
+  failures; master-a ACCEPTED CLEAN, NO
+  correction. Rejected: master-b (grille
+  drips below the base line; numerals at
+  the pier's base), master-c (deals
+  '2444' — an INVENTED fourth glyph;
+  invented lettering is a rejection
+  ground, the ART-185 class), master-d
+  (ink splatter below the base; purplish
+  brick). Asset
+  phnom-penh-restaurant.png, 915,339
+  bytes, sha256 10520238…, canvas
+  515×2084 (bounds 257.49 × (983.88 +
+  heightPx 58)); content 1072×1244 by
+  row/col extent, growth x 0.480 / y
+  1.675; flatten thr 30 with reason on
+  record; pockets 12,509 comps / 110,258
+  px texture-scale, post-place ZERO;
+  leak ZERO unscoped on the saved file;
+  border plum exactly (89,25,91);
+  deterministic double-build hash-equal;
+  chunked-append install readback MATCH;
+  visual audit passed pre-install.
+  Census: painted 94.2%, pale 106,719 px,
+  dark mass 653,809 px, night mass
+  76.7%. Lit FIELD-scoped (field x
+  343..484, y 913..1917): dealt 99,909
+  in-field / exactly 19 px outside
+  (sub-30 speckle, no component ≥30 —
+  disclosed, the ART-178/187 refinement;
+  never recoloured), tight 44,377
+  in-field / 0 outside, no amber
+  component ≥200 outside the field.
+  GATES re-run by this pass from the
+  repo root: suite 190 23 PASS / 0 FAIL
+  (23 checks RUN — the suite's check set
+  follows this building's one-storey
+  fabric; 'ART-190 OK'), WO34 716/716,
+  boot BOOT OK (180 frames), full ART
+  sweep 171 pass / 0 fail by exit code
+  (170 suites 021–190 + WO34). The
+  committed WO34 content carries the
+  entry [147224794, 'Phnom Penh
+  Restaurant'] at line 244 and the
+  registry-size assertion
+  BUILDING_ART.size === 177 at line 264
+  (fossil label 'registry dresses exactly
+  100 footprints' intact), re-signed at
+  final content per the standing entry
+  rule — the ART-129 failure mode did
+  not recur. SUPERSEDE AFTER state
+  verified by this pass by independent
+  grep over suites 021–189 (NOT
+  re-run): 168 × 'dressedNamed.length
+  === 174' (169 including suite 190) /
+  0 × '=== 173' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… under the
+  with-newline sha256 convention,
+  identical across c406509, 6f1028c and
+  the worktree — byte-untouched; the
+  lane's receipt cites a line sha
+  86a0397c… under its own hashing
+  convention, which this pass did not
+  reproduce under either the with-newline
+  (b4a836bf…) or no-newline (4aba474b…)
+  hash — byte-identity across the two
+  commits and the worktree is proven
+  directly and governs, the same finding
+  as passes 132–137) / 26 ×
+  'BUILDING_ART.size === 177' over
+  suites 021–189 + WO34 / 0 ×
+  'BUILDING_ART.size === 176' /
+  147224794 ×4 in suites 021–189 —
+  protected NEXT-chain prose only, one
+  each in suites 186, 187, 188 and 189
+  (incl. the wrapped form in suites
+  186/187) / 295769099 ×206 in suites
+  021–189 (203 new operative + 3
+  protected NEXT prose) / 'Phnom Penh
+  Restaurant' ×4 / 'Brickhouse' ×25 /
+  '174 of 353 named polygons dressed'
+  ×25 variants + 1 × 'audit: 174 named
+  polygons dressed' + 1 × 'dressed ===
+  174' / 'registry now holds 177' ×25 +
+  1 × 'registry holds 177 entries' /
+  protected ids byte-untouched at the
+  recorded counts: 224056912 ×12,
+  295769098 ×11, 299756769 ×12,
+  299756768 ×12, 390908516 ×12,
+  136258919 ×11, 1190904678 ×11,
+  297968282 ×12, 136570550 ×12,
+  136570553 ×12, 297468436 ×12 / suite
+  132's 'litAll === 16500' ×1 present.
+  (Suite 190's own occurrences of its
+  subject id are its own subject matter,
+  outside the superseded set.) Ledger
+  entry 97eb95093c41befc, verified
+  present by grep in the ledger by this
+  pass (ledger seq 22645, exactly 1 hit,
+  actor art190-lane). The lane's 179
+  paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 179 paths appears
+  in git status; the pre-existing
+  tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..190). NEXT, re-verified
+  from the shipped geometry by the
+  ART-190 lane: Brickhouse (way
+  295769099, 459.1 m) — ART-191, in
+  flight at the time of this pass; then
+  Cook Block (136570547, 460.4 m), then
+  International Village (37111511, 466.3
+  m), then Murrin Rectifier Station
+  (136962420, 468.3 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 138): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

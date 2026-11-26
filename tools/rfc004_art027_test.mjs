@@ -664,7 +664,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 175 named polygons dressed after ART-080', dressedNamed.length === 175,
+check('audit: exactly 175 named polygons dressed after ART-080', dressedNamed.length === 176,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Regent Hotel: registry, geometry, asset, placement ---
@@ -674,7 +674,7 @@ check('geometry carries way 298465051', Boolean(src));
 check('way 298465051 is Regent Hotel', src && src.name === 'Regent Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to regent-hotel', buildingArtKey({ id: ID }) === 'regent-hotel');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136570547 }) === null);
+  buildingArtKey({ id: 37111511 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'regent-hotel.png');
 check('asset regent-hotel.png exists', existsSync(file));

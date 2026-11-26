@@ -115,14 +115,14 @@ check('stored name is exactly "London Hotel"', src && src.name === 'London Hotel
 const distinct = new Set(src.points.map(p => p.join(',')));
 check('polygon has exactly 10 distinct nodes', distinct.size === 10, `${distinct.size}`);
 check('registry maps 136962412 to london-hotel', BUILDING_ART.get(136962412) === 'london-hotel');
-check('registry now holds 178 footprints', BUILDING_ART.size === 178, `${BUILDING_ART.size}`);
+check('registry now holds 179 footprints', BUILDING_ART.size === 179, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 175 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 175,
+check('audit: exactly 176 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 176,
   `${dressedNamed.length}/${named.length}`);
 check('anomaly pickup complete — null example returns to Pender Community Health Centre (299756768), not dressed',
-  buildingArtKey(byId.get(136570547)) === null);
+  buildingArtKey(byId.get(37111511)) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'london-hotel.png');
 check('asset london-hotel.png exists', existsSync(file));

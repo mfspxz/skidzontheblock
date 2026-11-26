@@ -345,6 +345,10 @@
 // named polygon (Santiago Lodge, way 297830102); the audit
 // invariant moves 114 -> 115 and the null example moves to
 // è¯å…‰é›·è—å¯º (way 297424756).
+// Victory House (way 297829057).
+// ART-132 supersede: the Lotus Light Temple (way 297424756) is now
+// dressed (116 of 353); the null example moves to Victory House
+// (way 297829057).
 // History: ART-124 (2026-11-25) dressed the hundred-and-eighth named
 // polygon (Tweedale Block, way 297424755); the audit invariant
 // moves 107 -> 108 and the null example moves to the Chinatown
@@ -632,7 +636,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 115 named polygons dressed after ART-080', dressedNamed.length === 115,
+check('audit: exactly 116 named polygons dressed after ART-080', dressedNamed.length === 116,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Sequel 138: registry, geometry, asset, placement ---
@@ -641,8 +645,8 @@ const src = byId.get(ID);
 check('geometry carries way 298465053', Boolean(src));
 check('way 298465053 is Sequel 138', src && src.name === 'Sequel 138', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to sequel-138', buildingArtKey({ id: ID }) === 'sequel-138');
-check('buildingArtKey stays null for the next unbuilt slice entry (è¯å…‰é›·è—å¯º)',
-  buildingArtKey({ id: 297424756 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (Victory House)',
+  buildingArtKey({ id: 297829057 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'sequel-138.png');
 check('asset sequel-138.png exists', existsSync(file));

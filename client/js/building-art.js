@@ -4667,6 +4667,126 @@ export const BUILDING_ART = new Map([
   // 337.0 m from the anchor.
   // Receipts/RFC004-ART-131.md.
   [297830102, 'santiago-lodge'],
+  // ART-132: Lotus Light
+  // Temple (華光雷藏寺), 347
+  // East Hastings Street (way
+  // 297424756) — the TWO-storey
+  // dark-brown-brick True
+  // Buddha School temple
+  // (building:levels=2 per the
+  // way; the operator Lotus
+  // Light Charity Society,
+  // temple established 1996
+  // per the way's start_date
+  // and the temple's own 30th
+  // anniversary 1996-2026).
+  // Heritage NEGATIVE: no
+  // entry at 347 E Hastings in
+  // the City heritage-sites
+  // dataset (65 sites within
+  // 300 m, incl. the Tweedale
+  // Block next door at 341)
+  // and no CRHP entry.
+  // Architect NOT FOUND. The
+  // NORTH (East Hastings,
+  // address) elevation, west
+  // at LEFT (the family
+  // convention for Hastings
+  // frontages, ART-124/128;
+  // as presented in the
+  // grounding photograph — a
+  // face-on Instagram photo
+  // of the built front, the
+  // LOT 604 streetscape and
+  // ART-124's Tweedale frames
+  // corroborating): central
+  // pavilion with a red-tiled
+  // hip roof (upturned eaves,
+  // gold finials, green
+  // brackets) over a set-back
+  // upper hall; the wide RED
+  // sign band carrying 華光雷藏寺
+  // in gold, glyph-verified
+  // LEFT-TO-RIGHT as installed;
+  // three grid windows below
+  // it, the gold deer-wheel-
+  // deer group on the porch
+  // roof in front of them; the
+  // wings' red tile coping,
+  // blue-white dotted bands
+  // and gold sun-disc
+  // medallions (DEVICES — their
+  // micro-character interiors
+  // are not glyph-legible in
+  // any inspectable photograph,
+  // dealt as plain discs,
+  // interiors recorded not
+  // transcribed); the west
+  // wing's narrow white-framed
+  // window; the porch's red
+  // pillars, gold gates and
+  // two grey stone lions; the
+  // two red event banners are
+  // DRESSING, dealt as plain
+  // red panels. The society's
+  // office address #200-357
+  // East Hastings is the EAST
+  // NEIGHBOUR's building,
+  // fenced; the Facebook
+  // rebuild proposal is NOT
+  // built fabric, fenced.
+  // Master-a accepted (master-b
+  // and master-d rejected: the
+  // windows dealt ABOVE the
+  // sign band with a blank
+  // centre wall / the wings
+  // clipped at the frame
+  // edges; master-c rejected:
+  // a two-tier pagoda dealt
+  // for the pavilion and the
+  // porch dealt a third of
+  // its photographed width);
+  // two-step background
+  // flattening (the master's
+  // plum gradient spans dist
+  // 0..20 from its modal, the
+  // building's plum-brown
+  // shadows sit at dist >=27
+  // and are preserved);
+  // interior plum pockets 35 px
+  // of anti-alias speckle,
+  // leak class ZERO; a
+  // uniform-stride column shed
+  // (the ART-129 precedent)
+  // 1798 -> 857 and row growth
+  // by the ART-128 plan (the
+  // lit window's field rows
+  // exactly once, every other
+  // row <=2x) 1233 -> 2047 to
+  // exactly 2x the draw rect
+  // (857x2047). LIT INVARIANT:
+  // the centre second-floor
+  // grid window glows amber
+  // (one lit window); the
+  // facade carries GOLD fabric
+  // (band glyphs, medallions,
+  // deer-wheel group, finials)
+  // sharing the amber family —
+  // the naive predicate catches
+  // 40,793 px facade-wide in
+  // the master and the
+  // calibrated flat-core
+  // predicate (the window's
+  // flat (253,204,75) fill)
+  // 16,500 px on the asset
+  // including specular gold
+  // highlights, so the exact
+  // assertion is FIELD-scoped:
+  // 3,642 px inside field
+  // x 390..495, y 1102..1261.
+  // 337.5 m from the anchor.
+  // Receipts/RFC004-ART-132.md.
+  [297424756, 'lotus-light-temple'],
 ]);
 
 export function buildingArtKey(building) {

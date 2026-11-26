@@ -42494,3 +42494,285 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 142 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 141 — ART-194 (Murrin Rectifier
+  Station), landed in a single commit
+  ce05243 (183 paths) on parent 7913bcb
+  (pass 141). This pass verified the
+  item the established way: receipt on
+  disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  THREE scope items are carried here,
+  NOT booked: (1) ART-195 (Settlement
+  Building, way 297830916 — the chain's
+  next, computed from the shipped
+  geometry by the ART-194 lane) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. (2) The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–141, and is NOT booked.
+  (3) This pass is a CLEAN RE-DISPATCH:
+  the first pass-142 lane ended with no
+  report and touched nothing — HEAD and
+  the FACTORY-QUEUE.md state were
+  verified by the coordinator before
+  this re-dispatch (HEAD still ce05243,
+  no pass-142 content present, the file
+  still verifying against its pass-141
+  signature). Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-194 — MURRIN RECTIFIER
+  STATION BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-194.md, commit
+  ce05243): the hundred-and-seventy-fourth
+  advance of the RFC-004 art slice,
+  dressed 178 of 353 named polygons.
+  VERIFIED BY THIS PASS on all four
+  legs before writing: receipt on disk
+  (12,636 bytes, .sig 152 bytes), wsign
+  verify OK; receipt present inside
+  ce05243; committed receipt blob
+  sha256 253681ed… == the signed file
+  on both sides. All five deliverables
+  verified FROM THE COMMIT ITSELF:
+  every committed blob hashes to its
+  signed hash, every extracted .sig is
+  152 bytes and verifies OK against
+  the extracted committed content,
+  manifest entries exactly 1 each
+  (receipt 253681ed…, asset
+  murrin-rectifier-station.png
+  aae95467…, building-art.js
+  11db4413…, suite 194 21cd2504…,
+  WO34 f62a1a2b…). IDENTITY: the
+  geometry's stored name, read
+  programmatically, is "Murrin
+  Rectifier Station" — the structure's
+  OWN functional name, carried verbatim
+  in the registry and WO34,
+  corroborated by the glyph-verified
+  sign on its own door. The way has 4
+  distinct nodes, bounds 1154.73 ×
+  367.96 game px, centroid 468.3 m from
+  the Main×Hastings anchor — the 177th
+  named polygon outward. Live OSM way
+  v4: building=industrial, levels=1,
+  operator Coast Mountain Bus Company,
+  power=substation, substation=
+  traction. The operator:wikidata tag
+  Q1104377 identifies the OPERATOR, not
+  the building (the ART-194 operator
+  shape). The way covers ONLY the low
+  Union-St fronting structure — the
+  main substation building (way
+  136962403) and its facts are fenced
+  throughout. CMBC's own page: one of
+  22 trolleybus rectifier stations.
+  Construction date and architect of
+  this structure: NOT FOUND — a stated
+  negative. HERITAGE: NO individual
+  record for this structure, proven
+  three ways. (1) The City of
+  Vancouver heritage-sites dataset was
+  RUN LIVE (2,495 records): ZERO
+  records fall inside this way; the
+  nearest, id 1139 "Murrin Substation"
+  (721 Main, evaluationgroup B, every
+  designation flag No), sits 73.0 m
+  north — outside this way AND outside
+  the main building's polygon — the
+  SITE's record, fenced (the ART-192
+  shape). (2) CRHP 2748, read in full,
+  describes the MAIN building and calls
+  the smaller adjacent trolleybus
+  building "now demolished" — carried
+  exactly. (3) The CONFLICT is
+  disclosed, never settled: the dataset
+  row says on-register No / designated
+  No, while CRHP records formal
+  recognition 1986 and Canadian
+  Register listing 2005 for the
+  substation, and VHF says the
+  substation is on the Vancouver
+  Heritage Register. The three 2021
+  VMF murals are on the MAIN building
+  (Biennale: 700 Main; multi-storey) —
+  fenced, none dealt. PHOTOGRAPH AND
+  SIGN: exactly ONE inspectable photo
+  of this building — a Commons door
+  close-up, SHA-1-verified, GPS at the
+  way's SE corner — showing the
+  south-face door bay at the east end:
+  flush steel door, caged lamp, green
+  tile band, stone band + cornice,
+  brick piers. The applied blue CMBC
+  emergency sign is glyph-verified
+  "Murrin / Rectifier Station" (a phone
+  number is present on the sign and is
+  NOT reproduced anywhere) — the
+  operator's applied sign: RECORDED,
+  NOT PORTRAYED; the door is dealt
+  plain. The elevation west of the door
+  bay is UNPHOTOGRAPHED → dealt in the
+  photographed fabric language,
+  labelled JUDGEMENT. The yard frame
+  and the Herzog pair are fenced by
+  subject (switchyard / main building).
+  BUILD: 4 generation calls, 4 masters
+  landed, 0 failures. Master-b ACCEPTED
+  CLEAN, NO correction — the only
+  master with the photograph's exact
+  stack order and the flush steel door.
+  Rejected: a (panelled domestic door,
+  swapped lamp/tile order), c (invented
+  soot staining), d (detached light
+  pool on the background, swapped
+  stack, brick band for tiles).
+  Disclosed variations: the tile band
+  spans the full bay width; the 8-panel
+  rhythm is JUDGEMENT; cornice
+  hatching; the street-edge fence not
+  dealt. BUILD v1 was DISCARDED
+  uninstalled — its flatten threshold
+  (45 from its own plum) ate the
+  plum-adjacent dark brick (the
+  ART-166/184 trap, caught by visual
+  audit); the shipped build is
+  MASK-BASED (own plum (84,47,80); mask
+  dist > 12; measured separation sky
+  ≤8.1 / fabric ≥16.8; largest
+  component 1,078,412 of 1,078,452 mask
+  px), growth ×0.918 / ×1.864, pockets
+  0/0, deterministic double-build
+  hash-equal, chunked-append install
+  readback-matched, visual audit
+  passed. Asset
+  murrin-rectifier-station.png is
+  2309×820 (exactly 2× the draw rect;
+  heightPx 42), 1,645,636 bytes, sha256
+  aae95467…. Census: painted 97.4%;
+  pale 1,137,139 px; brick 397,297 px;
+  green tile band 4,949 px in-zone / 0
+  out; enclosed-plum leak ZERO,
+  full-canvas UNSCOPED (no see-through
+  fabric dealt). LIT (FIELD-SCOPED to
+  the one documented light source — the
+  caged lamp, the ART-119 device; field
+  x 1956..2088, y 399..638):
+  dealt-amber 3,662 px in-field /
+  exactly 0 outside; tight-amber
+  1,436 px in-field / exactly 0
+  outside. GATES (re-run by this pass
+  from the repo root): suite 194 29
+  PASS / 0 FAIL (29 checks run, ending
+  "ART-194 OK") · WO34 732/732 (the
+  lane's entry [136962420, 'Murrin
+  Rectifier Station'] confirmed
+  verbatim at line 248 of the committed
+  content, and the registry-size
+  assertion BUILDING_ART.size === 181
+  at line 268, fossil label 'registry
+  dresses exactly 100 footprints'
+  intact — re-signed at final content
+  per the standing entry rule, the
+  ART-129 failure mode did not recur) ·
+  boot BOOT OK (180 frames) · full ART
+  sweep 175 pass / 0 fail by exit code
+  (174 suites 021–194 + WO34).
+  SUPERSEDE (verified by independent
+  grep over suites 021–193, NOT
+  re-run): 172 × 'dressedNamed.length
+  === 178' plus suite 165's 'dressed
+  === 178' variant ×1 / 0 × '=== 177' /
+  30 × 'BUILDING_ART.size === 181' over
+  the suites plus WO34's own / 0 ×
+  '=== 180' / 136962420 ×4 — protected
+  NEXT-chain prose only, one each in
+  suites 190, 191, 192 and 193 /
+  297830916 ×219 (the new null example
+  at its AFTER count) / protected
+  way-id totals byte-untouched at the
+  recorded counts (occurrence counts
+  over suites 021–192, matching pass
+  141's record exactly: 224056912 ×12,
+  295769098 ×12, 299756769 ×12,
+  299756768 ×12, 390908516 ×12,
+  136258919 ×11, 1190904678 ×11,
+  297968282 ×12, 136570550 ×13,
+  136570553 ×12, 147224794 ×12,
+  297468436 ×12, 295769099 ×11,
+  136570547 ×11) / suite 132's
+  'litAll === 16500' ×1 present. Suite
+  152 — pass 140/141's resolution
+  re-asserted by this pass's own
+  measurement and recorded as SETTLED:
+  both protected lines are
+  byte-identical in the worktree — the
+  SUPERSEDE NOTE's first line (line
+  161) hashes 86a0397c… and the
+  count-recording line (line 167)
+  hashes b4a836bf…, both under the
+  with-newline sha256 convention (sed
+  line extraction); the two hashes are
+  two different lines of the same note
+  block, each byte-untouched. The
+  supersede itself (the lane's record):
+  two-phase count-guard, passed clean
+  first run — dressed 177→178, registry
+  180→181, null example 136962420 →
+  297830916; AFTER: every old shape 0,
+  every new shape at its BEFORE count,
+  173 files changed; comment-line
+  136962420 ×4 before/after (protected
+  NEXT prose of suites 190–193
+  byte-untouched); all 13 protected
+  way-id counts unchanged; one receipt
+  claim was caught and corrected
+  pre-signing by re-measurement (the
+  chain position is the 177th polygon,
+  not "position 176"). Ledger entry
+  3794c1d8f0235dd4… verified present by
+  grep in the ledger by this pass
+  (exactly 1 hit, actor art194-lane;
+  seq 22662 as the lane recorded). The
+  lane's 183 paths are status-clean —
+  re-verified by this pass (0 of the
+  183 paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..194). NEXT, re-verified
+  from the shipped geometry: Settlement
+  Building (way 297830916, 468.6 m) —
+  ART-195, in flight at the time of
+  this pass; then Woodward's pedestrian
+  bridge (363413673, 471.3 m), then
+  Gastown Hotel (136570540, 473.9 m),
+  then Mavis McMullen Place Downtown
+  (297968283, 474.0 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 142): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

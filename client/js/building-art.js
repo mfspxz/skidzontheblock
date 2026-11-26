@@ -9417,6 +9417,7 @@ export const BUILDING_ART = new Map([
   // Receipt: receipts/RFC004-ART-169.md.
   [297468435, 'albert-block'],
   [136255880, 'hickey-block'],
+  [1496426574, 'rees-and-higgins-block'],
 ]);
 
 export function buildingArtKey(building) {

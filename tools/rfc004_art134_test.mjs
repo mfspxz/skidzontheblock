@@ -126,7 +126,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 154 named polygons dressed', dressedNamed.length === 154);
+check('exactly 155 named polygons dressed', dressedNamed.length === 155);
 
 // The Packing House identity — the name is read from the
 // geometry, never retyped.
@@ -141,7 +141,7 @@ check('the east-addition fence (way 136251324) stays dressed as swift-canadian-p
 const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136255880);
 check('geometry carries way 136255880 (the next unbuilt slice entry)', !!nx);
 check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136255880'})`,
-  buildingArtKey({ id: 1496426574 }) === null);
+  buildingArtKey({ id: 512160936 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/the-packing-house.png';

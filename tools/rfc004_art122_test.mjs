@@ -120,7 +120,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 144 named polygons dressed', dressedNamed.length === 144);
+check('exactly 145 named polygons dressed', dressedNamed.length === 145);
 
 // Sam Kee Building identity
 const skb = DTES_BUILDINGS.find((b) => Number(b.id) === 147226229);
@@ -129,7 +129,7 @@ check('way 147226229 is named Sam Kee Building', skb && skb.name === 'Sam Kee Bu
 check('buildingArtKey resolves Sam Kee Building to sam-kee-building',
   buildingArtKey({ id: 147226229 }) === 'sam-kee-building');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 297424757 }) === null);
+  buildingArtKey({ id: 1496426575 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/sam-kee-building.png';

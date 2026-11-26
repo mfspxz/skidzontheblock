@@ -6882,6 +6882,124 @@ export const BUILDING_ART = new Map([
   // 373.1 m from the anchor.
   // Receipt: receipts/RFC004-ART-152.md.
   [299753783, 'phoenix-building'],
+  // ART-153: Simon K.Y. Lee Seniors Care Home
+  // (way 153486312), 555 Carrall Street. The
+  // geometry's name IS the building's own
+  // commemorative name ("named in honour of its
+  // key supporter, Mr. Simon K.Y. Lee" --
+  // S.U.C.C.E.S.S.; name:etymology tag agrees).
+  // Operator S.U.C.C.E.S.S. (operator:wikidata
+  // Q10871751 points at the ORGANIZATION, not
+  // the building -- the ART-128/132 pattern).
+  // Opened 24 September 2001 (HKU, citing
+  // successbc.ca; Impact Reports corroborate
+  // 2001). THREE storeys (VCH "a three storey
+  // building"; CD-1 (378) By-law 7852 max height
+  // 3 storeys / 14 m; OSM levels=3 -- agreement
+  // stated). Architect FOUND: Davidson Yuen
+  // Simpson Architects (CD-1 (378) consolidated
+  // by-law document, read in full: rezoning
+  // applicant + form of development approved in
+  // principle June 18, 1997, stamped received
+  // Sept 16, 1996; DE402704 followed) -- the
+  // permit-record class (ART-145/151).
+  // ROOMS/BEDS, disclosed never converted: 109
+  // rooms (VCH: 104 single + 5 double; OSM
+  // building:flats 109 agrees) vs 103 beds
+  // (Simon K.Y. Lee Foundation) vs the 1997
+  // hearing's 100-bed proposal figure. Five
+  // resident units named Pine / Bamboo / Cherry
+  // / Birch / Cedar Garden (VCH); ground-floor
+  // Special Care Unit 23 beds (VCH). BC
+  // contributed CAD$14.52 million (HKU).
+  // HERITAGE at its true level: the City
+  // heritage-sites dataset carries a record AT
+  // this address (id 232: name N/A, evaluation
+  // N/A, municipal designation Yes, HRA No) --
+  // the 2003 Heritage Register Update (Appendix
+  // E, read in full) revised this register
+  // address from 535-573 Carrall to 555 Carrall
+  // with the footnote "Provincially designated
+  // but without a formal A, B or C evaluation"
+  // (the 1971 provincial Chinatown designation).
+  // The CRHP carries NO entry at 555 Carrall
+  // and no "Simon" hit. The 2001 building has
+  // NO individual listing or evaluation -- the
+  // record attaches to the ADDRESS at area
+  // level, stated exactly so, never promoted,
+  // never flattened into a clean negative.
+  // ADDRESS VARIANTS disclosed: 555 Carrall
+  // (current) vs 599 Carrall (the by-law's
+  // former address, Phase 2a) vs 535-573
+  // Carrall (the register's pre-2003 range).
+  // NEIGHBOUR TRAP fenced: way 147226230 (509
+  // Carrall, CRHP 7899, start_date 1901) is a
+  // DIFFERENT building -- its heritage tag is
+  // NOT this building's (the ART-123 rule).
+  // SIGN AUDIT: no name sign on the facade in
+  // the grounding photograph -- none portrayed.
+  // The operator's Chinese name rides its OSM
+  // operator tag only -- not the building's,
+  // not portrayed. A poster banner on a brick
+  // pier and the red Chinatown lamppost banners
+  // are DRESSING, recorded not transcribed.
+  // PORTRAIT: the Carrall (east) elevation as
+  // photographed -- dark red-brown brick end
+  // pavilions with stacked sage-green
+  // projecting bay windows and a white band
+  // course; a recessed grey centre with a
+  // ribbon window band, a glazed ground floor
+  // and a glass entrance canopy; a raised
+  // parapet block with a louvre. Dealt
+  // variations disclosed: one oriel bay per
+  // pavilion (the photograph shows bays at
+  // several positions along each pavilion);
+  // the centre's mid-height window bands are
+  // dealt partial (the photograph's centre is
+  // plainer between ribbon band and glazing);
+  // the pavilions' ground floors are dealt as
+  // plain brick (the photograph's ground-floor
+  // windows stand behind planting). Master-a
+  // accepted with NO correction. Master-b
+  // REJECTED (invented pavilion entrance
+  // doors; two full centre ribbon bands -- a
+  // surplus level; flush panel bays against
+  // the photographed projecting oriels).
+  // Master-c REJECTED (two full centre ribbon
+  // bands against the photographed one).
+  // Master-d REJECTED (THREE lit areas against
+  // the one-lit-window device; two centre
+  // ribbon bands; bays overhang the pavilion
+  // edges). Build: master plum (59,17,63)
+  // measured from the master's own corners;
+  // content 2481x599 flattened to the family
+  // plum (89,25,91) -- 198,327 px, lit asserted
+  // unchanged; interior-slot correction 2,010
+  // px in 271 pockets, facade leak ZERO;
+  // placement per the family formula (per-axis
+  // stride: 2481x599 -> 2750x1198, growth
+  // x 1.108 / y 2.000, both within the 2x
+  // bound) centred on the 2750x5448 canvas
+  // (exactly 2x the draw rect) -- the
+  // non-uniform stride is the ART-127 canvas-
+  // distortion class, disclosed; plum margins
+  // of 2,125 px stand above and below the
+  // dealt band; deterministic across two runs
+  // (identical sha256). Exactly ONE lit
+  // element ships: one paired window in the
+  // west pavilion. Lit invariant on the
+  // family's tight-amber band: exactly 3,854
+  // px, ALL inside the lit window's field
+  // x 487..568, y 2477..2608 (the field is the
+  // built amber's own bbox), strays ZERO --
+  // the invariant is asserted FLAT (the sage
+  // bays, brick and grey panels measure
+  // outside the band). Asset 2750x5448,
+  // sha256 d107ef1e0348f6fec2559a0982ac138b5
+  // bba1f15bc10d5fb43e4700454f9b8f5.
+  // 376.4 m from the anchor.
+  // Receipt: receipts/RFC004-ART-153.md.
+  [153486312, 'simon-ky-lee-seniors-care-home'],
 ]);
 
 export function buildingArtKey(building) {

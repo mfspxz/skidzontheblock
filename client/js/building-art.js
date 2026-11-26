@@ -6095,6 +6095,91 @@ export const BUILDING_ART = new Map([
   // 355.6 m from the anchor.
   // Receipt: receipts/RFC004-ART-145.md.
   [295869691, 'bluesky-chinatown'],
+
+  // ART-146: Scholar's Study & Courtyard
+  // -- way 298855118, the Dr. Sun Yat-Sen
+  // Classical Chinese Garden (578 Carrall
+  // Street). Live OSM v7: building=yes,
+  // roof:colour #676565, NO levels, NO
+  // street address of its own, NO wikidata.
+  // The shipped geometry's name is
+  // DOUBLE-ENCODED (the ART-132 case): its
+  // characters are the UTF-8 bytes of the
+  // apostrophe in "Scholar's" read through
+  // a windows-1252 lens; the live record
+  // carries the clean name. ONE whole
+  // building polygon, ~13.0 x 10.3 m, at
+  // the garden's SOUTH end -- the study
+  // room at the north side of the Scholar's
+  // Courtyard, its desk facing south over
+  // the courtyard (Fete Chinoise 2024
+  // Design Annual garden history, read in
+  // full). CRHP 20664 covers the garden as
+  // ONE place and names the Scholar's
+  // Study INDIVIDUALLY in its
+  // character-defining built elements (the
+  // ART-121/127/136/138 pattern); register
+  // Architect/Designer for the place:
+  // Suzhou Garden Administration (chief
+  // architect Wang Zuxing); place completed
+  // 1986, DhRs-881. The study is one of the
+  // garden's two furnished rooms; four of
+  // its pillars are protected nan wood from
+  // Sichuan (the rest Jiangxi fir, camphor
+  // rafters, Suzhou Lumu kiln tiles). Its
+  // name plaque reads "Study Suitable for
+  // the Four Seasons" (Si Yi Shu Wu) and
+  // hangs INSIDE -- recorded, not
+  // transcribed (the ART-121 rule); NO
+  // exterior lettering is photographed, so
+  // none is portrayed (the ART-136 rule).
+  // NO source states a storey count -- the
+  // portrait follows the photograph: ONE
+  // storey. Portrait: the SOUTH (courtyard)
+  // elevation, grounded in Commons
+  // "Courtyard -- DSC09829" (SHA-1 verified
+  // in ART-121's scratch, re-verified this
+  // lane): grey curved tile roof with the
+  // bat-motif drip tiles the register names
+  // as character-defining, red-brown round
+  // pillars, three bays of lattice doors
+  // and windows, white plaster wall stubs,
+  // stone steps and pebble terrace. The
+  // photograph's subject was narrowed by
+  // ART-121 to this study or China Maple
+  // Hall; Garden 17 proved the hall's front
+  // is a grander three-bay face, so the
+  // study's is this one -- the elimination
+  // is disclosed on the receipt. Master-a
+  // accepted; master-b rejected (white
+  // walls run off both frame edges, eave
+  // horns beyond the photographed
+  // roofline, radial lit glow). Build:
+  // content 1194x824 flattened to the
+  // family plum from the master's own
+  // (79,38,72) -- 216,721 px, lit asserted
+  // unchanged; interior-slot correction
+  // (the ART-120/121 class) filled 1,220 px
+  // of drip-tile and lattice gaps, facade
+  // leak ZERO; UNIFORM-STRIDE SHED on both
+  // axes (columns 1194 -> 817, rows 824 ->
+  // 778; lit lines protected, kept exactly
+  // once) to exactly 817x778 (2x the draw
+  // rect); deterministic across two runs.
+  // Exactly one lit element ships -- one
+  // lattice pane where the photograph's
+  // lantern light falls; the lit invariant
+  // is FLAT: exactly 2,900 tight-amber px,
+  // ALL inside the pane's field x 470..533,
+  // y 349..503, strays ZERO. Asset
+  // 817x778, sha256
+  // 2901160cb75ee49623f215b48a4536433ad2ee254dab30b095ae70a73313f8b5.
+  // 357.7 m from the anchor (px-centroid;
+  // ART-145's receipt states 359.8 m for
+  // this way -- the difference is
+  // disclosed on this lane's receipt).
+  // Receipt: receipts/RFC004-ART-146.md.
+  [298855118, 'scholars-study'],
 ]);
 
 export function buildingArtKey(building) {

@@ -34317,3 +34317,815 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 120 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 119 — ART-172
+  (Hotel Metropole), landed in a
+  single commit 10ac68f (161 paths) on
+  parent fecbf4f (pass 119). It was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit,
+  and the committed receipt blob's
+  sha256 matching the signed file; all
+  five signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-173
+  (312 Main, way 295876023 — the
+  anomaly pickup named on ART-172's
+  receipt) is IN FLIGHT at the time of
+  this pass and is NOT booked. A small
+  verification lane is re-checking
+  ART-169's City-dataset
+  heritage-negative leg LIVE (its
+  original leg ran over ART-168's
+  cached pull, proven incomplete by
+  ART-172); its finding is NOT booked
+  by this pass. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–119, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-172 — HOTEL METROPOLE
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-172.md, commit
+  10ac68f): the
+  hundred-and-fifty-second advance of
+  the RFC-004 art slice, dressed 156
+  of 353 named polygons. BOOKING:
+  verified on all four legs by this
+  pass — receipt on disk (25,398
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 10ac68f, and the
+  committed receipt blob sha256
+  9f602f2e… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from
+  10ac68f is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt 9f602f2e…,
+  asset hotel-metropole.png
+  24f30fae…, building-art.js
+  66f339f4…, suite 172 151d3f3a…,
+  WO34 eb004466…. RECOVERY — the
+  original ART-172 lane ended with NO
+  final report and NO commit: HEAD
+  stayed at fecbf4f (pass 119). The
+  coordinator verified the durable
+  state from git log + worktree +
+  scratch inventory: the hunt
+  complete, four masters generated,
+  the asset built + installed, the
+  registry + WO34 edits made, the
+  supersede run in the worktree, suite
+  172 written, and four deliverables
+  signed; MISSING were the receipt and
+  any ledger completion entry (the
+  only 'Hotel Metropole' hit in the
+  ledger was ART-171's completion
+  entry naming it NEXT, seq 22553). An
+  audit-first completion lane then
+  re-verified every leg first-hand
+  (identity sources re-read, the
+  dataset leg re-run live, photographs
+  and masters judged sequentially, the
+  asset re-measured with two
+  independent decoders, build.py
+  re-run from the scratch reproducing
+  the shipped asset byte-for-byte, all
+  suites re-run, the supersede AFTER
+  state re-grepped, every pre-existing
+  signature verified at final
+  content), checked the lane's helper
+  scripts for the ART-158 stale-copy
+  trap (install.py / supersede.py /
+  build.py are all ART-172-specific —
+  correct asset, way id, counts and
+  null example — clean), wrote the
+  receipt, signed it, committed
+  (10ac68f, 161 paths) and ledgered
+  the completion itself. IDENTITY —
+  the geometry's name IS the building's
+  own name, with a history (see NAME
+  HISTORY): Hotel Metropole, 320
+  Abbott Street, Gastown; way
+  512160936, 419.3 m from the Main ×
+  Hastings anchor by the
+  distinct-node-centroid convention.
+  PROOF CHAIN, proven fresh by the
+  completion lane: the OSM way itself
+  (full XML read: name 'Hotel
+  Metropole', addr:housenumber 320,
+  addr:street 'Abbott Street',
+  addr:postcode V6B 2K9, building=
+  hotel, building:levels=5, start_date
+  1910, architect 'William Tuff
+  Whiteway', architect:wikidata
+  Q8019557, heritage:website pointing
+  at CRHP id 2801, old_name
+  'Travellers Hotel', roof:colour
+  #8E817B — recorded as consistent
+  with the satellite roof colour,
+  never as fabric proof, the ART-166
+  rule); the shipped geometry stores
+  the same name (read programmatically;
+  6 distinct nodes; bounds 809.90 ×
+  820.40 game px); the way's
+  heritage:website target IS this
+  building's register page: CRHP 2801
+  (read in full); the way's
+  architect:wikidata Q8019557 verified
+  LIVE via the Wikidata API =
+  'William Tuff Whiteway', Canadian
+  architect — the tag verifies as the
+  register's man; the City of
+  Vancouver heritage-sites dataset
+  record id 9, from a LIVE opendata
+  query re-run by the completion lane
+  ('Hotel Metropole', 320 ABBOTT ST,
+  category HERITAGE BUILDINGS,
+  evaluationgroup C,
+  municipaldesignationm Yes,
+  provincialdesignationp No,
+  heritagerevitalizationagreementh No,
+  heritageconservationcovenanthc No,
+  federaldesignationf No, status
+  Active — the dataset's field names
+  carry m/p/h suffixes, read by
+  semantics, the ART-166/168 trap)
+  whose point (-123.10667535888756,
+  49.28253616889575) is proven INSIDE
+  this way by an explicit
+  point-in-polygon test run by the
+  completion lane; the Dougall House
+  id 8 point (-123.10660124007141,
+  49.282708997752266) is proven NOT
+  inside, as the contrast. THE
+  CACHED-PULL CATCH, disclosed on the
+  receipt: ART-168's cached full
+  dataset pull (2,495 records)
+  contains NO record at 320 Abbott and
+  none named Metropole or Travellers
+  (verified by name search, address
+  search and direct id-set check: id
+  9 is ABSENT from the pull) — the
+  cached pull is INCOMPLETE; its
+  silence is not evidence; the dataset
+  leg of this portrait rests on the
+  LIVE query that found id 9.
+  COMPOSITION (satellite overlay, Esri
+  z20, polygon drawn; viewed by the
+  completion lane): ONE whole building
+  under the polygon — a single large
+  flat brown roof (skylights, rooftop
+  units, a dark penthouse/glass
+  structure) filling the polygon; the
+  building sits between W Hastings
+  (south) and W Cordova (north), its
+  south face on the mid-block lane,
+  its east face on the service alley.
+  Neighbours fenced: the grey
+  rusticated stone building directly
+  north on Abbott (the Dougall House
+  frontage), Woodward's across Abbott
+  (the original Metropole's site), the
+  modern buildings east across the
+  alley, and the 300 m dataset
+  neighbours (Dougall House id 8,
+  Woodwards id 2306, Union Bank
+  Building id 2292, Paris Block id
+  2344, Rees & Higgins Block id 11,
+  Hickey Block id 4, Central City
+  Mission id 5, Dominion Hotel id 3,
+  Lipsett Building id 2429, id 2288,
+  id 2289, Atlantic Furnished Rooms id
+  2291). NAME HISTORY (the register's
+  own account): the building was built
+  as the TRAVELLERS HOTEL; when the
+  ORIGINAL Metropole Hotel across the
+  street was demolished in the
+  mid-1920s to allow for the expansion
+  of Woodward's Department Store, the
+  Travellers appropriated the
+  Metropole name — the demolished
+  across-street Metropole is a
+  DIFFERENT building, fenced, its
+  facts not imported. HERITAGE, at its
+  true level: CRHP 2801 — formally
+  recognized 2003/01/14; recognition
+  authority City of Vancouver;
+  recognition statute Vancouver
+  Charter, s.593; recognition type
+  Heritage Designation; listed on the
+  Canadian Register 2005/04/01;
+  construction date(s) 1910/01/01;
+  Other Name(s): Hotel Metropole,
+  Travellers Hotel; F/P/T identifier
+  DhRs-88. The City dataset record id
+  9 carries evaluation C with
+  municipal designation Yes
+  (provincial No, HRA No, covenant No,
+  federal No) — each leg stated at its
+  own level. The register's account
+  (read in full): a five-storey
+  masonry commercial building
+  occupying part of the east side of
+  the 300 block of Abbott Street, with
+  a secondary frontage on the
+  mid-block alley, in the historic
+  Gastown district; distinctive for
+  its two formal facades (Abbott
+  Street primary — the drawn
+  elevation; the alley secondary) and
+  a prominent projecting cornice; an
+  early Gastown hotel, representative
+  of the area's seasonal population in
+  the early twentieth century
+  (seasonal resource trades — fishing
+  and logging), lodging above with
+  commercial space at ground level;
+  valued as an example of the
+  classically inspired architecture of
+  the Edwardian era — tripartite
+  articulation: granite plinth, brick
+  pilasters at ground level, stone
+  stringcourses, regular fenestration
+  and projecting metal cornice. In the
+  1930s the original storefronts were
+  altered with the insertion of a
+  series of Gothic-inspired entry
+  doors and sidelights, when liquor
+  policy turned drinking
+  establishments inwards.
+  Character-defining elements carried
+  from the register: the five-storey
+  block form with no setbacks, a full
+  basement and flat roof; the
+  prominent corner location with two
+  formal facades; the historic mixed
+  use of street level commercial space
+  with lodging on the upper floors; the
+  large projecting sheet metal cornice
+  on two facades; masonry construction
+  such as granite foundation, brick
+  facade and stone string-courses at
+  each storey; regular fenestration,
+  with wooden sash windows resembling
+  the original double-hung sash;
+  elements relating to the 1930s
+  alterations, including Gothic
+  pointed-arches and stained glass
+  windows; surviving interior details,
+  such as the mosaic floor in the
+  interior ground floor (interior —
+  recorded only); the basement-level
+  areaway with glass prisms in the
+  Abbott Street sidewalk. ARCHITECT:
+  W.T. Whiteway (1856–1940) — named in
+  the CRHP 2801 entry itself
+  (Architect/Designer field; a
+  register-named attribution, the
+  strongest class). CONTRACTOR: J.M.
+  McLuckie (the entry's Builder field
+  — carried as contractor, never
+  promoted). OWNER: Dr. Robert Clarke
+  Boyle, a prominent physician and
+  surgeon (the hotel was an investment
+  property). CORROBORATION verified
+  first-hand by the completion lane:
+  the City's Vancouver Heritage
+  Register policy document (Feb 2026)
+  lists '320 ABBOTT ST — Hotel
+  Metropole — M, HA'; a Council
+  facade-grant report (RTS 10058, DE
+  416539, report date March 18, 2013,
+  meeting June 12, 2013 — text read
+  via the Council report) calls it
+  'Vancouver Heritage Register 'C'
+  listed and municipally designated' —
+  the original lane's direct PDF fetch
+  returned a Cloudflare HTML page, and
+  the file in its scratch IS that HTML
+  page, verified by the completion
+  lane: it grounds nothing as a fetch,
+  disclosed; the Gastown Historic Area
+  Planning Committee agenda (Mar 20,
+  2013 — read in full by the
+  completion lane) records the
+  conservation plan by Donald Luxton
+  Associates Inc. and a
+  'period-restoration of the north and
+  south doors to match centre entry
+  door' — the Abbott ground floor has
+  THREE entries (north, centre,
+  south) — with applicant Ted Murray
+  Architect Inc., a 2013
+  conservation-era attribution, NOT
+  the original architect, carried as
+  such.
+  PHOTOGRAPHS — judged SEQUENTIALLY,
+  with PIL crops (the standing rule),
+  by the completion lane: (1) Wikimedia
+  Commons 'File:320 Abbott Street.jpg'
+  (6000×4000), SHA-1 VERIFIED against
+  the Commons API by the completion
+  lane (the file's SHA-1 == the API's
+  5a94c596…), Wiki Loves Monuments
+  2017, photographed 2017-09-12 — an
+  oblique from Abbott looking
+  southeast: the Abbott facade (left)
+  and the SOUTH facade (right) meeting
+  at a square southwest corner pier;
+  buff / tan-brown brick; stone
+  stringcourses; tall double-hung
+  windows, several upper sashes tilted
+  open; the projecting cornice with
+  brackets wrapping the corner; ground
+  floor Abbott with the METROPOLE sign
+  (below), Gothic pointed-arch
+  entries, a round pub sign,
+  storefronts; the south facade's
+  ground floor boarded windows carry
+  orange posters (dressing). A FADED
+  GHOST SIGN stands on the corner
+  pier's south face at second-floor
+  level — stacked painted letter
+  fragments, NOT glyph-legible
+  letter-by-letter, and on the UNDRAWN
+  south elevation in any case:
+  recorded, not transcribed. The grey
+  stone building at the frame's far
+  left is the northern neighbour
+  (fenced). The 2017 frame's Abbott
+  upper floors are partly
+  tree-occluded, disclosed; the south
+  facade reads the same regular rhythm
+  (corroboration only — the count is
+  fixed on the Abbott face). (2) The
+  CRHP page's OWN photograph (hpimages
+  19358_Medium, 216×176; sha256
+  64384d53… — verified by the
+  completion lane), captioned 'Front
+  facade': the Abbott facade from
+  across Abbott (the grey northern
+  neighbour at the left edge, fenced):
+  buff brick, SEVEN window bays,
+  stringcourses, a dark projecting
+  cornice, and a ground floor with a
+  red-painted storefront band, arched
+  openings and a long tenant banner
+  (dressing). BAY COUNT: SEVEN —
+  measured by the original lane's
+  column-darkness projection of the
+  CRHP frame over the window rows
+  (9-px kernel: 7 peaks on floor 3 at
+  even ~20–22 px spacing; raw
+  projections show the double-hung
+  sash pairing, ~14 peaks = 7 windows
+  × 2 sashes), corroborated by the
+  completion lane's visual count of
+  seven window columns in the frame
+  and its enlarged crop, and by the
+  sanity check (the Abbott frontage
+  measures ≈21.2 m from the polygon's
+  west edge, measured by the
+  completion lane; / 7 ≈ 3.0 m per
+  bay). The completion lane's own
+  quick re-projection at ad-hoc
+  thresholds on the 216-px frame was
+  inconclusive and is disclosed as
+  such; the count rests on the
+  recorded projection + the visual
+  count. (3) Commons geosearch (the
+  original lane's API record, read by
+  the completion lane): '320 Abbott
+  Street.jpg' (22.9 m) is this
+  building's frame; '306 Abbott
+  Street.jpg' is the Dougall House
+  (fenced); the remaining hits are
+  neighbours and streetscapes
+  (fenced). Hunt limits (the original
+  lane's record, carried as its
+  record): CVA items exist but were
+  NOT inspected (CVA 1095-08395 '[320
+  Abbott Street - Hotel Metropole]'
+  1968, a doorway detail item and a
+  sidewalk view item, read as browse
+  listings only) — noted-not-inspected,
+  disclosed; a 1968 frame would be a
+  historic state (massing only) in any
+  case. A Facebook post's description
+  of a 1950s colour photo (a dark blue
+  arched marquee 'HOTEL METROPOLE' /
+  'LICENSED PREMISES', '320' above the
+  entrance, the marquee since removed)
+  is a HISTORIC sign state — recorded,
+  not portrayed; the post's image
+  itself was not inspected. An
+  Instagram 'METROPOLE HOTEL 1968'
+  comparison depicts a DIFFERENT
+  building (fenced); Blackpool
+  'Metropole' results are another
+  hotel in another country (fenced).
+  SIGNS: the white projecting
+  METROPOLE sign IS PORTRAYED — the
+  building's own permanent name sign
+  on the DRAWN (Abbott) elevation,
+  above the ground floor toward the
+  south (corner) end at the
+  second-floor stringcourse level: a
+  white panel with a shaped /
+  scalloped TOP edge and thin dark-red
+  edge trim, reading METROPOLE in dark
+  serif capitals (the letters carry a
+  bulb-studded texture). VERIFIED
+  letter-by-letter by the completion
+  lane from a native-resolution PIL
+  crop of the Commons frame:
+  M-E-T-R-O-P-O-L-E, all nine letters
+  legible (the ART-144/145
+  own-permanent-sign class); master-b
+  deals it glyph-clean, verified again
+  in the master's own crop by the
+  completion lane. Changeable
+  dressing, recorded, never
+  transcribed: the blue neon
+  'METROPOLE' inside the corner entry
+  arch, the 'METROPOLE COMMUNITY PUB'
+  window lettering and the round
+  projecting pub sign (the current pub
+  tenancy's signs); the CRHP frame's
+  long storefront banner; the south
+  facade's orange posters; the
+  sandwich board. The corner-pier
+  ghost sign is recorded, not
+  transcribed (above). The historic
+  1950s arched marquee is a removed
+  historic state, recorded only. NO
+  address numerals are glyph-verified
+  on the drawn elevation in the
+  current photographs — none dealt
+  (the historic marquee's '320' is a
+  historic state). MASTERS, judged
+  sequentially by the completion lane
+  from the masters on disk: a NOT
+  chosen (TWELVE window bays against
+  the documented seven; TWO lit
+  windows; the brick a pale plain wash
+  over a near-black ground-floor
+  band); b CHOSEN WITH TWO DISCLOSED
+  CORRECTIONS (below): the most
+  photographic grid of the four —
+  buff-brown brick texture, dentil-row
+  cornice, stringcourses, granite
+  plinth, the sign glyph-clean,
+  exactly ONE lit window, three Gothic
+  arch doorways with stained-glass
+  sidelights, proper double-hung sash
+  windows; c NOT chosen (windows dealt
+  PAIRED in four pilaster bays against
+  the documented seven single bays — a
+  rhythm mismatch of the same class as
+  a wrong bay count; full-height
+  pilaster strips the photographs do
+  not show; the ground floor buff and
+  bare where the photographs read it
+  darker); d NOT chosen (SIX bays;
+  windows dealt four-pane
+  cross-mullioned against the
+  documented double-hung sash; brick a
+  pale rose-buff wash; the cornice
+  soffit over-deep; its mottled wash
+  background resists clean isolation —
+  measured). CORRECTIONS to master-b,
+  both of the family's disclosed unit
+  classes, both re-measured by the
+  completion lane against the master
+  pixels and build.py's assertions:
+  (1) FLOOR-UNIT DELETION — master-b
+  deals SIX storeys (five upper rows)
+  against the documented FIVE; rows
+  [415, 630) of the master (a
+  stringcourse pair + one surplus DARK
+  window row) were deleted; the cut
+  region held ZERO dealt-amber pixels
+  (asserted in the build; re-measured:
+  0). (2) BAY-UNIT DELETION — master-b
+  deals EIGHT bays against the
+  documented SEVEN; columns [387, 532)
+  (one surplus DARK bay) were deleted;
+  the strip's ground-floor span
+  measured ZERO feature pixels (a
+  plain dark brick pier — the plainest
+  of the candidate strips, per the
+  original lane's per-strip
+  measurement recorded in build.py)
+  and ZERO dealt-amber (asserted;
+  re-measured: 0). After both
+  corrections the dealt-amber count
+  (2,648 px) and tight-amber count
+  (282 px) are IDENTICAL to the
+  uncorrected master (re-measured by
+  the completion lane) and the lit
+  window's bbox shifted rigidly from
+  (1085,708)–(1154,834) to
+  (940,493)–(1009,619) — the lit unit
+  untouched (the ART-169 assertion
+  shape). FIVE dealt variations
+  disclosed on the receipt: (1) the
+  sign's scalloped edge is dealt along
+  its BOTTOM (a banner valance) where
+  the photograph's sign carries its
+  shaped edge along the TOP, and the
+  sign is dealt as a flat fascia panel
+  where the photograph's stands proud
+  on brackets; (2) the stained-glass
+  sidelights are dealt bright and
+  saturated where the photographs read
+  the 1930s stained glass darker,
+  especially at the corner entry; (3)
+  the cornice is dealt with a dentil
+  row where the register documents a
+  projecting sheet-metal cornice and
+  the photographs show brackets; (4)
+  faint vertical generation seams at
+  the facade's panel thirds remain
+  visible in the dealt brick; (5) the
+  ground-floor entries are dealt
+  evenly spaced (the agenda record
+  places entries at north, centre and
+  south — the dealt spacing follows
+  the master's regular rhythm). BUILD:
+  master-b 1344×1792; master plum
+  (75,48,73) measured from its own
+  corner (re-measured by the
+  completion lane); content 1103×1444;
+  flattened 332,297 px at threshold 30
+  to family plum (89,25,91) + a
+  GEOMETRIC WASH-REMNANT PASS
+  (302,404 px): master-b's wash
+  carries dark blotches (euclidean
+  dist to master plum up to ~65)
+  hugging the silhouette; the pass
+  flattens border-connected wash
+  within dist 90 OUTSIDE a measured
+  silhouette fence (facade + sign
+  rectangles and the cornice's own
+  dilated fabric component), with
+  measured wash-only zones (above the
+  cornice top; right of its end; below
+  the plinth base) unprotected at cap
+  160, and a PLUM-HUE class (r−g≥15,
+  b−g≥12, r≤130) in the cornice band
+  for the last blotch — a dc>30 wash
+  cloud physically merged with the
+  cornice's NEUTRAL ink, separable by
+  hue only (the band's other fabrics
+  fail the hue test themselves: brick
+  r−g ~9, pale stone ~5). A plain
+  flood-fill was measured and REJECTED
+  (the brick's plum-close speckle
+  network is border-connected through
+  the wash: 177k px intrusion at
+  threshold 40); a full-silhouette
+  dilation was measured and REJECTED
+  (the wash's own speckle dilates into
+  a barrier and the pass becomes a
+  no-op — output byte-identical to no
+  pass). Interior pockets 7,628
+  components / 43,933 px —
+  texture-scale enclosed plum speckle
+  in the brick/wash — restored by ring
+  median (the ART-163 interior-slot
+  correction class); post-place pass
+  on the suite's own plum definition
+  (Chebyshev ≤12 of family plum)
+  filled 44 enclosed plum-ish px by
+  ring median — an exact-match-only
+  pass leaves 41 enclosed near-plum px
+  (pocket medians landing inside the
+  suite's plum box), measured when the
+  suite's first run failed 21/22 on
+  exactly that check; the build's
+  verify+repair loop was widened to
+  the suite's definition and the asset
+  rebuilt (the ART-168 verify+repair
+  shape, definition corrected); the
+  saved-file verify measures
+  enclosed-plum leak ZERO — re-measured
+  by the completion lane under BOTH
+  the suite's fixed-plum definition
+  and the border-mode definition (the
+  border-mode plum of the saved file
+  is exactly (89,25,91)): ZERO both
+  ways. Determinism proven by the
+  completion lane: build.py re-run
+  from the scratch reproduces the
+  shipped asset byte-for-byte (sha256
+  identical; the build's own two-run
+  determinism check also true). Built
+  asset visually audited clean by the
+  completion lane: five storeys, seven
+  bays, one lit window, sign legible,
+  no stray text, flat plum field.
+  Growth x 1.469 / y 1.195; heightPx
+  42 by the family's ID-based formula.
+  Asset hotel-metropole.png 1620×1725,
+  2,276,450 bytes, sha256 24f30fae…,
+  installed by the chunked-append
+  writer (64 KB appends) with readback
+  sha256 MATCH (the installed copy's
+  sha256 == the scratch copy's,
+  verified by the completion lane);
+  registry entry added:
+  client/js/building-art.js maps
+  512160936 → 'hotel-metropole'
+  (registry 159 footprints); painted
+  80.3%; buff brick 552,512 px; pale
+  stone (stringcourses, plinth, arch
+  surrounds, sign) 222,688 px; dark
+  glass 1,107,793 px (the completion
+  lane's count — see discrepancy (1)
+  below); night mass 62.6%. LIT:
+  exactly ONE lit window (south bay,
+  second window row from the top). The
+  invariant is scoped to the
+  DEALT-AMBER band (r≥200, 120≤g≤190,
+  b≤120, r−b≥110): exactly 4,673 px on
+  the asset, ALL inside the lit field
+  x 1240..1460, y 430..700, ZERO
+  outside; the family's tight-amber
+  core (r≥225, 165≤g≤225, b≤110,
+  r−b≥130) counts exactly 499 px,
+  likewise all in-field, ZERO outside
+  — the master's fill is a flat
+  saturated amber, so the tight core
+  is small against the dealt band,
+  disclosed — re-confirmed in this
+  pass's suite re-run ('dealt-amber
+  band count outside the lit field is
+  ZERO'; 'tight-amber core in-field is
+  exactly 499 px'; 'tight-amber core
+  outside the lit field is ZERO';
+  'enclosed-plum leak is ZERO'). TWO
+  DISCREPANCIES disclosed on the
+  receipt, not smoothed over: (1) the
+  suite header's dark-glass figure
+  (1,107,758 px) is a stale
+  pre-rebuild census number — the
+  shipped asset measures 1,107,793 px
+  under the suite's own definition,
+  counted identically by two
+  independent decoders (PIL + the
+  suite's png_codec); the suite's
+  ≥900,000 check is unaffected and
+  passes on the shipped asset; every
+  other header figure re-measured
+  exact. (2) The NEXT anomaly: the
+  chain's next is Union Bank Building
+  (way 136258921), 420.2 m (the
+  original lane's supersede already
+  moved every suite's null example to
+  it), but measured over the full
+  shipped geometry, four named
+  polygons are unbuilt at SMALLER
+  anchor distances — 312 Main (way
+  295876023, 134.4 m), The Taylor (way
+  153486642, 416.6 m), Dougall House
+  (way 299755495, 417.0 m), London
+  Hotel (way 136962412, 417.9 m). The
+  outward march has passed them; no
+  reason for their exclusion is
+  recorded in any receipt the
+  completion lane read. Flagged for
+  the coordinator: the chain picks
+  them up explicitly (ART-173 = 312
+  Main) rather than continuing past
+  them.
+  WO34 SIGNATURE LEG verified by this
+  pass FROM THE COMMIT ITSELF (pass
+  77's method): the suite content
+  extracted from 10ac68f hashes to
+  eb004466… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  10ac68f (152 bytes); manifest entry
+  for eb004466…: exactly 1. The WO34
+  entry ([512160936, 'Hotel Metropole'],
+  confirmed at line 226 of the
+  committed content) and the
+  registry-size assertion 158→159
+  (line 246, fossil label intact) were
+  added by the original lane, which
+  re-signed WO34 at final content per
+  the standing entry rule — the
+  ART-129 failure mode did not recur.
+  Known fossils disclosed on the
+  receipt, not cleaned: WO34's
+  registry-size check still carries
+  its historical label 'registry
+  dresses exactly 100 footprints'
+  (operative value now 159, at line
+  246 of the committed content);
+  History blocks in suites 021–030 end
+  at ART-091. PROOF: suite
+  tools/rfc004_art172_test.mjs 22/22
+  (re-run green by this pass; its
+  check set follows this building's
+  actual fabric); WO34 644/644 (re-run
+  green by this pass); boot test OK
+  (re-run by this pass, 180 frames);
+  full sweep ART-021..172 green per
+  the completion lane (152 suites,
+  re-run again green at the committed
+  state); supersede of suites 021–171
+  run ONCE by the original lane behind
+  the two-phase count-guard
+  (supersede.py read in full by the
+  completion lane: BEFORE asserted
+  exactly over suites 021–171,
+  including suite 152's protected
+  count-recording line and suite 165's
+  variant operative phrasings; the
+  null example moved Hotel Metropole
+  (512160936) → Union Bank Building
+  (136258921) in both code forms ('{
+  id: … }' ×144, 'byId.get(…)' ×6) and
+  the six textual check-names (suites
+  166–171); 'Union Bank Building' had
+  2 protected BEFORE occurrences —
+  fencing prose in suites 168/171
+  headers — → AFTER expectation 8) and
+  NOT re-run by the completion lane:
+  the AFTER state was verified exact
+  by independent grep over suites
+  021–171 — re-verified by this pass
+  across those 151 files: 150 ×
+  'dressedNamed.length === 156' / the
+  single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line
+  ('dressedNamed.length === 155', 131
+  labels, 11 — present exactly once,
+  in that file only, byte-untouched) /
+  0 × 'exactly 155 named polygons
+  dressed' / 144 × 'exactly 156 named
+  polygons dressed' / 1 × 'audit: 156
+  named polygons dressed' (suite 165's
+  variant) / 6 × '156 of 353 named
+  polygons dressed' variants / 1 ×
+  'dressed === 156' variant / 0 ×
+  'BUILDING_ART.size === 158' / 7 ×
+  'BUILDING_ART.size === 159' / 0 ×
+  512160936 / 0 × 'Hotel Metropole' /
+  156 × 136258921 / 8 × 'Union Bank
+  Building' / 9 × 1496426574 unchanged;
+  protected lines measured, never
+  assumed. Ledger entry
+  716f1fb2de7b2a62, verified present
+  by grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22560,
+  exactly 1 hit). The completion
+  lane's 161 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (0 of the
+  161 paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..172). Next in chain
+  per the receipt: Union Bank Building
+  (way 136258921, 420.2 m) stands as
+  the chain's next per the established
+  march and the supersede already in
+  the tree — WITH the anomaly
+  disclosed above: four nearer unbuilt
+  named polygons (312 Main 134.4 m,
+  The Taylor 416.6 m, Dougall House
+  417.0 m, London Hotel 417.9 m) are
+  picked up explicitly, ART-173 = 312
+  Main (in flight, not booked).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 120): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

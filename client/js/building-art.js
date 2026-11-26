@@ -7154,6 +7154,192 @@ export const BUILDING_ART = new Map([
   // 379.2 m from the anchor.
   // Receipt: receipts/RFC004-ART-154.md.
   [136571590, 'kane-block'],
+  // ART-155: Sakura So (way 297829610), 374
+  // Powell Street. The geometry's name IS the
+  // building's own operating name (OSM name
+  // tag; the operator Lookout Housing and
+  // Health Society's own history; City Council
+  // reports "Sakura So Residence"). Styling
+  // variants disclosed, never normalized:
+  // "Sakura-So" / "Sakura-so" (the Places That
+  // Matter guide, the City's Japantown
+  // Historical and Cultural Review, the 2015
+  // SRA survey, the JCCA Bulletin) -- the
+  // geometry's unhyphenated "Sakura So"
+  // governs. ONE whole building (9 nodes, 8
+  // distinct + closing; bounds x 173936.26..
+  // 174477.75, y 133409.08..134628.80 px,
+  // ~16.9 m Powell Street frontage x ~38.1 m
+  // deep, extending south toward Alexander).
+  // BUILT 1912, architect William F. Gardiner,
+  // for owner David Sanguineti (the Places
+  // That Matter guide's Stop 6, read in full
+  // this lane). First uses: the Sun Theatre
+  // (1912-1918) and the Sun Rooms rental rooms
+  // (1913-1941); S. Shibuya & Co. clothing
+  // from 1919 (owner Sono Nakazawa); Aki
+  // Restaurant opened here in 1963. Later the
+  // Richmond Hotel (the City review: "The
+  // rundown Richmond Hotel was renovated and
+  // opened as Sakura-so"; the SRA survey
+  // cross-references RICHMOND HOTEL to
+  // SAKURA-SO 374 POWELL). The Japanese
+  // Canadian Citizens' Association purchased
+  // 374-378 Powell in July 1976 (the JCCA
+  // Bulletin: from the Wong Family), renovated
+  // the hotel and opened the Sakura-So Seniors
+  // Residence in 1978; the seniors later moved
+  // to the new Sakura-so at the Nikkei Centre
+  // in Burnaby (the City review). Lookout
+  // purchased the building in 2001 (its own
+  // history) -- a purchase date, NOT a
+  // construction date (the ART-142/152
+  // program-date ruling). Today an SRA-
+  // designated SRO residence with two
+  // commercial spaces at grade, one holding
+  // the H.A.V.E. Culinary Training Society
+  // cafe (Lookout's history; the guide's
+  // Stop 6 closes "Today, the H.A.V.E. Cafe
+  // offers a sustainable culinary program" --
+  // the chain that ties the 1912 Gardiner
+  // building to this way: the guide's Stop 6
+  // building houses H.A.V.E., and H.A.V.E.
+  // sits in Sakura So's commercial space).
+  // ADDRESS VARIANTS disclosed, never settled:
+  // 374 Powell (OSM addr tag; the 2015 SRA
+  // survey; H.A.V.E. Cafe's own address) vs
+  // 376 Powell (Council reports RTS 10611
+  // (2014) and RTS 11044 (2015); the Greater
+  // Vancouver Food Bank partner list) vs the
+  // historic range 374-378 Powell (the guide;
+  // the JCCA purchase). UNIT COUNT CONFLICT
+  // disclosed, never settled: 37 (OSM
+  // building:flats=37; Lookout's history "a
+  // 37-housekeeping unit residence") vs 38
+  // (the 2014 Council report "38 rooms"; the
+  // 2015 report "38 single room occupancy
+  // (SRO) units"; the SRA survey's row
+  // "Sakura-So 376 Powell 38"; the 2000
+  // Homelessness Plan's "38 transitional
+  // housing beds"). The 2014 Housing Agreement
+  // + $190,000 grant (RTS 10611) secured the
+  // units as social housing for 60 years / the
+  // life of the building; the 2015 amendment
+  // (RTS 11044) set at least one-third of
+  // rooms at the shelter rate; average rent
+  // $390 (2015 report). STOREYS AGREE at three
+  // (OSM building:levels=3 and the grounding
+  // photograph: ground + two upper floors).
+  // HERITAGE NEGATIVE, proven two ways: (1)
+  // the City heritage-sites dataset, 300 m
+  // query at the way's centroid -- 42 records,
+  // NONE at 374/376 Powell and none named
+  // Sakura; the single 60 m record is the New
+  // World Hotel, 390-396 Powell (dataset id
+  // 1356, eval A), whose point falls EAST of
+  // (outside) this way -- a NEIGHBOUR, fenced,
+  // its facts not inherited; (2) the full CRHP
+  // list for Vancouver -- 0 hits for "374
+  // Powell" and 0 for "Sakura"; Powell Street
+  // entries stand only at Gastown addresses
+  // (6-124 Powell). NOT on the Vancouver
+  // Heritage Register, NOT on the CRHP --
+  // stated at exactly that level: a documented
+  // historic building in the Japantown
+  // historic area. The City review narrates
+  // Sakura-so without any register entry for
+  // it; a housing-partner page's colloquial
+  // "heritage building" is not a listing;
+  // Heritage Vancouver's watch list names the
+  // Sakura-So Seniors Home as a community
+  // anchor, not a register entry.
+  // SIGN AUDIT: no building name sign on the
+  // facade in the grounding photograph -- none
+  // portrayed, none invented. The white fascia
+  // band over the right-hand storefront
+  // carries the tenant H.A.V.E. Culinary
+  // Training Society lettering -- NOT glyph-
+  // legible in the only inspectable photograph
+  // (recorded, not transcribed; the band is
+  // dealt PLAIN, the ART-142 rule). Tenant
+  // signage is dressing (the ART-122/148
+  // rule); the gooseneck lamps above the
+  // storefronts are dealt as fixtures.
+  // PORTRAIT: the Powell Street (north)
+  // elevation as photographed c.2017 in the
+  // Places That Matter guide (Powell Street
+  // Festival Society) -- the ONE inspectable
+  // photograph after an exhausted hunt
+  // (Wikimedia Commons name searches +
+  // 250 m geosearch: no photograph of this
+  // building; the operator's site carries no
+  // residence photograph; no VHF plaque page
+  // found; the City review PDF's direct
+  // download 403'd this lane -- its streetscape
+  // photographs ground NOTHING, disclosed; the
+  // guide's Stop 7 photograph depicts the
+  // Maikawa Department Store, 365 Powell --
+  // the neighbour across the street, fenced).
+  // The facade as photographed: buff tan
+  // brick, flat parapet, five bays; two upper
+  // floors of five white-framed windows each,
+  // every window with a transom light; subtle
+  // pilaster strips; ground floor of dark
+  // storefront glazing between brick piers.
+  // Master-c accepted with NO correction.
+  // Master-a REJECTED (SEVEN windows a row
+  // against the documented five, the bays
+  // paired unevenly). Master-b REJECTED (FOUR
+  // window rows -- four storeys dealt against
+  // the documented three; seven windows a
+  // row). Master-d REJECTED (windows dealt
+  // WITHOUT the documented transom lights;
+  // dense brick coursing across the whole
+  // facade against the photograph's smooth
+  // buff field; brick dealt paler and more
+  // yellow than photographed). Dealt
+  // variations disclosed: the ground floor is
+  // dealt as five equal dark storefront panels
+  // between piers against the photograph's two
+  // commercial fronts + entries (a
+  // simplification); the middle floor's
+  // recessed window panels are dealt more
+  // pronounced than the photograph's shallow
+  // pilasters; the top floor is dealt without
+  // pilaster strips (the photograph shows
+  // subtle strips on both upper floors); pier
+  // bases are dealt at grade; the portrait is
+  // vertically stretched by the stride plan
+  // (growth x 0.639 / y 2.000, the ART-127
+  // class). Build: master plum (83,24,71)
+  // measured from the master's own corners;
+  // content 1696x1129 flattened to the family
+  // plum (89,25,91) -- 47,138 px, lit asserted
+  // unchanged; NO interior plum pockets found
+  // (no interior-slot correction was needed),
+  // facade leak ZERO; placement per the family
+  // formula (per-axis stride: 1696x1129 ->
+  // 1083x2258, growth x 0.639 / y 2.000, within
+  // the 2x bound) centred on the 1083x2555
+  // canvas (exactly 2x the draw rect); plum
+  // margins of 148 px above and 149 px below
+  // the dealt band; deterministic across two
+  // runs (identical sha256). Exactly ONE lit
+  // element ships: the top-floor centre
+  // window. The buff brick shares the lit
+  // window's colour family, so the lit
+  // invariant is FIELD-SCOPED (the ART-142/148
+  // shape): exactly 16,622 tight-amber px
+  // inside the lit window's field x 488..593,
+  // y 368..898; the remaining 53,380 tight-
+  // amber px of the asset's 70,002 are buff-
+  // brick fabric, disclosed, not strays.
+  // Asset 1083x2555, sha256 4c2dc2b164a749b6
+  // ef17cca55da5fd0db9a8eeaab6e61d74d928deb
+  // 20f40c801.
+  // 379.3 m from the anchor.
+  // Receipt: receipts/RFC004-ART-155.md.
+  [297829610, 'sakura-so'],
 ]);
 
 export function buildingArtKey(building) {

@@ -27177,3 +27177,231 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 100 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 99 — ART-152 (Phoenix Building),
+  landed in a single commit db8e12d (141
+  paths). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-153
+  (Simon K.Y. Lee Seniors Care Home,
+  way 153486312) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  The gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–99, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-152 — PHOENIX BUILDING
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-152.md, commit
+  db8e12d): the hundred-and-thirty-second
+  advance of the RFC-004 art slice,
+  dressed 136 of 353 named polygons.
+  BOOKING: verified on all four legs
+  by this pass — receipt on disk
+  (12,158 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  db8e12d, and the committed receipt
+  blob sha256 d7e0168f… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables:
+  each committed blob hashes to its
+  signed hash, each .sig extracted from
+  db8e12d is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt d7e0168f…,
+  asset phoenix-building.png
+  7af37fa4…, building-art.js
+  3cd4f88d…, suite
+  tools/rfc004_art152_test.mjs
+  4fb432a7…, WO34 20257a9a…. (The lane
+  had signed and re-verified all five
+  at final content before committing
+  and again from the commit itself;
+  this pass verified independently
+  anyway, per pass 91's lesson.)
+  IDENTITY: way 299753783 — the
+  geometry's name IS the building's
+  own name: the City Council Hastings
+  Street Renaissance Program report
+  (2009-11-17) names "45 West Hastings
+  Street: The Phoenix Building"
+  (capoeira store/studio + rehearsal
+  space; non-profit partner East
+  Vancouver Arts Cooperative; operator
+  The Narrow Group). ONE whole
+  building, through-block polygon
+  ≈18.4 m Hastings frontage × ≈40.3 m
+  deep, sharing a party-wall node with
+  the Paris Block way (53 W Hastings)
+  immediately west. HERITAGE NEGATIVE
+  proven two ways: City dataset 300 m
+  query (156 records, paged) — no
+  record at 45 W Hastings, no "Phoenix"
+  name; full CRHP list — only the
+  fenced namesake. The Cambie–Gore
+  stretch of Hastings carries Historic
+  AREA recognition (2009 Council
+  report) — area-level, stated at
+  exactly that level, never promoted
+  to a listing or designation.
+  NAME-COLLISION FENCED: the Phoenix
+  Hotel, 237 E Hastings (CRHP 8501,
+  built 1908, architect Henry B.
+  Watson) is a DIFFERENT building —
+  none of its facts imported. VARIANT
+  disclosed, never normalized:
+  licence-database holder "Pheonix
+  Building Co-op" (misspelling; the
+  geometry's "Phoenix" governs).
+  NEGATIVES stated plainly: NO
+  construction date, NO architect and
+  NO unit count found in any source
+  read (the operator's "Opened in
+  2008" is the studio-space opening,
+  NOT a build date — the program-date
+  ruling). STOREY CONFLICT disclosed,
+  never settled: OSM levels=2 vs the
+  grounding photograph's ground floor
+  + two full upper levels +
+  small-window attic band — the
+  portrait follows the photograph.
+  SIGNS: no name sign documented on
+  the facade — none portrayed, none
+  invented; tenant lettering (The
+  Phoenix Gallery, Grupo Axé Capoeira,
+  Kultura Tattoo) and the FOR SALE
+  board are DRESSING, recorded not
+  transcribed; the neighbour Paris
+  Block's wall lettering stands on the
+  neighbour's fabric — recorded, not
+  transcribed. PHOTOGRAPHS: grounded
+  in exactly ONE inspectable
+  photograph after an exhausted hunt
+  (Commons "Skid Row, Vancouver, BC -
+  panoramio (1).jpg", SHA-1 d41f2fd8…,
+  hash-verified) — the identity chain
+  is stated on the receipt: the Paris
+  Block proven by its own Commons
+  photograph + the City dataset record
+  at 51–53 W Hastings, the Phoenix
+  immediately east of it in the shipped
+  geometry, sharing the party-wall
+  node. PORTRAIT/BUILD: master-a
+  accepted with NO correction (white
+  painted brick, dark brown trim,
+  continuous two-storey bay with
+  panelled spandrel at the west end,
+  dark storefronts under a dentilled
+  cornice, exactly one lit window);
+  masters b/c/d rejected with reasons
+  on the receipt. Flatten 104,424 px
+  to family plum (the master's own
+  plum measured), lit asserted
+  unchanged through flattening; no
+  interior pockets found, facade leak
+  ZERO; stride placement growth
+  x 0.966 / y 2.000, centred on the
+  1179×2629 canvas (exactly 2× the
+  draw rect; plum margins of 148 px
+  top and bottom; the ART-127
+  canvas-distortion class, disclosed);
+  asset 1179×2629, sha256 7af37fa4…,
+  deterministic across two runs,
+  visually audited. Dealt variations
+  disclosed: the attic row dealt at
+  eight small windows — the
+  full-frontage count is JUDGEMENT
+  within the photographed pattern;
+  photographed window states dealt as
+  uniform dark glass. LIT invariant
+  FLAT: exactly 20,878 tight-amber px,
+  ALL inside the lit window's field
+  x 724..807, y 676..1075, strays ZERO
+  — re-confirmed in this pass's suite
+  re-run output. WO34 SIGNATURE LEG
+  verified by this pass FROM THE COMMIT
+  ITSELF (pass 77's method): the suite
+  content extracted from db8e12d hashes
+  to 20257a9a… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  db8e12d (152 bytes); manifest entry
+  for 20257a9a…: exactly 1. The WO34
+  entry ([299753783, 'Phoenix
+  Building'], confirmed at line 206 of
+  the committed content) and the
+  registry-size assertion 138→139 (line
+  226, fossil label intact) were added
+  by the lane, which re-signed WO34 at
+  final content per the standing entry
+  rule — the ART-129 failure mode did
+  not recur. Known fossils disclosed
+  on the receipt, not cleaned: the
+  '(The Packing House)' null-check
+  label in the older suites now fronts
+  way 153486312 (Simon K.Y. Lee Seniors
+  Care Home); WO34's registry-size
+  check still carries its historical
+  label 'registry dresses exactly 100
+  footprints' (operative value now
+  139, at line 226 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art152_test.mjs 29/29
+  (re-run green by this pass); WO34
+  564/564 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep
+  ART-021..152 = 132 suites green per
+  the lane; supersede of suites
+  021..151 run ONCE by the lane behind
+  the two-phase count-guard (guard
+  asserted pre-write: 195 id
+  occurrences / 131 count assertions;
+  grep-verified post-write; the guard
+  caught the lane's own wrong '=== 136'
+  expectation — 10 pre-existing way ids
+  begin 136 — disclosed on the
+  receipt). Ledger entry
+  53ff62dd22e8b7df, verified present by
+  grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22479). The
+  lane's 141 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (none of
+  the 141 paths appears in git status;
+  the pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..152). Next in chain
+  per the receipt: Simon K.Y. Lee
+  Seniors Care Home (way 153486312,
+  376.4 m); 312 Main excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 100): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

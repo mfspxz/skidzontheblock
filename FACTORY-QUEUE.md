@@ -30352,3 +30352,448 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 111 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 110 — ART-163 (The
+  FOMO), landed in a single commit
+  8c8a008 (152 paths) on parent bec7d99
+  (pass 110). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-164
+  (Lore Krill Housing Co-op, way
+  297468429 — the co-op's second
+  building at 230/239 East Georgia,
+  fenced on ART-162's and ART-163's
+  receipts) is IN FLIGHT at the time of
+  this pass and is NOT booked. The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–110, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-163 — THE FOMO BESPOKE
+  ART 2026-11-26
+  (receipts/RFC004-ART-163.md, commit
+  8c8a008): the
+  hundred-and-forty-third advance of
+  the RFC-004 art slice, dressed 147 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (12,988 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside 8c8a008, and the committed
+  receipt blob sha256 4dca05cf…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  SIGNATURES verified by this pass FROM
+  THE COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from 8c8a008 is 152 bytes
+  and verifies OK against the extracted
+  committed content, and manifest
+  entries are exactly 1 each — receipt
+  4dca05cf…, asset the-fomo.png
+  8613986c…, building-art.js
+  ffabe877…, suite 163 97fde37a…, WO34
+  ede8de5d…. IDENTITY — the ART-161
+  shape again: the geometry's name is
+  the TENANT's, not the building's. The
+  FOMO Gallery — a 2,000 sq ft events
+  venue (12794187 Canada Inc, phone
+  778.956.8328) — held Unit 100, the
+  ground floor of the building at 221
+  East Georgia Street, c. 2021–2023;
+  its own site (vancouvereventspace.ca,
+  © 2023) gives the address as 221 East
+  Georgia Street, Unit 100, Vancouver,
+  BC V6A 1Z6; a venue listing marks it
+  "Permanently Closed", and Vancouver's
+  Best Places (the Don't Flinch
+  article, read in full) states: "As of
+  2024, to our knowledge, The FOMO
+  Gallery no longer exists." The
+  BUILDING is the three-storey brick
+  block at 221 East Georgia Street:
+  built 1912 per the City of Vancouver
+  property-tax record for the parcel —
+  PID 015-662-128, Lot 12, Block 17,
+  Plan VAP184, District Lot 196, postal
+  code V6A 1Z6; year_built and
+  big_improvement_year both read 1912.
+  Single-source, stated as such. NO
+  architect was found in any source
+  read — a stated negative. ADDRESS
+  CONFLICT, disclosed, never settled
+  silently: the way's own OSM addr tags
+  read housenumber 221, street Main
+  Street. The polygon stands on the
+  north side of E Georgia roughly 150 m
+  east of Main, and the venue's own
+  site, the City business-licence
+  records and the tax record for the
+  parcel all place the building at 221
+  East Georgia, which governs on
+  multiple independent sources; the
+  Main Street tag is carried as a
+  disclosed mapper's error, not
+  followed. The parcel's zoning is
+  HA-1A Historical Area (tax record) —
+  zoning/district-level only, never
+  heritage (the ART-151 district rule).
+  No wikidata or heritage:website tag
+  rides on the way — nothing to
+  distrust and nothing to lean on.
+  OCCUPANT HISTORY of the ground floor:
+  the No Art collective became 221A
+  Artist Run Centre — founded by Emily
+  Carr students in 2005, it signed the
+  Chinatown lease in 2008, "rebranding
+  themselves 221A after the East
+  Georgia Street location's former
+  address" (ECU article) — and operated
+  100–221 E Georgia as its first
+  programming/administrative venue
+  until it exited on 2020-03-31 over
+  "untenable conditions resulting from
+  poor maintenance" and the
+  "questionable safety of the building"
+  (221A's own exit post). The space
+  housed the Pollyanna Library
+  2017–2020. A BC Collaborative Spaces
+  backgrounder (2015/16) describes
+  221A's project as the "conversion of
+  a 10,000 sq.-ft. industrial space" at
+  221 Georgia St E — a project
+  description, carried as such; the
+  figure is not reconciled with the
+  way's floor area (the plate computes
+  to ~1,780 sq ft per floor, ~5,400 sq
+  ft over three floors; the FOMO
+  venue's own 2,000 sq ft claim for
+  Unit 100 is likewise carried as its
+  claim) and the disagreement is
+  disclosed, not settled. COMPOSITION:
+  ONE whole narrow building, 7.2 m
+  (E–W) × 23.0 m (N–S) (5 nodes, 4
+  distinct; building:levels 3),
+  footprint proven against the Esri z20
+  satellite frame with the polygon
+  projected (overlay sha256
+  bda7cb09…): a flat grey roof covers
+  the northern ~60%; cluttered lower
+  roof forms sit at the southern
+  (Georgia) end. The flat roof plane
+  reads continuous with the roof west
+  of the strip — a satellite
+  observation, disclosed, NOT promoted
+  into an amalgamation claim. The
+  building fronts SOUTH onto Georgia.
+  Way 297468428, 394.8 m from the
+  anchor. NEIGHBOURS fenced: WEST, the
+  unnamed six-storey building (OSM way
+  136962430; game-geometry way
+  709813781). EAST, the Lore Krill
+  Housing Co-operative's SECOND
+  building (way 297468429), sharing
+  this way's east edge — a DIFFERENT
+  building (ART-162): its OSM addr tags
+  read 239 East Georgia while
+  ART-162's sources gave 230 East
+  Georgia for it; the sibling's own
+  address conflict is fenced, not
+  settled, and is not this building's
+  fact. ACROSS Georgia (south side):
+  the King Block, 222–226 E Georgia
+  (the Yee Fung Toy Society of Canada
+  building; CRHP id 7890; City dataset
+  id 661), and the London Hotel,
+  208–212 E Georgia (dataset id 660).
+  HERITAGE — NEGATIVE, proven two ways:
+  (1) the City heritage-sites dataset
+  300 m query, run live: 67 records,
+  NONE at 221 E Georgia or 221 Main,
+  and NONE inside the way's bounds; the
+  nearest records are the fenced
+  neighbours (London Hotel id 660 west,
+  King Block id 661 south, Keefer Rooms
+  id 1073 north). (2) The estate's
+  cached full CRHP Vancouver list (the
+  ART-093 cache, 333 rows parsed,
+  sha256 51e0b1e1…): 0 hits for FOMO,
+  221 E Georgia, or 221 Main; its
+  Georgia entries are 208, 224, 252 and
+  291 East Georgia — all neighbours.
+  PHOTOGRAPHS, every one judged
+  SEQUENTIALLY with PIL crops (the
+  ART-105 rule): the GROUND FLOOR is
+  grounded in three inspectable frames
+  — the 221A case study's (ArtsBuild
+  Ontario) captioned photograph "221A's
+  flagship space on E Georgia (2014)"
+  (PDF p. 2; extracted image sha256
+  62b18bf5…): a night opening crowd
+  before a black-tile-clad storefront
+  with full-height glazing and glass
+  double doors; 221A's lit white box
+  sign above the entrance; a red-brown
+  brick pier at the frame's east edge;
+  the west neighbour's warmly lit brick
+  facade and fire escape at the left
+  (neighbour fabric, fenced); the frame
+  cuts off at the top of the storefront
+  band — the upper floors are NOT in
+  it. Eventective ev-3430913 (839×629,
+  sha256 abe40958…): the FOMO-era
+  storefront at night — black metal
+  frames, glass double doors, the
+  venue's lit fascia letters, posters
+  in the glass (dressing). Eventective
+  ev-3430914 (1031×1080, sha256
+  08930489…): the storefront straight-on
+  at dusk, the interior glowing through
+  the glass; at the TOP of the frame, a
+  band of weathered dark grey-brown
+  brick above the black storefront
+  beam — the only photographic evidence
+  of the upper facade. Across both
+  tenancies the ground floor is one
+  consistent black storefront system:
+  full-height glazing in black frames
+  (large window west, glass double
+  doors centre, window pair east),
+  black tile surround, a black fascia
+  band, a dark bulkhead beam above.
+  Also judged, recorded, not drawn: the
+  Eventective interiors ev-3430912
+  (sha256 336f88ad…), ev-3430916
+  (sha256 c5144408…) and ev-3431960
+  (sha256 8478e640…) — the long narrow
+  room and its exposed brick party
+  wall, consistent with the 7.2 × 23 m
+  plate. The case study's other
+  captioned frames depict 825 Pacific
+  (img-005, 221A's current HQ) and the
+  King Block across the street
+  (img-006, the Yee Fung Toy Society
+  building) — fenced; they ground
+  nothing here. The venue's own site
+  images are stock-style interiors; the
+  Don't Flinch article's image is a
+  poster graphic. The UPPER FLOORS are
+  UNPHOTOGRAPHED after an exhausted
+  hunt: Wikimedia Commons geosearch at
+  250 m holds NO photograph of this
+  building (50 files; the nearest are
+  the King Block at 38.6 m and the
+  London Hotel at 64.8 m — neighbours,
+  fenced); the Flickr static CDN
+  answered 429 (CIDR rate-limit)
+  mid-hunt — requests to that scope
+  STOPPED, disclosed as a hunt limit; a
+  Wayback Machine image fetch for the
+  old 221A site returned HTML, not an
+  image — failed, disclosed. The upper
+  floors are therefore dealt JUDGEMENT
+  from the documented facts — three
+  storeys (the way's own
+  building:levels tag), weathered dark
+  brick (the dusk frame's sliver), flat
+  roof and parapet (satellite) — and
+  labelled as such, per the ART-131
+  partial-coverage rule: only the
+  unphotographed parts carry the label.
+  SIGNS: NO permanent name sign of the
+  BUILDING is documented in any era —
+  none portrayed, none invented. 221A's
+  lit box sign (2014 frame) and the
+  FOMO fascia channel letters and
+  door/window decals (Eventective
+  frames) are TENANT signs — changeable
+  dressing, recorded, NOT transcribed;
+  the fascia is dealt as a PLAIN black
+  band. Window posters and door-glass
+  lettering are dressing under the
+  ART-083 rule. No address numerals are
+  legible in the grounding photographs
+  — none dealt; the "221A" of the box
+  sign is the tenant's name, not
+  address numerals. PORTRAIT — master-a
+  accepted CLEAN, no correction: it
+  deals the documented three storeys,
+  the grounded storefront layout (large
+  window west, panelled glass double
+  doors centre, window pair east, black
+  tile surround and base, PLAIN black
+  fascia, dark bulkhead beam), two-sash
+  windows two per upper floor, and
+  exactly ONE lit window (second floor,
+  east unit, both sashes lit — one
+  window unit). Master-b NOT CHOSEN
+  (three brick floors over the
+  storefront — four storeys against the
+  documented three — plus invented pale
+  stone string courses and a dentil
+  cornice). Master-c NOT CHOSEN
+  (massing clean, but the storefront
+  dealt as solid black panels — the
+  photographed glazing lost). Master-d
+  NOT CHOSEN (an invented stone cornice
+  cap and a mid-height string-course
+  ledge; the storefront panelled
+  solid). FIVE dealt variations
+  disclosed on the receipt (the upper
+  windows dealt as tall two-sash units
+  and their two-per-floor rhythm is
+  JUDGEMENT (unphotographed floors);
+  the doors dealt panelled glass — the
+  photographs show flat glass doors
+  under tenant decals (dressing); the
+  brick dealt uniform dark grey — the
+  photographed sliver reads weathered
+  grey-brown; the slim pale parapet
+  coping dealt from the flat-roof
+  satellite reading; the ground floor's
+  black tile piers and base follow the
+  2014 frame's black-tile cladding).
+  BUILD: asset the-fomo.png 462×1538,
+  319,431 bytes, sha256 8613986c…,
+  installed by the 64 KB chunked-append
+  writer with readback sha256 MATCH,
+  deterministic across two runs;
+  content 656×1831; flattened 204,061
+  px to family plum, the lit count
+  asserted unchanged through
+  flattening; interior plum pockets
+  filled with their ring median (3,082
+  pockets, 118,898 px — the
+  ART-120/121/146 interior-slot
+  correction class at texture scale:
+  master-a's gradient plum background
+  put the dark brick/glass texture's
+  anti-alias speckle within the flatten
+  threshold, and the fill restored each
+  speck from its own ring; the built
+  asset was audited visually and reads
+  clean); facade leak ZERO; growth x
+  0.704 / y 0.840; heightPx 34 by the
+  family's ID-based FNV formula over
+  the way id; painted 92.9%, night mass
+  86.4%, dark grey brick 268,507 px,
+  near-black storefront/glass 428,437
+  px, plum left 7.1%. LIT invariant
+  FLAT on the family's tight-amber band
+  (this building carries no amber-family
+  fabric): exactly ONE lit element
+  ships — exactly 19,760 lit px, ALL
+  inside the lit window's field x
+  290..364, y 661..949 — speckle
+  outside ZERO — re-confirmed in this
+  pass's suite re-run output (19,760
+  lit px total, 19,760 in-field,
+  facade-wide identical — zero strays).
+  WO34 SIGNATURE LEG verified by this
+  pass FROM THE COMMIT ITSELF (pass
+  77's method): the suite content
+  extracted from 8c8a008 hashes to
+  ede8de5d… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  8c8a008 (152 bytes); manifest entry
+  for ede8de5d…: exactly 1. The WO34
+  entry ([297468428, 'The FOMO'],
+  confirmed at line 217 of the
+  committed content) and the
+  registry-size assertion 149→150 (line
+  237, fossil label intact) were added
+  by the lane, which re-signed WO34 at
+  final content per the standing entry
+  rule — the ART-129 failure mode did
+  not recur. Known fossils disclosed on
+  the receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  the older suites now fronts way
+  297468429 (Lore Krill Housing Co-op);
+  WO34's registry-size check still
+  carries its historical label
+  'registry dresses exactly 100
+  footprints' (operative value now 150,
+  at line 237 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. This pass
+  additionally notes one historical
+  count-recording comment line in suite
+  155's SUPERSEDE NOTE still quoting
+  '146 named polygons dressed' — a
+  fossil prose line inside a comment,
+  not an operative check (the operative
+  'exactly 146 named polygons dressed'
+  count across suites 021–162 is 0),
+  left byte-untouched. PROOF: suite
+  tools/rfc004_art163_test.mjs 28/28
+  (re-run green by this pass; the
+  painted threshold carries its reason
+  stated in the check — the narrow tall
+  content fills its near-full-height
+  draw rect; measured 92.9%); WO34
+  608/608 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep ART-021..163
+  green per the lane (143 suites);
+  supersede of suites 021–162 run ONCE
+  by the lane behind the two-phase
+  count-guard (BEFORE asserted 250 ×
+  297468428 / 143 ×
+  'dressedNamed.length === 146' / 142 ×
+  'exactly 146 named polygons dressed'
+  / 1 × 297468429 / protected
+  count-recording lines ('\d+ x
+  297468428') measured 0; AFTER
+  verified by this pass across suites
+  021–162: 0 × 297468428 / 251 ×
+  297468429 / 0 ×
+  'dressedNamed.length === 146' / 143 ×
+  'dressedNamed.length === 147' / 0 ×
+  'exactly 146 named polygons dressed'
+  / 142 × 'exactly 147 named polygons
+  dressed'; ART-162's header line
+  fencing way 297468429 as the sibling
+  building stands byte-untouched — it
+  names 429, which the supersede does
+  not rewrite). Ledger entry
+  5f299ad5c0db3fc5, verified present by
+  grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22518, exactly
+  1 hit). The lane's 152 paths are
+  status-clean after its post-commit
+  restore — re-verified by this pass
+  (none of the 152 paths appears in git
+  status; the pre-existing tools/rust
+  dirt and operator-kit/__pycache__ are
+  foreign and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..163). Next in chain per
+  the receipt: Lore Krill Housing
+  Co-op (way 297468429, 398.2 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 111): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's
+  mechanism finding).

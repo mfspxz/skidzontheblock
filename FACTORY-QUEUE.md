@@ -27641,3 +27641,204 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 102 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 101 — ART-154 (Kane Block),
+  landed in a single commit 3d0fdc2
+  (143 paths) on parent 680b05f (pass
+  101). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-155
+  (Sakura So, way 297829610) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–101, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-154 — KANE BLOCK
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-154.md, commit
+  3d0fdc2): the hundred-and-thirty-fourth
+  advance of the RFC-004 art slice,
+  dressed 138 of 353 named polygons.
+  BOOKING: verified on all four legs
+  by this pass — receipt on disk
+  (18,191 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  3d0fdc2, and the committed receipt
+  blob sha256 683faf70… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables:
+  each committed blob hashes to its
+  signed hash, each .sig extracted from
+  3d0fdc2 is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt 683faf70…,
+  asset kane-block.png ea960739…,
+  building-art.js e43054fe…, suite
+  tools/rfc004_art154_test.mjs
+  778867a7…, WO34 e8a69bdd…. (The lane
+  had signed and re-verified all five
+  at final content before committing
+  and again from the commit itself;
+  this pass verified independently
+  anyway, per pass 91's lesson.)
+  IDENTITY: way 136571590 IS the Kane
+  Block, 50 Water Street — CRHP place
+  1173 (the way's own heritage:website):
+  formally recognized 2003/01/14 by
+  heritage designation (Vancouver
+  Charter s.593), listed 2004/02/27,
+  built 1906 for owner Jacob Sam Kane,
+  DhRs-228. City heritage-sites dataset
+  HIT id 2388 (eval C, municipal
+  designation Yes, HRA Yes, point
+  inside the way's bounds). Wikidata
+  Q102227680 VERIFIED as this building
+  (coordinates inside bbox, P477 =
+  1173). CHAIN QUESTION ANSWERED: the
+  shared City heritage plaque stands
+  on the ROBINSON BLOCK's pier (the
+  neighbour's fabric — not dealt), but
+  its second paragraph IS this
+  building's text, verified
+  point-for-point against CRHP 1173
+  and recorded in full on the receipt
+  — claimed here as this building's
+  own, not inherited from ART-149.
+  DISCLOSURES, never settled: DATE
+  SPLIT 1906 (CRHP/OSM/Wikidata/plaque)
+  vs 1912 (the Jan 16, 2004 Council
+  HRA report, DE407839, read in full);
+  ADDRESS VARIANT 50 vs 52 Water; NAME
+  VARIANT Kane Block (geometry/CRHP,
+  governs) vs Kane Building
+  (dataset/plaque). ARCHITECT SPLIT:
+  ORIGINAL architect NOT FOUND —
+  stated plainly. Busby + Associates
+  is the 2004 REHABILITATION architect
+  only (independently verified from
+  this building's own Council report,
+  the ART-149 pattern). Perkins + Will
+  / Inform Interiors carried as read
+  from the Fast+Epp and Introba
+  project pages, whose three-storey
+  descriptions attach to the REBUILD
+  behind the retained two-storey
+  facade — the portrait deals the
+  retained facade, the rebuild
+  disclosed. COLOUR TAG: the way's
+  building:colour #996256 matches
+  NEITHER the pre-restoration buff
+  blocks (kane-04, fenced historic
+  state) nor the current charcoal
+  paint — a colour tag is not fabric
+  proof; photographs govern.
+  PORTRAIT/BUILD: master-c accepted
+  with NO correction; a rejected (four
+  storeys, two lit); b rejected
+  (fourteen grid-sash windows, dull
+  orange spill); d rejected (panel
+  windows, quoin-only rustication).
+  Dealt variations disclosed on the
+  receipt: 12 windows dealt vs 11
+  documented, plain slits without the
+  1-over-1 rail, one extra ashlar
+  course band, lit-window glow halo
+  outside the amber band, stride
+  stretch (growth x 1.499 / y 2.000).
+  Build deterministic (identical
+  sha256 across two runs); no interior
+  pockets found, facade leak ZERO;
+  asset kane-block.png 1943×3137,
+  sha256 ea960739…. LIT invariant
+  FLAT: exactly 20,740 tight-amber px,
+  ALL inside the lit window's field
+  x 1146..1227, y 1058..1409, strays
+  ZERO — re-confirmed in this pass's
+  suite re-run output. WO34 SIGNATURE
+  LEG verified by this pass FROM THE
+  COMMIT ITSELF (pass 77's method):
+  the suite content extracted from
+  3d0fdc2 hashes to e8a69bdd…
+  (byte-identical to the worktree
+  file) and verifies OK against the
+  .sig extracted from 3d0fdc2 (152
+  bytes); manifest entry for
+  e8a69bdd…: exactly 1. The WO34 entry
+  ([136571590, 'Kane Block'], confirmed
+  at line 208 of the committed
+  content) and the registry-size
+  assertion 140→141 (line 228, fossil
+  label intact) were added by the
+  lane, which re-signed WO34 at final
+  content per the standing entry rule
+  — the ART-129 failure mode did not
+  recur. Known fossils disclosed on
+  the receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  the older suites now fronts way
+  297829610 (Sakura So); WO34's
+  registry-size check still carries
+  its historical label 'registry
+  dresses exactly 100 footprints'
+  (operative value now 141, at line
+  228 of the committed content);
+  History blocks in suites 021–030 end
+  at ART-091. PROOF: suite
+  tools/rfc004_art154_test.mjs 28/28
+  (re-run green by this pass); WO34
+  572/572 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep
+  ART-021..154 = 134 suites green per
+  the lane; supersede of suites
+  021–153 run ONCE by the lane behind
+  the two-phase count-guard (BEFORE
+  asserted 205/134/133/0; AFTER
+  verified 0 of the old way id and 205
+  of the new in the superseded suites;
+  no protection string needed).
+  Ledger entry 3479f684bb5b61f0,
+  verified present by grep in the
+  ledger by this pass
+  (ledger-0001.jsonl seq 22484). The
+  lane's 143 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (none of
+  the 143 paths appears in git status;
+  the pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..154). Next in chain
+  per the receipt: Sakura So (way
+  297829610, 379.3 m); 312 Main
+  excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 102): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

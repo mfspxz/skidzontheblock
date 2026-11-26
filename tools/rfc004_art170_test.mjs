@@ -196,14 +196,14 @@ check('stored name is exactly "Hickey Block"', src && src.name === 'Hickey Block
 const distinct = new Set(src.points.map(p => p.join(',')));
 check('polygon has exactly 5 distinct nodes', distinct.size === 5, `${distinct.size}`);
 check('registry maps 136255880 to hickey-block', BUILDING_ART.get(136255880) === 'hickey-block');
-check('registry now holds 183 footprints', BUILDING_ART.size === 183, `${BUILDING_ART.size}`);
+check('registry now holds 184 footprints', BUILDING_ART.size === 184, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 180 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 180,
+check('audit: exactly 181 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 181,
   `${dressedNamed.length}/${named.length}`);
-check('null example moved on: Gastown Hotel (136570540) is not dressed',
-  buildingArtKey(byId.get(136570540)) === null);
+check('null example moved on: Mavis McMullen Place Downtown (297968283) is not dressed',
+  buildingArtKey(byId.get(297968283)) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'hickey-block.png');
 check('asset hickey-block.png exists', existsSync(file));

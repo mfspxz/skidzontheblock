@@ -300,7 +300,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 175 named polygons dressed', dressedNamed.length === 180);
+check('exactly 175 named polygons dressed', dressedNamed.length === 181);
 
 // Lore Krill Housing Co-op identity — the geometry
 // name is the building's own name (the co-op's
@@ -314,7 +314,7 @@ check('buildingArtKey resolves Lore Krill Housing Co-op to lore-krill-housing-co
 const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136255880);
 check('geometry carries way 136255880 (the next unbuilt slice entry)', !!nx);
 check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136255880'})`,
-  buildingArtKey({ id: 136570540 }) === null);
+  buildingArtKey({ id: 297968283 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/lore-krill-housing-co-op.png';

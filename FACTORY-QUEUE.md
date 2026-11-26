@@ -38293,3 +38293,252 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 131 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 130 — ART-183 (Arco Hotel),
+  landed in a single commit e218c58 (172
+  paths) on parent a2c2e56 (pass 130). It
+  was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed file;
+  all five signature legs were
+  additionally verified from the commit
+  itself, per pass 77's method, and the
+  proof legs were re-run by this pass
+  (from the repo root — the pass-123 CWD
+  lesson). TWO scope items are carried
+  here, NOT booked: (1) ART-184 (Ginger,
+  way 295769098 — the chain's next,
+  computed from the shipped geometry by
+  the ART-183 lane) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–130, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-183 — ARCO HOTEL BESPOKE
+  ART 2026-11-26
+  (receipts/RFC004-ART-183.md, commit
+  e218c58): the hundred-and-sixty-third
+  advance of the RFC-004 art slice,
+  dressed 167 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (12,834
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside e218c58, and the
+  committed receipt blob sha256
+  e17d8da8… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from e218c58 is 152
+  bytes and verifies OK against the
+  extracted committed content, manifest
+  entries exactly 1 each (receipt
+  e17d8da8…, asset arco-hotel.png
+  4c76f668…, building-art.js 443dbad8…,
+  suite 183 1e2f3d54…, WO34 1f4b17b7…).
+  IDENTITY: Arco Hotel, 81-83 W Pender
+  St — stored name 'Arco Hotel' read
+  programmatically from the shipped
+  geometry — 4 distinct nodes, bounds
+  548.68 × 1173.40 game px, anchor 437.4
+  m. Built 1912 for John Walker;
+  architects Braunton & Leibert (CRHP
+  7743 read in full; the OSM tag's 'Hugh
+  Braunton' carried as the mapper's
+  variant, disclosed, not adopted).
+  Originally Patricia Lodge; 2 Jays Café
+  at grade since ≥1970; currently an
+  Atira SRA (55 units). The Pender
+  Community Health Centre adjoins to the
+  EAST (its way shares the Arco's
+  east-wall OSM nodes) — the lane caught
+  its own west/east error in its
+  suite-header draft and fixed it
+  pre-signing, recorded. HERITAGE:
+  Vancouver Heritage Register LISTING,
+  Category B — NOT designated. The City
+  heritage-sites dataset was run LIVE:
+  exactly ONE record inside the way by
+  point-in-polygon (id 2377, eval B,
+  every designation flag No, 1.7 m from
+  centroid) — ART-179's fenced pointer
+  CONFIRMED as this building's own
+  record by the fresh test. CRHP 7743:
+  Formally Recognized 1994/11/21; a
+  Council 2004 report corroborates the
+  Category B listing. DISCLOSED
+  UNVERIFIED: a BC Housing hazmat tender
+  (ITT 1070-2425-196) states the building
+  was set for demolition with abatement
+  Feb–Apr 2025 — whether it proceeded is
+  NOT verified; OSM way v6 (2026-01-06)
+  still carries the building.
+  PHOTOGRAPHS (sequential reads + PIL
+  crops only): two SHA-1-verified
+  Commons frames (Jan 2023, Sep 2017).
+  The 2023 file's EXIF orientation 6
+  made the first un-rotated read look
+  like a construction site — discarded
+  as an un-rotated read; the transposed
+  frame + PIL crops ground the drawn
+  (north) elevation. SIGNS: NO permanent
+  lettering exists — NONE portrayed;
+  tenant signs, door-glass 'ARCO HOTEL'
+  and the '83'/'81' numerals recorded,
+  not transcribed. BUILD: eight masters
+  generated, 0 failures, judged
+  sequentially: round 1 (a–d) ALL
+  rejected — each invented two flat
+  window columns in the blank wall
+  between the bays, against the
+  register's 'two-bay wide' fabric;
+  round 2: e (swag misplaced, extra
+  ground panel), f (seven storeys,
+  red-brick bays), g (five storeys)
+  rejected; master-h CHOSEN and accepted
+  CLEAN, NO corrections. Dealt
+  variations disclosed on the receipt: a
+  second swag band one floor above the
+  photographed second-floor band; brass
+  door furniture as drawn; lit window =
+  left bay, third floor. Asset
+  arco-hotel.png 1097×2447 (heightPx
+  50), 2,935,339 bytes, sha256
+  4c76f668…; deterministic across two
+  builds; visually audited;
+  chunked-append install MATCH. Census
+  on the shipped asset: painted 96.1%;
+  pale cream 1,136,623 px; dark glass
+  791,066 px; blue storefront 235,899
+  px; night mass 41.8% (the suite
+  restates the family threshold at ≥35%
+  with the reason on record — pale
+  facade). Lit invariant FIELD-SCOPED
+  (field x 186–358, y 932–1148):
+  dealt-amber 11,459 in / 72 out;
+  tight-amber 4,356 in / 0 out; NO amber
+  component ≥200 px outside the field.
+  Saved-file enclosed-plum leak ZERO,
+  unscoped. GATES at the lane: suite 183
+  24/24 · WO34 688/688 · full ART sweep
+  163/163 (021–183) · boot BOOT OK — all
+  re-verified from the commit itself by
+  the lane. SUPERSEDE: run ONCE behind
+  the two-phase count-guard over suites
+  021–182 (162 files changed) — dressed
+  166→167, registry 169→170, null
+  example Arco Hotel → Ginger; BEFORE
+  299756769 ×186 (183 operative + 3
+  protected); AFTER ×3 protected prose
+  only (suites 179/181/182); 295769098
+  AFTER ×184 (183 new + 1 protected);
+  suite 152's SUPERSEDE NOTE
+  hash-asserted byte-untouched; suite
+  132's 'litAll === 16500' untouched.
+  WO34 signature leg for ART-183 —
+  verified by this pass from the commit
+  itself (pass 77's method): the
+  committed WO34 content hashes to
+  1f4b17b7… (byte-identical to the
+  worktree file) and verifies OK against
+  the .sig extracted from e218c58 (152
+  bytes); manifest entry exactly 1. The
+  lane added its entry ([299756769,
+  'Arco Hotel'] — confirmed verbatim at
+  line 237 of the committed content) and
+  the registry-size assertion
+  BUILDING_ART.size === 170 (line 257,
+  fossil label 'registry dresses exactly
+  100 footprints' intact), and re-signed
+  at final content per the standing
+  entry rule — the ART-129 failure mode
+  did not recur. PROOF RE-RUN GREEN BY
+  THIS PASS (all from the repo root):
+  suite 183 24/24 (24 PASS / 0 FAIL,
+  ending 'ART-183 OK'; amber components
+  ≥200 px outside the lit field ZERO,
+  enclosed-plum leak ZERO unscoped —
+  re-confirmed in the re-run output),
+  WO34 688/688, boot BOOT OK (180
+  frames), full ART sweep 163/163 suites
+  by exit code (021–183, zero failures)
+  + WO34 exit OK. Supersede AFTER state
+  verified by independent grep over
+  suites 021–182 by this pass (NOT
+  re-run): 161 × 'dressedNamed.length
+  === 167' / 0 × '=== 166' / the single
+  remaining 'dressedNamed.length ===
+  155' occurrence is suite 152's
+  protected count-recording line (line
+  167, present exactly once, in that
+  file only, line-hash b4a836bf…
+  identical across a2c2e56, e218c58 and
+  the worktree — byte-untouched) / 144 ×
+  'exactly 167 named polygons dressed' /
+  17 × '167 of 353 named polygons
+  dressed' variants / 1 × 'audit: 167
+  named polygons dressed' + 1 × 'dressed
+  === 167' + 1 × 'registry holds 170
+  entries' + 17 × 'registry now holds
+  170' (suite 165's and the family's
+  variants) / 18 × 'BUILDING_ART.size
+  === 170' (suites + WO34) / 0 ×
+  'BUILDING_ART.size === 169' /
+  299756769 ×3 in suites 021–182 —
+  protected prose only, one each in
+  suites 179, 181 and 182 / 295769098
+  ×184 in suites 021–182 (183 new + 1
+  protected) / 1190904678 ×2, 136258919
+  ×2, 390908516 ×2 and 299756768 ×2 in
+  suites 021–182 once each suite's own
+  subject occurrences (×9) are set
+  aside, unchanged / suite 132's
+  'litAll === 16500' ×1 present. (Suite
+  183's own null example is Ginger
+  (295769098) — checks at its lines
+  200–202 — its own subject matter,
+  outside the superseded set.) Ledger
+  entry 2ae5ef5eb42fe096, verified
+  present by grep in the ledger by this
+  pass (ledger-0001.jsonl seq 22611,
+  exactly 1 hit, actor art183-lane). The
+  lane's 172 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (0 of the
+  lane's deliverable paths appears in
+  git status; the pre-existing
+  tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..183). NEXT re-verified
+  from the shipped geometry by the lane:
+  Ginger (way 295769098, 439.0 m) —
+  ART-184, in flight at the time of this
+  pass; then Abbot Mansion (224056912,
+  441.9 m), Hugh Bird Residence
+  (297968282, 447.0 m), Runkle Block
+  (136570550, 450.9 m) — all undressed.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 131): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

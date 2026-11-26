@@ -37057,3 +37057,318 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 127 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 126 — ART-179 (Pender Community
+  Health Centre), landed in a single
+  commit f52e190 (168 paths) on parent
+  4aa0f24 (pass 126). It was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  TWO scope items are carried here, NOT
+  booked: (1) ART-180 (Grand Union
+  Hotel, way 390908516 — the chain's
+  next, computed from the shipped
+  geometry by the ART-179 lane) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. (2) The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–126, and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-179 — PENDER COMMUNITY
+  HEALTH CENTRE BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-179.md, commit
+  f52e190): the hundred-and-fifty-ninth
+  advance of the RFC-004 art slice,
+  dressed 163 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (14,655
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside f52e190, and the
+  committed receipt blob sha256
+  9f357148… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from f52e190 is 152
+  bytes and verifies OK against the
+  extracted committed content, and
+  manifest entries are exactly 1 each —
+  receipt 9f357148…, asset
+  pender-community-health-centre.png
+  cab5f299…, building-art.js 2cad4f12…,
+  suite 179 d4c5263a…, WO34 684b914f…
+  (key d452a6b7bdefd1ac). IDENTITY
+  (proven fresh by the lane): the way
+  IS in the 353 named set — stored name
+  'Pender Community Health Centre' read
+  programmatically from the shipped
+  geometry, 4 distinct nodes of 5 raw
+  points, bounds 777.64 × 1246.44 game
+  px, distinct-node centroid (149203.6,
+  139885.3) game px, anchor 427.1 m from
+  Main × Hastings by the
+  distinct-node-centroid convention; the
+  way was genuinely undressed at lane
+  start. The geometry name is a
+  PROGRAMME/TENANT name (the
+  ART-109/130/161/169 shape): it is the
+  name of the clinic operated in the
+  building by Vancouver Coastal Health.
+  The operator's address is 59 West
+  Pender Street — carried by the Google
+  Places record for the centre
+  (place_id 2169354496786766, read via
+  the Places connector; its location
+  49.2810855, −123.1067878 falls inside
+  the way; the VCH page itself is a
+  JavaScript shell to a text fetch).
+  The building's OSM address is 65 West
+  Pender Street (live way v8:
+  amenity=clinic, healthcare=clinic,
+  building:levels=2, roof:colour
+  #727073; NO heritage, wikidata,
+  architect or start_date tags — nothing
+  to distrust and nothing to lean on).
+  The 59/65 variance is disclosed, never
+  settled; a commercial listing
+  (Altus/Lee & Associates, read as a
+  search snippet) treats '59 & 65 West
+  Pender Street' as one property.
+  Building particulars from the
+  Showcase/CoStar listing page (read
+  2026-11-26): 2 storeys, total building
+  size 11,791 SF, year built 1927
+  (single-source, labelled), APNs
+  015-500-314 + 015-500-322; the lane's
+  measured footprint 5,905 SF × 2 =
+  11,810 SF reconciles with the listed
+  size within 0.2%. ARCHITECT: NOT
+  FOUND — a stated negative.
+  HERITAGE — NEGATIVE, proven two ways:
+  the City heritage-sites dataset was
+  run LIVE (113 records within 300 m):
+  ZERO records inside the way by an
+  explicit point-in-polygon test, and
+  no record at 59 or 65 W Pender; the
+  cached CRHP list (sha256 d9f06814…,
+  verified as the real list via the
+  Lipsett entry idm 2525) holds no row
+  for the building among its 340
+  Vancouver rows; VHF Site Finder has
+  NO page (both name slugs 404). The
+  Arco Hotel next door IS listed
+  (dataset id 2377, eval B, municipal /
+  provincial / HRA / covenant
+  designation flags all No; CRHP idm
+  7743) — its point sits ~10 m from
+  this way's centroid but is proven
+  OUTSIDE the polygon by the same test;
+  its status is NOT inherited.
+  PHOTOGRAPHS: the grounding photograph
+  is a listing photograph served via
+  the PropertyShark CDN (1008×675,
+  sha256 6a166605…): two storeys,
+  light-grey scored facade, plain
+  parapet, EIGHT upper windows in FOUR
+  pairs (crop- and projection-verified
+  after a tree-contaminated first read
+  was discarded), four ground bays
+  under black awnings — mesh security
+  gates at bays 1 and 4, storefront
+  windows at bays 2 and 3 — and
+  gooseneck lamps. Three Commons frames
+  were SHA-1-verified and then fenced
+  on subject (none depicts this
+  building); a Commons geosearch holds
+  NO photograph of this building — the
+  hunt limit is disclosed on the
+  receipt. SIGNS: NONE portrayed — no
+  permanent lettering exists on the
+  building; the Vancouver Coastal
+  Health signage is tenant dressing,
+  recorded only.
+  BUILD: nine generation calls, five of
+  which failed upstream-unavailable
+  (disclosed on the receipt); four
+  masters judged sequentially —
+  master-c REJECTED (three storeys, and
+  a growth-cap breach), master-e
+  REJECTED (three storeys, growth-cap
+  breach), master-h REJECTED (three
+  bands × six windows). Master-i CHOSEN
+  (portrait orientation; eight window
+  strips in four pairs matching the
+  photographed facade; the correct
+  ground floor) with ONE disclosed
+  correction (the family's surplus-lit
+  class): strip 4's lit pane returned
+  to the master's own dark glass — the
+  replacement sampled from a pure dark
+  core (x 480..529, y 790..969, 100%
+  dark) and tiled; the kept pane's
+  9,796 dealt-amber px are identical
+  before and after; the returned rect
+  holds ZERO amber on the dealt and
+  loose bands; the total amber drop
+  across the correction is exactly
+  10,326 px. Correction v1 caught pale
+  wall in its source sample — the built
+  asset's VISUAL AUDIT caught it, the
+  source was re-measured, the asset
+  rebuilt, and the incident is
+  disclosed on the receipt (a caught
+  defect is never silently shipped).
+  Asset pender-community-health-
+  centre.png 1555×2609, 2,190,435
+  bytes, sha256 cab5f299…, growth
+  ×1.651 / ×1.599 per source line,
+  deterministic, installed by the
+  chunked-append writer with readback
+  hash MATCH, visually audited;
+  background flattened 57,300 px onto
+  family plum (89,25,91); interior
+  pockets 514 components / 558 px
+  ring-median restored, all restored;
+  saved-file enclosed-plum leak ZERO
+  unscoped (no see-through fabric
+  dealt); border plum exactly family
+  plum. Census on the shipped asset:
+  painted 96.3%; pale-grey facade
+  1,783,507 px; dark glass 1,589,456
+  px; night mass 46.5%; ground-band
+  glass 52.6%. Lit, FIELD-SCOPED and
+  stated in full (the building carries
+  no amber-family fabric, so no fabric
+  zone needs scoping out): dealt-amber
+  25,903 px, ALL inside the lit field
+  (259,1024)–(395,1541); tight-amber
+  5,109 px in-field / 0 out; ONE amber
+  component group of 25,850 px (99.8%
+  of the dealt total) — exactly one lit
+  window. GATES at the lane: suite 179
+  24/24 · WO34 672/672 · full ART sweep
+  159/159 OK · boot node --check OK —
+  all re-verified from the commit
+  itself by the lane. SUPERSEDE: run
+  ONCE behind the two-phase count-guard
+  over 158 files — dressed 162→163,
+  registry 165→166, null example Pender
+  Community Health Centre → Grand Union
+  Hotel (way 390908516): 299756768
+  total ×173→2 (the two remainders are
+  protected prose), 390908516 ×1→172;
+  suite 152's SUPERSEDE NOTE
+  hash-guarded byte-untouched; suite
+  132's 'litAll === 16500' untouched;
+  the lane's per-form BEFORE→AFTER
+  counts are recorded on its receipt.
+  WO34 signature leg for ART-179 —
+  verified by this pass from the commit
+  itself (pass 77's method): the
+  committed WO34 content hashes to
+  684b914f… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  f52e190 (152 bytes); manifest entry
+  exactly 1. The lane added its entry
+  ([299756768, 'Pender Community Health
+  Centre'] — confirmed verbatim at line
+  233 of the committed content) and the
+  registry-size assertion
+  BUILDING_ART.size === 166 (line 253,
+  fossil label 'registry dresses
+  exactly 100 footprints' intact), and
+  re-signed at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. PROOF
+  RE-RUN GREEN BY THIS PASS (all from
+  the repo root): suite 179 24/24
+  (ending 'ART-179 OK'; tight-amber
+  5,109 in-field / 0 out, amber
+  components ≥200 px outside the lit
+  field ZERO, enclosed-plum leak ZERO
+  unscoped — re-confirmed in the re-run
+  output), WO34 672/672, boot BOOT OK
+  (180 frames), full ART sweep 160/160
+  by exit code (159 suites 021–179 +
+  WO34, zero failures). Supersede AFTER
+  state verified by independent grep
+  over suites 021–178 (NOT re-run): 157
+  × 'dressedNamed.length === 163' / 0 ×
+  '=== 162' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… identical
+  across 4aa0f24, f52e190 and the
+  worktree — byte-untouched) / 144 ×
+  'exactly 163 named polygons dressed'
+  / 0 × 'exactly 162 named polygons
+  dressed' / 13 × '163 of 353 named
+  polygons dressed' variants / 15 ×
+  'BUILDING_ART.size === 166' (suites +
+  WO34) / 0 × 'BUILDING_ART.size ===
+  165' / 299756768 ×2 in suites 021–178
+  — both prose, measured by this pass:
+  suite 176's check-name line (line
+  124, recording the anomaly pickup's
+  return of the null example to this
+  building) and suite 178's NEXT-chain
+  comment (line 207); the lane's
+  summary named suites 177/178 — the
+  files on disk are 176/178, recorded
+  here as measured / 390908516 ×172 in
+  suites 021–178 / suite 132's 'litAll
+  === 16500' ×1 present. (Suite 179's
+  own ×9 occurrences of its subject id
+  and ×4 of 390908516 are its own
+  subject matter, outside the
+  superseded set.) Ledger entry
+  5324a6161ad94853, verified present by
+  grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22595, exactly
+  1 hit, actor art179-lane). The lane's
+  168 paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 168 paths appears
+  in git status; the pre-existing
+  tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..179). NEXT computed from
+  the shipped geometry by the lane:
+  Grand Union Hotel (way 390908516,
+  427.6 m) — ART-180, in flight at the
+  time of this pass; then Leeson,
+  Dickie, Gross & Co. Warehouse
+  (136258919, 432.5 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 127): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

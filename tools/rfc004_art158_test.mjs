@@ -161,7 +161,7 @@
 // byte-untouched. Fossil check-names: after
 // this lane's supersede, the '(The Packing
 // House)' null-check label carried by the
-// older suites now fronts way 299753781;
+// older suites now fronts way 1031493991;
 // WO34's stale 'registry dresses exactly 100
 // footprints' label stands at operative 145.
 
@@ -216,7 +216,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 142 named polygons dressed', dressedNamed.length === 142);
+check('exactly 143 named polygons dressed', dressedNamed.length === 143);
 
 // Sun Wah Centre identity — the geometry name is
 // the building's own name (its own site header
@@ -227,10 +227,10 @@ check('way 297610723 is named Sun Wah Centre in the geometry',
   !!ss && ss.name === 'Sun Wah Centre');
 check('buildingArtKey resolves Sun Wah Centre to sun-wah-centre',
   buildingArtKey({ id: 297610723 }) === 'sun-wah-centre');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 299753781);
-check('geometry carries way 299753781 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 299753781'})`,
-  buildingArtKey({ id: 299753781 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 1031493991);
+check('geometry carries way 1031493991 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 1031493991'})`,
+  buildingArtKey({ id: 1031493991 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/sun-wah-centre.png';

@@ -7890,6 +7890,158 @@ export const BUILDING_ART = new Map([
   // 386.9 m from the anchor.
   // Receipt: receipts/RFC004-ART-158.md.
   [297610723, 'sun-wah-centre'],
+  // ART-159: Paris Block (way 299753781),
+  // 53 West Hastings Street. The geometry's
+  // name IS the building's register name:
+  // the way's own heritage:website is CRHP
+  // place 8619, "Paris Block" (formally
+  // recognized 1994/11/21, Community Heritage
+  // Register, Vancouver Charter s.582;
+  // listed on the Canadian Register
+  // 2008/01/24); the City heritage dataset
+  // id 2344 (51-53 W Hastings, evaluation B,
+  // designation Yes, HRA Yes) has its point
+  // inside the way's bounds. ONE whole
+  // building (6 nodes, 5 distinct + closing;
+  // bounds x 149759.24..150695.93, y
+  // 135996.00..137378.48 px, ~29.3 m
+  // Hastings frontage x ~43.2 m deep): a
+  // five-storey Edwardian commercial block,
+  // built as the Eastern Building for John
+  // F. Deeks, architect Thomas Hooper of
+  // Hooper and Watkins (the OSM architect
+  // tag misspells him "Thomas Hopper" --
+  // disclosed, the register spelling
+  // governs); other names Deeks Block /
+  // Eastern Building / Strathcona Hotel
+  // (CRHP). Pierre Paris Shoes traded at
+  // street level from 1919 into the 1970s;
+  // its painted sign on the EAST facade is
+  // register-listed character-defining
+  // fabric. Character-defining elements
+  // (CRHP): rectangular form built to the
+  // property line, symmetrical design, brick
+  // construction, stone trim, ribboned swags
+  // below the fifth-floor stepped brickwork,
+  // columns with Ionic capitals spanning the
+  // third and fourth storeys, stepped
+  // ornamental brickwork, the east-facade
+  // painted sign, main-floor storefront.
+  // CONFLICTS disclosed, never settled:
+  // construction/opening 1907 (the City
+  // history board at the way's own corner
+  // node, the Changing Vancouver record,
+  // listings) vs a 1908 permit (CV) vs CRHP
+  // construction date 1909; built as an
+  // apartment block (CRHP SoS) vs offices
+  // (the board's text, CV's directories);
+  // hotel conversion "within two years" of
+  // 1907 (board) vs by 1910 (CRHP, CV);
+  // Pierre Paris tenure sixty years (CRHP,
+  // board) vs over seventy (MLS copy);
+  // residential conversion completed 2008
+  // (CV, MLS year-built) vs 2009 (board);
+  // units 29 (CV) vs 47 (MLS) vs 50
+  // (estateblock); storeys five (CRHP, OSM
+  // levels=5, the photographs) vs six (MLS);
+  // address 53 vs the dataset range 51-53;
+  // brick red (CRHP; the 1978 photograph's
+  // unpainted state) vs cream-painted today
+  // -- the current photographs govern the
+  // portrait. R. T. Perry designed $15,000
+  // of alterations in 1909 and Gair
+  // Williamson rehabilitated the building
+  // for Salient Developments 2006-08 (permit
+  // DE4110397; HRA + designation approved at
+  // the 2006-09-26 public hearing) --
+  // alterations/rehabilitation attributions,
+  // never promoted.
+  // SIGN AUDIT: NO permanent name sign
+  // stands on the Hastings facade -- none
+  // portrayed, none invented. The oval ACME
+  // CAFE blade sign is a TENANT sign
+  // (dressing, recorded). The east-facade
+  // Pierre Paris Shoes painted sign and the
+  // HOTEL STRATHCONA wall band stand on the
+  // UNDRAWN east elevation -- recorded, not
+  // transcribed (the ART-129/137/139 rule).
+  // The City history board tagged on the
+  // way's corner node is street furniture --
+  // its text is recorded on the receipt, the
+  // board is not portrayed.
+  // PHOTOGRAPHS: grounding is two CURRENT
+  // photographs from the Corbel Commercial
+  // brochure (the building's own leasing
+  // brochure) and the post-2008 frame of the
+  // Changing Vancouver diptych, judged
+  // SEQUENTIALLY with PIL crops (the ART-105
+  // rule): cream painted brick, 3 bays x 4
+  // upper floors of paired casements in dark
+  // teal-green frames, pilasters with
+  // red-brown Ionic capitals, ONE ribboned-
+  // swag frieze below the top floor, dentil
+  // cornice, dark teal-green storefront. The
+  // CRHP's own front photograph and the 1978
+  // diptych document the pre-renovation /
+  // unpainted states -- historic, massing
+  // only. Wikimedia Commons holds NO
+  // photograph of this building (name
+  // searches and a 120 m geosearch returned
+  // none) -- hunt limit disclosed.
+  // PORTRAIT: the Hastings Street (south)
+  // elevation as photographed. Master-a
+  // accepted with NO correction (cream
+  // facade, 3 bays x 4 upper floors, ONE swag
+  // frieze band, red-brown Ionic capitals,
+  // dark dentil cornice, dark teal multi-pane
+  // storefront, exactly ONE lit window).
+  // Master-b REJECTED (TWO lit windows, two
+  // capital rows). Master-c NOT CHOSEN (TWO
+  // swag frieze bands; the building has one).
+  // Master-d NOT CHOSEN (five upper window
+  // rows, six levels; two swag bands). Dealt
+  // variations disclosed: window units dealt
+  // as triples (wide centre + sidelights
+  // under a multi-pane transom row) against
+  // the photographs' paired casements; the
+  // Ionic capitals crown pilasters spanning
+  // floors 2-4 (CRHP: columns spanning the
+  // 3rd-4th storeys); the swag band sits
+  // directly atop the capitals; the cornice
+  // is dealt dark teal (photographs: dark
+  // metal); the parapet is dealt as a plain
+  // cream band.
+  // Build: master plum (84,34,76) measured
+  // from the master's own corners; content
+  // 1059x1675 flattened to the family plum
+  // (89,25,91) -- 106,614 px, lit asserted
+  // unchanged through flattening; NO interior
+  // plum pockets (no interior-slot
+  // correction was needed), facade leak ZERO;
+  // placement per the family formula
+  // (per-axis stride: 1059x1675 -> 1873x2849,
+  // growth x 1.769 / y 1.701, within the 2x
+  // bound) on the 1873x2849 canvas (exactly
+  // 2x the draw rect), no margins;
+  // deterministic across two runs (identical
+  // sha256). LIT: exactly ONE lit element --
+  // one upper-floor window unit. The cream
+  // frieze and speckle shed tight-amber
+  // anti-aliasing into the lit window's
+  // colour family, so the invariant is
+  // FIELD-SCOPED (the ART-141/147 shape):
+  // exactly 77,415 tight-amber px inside the
+  // lit window's field x 159..636, y
+  // 833..1377; the remaining 3,274 tight-
+  // amber px of the asset's 80,689 are
+  // cream-frieze/speckle anti-aliasing,
+  // disclosed, not strays.
+  // Asset 1873x2849, sha256 17fd7d868cdbec9e
+  // 10dde312d3ecf52a98dd67b79ccb12ebb87bdbb3e
+  // 70132ae.
+  // 389.0 m from the anchor.
+  // Receipt: receipts/RFC004-ART-159.md.
+  [299753781, 'paris-block'],
 ]);
 
 export function buildingArtKey(building) {

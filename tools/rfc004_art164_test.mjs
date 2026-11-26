@@ -102,7 +102,7 @@
 // storey building (OSM way 136962430)
 // beyond; EAST the unnamed way 297468430
 // and the Albert Block, 245 E Georgia
-// (way 297468435); SOUTH across Georgia
+// (way 136255880); SOUTH across Georgia
 // the King Block (222-226 E Georgia) and
 // the London Hotel (208 E Georgia); NORTH
 // across the lane the Keefer-side
@@ -246,7 +246,7 @@
 // Fossil check-names: after this lane's
 // supersede, the '(The Packing House)'
 // null-check label carried by the older
-// suites now fronts way 297468435; WO34's
+// suites now fronts way 136255880; WO34's
 // stale 'registry dresses exactly 100
 // footprints' label stands at operative 151.
 import { readFileSync, existsSync } from 'node:fs';
@@ -300,7 +300,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 152 named polygons dressed', dressedNamed.length === 152);
+check('exactly 153 named polygons dressed', dressedNamed.length === 153);
 
 // Lore Krill Housing Co-op identity — the geometry
 // name is the building's own name (the co-op's
@@ -311,10 +311,10 @@ check('way 297468429 is named Lore Krill Housing Co-op in the geometry',
   !!ss && ss.name === 'Lore Krill Housing Co-op');
 check('buildingArtKey resolves Lore Krill Housing Co-op to lore-krill-housing-co-op',
   buildingArtKey({ id: 297468429 }) === 'lore-krill-housing-co-op');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 297468435);
-check('geometry carries way 297468435 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 297468435'})`,
-  buildingArtKey({ id: 297468435 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136255880);
+check('geometry carries way 136255880 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136255880'})`,
+  buildingArtKey({ id: 136255880 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/lore-krill-housing-co-op.png';

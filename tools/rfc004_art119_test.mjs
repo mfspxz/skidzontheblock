@@ -84,7 +84,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 152 named polygons dressed', dressedNamed.length === 152);
+check('exactly 153 named polygons dressed', dressedNamed.length === 153);
 
 // Moon Gate identity
 const mg = DTES_BUILDINGS.find((b) => Number(b.id) === 1369715858);
@@ -93,7 +93,7 @@ check('way 1369715858 is named Moon Gate', mg && mg.name === 'Moon Gate');
 check('buildingArtKey resolves Moon Gate to moon-gate',
   buildingArtKey({ id: 1369715858 }) === 'moon-gate');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 297468435 }) === null);
+  buildingArtKey({ id: 136255880 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/moon-gate.png';

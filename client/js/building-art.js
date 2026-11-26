@@ -9284,6 +9284,138 @@ export const BUILDING_ART = new Map([
   // 409.7 m from the anchor.
   // Receipt: receipts/RFC004-ART-168.md.
   [136258923, 'atlantic-furnished-rooms'],
+  // ART-169: Albert Block (way
+  // 297468435), 245 East Georgia Street,
+  // Chinatown. The geometry's name IS
+  // the building's own operating name
+  // (also "Albert Block Studios").
+  // Identity proven from the way's own
+  // tags (245 East Georgia Street,
+  // building:levels=9) + the City's
+  // Urban Design Panel minutes
+  // 2013-01-16 (DE 416284: a 9-storey
+  // mixed-use building, ground-floor
+  // retail + 40 rental units under
+  // Rental 100, five units per floor;
+  // architect Gair Williamson
+  // Architects; owner 245 East Georgia
+  // Holdings Inc.) + the building's own
+  // site (albertblockstudios.ca, which
+  // names Gair Williamson Architects)
+  // + Modo's building directory.
+  // Architect: Gair Williamson
+  // Architects. Conflicts disclosed,
+  // never settled: unit sizes 320-or-
+  // 380 sq ft (UDP minutes) vs 320-365
+  // sq ft (the firm's Canadian
+  // Architect open letter); owner 245
+  // East Georgia Holdings Inc. (UDP)
+  // vs developer CJAD Holdings Ltd (a
+  // UBC course table, which also gives
+  // completion 2018, single secondary
+  // source). HERITAGE NEGATIVE proven
+  // two ways: the City heritage-sites
+  // dataset (300 m: 56 records, none
+  // inside the way, none at 245 E
+  // Georgia, none named Albert Block;
+  // the cached full pull from the
+  // ART-168 lane) + the full CRHP list
+  // (cached list sha256 d9f06814...,
+  // verified as the real list via the
+  // Lipsett entry idm 2525: zero hits
+  // for Albert / 245 E Georgia). HA-1A
+  // is zoning only. ONE whole building
+  // (satellite overlay: one dark roof
+  // running the polygon's full depth,
+  // a mid-roof mechanical break),
+  // fronting East Georgia on its SOUTH
+  // edge (the drawn elevation); the
+  // ground-floor shop (La Bomba) is a
+  // tenancy, not the building.
+  // Grounding: the building's OWN site
+  // media library — day photograph
+  // (sha256 cb6f1d4c...) + dusk
+  // photograph (sha256 374a7c04...):
+  // nine storeys, a fully glazed
+  // frontage in TWO bays with white
+  // frames (transom row over main
+  // panes), a slatted sunshade band at
+  // every floor line, ONE round
+  // porthole disc per floor on the
+  // centre pier, dark panel edge bands,
+  // a dark sloped roof cap, a black
+  // sloped canopy over a dark
+  // ground-floor storefront. The rear
+  // elevation (same glazed system) and
+  // two interiors were inspected and
+  // recorded, not drawn. The Canadian
+  // Architect photographs are
+  // access-gated (403) — noted, not
+  // inspected, grounding nothing.
+  // Commons holds NO photograph of
+  // this building (geosearch 500 m:
+  // 50 hits, all neighbours; title
+  // search none) — hunt limit
+  // disclosed. SIGNS: the building's
+  // own permanent ALBERT neon outline
+  // sign (A-L-B / E-R-T inside a square
+  // outline, glyph-verified from the
+  // site's own photograph, sha256
+  // 59e21f2c...) stands on the EAST
+  // side wall — an UNDRAWN elevation —
+  // recorded, NOT portrayed (the
+  // ART-165 shape); the ground-floor
+  // tenant's LA BOMBA sign is dressing,
+  // recorded not transcribed; no name
+  // sign on the drawn elevation and no
+  // glyph-verified address numerals —
+  // none dealt. Master-a chosen with
+  // ONE disclosed correction: the
+  // master dealt TEN residential rows
+  // for a documented EIGHT — TWO
+  // complete dark floor units below
+  // the lit unit deleted (master rows
+  // 1711..2131; the cut region held
+  // ZERO dealt-amber px and the
+  // dealt-amber count is identical
+  // before/after, 476 — the ART-162
+  // floor-unit correction class; the
+  // lit unit untouched). Masters b
+  // (two warm floors) and d (two warm
+  // zones) rejected; c not chosen
+  // (lattice transoms + slatted
+  // canopy). Interior pockets 6,978 /
+  // 35,622 px (enclosed plum-family
+  // speckle in the watercolour wash)
+  // restored by ring median, the
+  // ART-163 class; a post-place pass
+  // restored a further 6 px; the
+  // saved-file verify loop measures
+  // enclosed-plum leak ZERO; built
+  // asset visually audited clean
+  // (eight rows, one lit window, no
+  // seam at the deletion join). LIT:
+  // the lit fill falls BELOW the
+  // family's tight-amber line (master
+  // tight-amber ZERO px), so the
+  // invariant is scoped to the
+  // DEALT-AMBER band (the ART-162/164/
+  // 166 shape): asset dealt-amber
+  // exactly 413 px, ALL inside the lit
+  // field x 299..477, y 1730..1934 —
+  // outside ZERO. Dealt variations:
+  // the roof cap is dealt as a steep
+  // wedge where the photographs show a
+  // shallow mono-pitch slab; the
+  // porthole discs are dealt at the
+  // floor line where the photographs
+  // carry them on the pier face.
+  // Asset 587x2538, sha256 1c07f42bc9ef
+  // e2d123f48fcbf2bddd4ec5410e94dcf4d41
+  // a0aa2368f101e6e58.
+  // 411.6 m from the anchor.
+  // Receipt: receipts/RFC004-ART-169.md.
+  [297468435, 'albert-block'],
 ]);
 
 export function buildingArtKey(building) {

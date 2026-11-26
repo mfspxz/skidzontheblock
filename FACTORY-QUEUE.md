@@ -25680,3 +25680,418 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 96 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 95 — ART-148 (Ian Lehman Place),
+  landed in a single commit c88afbc
+  (137 paths). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-149
+  (Robinson Block, way 904555429) is
+  IN FLIGHT at the time of this pass and
+  is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in passes
+  85–95, and is NOT booked. Boundaries
+  stand as the receipts state them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC004 ART-148 — IAN LEHMAN PLACE
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-148.md, commit
+  c88afbc): the hundred-and-twenty-
+  eighth advance of the RFC-004 art
+  slice, dressed 132 of 353 named
+  polygons. BOOKING: verified on all
+  four legs by this pass — receipt on
+  disk (16,045 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  c88afbc, and the committed receipt
+  blob sha256 44c0b961… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables:
+  each committed blob hashes to its
+  signed hash, each .sig extracted from
+  c88afbc is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt 44c0b961…,
+  asset ian-lehman-place.png
+  134e3e17…, building-art.js
+  7598c843…, suite
+  tools/rfc004_art148_test.mjs
+  2caa07f9…, WO34 7ed758dd…. (The lane
+  had signed and re-verified all five
+  at final content before committing
+  and again from the commit itself;
+  this pass verified independently
+  anyway, per pass 91's lesson.)
+  IDENTITY: live OSM way 299753766 v5
+  (changeset 163748078):
+  building=apartments,
+  building:levels=5, name "Ian Lehman
+  Place", 27 West Pender Street,
+  operator British Columbia Indigenous
+  Housing Society, start_date 2000. NO
+  wikidata, NO heritage tags — nothing
+  to distrust and nothing to lean on.
+  ONE whole building polygon (≈43.7 m
+  of Pender frontage × ≈40 m deep, an
+  irregular stepped footprint) — not a
+  structure, not a complex part, not
+  an amalgamation. The drawn elevation
+  is the north (Pender) elevation.
+  THE GEOMETRY'S NAME IS THE BUILDING'S
+  OWN commemorative name — not a
+  tenant, program, or operator
+  site-name — proven three ways: the
+  OSM name tag; the operator's own
+  history (BCIHS: "In November 2000,
+  BCIHS opened Ian Lehman Place at 27
+  West Pender… designed by architect
+  Joe Wai"); and the City non-market
+  housing dataset record at the
+  address (index 361, its geom point
+  inside the way polygon). ARCHITECT
+  FOUND: Joe Wai — the attribution
+  rests on the operator's text actually
+  read (the ART-147 receipt-accuracy
+  rule), not on any concurring
+  authority. OPENED November 2000 —
+  the operator's history, OSM
+  start_date 2000 and the City
+  occupancy_year 2000 agree (the
+  operator's archived profile dates it
+  November 1, 2000); no date conflict.
+  UNITS 98, two sources: the City
+  dataset record's design fields sum
+  to 98 (accessible 1br 6 + accessible
+  studio 5 + standard 1br 10 + standard
+  studio 77), and BC Gov news release
+  2012ENER0071-000829 concurs verbatim
+  ("provides 98 affordable
+  apartments"). STOREYS: OSM's
+  building:levels=5 is the ONLY
+  textual source — no second source
+  states a count; the grounding
+  photographs show five (a rusticated
+  stone ground floor + four brick
+  floors) and the portrait follows
+  them, the single-source position
+  stated plainly. NAME VARIANT
+  disclosed, never normalized: the
+  City dataset spells the project
+  "Ian Leman Place" (index 361), the
+  operator's own archived VNHS pages
+  use "Ian Leman Place" too, and a
+  meta.ai place listing also reads
+  "Ian Leman Place"; OSM and the
+  current BCIHS site say "Lehman".
+  The geometry's "Ian Lehman Place"
+  governs. HERITAGE NEGATIVE proven
+  two ways (run by the lane): (1) the
+  City heritage-sites dataset distance
+  query, 300 m from the way centroid,
+  returned 122 records — NO record at
+  27 W Pender St and NO "Lehman" hit
+  anywhere (the W Pender records
+  present are all neighbours); (2) the
+  full CRHP-derived list (5,107
+  lines): 0 hits for "lehman", and its
+  West Pender addresses do not include
+  27 (31 W Pender IS listed — the west
+  neighbour's parcel). The building is
+  a 2000 construction in heritage
+  STYLE ("Vancouver Heritage style
+  yellow brick" — the operator's
+  words): style is not a listing or a
+  designation, stated plainly. WEST
+  NEIGHBOUR FENCED: the Pender Hotel —
+  now Skwachàys Healing Lodge and
+  Residence, 31 W Pender St, a separate
+  BCIHS project (opened June 11,
+  2012; 24 supportive units + 18
+  healing-lodge apartments); the
+  Province's own release separates the
+  two sites ("the adjacent site
+  located at 27 W. Pender St."), and
+  the second grounding frame shows
+  this building standing complete
+  beside the Skwachàys construction
+  hoarding — two buildings, never
+  merged. PHOTO HUNT: Wikimedia
+  Commons NEGATIVE (file-namespace
+  search, 30 hits, all unrelated).
+  The operator's current site carries
+  no building photograph. Bing image
+  search: 11 + 35 results, all
+  unrelated noise. DuckDuckGo's image
+  endpoint returned a bot challenge —
+  that scope stopped, disclosed.
+  Flickr's NAME search (22 tiles):
+  personal albums and noise — no
+  building. Flickr's ADDRESS search
+  (24 tiles, 16 downloaded and
+  inspected one by one) returned the
+  grounding frames among postal-
+  history, condo-interior and other
+  noise — all judged, none other is
+  this building. GROUNDING FRAME 1 —
+  Flickr 8387246051, "27 West Pender -
+  c1920s/2012" by entheos_fog (the
+  Changing Vancouver rephotographer;
+  _b 647×1024 composite, sha256
+  7969e076…; the modern half cropped
+  and studied): this building on the
+  Elmer/McQueen site — yellow-tan
+  brick upper floors with grey stone
+  string-course bands; rusticated
+  grey stone ground floor; a dark
+  green metal-and-glass canopy across
+  the storefronts; two stacked
+  projecting balcony bays with glass
+  balustrades on a round column, left
+  of centre; a stepped glazed bay at
+  the right with one large window per
+  floor; a sliver of the retained
+  Pender Hotel stone facade at the far
+  left edge (the neighbour — fenced,
+  not ours). The description's "the
+  building on the left has only its
+  facade left" is read as that
+  neighbour (the documented Skwachàys
+  facadism), not as this building.
+  GROUNDING FRAME 2 — Flickr
+  5921981301 (sha256 68f9745c…), the
+  side-by-side version of the same
+  rephotograph pair: the same facade
+  standing complete while the Pender
+  Hotel site to its west is behind
+  construction hoarding (~2011) — a
+  second, independent frame of the
+  same elevation, agreeing feature
+  for feature. The operator's archived
+  profile photograph
+  (27_W_Pender_med.jpg) was never
+  itself archived (Wayback CDX: 0
+  captures; four timestamp fetches
+  404) and the live vnhs.ca is
+  unreachable — noted, NOT inspected,
+  grounds nothing (the ART-147
+  noted-not-inspected class). The
+  building's entryway mural (Flickr
+  frame 106411549, sha256 1948c1b0…;
+  the operator's archived murals page
+  documents it: "Ian Leman Place
+  Murals — Feature Artist: Jerry
+  Whitehead… the mural resides in the
+  entryway of the building", Community
+  Works Mural Project, with Stanley
+  Paul, Darryl Clark and Frederick
+  Vielle) is ENTRYWAY/LOBBY art —
+  INTERIOR, recorded, not portrayed
+  (the ART-121 rule). SIGN AUDIT: NO
+  building name sign is visible on
+  the facade in either grounding
+  frame — none portrayed, none
+  invented. Tenant lettering in the
+  frames is DRESSING, recorded not
+  transcribed (a tattoo shop's red
+  neon word in the left storefront; a
+  red-lettered tenant sign at the
+  right storefront, partly behind a
+  tree) — dealt as dark plain
+  storefronts. Door numerals: none
+  legible in either frame — none
+  dealt. BUILD: master-a ACCEPTED
+  (1600×1600, sha256 315bf097…) with
+  one disclosed correction (below):
+  yellow-tan brick with coursing,
+  grey stone string bands at every
+  floor, rusticated stone ground
+  floor, the green canopy full-width,
+  recessed entry left of centre, the
+  balcony pair at the photographed
+  levels on their round column, the
+  stepped glazed bay at the right,
+  flat parapet — and THREE lit
+  windows. THE CORRECTION — SURPLUS
+  LIT-WINDOW DARKENING (a new
+  disclosed correction class; the
+  ART-129 return-to-documented-state
+  class, region-scoped to the two
+  window rectangles): master-a dealt
+  three lit windows where the family's
+  night device is exactly one. The two
+  surplus windows (the fourth-storey
+  window partly behind the upper
+  balcony, master x 601..658,
+  y 485..637; and the third-storey lit
+  window, master x 601..658,
+  y 750..902) had their warm pixels
+  (7,221 + 7,396 px) returned to the
+  master's own dark window glass,
+  median (12,14,27) sampled from a
+  dark window interior; the frames and
+  all other fabric are untouched. The
+  kept lit window (fourth storey,
+  centre; master x 733..791,
+  y 485..638) held 8,897 tight-amber
+  px before the correction and 8,897
+  after — asserted in the build.
+  Master-b REJECTED (1600×1600, sha256
+  8b423379…): its balcony column
+  stands detached at the far left
+  carrying THREE balcony levels (one
+  at the roof edge), its right bay is
+  a full-height dark glass grid tower
+  where the photographs show a stepped
+  bay with one large window per floor,
+  and it deals a heavy grey cornice
+  band the photographs do not show.
+  Flattening 126,628 px to the family
+  plum (89,25,91) from the master's
+  own plum (77,34,67); interior plum
+  69 px in 15 anti-alias speckle
+  pockets, filled by the interior-slot
+  correction (the ART-120/121 class) —
+  facade leak ZERO. Uniform-stride
+  growth (1.92× wide, 1.93× tall, ≤2×
+  per source line) to 2809×2697, the
+  full canvas = exactly 2× the draw
+  rect. Asset ian-lehman-place.png
+  1,876,153 bytes, sha256 134e3e17…,
+  installed by the chunked-append
+  writer with readback-hash verify;
+  byte-identical across two build
+  runs; visual audit passed (five
+  storeys, exactly one lit window,
+  both darkened windows read as
+  ordinary dark glass, no correction
+  seam — the ART-119 caution). Dealt
+  variations disclosed on the receipt:
+  the master's brick is a deeper gold
+  than the photographs' pale
+  tan-yellow; its storefront glazing
+  is dealt as three wide dark openings
+  where the photographs show finer
+  mullion divisions; its string bands
+  are dealt as full stone bands at
+  every floor (the photographs' bands
+  are subtler); the balcony
+  balustrades carry a small patterned
+  inset the photographs show as plain
+  glass railing; the right bay is
+  dealt sheer where the photographs
+  step it back in two visible
+  setbacks. LIT invariant FIELD-SCOPED
+  (the ART-142/147 shape — the
+  building's yellow brick shares the
+  lit window's colour family, so no
+  flat invariant is claimed): 303,051
+  tight-amber px total = 33,126 inside
+  the one kept lit window's field
+  (x 1277..1390, y 709..1005) +
+  269,925 outside it, being the
+  yellow-brick fabric speckle and the
+  balcony balustrades' small amber
+  insets, both pinned exactly in suite
+  148 (re-confirmed in this pass's
+  suite re-run output). Exactly ONE
+  lit element ships. CHAIN-ORDER NOTE:
+  the next building, Robinson Block
+  (way 904555429), has been the chain's
+  next entry since the ART-021 census
+  (which listed Ian Lehman Place
+  before Robinson Block); a
+  distinct-points recomputation by the
+  lane puts Robinson Block at 364.6 m
+  against this building's 365.9 m — a
+  1.3 m ordering flip between distance
+  methods, disclosed on the receipt;
+  the chain order stands. WO34
+  SIGNATURE LEG verified by this pass
+  FROM THE COMMIT ITSELF (pass 77's
+  method): the suite content extracted
+  from c88afbc hashes to 7ed758dd…
+  (byte-identical to the worktree
+  file) and verifies OK against the
+  .sig extracted from c88afbc (152
+  bytes); manifest entry for
+  7ed758dd…: exactly 1. The WO34 entry
+  ([299753766, 'Ian Lehman Place'] in
+  EXPECTED_NAMES, confirmed verbatim
+  at line 202 of the committed
+  content) and the registry-size
+  assertion 134→135 were added by the
+  lane, which re-signed WO34 at final
+  content per the standing entry rule
+  — the ART-129 failure mode did not
+  recur. Known fossils disclosed on
+  the receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  110 older suites now fronts way
+  904555429 (Robinson Block); WO34's
+  registry-size check still carries
+  its historical label 'registry
+  dresses exactly 100 footprints'
+  (operative value now 135, at line
+  222 of the committed content);
+  History blocks in suites 021–030 end
+  at ART-091. PROOF: suite
+  tools/rfc004_art148_test.mjs 28/28
+  (re-run green by this pass); WO34
+  548/548 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep
+  ART-021..148 = 128/128 suites green
+  per the lane; supersede of suites
+  021–147 run ONCE by the lane behind
+  the two-phase count-guard (asserted
+  before writing: assertions 127,
+  name+prose 127, exactly-131-dressed
+  4 — the guard caught the lane's
+  initial expectation of 2; the 4 are
+  suites 146/147's audit comments, two
+  each — null calls 127, nx-shape
+  17/17/17; verified after: 0 old /
+  127 new). Ledger entry
+  46a8dee55f933d6b, verified present
+  by grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22465). The
+  lane's 137 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (none of
+  the 137 paths appears in git status;
+  the pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..148). Next in chain
+  per the receipt: Robinson Block (way
+  904555429, 364.6 m by the
+  distinct-points recomputation);
+  312 Main excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 96): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

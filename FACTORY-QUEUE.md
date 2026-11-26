@@ -26095,3 +26095,458 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 97 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 96 — ART-149 (Robinson Block),
+  landed in a single commit 1d12200
+  (138 paths). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-150
+  (Music Pavilion, way 867181094) is
+  IN FLIGHT at the time of this pass and
+  is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in passes
+  85–96, and is NOT booked. Boundaries
+  stand as the receipts state them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC004 ART-149 — ROBINSON BLOCK
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-149.md, commit
+  1d12200): the hundred-and-twenty-
+  ninth advance of the RFC-004 art
+  slice, dressed 133 of 353 named
+  polygons. BOOKING: verified on all
+  four legs by this pass — receipt on
+  disk (17,198 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  1d12200, and the committed receipt
+  blob sha256 d6355353… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables:
+  each committed blob hashes to its
+  signed hash, each .sig extracted from
+  1d12200 is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt d6355353…,
+  asset robinson-block.png
+  0c59f0a2…, building-art.js
+  57c5b7b3…, suite
+  tools/rfc004_art149_test.mjs
+  ac2a23ce…, WO34 fcddc447…. (The lane
+  had signed and re-verified all five
+  at final content before committing
+  and again from the commit itself;
+  this pass verified independently
+  anyway, per pass 91's lesson.)
+  IDENTITY: live OSM way 904555429 v2
+  (changeset 165406137):
+  building=commercial,
+  building:levels=2,
+  building:material=brick,
+  start_date=1889, 46 Water Street,
+  name "Robinson Block",
+  heritage:website → CRHP place 1172,
+  wikidata Q102227006. ONE whole
+  building — a long narrow
+  quadrilateral, ≈10.5 m of Water
+  Street frontage on its north edge by
+  ≈44 m deep — not a structure, not a
+  complex part, not an amalgamation.
+  CRHP 1172 (read in full by the lane):
+  Robinson Block; formally recognized
+  2003/01/14; listed on the Canadian
+  Register 2004/02/27; other name
+  Franks Building; construction date
+  1889. A two-storey commercial
+  building, exterior brick, south side
+  of Water Street in Gastown: the 1889
+  front plus a rear half constructed
+  c. 1905–1909; association with
+  Zebulon Franks (Jewish immigrant
+  from Russia, arrived 1887; his
+  general supply store moved here from
+  Carrall Street in the early 1890s,
+  continued after his death as
+  Y. Franks Appliances); a 1960s
+  renovation obscured the original
+  front facade (stucco over the
+  stonework, front brickwork and
+  original windows replaced).
+  WIKIDATA VERIFIED as this building:
+  Q102227006's coordinates
+  (49.283529, −123.105474) fall inside
+  the way's bounding box and its CRHP
+  external-id (P477) = "1172", matching
+  the way's heritage:website — the
+  check ran and passed (the ART-113
+  discipline). CITY HERITAGE-SITES
+  DATASET HIT (the lane's query,
+  paginated, 151 records within 300 m
+  of the way centroid): "46 WATER ST |
+  Robinson Block | eval C | municipal
+  designation Yes | HRA Yes".
+  HERITAGE STATUS AT ITS TRUE LEVEL:
+  VHR C evaluation + municipally
+  DESIGNATED + HRA in place + CRHP
+  formally recognized — a stronger
+  state than ART-144's C-listing /
+  designation-No and ART-148's
+  negative, stated exactly. DATE
+  SPLIT disclosed, never settled:
+  1889 (CRHP, OSM start_date, the
+  building's own plaque) vs the City
+  Council administrative report of
+  January 13, 2004, which carries
+  "constructed in 1887 or 1888" in its
+  heritage section. ORIGINAL (1889)
+  ARCHITECT: NOT FOUND — CRHP 1172
+  names no architect, and none appears
+  in the Council report, the plaque,
+  Wikidata or HMdb; stated plainly.
+  REHABILITATION ARCHITECT: Busby +
+  Associates Architects submitted the
+  2004 HRA application on the owner's
+  behalf (the Council report's DE407842
+  file: HRA authorized, density bonus
+  45,500 sq ft transferable, facade
+  grant $50,000, reconstruction of the
+  original facade among the project
+  differences) — attributable ONLY as
+  the rehabilitation architect, never
+  promoted to the building's architect
+  (the ART-147 rule). Rehabilitation
+  completed 2006, per the building's
+  own plaque. STOREYS agree at 2
+  everywhere (OSM, CRHP, Council
+  report, photographs) — agreement
+  stated, not manufactured. NO source
+  read states a unit or room count;
+  none is claimed. NAME-COLLISION
+  TRAP, fenced: the "Town and Robinson
+  Block", 214 Carrall Street (CRHP
+  2513; dressed under ART-141, way
+  136571585) is a DIFFERENT building —
+  also 1889, also two-storey Victorian
+  Italianate masonry — and ITS
+  architect Charles Osborn Wickenden
+  and contractor McGhie and McLuckie
+  belong to the Carrall building and
+  were NOT imported to 46 Water (the
+  ART-147 receipt-accuracy rule). The
+  HPC list rows confirm the split
+  (idm=1172 at this building's
+  coordinates, its named image
+  "Robinson Block - Franks Building
+  2.jpg"; idm=2513 at 214 Carrall).
+  PHOTO HUNT: nine Commons files
+  downloaded and SHA-1-verified
+  against the Commons API records
+  before grounding anything (all nine
+  matched exactly), judged
+  SEQUENTIALLY one read at a time (the
+  ART-105 rule); the Commons category
+  mixes both Robinson buildings and
+  the Kane Block, and descriptions are
+  uploaders' claims, recorded not
+  adopted. GROUNDING — rb-03
+  (2300×2201, sha1 6f56e421…), the
+  definitive frontal frame: salmon-red
+  painted brick upper floor, FIVE tall
+  arched windows with moulded arch
+  surrounds and keystones, black
+  dentilled cornice, black storefront
+  (transom row + three large display
+  windows), recessed red-brick entry
+  bay at the left carrying transom
+  numeral "44", wooden door with
+  frosted glass at the right carrying
+  transom numeral "46", City heritage
+  plaque on the right pier. GROUNDING
+  — rb-02 (1884×3100, sha1
+  b6b025d0…): the same facade from
+  slightly east, agreeing feature for
+  feature. GROUNDING —
+  robinson-block.jpg (1600×1060, sha1
+  11d29cc5…, 2012-09-09): oblique
+  street view, the same facade; a
+  tenant blade sign is dressing.
+  GROUNDING — franks-2 (365×600, sha1
+  5dd405db…): the HPC list's OWN named
+  image for CRHP 1172, the same facade
+  front-on; its Commons caption
+  ("after restoration in late 1990's")
+  sits against the plaque's 2006
+  rehabilitation date — an uploader's
+  claim, recorded, not adopted. The
+  grounding frames match the Council
+  report's archival description of the
+  reconstructed original facade ("five
+  tall windows, topped by a curved
+  arch, above a typical storefront").
+  PLAQUE FRAMES — rb-01 (1578×1697,
+  sha1 7603b69b…) and franks-3
+  (558×600, sha1 a8e73053…): two
+  photographs of the SAME City
+  heritage plaque mounted on this
+  building's right pier (rb-03 shows
+  it in situ). rb-01's Commons
+  description misaddresses the plaque
+  photograph to "28–38 Water St" — the
+  Terminus Hotel's address (ART-141);
+  the description is the uploader's
+  error, and the plaque's identity
+  rests on its text + rb-03's in-situ
+  view, not the description. The
+  plaque's full text is recorded on
+  the receipt; it is SHARED with the
+  Kane Building (50 Water Street, the
+  west neighbour), and its second
+  paragraph is the NEIGHBOUR's text —
+  fenced, never inherited. HISTORIC
+  STATE, fenced — franks-1 (254×600,
+  sha1 ee46e7fb…) and rb-04
+  (630×1491, sha1 a09af7e3…): the SAME
+  building in its pre-reconstruction
+  1960s state (flat stucco facade,
+  teal corner pilaster, yellow
+  storefront band, ONE wide
+  second-floor window) — massing
+  context only, never the current
+  facade (the ART-122/123/134 rule);
+  the set's 2012 EXIF dates are the
+  photographer's set dates and cannot
+  date the depicted state — the plaque
+  proves the rehabilitation was
+  complete in 2006. REAR, recorded not
+  portrayed — franks-4 (332×600, sha1
+  9ee7772c…): the Trounce Alley rear
+  elevation, an undrawn elevation (the
+  ART-129 rule). A tenth candidate
+  (the 44 Water Street plaque
+  photograph) was NOT downloaded: two
+  legible photographs of the same
+  plaque were already in hand,
+  disclosed. SIGN AUDIT: NO building
+  name sign exists on the facade in
+  any frame — none portrayed, none
+  invented. The City heritage plaque
+  is permanent marker fabric on the
+  right pier — dealt as a PLAIN panel
+  (the ART-141/147 rule), its text
+  recorded in full on the receipt.
+  TRANSOM NUMERAL "44": glyph-verified
+  on a native crop of rb-03 AND dealt
+  cleanly by master-a — PORTRAYED (the
+  ART-144 transom-numeral rule).
+  TRANSOM NUMERAL "46": glyph-legible
+  on rb-03 but NOT DEALT — both masters
+  malformed the "6" beyond reading,
+  and two photo-stencil extractions
+  from rb-03 failed on the frosted
+  glass (threshold masks caught glare
+  streaks, never a clean 6; attempts
+  preserved in the lane's scratch) —
+  the numeral is recorded on the
+  receipt, its panel dealt PLAIN via
+  the disclosed whole-cell fill
+  (below). Tenant lettering (the
+  "m0851" and "DON'T TALK TO
+  Strangers" blades, window text) is
+  DRESSING, recorded not transcribed;
+  the neighbour's "INFORM" window
+  lettering stands on the Kane
+  Building's fabric — recorded, not
+  transcribed (the ART-100/101 rule).
+  BUILD: master-a (1920×1280, sha256
+  e9e27a25…) ACCEPTED with one
+  disclosed correction (below):
+  salmon-red facade, five arched
+  windows with keystone surrounds,
+  black dentilled cornice with
+  corbels, black storefront with three
+  dark display windows, recessed brick
+  entry bay at the left with "44"
+  dealt glyph-legibly (verified on a
+  native crop by the lane), wooden
+  door at the right, plain plaque
+  panel on the right pier, exactly ONE
+  lit window (the centre upper
+  window). Master-b (1920×1280, sha256
+  42426461…) REJECTED: it deals TWO
+  lit windows (the family's device is
+  exactly one), a black right door
+  where the photographs show a warm
+  wooden door, and heavy multi-pane
+  grid sashes the photographs do not
+  show (the real sashes are
+  two-over-two). THE CORRECTION —
+  WHOLE-CELL FILL (the ART-145
+  glyph-cell class, region-scoped to
+  the panel cell): master-a's dealt
+  "46" — its "6" a blocky blob — was
+  removed by filling the WHOLE transom
+  panel cell (master x 1452..1558,
+  y 908..942; 3,745 px) with the
+  panel's own interior colour
+  (16,16,17), sampled from the
+  glyph-free strip of the same panel.
+  A first pass that erased only the
+  bright glyph pixels left a dark
+  GHOST GLYPH of the malformed "6" —
+  caught on the built-asset crop audit
+  and replaced by the whole-cell fill
+  before anything shipped; the built
+  door crop was re-audited clean (the
+  whole-cell-erase + crop-audit
+  precedent: a partial erase of a
+  malformed glyph is not an erase).
+  The "44" cell and all other fabric
+  are untouched; bright-amber asserted
+  unchanged through every step (15,275
+  px in the master, before and after).
+  Flattening 56,818 px to the family
+  plum (89,25,91) from the master's own
+  plum (corner median (93,45,86));
+  interior-slot correction filled
+  34 px in 6 anti-alias speckle
+  pockets — facade leak ZERO.
+  Placement: uniform-stride plan —
+  width shed 0.954× to the full canvas
+  width 1406, height grown exactly
+  2.000× (the per-line bound) to 2298,
+  centred on the 1406×3004 canvas =
+  exactly 2× the draw rect
+  (1406.12×3003.60). Asset
+  robinson-block.png, sha256
+  0c59f0a2…, installed by the
+  chunked-append writer with
+  readback-hash verify; byte-identical
+  across two build runs; visual audit
+  passed (two storeys, five arches,
+  exactly one lit window, plain "46"
+  panel, no correction seam — the
+  ART-119 caution). Dealt variations
+  disclosed on the receipt: the unlit
+  windows carry cream blinds in their
+  upper sashes (the photographs show
+  blinds in several windows); the
+  storefront glass is dealt as blank
+  dark panels at night; the facade is
+  vertically stretched by the canvas's
+  stride plan (the draw rect is
+  footprint-driven); the dealt brick
+  entry bay shows exposed red brick
+  inside the recess, as photographed.
+  LIT invariant FIELD-SCOPED (the
+  ART-142/147 shape): 29,060
+  bright-amber px total = 28,914
+  inside the one lit window's field
+  (x 654..751, y 945..1493) + 146
+  outside it, being the wooden door's
+  warm highlight speck (25 master px,
+  grown by the stride plan) plus
+  window-edge anti-alias, both pinned
+  exactly in suite 149 (re-confirmed
+  in this pass's suite re-run output).
+  Exactly ONE lit element ships.
+  CHAIN-ORDER NOTE: ART-148's
+  disclosed method-ordering flip
+  stands — this way sits at 364.6 m by
+  the distinct-points centroid method,
+  1.3 m nearer than Ian Lehman Place's
+  365.9 m by that method; the chain
+  order follows the receipts and is
+  not re-litigated. WO34 SIGNATURE LEG
+  verified by this pass FROM THE
+  COMMIT ITSELF (pass 77's method):
+  the suite content extracted from
+  1d12200 hashes to fcddc447…
+  (byte-identical to the worktree
+  file) and verifies OK against the
+  .sig extracted from 1d12200 (152
+  bytes); manifest entry for
+  fcddc447…: exactly 1. The WO34 entry
+  ([904555429, 'Robinson Block'] in
+  EXPECTED_NAMES, confirmed verbatim
+  at line 203 of the committed
+  content) and the registry-size
+  assertion 135→136 were added by the
+  lane, which re-signed WO34 at final
+  content per the standing entry rule
+  — the ART-129 failure mode did not
+  recur. Known fossils disclosed on
+  the receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  109 older suites now fronts way
+  867181094 (Music Pavilion); WO34's
+  registry-size check still carries
+  its historical label 'registry
+  dresses exactly 100 footprints'
+  (operative value now 136, at line
+  223 of the committed content);
+  History blocks in suites 021–030 end
+  at ART-091. PROOF: suite
+  tools/rfc004_art149_test.mjs 27/27
+  (re-run green by this pass — this
+  building has no stone ground band,
+  so no eighth palette check: the
+  check set follows the fabric); WO34
+  552/552 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep
+  ART-021..149 = 129/129 suites green
+  per the lane; supersede of suites
+  021–148 run ONCE by the lane behind
+  the two-phase count-guard (asserted
+  before writing: null-substring 128,
+  nx-find 18, fallback 18, carries 18,
+  dressed assertions 128, labels 128,
+  audit comment lines 3, prose way-id
+  lines 3, new way id 0 — all matched;
+  verified after: way 904555429
+  remains ONLY in the 3 prose lines
+  (art141's fencing line, art148's two
+  header lines), 867181094 ×182 on
+  executable lines, '=== 133' ×128,
+  no 'exactly 132' left). Ledger entry
+  fdce5a725e95f454, verified present
+  by grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22468). The
+  lane's 138 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (none of
+  the 138 paths appears in git status;
+  the pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..149). Next in chain
+  per the receipt: Music Pavilion (way
+  867181094, 368.7 m); 312 Main
+  excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 97): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

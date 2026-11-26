@@ -9419,6 +9419,7 @@ export const BUILDING_ART = new Map([
   [136255880, 'hickey-block'],
   [1496426574, 'rees-and-higgins-block'],
   [512160936, 'hotel-metropole'],
+  [295876023, '312-main'],
 ]);
 
 export function buildingArtKey(building) {

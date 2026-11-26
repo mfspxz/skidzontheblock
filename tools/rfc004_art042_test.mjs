@@ -100,7 +100,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 156 named polygons dressed after ART-080', dressedNamed.length === 156,
+check('audit: exactly 157 named polygons dressed after ART-080', dressedNamed.length === 157,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Vancouver Police Annex: registry, geometry, asset, placement ---
@@ -110,7 +110,7 @@ check('geometry carries way 297829048', Boolean(src));
 check('way 297829048 is Vancouver Police Annex', src && src.name === 'Vancouver Police Annex', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to vancouver-police-annex', buildingArtKey({ id: ID }) === 'vancouver-police-annex');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136258921 }) === null);
+  buildingArtKey({ id: 153486642 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'vancouver-police-annex.png');
 check('asset vancouver-police-annex.png exists', existsSync(file));

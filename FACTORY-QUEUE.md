@@ -37372,3 +37372,322 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 128 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 127 — ART-180 (Grand Union
+  Hotel), landed in a single commit
+  0ab7cfb (169 paths) on parent 5498d77
+  (pass 127). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  ART-180 carries a recovery history
+  this pass books in full in the entry
+  below: the original lane hit a total
+  upstream image-generation outage and
+  stopped cleanly with the hunt complete
+  and no commit; an audit-first
+  completion lane audited the hunt
+  against its sources, closed its one
+  open leg, and shipped the portrait.
+  TWO scope items are carried here, NOT
+  booked: (1) ART-181 (Leeson, Dickie,
+  Gross & Co. Warehouse, way 136258919 —
+  the chain's next, computed from the
+  shipped geometry by the ART-180
+  completion lane) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–127, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-180 — GRAND UNION HOTEL
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-180.md, commit
+  0ab7cfb): the hundred-and-sixtieth
+  advance of the RFC-004 art slice,
+  dressed 164 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (11,335
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 0ab7cfb, and the
+  committed receipt blob sha256
+  985d366e… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from 0ab7cfb is 152
+  bytes and verifies OK against the
+  extracted committed content, manifest
+  entries exactly 1 each (receipt
+  985d366e…, asset grand-union-hotel.png
+  384f8eac…, building-art.js 829238a1…,
+  suite 180 29400a9e…, WO34 9d5f406f…).
+  IDENTITY: stored name 'Grand Union
+  Hotel' read programmatically from the
+  shipped geometry — 4 distinct nodes,
+  bounds 651.77 × 1181.96 game px,
+  anchor 427.6 m, genuinely undressed at
+  lane start. OSM way v8: 74 West
+  Hastings Street, building:levels=3,
+  tourism=hotel, roof:colour=#7B7A7F,
+  no heritage/wikidata/architect/
+  start_date tags. The name is a
+  RELOCATED PREDECESSOR's — the hotel
+  moved here in 1916 from 32 W Hastings;
+  the standing building was built 1913
+  as Bergman's Café/Rooms (single-source
+  class, labelled). ARCHITECT: NOT
+  FOUND — stated negative. Today: Grand
+  Union Pub (240-seat, Liquor Primary
+  002846 — confirmed on the
+  court-ordered sale listing read live
+  (Corbel/LoopNet) by the completion
+  lane) + SRO units, the count VARIES
+  between the listing's own texts (35 vs
+  37) — disclosed variance, never
+  settled. The painted 'OFF SALES /
+  DANCING' east-wall board is recorded
+  as tenant dressing, not transcribed.
+  HERITAGE: NEGATIVE, proven THREE ways
+  — the City heritage-sites dataset was
+  run LIVE (135 records within 300 m):
+  ZERO inside the way by an explicit
+  point-in-polygon test, none at 74 W
+  Hastings, and the full-dataset 'Union'
+  name search returns only the Union
+  Bank Building (id 2292, ART-177's,
+  fenced); the cached CRHP list (sha256
+  d9f06814…, verified as the real list
+  via the Lipsett entry idm 2525) holds
+  NO Grand Union row among 340; the VHF
+  Site Finder slug for 74 W Hastings
+  returns 404 — no page (this third leg
+  was closed by the completion lane; the
+  original lane had left it as an open
+  micro-item, recorded as a hunt limit
+  on its scratch record). PHOTOGRAPHS:
+  grounding photograph Commons frame —
+  SHA-1 VERIFIED (f464f025…): 3 storeys,
+  buff-red brick, 6 bays per upper floor
+  (5 crop-verified + 1
+  blade-sign-occluded; a 7th bay tested
+  and disproven), stone sill/lintel
+  bands, parapet unphotographed (dealt
+  plain from flat-roof evidence,
+  disclosed), ground floor = recessed
+  alcove, poster window, two doorways,
+  blank brick east. Neighbours fenced:
+  Arco Hotel, Paris Block, Woodward's,
+  the travertine Abbott×Hastings
+  building, the east gravel
+  lot/community garden. SIGNS
+  glyph-verified for portrayal: the
+  projecting blade sign ('Grand Union /
+  HOTEL' white on red; orange cabinet
+  with black blackletter 'PUB' stacked)
+  and the painted mural band
+  ('VANCOUVER'S FAVORITE COUNTRY MUSIC
+  PUB — ENTERTAINMENT NIGHTLY', plank
+  letters, cowboy guitarist + fiddler
+  figures). BUILD — THE OUTAGE AND THE
+  RECOVERY, booked in full: the ORIGINAL
+  lane completed the entire
+  identity/heritage/photo hunt (all
+  evidence on disk in its scratch dir)
+  and then hit a TOTAL upstream outage
+  at the master-generation step — all 4
+  media.generate_image calls failed
+  upstream-unavailable (3× HTTP 503, 1×
+  HTTP 504, 3 attempts each; an upstream
+  outage, not a prompt or content
+  rejection) — and STOPPED CLEANLY: no
+  master files, no supersede, no WO34
+  edit, no receipt, no signature, no
+  commit, no ledger entry (every one of
+  those asserts a dressed count of 164
+  that did not exist until the portrait
+  shipped). The COMPLETION lane
+  (audit-first) audited the hunt in full
+  against its sources — geometry re-read
+  (name, nodes, bounds, anchor all
+  matching), OSM way v8 record matching,
+  Commons grounding frame SHA-1
+  re-verified (f464f025…), dataset live
+  pull re-checked (135 records, zero
+  inside, none at 74 W Hastings), cached
+  CRHP list sha256 re-verified with
+  Lipsett idm 2525 present and no Grand
+  Union row — closed the open VHF leg
+  (slug 404, no page), read the
+  court-ordered sale listing live
+  (Corbel/LoopNet — the 240-seat Liquor
+  Primary 002846 confirmation and the
+  35-vs-37 SRO variance both come from
+  that read), then generated 4 calls:
+  master-a failed HTTP 504, master-d
+  failed HTTP 503 (3 attempts each,
+  disclosed — the outage was still
+  intermittent); master-b REJECTED (the
+  PUB cabinet dealt as a malformed 2×2
+  'PU/UB' grid); master-c CHOSEN,
+  accepted with NO corrections — 6×2
+  bays, both signs glyph-clean (blade
+  'Grand Union / HOTEL' + vertical
+  blackletter P/U/B; mural phrase
+  complete). Five dealt variations
+  disclosed on the receipt, incl. the
+  mural's FAVORITE/COUNTRY panel swap vs
+  the photograph and the master's
+  caption lines excluded via a
+  largest-component content bbox. Asset
+  grand-union-hotel.png 1304×2448
+  (heightPx 42, re-derived by the family
+  FNV-1a formula), 2,844,731 bytes,
+  sha256 384f8eac…, deterministic across
+  two builds, installed by the
+  chunked-append writer with readback
+  MATCH, visually audited; saved-file
+  enclosed-plum leak ZERO unscoped;
+  border plum exactly family plum
+  (89,25,91). Census on the shipped
+  asset: painted 89.1%; brick 895,832
+  px; dark glass 1,238,487 px; pale
+  stone + mural cream 281,751 px; night
+  mass 65.0%. Flatten 214,110 px;
+  pockets 13,030 comps / 28,726 px
+  (texture-scale crosshatch speckle) all
+  ring-median restored, post-place ZERO.
+  Lit invariant FIELD+COMPONENT-SCOPED
+  (the amber-family blade cabinet
+  disclosed): dealt-amber 6,450 px in
+  the lit field / 14,974 px in the
+  cabinet field / exactly 6 px speckle
+  outside both; tight-amber 3,821 px
+  in-field / 0 out; no amber component
+  ≥200 px outside the two fields. GATES
+  at the completion lane: suite 180
+  25/25 · WO34 676/676 · full ART sweep
+  160/160 · boot BOOT OK — all
+  re-verified from the commit itself by
+  the lane. SUPERSEDE: run ONCE behind
+  the two-phase count-guard over suites
+  021–179 (159 files changed) — BEFORE
+  measured exactly by the lane:
+  390908516 ×176 = 174 operative + 2
+  protected prose; AFTER verified from
+  disk by the lane: 390908516 ×2 prose
+  only, 136258919 ×175 = 174 new + 1
+  protected prose, 299756768 ×11
+  unchanged incl. the suites 176/178
+  protected pair, suite 152's SUPERSEDE
+  NOTE hash-asserted byte-untouched,
+  suite 132's 'litAll === 16500'
+  untouched. WO34 signature leg for
+  ART-180 — verified by this pass from
+  the commit itself (pass 77's method):
+  the committed WO34 content hashes to
+  9d5f406f… (byte-identical to the
+  worktree file) and verifies OK against
+  the .sig extracted from 0ab7cfb (152
+  bytes); manifest entry exactly 1. The
+  lane added its entry ([390908516,
+  'Grand Union Hotel'] — confirmed
+  verbatim at line 234 of the committed
+  content) and the registry-size
+  assertion BUILDING_ART.size === 167
+  (line 254, fossil label 'registry
+  dresses exactly 100 footprints'
+  intact), and re-signed at final
+  content per the standing entry rule —
+  the ART-129 failure mode did not
+  recur. PROOF RE-RUN GREEN BY THIS PASS
+  (all from the repo root): suite 180
+  25/25 (25 PASS / 0 FAIL, ending
+  'ART-180 OK'; tight-amber 3,821
+  in-field / 0 out, amber components
+  ≥200 px outside the lit and cabinet
+  fields ZERO, enclosed-plum leak ZERO
+  unscoped — re-confirmed in the re-run
+  output), WO34 676/676, boot BOOT OK
+  (180 frames), full ART sweep 160/160
+  suites by exit code (021–180, zero
+  failures) + WO34 exit OK. Supersede
+  AFTER state verified by independent
+  grep over suites 021–179 by this pass
+  (NOT re-run): 158 ×
+  'dressedNamed.length === 164' / 0 ×
+  '=== 163' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… identical
+  across 5498d77, 0ab7cfb and the
+  worktree — byte-untouched) / 144 ×
+  'exactly 164 named polygons dressed' /
+  0 × 'exactly 163 named polygons
+  dressed' / 14 × '164 of 353 named
+  polygons dressed' variants / 16 ×
+  'BUILDING_ART.size === 167' (suites +
+  WO34) / 0 × 'BUILDING_ART.size ===
+  166' / 390908516 ×2 in suites 021–179
+  — both prose, measured by this pass:
+  suite 178's NEXT-chain comment (line
+  208) and suite 179's NEXT-chain
+  comment (line 164) / 136258919 ×175 in
+  suites 021–179 (174 operative + 1
+  protected prose, matching the lane's
+  guarded record) / 299756768 ×11 in
+  suites 021–179, unchanged, incl. the
+  suites 176/178 protected pair / suite
+  132's 'litAll === 16500' ×1 present.
+  (Suite 180's own ×4 occurrences of
+  136258919 are its null example, its
+  own subject matter, outside the
+  superseded set.) Ledger entry
+  cde26df6f3b362f2, verified present by
+  grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22602, exactly
+  1 hit, actor art180-lane). The lane's
+  169 paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 169 paths appears
+  in git status; the pre-existing
+  tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..180). NEXT re-verified
+  from the shipped geometry by the
+  completion lane: Leeson, Dickie, Gross
+  & Co. Warehouse (way 136258919, 432.5
+  m) — ART-181, in flight at the time of
+  this pass; then Strathcona Edge (way
+  1190904678, 433.5 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 128): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

@@ -36147,3 +36147,309 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 124 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 123 — ART-176 (London
+  Hotel), landed in a single commit
+  bb8e4de (165 paths) on parent
+  22b74bb (pass 123). It was verified
+  the established way: receipt on
+  disk, wsign verify, the receipt's
+  presence inside its named commit,
+  and the committed receipt blob's
+  sha256 matching the signed file; all
+  five signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD
+  lesson). TWO scope items are
+  carried here, NOT booked: (1)
+  ART-177 (Union Bank Building, way
+  136258921 — the chain's previously
+  named next; the outward march
+  resumes) is IN FLIGHT at the time
+  of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk
+  gate on the two third-party repos),
+  as noted in passes 85–123, and is
+  NOT booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-176 — LONDON HOTEL
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-176.md, commit
+  bb8e4de): the
+  hundred-and-fifty-sixth advance of
+  the RFC-004 art slice, dressed 160
+  of 353 named polygons. BOOKING:
+  verified on all four legs by this
+  pass — receipt on disk (18,052
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside bb8e4de, and the
+  committed receipt blob sha256
+  62a004e4… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from
+  bb8e4de is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt 62a004e4…,
+  asset london-hotel.png 7888300d…,
+  building-art.js 124bdf7b…, suite 176
+  e5c03534…, WO34 a32f9a1c… (key
+  d452a6b7bdefd1ac). IDENTITY (proven
+  fresh by the lane): the way IS in
+  the 353 named set — stored name
+  'London Hotel' read programmatically
+  from the shipped geometry, 10
+  distinct nodes, bounds 1160.76 ×
+  592.40 game px, anchor 417.9 m from
+  Main × Hastings by the
+  distinct-node-centroid convention;
+  the way was genuinely undressed at
+  lane start. OSM live: 208 East
+  Georgia Street, hotel, levels 4,
+  start 1903. CRHP 7889 read in full:
+  Formally Recognized 1986/09/23 under
+  Vancouver Charter s.582 (a Community
+  Heritage Register LISTING), listed
+  on the Canadian Register 2007/08/07;
+  DhRs-477; other name Pacific Hotel;
+  architect n/a; builder Daniel
+  McPhalen (owner / own contractor).
+  The building is TWO STAGES: the
+  1903 three-storey corner section (7
+  widely-spaced segmental windows on
+  Georgia + canted corner) and the
+  1910 four-storey section (4
+  flat-lintel windows). The City
+  heritage-sites dataset was queried
+  LIVE (the estate's cached pull is
+  proven incomplete and cannot carry
+  a negative): exactly ONE record
+  inside the way by an explicit
+  point-in-polygon test over the live
+  59-record 300 m set — id 660, eval
+  C, municipal designation Yes / HRA
+  Yes / provincial No / covenant No;
+  King Block id 661 proven NOT inside,
+  as contrast. The designation rests
+  on Council's 2010-01-19 minutes
+  (read first-hand by the lane):
+  designation as Protected Heritage
+  Property + HRA approved unanimously
+  — the CRHP line still carries the
+  1986 listing; a record-currency
+  difference, disclosed on the
+  receipt, not smoothed.
+  Composition variance disclosed:
+  CRHP's two parts vs the VHF / 2023
+  Council report's 'three adjoining
+  buildings'; 73 SRA vs 72 rooms. The
+  cached CRHP list was located and
+  hash-verified (sha256 d9f06814…,
+  Lipsett idm 2525 check): exactly ONE
+  London Hotel row, idm 7889, no
+  name-collision. PHOTOGRAPHS:
+  grounded in the Wikimedia Commons
+  frame, SHA-1 VERIFIED (60de98a1…,
+  Mpeel, 2018-09-06) — unpainted red
+  brick, canted corner entrance; the
+  CRHP page's own photograph is an
+  earlier painted state, massing only;
+  satellite: one complex, two roof
+  masses. A CROSSED READ is disclosed
+  on the receipt: the first full-frame
+  Commons read returned a different
+  building's scene (a furniture
+  storefront with a HOTEL blade sign)
+  — disproven by the file's own PIL
+  crops and discarded; no such sign
+  exists on this building (the
+  ART-105 crossed-read hazard,
+  caught live). SIGNS: NONE portrayed
+  — no glyph-legible permanent
+  lettering on the Georgia elevation;
+  the historic vertical sign over the
+  corner entry is absent in the 2018
+  frame; the hanging sign is not
+  legible; tenant lettering is
+  dressing. BUILD: five masters
+  generated, judged sequentially;
+  master-e chosen (counts exact
+  everywhere) with ONE disclosed
+  correction (the surplus-lit class):
+  the left of two lit windows returned
+  to the master's own dark glass (rect
+  (1311,755)–(1374,880), sampled from
+  the window above; the kept window's
+  6,445 dealt-amber px asserted
+  identical; the returned rect
+  amber-free on the dealt band and on
+  the loose warm mask its deeper-orange
+  fill required). Six dealt variations
+  disclosed on the receipt (two-face
+  corner bay, parapet band above the
+  1910 cornice, eastern Georgia door,
+  spandrel panels, multi-pane texture,
+  storefront rhythm). Asset
+  london-hotel.png 2322×1253 (heightPx
+  34), 1,330,423 bytes, sha256
+  7888300d…, deterministic, installed
+  by the chunked-append writer with
+  readback MATCH, and visually
+  audited. Census: painted 80.0%,
+  brick 1,106,959 px, glass 1,066,087
+  px, night mass 98.8% (the dark brick
+  sums under 300 — disclosed, not
+  misread). Saved-file enclosed-plum
+  leak ZERO, unscoped; border plum
+  exactly family plum (89,25,91),
+  share 92.4%. Lit: exactly one lit
+  window — dealt-amber 11,431 px all
+  in-field (1830,660)–(2050,960) / 0
+  out; tight-amber core ZERO in/out
+  (the dealt band scopes the
+  invariant, disclosed, the ART-169
+  shape). GATES at the lane: suite
+  176 21/21 · WO34 660/660 · full ART
+  sweep 157/157 (suites 021–176 +
+  WO34) · boot OK. SUPERSEDE: run
+  ONCE behind the two-phase
+  count-guard (155 files) — BEFORE
+  asserted exactly (136962412 ×164 =
+  144 '{ id: … }' + 10 'byId.get(…)' +
+  10 check-names; 136258921 ×0; the
+  dressed/registry forms at their
+  measured counts) → AFTER verified
+  from disk (160/163 forms exact;
+  136962412 ×0; 136258921 ×164); null
+  example moved London Hotel → Union
+  Bank Building. Protected
+  byte-untouched: suite 152's
+  SUPERSEDE NOTE (hash-asserted),
+  '149 of 353 named' ×1, 'London
+  Hotel' prose ×6, 'Union Bank
+  Building' prose ×6, 'Dougall House'
+  ×13, 299755495 ×8, 295876023 ×12,
+  'The Taylor' ×5, 153486642 ×8. THE
+  ANOMALY PICKUP IS COMPLETE (4 of 4:
+  312 Main ART-173, The Taylor
+  ART-174, Dougall House ART-175,
+  London Hotel ART-176 — the four
+  named polygons ART-172's completion
+  lane found unbuilt at smaller anchor
+  distances than the chain's named
+  next); the chain returns to Union
+  Bank Building. WO34 SIGNATURE LEG
+  for ART-176 — verified by this pass
+  from the commit itself (pass 77's
+  method): the committed WO34 content
+  hashes to a32f9a1c… (byte-identical
+  to the worktree file) and verifies
+  OK against the .sig extracted from
+  bb8e4de (152 bytes); manifest entry
+  exactly 1. The lane added its entry
+  ([136962412, 'London Hotel'] —
+  confirmed verbatim at line 230 of
+  the committed content) and the
+  registry-size assertion
+  BUILDING_ART.size === 163 (line 250,
+  fossil label 'registry dresses
+  exactly 100 footprints' intact), and
+  re-signed at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. PROOF
+  RE-RUN GREEN BY THIS PASS: suite 176
+  21/21 (21 PASS / 0 FAIL, ending
+  'ART-176 OK'; dealt-amber
+  outside-field ZERO, tight-amber ZERO
+  in/out, enclosed-plum leak ZERO
+  unscoped — all re-confirmed in the
+  re-run output), WO34 660/660, boot
+  BOOT OK (180 frames), full ART
+  sweep 157/157 (suites 021–176 +
+  WO34, zero failures, run from the
+  repo root). Supersede AFTER state
+  verified by independent grep over
+  suites 021–176 (NOT re-run): 155 ×
+  'dressedNamed.length === 160' / 0 ×
+  '=== 159' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… identical
+  across 22b74bb, bb8e4de and the
+  worktree — byte-untouched) / 144 ×
+  'exactly 160 named polygons
+  dressed' / 0 × 'exactly 159 named
+  polygons dressed' / 1 × 'audit: 160
+  named polygons dressed' + 1 ×
+  'dressed === 160' (suite 165's
+  variants, its size check carried as
+  'registry holds 163 entries') / 11 ×
+  '160 of 353 named polygons dressed'
+  variants / 13 × 'BUILDING_ART.size
+  === 163' (suites + WO34) / 0 ×
+  'BUILDING_ART.size === 162' /
+  136962412 ×0 in suites 021–175 (its
+  8 occurrences / 6 lines sit inside
+  suite 176 itself, its own subject) /
+  136258921 ×166 = the lane's ×164 in
+  the superseded set + 2 in suite
+  176's own null-example check /
+  'London Hotel' prose ×6 (suites 145,
+  163, 164, 173, 174, 175, one each) +
+  5 lines in suite 176 itself /
+  'Union Bank Building' ×16 in suites
+  021–175 (6 prose + 10 check-names,
+  the lane's AFTER total) + 2 in suite
+  176 = 18 total / 'Dougall House'
+  ×13 / 299755495 ×8 occurrences (6
+  lines, all inside suite 175) /
+  295876023 ×12 occurrences (10
+  lines) / 'The Taylor' ×5 / 153486642
+  ×8 occurrences (6 lines, all inside
+  suite 174) / suite 165's '149 of 353
+  named' ×1 — matching the lane's
+  guarded record (line counts vs
+  occurrence counts reconciled: three
+  ids sit twice on single lines).
+  Ledger entry 71494677de73e54c,
+  verified present by grep in the
+  ledger by this pass (ledger-0001.
+  jsonl seq 22583, exactly 1 hit,
+  actor art176-lane). The lane's 165
+  paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 165 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..176). Next in chain
+  per the receipt: Union Bank Building
+  (way 136258921, 420.2 m) — ART-177,
+  in flight at the time of this pass.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 124): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

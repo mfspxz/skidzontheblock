@@ -107,8 +107,8 @@
 // lit window); the predicate isolates exactly 23,806 px on
 // the asset, ALL inside field x 1109..1217, y 1166..1424,
 // zero strays. This suite pins the shipped state: the audit
-// now counts 353 named polygons with exactly 117 dressed;
-// the null example moves to The Packing House (way 136251338).
+// now counts 353 named polygons with exactly 118 dressed;
+// the null example moves to the Stanley Hotel (way 136251337).
 import { readFileSync, existsSync } from 'node:fs';
 import { DTES_BUILDINGS } from '../client/js/dtes-geometry.js';
 import {
@@ -156,11 +156,11 @@ check('WO-4 storefront card funky-winker-beans still present',
 check('WO-4 storefront card the-44 still present',
   STOREFRONT_CARDS.some((c) => c.key === 'the-44'));
 
-// audit: 353 named polygons, exactly 117 dressed
+// audit: 353 named polygons, exactly 118 dressed
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 117 named polygons dressed', dressedNamed.length === 117);
+check('exactly 118 named polygons dressed', dressedNamed.length === 118);
 
 // Santiago Lodge identity
 const sl = DTES_BUILDINGS.find((b) => Number(b.id) === 297830102);
@@ -169,10 +169,10 @@ check('way 297830102 is named Santiago Lodge',
   sl && sl.name === 'Santiago Lodge');
 check('buildingArtKey resolves Santiago Lodge to santiago-lodge',
   buildingArtKey({ id: 297830102 }) === 'santiago-lodge');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136251338);
-check('geometry carries way 136251338 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136251338'})`,
-  buildingArtKey({ id: 136251338 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136251337);
+check('geometry carries way 136251337 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136251337'})`,
+  buildingArtKey({ id: 136251337 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/santiago-lodge.png';

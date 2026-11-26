@@ -4871,6 +4871,171 @@ export const BUILDING_ART = new Map([
   // from the anchor.
   // Receipts/RFC004-ART-133.md.
   [297829057, 'victory-house'],
+  // ART-134: The Packing
+  // House, 21 Water Street
+  // (way 136251338) — the six-
+  // storey MAIN BLOCK of the
+  // Swift Canadian Packing
+  // House and Office Building
+  // (CRHP 2523, the WHOLE
+  // COMPLEX, recognized
+  // 2003/01/14, DhRs-219). The
+  // 1918 two-storey EAST
+  // ADDITION (way 136251324,
+  // ART-123) is the fenced
+  // neighbour sharing the
+  // party edge — the fencing
+  // inverts here. The way's
+  // wikidata Q102361160
+  // denotes the WHOLE COMPLEX
+  // (ART-123's check,
+  // re-verified against this
+  // way's polygon) — checked,
+  // not inherited as this
+  // block alone. History (the
+  // register's): the original
+  // 1912 building, designed
+  // by Swift and Company's
+  // own Construction
+  // Department (in-house
+  // designer — no external
+  // architect is named in any
+  // inspected source, stated
+  // plainly), was a four-
+  // storey meat warehouse and
+  // packing plant; two
+  // storeys were added in
+  // 1925. The main block's own
+  // character-defining
+  // elements (the register's
+  // list): six storeys plus
+  // basement, flat roof,
+  // stepped parapets, high-
+  // fire pressed brick with
+  // narrow mortar joints on
+  // the front facade (common
+  // red brick on the rear and
+  // west), a regular grid of
+  // window openings, precast
+  // concrete sills and window
+  // corner block detailing,
+  // and the ghosting of
+  // 'Swift Canadian Co.'
+  // signs. Name variants
+  // disclosed, never
+  // normalized: Swift
+  // Canadian Packing House
+  // (and Office Building) /
+  // The Packing House / 21
+  // Water; the register's
+  // other names 'Swift Canada
+  // Building No. 1' / 'No. 2'
+  // do not say which number
+  // denotes which block in
+  // any inspected source.
+  // Address conflict
+  // disclosed: 21 Water (the
+  // register; this way; the
+  // operator Low Tide
+  // Properties) vs 1 Water
+  // (the addition way's tag;
+  // gastown.org's address for
+  // the whole complex). The
+  // SOUTH (Water Street,
+  // address and register
+  // front) elevation, west at
+  // LEFT: pale ground-floor
+  // storefront band, five
+  // rows of triple windows
+  // with precast sills, small
+  // square precast panels on
+  // the brick piers, a plain
+  // dark barrel entrance
+  // canopy at the west end
+  // (its '21 / THE PACKING
+  // HOUSE' lettering is
+  // operator dressing —
+  // recorded, not
+  // transcribed; the Aesop
+  // storefront and the '21'
+  // banner are likewise
+  // dressing). SIGN AUDIT:
+  // the raised brass serif
+  // CANADIAN letters with
+  // LIMITED centred beneath,
+  // mounted on the bare brick
+  // between the floor-3 and
+  // floor-4 window rows, are
+  // glyph-verified letter-by-
+  // letter from the Commons
+  // close-up of THIS
+  // elevation → PORTRAYED.
+  // 'SWIFT' — the first word
+  // of the documented
+  // ghosting — is NOT glyph-
+  // legible in any inspectable
+  // photograph of this
+  // elevation (a faint painted
+  // patch only, in the
+  // operator's photograph):
+  // recorded, not transcribed
+  // (the ART-123 rule). The
+  // 1944 photograph's
+  // 'SILVERLEAF LARD' and
+  // "Swift's Premium BACON"
+  // signs stand on the EAST
+  // elevation in a historic
+  // state — recorded, not
+  // transcribed. The proposed
+  // 'Seesaw Unicorn' mural
+  // (DP-2026-00279, GHAPC
+  // minutes 2026-05-20) is a
+  // temporary-installation
+  // PROPOSAL for the east
+  // elevation — not fabric,
+  // not portrayed. Build:
+  // master-b dealt four upper
+  // rows, so one floor unit
+  // (a copy of the top unit)
+  // was inserted above the
+  // second row — a disclosed
+  // floor-unit duplication
+  // that gives the documented
+  // five rows and lands the
+  // sign band between the
+  // floor-3 and floor-4 rows
+  // as photographed; the
+  // dealt parapet step is
+  // more pronounced than the
+  // photographs' shallow step
+  // (dealt variation
+  // disclosed). Interior plum
+  // 1,752 px, diffuse anti-
+  // alias and shadow speckle
+  // across every floor band —
+  // leak class ZERO. LIT
+  // INVARIANT: one window in
+  // the third row from the
+  // top, second bay from the
+  // left, glows amber; the
+  // calibrated predicate
+  // (R>=235, G>=150, 80<=B<=
+  // 130, R-B>=120) is FIELD-
+  // scoped: exactly 12,905 px
+  // inside field x 718..846,
+  // y 1302..1441; facade-wide
+  // the predicate counts
+  // 34,546 px, the difference
+  // being the sign's own brass
+  // (its highlight colour
+  // (255,206,90)-family shares
+  // the amber family — the
+  // sign is documented
+  // permanent fabric, not a
+  // stray light). 339.1 m
+  // from the anchor.
+  // Receipts/RFC004-ART-134.md.
+  [136251338, 'the-packing-house'],
 ]);
 
 export function buildingArtKey(building) {

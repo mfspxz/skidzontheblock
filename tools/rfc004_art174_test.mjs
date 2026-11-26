@@ -96,14 +96,14 @@ check('stored name is exactly "The Taylor"', src && src.name === 'The Taylor', s
 const distinct = new Set(src.points.map(p => p.join(',')));
 check('polygon has exactly 15 distinct nodes', distinct.size === 15, `${distinct.size}`);
 check('registry maps 153486642 to the-taylor', BUILDING_ART.get(153486642) === 'the-taylor');
-check('registry now holds 179 footprints', BUILDING_ART.size === 179, `${BUILDING_ART.size}`);
+check('registry now holds 180 footprints', BUILDING_ART.size === 180, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 176 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 176,
+check('audit: exactly 177 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 177,
   `${dressedNamed.length}/${named.length}`);
-check('null example moved on: International Village (37111511) is not dressed',
-  buildingArtKey(byId.get(37111511)) === null);
+check('null example moved on: Murrin Rectifier Station (136962420) is not dressed',
+  buildingArtKey(byId.get(136962420)) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'the-taylor.png');
 check('asset the-taylor.png exists', existsSync(file));

@@ -212,7 +212,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 175 named polygons dressed', dressedNamed.length === 176);
+check('exactly 175 named polygons dressed', dressedNamed.length === 177);
 
 // CBA Manor identity — the geometry name carries the
 // stored misspelling 'Assocation' (read from the geometry
@@ -227,7 +227,7 @@ check('buildingArtKey resolves the CBA Manor to chinese-benevolent-assocation-ma
 const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136255880);
 check('geometry carries way 136255880 (the next unbuilt slice entry)', !!nx);
 check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136255880'})`,
-  buildingArtKey({ id: 37111511 }) === null);
+  buildingArtKey({ id: 136962420 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/chinese-benevolent-assocation-manor.png';

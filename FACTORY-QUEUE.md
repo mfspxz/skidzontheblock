@@ -31464,3 +31464,403 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 114 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 113 — ART-166 (Lipsett Building),
+  landed in a single commit 3711ab3 (155
+  paths) on parent 345a7be (pass 113).
+  It was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; all five signature legs were
+  additionally verified from the commit
+  itself, per pass 77's method, and the
+  proof legs were re-run by this pass.
+  ART-167 (Somerville Place, way
+  297830109) is IN FLIGHT at the time of
+  this pass and is NOT booked. The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–113, and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-166 — LIPSETT BUILDING
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-166.md, commit
+  3711ab3): the hundred-and-forty-sixth
+  advance of the RFC-004 art slice,
+  dressed 150 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (13,324
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 3711ab3, and the
+  committed receipt blob sha256
+  386eb472… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from 3711ab3 is 152
+  bytes and verifies OK against the
+  extracted committed content, and
+  manifest entries are exactly 1 each —
+  receipt 386eb472…, asset
+  lipsett-building.png 86777a46…,
+  building-art.js 0f61f065…, suite 166
+  0753fac0…, WO34 63c04d62…. IDENTITY —
+  the geometry's name IS the building's
+  own name: the Lipsett Building, 66-68
+  Water Street, Gastown — ONE whole
+  building built in TWO STAGES under ONE
+  listing, proven by satellite overlay
+  (one continuous roof plane under the
+  polygon from Water Street south, both
+  construction halves side by side along
+  the frontage; the roof west of the
+  polygon and the green-roof complex
+  east are neighbours, fenced), ~19.6 m
+  Water Street frontage × ~44 m deep
+  (game-px bounds 984.53 × 1537.12); way
+  136571594, 399.5 m from the Main ×
+  Hastings anchor by the node-centroid
+  convention. EAST HALF 1906, brick with
+  heavy timber frame, built for Edward
+  Lipsett (sail and tent factory) on the
+  site of the former Gold Hotel; WEST
+  HALF 1912, board-formed
+  poured-in-place concrete, almost
+  identical in look — a two-stage
+  construction history, not a date
+  conflict; the CRHP construction date
+  1906/01/01 is the first stage.
+  ARCHITECTS: Dalton & Eveleigh — the
+  firm governs (CRHP + VHF); the way's
+  architect tag names the partners
+  individually, Eveleigh first ("Sydney
+  Morgan Eveleigh;William Dalton"),
+  carried as the way's own attribution;
+  the way's architect:wikidata points at
+  Eveleigh alone (Q23018623). WIKIDATA
+  Q102362984 VERIFIED as this building
+  (fetched live): P477 (CRHP id) = 2525;
+  P625 coords 49.283568, -123.105899
+  INSIDE the way's bbox; P6375 street
+  address "66 Water Street"; P571
+  inception 1906. HERITAGE at its true
+  level: Canadian Register listing CRHP
+  2525 (formally recognized 2003/01/14,
+  listed on the Canadian Register
+  2005/03/08), its Other Name "Gold
+  Building" carried as an other name,
+  never merged (the predecessor on the
+  site was the former Gold Hotel); AND
+  the City heritage-sites dataset record
+  id 2429, 66-68 WATER ST, point
+  49.28350972, -123.10596656 proven
+  INSIDE the way (the live 300 m query
+  paged 146 records; exactly ONE falls
+  inside the bounds), evaluation C,
+  municipal designation Yes, provincial
+  No, HRA No — the dataset's designation
+  fields carry m/p/h suffixes
+  (municipaldesignationm /
+  provincialdesignationp /
+  heritagerevitalizationagreementh) and
+  the intuitive field names return None
+  for every record: a measured trap,
+  disclosed on the receipt. The estate's
+  cached full CRHP Vancouver list
+  (sha256 51e0b1e1…) HOLDS this entry
+  (idm 2525), a positive consistent with
+  the live CRHP page. CONFLICTS —
+  disclosed, never settled: ADDRESS,
+  three variants — 68 (the way's addr
+  tag) / 66-68 (the VHF page + the City
+  dataset) / 66 (CRHP + wikidata P6375).
+  Storeys AGREE at four (CRHP, the way's
+  levels tag, the photographs) —
+  agreement stated, not manufactured
+  into a conflict. FABRIC RULING: the
+  way's building:colour #27201C is
+  proven by photograph to be the dark
+  SIDE/REAR wall colour (the east party
+  wall and the rear are dark-painted),
+  NOT the cream front — photographs
+  govern; the drawn Water Street (north)
+  elevation is a red-brown brick
+  storefront ground floor under a dark
+  sheet-metal storefront cornice, three
+  upper floors of cream/white-painted
+  masonry with twin ribbon window bands
+  per half (dark frames, light stone
+  sills), dark projecting metal parapet
+  cornice, flat roof. PHOTOGRAPHS, every
+  one judged SEQUENTIALLY with PIL crops
+  (the ART-105 rule): the Commons
+  category "Lipsett Building" holds
+  exactly four files, all downloaded and
+  SHA-1-verified against the Commons API
+  before judging — Lipsett Building
+  02.JPG (3164×2359, sha1 7370467f…; the
+  wikidata P18 image), the
+  near-straight-on Water Street front
+  elevation, THE grounding photograph (a
+  red-brick neighbour at the east edge
+  fenced); Lipsett Building 01.JPG
+  (2853×2557, sha1 0e118443…), the
+  oblique from the west, corroboration
+  (white PAINTED BRICK texture on the
+  upper floors, ribbon bands with light
+  stone sills, glass entry doors at the
+  west end; a dark neighbour at the far
+  left fenced); Lipsett Building 03.jpg
+  (1071×1105, sha1 77d7fb4f…), from the
+  east — the foreground stone-faced
+  two-storey building is a NEIGHBOUR,
+  fenced; behind it rises this
+  building's east party wall, tall,
+  dark-painted, with a red-brick edge
+  strip and worn patches (possible
+  ghost-sign remnants, NOT glyph-legible
+  — recorded, not transcribed); Lipsett
+  2.jpg (303×600, sha1 e5e52192…; the
+  cached CRHP list's image for this
+  entry), the REAR (lane) elevation —
+  dark-painted brick, segmental-arched
+  openings matching the CRHP's
+  eastern-half rear character-defining
+  elements — recorded, not drawn (the
+  family draws the street front). SIGNS:
+  NO permanent name sign is documented
+  in any inspected photograph — none
+  portrayed. Tenant awnings (Fabric
+  Night Club; World Wrap Place), a "FOR
+  LEASE" window poster, and blade signs
+  in the frames are changeable dressing
+  — recorded, not transcribed; awnings
+  not dealt. No address numerals are
+  glyph-legible on the drawn elevation —
+  none dealt. No sign is invented
+  anywhere. PORTRAIT — master-b accepted
+  with ONE disclosed correction: correct
+  massing (ground + three upper floors),
+  twin bands of five uniform windows per
+  half per floor with centre pier, stone
+  sills, dark cornice, brick storefront
+  floor with entries, and exactly ONE
+  lit window after the correction.
+  Master-a REJECTED (five upper floors
+  against the documented three; FIVE lit
+  windows; windows dealt as three bays
+  instead of the documented twin bands).
+  Master-c NOT CHOSEN (three bays 3-5-3
+  instead of the documented twin bands;
+  two lit windows). Master-d NOT CHOSEN
+  (the bands' windows dealt at irregular
+  mixed widths; b's uniform ribbon
+  rhythm matches the photographs).
+  CORRECTION 1 (the ART-148 surplus-lit
+  class): master-b dealt TWO adjacent
+  lit windows (middle upper floor, left
+  band); the left-hand one was returned
+  to the master's own dark glass
+  (26,28,32) — 9,143 warm px (r-b >= 60)
+  inside the window rectangle only
+  (glass columns x ≈ 466..525, rows y ≈
+  718..919, both sashes), frame and
+  mullions untouched; the kept window's
+  dealt-amber count asserted identical
+  before/after (7,742 master px).
+  CORRECTION 2 (flatten threshold,
+  caught in-build): the family-usual
+  flatten threshold (distance <= 30 from
+  the master's plum) FLATTENED THE
+  MAROON BRICK PIERS — master-b's dark
+  maroon brick (74,39,44) sits at
+  distance 24..33 from its plum
+  (89,21,72), and the first build's 328
+  "interior pockets" / 98,344 px were
+  the flattened piers being repainted
+  with ring medians; the threshold was
+  set to 12 (the master's background is
+  flat (89,21,72) ±2), after which
+  interior pockets measure ZERO and the
+  brick texture survives untouched —
+  disclosed, never silently shipped.
+  BUILD-HISTORY DISCLOSURE: the first
+  build attempt also used window
+  rectangles covering only the upper
+  sashes and mistook part of the kept
+  window's lower sash for a glow spill
+  (698 px briefly filled with wall
+  colour); the visual audit of the built
+  asset caught both errors; the shipped
+  build's rectangles cover both sashes
+  and it has no spill step; the shipped
+  asset was visually audited clean —
+  exactly one lit window (both sashes
+  amber, no smudge), the corrected
+  window fully dark, brick coursing
+  intact. FIVE dealt variations
+  disclosed on the receipt (the parapet
+  cornice dealt with three stepped cap
+  blocks — ends + centre — where the
+  photographs show a plain projecting
+  metal cornice run; the ribbon bands
+  dealt as five individually framed
+  windows with cream mullion piers per
+  half where the photographs show
+  near-continuous dark-framed bands; the
+  ground floor dealt with two central
+  double doors and two storefront
+  windows per half where the photographs
+  show a run of storefronts with entries
+  at the west end and centre; sills
+  dealt as individual corbelled stone
+  sills under every window where the
+  photographs show a near-continuous
+  sill course under each band; the west
+  half's board-formed concrete texture
+  not dealt — both halves dealt in the
+  same flat cream the photographs show
+  them painted). BUILD: asset
+  lipsett-building.png 1969×3158,
+  804,595 bytes, sha256 86777a46…,
+  installed by the 64 KB chunked-append
+  writer with readback sha256 MATCH,
+  deterministic across two runs;
+  master-b 1344×1792 (sha256 edd56083…),
+  content 1286×1542; flattened 207,593
+  px to family plum, the lit count
+  asserted unchanged through flattening;
+  interior pockets ZERO; enclosed-plum
+  leak ZERO; growth x 1.531 / y 2.000
+  (uniform-stride shed); heightPx 42 by
+  the family's ID-based FNV formula over
+  the way id; painted 87.5%, night mass
+  67.5%, cream-painted masonry 1,757,170
+  px, red-brown brick 380,244 px (≈1.7k
+  of those px are the lit window's
+  amber-fringe anti-aliasing in its
+  rows, disclosed on the receipt),
+  near-black glass 2,362,668 px,
+  charcoal cornice/storefront mass
+  1,389,042 px. LIT invariant scoped to
+  the DEALT-AMBER BAND that isolates the
+  window (the ART-150/162 shape): the
+  master's lit fill is a gradient —
+  (210,139,70) in the upper sash falling
+  to (186,122,68) in the lower sash —
+  BELOW the family's tight-amber line (r
+  >= 225 measures 0 px), so the
+  invariant is asserted on the
+  dealt-amber band (r 175..230, g
+  110..160, b 50..100, r-b >= 100; the
+  brick's r-b ≈ 40, cream r > 230 and
+  plum r-b 17 fall outside it) — exactly
+  23,700 px on the band, ALL inside the
+  lit window's field x 824..901, y
+  1213..1578, speckle outside ZERO —
+  re-confirmed in this pass's suite
+  re-run ("dealt-amber band count is
+  exactly 23,700 px"; "ALL dealt-amber
+  px inside the lit field x 824..901, y
+  1213..1578"). WO34 SIGNATURE LEG
+  verified by this pass FROM THE COMMIT
+  ITSELF (pass 77's method): the suite
+  content extracted from 3711ab3 hashes
+  to 63c04d62… (byte-identical to the
+  worktree file) and verifies OK against
+  the .sig extracted from 3711ab3 (152
+  bytes); manifest entry for 63c04d62…:
+  exactly 1. The WO34 entry ([136571594,
+  'Lipsett Building'], confirmed at line
+  220 of the committed content) and the
+  registry-size assertion 152→153 (line
+  240, fossil label intact) were added
+  by the lane, which re-signed WO34 at
+  final content per the standing entry
+  rule — the ART-129 failure mode did
+  not recur. Known fossils disclosed on
+  the receipt, not cleaned: WO34's
+  registry-size check still carries its
+  historical label 'registry dresses
+  exactly 100 footprints' (operative
+  value now 153, at line 240 of the
+  committed content); History blocks in
+  suites 021–030 end at ART-091; suite
+  165's two header prose count lines
+  ('Registry 152 footprints' and '//
+  count 149 of 353 named polygons (audit
+  below).') left byte-untouched as
+  historical statements in that suite's
+  header (the suite-155 fossil class),
+  not operative checks — verified
+  byte-present by this pass at lines
+  129–130 of suite 165. PROOF: suite
+  tools/rfc004_art166_test.mjs 21/21
+  (re-run green by this pass; its check
+  set follows this building's actual
+  fabric); WO34 620/620 (re-run green by
+  this pass); boot test OK (re-run by
+  this pass, 180 frames); full sweep
+  ART-021..166 green per the lane (146
+  suites); supersede of suites 021–165
+  run ONCE by the lane behind the
+  two-phase count-guard (BEFORE 145 ×
+  'dressedNamed.length === 149' / 144 ×
+  'exactly 149 named polygons dressed' /
+  1 × 'audit: 149 named polygons
+  dressed' / 260 × 136571594 / protected
+  count-recording lines measured 0;
+  AFTER verified by this pass across
+  suites 021–165: 0 ×
+  'dressedNamed.length === 149' / 145 ×
+  'dressedNamed.length === 150' / 144 ×
+  'exactly 150 named polygons dressed' /
+  1 × 'audit: 150 named polygons
+  dressed' / 0 × 136571594 / 260 ×
+  297830109). Two operative variants in
+  suite 165 that the pattern set did not
+  cover were superseded by a guarded
+  targeted pass ('registry holds 152
+  entries' → 153 — verified by this pass
+  at line 152 of suite 165, 'registry
+  holds 153 entries', BUILDING_ART.size
+  === 153; 'dressed === 149' → '=== 150'
+  — verified at line 160, 'audit: 150
+  named polygons dressed'), after which
+  suite 165 runs 18/18 per the lane.
+  Ledger entry 6293ce77c1358599,
+  verified present by grep in the ledger
+  by this pass (ledger-0001.jsonl seq
+  22530, exactly 1 hit). The lane's 155
+  paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (none of the 155 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..166). Next in chain per
+  the receipt: Somerville Place (way
+  297830109, 405.5 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 114): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

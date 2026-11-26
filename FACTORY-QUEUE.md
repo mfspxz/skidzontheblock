@@ -24937,3 +24937,220 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean for
   them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 93 SCOPE
+  NOTE 2026-11-25: this pass records
+  the one completion landed since
+  closure pass 92 — ART-145 (BLUESKY
+  Chinatown), landed in a single commit
+  308bca9 (134 paths). It was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-146
+  (Scholar's Study & Courtyard, way
+  298855118) is IN FLIGHT at the time
+  of this pass and is NOT booked. The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–92, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-145 — BLUESKY CHINATOWN
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-145.md, commit
+  308bca9): the
+  hundred-and-twenty-fifth advance of
+  the RFC-004 art slice, dressed 129 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (14,568 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside 308bca9, and the committed
+  receipt blob sha256 646aafb7…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  SIGNATURES verified by this pass FROM
+  THE COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from 308bca9 is 152 bytes
+  and verifies OK against the extracted
+  committed content, and manifest
+  entries are exactly 1 each — receipt
+  646aafb7…, asset
+  bluesky-chinatown.png ddedd2fd…,
+  building-art.js c91c10d0…, suite
+  tools/rfc004_art145_test.mjs
+  4a3c1489…, WO34 f7531b50…. (The lane
+  had signed and re-verified all five
+  at final content before committing
+  and again from the commit itself;
+  this pass verified independently
+  anyway, per pass 91's lesson.)
+  IDENTITY: ONE whole building polygon,
+  37.4 × 39.8 m = the CD-1 (553) site
+  of 1,471 m², SE corner of Main & E
+  Georgia. The geometry's name is the
+  building's OWN name (Bosa's BLUESKY
+  rental brand, on its own neon sign) —
+  Dalina Café is a ground-floor tenant
+  (dressing). ARCHITECT FOUND: Chris
+  Dikeakos Architects Inc. (DE416715
+  applicant, City CHAPC + Heritage
+  Commission agendas, June 2013).
+  Developer Bosa Blue Sky Properties
+  (Main) Inc.; completed 2016 (BCA
+  roll). CONFLICTS disclosed, never
+  settled: dual address 183 E Georgia
+  (OSM/Bosa) = 633 Main (City
+  rezoning/DP/bylaw); storeys — OSM
+  levels=7 (contradicted by photographs
+  and all design sources, NOT followed)
+  vs rezoning 16 / DP-stage 15 /
+  SkyscraperPage 16 / operator floor
+  plans at numbered levels 2–18; units
+  151 (2012 rezoning) vs 191 strata
+  lots (2026 BCA roll). HERITAGE
+  NEGATIVE proven two ways: City
+  heritage-sites dataset 300 m = 74
+  records, none at either address; name
+  + both addresses 0 hits in the full
+  CRHP-derived list. The building
+  stands in HA-1A Chinatown Historic
+  Area — area zoning/design review,
+  stated plainly as not a listing or
+  designation. Neighbour fenced: 188
+  Keefer (Westbank) behind in both
+  street photos. Overpass area query
+  failed mid-hunt (empty response) —
+  disclosed on the receipt; the
+  one-building finding rests on live
+  OSM + shipped geometry + the repo raw
+  extract. Photo limits disclosed:
+  apartments.com + Flickr images 403'd
+  (not retried, ground nothing); the
+  developer's lifestyle 'overview'
+  image grounds nothing. SIGN AUDIT:
+  the round projecting neon sign IS
+  portrayed — BLUESKY (top arc) / 家
+  U+5BB6 (centre) / CHINATOWN (bottom
+  arc), glyph-verified letter-by-letter
+  and character-by-character on the
+  developer's native entrance
+  photograph (the building's own
+  permanent name sign, the
+  ART-140/141/144 rule). Dalina
+  fascias, FITNESS CENTRE window
+  graphic, FOR RENT boards: recorded,
+  not transcribed. BUILD: portrait =
+  Georgia (north) elevation. Master-c
+  accepted (massing as photographed: 10
+  brick rows, glass mass 5 rows above
+  the roof at the west end, east
+  step-down at 7 rows); master-a
+  REJECTED (17 brick rows + full-height
+  tower strip, past the documented 16
+  storeys); master-b REJECTED
+  (one-floor top band dealt as a
+  3-storey blank wall). Master-c's
+  centre glyph dealt the WRONG
+  character (唐 U+5510) — repaired by
+  the stencil fallback: wrong glyph
+  erased inside its cell only (11,676
+  px), master-a's photograph-verified 家
+  stamped in its place (two direct
+  photo-stencil extractions failed on
+  the dusk photograph's
+  reflections/fragmented neon cores;
+  attempts preserved in scratch,
+  including the first repair's
+  row-broadcast bug, fixed with
+  row-indexed sampling); re-verified
+  visually: BLUESKY / 家 / CHINATOWN all
+  read correctly. Content 1516×1148,
+  flattened to family plum from the
+  master's own (75,21,71) — 1,177,043
+  px, warm-lit unchanged 9,391;
+  interior plum 287 px in 3 café-canopy
+  slivers (see-through class — facade
+  leak ZERO); uniform-stride grow
+  (≤2×/line) to 2394×2260, pasted
+  centred on the 2394×2612 canvas;
+  asset sha256 ddedd2fd…, installed via
+  the chunked-append writer with
+  readback-hash verify; visual audit
+  passed. LIT invariant FLAT: exactly
+  29,282 warm-lit px, 0 strays (the
+  colour family occurs nowhere else in
+  the portrait). WO34 SIGNATURE LEG
+  verified by this pass FROM THE COMMIT
+  ITSELF (pass 77's method): the suite
+  content extracted from 308bca9 hashes
+  to f7531b50… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  308bca9 (152 bytes); manifest entry
+  for f7531b50…: exactly 1. The WO34
+  entry ([295869691, 'BLUESKY
+  Chinatown'] in EXPECTED_NAMES —
+  confirmed verbatim at line 199 of the
+  committed content) and the
+  registry-size assertion 131→132 were
+  added by the lane, which re-signed
+  WO34 at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossils disclosed on the receipt, not
+  cleaned: the '(The Packing House)'
+  null-check label in the suites;
+  WO34's registry-size check still
+  carries its historical label
+  'registry dresses exactly 100
+  footprints' (operative value now 132,
+  at line 219 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art145_test.mjs 28/28
+  (re-run green by this pass); WO34
+  536/536 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep ART-021..145
+  = 125/125 suites green per the lane;
+  supersede run ONCE by the lane behind
+  the two-phase count-guard (124 files,
+  14 nx-shape; count 128→129, null way
+  295869691→298855118, verify bad 0;
+  grep-verified 125/0/125/0). Ledger
+  entry 5383a37b…, verified present by
+  grep in the ledger by this pass. The
+  lane's 134 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (none of the
+  134 paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..145). Next in chain per
+  the receipt: Scholar's Study &
+  Courtyard (way 298855118, 359.8 m);
+  312 Main excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 93): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's
+  mechanism finding).

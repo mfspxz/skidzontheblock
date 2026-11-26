@@ -163,14 +163,14 @@ check('stored name is exactly "Atlantic Furnished Rooms"', src && src.name === '
 const distinct = new Set(src.points.map(p => p.join(',')));
 check('polygon has exactly 5 distinct nodes', distinct.size === 5, `${distinct.size}`);
 check('registry maps 136258923 to atlantic-furnished-rooms', BUILDING_ART.get(136258923) === 'atlantic-furnished-rooms');
-check('registry now holds 156 footprints', BUILDING_ART.size === 156, `${BUILDING_ART.size}`);
+check('registry now holds 157 footprints', BUILDING_ART.size === 157, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 153 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 153,
+check('audit: exactly 154 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 154,
   `${dressedNamed.length}/${named.length}`);
-check('null example moved on: Hickey Block (136255880) is not dressed',
-  buildingArtKey(byId.get(136255880)) === null);
+check('null example moved on: Rees & Higgins Block (1496426574) is not dressed',
+  buildingArtKey(byId.get(1496426574)) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'atlantic-furnished-rooms.png');
 check('asset atlantic-furnished-rooms.png exists', existsSync(file));

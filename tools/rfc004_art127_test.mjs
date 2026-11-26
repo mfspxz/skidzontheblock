@@ -117,7 +117,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 153 named polygons dressed', dressedNamed.length === 153);
+check('exactly 154 named polygons dressed', dressedNamed.length === 154);
 
 // Double Corridor identity
 const dc = DTES_BUILDINGS.find((b) => Number(b.id) === 1369715859);
@@ -126,7 +126,7 @@ check('way 1369715859 is named Double Corridor', dc && dc.name === 'Double Corri
 check('buildingArtKey resolves Double Corridor to double-corridor',
   buildingArtKey({ id: 1369715859 }) === 'double-corridor');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136255880 }) === null);
+  buildingArtKey({ id: 1496426574 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/double-corridor.png';

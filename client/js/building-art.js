@@ -9416,6 +9416,7 @@ export const BUILDING_ART = new Map([
   // 411.6 m from the anchor.
   // Receipt: receipts/RFC004-ART-169.md.
   [297468435, 'albert-block'],
+  [136255880, 'hickey-block'],
 ]);
 
 export function buildingArtKey(building) {

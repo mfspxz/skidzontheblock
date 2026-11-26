@@ -9433,6 +9433,7 @@ export const BUILDING_ART = new Map([
   [295769098, 'ginger'],
   [224056912, 'abbot-mansion'],
   [297968282, 'hugh-bird-residence'],
+  [136570550, 'runkle-block'],
 ]);
 
 export function buildingArtKey(building) {

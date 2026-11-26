@@ -41207,3 +41207,472 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 139 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 138 — ART-191 (Brickhouse),
+  landed in a single commit dbb0249
+  (180 paths) on parent 4b88d2f (pass
+  138). PROVENANCE, stated plainly: the
+  original ART-191 lane committed
+  dbb0249 and then ended with NO final
+  report. An audit-first completion
+  lane audited the work against the
+  commit and its cited sources and
+  found it SOUND, verified all five
+  signatures from the commit itself,
+  re-ran the proof legs, appended the
+  missing ledger entry (id
+  fbc7218f55e17fe4037f860a2dd112109db941
+  99a2e422601910b3f6e1152007, seq 22649,
+  actor art191-lane, carrying the
+  explicit completion note), and ran
+  the post-commit index hygiene (0 of
+  the commit's 180 paths in git
+  status) — no new commit was created
+  and no repair was needed. This pass
+  verified the item the established
+  way: receipt on disk, wsign verify,
+  the receipt's presence inside its
+  named commit, and the committed
+  receipt blob's sha256 matching the
+  signed file; all five signature legs
+  were additionally verified from the
+  commit itself, per pass 77's method,
+  and the proof legs were re-run by
+  this pass (from the repo root — the
+  pass-123 CWD lesson). TWO scope items
+  are carried here, NOT booked: (1)
+  ART-192 (Cook Block, way 136570547 —
+  the chain's next, computed from the
+  shipped geometry by the ART-191 lane)
+  is IN FLIGHT at the time of this pass
+  and is NOT booked. (2) The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–138, and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-191 — BRICKHOUSE
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-191.md, commit
+  dbb0249): the hundred-and-seventy-first
+  advance of the RFC-004 art slice,
+  dressed 175 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (12,811
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside dbb0249, and the
+  committed receipt blob sha256
+  50f54e87… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from dbb0249 is 152
+  bytes and verifies OK against the
+  extracted committed content, manifest
+  entries exactly 1 each (receipt
+  50f54e87…, asset brickhouse.png
+  16f8c7de…, building-art.js
+  9a2563fe…, suite 191 f3ad4f60…, WO34
+  916f815b…) — the same five hashes the
+  completion lane verified. IDENTITY:
+  the stored name 'Brickhouse' was read
+  programmatically from the shipped
+  geometry — 4 distinct nodes (5 raw
+  points), bounds 1090.37 × 263.96 game
+  px (a long east-west bar, ~34.1 m ×
+  ~8.25 m: the west short face fronts
+  Main Street, the long south face
+  fronts the vacant 780 Main lot),
+  centroid 459.1 m from the Main ×
+  Hastings anchor by the distinct-node-
+  centroid convention; live OSM way v5
+  (2024-05-31): name 'Brickhouse',
+  amenity pub, building yes, addr 730
+  Main Street; no levels, wikidata or
+  heritage tags. 'Brickhouse' is a
+  TENANT name (the ART-169/190 shape),
+  carried verbatim in the registry and
+  WO34 with the building identity
+  beside it, never merged: the
+  Brickhouse bar/bistro, opened in 1991
+  by Leo Chow dba 'Brickhouse at
+  Hogan's Alley' (City Council record,
+  2002-06-27: Leo Chow's Class 'C'
+  Cabaret liquor licence application at
+  730 Main Street; Chow's own letter to
+  Council, 2021; 2025 BCSC 2437, style
+  of cause 'Leo Chow dba Brickhouse at
+  Hogan's Alley' — the judgment body
+  once writes 'Lee Chow', a
+  within-source variance, disclosed,
+  never settled). The BUILDING
+  underneath is a two-storey commercial
+  building built in 1904 at 728 Main
+  Street (City of Vancouver Urban
+  Design Panel minutes, 2019-12-11;
+  Chinatown Historic Area Planning
+  Committee agenda, 2017-02-09) with NO
+  name of its own in any source hunted.
+  Its architect was NOT FOUND — a
+  stated negative. Two variances ride
+  with the record, disclosed, never
+  settled: the ADDRESS — 728 Main in
+  the City planning records (the
+  728-796 Main assembly) vs 730 Main in
+  OSM, the court record and the
+  tenant's own use; and the PUB'S FLOOR
+  — the 2019 UDP minutes put the pub on
+  the ground floor, the 2017 UDP
+  minutes on the second floor. FENCES:
+  Ginger (way 295769098, 718 Main,
+  ART-184) is fenced entirely —
+  way-id proximity is not evidence (the
+  ART-189 fence); Creekside Student
+  Residence (796 Main, three storeys,
+  built 1899, SRA) and 207 Union Street
+  (the Jimi Hendrix Shrine building,
+  1925/1926) are separate buildings on
+  the same rezoning assembly — their
+  facts (the SRA, Nora Hendrix, Vie's
+  Chicken) are NOT this building's; the
+  grey stucco building in the Street
+  View frame is 796 Main, fenced by
+  subject; other 'Brickhouse'
+  businesses (Vancouver WA and
+  elsewhere) are fenced by
+  address/coordinates. HERITAGE:
+  NEGATIVE at the current register,
+  proven three ways, with a FORMER
+  listing carried exactly. (1) The City
+  of Vancouver heritage-sites dataset
+  was RUN LIVE (fresh full pull, 2,495
+  records): ZERO records fall inside
+  the way (point-in-polygon against an
+  affine fitted from the way's own OSM
+  nodes, max residual 0.010 px) and NO
+  record exists at 728 or 730 Main —
+  the only 700-block Main Street record
+  is 721 (Murrin Substation, id 1139,
+  evaluationgroup B, every designation
+  flag No) at 81.4 m ACROSS Main, a
+  neighbour, fenced; the nearest record
+  overall, London Hotel id 660 (208-212
+  E Georgia), sits 42.3 m away OUTSIDE
+  the way, not inherited by proximity.
+  (2) The estate's cached CRHP list
+  (sha256 d9f06814…, verified as the
+  real list via the Lipsett row, idm
+  2525) holds NO row for 728/730 Main
+  or 'Brickhouse' (its Main Street rows
+  are only 312, 375, 400, 401, 501,
+  721). (3) The Vancouver Heritage
+  Foundation's Site Finder slug for 730
+  Main returns 404. FORMER status,
+  carried exactly: the CHAPC agenda of
+  2017-02-09 records '728 Main –
+  occupied by a two-storey commercial
+  building built in 1904, was listed in
+  category "C" on the VHR and was
+  delisted in 1994' — formerly VHR
+  category C, DELISTED 1994, not
+  currently listed, NEVER DESIGNATED
+  (urbanYVR corroborates: the buildings
+  'are not on the Vancouver heritage
+  register and are therefore not
+  protected'). District context only:
+  HA-1A Chinatown Historic Area zoning
+  and the historic Hogan's Alley
+  neighbourhood — area facts, not a
+  listing of this building. The
+  2017–2023 rezoning (CD-1 (845), Bylaw
+  13614) proposed reclaiming the front
+  brick façade into the replacement
+  building — a proposal record, not
+  fabric evidence.
+  PHOTOGRAPHS AND SIGNS: exactly ONE
+  inspectable photograph of this
+  building was found: a Google Street
+  View ©2016 frame carried by urbanYVR
+  (1600×906, sha256 f5456912…), judged
+  on sequential reads + PIL crops,
+  showing the WEST (Main Street)
+  facade: red brick, two storeys, tall
+  segmental-arch upper windows (two
+  glyph-clear, the rest behind a street
+  tree), a deep-red painted band
+  between the floors, a ground floor
+  with the tenant's awning, and a
+  stone/concrete base at the north end.
+  Commons holds NO photograph of this
+  building (a 250 m geosearch returns
+  neighbours only; the closest frame
+  depicts a poster pole at W Pender —
+  proximity is not subject). The two
+  urbanYVR 'proposed' frames are
+  RENDERINGS of the unbuilt
+  replacement — fenced entirely (the
+  ART-117 class). The arched painted
+  panel beside the west entrance
+  carries the numerals '730',
+  GLYPH-VERIFIED digit-by-digit (7, 3,
+  0) on PIL crops — but it stands on
+  the west facade, which is NOT the
+  drawn elevation: recorded, NOT
+  portrayed (lettering on undrawn
+  elevations). The tenant's awning
+  lettering 'BRICKHOUSE' (the O of
+  HOUSE dealt as an 8-ball) and the
+  large red letters and 'FOOD BEER
+  MUSIC LOVE' corner sign described in
+  the venue's own posts are DRESSING —
+  recorded, not transcribed; the
+  tenant's sign is dealt as one PLAIN
+  panel. DRAWN ELEVATION: the SOUTH
+  long elevation (the canvas spans the
+  footprint's 1090.37 px east-west
+  axis; the south face fronts the
+  vacant 780 Main lot). NO inspectable
+  photograph of the south elevation was
+  found after the exhausted hunt
+  (Commons none; urbanYVR the west
+  facade + renderings only; the venue's
+  social photographs not inspectable,
+  and secondary summaries of them
+  partly conflated). The portrait is
+  therefore dealt from the DOCUMENTED
+  FACTS (two storeys, 1904, red brick)
+  in the building's own photographed
+  west-facade fabric language —
+  segmental-arch upper windows, the red
+  floor band, the stone base, a
+  storefront ground floor — and the
+  south face's specific arrangement
+  (twelve upper windows; eleven ground
+  windows + a door; the plain sign
+  panel's placement) is JUDGEMENT,
+  labelled as such (the ART-115/167
+  shape). BUILD: 4 generation calls, 4
+  masters landed, 0 failures (scratch
+  audit by the completion lane).
+  Master-a CHOSEN, ACCEPTED CLEAN, NO
+  correction (2736×912, sha256
+  8f09bc40…): the parapet and pale cap;
+  twelve tall segmental-arch upper
+  windows with exactly ONE lit; the
+  deep-red band; eleven ground windows
+  + a door; one plain sign panel at
+  tenant-sign scale; the stone base; no
+  text. Rejected: master-b (a
+  billboard-scale blank panel
+  dominating the ground floor; sparse
+  bays); master-c (the lit window's
+  radiating sunburst halo — an
+  undocumented device); master-d
+  (billboard-scale framed blank panel;
+  ground bays too wide against the
+  documented storefront rhythm). DEALT
+  VARIATIONS disclosed: the facade is
+  drawn at the wide-lot billboard's
+  vertical scale (the footprint runs
+  1090.37 px wide against 263.96 px
+  deep — the family's universal
+  treatment, not a claim about the
+  building's proportions); the south
+  elevation's fenestration arrangement
+  is JUDGEMENT as recorded above; the
+  tenant signage is dealt as one plain
+  panel without lettering. Content bbox
+  by the largest connected component of
+  non-plum (euclidean distance > 35
+  from the master's own plum
+  (136,96,150), the border mode): x
+  102..2644, y 91..862 → 2543×772;
+  growth x 0.858, y 0.751. Background
+  flattened onto family plum (89,25,91)
+  at euclidean threshold 30 from the
+  master's plum — restated with its
+  reason (dist ≤ 12 holds 559,092 of
+  2,495,232 px (22.4%) and the 12–30
+  tail is 3,995 px of background wash
+  gradient, while the 30–35 band (825
+  px) is facade-proximate texture,
+  kept; no documented fabric sits
+  within 35 of the master's plum):
+  31,053 px flattened. Interior pockets
+  ring-median restored: 40 components,
+  61 px at the master crop; post-place
+  1 component, 2 px — the pass running
+  at the suite checker's own
+  4-connectivity. Placed by the
+  family's proportional-sample shed
+  onto the 2181×580 canvas (exactly 2×
+  the draw rect: bounds 1090.37 ×
+  (263.96 + heightPx 26), heightPx by
+  the family's ID-based FNV formula).
+  Asset brickhouse.png 2181×580,
+  2,498,109 bytes, sha256 16f8c7de…;
+  census: painted 98.4%, pale 91,559 px
+  (the parapet cap, the stone base and
+  the plain sign panel), dark mass
+  496,646 px (the dark glass and the
+  ink in one band, named as what it
+  is), brick band 381,633 px (the
+  salmon-red brick field), red band
+  79,746 px (the painted floor band),
+  night mass 61.6% of all pixels. Lit,
+  FIELD-SCOPED (field x 1443..1680, y
+  90..326 — the union of the lit
+  window's dealt ≥ 200 px components:
+  the window body 7,958 px + its
+  stippled glow-wash halo components
+  4,055 / 3,490 / 2,533 px, pad
+  (10,26)): dealt-amber 21,495 px
+  in-field / exactly 13,277 px outside
+  — the salmon brick is AMBER-FAMILY
+  FABRIC (the ART-178/187 shape at
+  field scale): the outside dealt px
+  are dispersed brick speckle (19
+  components ≥ 100 px, the largest 690
+  px at the west end; ZERO components
+  ≥ 1,000 px outside — a second lit
+  window would be a ≥ 6,000-class
+  single body like the window's own
+  7,958 px); tight-amber 1,660 px
+  in-field / exactly 1 px outside (a
+  single isolated pixel; no tight
+  component ≥ 30 px outside the field)
+  — the tight band carries the
+  invariant. Never recoloured to force
+  a band. Saved-file enclosed-plum leak
+  ZERO, unscoped (no see-through
+  fabric dealt); border 5,506 of 5,522
+  px exactly (89,25,91) (99.7% — the
+  silhouette touches the canvas edges
+  at 16 px where the facade spans the
+  full draw rect; stated, not rounded
+  up). Deterministic double-build
+  hash-equal; installed via the
+  chunked-append writer (readback hash
+  MATCH); visual audit passed
+  pre-install. GATES: suite 191 26/26
+  RUN checks · WO34 720/720 · full ART
+  sweep 172 pass / 0 fail (171 suites
+  021–191 + WO34) · boot BOOT OK — all
+  re-verified from the commit itself by
+  the completion lane, and re-run again
+  by this pass from the repo root
+  (suite 191 26 PASS / 0 FAIL, ending
+  'ART-191 OK'; WO34 720/720; boot BOOT
+  OK, 180 frames; sweep 172/172 by exit
+  code). SUPERSEDE: suites 021–190
+  moved behind the two-phase
+  count-guard (measured BEFORE,
+  asserted, written only on exact
+  match, grep-verified AFTER): dressed
+  174 → 175 (169 operative check
+  lines), registry 177 → 178 (26
+  operative size lines), null example
+  Brickhouse (295769099) → Cook Block
+  (136570547). Counts: 295769099 ×210 →
+  ×3 (207 operative occurrences
+  swapped; the 3 survivors are the
+  protected NEXT-chain prose lines in
+  suites 188–190, one of them the
+  wrapped form — the id ends the line,
+  the distance sits on the next);
+  136570547 ×2 → ×209; 'Brickhouse' ×27
+  → ×3; 'Cook Block' ×6 → ×30. Suite
+  165's variant phrasings ('registry
+  holds 177 entries', 'audit: 174 named
+  polygons dressed', dressed === 174)
+  moved in the same guarded pass.
+  Protected way-id totals byte-untouched
+  at ART-190's recorded counts:
+  224056912 ×12, 295769098 ×11,
+  299756769 ×12, 299756768 ×12,
+  390908516 ×12, 136258919 ×11,
+  1190904678 ×11, 297968282 ×12,
+  136570550 ×12, 136570553 ×12;
+  'litAll === 16500' ×1; 147224794 ×12
+  and 297468436 ×12 invariant across
+  the pass; suite 152's SUPERSEDE NOTE
+  line byte-identical before and after.
+  AFTER state verified by independent
+  grep by this pass over suites 021–190
+  (NOT re-run): 169 × 'dressedNamed.
+  length === 175' (170 including suite
+  191) / 0 × '=== 174' / the single
+  remaining 'dressedNamed.length ===
+  155' occurrence is suite 152's
+  protected count-recording line (line
+  167, present exactly once, in that
+  file only, line-hash b4a836bf… under
+  the with-newline sha256 convention,
+  identical across 6f1028c, dbb0249 and
+  the worktree — byte-untouched; the
+  lane's receipt cites a line sha
+  86a0397c… under its own hashing
+  convention, which this pass did not
+  reproduce — byte-identity across the
+  two commits and the worktree is
+  proven directly and governs, the same
+  finding as passes 132–138) / 26 ×
+  'BUILDING_ART.size === 178' over
+  suites 021–190 (27 including WO34) /
+  0 × 'BUILDING_ART.size === 177' /
+  295769099 ×3 in suites 021–190 —
+  protected NEXT-chain prose only, one
+  each in suites 188, 189 and 190 (incl.
+  the wrapped form) / 136570547 ×209 in
+  suites 021–190 (206 new operative + 3
+  protected NEXT prose) / protected ids
+  byte-untouched at the recorded counts
+  above, plus 147224794 ×12 and
+  297468436 ×12 / suite 132's 'litAll
+  === 16500' ×1 present. (Suite 191's
+  own occurrences of its subject id are
+  its own subject matter, outside the
+  superseded set.) Ledger entry
+  fbc7218f55e17fe4037f860a2dd112109db941
+  99a2e422601910b3f6e1152007, verified
+  present by grep in the ledger by this
+  pass (ledger seq 22649, exactly 1
+  hit, actor art191-lane) — appended by
+  the completion lane after the
+  original lane's report died, as its
+  text states. The lane's 180 paths are
+  status-clean after the completion
+  lane's post-commit restore —
+  re-verified by this pass (0 of the
+  180 paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..191). NEXT, re-verified
+  from the shipped geometry by the
+  ART-191 lane: Cook Block (way
+  136570547, 460.4 m) — ART-192, in
+  flight at the time of this pass; then
+  International Village (37111511, 466.3
+  m), then Murrin Rectifier Station
+  (136962420, 468.3 m), then Settlement
+  Building (297830916, 468.6 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 139): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

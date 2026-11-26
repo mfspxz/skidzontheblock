@@ -8042,6 +8042,144 @@ export const BUILDING_ART = new Map([
   // 389.0 m from the anchor.
   // Receipt: receipts/RFC004-ART-159.md.
   [299753781, 'paris-block'],
+  // ART-160: China Villa (way 1031493991),
+  // 300 East Pender Street. The geometry's
+  // name IS the building's own operating
+  // name: a seniors assisted-living
+  // residence operated by the Christ Church
+  // of China at the same address (BC Housing
+  // Zone 6 listing, May 2025: "China Villa,
+  // 300 Pender St E", 51 units -- 48 bachelor
+  // + 3 one-bedroom, 65+, non-profit; the
+  // City non-market housing inventory names
+  // the church as sponsor). The way carries
+  // NO wikidata and NO heritage:website tag
+  // -- nothing to distrust, nothing to lean
+  // on. ONE whole building of a COMPLEX:
+  // satellite imagery with both OSM polygons
+  // projected proves the way is the long
+  // rectangular EAST block of the Christ
+  // Church of China complex on Lot A, Block
+  // 122, Plan VAP13208, DL196; the church
+  // building itself stands on the
+  // neighbouring way 299600872 to the west
+  // (fenced -- church fabric is NOT dealt),
+  // and the tall apartment tower east of the
+  // villa (way 299600873) is a neighbour,
+  // fenced. 13 nodes, 12 distinct; bounds x
+  // 172473.87..174135.72, y 143621.32..
+  // 144159.56 px, 51.9 m x 16.8 m.
+  // HERITAGE NEGATIVE proven two ways: the
+  // City heritage-sites dataset 300 m query
+  // returned 67 records, NONE inside the
+  // way's bounds, none at 300 E Pender, none
+  // named China Villa; the estate's cached
+  // full CRHP Vancouver list (367 rows) holds
+  // 0 hits for "China Villa", 0 for "Christ
+  // Church", no entry at 300 E Pender. The
+  // site's zoning is CD-1 (52B) (By-law
+  // 4393, 1968) -- zoning, NOT a heritage
+  // listing or designation, stated at that
+  // level. The neighbouring CD-1 (396) at
+  // 333 East Pender (Grace Seniors Home) is
+  // a DIFFERENT building -- fenced, its
+  // height limit is not this site's.
+  // CONSTRUCTION: the City property-tax
+  // record for the parcel (PID 008-706-212)
+  // gives year_built 1970; OIC 2348
+  // (1971-07-06) records an Elderly Citizens
+  // Housing Aid Act grant to the church.
+  // The villa was built as part of the
+  // church's relocation project on Parcel A
+  // (the church itself opened around 1974 --
+  // the CHURCH's date, NOT promoted to the
+  // villa's). NO architect found for the
+  // villa or the complex in any source read
+  // -- stated plainly. NO source states a
+  // storey count for the villa -- stated
+  // plainly; the portrait follows the
+  // photographs.
+  // SIGN AUDIT: NO "China Villa" name sign
+  // is documented in any inspected source --
+  // none portrayed, none invented. The
+  // operator's vertical character column
+  // beside the entrance is the OPERATOR's
+  // sign (the church's name) -- recorded,
+  // NOT portrayed (the ART-153 rule). The
+  // small rectangular sign by the entrance
+  // is not legible -- recorded, not
+  // transcribed.
+  // PHOTOGRAPHS: grounding is the complex's
+  // Pender frontage photographs from the
+  // church's own site, a 2016 partner-page
+  // entrance photograph and a 2024 forum
+  // front view, judged SEQUENTIALLY with PIL
+  // crops (the ART-105 rule), plus satellite
+  // imagery with a polygon overlay proving
+  // the complex composition: the villa's
+  // Pender (north) elevation is a tall
+  // off-white stucco wall, largely blank,
+  // with a continuous dark clerestory band
+  // directly under the eave, under a long
+  // shallow brown gabled roof with deep
+  // overhanging eaves; the entrance portico
+  // stands at the EAST end (flat canopy on
+  // posts, steps, handrails, ramp, recessed
+  // glazed doors). Wikimedia Commons holds
+  // NO photograph of this building (geosearch
+  // 250 m zero, 500 m neighbours only) --
+  // hunt limits disclosed on the receipt
+  // (KartaView image hosts unreachable; the
+  // Assisted Living Registry 403'd, its entry
+  // NOT read, no ALR claims made).
+  // PORTRAIT: the Pender (north) elevation
+  // as photographed. Master-a accepted with
+  // NO correction (blank off-white wall,
+  // continuous dark clerestory band with
+  // exactly ONE amber-lit segment, long
+  // brown gabled roof, flat-canopy portico
+  // on two wooden posts at the east end).
+  // Master-b NOT CHOSEN (pitched portico
+  // canopy; lit segment a tiny sliver).
+  // Master-c NOT CHOSEN (broad multi-pane
+  // lit stretch; white glass-block grid
+  // band). Master-d NOT CHOSEN (pitched
+  // shingled portico canopy; white-mullioned
+  // band). Dealt variations disclosed: the
+  // clerestory band is dealt as segmented
+  // dark window units (the photographs show
+  // a continuous dark band); the roof's end
+  // eaves turn slightly (the photographed
+  // east end turns the same way); the
+  // portico's brown panel above the doors
+  // is dealt as the recess shadow.
+  // Build: master plum (81,40,83) measured
+  // from the master's own corners; content
+  // 1876x390 flattened to the family plum
+  // (89,25,91) -- 105,093 px, lit asserted
+  // unchanged through flattening; interior
+  // plum pockets filled with their ring
+  // median (73 pockets, 296 px -- the
+  // ART-120/121/146 interior-slot class),
+  // facade leak ZERO; placement per the
+  // family formula (per-axis stride:
+  // 1876x390 -> 3324x780, growth x 1.772 /
+  // y 2.000, within the 2x bound) on the
+  // 3324x1192 canvas (exactly 2x the draw
+  // rect); deterministic across two runs
+  // (identical sha256). LIT: exactly ONE lit
+  // element -- one segment of the clerestory
+  // band. The invariant is FIELD-SCOPED (the
+  // ART-141/147 shape) to the lit segment's
+  // field x 2037..2250, y 346..496: exactly
+  // 4,582 tight-amber px, ALL inside the
+  // field -- speckle outside ZERO, disclosed.
+  // Asset 3324x1192, sha256 f20716c3fc3c493
+  // c99fa6cd7e6de90b054e7cc2b3f6f191946c3cb
+  // b755ff168c.
+  // 391.6 m from the anchor.
+  // Receipt: receipts/RFC004-ART-160.md.
+  [1031493991, 'china-villa'],
 ]);
 
 export function buildingArtKey(building) {

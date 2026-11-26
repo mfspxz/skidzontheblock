@@ -94,7 +94,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 143 named polygons dressed after ART-080', dressedNamed.length === 143,
+check('audit: exactly 144 named polygons dressed after ART-080', dressedNamed.length === 144,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Carrall Station: registry, geometry, asset, placement ---
@@ -104,7 +104,7 @@ check('geometry carries way 871801428', Boolean(src));
 check('way 871801428 is Carrall Station', src && src.name === 'Carrall Station', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to carrall-station', buildingArtKey({ id: ID }) === 'carrall-station');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 1031493991 }) === null);
+  buildingArtKey({ id: 297424757 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'carrall-station.png');
 check('asset carrall-station.png exists', existsSync(file));

@@ -9186,6 +9186,104 @@ export const BUILDING_ART = new Map([
   // 405.5 m from the anchor.
   // Receipt: receipts/RFC004-ART-167.md.
   [297830109, 'somerville-place'],
+  // ART-168: Atlantic Furnished Rooms
+  // (way 136258923), 81 West Cordova
+  // Street, Gastown. The geometry's name
+  // IS the building's own name. Identity
+  // proven from the way's own evidence +
+  // the registers: the way (addr 81 W
+  // Cordova, heritage=yes mapper tag)
+  // names the building; CRHP 2540
+  // (formally recognized 2003/01/14,
+  // listed 2005/03/08) is titled Atlantic
+  // Furnished Rooms at 81 West Cordova
+  // Street, and the City heritage-sites
+  // dataset record id 2291 (81-85 W
+  // Cordova, eval C, municipal
+  // designation Yes, provincial No, HRA
+  // No) has its point INSIDE the way's
+  // bounds. Built 1906 for the original
+  // owner Baron and Marquis James Canby
+  // Cyprian DeBiddle Cope (site acquired
+  // 1890, family owned until 1927). NO
+  // architect is named in any source
+  // read — a stated negative. ONE whole
+  // building (satellite overlay: one
+  // grey flat roof) on the NORTH side of
+  // Cordova, fronting Cordova on its
+  // SOUTH edge (the drawn elevation);
+  // the current ground-floor tenant
+  // (Neighbour menswear) is a tenancy,
+  // not the building. Address carried
+  // 81 (OSM + CRHP); the dataset and the
+  // VHF Site Finder page carry the range
+  // 81-85 — disclosed, never settled.
+  // Grounding: the register's OWN 2004
+  // front-elevation photograph (City of
+  // Vancouver, via the CRHP page,
+  // sha256-verified) + the register's
+  // character-defining elements: two
+  // storeys, flat roof, tan brick front
+  // with rough-dressed sandstone
+  // detailing, SIX segmental arched
+  // window openings on the second floor
+  // with corbelled recesses, sheet metal
+  // cornice at parapet, ONE cast iron
+  // column at storefront, monolithic
+  // granite storefront threshold blocks.
+  // Commons holds NO photograph of this
+  // building (geosearch 500 m empty;
+  // title searches return neighbours
+  // only) — hunt limit disclosed. SIGNS:
+  // NO permanent name sign is documented
+  // — none portrayed; the two sloped
+  // storefront awnings in the 2004
+  // photograph are tenant dressing,
+  // dealt PLAIN; the pale transom panel
+  // over the wooden entry door carries
+  // text in the photograph that is NOT
+  // glyph-legible at the register
+  // photograph's resolution — dealt as a
+  // plain panel, recorded not
+  // transcribed; no address numerals
+  // glyph-verified — none dealt.
+  // Master-a accepted CLEAN (no
+  // correction): exactly one lit window.
+  // Interior pockets 6,361 / 51,003 px
+  // (enclosed plum-family components
+  // inside glass and shadow areas)
+  // restored by ring median, the ART-163
+  // interior-slot class; a post-place
+  // pass restored a further 122 px of
+  // enclosed plum stranded by the
+  // LANCZOS place step (same class, at
+  // asset scale), and a saved-file
+  // verify+repair loop filled a final
+  // 4 px at the building's base (a
+  // plum-gradient shadow channel whose
+  // ring median was itself plum-family;
+  // filled with the nearest non-plum
+  // pixel's colour by BFS, verified
+  // ZERO on the saved file); built
+  // asset visually audited clean. The lit
+  // window's fill is a PALE amber
+  // gradient sharing the colour family
+  // of the building's own tan brick /
+  // cream stone, so the invariant is
+  // FIELD-SCOPED (the ART-156/165
+  // shape): tight-amber exactly 75 px,
+  // ALL inside the lit field x 471..552,
+  // y 353..678, speckle outside ZERO;
+  // the wider dealt-amber band counts
+  // 5,896 px in-field and 74,207 px of
+  // brick/stone fabric outside,
+  // disclosed.
+  // Asset 886x1182, sha256 255afa565ee014
+  // 875575ccd9fc960a744187802e1316ce43d9
+  // da5b03419de31e.
+  // 409.7 m from the anchor.
+  // Receipt: receipts/RFC004-ART-168.md.
+  [136258923, 'atlantic-furnished-rooms'],
 ]);
 
 export function buildingArtKey(building) {

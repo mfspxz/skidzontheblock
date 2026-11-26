@@ -241,7 +241,7 @@
 // id). Fossil check-names: after this lane's
 // supersede, the '(The Packing House)' null-
 // check label carried by the older suites now
-// fronts way 136258923; WO34's stale 'registry
+// fronts way 297468435; WO34's stale 'registry
 // dresses exactly 100 footprints' label stands
 // at operative 141.
 
@@ -296,7 +296,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 151 named polygons dressed', dressedNamed.length === 151);
+check('exactly 152 named polygons dressed', dressedNamed.length === 152);
 
 // Kane Block identity — the geometry name is the
 // building's own name (CRHP 1173 "Kane Block";
@@ -308,10 +308,10 @@ check('way 136571590 is named Kane Block in the geometry',
   !!kb && kb.name === 'Kane Block');
 check('buildingArtKey resolves the Kane Block to kane-block',
   buildingArtKey({ id: 136571590 }) === 'kane-block');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136258923);
-check('geometry carries way 136258923 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136258923'})`,
-  buildingArtKey({ id: 136258923 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 297468435);
+check('geometry carries way 297468435 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 297468435'})`,
+  buildingArtKey({ id: 297468435 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/kane-block.png';

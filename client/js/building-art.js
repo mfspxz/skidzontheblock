@@ -9444,6 +9444,7 @@ export const BUILDING_ART = new Map([
   [136962420, 'murrin-rectifier-station'],
   [363413673, 'woodwards-pedestrian-bridge'],
   [136570540, 'gastown-hotel'],
+  [297968283, 'mavis-mcmullen-place-downtown'],
 ]);
 
 export function buildingArtKey(building) {

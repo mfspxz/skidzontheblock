@@ -151,15 +151,15 @@ check('distinct-node centroid is (148687.34, 131044.48) (±1)',
 const anchorM = Math.hypot(ccx - 162586, ccy - 137111) / 32;
 check('anchor distance is 473.9 m (±1)', Math.abs(anchorM - 473.9) <= 1, anchorM.toFixed(1));
 check('registry maps 136570540 to gastown-hotel', BUILDING_ART.get(136570540) === 'gastown-hotel');
-check('registry now holds 184 footprints', BUILDING_ART.size === 184, `${BUILDING_ART.size}`);
+check('registry now holds 185 footprints', BUILDING_ART.size === 185, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 181 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 181,
+check('audit: exactly 182 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 182,
   `${dressedNamed.length}/${named.length}`);
-check('Mavis McMullen Place Downtown (297968283) is not dressed',
-  buildingArtKey(byId.get(297968283)) === null);
-check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 297968283 }) === null);
+check('The Argyll (299783925) is not dressed',
+  buildingArtKey(byId.get(299783925)) === null);
+check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 299783925 }) === null);
 check('sibling Settlement Building (297830916) entry intact', BUILDING_ART.get(297830916) === 'settlement-building');
 check('sibling Woodward\'s pedestrian bridge (363413673) entry intact', BUILDING_ART.get(363413673) === 'woodwards-pedestrian-bridge');
 check('sibling Cook Block (136570547) entry intact', BUILDING_ART.get(136570547) === 'cook-block');

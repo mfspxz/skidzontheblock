@@ -141,15 +141,15 @@ check('stored name is exactly "Strathcona Edge"', src && src.name === 'Strathcon
 const distinct = new Set(src.points.map(p => p.join(',')));
 check('polygon has exactly 5 distinct nodes', distinct.size === 5, `${distinct.size}`);
 check('registry maps 1190904678 to strathcona-edge', BUILDING_ART.get(1190904678) === 'strathcona-edge');
-check('registry now holds 184 footprints', BUILDING_ART.size === 184, `${BUILDING_ART.size}`);
+check('registry now holds 185 footprints', BUILDING_ART.size === 185, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 181 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 181,
+check('audit: exactly 182 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 182,
   `${dressedNamed.length}/${named.length}`);
-check('Mavis McMullen Place Downtown (297968283) is not dressed',
-  buildingArtKey(byId.get(297968283)) === null);
-check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 297968283 }) === null);
+check('The Argyll (299783925) is not dressed',
+  buildingArtKey(byId.get(299783925)) === null);
+check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 299783925 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'strathcona-edge.png');
 check('asset strathcona-edge.png exists', existsSync(file));

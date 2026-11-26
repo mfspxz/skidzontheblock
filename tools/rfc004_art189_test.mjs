@@ -226,15 +226,15 @@ check('stored name is exactly "Arno Hotel"', src && src.name === 'Arno Hotel', s
 const distinct = new Set(src.points.map(p => p.join(',')));
 check('polygon has exactly 5 distinct nodes', distinct.size === 5, `${distinct.size}`);
 check('registry maps 297468436 to arno-hotel', BUILDING_ART.get(297468436) === 'arno-hotel');
-check('registry now holds 181 footprints', BUILDING_ART.size === 181, `${BUILDING_ART.size}`);
+check('registry now holds 182 footprints', BUILDING_ART.size === 182, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 178 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 178,
+check('audit: exactly 179 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 179,
   `${dressedNamed.length}/${named.length}`);
-check('Settlement Building (297830916) is not dressed',
-  buildingArtKey(byId.get(297830916)) === null);
-check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 297830916 }) === null);
+check('Woodward\'s pedestrian bridge (363413673) is not dressed',
+  buildingArtKey(byId.get(363413673)) === null);
+check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 363413673 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'arno-hotel.png');
 check('asset arno-hotel.png exists', existsSync(file));

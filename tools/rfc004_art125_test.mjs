@@ -160,7 +160,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 175 named polygons dressed', dressedNamed.length === 178);
+check('exactly 175 named polygons dressed', dressedNamed.length === 179);
 
 // Chinatown Plaza identity
 const cp = DTES_BUILDINGS.find((b) => Number(b.id) === 136962423);
@@ -169,7 +169,7 @@ check('way 136962423 is named Chinatown Plaza', cp && cp.name === 'Chinatown Pla
 check('buildingArtKey resolves Chinatown Plaza to chinatown-plaza',
   buildingArtKey({ id: 136962423 }) === 'chinatown-plaza');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 297830916 }) === null);
+  buildingArtKey({ id: 363413673 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/chinatown-plaza.png';

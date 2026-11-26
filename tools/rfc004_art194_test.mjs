@@ -234,15 +234,15 @@ const bw0 = Math.max(...xs0) - Math.min(...xs0), bh0 = Math.max(...ys0) - Math.m
 check('footprint bounds are 1154.73 x 367.96 game px (±0.5)',
   Math.abs(bw0 - 1154.73) <= 0.5 && Math.abs(bh0 - 367.96) <= 0.5, `${bw0.toFixed(2)}x${bh0.toFixed(2)}`);
 check('registry maps 136962420 to murrin-rectifier-station', BUILDING_ART.get(136962420) === 'murrin-rectifier-station');
-check('registry now holds 181 footprints', BUILDING_ART.size === 181, `${BUILDING_ART.size}`);
+check('registry now holds 182 footprints', BUILDING_ART.size === 182, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 178 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 178,
+check('audit: exactly 179 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 179,
   `${dressedNamed.length}/${named.length}`);
-check('Settlement Building (297830916) is not dressed',
-  buildingArtKey(byId.get(297830916)) === null);
-check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 297830916 }) === null);
+check('Woodward\'s pedestrian bridge (363413673) is not dressed',
+  buildingArtKey(byId.get(363413673)) === null);
+check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 363413673 }) === null);
 check('sibling International Village (37111511) entry intact', BUILDING_ART.get(37111511) === 'international-village');
 check('sibling Cook Block (136570547) entry intact', BUILDING_ART.get(136570547) === 'cook-block');
 check('sibling Brickhouse (295769099) entry intact', BUILDING_ART.get(295769099) === 'brickhouse');

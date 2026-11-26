@@ -9440,6 +9440,7 @@ export const BUILDING_ART = new Map([
   [295769099, 'brickhouse'],
   [136570547, 'cook-block'],
   [37111511, 'international-village'],
+  [297830916, 'settlement-building'],
   [136962420, 'murrin-rectifier-station'],
 ]);
 

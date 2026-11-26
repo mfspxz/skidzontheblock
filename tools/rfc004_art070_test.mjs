@@ -113,7 +113,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 175 named polygons dressed after ART-080', dressedNamed.length === 178,
+check('audit: exactly 175 named polygons dressed after ART-080', dressedNamed.length === 179,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Shiloh Place: registry, geometry, asset, placement ---
@@ -123,7 +123,7 @@ check('geometry carries way 295880561', Boolean(src));
 check('way 295880561 is Shiloh Place', src && src.name === 'Shiloh Place', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to shiloh-place', buildingArtKey({ id: ID }) === 'shiloh-place');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 297830916 }) === null);
+  buildingArtKey({ id: 363413673 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'shiloh-place.png');
 check('asset shiloh-place.png exists', existsSync(file));

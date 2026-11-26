@@ -22524,3 +22524,189 @@ U-002 lands and the tree is worth mirroring.
   for them (the hygiene lane's mechanism
   finding).
 
+- FACTORY-QUEUE CLOSURE PASS 82 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 81 — ART-135 (Stanley Hotel),
+  landed in a single commit b52c16a
+  (124 paths). The entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; the WO34
+  signature leg was additionally
+  verified from the commit itself, per
+  pass 77's method. ART-136 (the Ting,
+  way 298855116) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-135 — STANLEY HOTEL
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-135.md, commit
+  b52c16a): the hundred-and-fifteenth
+  advance of the RFC-004 art slice,
+  dressed 119 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (13,996
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside b52c16a, and the
+  committed receipt blob sha256
+  21fa21ed… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY (the lane's
+  central finding): live OSM way
+  136251337 carries only building=yes
+  + name=Stanley Hotel (v3, 2026,
+  survey-redrawn) — nothing to
+  distrust, nothing to lean on (the
+  ART-113 check ran on an empty tag
+  set). The building is The Stanley,
+  53 W Cordova: five-storey, 80-unit
+  BC Housing/PHS supportive housing
+  (Henriquez Partners, DE419722,
+  opened 2023-10-19) behind the
+  retained 1899 facade of the New
+  Fountain Hotel (CRHP 2532, two-storey
+  form — ground + one arched floor,
+  15 bays). The historic Hotel
+  Stanley's own 1906 three-storey
+  facade (CRHP 2531, Grant and
+  Henderson) stands retained on the
+  EASTERN segment, fronting the
+  fenced Blood Alley tower (way
+  136251339) — the name moved west
+  with the redevelopment; the portrait
+  deals this building exactly as
+  photographed, with the segmentation
+  disclosed, not settled silently. The
+  brief's adjacency expectation does
+  NOT hold: the Packing House way
+  (136251338) is the numeric neighbour
+  but NOT physically adjacent in the
+  world frame. ADDRESS CONFLICTS,
+  disclosed and never settled: 36
+  Blood Alley Sq / 21 / 27 / 33 / 35
+  W Cordova / 23–51 / 53 W Cordova;
+  UNIT COUNT conflict disclosed:
+  ministry 77+1 vs BC Gov 80. HUNT
+  LIMIT disclosed: the DE419722
+  staff-report PDF is Cloudflare-gated
+  and grounds nothing. SIGN AUDIT: NO
+  permanent facade lettering exists on
+  this elevation — nothing
+  transcribed. Door numerals 45/49 =
+  entrance dressing (recorded);
+  "CLUB 23 WEST" neon = historic
+  tenant dressing; the Coupland
+  "Blood Alley" mural is the neighbour
+  tower's fabric (recorded). BUILD
+  (native pixels only, zero
+  resampling): master-b accepted
+  (master-a rejected: 14 bays;
+  master-c rejected: four dark floors
+  + two lit windows); flood-fill
+  flattening from the master's own
+  background (147,49,120) → family
+  plum (the dark brick measures CLOSER
+  to family plum than the master's
+  background, so plum-distance
+  thresholding cannot isolate this
+  content — disclosed on the receipt);
+  ONE disclosed BAY-UNIT DELETION
+  (bay 8, strip x 963..1045,
+  pier-centre to pier-centre,
+  ground-floor segment 100% inside
+  one storefront's glass) taking 16
+  dealt bays to the photographed 15;
+  uniform native growth (≤1
+  duplication per line) to exactly
+  2301×2085 = 2× the draw rect;
+  interior plum pockets measured:
+  ZERO. LIT INVARIANT (exact,
+  facade-wide): exactly 7,834 px, all
+  inside the one lit window's field
+  (third row from top, fifth bay from
+  left); the tan brick (R−B = 84)
+  measures outside the calibrated
+  predicate, so no field scoping was
+  needed — the facade-wide count is
+  the field count. Palette on the
+  asset: painted 65.0%, dark brick
+  24.0%, tan brick 7.8%, near-black
+  29.1%, sandstone 0.7% (cross-checked
+  by two independent implementations).
+  Asset 2301×2085, sha256 aea95560…
+  (1,169,138 bytes); the committed
+  asset blob re-verified by this pass
+  from b52c16a at aea95560…, matching
+  the signed file (manifest entry
+  exactly 1). WO34 SIGNATURE LEG —
+  verified by this pass from the
+  commit itself (pass 77's method):
+  the lane added its entry
+  ([136251337, 'Stanley Hotel'] at the
+  end of EXPECTED_NAMES, the
+  registry-size assertion moved
+  121→122) and RE-SIGNED
+  tools/wo34_art_test.mjs at final
+  content per the standing WO34 entry
+  rule — the suite content extracted
+  from b52c16a (sha256 73cf5a77…)
+  verifies OK against the .sig
+  extracted from b52c16a, manifest
+  entry for 73cf5a77… exactly 1, .sig
+  152 bytes. The ART-129 failure mode
+  did not recur. SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  five deliverables (receipt, asset,
+  suite, registry, WO34), manifest
+  entries exactly 1 each, every .sig
+  152 bytes, all committed inside
+  b52c16a; the lane's 124 paths
+  status-clean after its post-commit
+  restore (closure pass 81 landed
+  mid-lane touching only
+  FACTORY-QUEUE.md — no path overlap;
+  the tools/rust modifications in the
+  tree are another lane's and were not
+  touched), sibling dirt untouched.
+  PROOF: suite 30/30 (the ART-135
+  suite and WO34 re-run green by this
+  pass: 30 passed, 0 failed; WO34
+  496/496); supersede run ONCE behind
+  a two-phase count-guard (passed for
+  all 114 older suites pre-write):
+  audit 118 → 119 and the null example
+  136251337 → 298855116 in all 115
+  suites, History blocks appended in
+  ART-021..030; every remaining
+  136251337 mention classified
+  (History tails 021–030 ×2,
+  maintained headers 131–134 ×1 —
+  history, byte-untouched); full
+  sweep ART-021..135 all green
+  (115/115), WO34 496/496 (registry
+  122), boot test OK. Ledger entry
+  432c428aa1b85150, verified present
+  by grep in the ledger by this pass.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy (v16, with ART-073..135).
+  Next: the Ting (way 298855116),
+  ART-136, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 82): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

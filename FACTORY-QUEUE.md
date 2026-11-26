@@ -33739,3 +33739,581 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 119 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 118 — ART-171
+  (Rees & Higgins Block), landed in a
+  single commit 074d412 (160 paths) on
+  parent 95b643a (pass 118). It was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit,
+  and the committed receipt blob's
+  sha256 matching the signed file; all
+  five signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-172
+  (Hotel Metropole, way 512160936) is
+  IN FLIGHT at the time of this pass
+  and is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–118, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-171 — REES & HIGGINS BLOCK
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-171.md, commit
+  074d412): the
+  hundred-and-fifty-first advance of
+  the RFC-004 art slice, dressed 155
+  of 353 named polygons. BOOKING:
+  verified on all four legs by this
+  pass — receipt on disk (17,245
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 074d412, and the
+  committed receipt blob sha256
+  d1f1a90d… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from
+  074d412 is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt d1f1a90d…,
+  asset rees-and-higgins-block.png
+  ede18b6f…, building-art.js
+  a008e99f…, suite 171 774bfce9…,
+  WO34 24d4a01d…. IDENTITY —
+  the geometry's name IS the building's
+  own name: Rees & Higgins Block,
+  234-238 Abbott Street, Gastown; way
+  1496426574, 416.2 m from the Main ×
+  Hastings anchor by the node-centroid
+  convention. PROOF CHAIN, proven
+  fresh: the OSM way itself (full XML
+  downloaded and read: name 'Rees &
+  Higgins Block', building=yes,
+  heritage=yes — a MAPPER TAG, carried
+  as such, never as a listing; the way
+  carries NO addr tags, NO wikidata,
+  NO heritage:website, NO
+  building:levels and NO start_date
+  tags: nothing to lean on and nothing
+  to distrust); the shipped geometry
+  stores the same name (read
+  programmatically; 4 distinct nodes;
+  bounds 645.73 × 399.36 game px); the
+  City of Vancouver heritage-sites
+  dataset record id 11 ('Rees &
+  Higgins Block', 234-238 ABBOTT ST,
+  category HERITAGE BUILDINGS,
+  evaluationgroup N/A,
+  municipaldesignationm Yes,
+  provincialdesignationp No,
+  heritagerevitalizationagreementh No,
+  heritageconservationcovenanthc No,
+  federaldesignationf No, status
+  Active — the dataset's field names
+  carry m/p/h suffixes, read by
+  semantics, the ART-166/168 trap;
+  from ART-168's cached full pull of
+  the dataset, 2,495 records —
+  disclosed) whose point
+  (-123.10641863586133,
+  49.28315388755609) is proven INSIDE
+  this way by an explicit
+  point-in-polygon test run in the
+  lane; the Hickey Block id 4 point
+  (-123.1063763, 49.2832541) is proven
+  NOT inside, as the contrast. NOTE:
+  the ART-168 lane fenced this same
+  record as a neighbour of the
+  Atlantic building at 81 W Cordova —
+  correct for that way; the record is
+  THIS building's own, proven here by
+  the point-in-bounds test, never by
+  proximity (the ART-165/170 shape);
+  ART-168's fencing was treated as a
+  pointer only. The Canadian Register
+  entry CRHP 6316 (page read in full);
+  the cached full CRHP list (sha256
+  d9f06814…, verified as the real list
+  because it holds the Lipsett entry,
+  idm 2525) holds this building's own
+  row: idm 6316, 238 Abbott Street.
+  COMPOSITION (satellite overlay, Esri
+  World Imagery z20 tiles stitched
+  in-lane, the way polygon drawn): ONE
+  whole building under the polygon — a
+  single dark grey flat roof with a
+  row of small skylights and two white
+  rooftop units, filling the polygon.
+  The larger roof to the NORTH with
+  the 2×5 skylight grid is the Hickey
+  Block (fenced — ART-170's subject);
+  the mossy roof to the SOUTH is a
+  neighbour, fenced. The building
+  fronts Abbott on its WEST edge (the
+  drawn elevation, ~8 m wide) and
+  extends ~19 m east. Dataset
+  neighbours fenced: Hickey Block id 4
+  (228 Abbott, ART-170), Atlantic
+  Furnished Rooms id 2291 (81-85 W
+  Cordova, ART-168), Union Bank
+  Building id 2292, id 2289 (65-69 W
+  Cordova, the ART-162 record),
+  Dominion Hotel id 3 (210 Abbott),
+  Central City Mission id 5 (233
+  Abbott, across the street). HERITAGE,
+  at its true level: CRHP 6316 —
+  formally recognized 1974/12/17;
+  recognition authority City of
+  Vancouver; recognition statute
+  Vancouver Charter, s.593; listed on
+  the Canadian Register 2006/12/21;
+  construction date(s) 1889/01/01. The
+  City dataset record carries the
+  ART-153/162 shape — municipal
+  designation Yes with evaluationgroup
+  N/A — BUT this building also has its
+  own CRHP entry (6316); each leg is
+  stated at its own level, neither
+  promoted nor flattened. The
+  register's account (read in full): a
+  two-storey masonry commercial
+  building, originally street-level
+  retail stores with hotel rooms
+  above, on the east side of Abbott
+  Street in Gastown; valued as an
+  early Gastown hotel built to house
+  the seasonal population of the
+  resource trades; a fine example of
+  Victorian Italianate style; one of
+  the earliest brick hotels built
+  after the Great Fire of 1886
+  (fireproof construction a selling
+  point); constructed in 1889 with a
+  unified facade treatment with the
+  larger Hickey Block to the north;
+  the two often jointly occupied on
+  the second floor, later serving as
+  the temporary Central City Mission
+  until its permanent home was built
+  in 1911 across the street at 233
+  Abbott Street. Character-defining
+  elements carried from the register:
+  the spatial relationship to the
+  adjacent Hickey Block; siting on the
+  property lines with no setbacks at
+  front, rear, or north side; the
+  small service passageway to the
+  south side; the two-storey flat-roof
+  form, horizontal scale and
+  rectangular plan massing; masonry
+  construction — the original red
+  brick front facade, obscured by
+  later stucco, and the common red
+  brick facades to the rear and south
+  sides; the symmetrical front facade;
+  the continuous belt course above the
+  second-storey windows, connecting to
+  the adjacent Hickey Block; the
+  projecting window heads above the
+  second-storey window openings; the
+  fenestration pattern: rectangular
+  storefront openings with smaller
+  second-floor windows; the original
+  windows to the south and rear; the
+  original brick mould in the
+  second-floor front window openings;
+  the THREE original cast iron columns
+  at the ground floor storefronts.
+  ARCHITECT: John Teague (1835–1902) —
+  the Biographical Dictionary of
+  Architects in Canada (entry read in
+  the lane) lists: 'VANCOUVER, B.C.,
+  Hickey Block, and the adjacent
+  Rees-Higgins Block, Abbott Street at
+  Trounce Alley, a two storey brick
+  commercial block for Patrick Hickey
+  and W.R. Higgins of Victoria, 1889;
+  still standing as of 2019', sourced
+  to the Victoria Daily Times 19 March
+  1889 and Vancouver Daily World 20
+  March 1889 tender calls, inf. Donald
+  Luxton. The Dictionary itself notes
+  the Parks Canada entry is
+  illustrated and described but
+  lacking attribution to the architect
+  — the CRHP 6316 entry itself carries
+  NO architect attribution; the
+  attribution rests on the Dictionary,
+  disclosed. Built 1889 for W.R.
+  Higgins of Victoria. The other-name
+  'Abbott Cosmopolitan Rooms' also
+  sits on the Hickey Block's CRHP 2510
+  other-names list — a SHARED
+  other-name across the
+  jointly-occupied pair (a name
+  travels with the joint occupancy);
+  carried on both entries, never
+  merged into either building's
+  identity. ADDRESS CONFLICT
+  disclosed: the dataset range 234-238
+  Abbott vs the CRHP headline and list
+  address 238 Abbott — never settled.
+  The building's own entrance transom
+  reads '234 ABBOTT STREET' (see
+  SIGNS). A Vancouver Heritage
+  Foundation Site Finder page for this
+  address was NOT located: a web
+  search returned only the CRHP pages
+  and other addresses'
+  heritagesitefinder.ca pages —
+  disclosed; the identity above rests
+  on CRHP 6316, the dataset record and
+  the way itself, which are
+  sufficient.
+  PHOTOGRAPHS — judged SEQUENTIALLY,
+  with PIL crops (the standing rule):
+  (1) Wikimedia Commons 'File:238
+  Abbott Street.jpg' (4000×6000), SHA-1
+  VERIFIED against the Commons API
+  (ee9b82814d99eb4392940b7d4ef3d760a51
+  e03cc; sha256 827053d4…), Wiki Loves
+  Monuments 2017, photographed
+  2017-09-13 — a straight-on street
+  view facing east: ground floor a
+  wide RED storefront — the current
+  restaurant tenancy's fit-out (red
+  frames, large glazed panels, a
+  serving hatch) — with a green neon
+  tenant sign and a tenant blade sign
+  (dressing, recorded under SIGNS); a
+  black panelled entrance door at the
+  LEFT (north) end of the frontage
+  with the transom (see SIGNS); one
+  grey cast-iron column with capital
+  visible beside the blade sign
+  between the door bay and the red
+  storefront; a plain cream stucco
+  fascia band above the storefront.
+  The upper floor is almost entirely
+  tree-occluded: cream stucco
+  glimpses, a thin cornice line,
+  belt-course lines, the top of one
+  upper window. The left edge sliver
+  is the Hickey Block's dark
+  storefront (fenced); the right edge
+  is the dark/black-painted brick
+  southern neighbour (fenced). (2)
+  The CRHP page's own photograph
+  (hpimages 18926_Medium.jpg, 216×176;
+  sha256 4fa65e93…) — BYTE-IDENTICAL
+  to the photograph served on the
+  Hickey Block's CRHP 2510 page
+  (ART-170's 18905_Medium.jpg): the
+  SAME frame is served on both
+  buildings' register pages. Its
+  caption on the 6316 page: 'Exterior
+  view of the Hickey Block (left) and
+  Rees & Higgins Block (right); City
+  of Vancouver, 2004'. The Rees &
+  Higgins portion is the RIGHT
+  portion: a two-storey block whose
+  parapet is LOWER than Hickey's,
+  stepping down from the shared
+  cornice line at the north end; THREE
+  tall narrow upper windows with
+  arched/rounded heads, each covered
+  by a white half-dome bubble hood
+  (later awning fabric over the
+  windows); a grey stucco band below
+  the upper windows; a ground-floor
+  storefront with two large white
+  bubble awnings (2004-era dressing).
+  The Hickey portion is fenced. The
+  upper-window count — THREE — is
+  fixed by this frame; the 2017
+  frame's upper floor is
+  tree-occluded, disclosed (the
+  ART-170 shape: the count is fixed by
+  the frame where the obstruction is
+  absent). (3) Commons geosearch
+  (300 m) around the building: only
+  '238 Abbott Street.jpg' (31 m) and
+  '228 Abbott Street.jpg' (31 m)
+  depict the pair; '233 Abbott
+  Street.jpg' is the Central City
+  Mission across the street (fenced);
+  the remaining files are neighbours
+  and streetscapes — fenced. ART-170's
+  SHA-1-verified Commons 228 frame
+  sits on disk in its scratch and
+  corroborates the pair's shared
+  storefront boundary (the recessed
+  black doorway + transom at the
+  boundary, then this building's red
+  storefront). SIGNS: the black
+  entrance door at the north (left)
+  end of the frontage carries a
+  transom panel whose text is FULLY
+  glyph-legible in the Commons
+  photograph (native-resolution crop),
+  verified letter-by-letter: '234
+  ABBOTT STREET' in white serif
+  capitals on the black panel —
+  permanent address lettering on the
+  building's own entrance transom.
+  PORTRAYED: master-a deals it
+  glyph-clean, verified
+  letter-by-letter in the master's own
+  crop. NOTE: ART-170 could read only
+  '…OTT STREET' from its frames and
+  recorded it as partial, not
+  transcribed — the full text is
+  proven from THIS building's own
+  photograph; the completion lands on
+  ART-171's receipt and ART-170's file
+  is not rewritten. No permanent name
+  sign is documented on the building
+  in any source read — none portrayed.
+  Changeable dressing, recorded, never
+  transcribed: the tenant restaurant's
+  green neon sign, its blade sign
+  ('Revel / Dining Cocktails / Kitchen
+  open 'til 1:30'), its posters and
+  chalkboards, and the red storefront
+  fit-out itself (a tenancy — its
+  colour and signage are not the
+  building's fabric; the portrait
+  deals the storefront frames in the
+  muted deep red-brown of the
+  photographed fit-out, disclosed as a
+  dealt variation below). The painted
+  numerals '238' over the restaurant
+  door are entrance dressing, recorded
+  under the ART-083 rule, not
+  portrayed as permanent lettering.
+  MASTERS, judged sequentially: a
+  ACCEPTED CLEAN — no correction: two
+  storeys; THREE upper windows with
+  projecting stepped heads and slate
+  surrounds; a belt-course line above
+  the windows; a broad plain stucco
+  fascia band above the storefront; a
+  parapet with a thin cap; a deep
+  red-brown storefront; a black
+  panelled door at the left (north)
+  end; the transom '234 ABBOTT STREET'
+  glyph-clean (verified above);
+  exactly ONE lit window (the middle,
+  warm amber); b NOT chosen
+  (over-ornate rusticated stone window
+  surrounds with arched pediments
+  against the documented projecting
+  stepped heads and brick mould;
+  massing too narrow); c NOT chosen
+  (the transom dealt stacked on THREE
+  lines — '234 / ABBOTT / STREET' —
+  against the photograph's single
+  line; portrait-format massing); d
+  NOT chosen (scrolled pediment window
+  surrounds; the transom dealt on two
+  lines; no belt course; the lit fill
+  a weak tan). FIVE dealt variations
+  disclosed on the receipt: (1) five
+  slender column elements are dealt
+  (three interior divisions plus the
+  two end piers) where the register
+  documents THREE original cast iron
+  columns — the photographs show the
+  storefront divided by slender dark
+  columns at the bay divisions, and
+  the master's count is five; (2) the
+  entrance door is dealt as a double
+  door where the photograph shows a
+  single panelled door; (3) the upper
+  windows are dealt rectangular with
+  projecting stepped heads where the
+  2004 photograph reads them arched
+  under white bubble hood awnings —
+  the arch may be the hoods' shape;
+  the register documents projecting
+  heads and original brick mould,
+  which the master follows; (4) the
+  storefront frames are dealt deep
+  red-brown (the current tenant-era
+  paint as photographed, muted); the
+  tenant's neon sign, blade sign and
+  serving hatch are dressing, not
+  dealt; (5) the belt course is dealt
+  as a single thin line above the
+  windows (register: a continuous belt
+  course connecting to the adjacent
+  Hickey Block). BUILD: master-a
+  1920×1280; master plum (81,36,72)
+  measured from its own corner;
+  content 1805×1279; flattened 450,301
+  px to family plum (89,25,91)
+  (threshold 30 — the pockets
+  diagnostic stayed at texture scale,
+  no documented fabric eaten);
+  interior pockets 1,413 components /
+  10,522 px — texture-scale enclosed
+  plum speckle in the watercolour
+  wash — restored by ring median (the
+  ART-163 interior-slot correction
+  class); proportional-sample shed
+  onto the 2× draw-rect canvas (no
+  integer stride); post-place pass 37
+  px; the saved-file verify measures
+  enclosed-plum leak ZERO on the saved
+  file (border-mode plum checker).
+  Built asset visually audited clean:
+  three windows, one lit, belt line,
+  fascia band, storefront, transom
+  legible, no stray text, no seam.
+  Growth ×0.904 / ×1.279; heightPx 34
+  by the family's ID-based formula.
+  Asset rees-and-higgins-block.png
+  1291×867, 972,579 bytes, sha256
+  ede18b6f…, deterministic across two
+  build runs, installed by the
+  chunked-append writer (64 KB
+  appends) with readback sha256 MATCH;
+  painted 80.9% (the master's
+  composition leaves plum margins
+  above and below the building — the
+  suite's painted threshold follows
+  the composition, stated on the
+  suite); cream stucco 329,027 px;
+  slate trim 35,377 px; dark glass
+  395,897 px; night mass 62.6%. LIT:
+  exactly ONE lit window (the middle).
+  The invariant is scoped to the
+  DEALT-AMBER band (r≥200, 120≤g≤190,
+  b≤120, r−b≥110): exactly 6,667 px on
+  the asset, ALL inside the lit field
+  x 540..680, y 210..460, ZERO outside;
+  the family's tight-amber core
+  (r≥225, 165≤g≤225, b≤110, r−b≥130)
+  counts exactly 725 px, likewise all
+  in-field, ZERO outside — re-confirmed
+  in this pass's suite re-run
+  ('dealt-amber band count in-field is
+  exactly 6,667 px'; 'dealt-amber band
+  count outside the lit field is
+  ZERO'; 'tight-amber core in-field is
+  exactly 725 px'; 'tight-amber core
+  outside the lit field is ZERO';
+  'enclosed-plum leak is ZERO').
+  WO34 SIGNATURE LEG verified by this
+  pass FROM THE COMMIT ITSELF (pass
+  77's method): the suite content
+  extracted from 074d412 hashes to
+  24d4a01d… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  074d412 (152 bytes); manifest entry
+  for 24d4a01d…: exactly 1. The WO34
+  entry ([1496426574, 'Rees & Higgins
+  Block'], confirmed at line 225 of
+  the committed content) and the
+  registry-size assertion 157→158
+  (line 245, fossil label intact) were
+  added by the lane, which re-signed
+  WO34 at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossils disclosed on the receipt,
+  not cleaned: WO34's registry-size
+  check still carries its historical
+  label 'registry dresses exactly 100
+  footprints' (operative value now
+  158, at line 245 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art171_test.mjs 22/22
+  (re-run green by this pass; its
+  check set follows this building's
+  actual fabric: three windows, one
+  lit, the transom the building's
+  own); WO34 640/640 (re-run green by
+  this pass); boot test OK (re-run by
+  this pass, 180 frames); full sweep
+  ART-021..171 green per the lane (151
+  suites); supersede of suites 021–170
+  run ONCE by the lane behind the
+  two-phase count-guard (BEFORE
+  asserted exactly: 'exactly 154'
+  ×149, 'dressedNamed.length === 154'
+  ×150, 'dressed === 154' ×1 (suite
+  165's variant), '154 named polygons
+  dressed' ×145, BUILDING_ART.size ===
+  157 ×6, '157 footprints' ×5, '157
+  entries' ×1 (suite 165's variant),
+  null forms ×144/×5/×5, way id
+  1496426574 ×155 total, 512160936 ×0,
+  'Rees & Higgins' ×13, 'Hotel
+  Metropole' ×0; AFTER verified by
+  this pass across suites 021–170:
+  0 × 'dressedNamed.length === 154' /
+  150 × 'dressedNamed.length === 155'
+  / 0 × 'exactly 154 named polygons
+  dressed' / 144 × 'exactly 155 named
+  polygons dressed' / 1 × 'audit: 155
+  named polygons dressed' (suite 165's
+  variant) / 5 × '155 of 353 named
+  polygons dressed' variants / 1 ×
+  'dressed === 155' variant / 0 ×
+  'BUILDING_ART.size === 157' / 6 ×
+  'BUILDING_ART.size === 158' / 1 ×
+  1496426574 remaining — in suite 162
+  only: ART-162's protected
+  fencing-prose occurrence,
+  byte-untouched; ART-170's suite
+  prose naming this building
+  byte-untouched; ART-123's '=== 15798'
+  pixel count untouched, not a
+  registry pattern / 154 × 512160936
+  (the null example moved to Hotel
+  Metropole); protected lines
+  measured, never assumed). Ledger
+  entry 44b0e2b038b599cc, verified
+  present by grep in the ledger by
+  this pass (ledger-0001.jsonl seq
+  22553, exactly 1 hit). The lane's
+  160 paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 160 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..171). Next in chain
+  per the receipt: Hotel Metropole
+  (way 512160936, 419.3 m) — the
+  nearest unbuilt named polygon after
+  this one.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 119): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

@@ -32774,3 +32774,471 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 117 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 116 — ART-169
+  (Albert Block), landed in a single
+  commit af8910f (158 paths) on parent
+  d9f827f (pass 116). It was verified
+  the established way: receipt on
+  disk, wsign verify, the receipt's
+  presence inside its named commit,
+  and the committed receipt blob's
+  sha256 matching the signed file; all
+  five signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-170
+  (Hickey Block, way 136255880) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–116, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-169 — ALBERT BLOCK
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-169.md, commit
+  af8910f): the
+  hundred-and-forty-ninth advance of
+  the RFC-004 art slice, dressed 153
+  of 353 named polygons. BOOKING:
+  verified on all four legs by this
+  pass — receipt on disk (12,727
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside af8910f, and the
+  committed receipt blob sha256
+  bab9734b… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from
+  af8910f is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt bab9734b…,
+  asset albert-block.png 1c07f42b…,
+  building-art.js de2213af…, suite 169
+  751d2b44…, WO34 96d91b49…. IDENTITY —
+  the geometry's name IS the building's
+  own operating name: Albert Block
+  (also operating as Albert Block
+  Studios), 245 East Georgia Street,
+  Chinatown; way 297468435, 411.6 m
+  from the Main × Hastings anchor by
+  the node-centroid convention. PROOF
+  CHAIN: the way's own tags (name,
+  addr:housenumber 245, addr:street
+  East Georgia Street,
+  building=apartments, building:levels
+  9 — read programmatically from the
+  shipped geometry; 5 distinct nodes;
+  bounds 293.27 × 1219.00 game px);
+  the City's Urban Design Panel
+  minutes of 2013-01-16, read in the
+  relevant part (DE 416284: a 9-storey
+  mixed use building with ground floor
+  retail and 40 units of rental
+  housing under the Rental 100
+  program, at five units per
+  residential floor; Zoning HA-1A;
+  Architect: Gair Williamson
+  Architects; Owner: 245 East Georgia
+  Holdings Inc.; SUPPORT 8-1; the lot
+  a 'small 25 foot lot in Chinatown';
+  maximum height 90 ft, the proposal
+  reaching it; units relaxable to 320
+  sq ft, all units 320 or 380 sq ft);
+  Council's Housing Agreement By-law
+  No. 10773 for 245 East Georgia,
+  adopted 2013-09-24; the City's DCL
+  annual report record (2014: 40
+  units, DCL waived $272,430, secured
+  market rental); the building's own
+  site (albertblockstudios.ca: 'Albert
+  Block Studio Apartments… mid-block
+  on East Georgia Street between Main
+  Street and Gore… a hybrid concrete
+  steel structure. Designed by noted
+  local firm Gair Williamson
+  Architects'), its discounted Modo
+  car memberships corroborating the
+  Modo building directory's listing of
+  the same building. ARCHITECT: Gair
+  Williamson Architects — proven from
+  the City's own UDP minutes and the
+  firm's own account (the Canadian
+  Architect open letter, read in full:
+  40 studio units; 'This 25-foot
+  frontage tower type is unique to
+  Vancouver'; fully glazed frontages;
+  kitchens as part of the interior
+  circulation; a pull-down bed
+  doubling as a dining table; a gym in
+  the basement; the roof dedicated to
+  outdoor amenities such as urban
+  agriculture; parking via car share).
+  CONFLICTS disclosed, never settled:
+  (1) unit sizes — 320 or 380 sq ft
+  (UDP minutes) vs 320–365 sq ft (the
+  firm's letter); (2) owner/developer
+  — 245 East Georgia Holdings Inc.
+  (UDP minutes, owner) vs CJAD
+  Holdings Ltd (a UBC GEOG350 course
+  table, developer; the same table
+  gives completion 2018 — a single
+  secondary source, carried as such).
+  Zumper's unit numbers for the
+  address (202/203/204/302/405/704/705
+  /802) corroborate floors 2–8
+  residential over ground retail = 9
+  storeys, consistent with the UDP
+  record (5 units × 8 floors = 40) and
+  OSM levels=9. The rental-listing
+  description of the building is
+  truncated on its page and is NOT
+  completed on the receipt. The Sam
+  Kee Building material dominating
+  generic 'narrow building' searches
+  is a DIFFERENT building (8 W
+  Pender) — fenced, facts not
+  imported.
+  COMPOSITION (satellite overlay, Esri
+  z20, polygon drawn over the tiles):
+  ONE whole building under the polygon
+  — one dark roof running the
+  polygon's full N-S depth with a
+  mid-roof mechanical/step break; the
+  light-roofed building WEST and the
+  grey roof EAST are NEIGHBOURS,
+  fenced. The building fronts East
+  Georgia on its SOUTH edge (the drawn
+  elevation). The lot is narrow E-W
+  (south edge ~8.1 m) and runs deep
+  (~38.1 m) — the 25-foot frontage of
+  the record, with the slab running
+  the lot's depth; units face front
+  and back. The ground-floor shop (La
+  Bomba, below) is a TENANCY, not the
+  building. Neighbours fenced on the
+  receipt: the Lore Krill Housing
+  Co-operative (239 E Georgia, WEST —
+  its entry transom, legible in the
+  dusk photograph, is that building's
+  own sign, not this building's
+  fabric), the 4-storey red-brick
+  building EAST (249 E Georgia), and
+  the Fresh Egg Mart building beyond
+  it. HERITAGE NEGATIVE, proven two
+  ways. (1) City of Vancouver
+  heritage-sites dataset: 56 records
+  within 300 m of the way, NONE inside
+  the way's bounds, none at 245 E
+  Georgia, none named Albert Block;
+  the only 'lbert' name match in the
+  full 2,495-record dataset is
+  'Alberta Wheat Pool' (3333 New
+  Brighton Rd), a different building;
+  the nearest records are neighbours
+  (id 663, 291-297 E Georgia, eval B;
+  id 662, 252-260 E Georgia, eval C;
+  id 660, London Hotel, 208-212 E
+  Georgia, eval C / designated Yes /
+  HRA Yes) — fenced. DISCLOSED: this
+  leg ran over the cached full live
+  pull saved by the ART-168 lane, not
+  a fresh live query. (2) The full
+  CRHP list: the cached estate list
+  (sha256 d9f06814…, verified as the
+  real list because it holds the
+  Lipsett entry, idm 2525): ZERO hits
+  for 'Albert'; no 245 E Georgia
+  entry. HA-1A is zoning only, never
+  heritage. PHOTOGRAPHS — grounding =
+  the building's OWN site media
+  library (albertblockstudios.ca, via
+  its WordPress media API), judged
+  SEQUENTIALLY with PIL crops: the day
+  photograph 'Albert-Block-Exterior-1'
+  (1238×1650, sha256 cb6f1d4c…) — the
+  narrow tower from the south-west:
+  fully glazed frontage, grey
+  metal-panel east side wall above the
+  red-brick neighbour, rooftop garden
+  trees at the cap, black canopy over
+  the ground floor; the dusk
+  photograph
+  'Exterior-building-photo-home-page-1'
+  (1365×2048, sha256 374a7c04…) — the
+  frontage lit from inside: TWO glazed
+  bays with white frames (a transom
+  row of small panes over larger main
+  panes), a slatted sunshade band at
+  every floor line, ONE small round
+  porthole disc per floor on the
+  centre pier, dark panel edge bands
+  at both sides, a dark sloped roof
+  cap, and the ground floor's glazed
+  grid storefront + black canopy;
+  floor bands crop-counted: ground
+  retail + EIGHT glazed residential
+  floors = 9 storeys. The rear
+  elevation photograph (sha256
+  91cf59fb…: the north face in the
+  same glazed system) was inspected
+  and recorded, not drawn. Two
+  interiors from the same library
+  (sha256 0f9f1fe2… and 9d00ac73…:
+  studio kitchens, one showing the
+  pull-down bed the firm's letter
+  documents) were inspected and
+  recorded, grounding no facade. The
+  Canadian Architect photographs of
+  this building (Michael Elkan
+  Photography) are ACCESS-GATED from
+  this network: repeated fetches
+  returned 403 Forbidden / connection
+  drops, with and without a Referer
+  header — noted, NOT inspected,
+  grounding nothing. Wikimedia Commons
+  holds NO photograph of this
+  building: geosearch (500 m) returned
+  50 files, all neighbours and
+  streetscapes (252 East Georgia, the
+  King Block at 224 East Georgia, the
+  Fresh Egg Mart, the London Hotel,
+  the May Wah Hotel, parade frames),
+  and title searches ('Albert Block
+  Vancouver', '245 East Georgia')
+  return no file of it — hunt limit
+  disclosed.
+  SIGNS: the building's own permanent
+  name sign is a neon outline reading
+  ALBERT — A-L-B over E-R-T inside a
+  square outline — glyph-verified
+  letter-by-letter from the site's own
+  photograph 'ALBERTNIGHT-1' (807×607,
+  sha256 59e21f2c…, a daytime shot of
+  the unlit tubes). The sign stands on
+  the building's EAST side wall — an
+  UNDRAWN elevation — recorded, NOT
+  portrayed (the ART-165 shape). The
+  ground-floor tenant's small LA BOMBA
+  sign at the shop window (legible in
+  the day photograph's ground-floor
+  crop; the site library also carries
+  a 'La-Bomba-placeholder' image) is
+  changeable tenancy dressing —
+  recorded, not transcribed. A small
+  pale plaque beside the entry in the
+  day photograph is NOT glyph-legible
+  at that resolution — dealt plain,
+  recorded. No name sign exists on the
+  drawn (south) elevation and no
+  address numerals are glyph-verified
+  on it — none dealt. MASTERS, judged
+  sequentially: a CHOSEN with ONE
+  disclosed correction (below) — the
+  cleanest window grid (transom row +
+  main panes matching the photographs'
+  subdivision), the solid black canopy
+  of the photographs, exactly ONE lit
+  window; b REJECTED (the right bays
+  of TWO storeys dealt amber-brown —
+  two warm floors against the
+  exactly-one-lit rule — on the same
+  ten-row massing); c NOT chosen
+  (portholes correctly on the centre
+  pier, but the transom rows dealt as
+  a fine lattice the photographs do
+  not show, and the canopy dealt thin
+  and slatted where the photographs
+  show a solid black slab); d REJECTED
+  (two separate warm zones in
+  different bays on different floors).
+  CORRECTION (the ART-162 floor-unit
+  class, deletion variant): master-a
+  deals TEN residential window rows;
+  the building is documented at NINE
+  storeys — ground retail + EIGHT
+  residential floors. Two complete
+  dark floor units BELOW the lit unit
+  (master rows 1711..2131, units 8 and
+  9 of the ten) were deleted before
+  the shed. The cut region held ZERO
+  dealt-amber px (measured before
+  cutting) and the dealt-amber count
+  is asserted identical before/after
+  the deletion (476 px, bbox x
+  606..680, y 1614..1691, inside the
+  lit unit, unit 7) — the lit unit is
+  untouched. The built asset's rows
+  are evenly spaced and no seam shows
+  at the join (visual audit). FOUR
+  dealt variations disclosed on the
+  receipt: (1) the roof cap is dealt
+  as a steep wedge where the
+  photographs show a shallow
+  mono-pitch slab; (2) the porthole
+  discs are dealt at the floor line on
+  the centre pier where the
+  photographs carry them on the pier
+  face beside the glazing; (3) the
+  rooftop garden (documented; trees
+  visible in the day photograph) is
+  not dealt on the front face; (4) the
+  lit bay's dimmer left panes are
+  dealt as part of the one lit unit,
+  as the master dealt them. BUILD:
+  master-a 912×2736; master plum
+  (75,49,89) measured from its own
+  corners; content 777×2475; after the
+  floor-unit deletion 777×2055;
+  flattened 528,540 px to family plum
+  (89,25,91); interior pockets 6,978
+  components / 35,622 px — enclosed
+  plum-family speckle in the
+  watercolour wash — restored by ring
+  median (the ART-163 interior-slot
+  correction class); a post-place pass
+  restored a further 6 px of enclosed
+  plum stranded by the LANCZOS place
+  step (same class, at asset scale);
+  the saved-file verify loop measures
+  enclosed-plum leak ZERO on the saved
+  file. Growth x 0.755 / y 1.235 (bound
+  ≤2× per axis); heightPx 50 by the
+  family's ID-based formula. Asset
+  albert-block.png 587×2538, 1,043,747
+  bytes, sha256 1c07f42b…,
+  deterministic across two runs,
+  installed by chunked-append with
+  readback sha256 MATCH; painted
+  69.2%; white frame 246,553 px; dark
+  glass 658,174 px; charcoal (channel
+  sum < 150) 631,942 px; night mass
+  76.9%. LIT: exactly ONE lit window.
+  The lit fill falls BELOW the
+  family's tight-amber line (master
+  tight-amber ZERO px), so the
+  invariant is scoped to the
+  DEALT-AMBER band (r>=200, g>=165,
+  b>=110, r-b>=55, g-b>=35 — the
+  ART-162/164/166 shape): on the asset
+  the band counts exactly 413 px, ALL
+  inside the lit field x 299..477, y
+  1730..1934 (bbox x 407..463, y
+  1817..1912), and ZERO outside the
+  field — re-confirmed in this pass's
+  suite re-run ('dealt-amber band
+  count in-field is exactly 413 px
+  (the one lit window)'; 'dealt-amber
+  band count outside the lit field is
+  ZERO').
+  WO34 SIGNATURE LEG verified by this
+  pass FROM THE COMMIT ITSELF (pass
+  77's method): the suite content
+  extracted from af8910f hashes to
+  96d91b49… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  af8910f (152 bytes); manifest entry
+  for 96d91b49…: exactly 1. The WO34
+  entry ([297468435, 'Albert Block'],
+  confirmed at line 223 of the
+  committed content) and the
+  registry-size assertion 155→156
+  (line 243, fossil label intact) were
+  added by the lane, which re-signed
+  WO34 at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossils disclosed on the receipt,
+  not cleaned: WO34's registry-size
+  check still carries its historical
+  label 'registry dresses exactly 100
+  footprints' (operative value now
+  156, at line 243 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art169_test.mjs 20/20
+  (re-run green by this pass; its
+  check set follows this building's
+  actual fabric); WO34 632/632 (re-run
+  green by this pass); boot test OK
+  (re-run by this pass, 180 frames);
+  full sweep ART-021..169 green per
+  the lane (149 suites); supersede of
+  suites 021–168 run ONCE by the lane
+  behind the two-phase count-guard
+  (protected count-recording lines
+  measured 0; BEFORE 'Albert Block
+  (297468435) is not dressed' 3,
+  'exactly 152 named polygons dressed'
+  144 (+3 in the 'of 353' variant, +1
+  'audit:' variant, +1 'dressed ==='
+  variant), 'dressedNamed.length ===
+  152' 148, registry-155 phrasings
+  3+1+4, id 297468435 ×267, id
+  136255880 ×0 — no pre-existing
+  fencing-prose occurrences of the new
+  id; AFTER verified by this pass
+  across suites 021–168: 0 ×
+  'dressedNamed.length === 152' / 147
+  × 'dressedNamed.length === 153' / 0
+  × 'exactly 152 named polygons
+  dressed' / 144 × 'exactly 153 named
+  polygons dressed' / 3 × '153 of 353
+  named polygons dressed' variant / 1
+  × 'audit: 153 named polygons
+  dressed' (suite 165, whose variant
+  form 'dressed === 153' stands in
+  place of the standard line — the
+  148th suite of the set) / 0 ×
+  297468435 / 267 × 136255880 / 3 ×
+  'Hickey Block (136255880) is not
+  dressed' / 0 × 'Albert Block
+  (297468435) is not dressed'; older
+  suites' History blocks and
+  historical null-example records left
+  byte-untouched per convention; prose
+  lines that merely FRONT the way
+  (next-slice pointers in the newer
+  suites) were superseded with the id,
+  disclosed — the replaceable class).
+  Ledger entry b93f12dc18b221f8,
+  verified present by grep in the
+  ledger by this pass
+  (ledger-0001.jsonl seq 22543,
+  exactly 1 hit). The lane's 158 paths
+  are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 158 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..169). Next in chain
+  per the receipt: Hickey Block (way
+  136255880, 415.1 m), then Rees &
+  Higgins Block (way 1496426574,
+  416.2 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 117): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

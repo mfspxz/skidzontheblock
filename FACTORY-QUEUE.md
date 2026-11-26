@@ -37691,3 +37691,266 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 129 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 128 — ART-181 (Leeson, Dickie,
+  Gross & Co. Warehouse), landed in a
+  single commit a6f8f0a (170 paths) on
+  parent 8e47963 (pass 128). It was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  TWO scope items are carried here, NOT
+  booked: (1) ART-182 (Strathcona Edge,
+  way 1190904678 — the chain's next,
+  computed from the shipped geometry by
+  the ART-181 lane) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–128, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-181 — LEESON, DICKIE,
+  GROSS & CO. WAREHOUSE BESPOKE ART
+  2026-11-26 (receipts/RFC004-ART-181.md,
+  commit a6f8f0a): the
+  hundred-and-sixty-first advance of
+  the RFC-004 art slice, dressed 165 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (11,604 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside a6f8f0a, and the committed
+  receipt blob sha256 820d199f… matching
+  the signed file (manifest entry for
+  that sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables:
+  each committed blob hashes to its
+  signed hash, each .sig extracted from
+  a6f8f0a is 152 bytes and verifies OK
+  against the extracted committed
+  content, manifest entries exactly 1
+  each (receipt 820d199f…, asset
+  leeson-dickie-gross-co-warehouse.png
+  a4fbe0c9…, building-art.js 99bae533…,
+  suite 181 38d0889d…, WO34 93a30ee1…).
+  IDENTITY: stored name 'Leeson,
+  Dickie, Gross & Co. Warehouse' read
+  programmatically from the shipped
+  geometry — 12 distinct nodes, bounds
+  977.58 × 1433.80 game px, anchor 432.5
+  m, genuinely undressed at lane start.
+  134 Abbott St, 1909, six storeys.
+  CRHP 2501, read in full: Heritage
+  DESIGNATION, Vancouver Charter s.593,
+  recognized 2003/01/14, DhRs-231;
+  architect Parr and Fee — named in the
+  register entry itself (register-named,
+  the strongest attribution class);
+  builder n/a. Wikidata Q131481108
+  verified as this building (P477 =
+  2501, P625 = the way's coordinates).
+  The City heritage-sites dataset was
+  run LIVE (135 records within 300 m):
+  exactly TWO records inside the way by
+  an explicit point-in-polygon test, at
+  the identical point — id 2 (the
+  building's own record: eval B,
+  municipal designation Yes) and id 1
+  '95 Water' (eval N/A, municipal
+  designation Yes) — carried at exactly
+  what it says (the ART-153/162/174
+  shape; the City VHR document carries
+  both lines the same way); all
+  neighbours (incl. Dominion Hotel id
+  3) proven outside by point-in-polygon.
+  The cached CRHP list (sha256
+  d9f06814…, verified as the real list
+  via the Lipsett entry idm 2525) holds
+  exactly ONE Leeson row. VHF Site
+  Finder has a page. PHOTOGRAPHS:
+  grounding photographs Commons frames
+  Warehouse 2/3/4.jpg (Xiao23) — SHA-1
+  VERIFIED — plus the CRHP page's own
+  oblique photograph; the drawn
+  elevation = the Abbott (west) face,
+  crop-verified: 5 upper floors × 4
+  ribbon bays, slab bands, scroll-frieze
+  cornice (ornament, NOT lettering),
+  granite capitals/base blocks. SIGNS:
+  NO permanent name lettering exists on
+  any elevation — NONE portrayed. BUILD:
+  4 generation calls, 0 failures (the
+  ART-180 outage did not recur);
+  master-a rejected (six rows;
+  floor-unit deletion would push growth
+  y to ≈2.08, over the 2× cap);
+  master-d rejected (six rows, growth x
+  measured 2.005, half-lit window);
+  master-c not chosen (oversized pale
+  frieze band); master-b CHOSEN,
+  accepted CLEAN — no corrections. Four
+  dealt variations disclosed on the
+  receipt (paired sashes vs the
+  photographed ribbon bands; recessed
+  spandrel panels; ground floor as 3
+  bays + central entry; more elaborate
+  cornice brackets). Asset
+  leeson-dickie-gross-co-warehouse.png,
+  content 997×1909, growth x 1.961 / y
+  1.530; canvas 1955×2920 (heightPx 26);
+  3,120,235 bytes, sha256 a4fbe0c9…;
+  flatten 198,478 px; pockets 61 comps /
+  120 px all ring-median restored;
+  post-place 0; deterministic (two runs
+  identical); visually audited clean
+  before install; installed by the
+  chunked-append writer with readback
+  MATCH; saved-file enclosed-plum leak
+  ZERO unscoped; border plum exactly
+  family plum (89,25,91). Census on the
+  shipped asset: painted 89.6%; buff
+  brick 604,821 px; dark glass 2,399,209
+  px; pale granite + cornice stone
+  800,248 px; night mass 61.4%. Lit
+  invariant FIELD+COMPONENT-SCOPED: the
+  master's one lit window is split by
+  its centre mullion into two amber
+  components ≥500 (1,752 + 1,272 px —
+  the build's first run asserted on
+  exactly this; the field was scoped to
+  the union after measurement,
+  disclosed); on the shipped asset ALL
+  dealt-amber 13,056 px and ALL
+  tight-amber 4,458 px sit inside the
+  lit field (x 620–950, y 710–965), ZERO
+  outside, no outside component ≥200.
+  GATES at the lane: suite 181 24/24 ·
+  WO34 680/680 · full ART sweep 161/161
+  · boot BOOT OK — all re-verified from
+  the commit itself by the lane.
+  SUPERSEDE: run ONCE behind the
+  two-phase count-guard over suites
+  021–180 (160 files changed) — BEFORE
+  136258919 ×179 (177 operative + 2
+  protected prose) → AFTER ×2 (the
+  protected NEXT prose in suites 179/180
+  only); 1190904678 ×1 → ×178 (177 new +
+  1 protected prose); dressed 164→165,
+  registry 167→168 across all phrasing
+  variants; 390908516 ×11 and 299756768
+  ×11 unchanged; suite 152's SUPERSEDE
+  NOTE hash-asserted byte-untouched;
+  suite 132's 'litAll === 16500'
+  untouched. WO34 signature leg for
+  ART-181 — verified by this pass from
+  the commit itself (pass 77's method):
+  the committed WO34 content hashes to
+  93a30ee1… (byte-identical to the
+  worktree file) and verifies OK against
+  the .sig extracted from a6f8f0a (152
+  bytes); manifest entry exactly 1. The
+  lane added its entry ([136258919,
+  'Leeson, Dickie, Gross & Co.
+  Warehouse'] — confirmed verbatim at
+  line 235 of the committed content) and
+  the registry-size assertion
+  BUILDING_ART.size === 168 (line 255,
+  fossil label 'registry dresses exactly
+  100 footprints' intact), and re-signed
+  at final content per the standing
+  entry rule — the ART-129 failure mode
+  did not recur. PROOF RE-RUN GREEN BY
+  THIS PASS (all from the repo root):
+  suite 181 24/24 (24 PASS / 0 FAIL,
+  ending 'ART-181 OK'; dealt-amber
+  outside the lit field ZERO, tight-amber
+  4,458 in-field / 0 out, amber
+  components ≥200 px outside the lit
+  field ZERO, enclosed-plum leak ZERO
+  unscoped — re-confirmed in the re-run
+  output), WO34 680/680, boot BOOT OK
+  (180 frames), full ART sweep 161/161
+  suites by exit code (021–181, zero
+  failures) + WO34 exit OK. Supersede
+  AFTER state verified by independent
+  grep over suites 021–180 by this pass
+  (NOT re-run): 159 ×
+  'dressedNamed.length === 165' / 0 ×
+  '=== 164' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… identical
+  across 8e47963, a6f8f0a and the
+  worktree — byte-untouched) / 144 ×
+  'exactly 165 named polygons dressed' /
+  0 × 'exactly 164 named polygons
+  dressed' / 15 × '165 of 353 named
+  polygons dressed' variants / 1 ×
+  'audit: 165 named polygons dressed' +
+  1 × 'dressed === 165' + 1 × 'registry
+  holds 168 entries' (suite 165's
+  variants) / 17 × 'BUILDING_ART.size
+  === 168' (suites + WO34) / 0 ×
+  'BUILDING_ART.size === 167' /
+  136258919 ×2 in suites 021–180 — both
+  protected NEXT prose, in suites 179
+  and 180 only / 1190904678 ×178 in
+  suites 021–180 (177 operative + 1
+  protected prose, matching the lane's
+  guarded record) / 390908516 ×11 and
+  299756768 ×11 in suites 021–180,
+  unchanged / suite 132's 'litAll ===
+  16500' ×1 present. (Suite 181's own
+  null example is Strathcona Edge
+  (1190904678) — its lines 156–158 —
+  its own subject matter, outside the
+  superseded set.) Ledger entry
+  595e44876cef27e6, verified present by
+  grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22605, exactly
+  1 hit, actor art181-lane). The lane's
+  170 paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 170 paths appears
+  in git status; the pre-existing
+  tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..181). NEXT re-verified
+  from the shipped geometry by the lane:
+  Strathcona Edge (way 1190904678, 433.5
+  m) — ART-182, in flight at the time of
+  this pass; then Arco Hotel (way
+  299756769, 437.4 m), then Ginger
+  (295769098, 439.0 m), Abbot Mansion
+  (224056912, 441.9 m), Hugh Bird
+  Residence (297968282, 447.0 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 129): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

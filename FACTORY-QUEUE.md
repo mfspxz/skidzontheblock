@@ -24288,3 +24288,180 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+
+- FACTORY-QUEUE CLOSURE PASS 90 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 89 — ART-142 (The Cordova),
+  landed in a single commit 3fd3a1a
+  (131 paths). The entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; the ART-142
+  WO34 signature leg was additionally
+  verified from the commit itself, per
+  pass 77's method. ART-143 (Hall of
+  One Hundred Rivers & Courtyard, way
+  298855114) is IN FLIGHT at the time
+  of this pass and is NOT booked. The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–89, and is NOT booked.
+  Boundaries stand as the receipt
+  states them: no entry below promotes
+  a boundary its receipt did not.
+
+- RFC004 ART-142 — THE CORDOVA
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-142.md, commit
+  3fd3a1a): the hundred-and-twenty-
+  second advance of the RFC-004 art
+  slice, dressed 126 of 353 named
+  polygons. BOOKING VERIFIED on all
+  four legs by this pass: receipt on
+  disk (13,319 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  3fd3a1a, and the committed receipt
+  blob sha256 111cead5… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). IDENTITY: way
+  297829598 is ONE whole Bloom Group
+  supportive-housing building, 368 E
+  Cordova St. Name variant disclosed,
+  never normalized: the geometry's
+  "The Cordova" vs the operator/sign
+  "Cordova House". Units agree
+  everywhere: 66 (OSM flats, the
+  operator page, 211 BC). The way
+  carries NO levels, NO start_date, NO
+  wikidata and NO heritage tags
+  (nothing to distrust, nothing to lean
+  on). HERITAGE NEGATIVE proven two
+  ways: City heritage-sites dataset
+  300 m query (62 records, none at
+  368) + the full CRHP list (340 rows,
+  zero 368 Cordova hits — every Cordova
+  entry in the list is another
+  address). Architect NOT FOUND;
+  construction date NOT FOUND (1997 is
+  a program date, not promoted to a
+  build date). NO source states a
+  storey count — the portrait follows
+  the photograph. FENCED, disclosed on
+  the receipt: the 2020 $22,500
+  redevelopment feasibility study (a
+  study, not a build); the 1942
+  directory's "Cordova House rooms" at
+  512 E Cordova (a different address);
+  the unresolved 1979–96 City-operated
+  Cordova House association (disclosed,
+  not settled); the operator's office
+  address elsewhere; the neighbour's
+  shingled roof visible in the photo.
+  PHOTOGRAPHS: exactly ONE inspectable
+  photograph after an exhausted hunt —
+  the operator's own 453×340 exterior
+  (sha256 b9097d6c…) — the ART-133
+  precedent applied, hunt limits
+  disclosed on the receipt. SIGN AUDIT:
+  the lime-green panel + white strip is
+  dealt PLAIN; "Cordova House", its
+  illegible second line, and the "368"
+  numerals are word/digit-shape
+  consistent with the documented facts
+  but NOT glyph-legible at native
+  resolution → recorded, not
+  transcribed, and the numerals are not
+  dealt. BUILD: master-b accepted;
+  master-a rejected (its sign rode too
+  low and the facade ran off both frame
+  edges). ART-133 two-step flattening
+  (1,165,049 px); interior plum 450 px
+  in 3 components, all inside the right
+  tree's foliage — facade leak class
+  ZERO; uniform 2× growth both axes;
+  asset the-cordova.png 2743×2275 =
+  exactly 2× the draw rect, sha256
+  ef8d6202…. LIT honestly scoped
+  (field-scoped): 513,812 tight-amber
+  px total = 68,144 inside the one lit
+  window's field (x 473..828, y
+  489..892) + 445,668 disclosed
+  buff-brick fabric px outside it.
+  SIGNATURES verified for real by the
+  lane and re-verified by this pass:
+  all five deliverables (receipt, asset,
+  building-art.js registry, suite 142,
+  WO34) op=verify OK, manifest entries
+  exactly 1 each at current hash
+  (111cead5… / ef8d6202… / fa5d481c… /
+  1574f57a… / ef666d5a…), .sig files
+  152 bytes each, all inside 3fd3a1a;
+  the lane's 131 paths status-clean
+  after its post-commit restore —
+  re-verified by this pass (none of the
+  131 paths appears in git status).
+  WO34 SIGNATURE LEG verified by this
+  pass FROM THE COMMIT ITSELF (pass
+  77's method): the suite content
+  extracted from 3fd3a1a hashes to
+  ef666d5a… and verifies OK against the
+  .sig extracted from 3fd3a1a (152
+  bytes, byte-identical to the disk
+  .sig); manifest entry for ef666d5a…:
+  exactly 1. The WO34 entry
+  ([297829598, 'The Cordova'] in
+  EXPECTED_NAMES — confirmed verbatim
+  at line 196 of the committed content)
+  and the registry-size assertion
+  128→129 were added by the lane, which
+  re-signed at final content per the
+  standing entry rule and verified from
+  the commit itself — the ART-129
+  failure mode did not recur. Known
+  fossils disclosed on the receipt, not
+  cleaned: the "(The Packing House)"
+  null-check label in 109 suites now
+  fronts way 298855114; WO34's
+  registry-size check still carries its
+  historical label 'registry dresses
+  exactly 100 footprints' (operative
+  value now 129, line 216 of the
+  committed content); History blocks in
+  suites 021–030 end at ART-091 (the
+  convention lapsed; current practice
+  followed). PROOF: suite
+  tools/rfc004_art142_test.mjs 28/28
+  (re-run green by this pass); WO34
+  524/524 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep
+  ART-021..142 = 122/122 suites green
+  per the lane; supersede run ONCE by
+  the lane behind the two-phase
+  count-guard (all 121 files asserted
+  pre-write). Ledger entry
+  5b70fa5b7783096e, verified present by
+  grep in the ledger by this pass.
+  Boundary: TEST-VERIFIED. Not in the
+  live v15 bundle; rides the next
+  deploy (v16, with ART-073..142).
+  Next in chain per the receipt: Hall
+  of One Hundred Rivers & Courtyard
+  (way 298855114, 350.0 m); 312 Main
+  excluded (WO-9).
+
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 90): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

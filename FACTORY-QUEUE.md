@@ -29140,3 +29140,219 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 107 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 106 — ART-159 (Paris
+  Block), landed in a single commit
+  135a427 (148 paths) on parent 44f2314
+  (pass 106). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-160
+  (China Villa, way 1031493991) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–106, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-159 — PARIS BLOCK BESPOKE
+  ART 2026-11-26
+  (receipts/RFC004-ART-159.md, commit
+  135a427): the
+  hundred-and-thirty-ninth advance of
+  the RFC-004 art slice, dressed 143 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (12,195 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside 135a427, and the committed
+  receipt blob sha256 a81c84ef…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  SIGNATURES verified by this pass FROM
+  THE COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from 135a427 is 152 bytes
+  and verifies OK against the extracted
+  committed content, and manifest
+  entries are exactly 1 each — receipt
+  a81c84ef…, asset paris-block.png
+  17fd7d86…, building-art.js
+  12a8aa62…, suite 159 070aea7d…, WO34
+  882f1b41…. IDENTITY (proven from the
+  way's own evidence; ART-152's
+  identity chain, which used the Paris
+  Block as the proven neighbour for the
+  Phoenix Building, was used as
+  corroboration only): way 299753781,
+  53 W Hastings Street, 29.3 m × 43.2
+  m, 389.0 m from the anchor. ONE whole
+  building — no amalgamation, no
+  building:part complication. The way's
+  own heritage:website = CRHP 8619
+  'Paris Block' (formally recognized
+  1994/11/21, Community Heritage
+  Register, Vancouver Charter s.582;
+  listed 2008/01/24); City dataset id
+  2344 (51–53 W Hastings, eval B,
+  designation Yes, HRA Yes, point
+  inside the way's bounds); Council HRA
+  + designation approved 2006-09-26,
+  permit DE4110397. THE BUILDING: a
+  five-storey Edwardian block, built as
+  the Eastern Building for John F.
+  Deeks, architect Thomas Hooper of
+  Hooper and Watkins (the OSM tag
+  misspells 'Hopper' — disclosed, the
+  register spelling governs); other
+  names Deeks Block / Strathcona Hotel;
+  Pierre Paris Shoes 1919–1970s; R. T.
+  Perry (1909 alterations) and Gair
+  Williamson (2006–08 rehab) carried as
+  alterations/rehab attributions, never
+  promoted. CONFLICTS disclosed, never
+  settled: construction date 1907 vs
+  the 1908 permit vs CRHP 1909;
+  built-as apartments vs offices; hotel
+  conversion 'within two years' vs by
+  1910; Paris tenure 60 vs 70+ years;
+  conversion completed 2008 vs 2009;
+  units 29 vs 47 vs 50; storeys 5
+  (CRHP/OSM/photographs) vs 6 (MLS);
+  address 53 vs the range 51–53; brick
+  red vs cream-painted today (the
+  current photographs govern). HISTORY
+  BOARD: the way's corner node is
+  itself a City history board about the
+  building — street furniture; its text
+  was read in full via the Waymarking
+  transcription and is recorded on the
+  receipt. SIGNS: NO permanent name
+  sign on the Hastings facade — none
+  portrayed, none invented; the ACME
+  CAFE oval blade is tenant dressing;
+  the east-facade Pierre Paris Shoes
+  painted sign (register-listed
+  character-defining) and the HOTEL
+  STRATHCONA wall band stand on the
+  UNDRAWN east elevation — recorded,
+  not transcribed. PHOTOGRAPHS:
+  grounding = two current Corbel
+  brochure photographs + the post-2008
+  Changing Vancouver frame (cream
+  painted brick, 3 bays × 4 upper
+  floors, red-brown Ionic capitals, ONE
+  swag frieze, teal storefront); the
+  CRHP front photo + the 1978 diptych
+  are historic/massing only; Commons
+  holds NO photograph of this building
+  (hunt limit disclosed); all judged
+  sequentially, downloads hash-verified.
+  PORTRAIT: master-a accepted with NO
+  correction (b rejected: two lit
+  windows; c/d not chosen: two swag
+  bands / six levels); FIVE dealt
+  variations disclosed on the receipt.
+  BUILD: asset paris-block.png
+  1873×2849, 1,475,806 bytes, sha256
+  17fd7d86…, installed via the
+  chunked-append writer with
+  readback-hash verify (MATCH),
+  deterministic across two runs;
+  flattened 106,614 px to family plum;
+  no interior pockets, facade leak
+  ZERO; growth x 1.769 / y 1.701. LIT
+  invariant FIELD-SCOPED: exactly ONE
+  lit element ships; exactly 77,415
+  tight-amber px inside the lit
+  window's field x 159..636, y
+  833..1377; the remaining 3,274
+  tight-amber px of the asset's 80,689
+  are cream-frieze/speckle
+  anti-aliasing, disclosed, not strays
+  — re-confirmed in this pass's suite
+  re-run output (80,689 tight-amber px
+  total, 77,415 in-field). WO34
+  SIGNATURE LEG verified by this pass
+  FROM THE COMMIT ITSELF (pass 77's
+  method): the suite content extracted
+  from 135a427 hashes to 882f1b41…
+  (byte-identical to the worktree file)
+  and verifies OK against the .sig
+  extracted from 135a427 (152 bytes);
+  manifest entry for 882f1b41…: exactly
+  1. The WO34 entry ([299753781, 'Paris
+  Block'], confirmed at line 213 of the
+  committed content) and the
+  registry-size assertion 145→146 (line
+  233, fossil label intact) were added
+  by the lane, which re-signed WO34 at
+  final content per the standing entry
+  rule — the ART-129 failure mode did
+  not recur. Known fossils disclosed on
+  the receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  the older suites now fronts way
+  1031493991 (China Villa); WO34's
+  registry-size check still carries its
+  historical label 'registry dresses
+  exactly 100 footprints' (operative
+  value now 146, at line 233 of the
+  committed content); History blocks in
+  suites 021–030 end at ART-091. PROOF:
+  suite tools/rfc004_art159_test.mjs
+  31/31 (re-run green by this pass);
+  WO34 592/592 (re-run green by this
+  pass); boot test OK (re-run by this
+  pass, 180 frames); full sweep
+  ART-021..159 green per the lane;
+  supersede of suites 021–158 run ONCE
+  by the lane behind the two-phase
+  count-guard (BEFORE asserted
+  234/139/139/0; AFTER verified
+  4/230/0/139/0/139 — the FOUR remaining
+  299753781 are protected prose,
+  byte-untouched: suite 152's fencing
+  prose, suite 158's count-recording
+  line, suite 158's quote sentence ×2).
+  Ledger entry 338de5dff1feab15,
+  verified present by grep in the
+  ledger by this pass (ledger-0001.jsonl
+  seq 22499, exactly 1 hit). The lane's
+  148 paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (none of the 148 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..159). Next in chain per
+  the receipt: China Villa (way
+  1031493991, 391.6 m), then Sun K. S.
+  Floral (way 297424757, 394.3 m); 312
+  Main excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 107): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's
+  mechanism finding).

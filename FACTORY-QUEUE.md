@@ -25346,3 +25346,337 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 95 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 94 — ART-147 (Fortin Building),
+  landed in a single commit 417695c
+  (136 paths). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-148
+  (Ian Lehman Place, way 299753766) is
+  IN FLIGHT at the time of this pass and
+  is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in passes
+  85–94, and is NOT booked. Boundaries
+  stand as the receipts state them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC004 ART-147 — FORTIN BUILDING
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-147.md, commit
+  417695c): the hundred-and-twenty-
+  seventh advance of the RFC-004 art
+  slice, dressed 131 of 353 named
+  polygons. BOOKING: verified on all
+  four legs by this pass — receipt on
+  disk (14,603 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  417695c, and the committed receipt
+  blob sha256 539c3a68… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables:
+  each committed blob hashes to its
+  signed hash, each .sig extracted from
+  417695c is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt 539c3a68…,
+  asset fortin-building.png 4d57f275…,
+  building-art.js b81abe4d…, suite
+  tools/rfc004_art147_test.mjs
+  900456ca…, WO34 9f2f4121…. (The lane
+  had signed and re-verified all five
+  at final content before committing
+  and again from the commit itself;
+  this pass verified independently
+  anyway, per pass 91's lesson.)
+  IDENTITY: live OSM way 136255885 v4,
+  57 West Cordova St; no levels, no
+  wikidata, no heritage tags — nothing
+  to distrust and nothing to lean on.
+  ONE whole building polygon (long
+  strip, Cordova frontage ≈ 10.1 m,
+  depth ≈ 40 m) — not a structure, not
+  a complex part, not an amalgamation.
+  CRHP 2517 (read in full): built
+  1909, formally recognized 2003/01/14,
+  listed 2005/03/08; other names Fortin
+  Hotel / Rob Roy Hotel / Travellers
+  Hotel. ARCHITECTS FOUND: Grant and
+  Henderson — George William Grant +
+  Alexander Ernest Henderson (CRHP
+  Architect/Designer field; the
+  Heritage Site Finder text names the
+  same firm in full). Association:
+  Quebec-born Georges Wilfrid Fortin
+  (Heritage BC). HERITAGE STATUS at its
+  true level: the City heritage-sites
+  dataset (300 m distance query, 159
+  records) carries this building's own
+  hit — evaluation C + municipally
+  DESIGNATED (Yes), HRA No — a stronger
+  state than ART-144's C-listing /
+  designation-No, stated as measured.
+  Character-defining elements followed:
+  paired three-storey projecting
+  polygonal bay windows; white glazed
+  brick front facade (side/rear common
+  red brick — undrawn elevations);
+  sheet-metal cornices at parapet and
+  between ground and first floor;
+  recessed entry with granite threshold
+  and mosaic tile inset; the horizontal
+  sign band with raised metal letters;
+  and the remnant structural pier and
+  party wall from the 1896 Sullivan
+  Block (John Edmeston Parr) surviving
+  at the facade's west edge. THE SIGN
+  BAND'S DATE IS NOT THE CONSTRUCTION
+  DATE: the register states plainly
+  that although the building was built
+  in 1909, the band's 1893 refers to an
+  earlier structure — 1893 is portrayed
+  as the sign's documented date panel
+  and is NOT promoted to a construction
+  date anywhere. STOREYS AGREE
+  everywhere they are stated — four
+  storeys plus lower level (CRHP,
+  Heritage Site Finder, Heritage BC);
+  OSM carries no levels tag and nothing
+  contradicts. Agreement stated, not
+  manufactured into a conflict.
+  UNITS/ROOMS: NO source read states a
+  count — that negative is stated
+  plainly. Current use (Heritage BC):
+  low-income housing with commercial
+  and restaurant space at street level;
+  57 W Cordova also appears in a 2017
+  City FOI SRO list; no operator is
+  named in the sources read — none
+  invented. FENCED: the Westbank Blood
+  Alley project (Stanley & New Fountain
+  Hotels, 21–53 W Cordova) is the WEST
+  NEIGHBOUR, not this building
+  (ART-135's ground); a Paradigm Group
+  / gloopla social post conflating the
+  Fortin with that project is fenced —
+  its phrasing is not evidence and
+  grounds nothing. PHOTO HUNT:
+  grounding photograph = the register's
+  own captioned "Front elevation"
+  photograph of this place (CRHP image
+  4979; the place page carries exactly
+  one photo): large 330×498, sha256
+  bac38d07…, hash-verified in scratch;
+  facade composition fixed from it +
+  PIL crops. The place page's three
+  carousel thumbnails (images 25892,
+  47428, 47751, viewed sequentially)
+  depict OTHER buildings — fenced,
+  ground nothing. Wikimedia Commons:
+  NO photograph of the Fortin Building
+  (negative stated plainly). The
+  Heritage Site Finder location
+  photograph is 403 access-gated via
+  both fetch paths tried — grounds
+  NOTHING (the ART-109 rule). CVA
+  1095-09864 / 1095-09842 (1973,
+  Travellers Hotel) noted, not
+  inspected — historic-state,
+  massing/corroboration class only in
+  any case. All photographic judgements
+  on sequential reads + PIL crops (the
+  ART-105 rule); no crossed reads
+  occurred. SIGN AUDIT: the band is
+  register-listed character-defining
+  fabric with raised metal letters;
+  documented text 'Fortin Building
+  1893'. On the sign-band crop: centre
+  "FORTIN BUILDING" legible
+  letter-by-letter in shape (FORTIN
+  fully; BUILDING substantially); the
+  LEFT framed panel "1893" legible; the
+  RIGHT framed panel is OCCLUDED by the
+  lamppost and its banner and is NOT
+  glyph-verified. Verdict under the
+  ART-141 fragments rule (legible
+  fragments + the register-documented
+  text): FORTIN BUILDING (centre) +
+  1893 (left panel) PORTRAYED — with
+  the 1893 caveat above; the right
+  panel dealt as a plain framed panel,
+  its content recorded, not transcribed
+  (whether it repeats 1893 is not
+  asserted). Ground-floor tenant
+  lettering: none legible (the
+  storefront is curtained) — none
+  portrayed. The lamppost banner is
+  street dressing — not portrayed.
+  BUILD: master-a ACCEPTED with one
+  disclosed remedy (1120×2240, sha256
+  36890740…): white glazed brick with
+  coursing, parapet cornice, paired
+  bays, sign band glyph-legible, right
+  panel dealt blank (consistent with
+  the occlusion ruling), recessed entry
+  at the left, rusticated stone pier at
+  the far left, exactly one lit bay
+  window. DEFECT: it dealt FOUR bay
+  window levels where the building has
+  THREE — remedied by WINDOW-ROW
+  DELETION (the ART-123 class): master
+  rows 1263..1559 (297 rows — the
+  spandrel below the lit level plus the
+  fourth level's window band) deleted
+  full-width; the continuous brick
+  field makes the join (no seam in the
+  built asset's visual audit). The lit
+  window unit sits ABOVE the cut: its
+  8,357 tight-amber px asserted
+  unchanged by the deletion; 238
+  gold-fabric px of the deleted level's
+  trim went with the band, disclosed.
+  Master-b REJECTED (1120×2240, sha256
+  755b6ef9…): correct three levels, but
+  flat stucco where the documented
+  fabric is glazed brick, a dark sign
+  band where the photograph shows the
+  facade's light band, and an over-tall
+  blank parapet with no cornice — three
+  fabric deviations no single disclosed
+  correction repairs. Flattening 75,347
+  px from the master's own plum
+  (78,40,82); interior-slot correction
+  (the ART-120/121 class) filled 341 px
+  in 86 speckle pockets — interior plum
+  after correction 0, facade leak ZERO.
+  Uniform-stride growth (894→1318 cols,
+  1380→2760 rows, ≤2× per source line)
+  pasted centred on the 1318×2771
+  canvas = exactly 2× the draw rect.
+  Asset fortin-building.png 1,069,406
+  bytes, sha256 4d57f275…, installed by
+  the chunked-append writer with
+  readback-hash verify; byte-identical
+  across two build runs; visual audit
+  passed (three levels, sign legible,
+  no seam). Dealt variations disclosed
+  on the receipt: bay caps carry small
+  gold finials where the photograph's
+  caps are plain small cornices;
+  cornice, sign and bay trim dealt in
+  gold tones (the measured consequence
+  is the field-scoped lit split below);
+  the lit window dealt on the lowest
+  bay level as the family's night
+  device (the grounding photograph is a
+  daytime frame and documents no lit
+  window — placement disclosed as the
+  dealt device). LIT invariant
+  FIELD-SCOPED (the ART-141/142 shape —
+  the facade carries gold fabric in the
+  lit window's colour family, so no
+  flat invariant is claimed): 52,966
+  tight-amber px total = 24,448 inside
+  the one lit bay window's field
+  (x 937..1161, y 1551..1898) + 28,518
+  gold-fabric px outside, both pinned
+  exactly in suite 147 (re-confirmed in
+  this pass's suite re-run output).
+  Exactly ONE lit element ships.
+  SELF-CORRECTION (booked as part of
+  this entry — the receipt-accuracy
+  precedent): the lane's first receipt
+  draft carried a sentence importing
+  ART-144's site-finder contractor /
+  room-count detail into THIS building's
+  record; the lane caught it against
+  its own scratch copy of the Heritage
+  Site Finder page — which calls the
+  building "an early Gastown rooming
+  house" and names no count and no
+  contractor — and fixed it BEFORE
+  signing; an unsupported "Heritage BC
+  concurs" architect attribution was
+  likewise corrected to the HSF text
+  that actually names the firm. The
+  signed receipt carries the corrected
+  record. WO34 SIGNATURE LEG verified
+  by this pass FROM THE COMMIT ITSELF
+  (pass 77's method): the suite content
+  extracted from 417695c hashes to
+  9f2f4121… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  417695c (152 bytes); manifest entry
+  for 9f2f4121…: exactly 1. The WO34
+  entry ([136255885, 'Fortin Building']
+  in EXPECTED_NAMES, confirmed verbatim
+  at line 201 of the committed content)
+  and the registry-size assertion
+  133→134 were added by the lane, which
+  re-signed WO34 at final content per
+  the standing entry rule — the
+  ART-129 failure mode did not recur.
+  Known fossils disclosed on the
+  receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  109 older suites now fronts way
+  299753766 (Ian Lehman Place); WO34's
+  registry-size check still carries its
+  historical label 'registry dresses
+  exactly 100 footprints' (operative
+  value now 134, at line 221 of the
+  committed content); History blocks in
+  suites 021–030 end at ART-091.
+  PROOF: suite
+  tools/rfc004_art147_test.mjs 28/28
+  (re-run green by this pass); WO34
+  544/544 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep ART-021..147
+  = 127/127 suites green per the lane;
+  supersede of suites 021–146 run ONCE
+  by the lane behind the two-phase
+  count-guard (asserted 126/126/2/126/
+  16/16/16 before writing; verified 0
+  old / 126 new after). Ledger entry
+  ddbcca6d426e0e4b, verified present by
+  grep in the ledger by this pass
+  (exactly 1 hit). The lane's 136 paths
+  are status-clean after its
+  post-commit restore — re-verified by
+  this pass (none of the 136 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..147). Next in chain per
+  the receipt: Ian Lehman Place (way
+  299753766, 365.9 m); 312 Main excluded
+  (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 95): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

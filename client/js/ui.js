@@ -1482,6 +1482,22 @@ function drawPanel(ctx, width, height, title) {
     height - a11y.panelMarginPx * 2,
     PANEL_HEIGHT + (titlePx - 24) * 2,
   );
+  // Phone fit (playtest remainder, receipts/PLAYTEST-JOURNAL-FIX.md):
+  // the panel cannot outgrow the canvas, so when the scaled
+  // title's measure outruns the capped panel — at display boost
+  // the pause title measures 1101px against the 960px glass —
+  // the title, not the panel, gives: it draws at the largest
+  // size whose measure fits the panel's own title allowance
+  // (panelW - 64, the same 64 the widen rule above grants).
+  // The panel's geometry is unchanged (panelH still reflows
+  // off the unfitted titlePx); every title that fits — desktop
+  // included — draws at exactly the shipped size.
+  let titleDrawPx = titlePx;
+  let titleDrawW = titleW;
+  if (titleW > panelW - 64 && titleW > 0) {
+    titleDrawPx = Math.max(1, Math.floor(titlePx * ((panelW - 64) / titleW)));
+    titleDrawW = String(title).length * titleDrawPx * a11y.charWidthRatio;
+  }
   const x = (width - panelW) / 2;
   const y = (height - panelH) / 2;
   ctx.fillStyle = 'rgba(7, 6, 11, 0.68)'; // PALETTE.ink dim
@@ -1497,10 +1513,10 @@ function drawPanel(ctx, width, height, title) {
   ctx.strokeStyle = COLORS.panelEdge;
   ctx.lineWidth = 2;
   ctx.strokeRect(x + 1, y + 1, panelW - 2, panelH - 2);
-  ctx.font = font(24, true);
+  ctx.font = `bold ${titleDrawPx}px ${FONT_FAMILY}`;
   drawText(ctx, title, width / 2, y + 52, COLORS.text, 'center');
   recordBox('panel', x, y, panelW, panelH);
-  recordBox('panel-title', width / 2 - titleW / 2, y + 52 - titlePx, titleW, titlePx);
+  recordBox('panel-title', width / 2 - titleDrawW / 2, y + 52 - titleDrawPx, titleDrawW, titleDrawPx);
   return { x, y, w: panelW, h: panelH };
 }
 

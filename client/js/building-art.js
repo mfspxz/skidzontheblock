@@ -5984,6 +5984,117 @@ export const BUILDING_ART = new Map([
   // 354.8 m from the anchor.
   // Receipt: receipts/RFC004-ART-144.md.
   [297426488, 'hazelwood-hotel'],
+  // ART-145 — BLUESKY Chinatown (way 295869691): ONE whole
+  // building=yes polygon, ~37.4 x 39.8 m — the purpose-built
+  // rental residence on the SE corner of Main and East
+  // Georgia (the whole CD-1 (553) site, 1,471 m2). The
+  // geometry's name is the BUILDING's own name (Bosa's
+  // BLUESKY rental brand, carried on the building's own
+  // neon sign), not a tenant: Dalina Cafe at the corner is
+  // a tenant inside it (dressing). Live OSM v3: addr
+  // 183 East Georgia Street, building:levels 7, website =
+  // the operator's own page for this building — VERIFIED.
+  // NO wikidata/heritage tags: nothing to distrust, nothing
+  // to lean on. DUAL ADDRESS disclosed: the City's
+  // rezoning/development-permit records and CD-1 (553)
+  // By-law No. 10787 call the site 633 Main Street (183
+  // East Georgia Street) — one corner parcel, both carried.
+  // ARCHITECT FOUND: Chris Dikeakos Architects Inc.
+  // (applicant of record for DE416715 on the City's
+  // Chinatown Historic Area Planning Committee and Heritage
+  // Commission agendas, June 2013). DEVELOPER: Bosa Blue
+  // Sky Properties (Main) Inc.; operator Bosa Properties.
+  // Completed 2016 (BC Assessment roll; urbanYVR, April
+  // 2016, 'completed'). STOREY CONFLICT disclosed, never
+  // settled: OSM says 7 (contradicted by the photographs
+  // and every design-record source — not followed); the
+  // 2012 rezoning application says 16 storeys (units on
+  // floors 2-16, 45.7 m height cap in the bylaw); the 2013
+  // development-permit application says 15 storeys;
+  // SkyscraperPage says 16 storeys, built 2016; the
+  // operator's floor plans place units on numbered levels
+  // 2-18. UNITS CONFLICT disclosed: 151 units (2012
+  // rezoning application) vs 191 strata lots (2026 BC
+  // Assessment roll). HERITAGE NEGATIVE proven two ways:
+  // the City heritage-sites dataset within 300 m returns
+  // 74 records, none at 183 E Georgia or 633 Main (the E
+  // Georgia hits are other addresses — London Hotel
+  // 208-212, King Block 222-226, 252-260, 291-297); the
+  // name and both addresses return 0 hits in the full
+  // CRHP-derived list (all 20 'Georgia' hits are other
+  // addresses). The building stands in the HA-1A Chinatown
+  // Historic Area — an area zoning that governed its
+  // design review, not a listing or designation of this
+  // 2016 building. The portrait deals the GEORGIA (north)
+  // elevation, grounded in four photographs judged
+  // sequentially: urbanYVR's April 2016 corner view
+  // (sha256 86bb894c...), the developer's own street view
+  // (sha256 e2222fd3...) and entrance photograph (sha256
+  // 33a045a8...), and a March 2016 street photograph of
+  // the Georgia ground floor (sha256 dbf76359...). The
+  // white tower with the red accent behind the building
+  // in both street views is 188 Keefer, a NEIGHBOUR
+  // (Westbank), fenced. Character: red-brown brick slab,
+  // punched dark windows, glass-railed balcony stacks, a
+  // pale metal-panel top floor; a set-back pale glass
+  // upper mass rising above the west part; the east part
+  // steps down; Georgia ground floor of brick piers,
+  // black steel canopies and tall storefront glazing.
+  // SIGN AUDIT: the round projecting neon sign IS
+  // portrayed — BLUESKY arcing across the top, the single
+  // Chinese character Jia (U+5BB6, 'home') at the centre,
+  // CHINATOWN arcing across the bottom, blue neon on a
+  // dark blue disc — glyph-verified letter by letter and
+  // character by character on a native crop of the
+  // developer's entrance photograph; it is the building's
+  // own permanent name sign at its entrance — the
+  // ART-140/141/144 rule. RECORDED, not transcribed:
+  // Dalina's fascia signs (tenant dressing); the FITNESS
+  // CENTRE window graphic (the building's amenity
+  // signage, dressing); the FOR RENT leasing boards
+  // (temporary dressing, 2016 photographs). Build:
+  // master-c accepted (massing as photographed: ten brick
+  // window rows, the glass mass five rows above the roof
+  // at the west end, the east step-down at seven rows);
+  // master-a REJECTED (some seventeen brick rows and a
+  // full-height tower strip — massing inflated past the
+  // documented sixteen storeys); master-b REJECTED (the
+  // one-floor pale top band dealt as a three-storey blank
+  // wall; full-width balcony rails the photographs do not
+  // show). Master-c's sign centre glyph dealt the WRONG
+  // character (Tang U+5510) — repaired by the brief's
+  // stencil fallback: the wrong glyph erased inside its
+  // cell and master-a's Jia — verified glyph by glyph
+  // against the photograph — stamped in its place,
+  // nothing outside the glyph cell changed (two direct
+  // photograph-stencil extractions failed on the dusk
+  // photograph's reflections and fragmented neon cores;
+  // attempts preserved in scratch). Content 1516x1148
+  // flattened to the family plum from the master's own
+  // plum (75,21,71) (1,177,043 px; the warm-lit family
+  // unchanged 9,391 before and after); interior plum
+  // 287 px in 3 slivers at the cafe storefront head
+  // (background under the canopy line — storefront
+  // see-through class; facade leak ZERO). Placement:
+  // UNIFORM-STRIDE GROW per axis (1516x1148 -> 2394x2260,
+  // every source line used 1-2 times) pasted CENTRED on
+  // the 2394x2612 canvas (the ART-137/139 shape). Dealt
+  // variations disclosed: the glass upper mass dealt over
+  // the west ~28% of the frontage; the sign dealt at the
+  // entrance bay at the west end of the Georgia face at
+  // the dealt cell's scale, its centre glyph in outline
+  // neon (the stencil's own rendering); the disc's inner
+  // field flattened where the wrong glyph was erased.
+  // The lit invariant is FLAT (the ART-143 shape): the
+  // warm-lit family (253,205,120)-class totals exactly
+  // 29,282 px, all of it in the dealt lit windows and the
+  // cafe interior — that colour family occurs nowhere
+  // else in the portrait, so there are no strays to
+  // scope. Asset 2394x2612, sha256
+  // ddedd2fdc90c5df173895c7857d93712c2fee3defe4dc93fbcc63863711e5afc.
+  // 355.6 m from the anchor.
+  // Receipt: receipts/RFC004-ART-145.md.
+  [295869691, 'bluesky-chinatown'],
 ]);
 
 export function buildingArtKey(building) {

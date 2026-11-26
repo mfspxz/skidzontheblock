@@ -22710,3 +22710,183 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+
+- FACTORY-QUEUE CLOSURE PASS 83 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 82 — ART-136 (the Ting), landed
+  in a single commit 1bde8d3 (125
+  paths). The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; the WO34
+  signature leg was additionally
+  verified from the commit itself, per
+  pass 77's method. ART-137 (Lim Sai
+  Hor Association Building, way
+  147226228) is IN FLIGHT at the time
+  of this pass and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-136 — THE TING BESPOKE
+  ART 2026-11-25
+  (receipts/RFC004-ART-136.md, commit
+  1bde8d3): the hundred-and-sixteenth
+  advance of the RFC-004 art slice,
+  dressed 120 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (13,936
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 1bde8d3, and the
+  committed receipt blob sha256
+  731a634c… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY: live OSM way
+  298855116 v3 is a STRUCTURE:
+  building=roof, layer=1, name "Ting" —
+  NO roof:colour (unlike the Moon Gate
+  / Double Corridor), NO
+  levels/address/wikidata (nothing to
+  distrust, nothing to lean on — the
+  ART-113 check ran on an empty tag
+  set). Six nodes, hexagonal footprint
+  ~6.0 × 5.5 m — the roof over the open
+  hexagonal pavilion of the Dr. Sun
+  Yat-Sen Classical Chinese Garden
+  (578 Carrall), perched on a Taihu
+  rock mound at the pond's edge. CRHP
+  20664 read in full by the lane: the
+  Ting IS individually named in the
+  character-defining elements ("…the
+  Scholar's Study, the Ting (garden
+  structure)") — the ART-121/127
+  pattern. Register designer for the
+  place: Suzhou Garden Administration
+  (found, garden-level). NAME VARIANTS
+  disclosed, never normalized: "Ting
+  Pavilion" (the Garden's own copy);
+  Ornamentum's "Cloudy and Colourful
+  Pavilion" (caption: "Cloud and
+  Colourful Pavilion"). NO
+  Chinese-character name for the Ting
+  exists in any inspected source — none
+  portrayed, none invented. STOREYS: no
+  source states a count — one open
+  pavilion level per the photographs,
+  stated plainly. IDENTITY TRAP, caught
+  and fenced: the pond pavilion of
+  Commons DSC09808 and blog IMG_3437
+  (moderate hip roof, full lattice
+  screens, white terrace over water) is
+  NOT the Ting — the register's own
+  captioned "View of Ting from within
+  gardens, 2013" and the Ornamentum
+  aerial (Jeremy Lee) both show the
+  steep swept roof on the rock mound;
+  ART-119's passing caption naming
+  DSC09808 as the Ting is corrected on
+  ART-136's receipt. The portrait
+  grounds in SHA-1-verified Commons
+  DSC09784 (face-on) + DSC09796 +
+  DSC09800 + DSC09884, judged
+  sequentially, plus the register's
+  captioned view and the aerial. SIGN
+  AUDIT: NO lettering documented or
+  photographed on the Ting in any of
+  six judged photographs — nothing
+  portrayed, nothing invented. BUILD
+  (native pixels only, zero
+  resampling): master-b accepted
+  (master-a rejected: roof flares to
+  ~2× body width, gate-style; railings
+  as slatted benches); flattening
+  1,029,547 px (measured vs the
+  master's own plum (148,57,113));
+  interior plum pockets measured:
+  62,466 px in 35 components,
+  classified dealt see-through (the
+  open pavilion's bays/railing gaps —
+  the ART-130/131 class; leak class
+  ZERO); uniform-stride shed on both
+  axes (1425×1451 → 386×393, the
+  ART-119 remedy at ~3.7× reduction)
+  pasted centred on the 386×405 canvas
+  = exactly 2× the draw rect; visual
+  audit passed; deterministic (two runs
+  byte-identical). LIT INVARIANT
+  (exact): exactly 108 px (the shed's
+  stride subset of the master's 1,582),
+  all inside the lantern field
+  x 182..202, y 202..217, zero strays —
+  one amber lantern inside the
+  pavilion, documented by DSC09800 (the
+  ART-119 lantern rule). Asset 386×405,
+  sha256 f739d2c5… (127,564 bytes),
+  installed via the chunked-append
+  writer with readback verify; the
+  committed asset blob re-verified by
+  this pass from 1bde8d3 at f739d2c5…,
+  matching the signed file (manifest
+  entry exactly 1). WO34 SIGNATURE LEG
+  — verified by this pass from the
+  commit itself (pass 77's method): the
+  lane added its entry ([298855116,
+  'Ting'] at the end of EXPECTED_NAMES,
+  the registry-size assertion moved
+  122→123) and RE-SIGNED
+  tools/wo34_art_test.mjs at final
+  content per the standing WO34 entry
+  rule — the suite content extracted
+  from 1bde8d3 (sha256 d4900902…)
+  verifies OK against the .sig
+  extracted from 1bde8d3, manifest
+  entry for d4900902… exactly 1, .sig
+  152 bytes. The ART-129 failure mode
+  did not recur. SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  five deliverables (receipt, asset,
+  suite, registry, WO34), manifest
+  entries exactly 1 each, every .sig
+  152 bytes, all committed inside
+  1bde8d3; the lane's 125 paths
+  status-clean after its post-commit
+  restore (closure pass 82 landed
+  mid-lane touching only
+  FACTORY-QUEUE.md — no path overlap),
+  sibling dirt untouched. PROOF: suite
+  28/28 and WO34 500/500 (both re-run
+  green by this pass: 28 passed, 0
+  failed; WO34 500/500 checks pass);
+  supersede run ONCE behind a two-phase
+  count-guard (guard passed all 115
+  older suites pre-write), grep-verified
+  after (zero stale count forms; the
+  way id survives only in 021–030
+  History blocks, ART-129's fencing
+  prose, this suite, WO34); full sweep
+  ART-021..136 all green (116/116),
+  boot test OK. Ledger entry
+  cd65e11c89e2534f, verified present by
+  grep in the ledger by this pass.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy (v16, with ART-073..136).
+  Next: Lim Sai Hor Association
+  Building (way 147226228), ART-137,
+  in flight.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 83): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

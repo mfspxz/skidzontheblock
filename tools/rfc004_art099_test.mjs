@@ -240,7 +240,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 174 named polygons dressed after ART-099', dressedNamed.length === 174,
+check('audit: exactly 175 named polygons dressed after ART-099', dressedNamed.length === 175,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- North Star Hotel: registry, geometry, asset, placement ---
@@ -250,7 +250,7 @@ check('geometry carries way 299753771', Boolean(src));
 check('way 299753771 is North Star Hotel', src && src.name === 'North Star Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to north-star-hotel', buildingArtKey({ id: ID }) === 'north-star-hotel');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 295769099 }) === null);
+  buildingArtKey({ id: 136570547 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'north-star-hotel.png');
 check('asset north-star-hotel.png exists', existsSync(file));

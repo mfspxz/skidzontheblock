@@ -9437,6 +9437,7 @@ export const BUILDING_ART = new Map([
   [136570553, 'central-city-mission'],
   [297468436, 'arno-hotel'],
   [147224794, 'phnom-penh-restaurant'],
+  [295769099, 'brickhouse'],
 ]);
 
 export function buildingArtKey(building) {

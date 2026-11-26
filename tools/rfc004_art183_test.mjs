@@ -191,15 +191,15 @@ check('stored name is exactly "Arco Hotel"', src && src.name === 'Arco Hotel', s
 const distinct = new Set(src.points.map(p => p.join(',')));
 check('polygon has exactly 4 distinct nodes', distinct.size === 4, `${distinct.size}`);
 check('registry maps 299756769 to arco-hotel', BUILDING_ART.get(299756769) === 'arco-hotel');
-check('registry now holds 177 footprints', BUILDING_ART.size === 177, `${BUILDING_ART.size}`);
+check('registry now holds 178 footprints', BUILDING_ART.size === 178, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 174 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 174,
+check('audit: exactly 175 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 175,
   `${dressedNamed.length}/${named.length}`);
-check('Brickhouse (295769099) is not dressed',
-  buildingArtKey(byId.get(295769099)) === null);
-check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 295769099 }) === null);
+check('Cook Block (136570547) is not dressed',
+  buildingArtKey(byId.get(136570547)) === null);
+check('buildingArtKey stays null for an unregistered building', buildingArtKey({ id: 136570547 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'arco-hotel.png');
 check('asset arco-hotel.png exists', existsSync(file));

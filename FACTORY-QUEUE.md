@@ -36453,3 +36453,255 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 125 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 124 — ART-177 (Union Bank
+  Building), landed in a single commit
+  e5c02ef (166 paths) on parent 0da849d
+  (pass 124). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  TWO scope items are carried here, NOT
+  booked: (1) ART-178 (Dominion Hotel,
+  way 136258922 — the chain's next,
+  computed from the shipped geometry by
+  the ART-177 lane) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–124, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-177 — UNION BANK BUILDING
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-177.md, commit
+  e5c02ef): the
+  hundred-and-fifty-seventh advance of
+  the RFC-004 art slice, dressed 161 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (13,768 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside e5c02ef, and the committed
+  receipt blob sha256 b72f044a… matching
+  the signed file (manifest entry for
+  that sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from e5c02ef
+  is 152 bytes and verifies OK against
+  the extracted committed content, and
+  manifest entries are exactly 1 each —
+  receipt b72f044a…, asset
+  union-bank-building.png 9dbfc53a…,
+  building-art.js b7322fbf…, suite 177
+  40e2bea5…, WO34 dafc34ca… (key
+  d452a6b7bdefd1ac). IDENTITY (proven
+  fresh by the lane): the way IS in the
+  353 named set — stored name 'Union
+  Bank Building' read programmatically
+  from the shipped geometry, 4 distinct
+  nodes, bounds 436.05 × 558.56 game px,
+  anchor 420.2 m from Main × Hastings by
+  the distinct-node-centroid convention;
+  the way was genuinely undressed at
+  lane start. OSM live: 93 West Cordova
+  Street; heritage=yes carried as a
+  mapper tag only. CRHP 2518 'Union Bank
+  of Canada' read in full: a one-storey
+  Edwardian bank, 1910–1911, at the NE
+  corner of Cordova × Abbott; Heritage
+  DESIGNATION under Vancouver Charter
+  s.593, formally recognized 2003/01/14,
+  listed on the Canadian Register
+  2005/03/08; DhRs-202; other names n/a.
+  Architect Arthur Julius Bird — named
+  in the register entry itself
+  (register-named, the strongest
+  attribution class); builder Adkison
+  and Dill, carried as contractor, never
+  promoted. The City heritage-sites
+  dataset was run LIVE (the estate's
+  cached pull is proven incomplete and
+  cannot carry a negative): exactly ONE
+  record inside the way by an explicit
+  point-in-polygon test — id 2292 (93-95
+  W Cordova, eval C, municipal
+  designation Yes / provincial No / HRA
+  No / covenant No) — consistent with
+  the s.593 designation; no conflict.
+  The cached CRHP list (sha256
+  d9f06814…, verified as the real list
+  via the Lipsett entry idm 2525) holds
+  exactly ONE Union Bank row, idm 2518.
+  NAME-COLLISION fenced: the 1919-20
+  Union Bank Building at 555/580 W
+  Hastings (Somervell and Putnam, now
+  the Morris J. Wosk Centre for
+  Dialogue) is a different building —
+  the Commons '.png' of that name
+  depicts it by its own description and
+  grounds nothing here. PHOTOGRAPHS:
+  grounding photograph Commons 'Former
+  Union Bank of Canada Building.jpg' —
+  SHA-1 VERIFIED (Christian Paul,
+  2018-09-26): the Cordova front =
+  projecting corner-bay window + central
+  entry + ONE window east. The CRHP
+  page's own photograph (sha256
+  439442aa…) corroborates the massing in
+  an earlier blinded state. Satellite:
+  ONE whole building, one flat roof.
+  SIGNS: NO permanent name lettering
+  exists on either facade — NONE
+  portrayed. The tenant 'bulthaup'
+  entry-glass word is dressing; the
+  door-glass '93' is not transcribed
+  (the ART-083 rule). BUILD: eight
+  masters generated; master-g CHOSEN,
+  accepted CLEAN — no corrections. Four
+  dealt variations disclosed on the
+  receipt (round arches with pale
+  archivolt bands vs the photographed
+  shallow segmental brick arches, the
+  stepping string course not dealt as
+  its own line; multi-pane grids; corner
+  bay flattened; entry doors dark).
+  Asset union-bank-building.png
+  872×1233, 853,453 bytes, sha256
+  9dbfc53a…, deterministic, installed by
+  the chunked-append writer with
+  readback MATCH, visually audited;
+  saved-file enclosed-plum leak ZERO
+  unscoped; border plum exactly family
+  plum (89,25,91). Census on the shipped
+  asset: painted 86.0%; buff brick
+  345,893 px; dark glass 388,298 px;
+  granite 64,464 px; night mass 54.7%.
+  Lit: tight-amber 44,089 px, ALL inside
+  the lit field (100,400)–(310,1120),
+  ZERO outside (the tight band scopes
+  the invariant — the fill is a bright
+  pale amber); dealt-amber 18 px, also
+  all in-field, 0 out; both counts
+  disclosed. GATES at the lane: suite
+  177 23/23 · WO34 664/664 · full ART
+  sweep green · boot OK — all
+  re-verified from the commit itself by
+  the lane. SUPERSEDE: run ONCE behind
+  the two-phase count-guard — dressed
+  160→161, registry 163→164, null
+  example Union Bank Building → Dominion
+  Hotel (way 136258922): 136258921
+  ×166→0, 136258922 ×0→166. Protected
+  byte-untouched: suite 152's SUPERSEDE
+  NOTE (hash-asserted), 7 'Union Bank
+  Building' prose occurrences, 3
+  'Dominion Hotel' prose occurrences.
+  WO34 signature leg for ART-177 —
+  verified by this pass from the commit
+  itself (pass 77's method): the
+  committed WO34 content hashes to
+  dafc34ca… (byte-identical to the
+  worktree file) and verifies OK against
+  the .sig extracted from e5c02ef (152
+  bytes); manifest entry exactly 1. The
+  lane added its entry ([136258921,
+  'Union Bank Building'] — confirmed
+  verbatim at line 231 of the committed
+  content) and the registry-size
+  assertion BUILDING_ART.size === 164
+  (line 251, fossil label 'registry
+  dresses exactly 100 footprints'
+  intact), and re-signed at final
+  content per the standing entry rule —
+  the ART-129 failure mode did not
+  recur. PROOF RE-RUN GREEN BY THIS PASS
+  (all from the repo root): suite 177
+  23/23 (ending 'ART-177 OK';
+  dealt-amber outside-field ZERO,
+  tight-amber 44,089 in-field / 0 out,
+  enclosed-plum leak ZERO unscoped —
+  re-confirmed in the re-run output),
+  WO34 664/664, boot BOOT OK (180
+  frames), full ART sweep 157/157 suites
+  by exit code (021–177, zero failures).
+  Supersede AFTER state verified by
+  independent grep over suites 021–177
+  (NOT re-run): 156 ×
+  'dressedNamed.length === 161' / 0 ×
+  '=== 160' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… identical
+  across 0da849d, e5c02ef and the
+  worktree — byte-untouched) / 144 ×
+  'exactly 161 named polygons dressed' /
+  1 × 'audit: 161 named polygons
+  dressed' + 1 × 'dressed === 161'
+  (suite 165's variants, its size check
+  carried as 'registry holds 164
+  entries') / 12 × '161 of 353 named
+  polygons dressed' variants / 14 ×
+  'BUILDING_ART.size === 164' (suites +
+  WO34) / 0 × 'BUILDING_ART.size ===
+  163' / 136258921 ×0 in suites 021–176
+  (its occurrences sit inside suite 177
+  itself, its own subject) / 136258922
+  ×166 in suites 021–176 (= the lane's
+  AFTER count) / 'Dominion Hotel' ×14 in
+  suites 021–176 (3 prose + 11
+  operative, the lane's AFTER total) /
+  'Union Bank Building' ×7 in suites
+  021–176 (the protected prose
+  occurrences) / suite 165's '149 of 353
+  named' ×1 — matching the lane's
+  guarded record. Ledger entry
+  a62d216d7f428b7e, verified present by
+  grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22587, exactly
+  1 hit, actor art177-lane). The lane's
+  166 paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 166 paths appears
+  in git status; the pre-existing
+  tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..177). NEXT computed from
+  the shipped geometry by the lane:
+  Dominion Hotel (way 136258922, 420.4
+  m) — ART-178, in flight at the time of
+  this pass; then Pender Community
+  Health Centre (299756768, 427.1 m) →
+  Grand Union Hotel (390908516, 427.6 m)
+  → Leeson, Dickie, Gross & Co.
+  Warehouse (136258919, 432.5 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 125): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

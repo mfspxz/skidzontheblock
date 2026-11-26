@@ -23725,3 +23725,222 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+
+- FACTORY-QUEUE CLOSURE PASS 88 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 87 — ART-140 (Veterans Memorial
+  Manor), landed in a single commit
+  10ab4ec (129 paths). The entry below
+  was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; the ART-140 WO34 signature leg
+  was additionally verified from the
+  commit itself, per pass 77's method.
+  ART-141 (Terminus Lofts, way
+  136571587) is IN FLIGHT at the time
+  of this pass and is NOT booked. The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–87, and is NOT booked.
+  Boundaries stand as the receipt
+  states them: no entry below promotes
+  a boundary its receipt did not.
+
+- RFC004 ART-140 — VETERANS MEMORIAL
+  MANOR BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-140.md, commit
+  10ab4ec): the hundred-and-twentieth
+  advance of the RFC-004 art slice,
+  dressed 124 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (12,002
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 10ab4ec, and the
+  committed receipt blob sha256
+  7833cb7f… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY: live OSM way
+  297830903 v2 — a WHOLE BUILDING (one
+  polygon, ~47.0 × 35.3 m, south edge
+  notched at the courtyard), 310
+  Alexander Street, building
+  =apartments, building:flats=133,
+  building:levels=5, start_date=1986,
+  operator Veterans Memorial Housing
+  Society; NO wikidata tag, NO heritage
+  tag (nothing to distrust, nothing to
+  lean on). The geometry's name IS the
+  building's own name (the ART-131/133
+  counterpoint): its facade sign reads
+  VETERANS MEMORIAL MANOR, and the
+  building is itself the memorial (VAC
+  National Inventory of Canadian
+  Military Memorials, Memorial
+  59030-005, Type: Building). Opened
+  Aug 27, 1986. ARCHITECTS FOUND: Joe
+  Wai and John Currie, named on the
+  building's own bronze dedication
+  plaque (with contractor Gauvin
+  Construction), corroborated by the
+  1987 Veterans' Advocate. HERITAGE
+  NEGATIVE proven two ways: City
+  heritage-sites dataset 300 m query —
+  28 hits, NONE at 310 Alexander
+  (heritage300.json sha256 45478723…);
+  full CRHP list (340 rows, sha256
+  d9f06814…, re-verified) — zero
+  'Veteran' hits. The VAC memorial
+  listing is stated plainly as a
+  memorial record, NOT a heritage
+  designation. CONFLICTS disclosed,
+  never settled: UNITS — 133 (OSM +
+  operator + City) vs the 1987
+  Advocate's "134 veterans" (a resident
+  count, not a unit count); NAME
+  STYLING — VAC's "Veteran's Memorial
+  Manor" possessive vs the sign's
+  "Veterans" (the sign governs).
+  Storeys (5) and address agree
+  everywhere. DISCLOSED HUNT LIMIT: the
+  Overpass building:part check failed
+  mid-hunt (empty responses, the
+  ART-126 pattern); the one-building
+  finding rests on the OSM record +
+  operator/City/VAC sources. SIGN
+  AUDIT: the red facade plaque IS
+  portrayed — '310' on the arched tab /
+  'VETERANS MEMORIAL' / 'MANOR', silver
+  serif on deep red — glyph-verified
+  letter-by-letter on the operator/VAC
+  close-up of the sign itself
+  (byte-identical to VAC image
+  59030-005f) and re-verified
+  glyph-by-glyph on a native crop of
+  the built asset. Recorded, not
+  transcribed: the bronze dedication
+  plaque, read in full from VAC photo
+  005e — it hangs in the LOBBY (the
+  ART-121/127 interior rule).
+  PHOTOGRAPHS: VAC gallery 005a–f +
+  operator images, judged sequentially.
+  FENCED: the operator history page's
+  vets_manor_front.png depicts a narrow
+  3-storey rooming house with a 'Room
+  for Rent' sign — one of the old
+  wooden rooming houses the 1987
+  article contrasts with the Manor, NOT
+  this building. The 1986 newspaper
+  photograph shows the pre-reclad brick
+  face (a 2016 BC Housing project
+  reclad the north elevation in
+  rainscreen stucco + new windows) —
+  historic state, massing only. The
+  portrait is the current NORTH
+  (Alexander) elevation. BUILD:
+  master-a ACCEPTED (its sign
+  glyph-verified pre-acceptance);
+  master-b REJECTED (radial amber glow
+  splatter around its lit window — the
+  ART-137 pattern — over an over-orange
+  brick field). ONE dealt variation
+  disclosed: master-a hangs the brick
+  bay's red-railed balcony one floor
+  above the photographed position
+  (photographs: 2nd floor; master: 3rd).
+  Background flattening 47,207 px
+  (threshold measured vs the master's
+  own plum). Interior plum 1 px
+  anti-alias speckle (leak class ZERO).
+  Uniform-stride shed at growth scale
+  1.5383 (max duplication 2×) to
+  3008×2329 (exactly 2× the draw rect);
+  deterministic across two runs; visual
+  audit passed. Asset
+  veterans-memorial-manor.png sha256
+  78470c0e…; the committed asset blob
+  re-verified from 10ab4ec at 78470c0e…
+  by this pass, matching the signed
+  asset. LIT, honestly scoped: exactly
+  ONE lit window; on the asset 2,654
+  tight-amber px total, 2,646 inside
+  the lit window field x 610..720 /
+  y 1110..1250, exactly 8 strays — the
+  master's two single sunlit-brick
+  glints grown by the shed, disclosed.
+  SIGNATURES VERIFIED FOR REAL by the
+  lane and re-verified by this pass:
+  op=verify OK on all five deliverables
+  (receipt, asset, suite
+  tools/rfc004_art140_test.mjs, registry
+  client/js/building-art.js, WO34),
+  manifest entries exactly 1 each at
+  current hash, every .sig 152 bytes,
+  all committed inside 10ab4ec (129
+  paths, status-clean after the lane's
+  post-commit restore — verified by
+  this pass: none of the 129 paths
+  appears in git status; the lane's
+  temp-index build caught closure pass
+  87 landing mid-lane and fenced it
+  out). WO34 SIGNATURE LEG verified by
+  this pass FROM THE COMMIT ITSELF
+  (pass 77's method): the suite content
+  extracted from 10ab4ec hashes to
+  bae1c35c… and verifies OK against the
+  .sig extracted from 10ab4ec (152
+  bytes, byte-identical to the disk
+  .sig); manifest entry for bae1c35c…:
+  exactly 1. The lane added its entry
+  ([297830903, 'Veterans Memorial
+  Manor'] in EXPECTED_NAMES — confirmed
+  verbatim at line 194 of the committed
+  content) and the registry-size
+  assertion 126→127, and re-signed at
+  final content per the standing entry
+  rule — the ART-129 failure mode did
+  not recur. Known fossil disclosed on
+  the receipt, not cleaned: WO34's
+  registry-size check still carries its
+  historical label 'registry dresses
+  exactly 100 footprints' (operative
+  value now 127, line 214 of the
+  committed content) — the ART-137/138
+  fossil class. PROOF: suite
+  tools/rfc004_art140_test.mjs 28/28
+  (re-run green by this pass);
+  supersede run ONCE behind the
+  two-phase count-guard (396
+  substitutions; grep-verified —
+  operative '=== 123' zero remaining);
+  full sweep ART-021..140 = 120/120
+  suites green per the lane, WO34
+  516/516 (re-run green by this pass)
+  and boot test OK (re-run by this
+  pass, 180 frames). Ledger entry
+  ae8b635b3d335248, verified present by
+  grep in the ledger by this pass.
+  Boundary: TEST-VERIFIED. Not in the
+  live v15 bundle; rides the next
+  deploy (v16, with ART-073..140).
+  Next in chain per the receipt:
+  Terminus Lofts (way 136571587,
+  348.1 m), then The Cordova (way
+  297829598, 349.5 m); 312 Main
+  excluded (WO-9).
+
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 88): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

@@ -28065,3 +28065,306 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 104 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 103 — ART-156 (Pender Hotel),
+  landed in a single commit cd86345 (145
+  paths) on parent 79a70fd (pass 103).
+  It was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; all five signature legs were
+  additionally verified from the commit
+  itself, per pass 77's method, and the
+  proof legs were re-run by this pass.
+  ART-157 (Malkin Building, way
+  136258926) is IN FLIGHT at the time of
+  this pass and is NOT booked. The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–103, and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-156 — PENDER HOTEL BESPOKE
+  ART 2026-11-26
+  (receipts/RFC004-ART-156.md, commit
+  cd86345): the hundred-and-thirty-sixth
+  advance of the RFC-004 art slice,
+  dressed 140 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (12,888
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside cd86345, and the
+  committed receipt blob sha256
+  5700b74a… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from cd86345 is 152
+  bytes and verifies OK against the
+  extracted committed content, and
+  manifest entries are exactly 1 each —
+  receipt 5700b74a…, asset pender-
+  hotel.png 5a059d3e…, building-art.js
+  e09f53f4…, suite
+  tools/rfc004_art156_test.mjs
+  80a79556…, WO34 ed42d5a2…. (The lane
+  had signed and re-verified all five at
+  final content before committing and
+  again from the commit itself; this
+  pass verified independently anyway,
+  per pass 91's lesson.) IDENTITY: way
+  299753767, "Pender Hotel", 31 W Pender
+  St — ONE whole building: the RETAINED
+  1913 heritage facade fronting the 2012
+  building behind it (the ART-135/154
+  retained-facade shape); 19.4 m Pender
+  frontage × 38.0 m deep; 381.2 m from
+  the anchor. The geometry's name IS the
+  register name: CRHP place 7742 (the
+  way's own heritage:website; formally
+  recognized 1994/11/21; listed on the
+  Canadian Register 2007/07/17;
+  construction date 1913); City
+  heritage-sites dataset record id 2367
+  (29-31 W PENDER ST, evaluation B,
+  municipal designation No, HRA No), its
+  point inside the way's bounds.
+  Identity was proven from the way's own
+  evidence — ART-148's neighbour note
+  ("Skwachàys/Pender Hotel (31 W
+  Pender)") was NOT used as identity
+  proof, and ART-148's two "Pender
+  Hotel" fencing-prose mentions are
+  byte-untouched. NAMES — variants
+  disclosed, never normalized: the
+  register/geometry name Pender Hotel
+  governs; the operating name Skwachàys
+  Lodge (given in a traditional ceremony
+  in 2012 by Chief Ian Campbell of the
+  Squamish Nation) is carried as a
+  variant; historic names Palmer Rooms
+  (the original name, 1913) and Wingate
+  Hotel (from 1946, under owner Lai
+  Hing) are carried; operator variants
+  Vancouver Native Housing Society
+  (VNHS) and British Columbia Indigenous
+  Housing Society (BCIHS) are both
+  carried, neither substituted for the
+  other; address 31 W Pender = the
+  dataset's range 29-31, disclosed,
+  never settled to one. BUILDING: built
+  1913 for Storey and Campbell
+  (developers Jonathan Storey and
+  Roderick Campbell, Jr.), architect W.
+  T. Whiteway, builders Campbell &
+  Wilkie (all CRHP, read in full; the
+  OSM architect tag agrees); Storey
+  family ownership until 1946.
+  DESIGNATION CONFLICT disclosed, never
+  settled: the City dataset records
+  designation No / HRA No at eval B,
+  while the City Council 2015 SRO report
+  states heritage designation and an HRA
+  were approved by Council in the 2010
+  conversion, the Whiteway biography
+  likewise says designated, and CRHP
+  formally recognized the building
+  1994/11/21 — carried at exactly what
+  each source says. REDEVELOPMENT: the
+  City purchased the building in 2008;
+  VNHS demolished it with care to
+  preserve the heritage façade and built
+  the new building behind it;
+  redevelopment architect Joe Wai
+  (VNHS's own words via the Vancity
+  impact report) — a redevelopment
+  attribution, never promoted to the
+  1913 architect (the ART-149/154
+  shape). Skwachàys Lodge officially
+  opened in 2012, with the 40.5-foot
+  "Dreamweaver" story pole by master
+  carver Francis Horn Sr. (Vancity
+  spells the surname Horne — variant
+  disclosed); a secondary narration's
+  attribution of the pole to Chief
+  Janice George conflicts with both
+  project sources and is fenced, not
+  followed. UNIT CONFLICT disclosed,
+  never settled: 24 studios + 13
+  healing-lodge units (the 2010 Council-
+  approved permit, per the 2015 SRO
+  report; BC Gov 2011) vs 24 + 18
+  healing-lodge apartments as opened (BC
+  Gov 2012). STOREY CONFLICT disclosed:
+  the dealt facade is THREE storeys
+  (CRHP + OSM levels=3 + both grounding
+  photographs); the new building's total
+  is 5 (Wikipedia) vs 7 (Montecristo,
+  single source) — neither dealt beyond
+  the photographed crown; the operator's
+  own "three-and-a-half-story" phrasing
+  is disclosed; a narration's "four-
+  story" claim is fenced as a narration
+  error. PHOTOGRAPHS: hunt exhausted;
+  exactly two Commons frames depict this
+  building, both SHA-1-verified against
+  the Commons API before grounding (the
+  2012 lodge view, SHA-1 6b293cb7…; the
+  2017 awning view, SHA-1 706fe57e…),
+  judged sequentially; the CRHP's own
+  front-elevation photograph
+  corroborates (a pre-restoration state;
+  the 2012/2017 frames govern the
+  current brick). Fenced: the CRHP
+  page's nearby-places thumbnails depict
+  OTHER buildings (the ART-147 carousel
+  rule). SIGNS: no permanent name sign
+  on the heritage facade (the CRHP
+  character-defining elements list none,
+  and neither photograph shows one) —
+  none portrayed, none invented. The red
+  ground-floor awning's operator
+  lettering ("SKWACHÀYS LODGE / HOTEL /
+  GALLERY", numerals 29 and 31, glyph-
+  legible in the 2017 photograph) is
+  DRESSING — recorded, not transcribed;
+  the canopy is dealt as a plain red
+  band. The entrance welcome pole is
+  recorded, not portrayed.
+  PORTRAIT/BUILD: master-d accepted with
+  NO correction (a rejected: four facade
+  storeys; b rejected: four storeys, and
+  its longhouse gable dealt as a stepped
+  pyramid against the photographed
+  pitched gable; c rejected: five facade
+  levels, and its gable panels dealt as
+  figurative line drawings, not
+  formline). Dealt variations disclosed
+  on the receipt: the story pole is
+  dealt as a carved strip recessed in
+  the gable, not standing proud above
+  the ridge as photographed; two beam
+  ends are dealt (the photographs show
+  several); the parapet steps are dealt
+  as cream block piers; the ground-floor
+  pilasters are dealt as rusticated
+  brick piers; the formline panels are
+  dealt as symmetric face motifs (the
+  photographed panels are asymmetric
+  compositions); stride growth x 1.003 /
+  y 1.529 (the ART-127 class). Build:
+  master plum (105,35,83) measured from
+  the master's own corners; content
+  1238×1623 flattened to the family plum
+  (89,25,91) — 427,421 px, lit asserted
+  unchanged through flattening; NO
+  interior plum pockets found (no
+  interior-slot correction was needed),
+  facade leak ZERO; placement per the
+  family formula on the 1242×2482 canvas
+  (exactly 2× the draw rect, heightPx
+  26); deterministic (identical sha256
+  across two runs); asset pender-
+  hotel.png 1,232,688 bytes, sha256
+  5a059d3e…, installed via the chunked-
+  append writer with readback-hash
+  match. LIT invariant FIELD-SCOPED (the
+  golden-brown brick shares the lit
+  window's colour family, the
+  ART-142/148/155 shape): exactly ONE
+  lit element ships — the third-floor
+  centre arched window; exactly 11,063
+  tight-amber px inside the lit window's
+  field x 551..702, y 848..1292; the
+  remaining 31,139 tight-amber px of the
+  asset's 42,202 are golden-brown brick
+  fabric, disclosed, not strays; no
+  pixel was recoloured — re-confirmed in
+  this pass's suite re-run output
+  (42,202 tight-amber px total, 11,063
+  in-field). RECEIPT-ACCURACY CORRECTION
+  (the ART-147 discipline, second
+  instance): the lane struck an
+  unverified geosearch count inherited
+  in drafting from the receipt and the
+  suite header before signing, and
+  replaced it with the hunt the record
+  supports. WO34 SIGNATURE LEG verified
+  by this pass FROM THE COMMIT ITSELF
+  (pass 77's method): the suite content
+  extracted from cd86345 hashes to
+  ed42d5a2… (byte-identical to the
+  worktree file) and verifies OK against
+  the .sig extracted from cd86345 (152
+  bytes); manifest entry for ed42d5a2…:
+  exactly 1. The WO34 entry ([299753767,
+  'Pender Hotel'], confirmed at line 210
+  of the committed content) and the
+  registry-size assertion 142→143 (line
+  230, fossil label intact) were added
+  by the lane, which re-signed WO34 at
+  final content per the standing entry
+  rule — the ART-129 failure mode did
+  not recur. Known fossils disclosed on
+  the receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  the older suites now fronts way
+  136258926 (Malkin Building); WO34's
+  registry-size check still carries its
+  historical label 'registry dresses
+  exactly 100 footprints' (operative
+  value now 143, at line 230 of the
+  committed content); History blocks in
+  suites 021–030 end at ART-091. PROOF:
+  suite tools/rfc004_art156_test.mjs
+  31/31 (re-run green by this pass);
+  WO34 580/580 (re-run green by this
+  pass); boot test OK (re-run by this
+  pass, 180 frames); full sweep
+  ART-021..156 = 136 suites green per
+  the lane; supersede of suites 021–155
+  run ONCE by the lane behind the two-
+  phase count-guard (BEFORE asserted
+  216/136/136/0; AFTER verified
+  1/215/0/136/0/136 — the ONE remaining
+  299753767 is suite 155's protected
+  count-recording line, byte-untouched,
+  the ART-153 precedent; ART-148's two
+  "Pender Hotel" fencing mentions byte-
+  untouched). Ledger entry
+  82916f3705722ceb, verified present by
+  grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22489). The
+  lane's 145 paths are status-clean
+  after its post-commit restore — re-
+  verified by this pass (none of the 145
+  paths appears in git status; the pre-
+  existing tools/rust dirt and operator-
+  kit/__pycache__ are foreign and
+  untouched). Boundary: TEST-VERIFIED.
+  Not in the live v15 bundle; rides the
+  next deploy (v16, with ART-073..156).
+  Next in chain per the receipt: Malkin
+  Building (way 136258926, 385.1 m);
+  following Sun Wah Centre (way
+  297610723) and Paris Block (way
+  299753781); 312 Main excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 104): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

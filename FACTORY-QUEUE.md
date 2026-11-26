@@ -38542,3 +38542,395 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 132 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 131 — ART-184 (Ginger), landed in
+  a single commit 725ebc6 (173 paths) on
+  parent 290878c (pass 131). It was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  TWO scope items are carried here, NOT
+  booked: (1) ART-185 (Abbot Mansion,
+  way 224056912 — the chain's next,
+  computed from the shipped geometry by
+  the ART-184 lane) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–131, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-184 — GINGER BESPOKE ART
+  2026-11-26 (receipts/RFC004-ART-184.md,
+  commit 725ebc6): the
+  hundred-and-sixty-fourth advance of
+  the RFC-004 art slice, dressed 168 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (11,089 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside 725ebc6, and the committed
+  receipt blob sha256 87ce8f26… matching
+  the signed file (manifest entry for
+  that sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from 725ebc6
+  is 152 bytes and verifies OK against
+  the extracted committed content,
+  manifest entries exactly 1 each
+  (receipt 87ce8f26…, asset ginger.png
+  20a42eaf…, building-art.js 4e665ed0…,
+  suite 184 14abb23c…, WO34 43dab855…).
+  IDENTITY: Ginger, 718 Main Street,
+  Vancouver V6A 0B1 — stored name
+  'Ginger' read programmatically from
+  the shipped geometry — 5 distinct
+  nodes (6 raw), bounds 1106.65 × 962.52
+  game px, distinct-node centroid
+  (166374.1, 150639.2), 439.0 m from the
+  Main × Hastings anchor; live OSM way
+  v5: building=apartments, 718 Main
+  Street, building:flats 78,
+  building:levels 9, start_date 2009 —
+  a nine-storey concrete condominium of
+  78 flats over ground-floor retail with
+  a common rooftop deck. Built-date
+  variance disclosed, never settled:
+  OSM start_date and most sources say
+  2009; some MLS-derived listing text
+  says 2008. The name: 'Ginger' was
+  chosen by the developer, Porte
+  Communities (Porte Group), from the
+  Asian-cuisine spice for the Chinatown
+  site (REW.ca building article, read in
+  full); the Vancouver Sun's 2007 launch
+  coverage names developer David Porte.
+  The name is the building's own today
+  (strata plan BCS3510, the building's
+  rental page, BC Assessment mailing
+  address 'GINGER - 718 MAIN ST') —
+  carried as a developer's marketing
+  name that became the building's own
+  operating/strata name, not as a
+  historic name. ARCHITECT: NOT FOUND —
+  stated negative after four searches
+  (project name, address, developer
+  portfolio, registers). HERITAGE:
+  NEGATIVE, proven three ways. (1) The
+  City of Vancouver heritage-sites
+  dataset was RUN LIVE: 56 records
+  within 300 m of the centroid, ZERO
+  inside the way by point-in-polygon; a
+  full-dataset name search for 'Ginger'
+  returns ZERO hits; a street search for
+  '718 MAIN' returns ZERO hits. The
+  nearest records are neighbours,
+  outside, not inherited: London Hotel
+  id 660 at 21.2 m (evaluation C,
+  designation Yes — ART-176's subject),
+  King Block id 661 at 44.5 m
+  (evaluation C), Murrin Substation
+  id 1139, 721 Main St, at 71.6 m
+  (evaluation B). (2) The cached CRHP
+  list (sha256 d9f06814…, verified as
+  the real list via the Lipsett Building
+  entry, idm 2525; 339 rows) holds no
+  Ginger row and no 718 Main row; the
+  live CRHP keyword search for 'Ginger'
+  returned no results. (3) The VHF Site
+  Finder has no page for the address
+  (both slug forms 404). District note
+  at its true level only: the site sits
+  within Vancouver's Chinatown historic
+  area — district-level context, NOT a
+  listing of this building.
+  PHOTOGRAPHS: Wikimedia Commons holds
+  NO photograph of the building
+  (geosearch within 300 m and a name
+  search both returned nothing — hunt
+  limit disclosed). The portrait is
+  grounded in two photographs of the
+  building itself, judged on sequential
+  reads + PIL crops only: (1) a full
+  Main Street (west) elevation published
+  on greaterfool.ca, captioned 'The
+  "Ginger" condo building on Main Street
+  in Vancouver' (sha256 a49d86b2…,
+  1024×683, EXIF Sony ILCE-7M3, shot
+  2022-03-03); (2) the building-page
+  hero on rentitfurnished.com (sha256
+  b0811608…, a ©2016 Google Street View
+  frame), used for ground-floor detail.
+  The drawn elevation is the Main Street
+  (west) face, crop-verified: nine
+  storeys — a ground floor of cream
+  stone piers and dark storefront
+  glazing with a recessed entrance under
+  a dark glass-and-metal canopy at the
+  junction of the two masses; a dark
+  chocolate-brown brick north mass (~60%
+  of the frontage) with SEVEN balcony
+  floors of three recessed bays, every
+  balcony front a red-orange panel,
+  small cream squares at the pier heads
+  between floors, and a top (ninth)
+  floor of a recessed dark window ribbon
+  under a thin overhanging flat roof
+  slab; a cream-rendered south mass,
+  mostly blank with large dark-brown
+  rectangular patches, a projecting
+  stack of glass-railed balconies at its
+  north edge, a small round crest
+  medallion high on the face
+  (photographed but NOT glyph-legible —
+  dealt as a plain disc), and a raised
+  parapet block at its south end.
+  Fenced: the low red-brick southern
+  neighbour, the brick building across
+  Keefer, the red-brick tower at the
+  right edge, Chinatown lamp posts and
+  banners (street furniture). SIGNS: NO
+  permanent name lettering exists on
+  the drawn elevation in either
+  photograph — NONE portrayed. Recorded,
+  not transcribed: the small red plaque
+  beside the entrance in the Street View
+  frame (not glyph-legible), storefront
+  posters, interior lanterns (tenant
+  dressing). BUILD: eight masters
+  generated, judged sequentially; the
+  image service did not fail in this
+  lane (8/8 landed, 0 failures — the
+  2026-11-26 outage did not recur).
+  Round one (a–d, f) rejected: a dealt
+  ~11 levels with a weak lit window
+  (dealt-amber 321 px, tight ZERO); b
+  dealt the cream mass as a full window
+  grid with an invented second tower; c
+  dealt only ~5 levels; d dealt the
+  checker as continuous vertical strips
+  with only ~5 red rows; f dealt FIVE
+  balcony bays against the photographed
+  three. Round two (g, h), prompted on
+  the exact nine-storey count: g dealt
+  ELEVEN red rows in two bays; h dealt
+  NINE red rows, two lit windows, and
+  the glass stack projecting off the
+  wrong edge. MASTER-E CHOSEN (1920×1280)
+  — three red-panel bays with individual
+  cream squares, the ribbon top floor
+  under its slab, the cream mass mostly
+  blank with its patch column, the glass
+  stack at the junction, the plain
+  medallion, the canopy entrance, ONE
+  lit window — with ONE disclosed
+  correction. Correction (family class):
+  master-e deals EIGHT red-panel balcony
+  rows against the documented seven. A
+  full-width floor-unit deletion would
+  take growth_y to 2.011 — over the
+  family's 2× cap — so the deletion is
+  COLUMN-SCOPED (the ART-173 class) to
+  the brown-mass + glass-stack columns
+  (master x < 1250; the cream patch
+  column keeps its full height) and
+  BASE-ANCHORED: the slab between the
+  red-panel tops of rows 3 and 4 (master
+  y [531, 631), 100 px) is removed and
+  everything above it in the scoped
+  columns shifts down by the slab
+  height, so the shared ground floor and
+  the lit window (master y 745..823,
+  below the slab) stay pixel-identical
+  at identical positions. Assertions,
+  all proven in the build: the slab's
+  scoped region holds ZERO dealt-amber
+  px; the dealt-amber count is identical
+  before/after (1,131 px); the
+  ground-floor band and the lit window
+  are byte-identical before/after. Two
+  dealt variations disclosed: (1) the
+  cream mass's patch column is dealt
+  with seven patches against ~4–5 larger
+  patches in the elevation photograph —
+  the patches are not floor-aligned in
+  the photograph and the column's rhythm
+  is carried, not its exact count; (2)
+  the lowest balcony row is dealt with
+  red panels as on the upper rows, where
+  in the elevation photograph the lowest
+  row reads glass-fronted in shadow.
+  Build: content 1312×1091 (row/column
+  extent; stable at thresholds 25/35 —
+  at 45 the left edge moves +3 px and
+  the top +1 px, disclosed); growth
+  x 1.687, y 1.827 (inside the 2× cap);
+  canvas 2213×1993 (heightPx 34).
+  Background flattened at euclidean
+  distance ≤ 20 from the master's own
+  plum (76,44,73) onto family plum
+  (89,25,91): 143,012 px. The flatten
+  threshold is restated at 20 with the
+  reason on the record: the brown pier
+  fabric sits at distance 24–38 from the
+  master's plum and the within-threshold
+  content count jumps by ~73k px between
+  thr 25 and thr 30 — thr 30 would eat
+  the piers (the ART-166 trap). Interior
+  pockets: 102 components / 146 px, all
+  ring-median restored; post-place ZERO;
+  final ZERO. The built asset was
+  visually audited before install (seven
+  red rows counted on the shipped asset
+  itself). Installed via the
+  chunked-append writer (64 KB appends +
+  readback-hash verify, MATCH). Lit
+  invariant FIELD+COMPONENT-SCOPED,
+  stated in full: the master's one lit
+  window's amber fill is split by its
+  own mullions into FOUR components
+  ≥ 50 px tiling one window rect (master
+  x 666–723, y 745–823; 1,106 px in
+  all); all remaining master amber is
+  sub-50 px speckle (25 px). On the
+  shipped asset the lit field (x 603–759,
+  y 1135–1338) holds dealt-amber
+  3,390 px and tight-amber 245 px;
+  outside the field dealt-amber is
+  52 px and tight-amber ZERO — speckle
+  only, and NO dealt|tight amber
+  component ≥ 200 px exists outside the
+  field. No see-through fabric is dealt,
+  so the enclosed-plum leak check is
+  unscoped: ZERO on the saved file.
+  Census of the shipped asset: painted
+  90.0%, pale cream 1,389,727 px, dark
+  glass 1,145,975 px, brown brick
+  929,662 px, red-orange panels
+  295,059 px, night mass 62.0%. Asset:
+  ginger.png, 2213×1993, 2,261,857
+  bytes, sha256 20a42eaf…. Build
+  deterministic (two builds, identical
+  hash). GATES re-run by this pass from
+  the repo root: suite 184 25/25 PASS
+  (25 PASS / 0 FAIL, ending 'ART-184
+  OK'; tight-amber outside the lit field
+  ZERO, amber components ≥ 200 px
+  outside the lit field ZERO,
+  enclosed-plum leak ZERO unscoped —
+  re-confirmed in the re-run output),
+  WO34 692/692, boot BOOT OK (180
+  frames), full ART sweep 165/165 by
+  exit code (164 suites 021–184 + WO34,
+  zero failures). WO34 signature leg
+  verified by this pass from the commit
+  itself (pass 77's method): the
+  committed WO34 content hashes to
+  43dab855… (byte-identical to the
+  worktree file) and verifies OK against
+  the .sig extracted from 725ebc6 (152
+  bytes); manifest entry exactly 1. The
+  lane added its entry ([295769098,
+  'Ginger'] — confirmed verbatim at line
+  238 of the committed content) and the
+  registry-size assertion
+  BUILDING_ART.size === 171 (line 258,
+  fossil label 'registry dresses exactly
+  100 footprints' intact), and re-signed
+  at final content per the standing
+  entry rule — the ART-129 failure mode
+  did not recur. Supersede AFTER state
+  verified by independent grep over
+  suites 021–184 by this pass (NOT
+  re-run): 163 × 'dressedNamed.length
+  === 168' / 0 × '=== 167' / the single
+  remaining 'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… identical
+  across 290878c, 725ebc6 and the
+  worktree — byte-untouched; the lane's
+  receipt cites a line sha 86a0397c…
+  under its own hashing convention,
+  which this pass did not reproduce —
+  byte-identity across the two commits
+  and the worktree is proven directly
+  and governs) / 144 × 'exactly 168
+  named polygons dressed' / 0 × 'exactly
+  167 named polygons dressed' / 19 ×
+  '168 of 353 named polygons dressed'
+  variants / 1 × 'audit: 168 named
+  polygons dressed' + 1 × 'dressed
+  === 168' + 1 × 'registry holds 171
+  entries' + 19 × 'registry now holds
+  171' / 21 × 'BUILDING_ART.size === 171'
+  (suites + WO34) / 0 ×
+  'BUILDING_ART.size === 170' /
+  295769098 ×2 in suites 021–183 —
+  protected NEXT prose only, one each in
+  suites 182 and 183 (suite 184's own ×7
+  occurrences of its subject id are its
+  own subject matter, outside the
+  superseded set) / 224056912 ×188 in
+  suites 021–183 (186 new operative + 2
+  protected; suite 184's own ×4 are its
+  null-example subject matter — 192 over
+  suites 021–184 in all) / protected ids
+  byte-untouched at the lane's recorded
+  counts, identical over suites 021–183
+  and 021–184: 299756769 ×12, 299756768
+  ×12, 390908516 ×11, 136258919 ×11,
+  1190904678 ×11 / suite 132's
+  'litAll === 16500' ×1 present. (Suite
+  184's own null example is Abbot
+  Mansion (224056912) — checks at its
+  lines 216–218 — its own subject
+  matter, outside the superseded set.)
+  Ledger entry 93c1fe0edfc7ee1b,
+  verified present by grep in the ledger
+  by this pass (ledger-0001.jsonl seq
+  22614, exactly 1 hit, actor
+  art184-lane). The lane's 173 paths are
+  status-clean after its post-commit
+  restore — re-verified by this pass (0
+  of the 173 paths appears in git
+  status; the pre-existing tools/rust
+  dirt and operator-kit/__pycache__ are
+  foreign and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..184). NEXT re-verified
+  from the shipped geometry by the lane:
+  Abbot Mansion (way 224056912, 441.9
+  m) — ART-185, in flight at the time of
+  this pass; then Hugh Bird Residence
+  (297968282, 447.0 m), Runkle Block
+  (136570550, 450.9 m), Central City
+  Mission (136570553, 452.1 m) — all
+  undressed.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 132): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

@@ -9109,6 +9109,83 @@ export const BUILDING_ART = new Map([
   // 399.5 m from the anchor.
   // Receipt: receipts/RFC004-ART-166.md.
   [136571594, 'lipsett-building'],
+  // ART-167: Somerville Place
+  // (way 297830109) — the geometry's name
+  // IS the building's own operating name:
+  // Somerville Place, 377 Powell Street —
+  // 31 studio apartments of affordable
+  // housing operated by The Bloom Group
+  // Community Services Society (formerly
+  // St. James Community Service Society),
+  // occupancy 2002 (City non-market
+  // housing dataset IndexNum 344, point
+  // inside this way: 2 accessible + 29
+  // standard studios = 31, matching the
+  // way's building:flats 31). The project
+  // is Development Permit DE404082 (DEOD):
+  // Council minutes July 27, 1999 record
+  // the 0.40 FSR amenity bonus (2,428 sq
+  // ft) and the lease to St. James
+  // restricting the bonused space to a
+  // social service centre at nominal rent
+  // to a non-profit agency. Dates
+  // disclosed, never settled: DE approved
+  // 1999 / DCL accounting year 2000 /
+  // occupancy 2002. NO architect found in
+  // any source read — a stated negative.
+  // HERITAGE NEGATIVE proven two ways:
+  // the City heritage-sites dataset 300 m
+  // query holds NO record inside the way,
+  // none at 377 Powell, none named
+  // Somerville; the cached full CRHP
+  // Vancouver list holds 0 hits for
+  // 'Somerville' and 0 for '377 Powell'.
+  // DEOD is zoning only, never heritage.
+  // PHOTOGRAPH HUNT EXHAUSTED: no
+  // inspectable photograph of the building
+  // exists in any source read (Commons
+  // geosearch + categories, the operator's
+  // site incl. its 2014 Wayback snapshot;
+  // three nearest Commons frames depict
+  // other subjects and are fenced on the
+  // receipt). The portrait is therefore
+  // dealt from DOCUMENTED FACTS — four
+  // storeys (way tag; 400-series unit
+  // numbers corroborate), 31 studios,
+  // flat roof (satellite), the narrow
+  // Powell (south) frontage, the
+  // ground-floor social service centre —
+  // with facade material, colour, window
+  // rhythm and entrance placement dealt
+  // JUDGEMENT and labelled as such on the
+  // receipt. NO sign is documented —
+  // none portrayed; no address numerals
+  // documented — none dealt. Master-c
+  // accepted CLEAN (no correction):
+  // exactly one lit window. Interior
+  // pockets 824 / 43,416 px (enclosed
+  // plum-family accents inside glass and
+  // frame areas) restored by ring median,
+  // the ART-163 interior-slot class. One
+  // in-build repair, caught by the visual
+  // audit and disclosed: the first build's
+  // integer-stride shed repeated the
+  // content's last row ~570 times as a
+  // streaked void below the ground floor;
+  // the shed now samples proportionally
+  // (nearest native pixel). The lit fill
+  // meets the family's TIGHT-AMBER line
+  // (r>=225, g 140..200, b<110, r-b>=140):
+  // exactly 13,709 tight-amber px in the
+  // asset, ALL inside the lit window's
+  // field x 639..710, y 909..1156 —
+  // speckle outside ZERO.
+  // Asset 1103x2423, sha256 b8e51574cd105d
+  // ff3a5d57279632dc07ec216c689cde291c1ad
+  // 0aefc5739076a.
+  // 405.5 m from the anchor.
+  // Receipt: receipts/RFC004-ART-167.md.
+  [297830109, 'somerville-place'],
 ]);
 
 export function buildingArtKey(building) {

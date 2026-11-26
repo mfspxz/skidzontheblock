@@ -40109,3 +40109,439 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 136 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 135 — ART-188 (Central City
+  Mission), landed in a single commit
+  d62524a (177 paths) on parent d33b94f
+  (pass 135). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  TWO scope items are carried here, NOT
+  booked: (1) ART-189 (Arno Hotel, way
+  297468436 — the chain's next,
+  computed from the shipped geometry by
+  the ART-188 lane) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–135, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-188 — CENTRAL CITY
+  MISSION BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-188.md, commit
+  d62524a): the hundred-and-sixty-
+  eighth advance of the RFC-004 art
+  slice, dressed 172 of 353 named
+  polygons. BOOKING: verified on all
+  four legs by this pass — receipt on
+  disk (14,423 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  d62524a, and the committed receipt
+  blob sha256 48a61e71… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE
+  COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from d62524a is 152 bytes
+  and verifies OK against the
+  extracted committed content, manifest
+  entries exactly 1 each (receipt
+  48a61e71…, asset
+  central-city-mission.png 0c4dd449…,
+  building-art.js aa608218…, suite 188
+  0286d04a…, WO34 85f8c74b…).
+  IDENTITY: the stored name 'Central
+  City Mission' is the building's OWN
+  historic/register name — the title
+  of CRHP entry 2503 and the name on
+  its own cornerstone — read
+  programmatically from the shipped
+  geometry: 7 distinct nodes (8 raw
+  points), bounds 848.43 × 856.00 game
+  px, 452.1 m from the Main × Hastings
+  anchor by the distinct-node-centroid
+  convention; live OSM way v5 (233
+  Abbott Street; heritage=yes carried
+  as a mapper tag). The building
+  stands at 233 Abbott Street, on the
+  west side of Abbott north of
+  Cordova, Gastown; the drawn
+  elevation is the EAST (Abbott)
+  principal facade (per Council RTS
+  12502). The current strata marketing
+  name 'Abbott Place' (Strata Plan
+  LMS2412) is carried beside the
+  register name, never substituted;
+  unit-count variance disclosed, never
+  settled: 50 strata lots (Council RTS
+  12502 / Donum Group) vs 46 homes
+  (EstateBlock, MLS-derived).
+  Architect William Frederick Gardiner
+  (1884–1951) — named in CRHP 2503's
+  Statement of Significance itself, in
+  the way's architect tag, and in the
+  Dictionary of Architects in Canada
+  (node/1582, read in full). CONTRACTOR:
+  Dominion Construction Ltd. (CRHP: an
+  early project of that firm) — carried
+  as contractor only, never promoted
+  to architect. STOREY HISTORY —
+  conflict disclosed in full, never
+  settled: CRHP 'six-storey plus lower
+  level … with two later additional
+  stories', its SoS 'started two,
+  tripled to six during construction';
+  Council 2018 'started two, finished
+  four; top two added in 1996';
+  Dictionary 'six storey 1910-11; later
+  addition of four floors, 1912' (as
+  written); the Mission's 1921 pamphlet
+  'a seven storey model, fire-proof
+  structure'; OSM levels 7; EstateBlock
+  8; rentitfurnished 7. The photographs
+  govern the portrait: SEVEN paired-
+  window rows above a storefront ground
+  floor. History (CRHP SoS + the
+  Foundation's own account): the
+  Mission was founded 1908,
+  incorporated 1909, and purpose-built
+  this building in 1910–11 as its
+  owner-occupant seat; the Society
+  sold it in the late 1980s; it is now
+  residential strata LMS2412. FENCED:
+  the predecessor's temporary mission
+  in the Hickey / Rees & Higgins block
+  across the street — not this
+  building. Abbott Mansions (ART-185)
+  is a sibling Central City Foundation
+  building; NONE of its facts are
+  imported here. HERITAGE: DESIGNATED,
+  proven at its true level. CRHP 2503
+  (read in full in-lane): Heritage
+  Designation under Vancouver Charter
+  s.593; formally recognized
+  2003/01/14; listed on the Canadian
+  Register 2005/03/07; construction
+  1910/01/01–1911/01/01; other name
+  Central Mission Building. The City
+  of Vancouver heritage-sites dataset
+  was RUN LIVE (full pull, 2,495
+  records): exactly ONE record falls
+  inside the way — id 5, 'Central City
+  Mission', 233 ABBOTT ST, evaluation
+  C, municipal designation Yes, every
+  other flag No. This CONFIRMS the
+  pointer ART-187 fenced ('id 5 at
+  20.8 m' from the Runkle way) as this
+  building's own record (the ART-183
+  shape), and it AGREES with the CRHP
+  designation and with Council report
+  RTS 12502 (2018-04-03), which calls
+  it the 'C' listed and municipally
+  designated property at 233 Abbott
+  Street — no conflict. Name-collision
+  fences from the same pull: id 45
+  'Mission House', 150 Alexander St;
+  id 802 'Flying Angel Mission', 401 E
+  Waterfront Rd — different buildings,
+  facts not imported. Nearest records
+  outside (not inherited): ids 6+7
+  (Runkle Block / Cook Block, identical
+  point) at 9.3 m; Union Bank Building
+  id 2292 at 27.6 m; Thompson Rooming
+  House id 2393 at 28.1 m; Rees &
+  Higgins id 11 + Hickey id 4 at
+  30.0 m. The cached CRHP list (sha256
+  d9f06814…, verified as the real list
+  via the Lipsett Building entry, idm
+  2525) holds the row 'Central City
+  Mission, 233 Abbott Street, idm
+  2503' — corroborating.
+  PHOTOGRAPHS: three inspectable
+  frames, all agreeing, judged on
+  sequential reads + PIL crops only:
+  (1) CRHP image 4925 (2004-era SE
+  oblique; a red-brick neighbour at
+  its left edge fenced); (2) the VHF
+  Site Finder frame (1280×1920, sha256
+  799a50ec…, credit 'Jarmila' — the
+  page exists at
+  heritagesitefinder.ca/location/233-
+  abbott-st-vancouver-bc; the
+  vancouverheritagefoundation.org
+  slugs tried first 404'd); (3)
+  Wikimedia Commons File:233 Abbott
+  Street.jpg (4000×6000, SHA-1
+  1eccc583…), found by geosearch
+  centred on the building's own
+  dataset point — Commons DOES hold a
+  photograph of this building (a name
+  search alone returns none). The
+  first Commons download landed EMPTY
+  (0 bytes, sha256 e3b0c442…) and was
+  re-fetched and hash-verified — the
+  write-layer flake, disclosed on the
+  receipt. The row count was settled
+  on the Commons frame's tree-free
+  corner-bay stack plus the CRHP
+  stack. An EstateBlock aerial (NW
+  context) was judged and fenced to
+  massing only. Register fabric
+  (character-defining): tan Clayburn
+  brick on the front and alley
+  facades, ROUNDED BRICK on the
+  vertical front pilasters, concrete
+  lintels and sills, projecting
+  sheet-metal cornice, regular
+  fenestration grid, flat roof, and
+  the granite cornerstone (below).
+  SIGNS: the granite block cornerstone
+  is inscribed 'CENTRAL CITY MISSION
+  NOV. 9TH AD 1910' (register-
+  documented fabric); its incised
+  lines are visible at the SE corner
+  base in two frames but are NOT
+  glyph-legible letter-by-letter in
+  any crop — the stone is dealt PLAIN,
+  the inscription recorded, not
+  transcribed (the ART-178/187 plaque
+  shape). The entrance transom
+  numerals '233' are glyph-verified
+  digit-by-digit (2, 3, 3) on a PIL
+  crop of the Commons frame —
+  PORTRAYED (the ART-185 transom
+  precedent). Tenant dressing (barber
+  shop, retail, a 'REDMED' hanging
+  sign, red neon) is recorded, not
+  transcribed. No other permanent name
+  lettering exists on the drawn
+  elevation; none portrayed.
+  BUILD: 16 generation calls, 16
+  masters landed, 0 failures (four
+  rounds; the 2026-11-26 outage did
+  not recur). MASTER-P CHOSEN (1600×
+  1600, sha256 8306cf3d…) — five
+  distinct window pairs per row, flat
+  rounded pilasters, pale muted brick,
+  dentil cornice, black canopy band
+  with pale corbels, '233' clean,
+  plain cornerstone at the south
+  corner base, exactly ONE lit window
+  (master dealt-amber 6,469 / tight 0)
+  — with ONE disclosed correction.
+  Rejected: master-c (the correct five
+  pairs, but a saturated orange-tan
+  palette dealing 36,543 dealt-amber
+  px with ≥ 200 px frieze/pilaster
+  components across the facade — the
+  lit invariant cannot be scoped
+  honestly — and 6 rows; a master
+  whose palette makes the lit
+  invariant un-scopable is REJECTED,
+  not corrected); masters e and h (7
+  rows each, but growth x 2.132 /
+  2.187 — both breach the 2× cap,
+  rejected); masters a/f/l/m/n/o (two
+  or more lit windows and/or the wrong
+  rhythm — a deals a whole pair lit,
+  f two lit windows with a glow wash);
+  the rest rhythm transpositions
+  (wrong pair counts, fused units,
+  bulbous pilasters, a detached
+  floating cornerstone). Correction
+  (family class): FLOOR-UNIT
+  DUPLICATION (the ART-162 class) —
+  master-p deals SIX paired rows
+  against the documented SEVEN; its
+  dark third storey slice, master
+  rows [538,717), was duplicated once.
+  Assertions measured in-build: the
+  band holds ZERO dealt-amber and ZERO
+  tight-amber; the dealt census is
+  identical before and after (6,469 →
+  6,469); the lit window's pixels are
+  byte-identical after their 179 px
+  shift. Build: content 1244×1678;
+  canvas 1697×1812 (bounds 848.43 ×
+  856.00 game px; heightPx by the
+  family's ID-based formula); growth
+  1.364 / 1.080 (inside the 2× cap);
+  exactly 2× draw rect; native pixels
+  only. Background flattened onto
+  family plum (89,25,91) at threshold
+  30, with its reason on the receipt.
+  Interior pockets: 431 components /
+  777 px, ring-median restored — the
+  pass runs at the suite checker's
+  4-connectivity: a first
+  8-connectivity build left 98
+  silhouette-pinched px failing the
+  suite leak check; the build was
+  aligned to 4-connectivity and
+  rebuilt, disclosed on the receipt.
+  Enclosed-plum leak ZERO unscoped on
+  the saved file (no see-through
+  fabric dealt); border plum EXACTLY
+  family plum (89,25,91).
+  Deterministic double-build
+  hash-equal. The built asset was
+  visually audited before install
+  (seven rows × five pairs, one lit
+  window, '233' clean, cornerstone
+  plain, no slivers). Installed via
+  the chunked-append writer (64 KB
+  appends + readback-hash verify,
+  readback MATCH). Lit invariant
+  FIELD-SCOPED, stated in full: dealt-
+  amber in field 9,512 px, outside
+  ZERO, no outside component ≥ 30 px;
+  tight-amber 0 / 0 — the lit fill is
+  a deep orange below the family's
+  tight band (the ART-150-class
+  scoping, disclosed; never recoloured
+  to force the band). Census of the
+  shipped asset: painted 95.1%, pale
+  1,213,705 px, glass 1,058,014 px,
+  red 1,916 px, night mass 46.4%.
+  Asset: central-city-mission.png,
+  1697×1812, sha256 0c4dd449…. GATES
+  re-run by this pass from the repo
+  root: suite 188 24/24 RUN checks (24
+  PASS / 0 FAIL, ending 'ART-188 OK';
+  dealt-amber outside the lit field
+  ZERO, tight-amber outside ZERO,
+  amber components ≥ 200 px outside
+  ZERO, enclosed-plum leak ZERO
+  unscoped — re-confirmed in the
+  re-run output), WO34 708/708, boot
+  BOOT OK (180 frames), full ART sweep
+  169 pass / 0 fail by exit code (168
+  suites 021–188, zero failures) +
+  WO34 exit OK. WO34 signature leg
+  verified by this pass from the
+  commit itself (pass 77's method):
+  the committed WO34 content hashes to
+  85f8c74b… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  d62524a (152 bytes); manifest entry
+  exactly 1. The lane added its entry
+  ([136570553, 'Central City Mission']
+  — confirmed verbatim at line 242 of
+  the committed content) and the
+  registry-size assertion
+  BUILDING_ART.size === 175 (line 262,
+  fossil label 'registry dresses
+  exactly 100 footprints' intact), and
+  re-signed at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur.
+  Supersede AFTER state verified by
+  independent grep over suites
+  021–187 by this pass (NOT re-run):
+  166 × 'dressedNamed.length === 172'
+  in suites 021–187 (167 including
+  suite 188) / 0 × '=== 171' / the
+  single remaining 'dressedNamed.
+  length === 155' occurrence is suite
+  152's protected count-recording line
+  (line 167, present exactly once, in
+  that file only, line-hash b4a836bf…
+  under the with-newline sha256
+  convention, identical across
+  d33b94f, d62524a and the worktree —
+  byte-untouched; the lanes' receipts
+  cite a line sha 86a0397c… under
+  their own hashing convention, which
+  this pass did not reproduce —
+  byte-identity across the two commits
+  and the worktree is proven directly
+  and governs, the same finding as
+  passes 132/133/134/135) / 144 ×
+  'exactly 172 named polygons dressed'
+  / 0 × 'exactly 171 named polygons
+  dressed' / 23 × '172 of 353 named
+  polygons dressed' variants / 1 ×
+  'audit: 172 named polygons dressed'
+  + 1 × 'dressed === 172' + 1 ×
+  'registry holds 175 entries' + 23 ×
+  'registry now holds 175' / 25 ×
+  'BUILDING_ART.size === 175' over
+  suites 021–188 + WO34 / 0 ×
+  'BUILDING_ART.size === 174' /
+  136570553 ×4 in suites 021–187 —
+  protected '452.1' prose only, one
+  each in suites 184, 185, 186 and
+  187 / 297468436 ×201 in suites
+  021–187 (198 new operative + 3
+  protected NEXT prose) / protected
+  ids byte-untouched at the recorded
+  counts: 224056912 ×12, 295769098
+  ×11, 299756769 ×12, 299756768 ×12,
+  390908516 ×12, 136258919 ×11,
+  1190904678 ×11, 297968282 ×12,
+  136570550 ×12 (4 protected NEXT
+  prose + suite 187's own subject
+  occurrences) / suite 132's 'litAll
+  === 16500' ×1 present. (Suite 188's
+  own occurrences of its subject id
+  are its own subject matter, outside
+  the superseded set.) Ledger entry
+  a9eda2d7bf2677f5, verified present
+  by grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22633,
+  exactly 1 hit, actor art188-lane).
+  The lane's 177 paths are
+  status-clean after its post-commit
+  restore — re-verified by this pass
+  (0 of the 177 paths appears in git
+  status; the pre-existing tools/rust
+  dirt and operator-kit/__pycache__
+  are foreign and untouched).
+  Boundary: TEST-VERIFIED. Not in the
+  live v15 bundle; rides the next
+  deploy (v16, with ART-073..188).
+  NEXT-CHAIN CORRECTION (carried
+  prominently, per the ART-188
+  receipt): ART-187's NEXT tail was a
+  MEASURED ERROR — its 'Keefer Rooms
+  (way 136258920, 476.7 m)' names a
+  way that does NOT exist in the
+  geometry; Keefer Rooms is way
+  297610727 at 342.7 m and is ALREADY
+  DRESSED. The correct chain,
+  re-verified from the shipped
+  geometry by the ART-188 lane: Arno
+  Hotel (way 297468436, 453.4 m) —
+  ART-189, in flight at the time of
+  this pass; then Phnom Penh
+  Restaurant (147224794, 458.8 m),
+  then Brickhouse (295769099,
+  459.1 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 136): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

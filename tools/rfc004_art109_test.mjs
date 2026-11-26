@@ -247,7 +247,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 155 named polygons dressed after ART-109', dressedNamed.length === 155,
+check('audit: exactly 156 named polygons dressed after ART-109', dressedNamed.length === 156,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Rice World: registry, geometry, asset, placement ---
@@ -257,7 +257,7 @@ check('geometry carries way 297830098', Boolean(src));
 check('way 297830098 is Rice World', src && src.name === 'Rice World', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to rice-world', buildingArtKey({ id: ID }) === 'rice-world');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 512160936 }) === null);
+  buildingArtKey({ id: 136258921 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'rice-world.png');
 check('asset rice-world.png exists', existsSync(file));

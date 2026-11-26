@@ -113,7 +113,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 130 named polygons dressed after ART-080', dressedNamed.length === 130,
+check('audit: exactly 131 named polygons dressed after ART-080', dressedNamed.length === 131,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Town and Robinson Block: registry, geometry, asset, placement ---
@@ -123,7 +123,7 @@ check('geometry carries way 136571585', Boolean(src));
 check('way 136571585 is Town and Robinson Block', src && src.name === 'Town and Robinson Block', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to town-and-robinson-block', buildingArtKey({ id: ID }) === 'town-and-robinson-block');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136255885 }) === null);
+  buildingArtKey({ id: 299753766 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'town-and-robinson-block.png');
 check('asset town-and-robinson-block.png exists', existsSync(file));

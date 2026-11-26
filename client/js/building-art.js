@@ -6180,6 +6180,97 @@ export const BUILDING_ART = new Map([
   // disclosed on this lane's receipt).
   // Receipt: receipts/RFC004-ART-146.md.
   [298855118, 'scholars-study'],
+
+  // ART-147: Fortin Building -- way
+  // 136255885, 57 West Cordova Street.
+  // Live OSM v4: building=yes, NO levels,
+  // NO wikidata, NO heritage tags --
+  // nothing to distrust and nothing to
+  // lean on. ONE whole building polygon
+  // (a long strip ~10.1 m of Cordova
+  // frontage, ~40 m deep). CRHP 2517,
+  // read in full: Fortin Building, 57
+  // West Cordova; Formally Recognized
+  // 2003/01/14; Construction Date
+  // 1909/01/01; Other Names Fortin Hotel,
+  // Rob Roy Hotel, Travellers Hotel.
+  // City heritage-sites dataset within
+  // 300 m carries its own hit: evaluation
+  // C, municipal designation YES, HRA No
+  // -- a designated register building,
+  // stated at its true level. Architects
+  // FOUND: Grant and Henderson (George
+  // William Grant and Alexander Ernest
+  // Henderson). Character-defining
+  // elements followed: four storey plus
+  // lower level Edwardian hotel; white
+  // glazed brick front facade (common
+  // red brick on the side and rear --
+  // undrawn elevations); paired THREE
+  // storey high projecting bay windows;
+  // sheet metal cornices between the
+  // ground and first floor and at the
+  // parapet; recessed entry with granite
+  // threshold; the horizontal sign band
+  // above the storefront with raised
+  // metal letters 'Fortin Building
+  // 1893' -- the band's 1893 refers to
+  // an EARLIER structure, NOT this
+  // building's 1909 construction; the
+  // remnant structural pier of the
+  // demolished 1896 Sullivan Block
+  // stands at the facade's west (left)
+  // edge. Storeys AGREE everywhere (four
+  // plus lower level); NO source read
+  // states a room/unit count. Portrait:
+  // the SOUTH (West Cordova) elevation,
+  // grounded in the register's own
+  // captioned front-elevation photograph
+  // (CRHP image 4979). Sign ruling: the
+  // centre 'FORTIN BUILDING' and the
+  // left '1893' panel are glyph-legible
+  // in that photograph and the text is
+  // register-documented, so both are
+  // portrayed; the band's right panel is
+  // OCCLUDED by a lamppost in the only
+  // grounding photograph -- dealt as a
+  // plain framed panel, its content
+  // recorded, not transcribed. Master-a
+  // accepted with one disclosed remedy;
+  // master-b rejected (flat stucco for
+  // glazed brick, dark sign band, blank
+  // over-tall parapet). Master-a dealt
+  // FOUR bay levels where the building
+  // has THREE -- remedied by WINDOW-ROW
+  // DELETION (the ART-123 class): the
+  // spandrel below the lit level plus
+  // the fourth level's window band (297
+  // master rows) deleted across the full
+  // content width, the lit window above
+  // the cut untouched. Build: content
+  // 894x1677 flattened to the family plum
+  // from the master's own (78,40,82) --
+  // 75,347 px, lit asserted unchanged;
+  // interior-slot correction filled 341
+  // px in 86 speckle pockets, leak ZERO;
+  // UNIFORM-STRIDE GROWTH (<=2x per line)
+  // to 1318x2760 pasted centred on the
+  // 1318x2771 canvas (2x the draw rect);
+  // deterministic across two runs. The
+  // facade carries gold fabric in the
+  // lit colour family, so the lit
+  // invariant is FIELD-SCOPED (the
+  // ART-141/142 shape): exactly 24,448
+  // tight-amber px inside the one lit
+  // bay window's field x 937..1161,
+  // y 1551..1898, and 28,518 gold-fabric
+  // px outside it (sign band letters,
+  // cornice and bay trim), disclosed.
+  // Asset 1318x2771, sha256
+  // 4d57f275bd9830e511bcbbe5054c3ccfc89304e91bd71c3424904890e0af2676.
+  // 361.0 m from the anchor.
+  // Receipt: receipts/RFC004-ART-147.md.
+  [136255885, 'fortin-building'],
 ]);
 
 export function buildingArtKey(building) {

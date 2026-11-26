@@ -103,7 +103,7 @@
 // tight-amber count is 2,900 px, ALL inside the
 // pane's field x 470..533, y 349..503, strays
 // ZERO. The audit invariant counts 353 named
-// polygons with exactly 130 dressed; the null
+// polygons with exactly 131 dressed; the null
 // example moves to the Fortin Building (way
 // 136255885). Fossils disclosed, not cleaned: the
 // '(The Packing House)' null-check label carried
@@ -159,11 +159,11 @@ check('WO-4 storefront card funky-winker-beans still present',
 check('WO-4 storefront card the-44 still present',
   STOREFRONT_CARDS.some((c) => c.key === 'the-44'));
 
-// audit: 353 named polygons, exactly 130 dressed
+// audit: 353 named polygons, exactly 131 dressed
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 130 named polygons dressed', dressedNamed.length === 130);
+check('exactly 131 named polygons dressed', dressedNamed.length === 131);
 
 // Scholar's Study identity — the geometry name is DOUBLE-ENCODED
 // (the ART-132 case): mapping its characters back through the
@@ -190,10 +190,10 @@ check('way 298855118 name double-decodes to the study name',
   decoded === 'Scholar’s Study & Courtyard');
 check('buildingArtKey resolves the study to scholars-study',
   buildingArtKey({ id: 298855118 }) === 'scholars-study');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136255885);
-check('geometry carries way 136255885 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136255885'})`,
-  buildingArtKey({ id: 136255885 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 299753766);
+check('geometry carries way 299753766 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 299753766'})`,
+  buildingArtKey({ id: 299753766 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/scholars-study.png';

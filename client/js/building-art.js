@@ -5701,6 +5701,106 @@ export const BUILDING_ART = new Map([
   // Receipt:
   // receipts/RFC004-ART-141.md.
   [136571587, 'terminus-lofts'],
+  // ART-142 — The Cordova (way 297829598): ONE whole
+  // supportive-housing building, ~42.9 x 33.5 m at 368 East
+  // Cordova Street, The Bloom Group's CORDOVA HOUSE — the name
+  // variant is disclosed, never normalized: the geometry says
+  // 'The Cordova', the operator's program name and the facade
+  // sign say 'Cordova House'. building=apartments flats=66
+  // (the operator's page and 211 BC agree: 66 units), assisted
+  // living for adults 45+, BC Housing + Vancouver Coastal
+  // Health funded. The way carries NO building:levels, NO
+  // start_date, NO wikidata and NO heritage tags — nothing to
+  // distrust and nothing to lean on. HERITAGE NEGATIVE proven
+  // two ways: the City heritage-sites dataset at 300 m (62
+  // records — 303 St. James' Church and Rectory, 309 St.
+  // Luke's Home, 347 Lambert House, 280 Firehall Theatre and
+  // others, NONE at 368) and the full Vancouver CRHP list
+  // (Cordova entries only at West Cordova addresses and at
+  // 42/50/54/88/120/139 East Cordova — no 368, no Cordova
+  // House). Operator history: The Bloom Group is the former
+  // St. James Community Service Society (founded 1961); its
+  // 2010/11 annual report dates 'the opening of the Cordova
+  // House program in 1997' and its timeline a conversion 'to
+  // supported housing for people 45 and over'. A City-operated
+  // care facility named Cordova House existed by 1979 (Judy
+  // Graves's biography; a 1996 Council report pairs Taylor
+  // Manor and Cordova House surpluses) — whether that facility
+  // is THIS building is NOT proven by any inspected source and
+  // is disclosed as an unresolved association, not settled.
+  // FENCED: a 2020 Council grant funded a $22,500 feasibility
+  // study to redevelop 'the Cordova House (368 Cordova)' — a
+  // study, not a built redevelopment (the ART-117/123 rule);
+  // the 1942 BC Directory's 'Cordova House rooms' sat at 512
+  // East Cordova, a different address, while 368 itself was
+  // listed Vacant (1942) then 'Orientals' (1943) — Japantown-
+  // era site occupation, not this building; the operator's
+  // office address (301-128 West Pender) is elsewhere (the
+  // ART-132 pattern); the shingled pitched roof behind the
+  // building's east end in the photograph is a NEIGHBOUR's.
+  // Architect NOT FOUND and construction date NOT FOUND —
+  // both negatives stated plainly; the 1997 date is a program
+  // date, not a build date. NO source states a storey count —
+  // the portrait follows the photograph (the ART-133 rule).
+  // Exactly ONE inspectable photograph exists after an
+  // exhausted hunt (the ART-133 precedent): the operator's own
+  // 453x340 exterior (sha256 b9097d6c…) — Commons text and
+  // 300 m geosearches hold no photograph of this building, the
+  // Council report carries none, and no larger WordPress
+  // variant of the operator's image exists. The portrait deals
+  // the NORTH (East Cordova, address) elevation as
+  // photographed: buff-tan brick with light concrete spandrel
+  // bands and piers, a flat roof with a shallow parapet and
+  // one small rooftop vent box, three wide upper-floor window
+  // groups with dark frames, transom rows and sheer curtains
+  // over plain brick panels, a raised ground floor whose
+  // recessed glass entrance (right of centre) sits under a
+  // flat canopy at the top of a wide straight stair with white
+  // railings, and dark trees at both ends. SIGN AUDIT: the
+  // sign panel on the brick panel between the centre and right
+  // upper windows — a lime-green band over a thin white strip —
+  // is documented fabric and is DEALT PLAIN: its white
+  // lettering is word-shape consistent with the documented
+  // name 'Cordova House' (two words, 7 + 5 letters) but NOT
+  // glyph-legible at the photograph's native resolution, and
+  // the white strip's smaller second line is illegible — both
+  // RECORDED, NOT TRANSCRIBED (the ART-116/118/125/131 rule);
+  // the dark '368' numerals on the band above the entrance are
+  // digit-shape consistent with the documented address (OSM
+  // addr:housenumber, the operator's page and 211 BC all say
+  // 368) but likewise not glyph-verifiable — RECORDED, NOT
+  // TRANSCRIBED, and not dealt. The operator's cafeteria
+  // photograph is an INTERIOR — recorded, not used. Dealt
+  // variations disclosed: the facade's shallow plan angle is
+  // dealt straight; the entrance is dealt a touch more central
+  // than photographed; the ground-floor right windows are
+  // dealt where the photograph's tree cover hides the wall
+  // (judgement from the visible rhythm); the trees are dealt
+  // as flat silhouettes at the frame edges rather than
+  // occluding the facade ends; the one lit window is the
+  // device (the photograph is a daytime shot — no window is
+  // lit in it). Master-b accepted; master-a rejected (its
+  // sign panel rides too low across the mid band and its
+  // facade runs off both frame edges). Build: content
+  // 1280x1092 from the master's own modal plum (72,21,68) by
+  // the ART-133 two-step flattening (bbox at dist > 30,
+  // outside -> family plum, inside dist <= 20 -> family plum;
+  // 1,165,049 px flattened); interior plum 450 px in 3
+  // components (396 + 53 + 1), ALL inside the right-hand
+  // tree's foliage — background show-through in vegetation,
+  // facade leak ZERO. Placement: UNIFORM 2x GROWTH on both
+  // axes (every source line exactly twice — the growth bound
+  // met exactly, zero lines shed). The buff brick is
+  // amber-family, so the lit invariant is FIELD-SCOPED (the
+  // ART-111..141 rule): asset tight-amber totals 513,812 =
+  // 68,144 inside the lit window's field (x 473..828,
+  // y 489..892 — the left upper window group, flat core
+  // (221,155,71) 44,412 px) + 445,668 disclosed buff-brick
+  // fabric px outside it. Asset 2743x2275,
+  // sha256 ef8d620257068a4fac5d10062b831dcdc3ee118f5299ab975397ee0f95b93904.
+  // 349.5 m from the anchor.
+  // Receipt: receipts/RFC004-ART-142.md.
+  [297829598, 'the-cordova'],
 ]);
 
 export function buildingArtKey(building) {

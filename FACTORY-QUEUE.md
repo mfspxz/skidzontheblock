@@ -25154,3 +25154,195 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 94 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 93 — ART-146 (Scholar's Study &
+  Courtyard), landed in a single commit
+  07fa0f1 (135 paths). It was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-147
+  (Fortin Building, way 136255885) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in passes
+  85–93, and is NOT booked. Boundaries
+  stand as the receipts state them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC004 ART-146 — SCHOLAR'S STUDY &
+  COURTYARD BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-146.md, commit
+  07fa0f1): the hundred-and-twenty-sixth
+  advance of the RFC-004 art slice,
+  dressed 130 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (12,629
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 07fa0f1, and the
+  committed receipt blob sha256
+  1155c502… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from 07fa0f1 is 152
+  bytes and verifies OK against the
+  extracted committed content, and
+  manifest entries are exactly 1 each —
+  receipt 1155c502…, asset
+  scholars-study.png 2901160c…,
+  building-art.js 94d1f0a3…, suite
+  tools/rfc004_art146_test.mjs
+  df6c697b…, WO34 368afb46…. (The lane
+  had signed and re-verified all five at
+  final content before committing and
+  again from the commit itself; this
+  pass verified independently anyway,
+  per pass 91's lesson.) IDENTITY: live
+  OSM v7 (changeset 163873065, the
+  garden changeset): building=yes,
+  roof:colour #676565, no
+  levels/address/wikidata. ONE whole
+  building polygon ~13.0 × 10.3 m at the
+  garden's SOUTH end — the study room on
+  the north side of the Scholar's
+  Courtyard, desk facing south over the
+  courtyard (Fête Chinoise 2024 Design
+  Annual garden history, read in full).
+  The geometry's name IS double-encoded
+  as stored ("Scholarâ€™s…" — U+2019's
+  UTF-8 bytes through a windows-1252
+  lens, the ART-132 case): read
+  programmatically, never retyped; suite
+  146 pins the byte-decode; the WO34
+  entry carries the stored string
+  exactly. CRHP 20664 names the
+  Scholar's Study INDIVIDUALLY in its
+  character-defining built elements (the
+  ART-121/127/136/138 pattern — not the
+  ART-119/129/143 pattern). Register
+  designer (place-level): Suzhou Garden
+  Administration (chief architect Wang
+  Zuxing); place completed 1986,
+  DhRs-881. Four of the study's pillars
+  are protected Sichuan nan wood
+  (documented). Name plaque "Study
+  Suitable for the Four Seasons" (Si Yi
+  Shu Wu) hangs INSIDE → recorded, not
+  transcribed (the ART-121 rule). NO
+  storey count in any source — stated
+  plainly. PHOTO HUNT (sequential, the
+  ART-105 rule): the portrait grounds in
+  Commons DSC09829 (SHA-1 re-verified
+  against ART-121's record) — identity
+  by DISCLOSED ELIMINATION: ART-121
+  narrowed its subject to China Maple
+  Hall or this study; Garden 17 proved
+  the hall's front is a grander
+  three-bay face, leaving this modest
+  furnished room on its own walled
+  courtyard as the study's. Garden 07,
+  the (js) pair, Garden 03(js)
+  (pond-side — the study stands away
+  from the pond in its own courtyard),
+  DSC09814 and the Park file all judged
+  and fenced. The Fête article's section
+  photograph could not be extracted
+  (fetch returned no inspectable image;
+  not retried) — grounds nothing,
+  disclosed. BUILD: master-a accepted;
+  master-b REJECTED (walls cropped off
+  both frame edges, eave horns beyond
+  the photographed roofline — the
+  ART-121 rejection — tab drip tiles,
+  radial lit glow). Flattening 216,721
+  px from the master's own plum
+  (79,38,72); interior-slot correction
+  (the ART-120/121 class) filled 1,220
+  px of drip-tile/lattice gaps, leak
+  ZERO; uniform-stride shed (1194→817
+  cols, 824→778 rows, lit lines
+  protected) to exactly 817×778;
+  deterministic across two runs; asset
+  sha256 2901160c…; visual audit passed.
+  LIT invariant FLAT: exactly 2,900
+  tight-amber px, ALL inside the one lit
+  pane's field (x 470..533, y 349..503),
+  strays ZERO (re-confirmed in this
+  pass's suite re-run output). NO sign
+  portrayed, none invented. WO34
+  SIGNATURE LEG verified by this pass
+  FROM THE COMMIT ITSELF (pass 77's
+  method): the suite content extracted
+  from 07fa0f1 hashes to 368afb46…
+  (byte-identical to the worktree file)
+  and verifies OK against the .sig
+  extracted from 07fa0f1 (152 bytes);
+  manifest entry for 368afb46…: exactly
+  1. The WO34 entry ([298855118,
+  'Scholarâ€™s Study & Courtyard'] in
+  EXPECTED_NAMES — the stored
+  double-encoded string, confirmed
+  verbatim at line 200 of the committed
+  content) and the registry-size
+  assertion 132→133 were added by the
+  lane, which re-signed WO34 at final
+  content per the standing entry rule —
+  the ART-129 failure mode did not
+  recur. Known fossils disclosed on the
+  receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  the suites; WO34's registry-size check
+  still carries its historical label
+  'registry dresses exactly 100
+  footprints' (operative value now 133,
+  at line 220 of the committed content);
+  History blocks in suites 021–030 end
+  at ART-091. PROOF: suite
+  tools/rfc004_art146_test.mjs 28/28
+  (re-run green by this pass); WO34
+  540/540 (re-run green by this pass);
+  boot test OK (re-run by this pass, 180
+  frames); full sweep ART-021..146 =
+  126/126 suites green per the lane;
+  supersede run ONCE by the lane behind
+  the two-phase count-guard (125 files,
+  15 nx-shape, verify bad 0). Ledger
+  entry 13519685b8d7efa2, verified
+  present by grep in the ledger by this
+  pass (exactly 1 hit). The lane's 135
+  paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (none of the 135 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..146). Next in chain per
+  the receipt: Fortin Building (way
+  136255885, 361.0 m); 312 Main excluded
+  (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 94): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

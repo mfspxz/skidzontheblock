@@ -21808,4 +21808,349 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 80 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 79 — ART-133 (Victory House),
+  landed in a single commit 2eb8121 (122
+  paths). The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; the WO34
+  signature leg was additionally
+  verified from the commit itself, per
+  pass 77's method. ART-134 (The Packing
+  House, way 136251338) is IN FLIGHT at
+  the time of this pass and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-133 — VICTORY HOUSE BESPOKE
+  ART 2026-11-25
+  (receipts/RFC004-ART-133.md, commit
+  2eb8121): the hundred-and-thirteenth
+  advance of the RFC-004 art slice,
+  dressed 117 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (13,285
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 2eb8121, and the
+  committed receipt blob sha256
+  368c3289… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE ANY
+  MASTER WAS TRUSTED: live OSM way
+  297829057 v4 and the shipped geometry
+  (element 460) agree exactly — Victory
+  House, 353 East Cordova Street,
+  amenity=social_facility,
+  building:flats=47, operator The Bloom
+  Group; ONE building (a notched L, 23.5
+  m E-W × 34.8 m N-S, the north edge at
+  maxlat spanning the full width — the
+  East Cordova frontage), no
+  building:part ways; NO levels,
+  wikidata or heritage tags on the way —
+  the ART-113 check ran: nothing to
+  distrust, nothing to lean on. WHAT THE
+  BUILDING IS: the purpose-built Special
+  Needs Residential Facility of the City
+  Council Administrative Report of June
+  27, 1995 (the Heritage Revitalisation
+  Agreement for 347 East Cordova Street
+  and Victory House Replacement, read in
+  full): Victory House had operated
+  since 1977 at 391 Powell Street as a
+  community residence for 47 individuals
+  with psychiatric illness under the St.
+  James Social Service Society (now The
+  Bloom Group, formerly St. James
+  Community Service Society), in a City-
+  owned building leased for $1/year, and
+  was relocated to the NEW purpose-built
+  SNRF at 353 East Cordova, surrendering
+  the Powell lease coincident with the
+  new facility's occupancy permit; the
+  project resulted in the loss of two
+  'C'-listed buildings formerly on the
+  site — predecessor fabric, fenced (the
+  ART-111 pattern). The adjacent
+  heritage house at 347 East Cordova
+  (Lambert House) was restored under an
+  HRA (Development Application No.
+  217470) as the other half of the same
+  deal. The geometry's name IS the
+  building's program name (the ART-131
+  pattern; the ART-109/130 tenant cases
+  checked and excluded). STOREYS: NO
+  source states a count — not the way
+  (no levels tag), not the 1995 report,
+  not the operator, not 211 BC — stated
+  plainly; the portrait follows the
+  photograph: THREE window levels under
+  a steep shingled pitched roof with
+  gabled dormers (the ART-121/127/129
+  precedent). UNITS CONFLICT, disclosed,
+  never settled silently: 47 (the way's
+  building:flats, the operator, 211 BC,
+  and the 1995 report's count at the old
+  site) vs 48 (a 2013 BC Healthcare
+  Awards text describing Victory House
+  as caring for '48 residents') vs 33 (a
+  1998 City report's grant list,
+  'Victory House Site (33)' among SRO-
+  replacement projects — a different
+  measure). Also stated plainly: the
+  building is ABSENT from the City non-
+  market housing dataset (8 projects
+  within 120 m, none of them this one),
+  so that dataset supplies no occupancy
+  year; no source states an exact
+  completion year — occupancy followed
+  the 1995 approval. Architect NOT FOUND
+  (negative stated plainly, the
+  ART-126/130/131/132 precedents). The
+  Heritage Vancouver permits DB returned
+  406/empty responses — no inspectable
+  permit data (a hunt limit, disclosed).
+  HERITAGE NEGATIVE proven two ways (the
+  ART-130/131/132 practice): the City
+  heritage-sites dataset distance query
+  (300 m around the building) returned
+  58 hits, NONE at 353 E Cordova (the
+  nearest are NEIGHBOURS, all fenced:
+  347 E Cordova 'Lambert House' at 13.9
+  m, 309 E Cordova St. Luke's Home, 303
+  E Cordova St. James' Rectory and St.
+  James' Anglican Church); the full CRHP
+  list carries no Victory House and no
+  353 E Cordova (the 'Victory' hits are
+  Victory Square Park only; the '353'
+  hits are 3532 West 5th Ave and 353
+  Water St — different addresses,
+  fenced, the ART-132 pattern) — not on
+  the Vancouver Heritage Register, no
+  CRHP entry. PHOTOGRAPHS judged
+  SEQUENTIALLY (ART-105 rule): exactly
+  ONE inspectable photograph of the
+  built building was found after an
+  exhausted hunt — JSD Engineering's own
+  project photograph (640×320, sha256
+  3938410a…), from its Remediation
+  Projects gallery; the firm's
+  president's project list independently
+  names 'Victory House Care Facility
+  Center (Vancouver)'. An oblique view
+  from the street of the NORTH (East
+  Cordova) frontage, west at LEFT: cream
+  stucco; a steep dark shingled pitched
+  roof with gabled dormers; a projecting
+  west bay; a tall glazed centre bay
+  with tall multi-pane windows; the
+  entrance bay east of centre carrying
+  gold serif letters on a stucco band
+  over glass entrance doors; large
+  multi-pane ground-floor windows behind
+  a low fence; a plainer stucco wing at
+  the east end. Hunt limits disclosed:
+  Wikimedia Commons geosearch (300 m)
+  returned 0 files; the Bloom Group's
+  own page is JS-rendered and carries no
+  usable image URL; a second web-article
+  image named for this Victory House is
+  the operator's LOGO CARD, not the
+  building — fenced; Flickr search is
+  JS-walled (no inspectable data); the
+  KartaView/OpenStreetCam API was
+  unreachable from this egress
+  (connection closed). Other 'Victory
+  House' photographs surfaced by search
+  are OTHER buildings, fenced: a
+  classical stone building dealing
+  VICTORY HOUSE in red capitals over a
+  '54' door (identity unproven/not
+  this), a Shamokin, Pennsylvania
+  veterans' Victory House, a London
+  hotel, a Leicester Square hotel.
+  ELEVATION DRAWN: the NORTH (East
+  Cordova, address) elevation, west at
+  LEFT — as presented in the grounding
+  photograph (its sign reads correctly,
+  glyph by glyph; the photograph is NOT
+  mirrored). The footprint's long axis
+  runs N-S (34.8 m) while the address
+  frontage is the 23.5 m north edge; the
+  portrait is composed across the long-
+  axis draw rect per the ART-130
+  precedent, disclosed. Dealt from the
+  photograph: cream stucco in bays, the
+  steep shingled roof with gabled
+  dormers, the attic window row, the
+  tall glazed centre bay, big curtained
+  windows, large ground-floor grid
+  windows, the glass entrance doors
+  under the sign band. DEALT VARIATIONS
+  disclosed: the entrance sits at the
+  portrait's RIGHT END, where the
+  photograph shows it right of centre
+  with the plainer wing beyond it; the
+  master's three dormers stand for the
+  photograph's two clearly visible (a
+  third may sit behind the street trees
+  — not asserted). The low fence and
+  street trees are dressing — not dealt.
+  SIGN AUDIT: the band reads VICTORY
+  HOUSE left-to-right as installed, gold
+  serif capitals, every letter legible
+  in native crops and matching the
+  documented name → PORTRAYED. The
+  smaller second line under the name
+  exists in the photograph but is NOT
+  legible at its resolution → RECORDED,
+  NOT TRANSCRIBED; no sub-line dealt. No
+  address numerals are visible anywhere
+  in the photograph → RECORDED, NOT
+  TRANSCRIBED (the ART-118/126/132
+  rule). The no-parking street sign in
+  the photograph is street furniture,
+  not facade fabric — not dealt. MASTERS
+  (sequential audit): master-d ACCEPTED
+  (1280×1920, sha256 3d0375bd…; its sign
+  deals VICTORY HOUSE correctly, glyph-
+  verified at a native crop, gold serif
+  on a plain stucco band; its
+  composition carries the photograph's
+  elements); master-a REJECTED as second
+  choice only on composition (its sign
+  sits on a bordered pale plaque rather
+  than the photograph's stucco band; its
+  glyphs were themselves correct);
+  master-b REJECTED (a turret and an
+  over-tall glazed tower the photograph
+  does not show; the entrance dealt as
+  residential French doors); master-c
+  REJECTED (a generic townhouse
+  composition — no glazed centre bay, no
+  bays or wing). BUILD (native pixels
+  only, zero resampling): two-step
+  background flattening, measured
+  against the master's own plum (the
+  ART-132 practice): background modal
+  (148,48,118), sampled border distances
+  concentrated at 0..5 with a sparse
+  anti-alias tail to ~26; the building
+  carries no magenta-family fabric;
+  content bbox (33,179)..(1247,1782) =
+  1215×1604, every pixel outside the
+  bbox → family plum (89,25,91), inside
+  the bbox only dist ≤20 pixels → plum;
+  the calibrated lit count is asserted
+  unchanged by the flattening (14,712
+  before and after); interior plum
+  pockets measured and classified
+  (ART-120 rule): 0 px — leak class
+  ZERO; GROWTH plans on both axes (the
+  ART-128/131 plan): columns 1215 → 1505
+  and rows 1604 → 2324, lines
+  intersecting the lit-window field
+  emitted exactly once, every other line
+  at most twice, to exactly 2× the draw
+  rect (1505×2324); the asset was
+  installed via the chunked-append
+  writer (64 KB appends) with readback
+  sha256 verified; the built asset
+  passed visual audit (the ART-119 rule)
+  — the full facade present, nothing
+  clipped, no detail-crop distortion,
+  the sign's glyphs still legible at
+  asset scale. LIT INVARIANT EXACT:
+  exactly ONE lit window (the second-
+  floor window in the east half, above
+  the sign band, flat fill
+  (254,174,94)-family); the calibrated
+  predicate (r≥235, g≥150, b≤130,
+  r−b≥120) isolates exactly 14,712 px on
+  the asset, ALL inside field x
+  1163..1350, y 1726..1889, zero strays,
+  the facade-wide count identical; the
+  sign's darker gold letters
+  ((156,115,20)-family, 6,600 px) fall
+  outside the predicate by both the r
+  and g thresholds — disclosed (the
+  ART-132 amber-family scope practice;
+  here the separation is clean, so no
+  field-only scoping was needed). Asset
+  1505×2324, sha256 d57991a5… (898,948
+  bytes); the committed asset blob re-
+  verified by this pass from 2eb8121 at
+  d57991a5…, matching the signed file
+  (manifest entry exactly 1). WO34
+  SIGNATURE LEG — verified by this pass
+  from the commit itself (pass 77's
+  method): the lane added its entry
+  ([297829057, 'Victory House'] at the
+  end of EXPECTED_NAMES, the registry-
+  size assertion moved 119→120) and RE-
+  SIGNED tools/wo34_art_test.mjs at
+  final content per the standing WO34
+  entry rule — the suite content
+  extracted from 2eb8121 (sha256
+  fd781ffb…) verifies OK against the
+  .sig extracted from 2eb8121, manifest
+  entry for fd781ffb… exactly 1, .sig
+  152 bytes. The ART-129 failure mode
+  did not recur. SIGNATURES VERIFIED FOR
+  REAL by the lane and re-verified by
+  this pass: op=verify OK on all five
+  deliverables (receipt, asset, suite,
+  registry, WO34), manifest entries
+  exactly 1 each, every .sig 152 bytes,
+  all committed inside 2eb8121; the
+  lane's 122 paths status-clean after
+  its post-commit restore (closure pass
+  79 landed mid-lane touching only
+  FACTORY-QUEUE.md — no path overlap),
+  sibling dirt untouched. PROOF: suite
+  31/31 (palette on the asset: painted
+  85.48%, cream stucco 32.90%, dark
+  shingled roof 37.53%, sign gold
+  0.19%); supersede run ONCE behind a
+  two-phase count-guard (phase 1
+  asserted: executable count form ×112,
+  two-line null form ×109, old-style
+  null ×1 in ART-021, the three-line nx
+  null form ×1 in EACH of ART-131 and
+  ART-132 — the guard caught the lane's
+  own first expectation of ×110 two-line
+  forms before any write, and the
+  corrected counts were re-asserted) and
+  grep-verified in phase 3 ('exactly
+  116' zero remaining in ART-021..132;
+  'dressedNamed.length === 117' in 113
+  files; every suite's null check now
+  names way 136251338); full sweep
+  ART-021..133 all green (113/113), WO34
+  488/488 (registry 120), boot test OK
+  (the ART-133 suite and WO34 re-run
+  green by this pass). Ledger entry
+  6036c37db4fced78. Boundary: TEST-
+  VERIFIED at the data level. The
+  portrait is NOT in the live v15 bundle
+  (which carries through ART-072); it
+  rides the next deploy (v16, with
+  ART-073..133). Next: The Packing House
+  (way 136251338), ART-134, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 80): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).
 

@@ -28368,3 +28368,312 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 105 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 104 — ART-157 (Malkin Building),
+  landed in a single commit df2d980 (146
+  paths) on parent fe2cdaf (pass 104).
+  It was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; all five signature legs were
+  additionally verified from the commit
+  itself, per pass 77's method, and the
+  proof legs were re-run by this pass.
+  ART-158 (Sun Wah Centre, way
+  297610723) is IN FLIGHT at the time of
+  this pass and is NOT booked. The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–104, and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-157 — MALKIN BUILDING
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-157.md, commit
+  df2d980): the
+  hundred-and-thirty-seventh advance of
+  the RFC-004 art slice, dressed 141 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (10,837 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside df2d980, and the committed
+  receipt blob sha256 b96d41de… matching
+  the signed file (manifest entry for
+  that sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from df2d980
+  is 152 bytes and verifies OK against
+  the extracted committed content, and
+  manifest entries are exactly 1 each —
+  receipt b96d41de…, asset
+  malkin-building.png dda1969c…,
+  building-art.js a98b6061…, suite
+  tools/rfc004_art157_test.mjs
+  66646d8e…, WO34 fd57bf25…. (The lane
+  had signed and re-verified all five at
+  final content before committing and
+  again from the commit itself; this
+  pass verified independently anyway,
+  per pass 91's lesson.) IDENTITY: way
+  136258926, "Malkin Building", 55 Water
+  St — ONE whole building, built in two
+  halves (below); 49.6 m Water Street
+  frontage × 50.6 m deep; 385.1 m from
+  the anchor. The geometry's name IS the
+  building's own name: CRHP place 2604
+  (the way's own heritage:website;
+  formally recognized 2003/01/14; listed
+  on the Canadian Register 2005/03/14);
+  City heritage-sites dataset record id
+  2428 ("53–57 WATER ST | Malkin
+  Building", evaluation B, municipal
+  designation Yes, provincial No, HRA
+  Yes), its point inside the way's
+  bounds. The way's wikidata Q56706461
+  is VERIFIED as this building (P477 =
+  2604, coordinates inside the way's
+  bounding box). Other names (CRHP):
+  Malkin's Warehouse, Third Malkin
+  Warehouse. NAME-COLLISIONS fenced,
+  their facts NOT imported: the McLuckie
+  Warehouse, 353 Water St (CRHP 2557)
+  carries "W.H. Malkin Building" as an
+  OTHER NAME — a different building
+  (built 1901–02 by John Macfarlane
+  McLuckie; W.H. Malkin was its first
+  TENANT, not its owner-builder); the
+  Twigge Block, 141 Water St (CRHP 2536)
+  carries "Malkin Warehouse" as an other
+  name — also a different building.
+  BUILDING: built in two halves for W.H.
+  Malkin Co., wholesale grocers — the
+  third successively larger Malkin
+  warehouse on Water Street within a
+  decade and the first the firm owned.
+  West half 1907, designed by John
+  Edmeston Parr and Thomas A. Fee;
+  eastern half 1911–12, designed and
+  built by J.M. McLuckie (CRHP),
+  essentially doubling the building.
+  ATTRIBUTION SPLIT disclosed, never
+  settled: gastown.org credits Parr &
+  Fee as architects of the whole with
+  McLuckie as the east half's builder;
+  CRHP — the register of record — says
+  the east half was designed and built
+  by J.M. McLuckie. DATE SPLIT
+  disclosed: CRHP construction date 1907
+  (the west half) vs the way's
+  start_date=1912 (the east half's
+  completion); gastown.org gives the
+  range 1907–1912; neither settled into
+  a single date. DESIGNATION SPLIT
+  disclosed: the City dataset records
+  provincial No, while the City Council
+  administrative report RTS 02172 (2001,
+  read in full) states the building was
+  designated by the Provincial
+  Government in 1971 with the
+  Gastown/Chinatown group — both carried
+  as stated. The same Council report
+  (DE405358) records the 2001
+  designation + HRA: upper floors
+  converted from manufacturing to
+  commercial live/work use, conservation
+  including replica wood windows on the
+  south side and seismic upgrading, and
+  a 5,648 m² (60,800 sq ft) transferable
+  density bonus. FABRIC-DESCRIPTION
+  SPLIT disclosed: CRHP says the front
+  is tan high-fire pressed brick; the
+  Council report says "clad in red
+  brick"; the way's
+  building:facade:colour tag reads tan
+  (#BDA18D) — the photographs govern:
+  the front facade is a warm red-brown
+  pressed brick (the rear and side walls
+  are the common red brick CRHP
+  describes). STOREYS AGREE: six storeys
+  plus a lower level (CRHP) = the way's
+  building:levels=6; the photographs
+  show the tall storefront level + FIVE
+  upper window rows, counted on PIL
+  crops of the portrait frame (an
+  initial visual read suggested six
+  rows; the crop count is five, agreeing
+  with CRHP and the way). UNITS: the
+  way's building:flats=56 — single
+  source, stated as such. ADDRESS: 55
+  Water St (way, CRHP, Council) vs the
+  dataset's range 53–57 Water —
+  disclosed, never settled. PHOTOGRAPHS:
+  six Commons frames, all SHA-1-verified
+  against the Commons API before
+  grounding, judged sequentially (the
+  2012 street oblique, the way's
+  wikidata P18 image; the front-on lower
+  five floors — ten bays proven in one
+  row, eleven-bay rhythm; the portrait
+  full-height frame, on which the
+  five-upper-row crop count was made;
+  the 2006 renovation-era view, its edge
+  showing the DE405358 application sign
+  from the Council report's own permit,
+  its sidewalk canopy construction
+  protection, not fabric; a small
+  full-facade frame corroborating
+  massing and cornice; and the REAR
+  elevation from the railway side —
+  recorded, NOT the drawn elevation).
+  The drawn elevation is the Water
+  Street (south) front, as photographed.
+  SIGNS: no permanent name sign on the
+  facade — none portrayed, none
+  invented. The yellow "55 WATER / FOR
+  RENT" leasing banner in the 2012
+  photographs is a temporary banner —
+  DRESSING, recorded, not transcribed.
+  Tenant fascias and awnings (Old
+  Spaghetti Factory, Michelle's) are
+  dressing; the awnings are dealt plain
+  green. The "Malkin's Best" trademark
+  sign is known from a 1929 photograph
+  (VPL 11552, noted, not inspected) — a
+  historic state, recorded, not
+  portrayed. PORTRAIT/BUILD: master-d
+  accepted with NO correction (six
+  storeys — tall storefront level + five
+  upper rows — seven even bays, exactly
+  ONE lit window, the diamond-medallion
+  band in its single photographed
+  position above the lowest upper row,
+  cream modillions and sandstone sills,
+  green storefront cornice and plain
+  green awnings). Master-a NOT CHOSEN
+  (it dealt a SECOND diamond-medallion
+  band the photographs do not show, and
+  grouped its windows into
+  pairs/triples); master-b NOT CHOSEN
+  (its main cornice dealt dark green
+  against the photographed pale metal,
+  and it dealt five bays); master-c
+  REJECTED (four upper rows — five
+  levels dealt against six documented).
+  Dealt variations disclosed on the
+  receipt: the main cornice's slab is
+  dealt red-brown with cream modillions
+  (the photographs show a
+  pale/cream-green metal cornice); seven
+  bays are dealt against the
+  photographed eleven-bay rhythm; the
+  brick is dealt flat red-brown without
+  the photographs' tonal variation.
+  Build: master plum (92,33,91) measured
+  from the master's own corners; content
+  1128×1628 flattened to the family plum
+  (89,25,91) — 189,147 px, tight-amber
+  asserted unchanged through flattening;
+  NO interior plum pockets found (no
+  interior-slot correction was needed),
+  facade leak ZERO; placement per the
+  family formula (2256×3256 at offset
+  (460,48), growth x 2.000 / y 2.000) on
+  the 3176×3353 canvas (exactly 2× the
+  draw rect, heightPx 58); deterministic
+  (identical sha256 across two runs);
+  asset malkin-building.png 560,177
+  bytes, sha256 dda1969c…, installed via
+  the chunked-append writer with
+  readback-hash verify. LIT invariant
+  FIELD-SCOPED (the cream
+  sills/modillions shed anti-alias
+  speckle into the tight-amber band, the
+  ART-144/149 shape): exactly ONE lit
+  element ships; exactly 38,968
+  tight-amber px inside the lit window's
+  field x 1770..1960, y 1358..1668; the
+  remaining 128 tight-amber px of the
+  asset's 39,096 are cream-fabric
+  anti-alias speckle, disclosed, not
+  strays; no pixel was recoloured —
+  re-confirmed in this pass's suite
+  re-run output (39,096 tight-amber px
+  total, 38,968 in-field). WO34
+  SIGNATURE LEG verified by this pass
+  FROM THE COMMIT ITSELF (pass 77's
+  method): the suite content extracted
+  from df2d980 hashes to fd57bf25…
+  (byte-identical to the worktree file)
+  and verifies OK against the .sig
+  extracted from df2d980 (152 bytes);
+  manifest entry for fd57bf25…: exactly
+  1. The WO34 entry ([136258926, 'Malkin
+  Building'], confirmed at line 211 of
+  the committed content) and the
+  registry-size assertion 143→144 (line
+  231, fossil label intact) were added
+  by the lane, which re-signed WO34 at
+  final content per the standing entry
+  rule — the ART-129 failure mode did
+  not recur. Known fossils disclosed on
+  the receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  the older suites now fronts way
+  297610723 (Sun Wah Centre); WO34's
+  registry-size check still carries its
+  historical label 'registry dresses
+  exactly 100 footprints' (operative
+  value now 144, at line 231 of the
+  committed content); History blocks in
+  suites 021–030 end at ART-091. PROOF:
+  suite tools/rfc004_art157_test.mjs
+  30/30 (re-run green by this pass);
+  WO34 584/584 (re-run green by this
+  pass); boot test OK (re-run by this
+  pass, 180 frames); full sweep
+  ART-021..157 = 137 suites green per
+  the lane; supersede of suites 021–156
+  run ONCE by the lane behind the
+  two-phase count-guard (BEFORE asserted
+  221/137/137/0; AFTER verified
+  1/220/0/137/0/137 — the ONE remaining
+  136258926 is suite 156's protected
+  count-recording line, byte-untouched,
+  the ART-153 precedent). Ledger entry
+  cdf0390bdce2c248, verified present by
+  grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22493). The
+  lane's 146 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (none of the
+  146 paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..157). Next in chain per
+  the receipt: Sun Wah Centre (way
+  297610723, 386.9 m); following Paris
+  Block (way 299753781); 312 Main
+  excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 105): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

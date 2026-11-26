@@ -9430,6 +9430,7 @@ export const BUILDING_ART = new Map([
   [136258919, 'leeson-dickie-gross-co-warehouse'],
   [1190904678, 'strathcona-edge'],
   [299756769, 'arco-hotel'],
+  [295769098, 'ginger'],
 ]);
 
 export function buildingArtKey(building) {

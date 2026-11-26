@@ -35437,3 +35437,442 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 122 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 121 — ART-174
+  (The Taylor), landed in a single
+  commit a88d7ae (163 paths) on parent
+  08d2017 (pass 121). It was verified
+  the established way: receipt on
+  disk, wsign verify, the receipt's
+  presence inside its named commit,
+  and the committed receipt blob's
+  sha256 matching the signed file; all
+  five signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. TWO
+  scope items are carried here, NOT
+  booked: (1) ART-175 (Dougall House,
+  way 299755495 — anomaly pickup 3 of
+  4; then London Hotel, Union Bank
+  Building) is IN FLIGHT at the time
+  of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk
+  gate on the two third-party repos),
+  as noted in passes 85–121, and is
+  NOT booked. The ART-169 City-dataset
+  heritage-negative CONFIRMED-LIVE
+  re-check (ledger f8d56f9e64791ea1,
+  seq 22562) was booked in pass 121's
+  scope note and is NOT re-booked
+  here. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-174 — THE TAYLOR
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-174.md, commit
+  a88d7ae): the
+  hundred-and-fifty-fourth advance of
+  the RFC-004 art slice, dressed 158
+  of 353 named polygons. BOOKING:
+  verified on all four legs by this
+  pass — receipt on disk (13,995
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside a88d7ae, and the
+  committed receipt blob sha256
+  dc4727c0… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from
+  a88d7ae is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt dc4727c0…,
+  asset the-taylor.png f04a373b…,
+  building-art.js 7afaff50…, suite 174
+  ae7f475c…, WO34 b21b77b1… (key
+  d452a6b7bdefd1ac). FIRST VERIFY (run
+  by the lane before any building, per
+  the anomaly-pickup brief): (a) way
+  153486642 IS in the 353 named set —
+  stored name 'The Taylor' read
+  programmatically from the shipped
+  geometry, 15 distinct nodes (16 raw
+  points), bounds 1582.42 × 1862.72
+  game px, anchor 416.6 m from
+  Main × Hastings by the
+  distinct-node-centroid convention;
+  (b) the way was genuinely UNDRESSED
+  at lane start — zero occurrences in
+  building-art.js (registry 160,
+  dressed named 157). IDENTITY — the
+  geometry's name IS the building's
+  own name: The Taylor, 550 Taylor
+  Street, Vancouver BC V6B 1R1 — a
+  2005 condominium tower, freehold
+  strata BCS1559 (also written
+  LMP36143), 251 homes, concrete
+  construction, CD-1 zoning. The
+  City's own Chinatown Community Plan
+  Progress Report (2006-11-10)
+  documents the completed project at
+  26 storeys, 232 units + 19 at-grade
+  town homes (= 251, reconciling
+  exactly with the strata total).
+  MLS-derived listings repeatedly
+  state 28 storeys — the City's figure
+  governs; the 28 is disclosed on the
+  receipt as an MLS-field variance,
+  never settled silently. Architect:
+  Hancock Bruckner Eng & Wright
+  Architects — architect of record in
+  the City's own record (Regular
+  Council Minutes, May 13, 2003:
+  Development Application DE406939 for
+  550 Taylor Street, prepared by that
+  firm — the permit-record attribution
+  class). Developer: Pinnacle
+  International Group, carried at
+  single-source class (a
+  rental-listing claim, not
+  corroborated by a second independent
+  source in the lane). HERITAGE at its
+  true level — a record AT the site,
+  carried at exactly what it says (the
+  ART-153/162 shape, THIRD
+  recurrence): the City heritage-sites
+  dataset was queried LIVE
+  (opendata.vancouver.ca Explore v2.1;
+  the estate's cached pull is proven
+  incomplete and cannot carry a
+  negative) — 67 records within 300 m
+  of the way's centroid, and exactly
+  ONE falls inside the way by an
+  explicit point-in-polygon test
+  against the way's live OSM polygon:
+  id 1519, 598 TAYLOR ST,
+  buildingnamespecifics N/A,
+  evaluationgroup N/A, municipal
+  designation Yes, every other
+  designation field No (provincial,
+  HRA, covenant, conservation area,
+  interior, landscape, federal),
+  status Active. 598 Taylor is THIS
+  SITE's own CD-1 address, proven from
+  Council records: CD-1 (379), By-law
+  No. 7853 (effective March 10, 1998) —
+  '598 Taylor Street (formerly 599
+  Carrall Street)'; Council's 2004
+  Downtown Transportation Plan report
+  states '598 Taylor (now 550 Taylor
+  Street)'. The record therefore
+  attaches to the site and is stated
+  exactly: the 2005 tower is NOT
+  thereby a designated heritage
+  building; the record is neither
+  promoted into such a claim nor
+  flattened away. NO CRHP entry: the
+  negative rests on the estate's
+  cached full Vancouver list (sha256
+  d9f06814…), verified as the real
+  list via the known Lipsett Building
+  entry (idm 2525); its only Taylor
+  rows are 'Taylor Building', 310
+  Water Street, idm 2549 and 'Taylor
+  Manor', 951 Boundary Road, idm
+  10959 — NAME-COLLISIONS, fenced,
+  their facts not imported; no row
+  exists for 550 Taylor / 598 Taylor /
+  599 Carrall. A guessed Heritage
+  By-law 4837 PDF URL returned HTML
+  and grounds nothing: no
+  by-law-schedule check was completed
+  and none is claimed. PHOTOGRAPHS:
+  Wikimedia Commons holds NO
+  photograph of this building
+  (geosearch 500 m returned 50 files —
+  Sam Kee Building, Sun Yat-Sen
+  Garden, Millennium Gate and other
+  neighbours; title searches none —
+  hunt limit disclosed). Listing
+  photographs labelled 'exterior
+  front/rear' for units in the
+  building (estateblock) were judged
+  on sight and are NOT the building (a
+  view-from-unit panorama and
+  interiors). The portrait grounds in
+  the building's own rental-page hero
+  photograph (rentitfurnished.com, The
+  Taylor building page,
+  large_550taylor_29_fb0622eb01.jpg,
+  1000×666, sha256 7f07aaf8…),
+  sequentially judged with PIL crops —
+  red-brick podium (~4 storeys,
+  punched rectangular windows,
+  ground-floor storefront glazing,
+  entrance with steps and canopy, a
+  dark entrance monolith), tower shaft
+  of pale off-white concrete frame
+  with floor-to-ceiling glass bays,
+  two stacks of projecting pale
+  balconies, a full-height dark-glass
+  bay at the left edge, flat parapet
+  with a dark cap; the same page's
+  other two images are interiors, and
+  a tan-brick building at the hero
+  frame's left edge is a NEIGHBOUR,
+  fenced. Satellite (Esri z20, polygon
+  drawn and judged): ONE complex — the
+  tower at the NORTH end (one large
+  flat roof, raised mechanical
+  penthouse) and a lower
+  podium/courtyard complex extending
+  SOUTH (green courtyard roof garden
+  mid-site, town-house roofs at the
+  south end), confirming the drawn
+  composition. SIGNS: NO lettering is
+  portrayed — no glyph-legible
+  permanent lettering exists in any
+  inspectable photograph; the podium's
+  entrance monolith is documented in
+  the grounding photograph but is NOT
+  glyph-legible at its resolution —
+  dealt as a plain dark entrance (the
+  ART-147/168 panel shape); no address
+  numerals were glyph-verified on the
+  drawn elevation — none dealt.
+  BUILD: five masters generated (flat
+  front elevation, night, plum, OG
+  municipal field-journal style,
+  exactly one lit window, no text),
+  judged sequentially: master-c
+  (1600×1600) CHOSEN, with the three
+  disclosed corrections below (a:
+  podium dealt full-width UNDER the
+  tower, contradicting the
+  photographed side-podium
+  composition, growth x ≈ 4.9; b:
+  right composition but the tower
+  deals only ~13 rows and its lit
+  window sits in the podium, growth y
+  4.57; d: tower ~30 rows, podium 5
+  rows, a plum notch defect at the
+  tower's base; e: dealt in slight
+  perspective, podium cut off at the
+  frame edge — none chosen). Master-c
+  measures, by dark-band projection
+  over a tower-only strip, 29 tower
+  window bands (25 above the podium
+  roof line + 4 lower bands), two
+  balcony stacks, the full-height
+  dark-glass bay at the left edge,
+  podium 3 window rows + storefront
+  ground floor, exactly ONE lit window
+  (dealt-amber 210 px, tight-amber
+  core 9 px — a muted fill). THREE
+  disclosed corrections, family
+  classes only: (1) a full-width
+  floor-unit deletion (ART-169/172
+  class) — three complete DARK floor
+  units, bands 8, 14 and 20 with their
+  spandrels, master rows [453,500),
+  [743,790), [1029,1077), are deleted
+  (each slab held ZERO dealt-amber,
+  asserted — the lit band is band 1 —
+  and measures >99% plum sky in the
+  podium columns, so no step opens at
+  the junction); the tower then deals
+  exactly 26 window bands; (2) a
+  two-slice column plan (ART-097/173
+  class) — the tower's pale pier slice
+  [198,214) ×7 (+112) and the podium's
+  brick pier slice [869,883) ×6 (+84);
+  content width 1418 → 1614, growth x
+  1.961 (a first candidate tower slice
+  measured plain by a flawed metric,
+  failed its visual crop check, and
+  was replaced by the measured-and-seen
+  pier slice — measure AND look); (3)
+  a column-scoped row plan
+  (ART-173 plain-row compensation
+  class) at the measured split x 762 —
+  +541 rows on BOTH column groups (net
+  +399 over the master after the
+  deletion), the tower side
+  distributed proportionally over the
+  parapet header and the spandrel gaps
+  between the 26 bands (no zone holds
+  dealt-amber, asserted), the podium
+  side in the pure-plum sky zone only
+  (fraction 0.99997 asserted), podium
+  fabric untouched; both groups end at
+  the same height, bases aligned
+  (asserted in the build). Dealt-amber
+  census identical before/after all
+  corrections (210 px dealt / 9 px
+  tight, master coordinates; the lit
+  bbox shifts rigidly). Final asset
+  the-taylor.png 3165×3777 (canvas
+  exactly 2× the draw rect; content
+  1418×1490 → corrected 1614×1889;
+  growth x 1.961, y 1.999 — ≤2× per
+  source line; native pixels only,
+  zero resampling), 1,712,857 bytes,
+  sha256 f04a373b…, deterministic
+  across two builds, chunked-append
+  install readback MATCH, visually
+  audited before installing (the
+  podium's window-column count
+  re-measured programmatically against
+  the master — none lost). Background
+  flattened (1,443,856 px at euclidean
+  distance ≤30 from the master's own
+  plum (89,39,78)) onto family plum
+  (89,25,91); interior pockets 95
+  components / 213 px ring-median
+  restored, post-place enclosed
+  components 0; saved-file
+  enclosed-plum leak ZERO under the
+  border-mode plum definition, the
+  border plum measuring exactly family
+  plum (89,25,91) — the strongest
+  form. Census on the shipped asset:
+  painted 52.7%, pale concrete frame
+  2,719,890 px, dark glass 2,552,658
+  px, red-brick podium 533,626 px,
+  night mass 73.4% (plum-dominated
+  under the sum<300 definition — the
+  sky field over the long podium;
+  stated on the receipt so the number
+  is not misread as fabric). Lit:
+  exactly one lit window — dealt-amber
+  840 px, ALL inside the lit field
+  (1100,180)–(1320,380), ZERO outside;
+  tight-amber core 36 px, also all
+  in-field, ZERO outside (the dealt
+  band scopes the invariant, the
+  ART-169 shape, disclosed). Five
+  dealt variations are disclosed on
+  the receipt (the column plan widens
+  the tower's pale pier 16 → 128
+  master px and the podium's brick
+  pier 14 → 98 master px; the tower's
+  spandrels deepen under the row plan;
+  the three deleted floor units take
+  their balcony pairs with them; the
+  podium roof meets the tower lower,
+  relative to the tower's band
+  structure, than in the master; the
+  entrance dealt as a plain dark
+  recess with a canopy). The WO34
+  entry ([153486642, 'The Taylor'],
+  confirmed at line 228 of the
+  committed content) and the
+  registry-size assertion
+  (BUILDING_ART.size === 161 at line
+  248, fossil label 'registry dresses
+  exactly 100 footprints' intact) were
+  added by the lane, which re-signed
+  WO34 at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. PROOF:
+  suite tools/rfc004_art174_test.mjs
+  22/22 (re-run green by this pass;
+  its check set follows this
+  building's actual fabric); WO34
+  652/652 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep ART-021..174
+  re-run green by this pass (154/154
+  suites); supersede of suites 021–173
+  run ONCE by the lane behind the
+  two-phase count-guard and NOT
+  re-run by this pass: BEFORE asserted
+  exactly (dressed forms 152/152/1/
+  145/8; registry forms 9/8/1;
+  153486642 ×160 = 144 { id: … } + 8
+  byId.get(…) + 8 check-names;
+  299755495 ×0) → AFTER verified from
+  disk (158 forms at the same counts;
+  161 forms 9/8/1; 153486642 ×0;
+  299755495 ×160). The AFTER state was
+  additionally verified by independent
+  grep over suites 021–174 by this
+  pass — 153 × 'dressedNamed.length
+  === 158' / 0 × 'dressedNamed.length
+  === 157' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… identical
+  across 08d2017, a88d7ae and the
+  worktree — byte-untouched) / 144 ×
+  'exactly 158 named polygons dressed'
+  / 0 × 'exactly 157 named polygons
+  dressed' / 1 × 'audit: 158 named
+  polygons dressed' + 1 × 'dressed ===
+  158' (suite 165's variant operative
+  phrasings, with 'registry holds 161
+  entries' carrying its size check) /
+  9 × '158 of 353 named polygons
+  dressed' variants / 10 ×
+  'BUILDING_ART.size === 161' / 0 ×
+  'BUILDING_ART.size === 160' /
+  153486642 ×8, ALL inside suite 174
+  itself (its own subject references),
+  ×0 in suites 021–173 / 299755495
+  ×162 in total = the lane's ×160 in
+  the superseded set + 2 in suite
+  174's own null-example check
+  (check-name + code form) / 'Dougall
+  House' ×16 in total = 14 in the
+  superseded set (the 6 protected
+  prose occurrences in suites 172/173
+  + 8 check-names) + 2 in suite 174
+  (header prose + its null-example
+  check-name) / 295876023 ×12 /
+  'Union Bank Building' ×5 / suite
+  165's protected '149 of 353 named'
+  ×1 / suite 173 header's one prose
+  'The Taylor' ×1 — matching the
+  lane's guarded record; protected
+  lines measured, never assumed.
+  Ledger entry 619e87150c0c3011,
+  verified present by grep in the
+  ledger by this pass (ledger-0001.
+  jsonl seq 22576, exactly 1 hit,
+  actor art174-lane). The lane's 163
+  paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 163 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..174). Next in chain
+  per the receipt: Dougall House (way
+  299755495, 417.0 m) — ART-175, in
+  flight at the time of this pass
+  (anomaly pickup 3 of 4; then London
+  Hotel, Union Bank Building).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 122): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

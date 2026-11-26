@@ -27842,3 +27842,226 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 103 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 102 — ART-155 (Sakura So), landed
+  in a single commit f85855d (144 paths)
+  on parent 4c6f463 (pass 102). It was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-156
+  (Pender Hotel, way 299753767) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in passes
+  85–102, and is NOT booked. Boundaries
+  stand as the receipts state them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC004 ART-155 — SAKURA SO BESPOKE ART
+  2026-11-26
+  (receipts/RFC004-ART-155.md, commit
+  f85855d): the hundred-and-thirty-fifth
+  advance of the RFC-004 art slice,
+  dressed 139 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (15,360
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside f85855d, and the
+  committed receipt blob sha256
+  c4fe339d… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from f85855d is 152
+  bytes and verifies OK against the
+  extracted committed content, and
+  manifest entries are exactly 1 each —
+  receipt c4fe339d…, asset sakura-so.png
+  4c2dc2b1…, building-art.js 60f3866e…,
+  suite tools/rfc004_art155_test.mjs
+  7e549826…, WO34 9d0373dd…. (The lane
+  had signed and re-verified all five at
+  final content before committing and
+  again from the commit itself; this
+  pass verified independently anyway,
+  per pass 91's lesson.)
+  IDENTITY: way 297829610, "Sakura So",
+  374 Powell St — ONE whole building
+  (16.9 m Powell frontage × 38.1 m
+  deep). The geometry's name IS the
+  building's own operating name (OSM +
+  operator Lookout's history + Council
+  reports "Sakura So Residence");
+  hyphenated variants
+  "Sakura-So/Sakura-so" disclosed,
+  geometry governs. CHAIN RESOLVED:
+  built 1912, architect William F.
+  Gardiner, for owner David Sanguineti
+  (Places That Matter guide Stop 6, read
+  in full). The earlier Gardiner trap is
+  RESOLVED with the chain stated: Stop
+  6's text ties the 1912 building to
+  today's H.A.V.E. Café, and Lookout's
+  history places H.A.V.E. inside Sakura
+  So's commercial space — plus the
+  JCCA's July 1976 purchase of 374–378
+  Powell and renovation of the rundown
+  Richmond Hotel into the Sakura-So
+  Seniors Residence (opened 1978).
+  Lookout purchased 2001 (a purchase
+  date, not a build date — the
+  program-date ruling applied).
+  CONFLICTS disclosed, never settled:
+  ADDRESS 374 (OSM/SRA survey/H.A.V.E.)
+  vs 376 (Council RTS 10611 + RTS 11044)
+  vs historic range 374–378; UNITS 37
+  (OSM flats + Lookout "37-housekeeping
+  unit residence") vs 38 (Council "38
+  rooms"/"38 SRO units", SRA survey,
+  2000 plan). STOREYS AGREE at 3 (OSM
+  levels=3 + photograph). HERITAGE:
+  NEGATIVE proven two ways — City
+  heritage-sites dataset 300 m query: 42
+  records, none at 374/376 Powell, none
+  named Sakura (the single 60 m record,
+  New World Hotel id 1356, 390–396
+  Powell, falls OUTSIDE the way —
+  neighbour, fenced); full CRHP
+  Vancouver list: 0 hits for "374
+  Powell"/"Sakura" (Powell entries only
+  at Gastown 6–124). Not on the
+  Vancouver Heritage Register, not on
+  the CRHP; colloquial "heritage
+  building" claims not promoted.
+  PORTRAIT/BUILD: grounded in exactly
+  ONE inspectable photograph after an
+  exhausted hunt (Commons name +
+  geosearch: none of the building;
+  operator publishes no residence photo;
+  City review PDF direct download 403'd,
+  disclosed): the PTM guide's Stop 6
+  photograph (guide PDF sha256-verified;
+  extracted photo sha256 9fba3de6…),
+  judged sequentially with PIL crops.
+  Buff tan brick, flat parapet, 5 bays,
+  two upper floors of five white-framed
+  transom-lit windows each, dark
+  storefronts, plain white tenant fascia
+  band (H.A.V.E. lettering not
+  glyph-legible → recorded, dealt PLAIN,
+  the ART-142 rule); no building name
+  sign portrayed. Master-c accepted with
+  NO correction; a rejected (7
+  windows/row); b rejected (four
+  storeys); d rejected (no transom
+  lights, heavy coursing). Dealt
+  variations disclosed on the receipt:
+  five equal storefront panels vs two
+  commercial fronts + entries; panelled
+  middle floor more pronounced; stride
+  stretch x 0.639 / y 2.000. Build:
+  master plum (83,24,71); content
+  1696×1129; flattened 47,138 px to
+  family plum; NO interior pockets,
+  facade leak ZERO; placement 1083×2258
+  @ (0,148) on the 1083×2555 canvas
+  (exactly 2× draw rect, heightPx 58);
+  deterministic (identical sha256 across
+  two runs); asset sakura-so.png 577,252
+  bytes, sha256 4c2dc2b1…, installed via
+  chunked-append writer, readback MATCH.
+  LIT invariant FIELD-SCOPED (buff brick
+  shares the amber family, the
+  ART-142/148 shape): exactly 16,622
+  tight-amber px inside the lit window's
+  field x 488..593, y 368..898; 53,380
+  fabric px outside disclosed; no
+  recolouring — re-confirmed in this
+  pass's suite re-run output (70,002
+  tight-amber px total). WO34 SIGNATURE
+  LEG verified by this pass FROM THE
+  COMMIT ITSELF (pass 77's method): the
+  suite content extracted from f85855d
+  hashes to 9d0373dd… (byte-identical to
+  the worktree file) and verifies OK
+  against the .sig extracted from
+  f85855d (152 bytes); manifest entry
+  for 9d0373dd…: exactly 1. The WO34
+  entry ([297829610, 'Sakura So'],
+  confirmed at line 209 of the committed
+  content) and the registry-size
+  assertion 141→142 (line 229, fossil
+  label intact) were added by the lane,
+  which re-signed WO34 at final content
+  per the standing entry rule — the
+  ART-129 failure mode did not recur.
+  Known fossils disclosed on the
+  receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  the older suites now fronts way
+  299753767 (Pender Hotel); WO34's
+  registry-size check still carries its
+  historical label 'registry dresses
+  exactly 100 footprints' (operative
+  value now 142, at line 229 of the
+  committed content); History blocks in
+  suites 021–030 end at ART-091.
+  PROOF: suite
+  tools/rfc004_art155_test.mjs 29/29
+  (re-run green by this pass); WO34
+  576/576 (re-run green by this pass);
+  boot test OK (re-run by this pass, 180
+  frames); full sweep ART-021..155 = 135
+  suites green per the lane; supersede
+  of suites 021–154 run ONCE by the lane
+  behind the two-phase count-guard
+  (BEFORE 210/135/134/0 → AFTER
+  0/0/0/210, verified — with the
+  disclosed incident: the guard's first
+  AFTER count caught the lane's initial
+  protection of the fossil 'fronts way'
+  prose line (2 occurrences, ART-153/154
+  headers); the line records no counts
+  and ART-154 treated it as replaceable,
+  so the protection was dropped, the
+  occurrences superseded, and the final
+  state re-verified before anything else
+  ran). Ledger entry 9ba4a245ca277142,
+  verified present by grep in the ledger
+  by this pass (ledger seq 22487). The
+  lane's 144 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (none of the
+  144 paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..155). Next in chain per
+  the receipt: Pender Hotel (way
+  299753767, 381.2 m); 312 Main excluded
+  (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 103): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

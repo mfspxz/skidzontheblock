@@ -29922,3 +29922,433 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 110 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 109 — ART-162 (Lore
+  Krill Housing Co-operative), landed
+  in a single commit ed58495 (151
+  paths) on parent 7d68e7c (pass 109).
+  It was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; all five signature legs were
+  additionally verified from the commit
+  itself, per pass 77's method, and
+  the proof legs were re-run by this
+  pass. ART-163 (The FOMO, way
+  297468428 — NOT 297468429, the
+  co-op's fenced second building at
+  230 East Georgia) is IN FLIGHT at
+  the time of this pass and is NOT
+  booked. The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk
+  gate on the two third-party repos),
+  as noted in passes 85–109, and is
+  NOT booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-162 — LORE KRILL HOUSING
+  CO-OPERATIVE BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-162.md, commit
+  ed58495): the
+  hundred-and-forty-second advance of
+  the RFC-004 art slice, dressed 146 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (14,233 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside ed58495, and the committed
+  receipt blob sha256 66bec2dc…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  SIGNATURES verified by this pass FROM
+  THE COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from ed58495 is 152 bytes
+  and verifies OK against the extracted
+  committed content, and manifest
+  entries are exactly 1 each — receipt
+  66bec2dc…, asset
+  lore-krill-housing-co-operative.png
+  447147f0…, building-art.js
+  5bc64c43…, suite 162 41fb8c61…, WO34
+  707300bf…. IDENTITY — proven from
+  the way's own evidence: the
+  geometry's name IS the building's own
+  name — Lore Krill Housing
+  Co-operative, 65 West Cordova Street,
+  Gastown. The way's own tags are name
+  + addr:housenumber 65 + addr:street
+  West Cordova Street only, and NO
+  wikidata and NO heritage:website
+  tag — nothing to distrust, nothing
+  to lean on. Architect Henriquez
+  Partners Architects — the Canadian
+  Architect project record, read in
+  full (team: Gregory Henriquez, Shawn
+  Strasman, Jaime Dejo, Fred Markowsky,
+  John Maki, Frank Stebner, Jason
+  Martin; client the Lore Krill
+  Housing Co-op; housing
+  consultant/project manager Terra
+  Housing; area 100,000 sq. ft.; budget
+  $11 million). The co-op opened in
+  the fall of 2002 and won a 2004
+  Governor General's Medal in
+  Architecture (cited as 'Lore Krill
+  Housing Co-op and City of Vancouver
+  Parkade'); the Vancouver Council
+  minutes of 2004-07-06 congratulate
+  Henriquez Partners and the
+  co-operative for the award at 65
+  West Cordova St. The co-op is named
+  in honour of Lore Krill, the late
+  Downtown Eastside co-op and poverty
+  activist (died 1999). It was
+  originally intended to be housed in
+  the Woodward's building one block
+  east; the Cordova facade's 'basket
+  weave' — barely discernible
+  differences in brick colour and
+  detailing, with slight shifts in
+  sill heights, window sizes and
+  column widths — deliberately mimics
+  Woodward's phased growth. Way
+  1496426575, 394.4 m from the anchor,
+  48.9 m × 49.5 m (11 nodes, 10
+  distinct). COMPOSITION: ONE way =
+  the WHOLE COMPLEX, proven by
+  satellite imagery (Esri z20 tiles,
+  the OSM polygon projected onto it):
+  two connected eight-storey slabs
+  around a multi-level courtyard,
+  joined by a ground-floor podium and
+  two galvanized steel bridges, over a
+  three-level underground parkade
+  owned by the City of Vancouver.
+  NEIGHBOURS fenced: the Rees &
+  Higgins Block (way 1496426574,
+  sharing two nodes with this way) to
+  the west; the Fortin Building, 57 W
+  Cordova, to the east; the older
+  warehouse roofs north across the
+  lane. The co-operative's SECOND
+  building, at 230 East Georgia (way
+  297468429, its own polygon in the
+  geometry), is a DIFFERENT building
+  of the same co-op — fenced; its
+  facts are not this building's.
+  HERITAGE — NOT a clean negative, NOT
+  a listing, carried at exactly what
+  the record says (the ART-153 shape):
+  (1) the City heritage-sites dataset
+  DOES carry a record at this address
+  — id 2289, 65-69 W CORDOVA ST, its
+  point (49.2830731, −123.1060111)
+  INSIDE the way's bounds
+  (polygon-checked, not just the
+  bounding box): category 'HERITAGE
+  BUILDINGS', building name 'N/A',
+  evaluation group 'N/A', municipal
+  designation Yes, provincial
+  designation No, HRA No, status
+  Active, last update 2020-09-18 (full
+  record read). The 300 m dataset
+  query run live returned 157 records;
+  every other record is another
+  address — the Hickey Block point
+  (228 Abbott) falls WEST of the way's
+  western edge on a polygon check and
+  is a neighbour, fenced. The record
+  names no building and evaluates
+  none: it is NOT promoted to a
+  heritage listing of the 2002 co-op
+  building, and it is NOT flattened
+  into a negative either — what the
+  designation attaches to, the record
+  itself does not say. (2) The
+  estate's cached full CRHP Vancouver
+  list: 0 hits for 'Lore Krill',
+  'Krill', '65 West Cordova', '65 W
+  Cordova' or 'Cordova Street, 65' —
+  no CRHP entry for this building. The
+  Gastown historic-area context is
+  context, not this building's status,
+  and is stated as such. CONFLICTS,
+  disclosed never settled: storeys
+  eight (Canadian Architect: 'two
+  connected eight-storey buildings';
+  the project record's podium is the
+  landscaped courtyard podium the
+  slabs rest on — the Cordova
+  photographs show exactly ONE ground
+  floor under the slab — so the dealt
+  street elevation is ground floor +
+  seven upper floors = the documented
+  eight storeys, stated as that
+  reading). Units: 106 at THIS
+  building — Canadian Architect (86
+  non-market + 20 market), CHF BC's
+  co-op directory ('There are 106
+  apartments at 65 West Cordova'), and
+  the CMHC tour page's own 2003
+  housing-charge table (81 one-bedroom
+  + 10 two-bedroom + 15 studio = 106)
+  agree — against the tour page's own
+  prose claim of '213 units arranged
+  in two slabs', contradicted by its
+  own table on the same page,
+  disclosed; and a co-op directory's
+  'approximately 203 units' is the
+  CO-OP-WIDE total (106 here + 97 at
+  230 East Georgia = 203), not this
+  building. Address: a UBC student
+  wiki table gives the co-op's address
+  as 239 East Georgia St — that is the
+  co-op's OTHER building's address;
+  fenced, not imported. Name spelling:
+  a City Council parkade report writes
+  'Laurie Krill housing development' —
+  a document misspelling, disclosed;
+  the co-op's own name governs. Unit
+  sizes disagree slightly between the
+  project record (365 / 550 / 750 sq.
+  ft.) and the 2003 charge table
+  (341–495 / 401–642 / 656–679 sq.
+  ft.) — both carried, neither
+  settled. PHOTOGRAPHS: the CMHC
+  Faculty Design Summit 2003 tour
+  gallery (tboake.com) — 20 frames,
+  downloaded and sha256-verified,
+  every one judged SEQUENTIALLY with
+  PIL crops (the ART-105 rule).
+  Grounding for the Cordova (south)
+  elevation: lore2590 (street-level
+  oblique looking east: the continuous
+  dark metal canopy, the ground floor
+  set back behind brick piers with
+  glass storefronts and entrance
+  doors, the brick slab rising above)
+  and lore2588 (upward view:
+  basket-weave brick with subtle tonal
+  shifts bay to bay, wide windows with
+  RED frames, dark diagonally-braced
+  spandrel panels, casements standing
+  open; row structure crop-verified).
+  The remaining frames are recorded,
+  not drawn (the courtyard and its two
+  red steel bridges; the courtyard
+  faces in concrete with wood-tone
+  frames and glass-railed balconies;
+  the roof terraces and the brick-clad
+  penthouse volume; the north
+  elevation's sawtooth angled bays; an
+  interior common room; downward
+  terrace views). ONE gallery frame
+  depicts a DIFFERENT building:
+  lore2629 — a tall uniform-brick
+  block of small punched windows over
+  a bank storefront, its window type
+  contradicting lore2588/lore2590
+  outright — fenced (a gallery can
+  hold another building, the
+  ART-115/126 rule); it grounds
+  nothing. Hunt limits disclosed:
+  Wikimedia Commons geosearch at 250 m
+  holds NO photograph of this building
+  (the returns are neighbours —
+  Abbott Street houses, the Kane and
+  Lipsett blocks, Woodward's, the
+  Byrnes and Dominion blocks — all
+  fenced); the Canadian Architect
+  page's own photographs (credited to
+  Derek Lepper) could not be extracted
+  as files through this egress —
+  noted, grounding nothing. SIGNS: NO
+  permanent name sign is documented in
+  any photograph judged — none
+  portrayed, none invented. No address
+  numerals are legible in the
+  grounding photographs — recorded,
+  not dealt (the ART-083 shape). The
+  ground-floor storefront glazing
+  carries no legible lettering in the
+  frames read. The red steel bridges,
+  stairs and canopies of the courtyard
+  are fabric of the UNDRAWN courtyard
+  — recorded, not dealt on this
+  elevation. A faded sign on the white
+  NEIGHBOUR building visible in two
+  downward frames (lore2615/lore2624)
+  is the neighbour's fabric —
+  recorded, not transcribed, not
+  dealt. CORRECTION (the ART-134
+  floor-unit duplication class,
+  disclosed): master-a (2736×912)
+  dealt FIVE upper window rows over
+  the ground floor (six levels)
+  against the documented eight
+  storeys; measured floor units 2 and
+  3 (content y 142–234 and 235–326)
+  were duplicated in place; the lit
+  window's unit (327–418) was NOT
+  duplicated, and the dealt-amber
+  count is asserted identical before
+  and after (1,122 px). Corrected
+  master 2736×1097. Master-b NOT
+  CHOSEN (four upper rows of ribbon
+  strips; the lit window's glow spills
+  onto the brick above it). Master-c
+  NOT CHOSEN (six rows of
+  curtain-glass bays against the
+  photographed brick-dominant facade;
+  the lit element a half-window
+  sliver; ground-floor piers hanging
+  past the glazing line). Master-d NOT
+  CHOSEN (six rows; plum notches
+  through the ground floor at both
+  ends; bays dealt as a glass
+  curtain). FIVE dealt variations
+  disclosed on the receipt (the brick
+  dealt with a herringbone-woven
+  texture — the building's documented
+  basket weave is TONAL, barely
+  discernible brick-colour differences
+  bay by bay over running bond, the
+  portrait's weave is textural; the
+  parapet line undulates slightly bay
+  to bay where the photographed
+  parapet is flat; the window rows
+  dealt uniform where the photographs
+  show narrower punched windows on the
+  upper floors above the wide lower
+  rows; the stepped penthouse element
+  the project record adds on the
+  Cordova face not dealt; the
+  floor-unit duplication itself).
+  BUILD: asset
+  lore-krill-housing-co-operative.png
+  3128×3251, 2,009,224 bytes, sha256
+  447147f0…, installed via the
+  chunked-append writer with
+  readback-hash verify (MATCH),
+  deterministic across two runs;
+  content 2517×774; flattened 44,065
+  px to family plum; interior plum
+  pockets filled (92 pockets, 177 px —
+  the ART-120/121/146 interior-slot
+  correction class), facade leak ZERO;
+  growth x 1.243 / y 2.000; heightPx
+  42 by the family's ID-based FNV
+  formula over the way id; painted
+  46.5%, night mass 31.6%, brick
+  1,628,112 px, near-black glass
+  2,402,122 px, plum left 53.5%. LIT
+  invariant scoped to the DEALT-AMBER
+  band (the ART-150 shape): exactly
+  ONE lit element ships — one window
+  on the sixth dealt row; the master's
+  lit fill falls BELOW the family's
+  tight-amber line (its bright core
+  measures r≥180, not ≥225), so the
+  invariant is scoped to the
+  dealt-amber band that isolates it,
+  never recoloured to force the family
+  band: exactly 2,770 dealt-amber px,
+  ALL inside the lit window's field x
+  1144..1220, y 1867..1993 — speckle
+  outside ZERO, disclosed —
+  re-confirmed in this pass's suite
+  re-run output (2,770 dealt-amber px
+  total, 2,770 in-field). WO34
+  SIGNATURE LEG verified by this pass
+  FROM THE COMMIT ITSELF (pass 77's
+  method): the suite content extracted
+  from ed58495 hashes to 707300bf…
+  (byte-identical to the worktree
+  file) and verifies OK against the
+  .sig extracted from ed58495 (152
+  bytes); manifest entry for
+  707300bf…: exactly 1. The WO34 entry
+  ([1496426575, 'Lore Krill Housing
+  Co-operative'], confirmed at line
+  216 of the committed content) and
+  the registry-size assertion 148→149
+  (line 236, fossil label intact) were
+  added by the lane, which re-signed
+  WO34 at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossils disclosed on the receipt,
+  not cleaned: the '(The Packing
+  House)' null-check label in the
+  older suites now fronts way 297468428
+  (The FOMO); WO34's registry-size
+  check still carries its historical
+  label 'registry dresses exactly 100
+  footprints' (operative value now
+  149, at line 236 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art162_test.mjs 28/28
+  (re-run green by this pass; the
+  painted threshold is set at ≥40%
+  WITH THE REASON STATED — this way
+  wraps the whole two-slab complex, so
+  the south elevation's band fills the
+  middle of a near-square draw rect;
+  measured 46.5%); WO34 604/604
+  (re-run green by this pass); boot
+  test OK (re-run by this pass, 180
+  frames); full sweep ART-021..162
+  green per the lane (142 suites, 0
+  reds); supersede of suites 021–161
+  run ONCE by the lane behind the
+  two-phase count-guard (BEFORE
+  asserted 245 × 1496426575 / 142 ×
+  'dressedNamed.length === 145' / 142
+  × '145 named polygons dressed' / 0 ×
+  297468428; AFTER verified by this
+  pass across suites 021–161: 0 ×
+  1496426575 / 245 × 297468428 / 0 ×
+  'dressedNamed.length === 145' / 142
+  × 'dressedNamed.length === 146' / 0
+  × '145 named polygons dressed' / 142
+  × '146 named polygons dressed';
+  protected count-recording lines:
+  NONE — the guard's '\d+ x
+  1496426575' pattern matched zero
+  lines, measured by this pass at 0,
+  not assumed). Ledger entry
+  9e8d3a07a18e9d19, verified present
+  by grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22513,
+  exactly 1 hit). The lane's 151 paths
+  are status-clean after its
+  post-commit restore — re-verified by
+  this pass (none of the 151 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..162). Next in chain per
+  the receipt: The FOMO (way 297468428,
+  394.8 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 110): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's
+  mechanism finding).

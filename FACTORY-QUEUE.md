@@ -23175,3 +23175,149 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+
+- FACTORY-QUEUE CLOSURE PASS 85 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 84 — FRAME-HARDENING, landed in a
+  single commit ca8910a (5 paths),
+  closing the DEPLOY-V15 named
+  remainder. The entry below was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; the
+  committed test and receipt signature
+  legs were additionally verified from
+  the commit itself. ART-138 (Jade Water
+  Pavilion, way 1369715860) is IN FLIGHT
+  at the time of this pass and is NOT
+  booked. The gamedev-skills adoption is
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos) and is NOT
+  booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did
+  not.
+
+- FRAME-HARDENING — frame() SCHEDULES
+  FIRST + GUARDED BODY: A MID-PLAY THROW
+  CAN NO LONGER FREEZE THE LOOP
+  2026-11-25
+  (receipts/FRAME-HARDENING.md, commit
+  ca8910a): the DEPLOY-V15 named
+  remainder, now closed. BOOKING
+  VERIFIED on all four legs by this
+  pass: receipt on disk (5,657 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside ca8910a, and the
+  committed receipt blob sha256
+  2b3b02d2… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). THE DEFECT (reproduced
+  from the code): frame() in
+  client/js/main.js ran the day-cycle
+  update, every fixed-step update() and
+  draw() — and only then called
+  requestAnimationFrame(frame) (ex-line
+  2066); any mid-play throw skipped the
+  scheduling call and the loop froze
+  silently on a painted frame; the v15
+  boot watchdog keys on boot only and
+  cannot see it. THE FIX (one function,
+  smallest change): frame() now
+  schedules the next frame FIRST, then
+  runs its previous body byte-for-byte
+  (same order, same rAF timestamp) under
+  a catch that logs each distinct error
+  message exactly once (a Set of seen
+  messages) and lets the next scheduled
+  frame proceed; the happy path is
+  provably unchanged — a callback
+  registered inside a running rAF
+  callback fires on the next frame
+  either way, so cadence is identical;
+  boot()'s initial kick untouched.
+  PROOF: new gate
+  tools/frame_hardening_test.mjs, 14
+  checks, driving the real loop through
+  the boot_test harness with two
+  injected fault levers (Juice.timeScale
+  pre-update, and the canvas ctx inside
+  draw()): 30 clean frames → 5
+  pre-update faults → 3 in-draw faults →
+  30 recovery frames, plus a static
+  schedule-before-draw pin; post-fix
+  14/14 ALL PASS (loop survives both
+  fault classes, nothing escapes, each
+  message logged exactly once, exact
+  frame count 68); pre-fix (HEAD's
+  main.js swapped in from git, fix held
+  in scratch — no git stash) FAILS for
+  the right reasons: the loop dies on
+  the first faulted frame (31 frames
+  pumped, then the rAF queue runs dry),
+  errors escape, nothing logged; fix
+  restored and re-run green before the
+  receipt was written. Gate re-run green
+  by this pass (14/14 ALL PASS) and boot
+  test OK re-run by this pass (180
+  frames). GATES per the lane: boot_test
+  BOOT OK (180 frames); full sweep (all
+  265 tools/*_test.mjs, parallel ×3):
+  262 pass / 3 fail —
+  entities_update_test,
+  spawn_traffic_test, transit_live_test
+  — and all three PASS on solo re-run on
+  the fixed tree (12/12, 52/52, TRANSIT
+  LIVE OK): the first two are
+  parallel-load timing flake on the
+  1.5-CPU box, the third is the transit
+  lane's known live-feed variance (the
+  same fail-then-pass pattern the v15
+  gate recorded); no regression
+  attributed to this change. SIGNATURES
+  VERIFIED FOR REAL by the lane and
+  re-verified by this pass, including
+  from the commit itself:
+  client/js/main.js sha256 171060bf…,
+  tools/frame_hardening_test.mjs
+  a66e8259…, receipt 2b3b02d2… — each
+  op=verify OK, manifest entries exactly
+  1 each, every .sig 152 bytes; the
+  committed test and receipt blobs
+  verify OK against their committed
+  .sigs (extracted from ca8910a and
+  verified by this pass), and the
+  committed main.js blob == the signed
+  file. COMMIT HYGIENE per the lane:
+  temporary index built from HEAD read
+  immediately before committing, staged
+  set counted/inspected pre-write-tree
+  (exactly its 5 paths: main.js, the
+  test + .sig, the receipt + .sig), tree
+  ≠ parent asserted, git restore
+  --staged run on exactly those paths
+  afterward — all five status-clean,
+  sibling lanes' dirt untouched. FENCING
+  HELD: no building-art.js / wo34 /
+  FACTORY-QUEUE.md / dist / sw.js
+  touched. Ledger entry
+  30babf45e2451eb3, verified present by
+  grep in the ledger by this pass.
+  Boundary: TEST-VERIFIED. Not in the
+  live v15 bundle; rides the next
+  deploy.
+
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 85): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

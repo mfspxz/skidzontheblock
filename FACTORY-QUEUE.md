@@ -36705,3 +36705,355 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 126 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 125 — ART-178 (Dominion Hotel),
+  landed in a single commit 020c2e2 (167
+  paths) on parent 1258b42 (pass 125).
+  It was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; all five signature legs were
+  additionally verified from the commit
+  itself, per pass 77's method, and the
+  proof legs were re-run by this pass
+  (from the repo root — the pass-123 CWD
+  lesson). TWO scope items are carried
+  here, NOT booked: (1) ART-179 (Pender
+  Community Health Centre, way 299756768
+  — the chain's next, computed from the
+  shipped geometry by the ART-178 lane)
+  is IN FLIGHT at the time of this pass
+  and is NOT booked. (2) The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–125, and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-178 — DOMINION HOTEL
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-178.md, commit
+  020c2e2): the hundred-and-fifty-eighth
+  advance of the RFC-004 art slice,
+  dressed 162 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (13,247
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 020c2e2, and the
+  committed receipt blob sha256
+  508aa737… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from 020c2e2 is 152
+  bytes and verifies OK against the
+  extracted committed content, and
+  manifest entries are exactly 1 each —
+  receipt 508aa737…, asset
+  dominion-hotel.png b91b1585…,
+  building-art.js bb611bcf…, suite 178
+  417f7cd3…, WO34 0f30a0c4… (key
+  d452a6b7bdefd1ac). IDENTITY (proven
+  fresh by the lane): the way IS in the
+  353 named set — stored name 'Dominion
+  Hotel' read programmatically from the
+  shipped geometry, 5 distinct nodes of
+  6 raw points, bounds 998.68 × 1497.56
+  game px, anchor 420.4 m from Main ×
+  Hastings by the distinct-node-centroid
+  convention; the way was genuinely
+  undressed at lane start. OSM live (way
+  v7): 210 Abbott Street, SE corner of
+  Abbott × Water, Gastown; alt_name
+  'Sherdahl Block'; architect Emil
+  Guenther; building:levels 3;
+  start_date 1900; heritage=yes carried
+  as a mapper tag only. CRHP 2502 read
+  in full: a three-storey masonry
+  commercial building, construction
+  1900–1901; Heritage DESIGNATION under
+  Vancouver Charter s.593, formally
+  recognized 2003/01/14, listed on the
+  Canadian Register 2005/03/07 —
+  designation, not mere listing;
+  DhRs-89; Other Name(s) Sherdahl Block.
+  Architect Emil Guenther — named in the
+  register entry itself (register-named,
+  the strongest attribution class; the
+  OSM architect tag concurs). Builders:
+  the Statement of Significance names
+  Theodore 'Granite' Horrobin and J.P.
+  Halden; the register's own Builder
+  field reads 'Horrobin and Haldin' — a
+  register-internal spelling variant,
+  disclosed, not settled; carried as
+  builders, never promoted. The City
+  heritage-sites dataset was run LIVE
+  (the full 150-record live set within
+  300 m, both API pages fetched; the
+  estate's cached pull is proven
+  incomplete — 2,495 rows / 2,256 unique
+  ids — and cannot carry a negative):
+  exactly ONE record inside the way by
+  an explicit point-in-polygon test — id
+  3 (210 ABBOTT ST, eval B, municipal
+  designation Yes / provincial No / HRA
+  No / covenant No) — consistent with
+  the s.593 designation; no conflict.
+  Contrasts proven NOT inside by the
+  same test: Lipsett Building id 2429
+  (its point 22 m from the centroid but
+  outside the polygon), Hickey Block id
+  4, Kane Block id 2388, Rees & Higgins
+  Block id 11, Thompson Rooming House id
+  2393. The cached CRHP list (sha256
+  d9f06814…, verified as the real list
+  via the Lipsett entry idm 2525) holds
+  exactly ONE Dominion Hotel row, idm
+  2502. NAME-COLLISION fenced: the
+  Dominion Building (207 W Hastings, idm
+  8684) is a different building.
+  Wikidata Q117738676 VERIFIED against
+  the way (label 'Dominion Hotel', P477
+  = CRHP 2502, P3611 = DhRs-89,
+  coordinates matching; its P18 image is
+  the grounding photograph below). VHF
+  Site Finder HAS a page for the
+  building ('M: Municipal Protection');
+  the current VHR policy document
+  carries '210 ABBOTT ST — Dominion
+  Hotel — M, HA', concurring. The Union
+  Bank Building next door (ART-177's
+  subject, way 136258921) is kept fully
+  separate — a neighbouring way with a
+  separate fabric; nothing merged.
+  PHOTOGRAPHS (judged sequentially with
+  PIL crops only — parallel reads cross
+  images): all SHA-1 VERIFIED — P18
+  bfddd4df… (also the wikidata P18
+  image), main e44f97ff…, 04 56c0bc53…,
+  05 f2a23cec…, 06 75ccaa47…. The Abbott
+  elevation (the drawn elevation)
+  carries TEN round-headed windows per
+  upper floor — three bays of three
+  between parged pilasters plus one
+  corner window (the projection's 11th
+  peak a tree artifact, disproved
+  against the crops); red brick with
+  GREY parged pilasters, surrounds and
+  beltcourses — the current grey-parged
+  state governs (the CRHP page's own
+  216×176 photograph shows an earlier
+  cream-trim state, massing
+  corroboration only). The Water
+  elevation is tree-occluded in the
+  inspectable frames — its window count
+  is NOT established and is carried as
+  unknown, not dealt from inference.
+  Satellite: ONE whole building, one
+  flat grey roof (roof:colour #b3b2b0
+  consistent). SIGNS: the lobby-entry
+  panel '210 / ABBOTT / DOMINION HOTEL'
+  — raised letters on the building's own
+  permanent entrance panel — was
+  glyph-verified letter-by-letter from
+  the verified 05 close-up and IS
+  portrayed (the ART-171 class). The
+  register-documented 'Sherdahl Block'
+  parapet name plaque (raised letters,
+  register-listed character-defining
+  fabric) is NOT glyph-legible in any
+  inspectable photograph — the parapet
+  panels are dealt plain and the plaque
+  is recorded, not transcribed. The
+  Lamplighter blade signs, the 'EST.
+  1925' storefront lettering and the pub
+  fascias are tenant dressing, recorded
+  only; door-glass text is not
+  transcribed (the ART-083 rule). BUILD:
+  five masters generated; masters
+  a/c/d/e rejected (a: seven windows per
+  floor and three upper floors; c: four
+  upper floors, plate captions dealt
+  into the plum field, oculus windows,
+  four lit windows; d: eight windows per
+  floor, three lit windows under an
+  amber wash; e: irregular 9/9/7 window
+  counts, oculus window tops). Master-b
+  CHOSEN with TWO disclosed corrections
+  (the family's floor-unit-deletion and
+  column-plan classes; every assertion
+  held): (1) floor-unit deletion of the
+  dealt third upper floor (rows
+  [1233,1594); the deleted rows held NO
+  amber component ≥200 px — 1,154 px of
+  sub-200 brick-texture speckle only);
+  (2) column-scoped pilaster insertion —
+  the existing full-height pilaster
+  divider strip (columns [467,512),
+  itself ZERO dealt-amber) copied and
+  inserted at x=227, converting the
+  dealt 4-3-3 window rhythm to the
+  photographed 1-3-3-3. Dealt-amber
+  5,370→4,216 across the corrections =
+  exactly the deleted rows' speckle; the
+  lit window's pixels are identical
+  before and after, at the shifted
+  position (+45 px in x). Four dealt
+  variations disclosed on the receipt
+  (pane divisions against the
+  photographs' plain 1-over-1 sash; the
+  entry panel dealt as an arched-top
+  tablet; the chamfered corner dealt
+  flattened into the drawn plane; the
+  storefront rhythm dealt generically).
+  Asset dominion-hotel.png 1997×3047
+  (heightPx 26 by the ID formula),
+  2,674,155 bytes, sha256 b91b1585…,
+  content 1022×1529, growth (1.954,
+  1.993) per source line, deterministic
+  across two runs, installed by the
+  chunked-append writer with readback
+  hash MATCH, visually audited;
+  background flattened 66,677 px from
+  the master's own plum onto family plum
+  (89,25,91); interior pockets 1,639
+  components / 3,317 px ring-median
+  restored, post-place ZERO; saved-file
+  enclosed-plum leak ZERO unscoped (no
+  see-through fabric dealt); border plum
+  exactly family plum. Census on the
+  shipped asset: painted 96.0%; red
+  brick 1,023,903 px; dark glass
+  3,421,890 px; grey parging 684,630 px;
+  night mass 71.6%. Lit,
+  component-scoped and stated in full
+  (the master's red-brick texture
+  speckles into the dealt-amber band —
+  disclosed, never recoloured): exactly
+  ONE amber component group ≥200 px —
+  the lit window, 11,306 px, ALL inside
+  the lit field (x 1424–1554, y
+  1433–1796); dealt-amber in-field
+  11,412 px; tight-amber 894 px in-field
+  / 0 out; dealt speckle outside the
+  field 5,224 px, all in sub-200
+  components; NO amber component ≥200 px
+  exists outside the field. GATES at the
+  lane: suite 178 24/24 · WO34 668/668 ·
+  full ART sweep 158 OK / 0 FAIL · boot
+  OK — all re-verified from the commit
+  itself by the lane. SUPERSEDE: run
+  ONCE behind the two-phase count-guard
+  — dressed 161→162, registry 164→165,
+  null example Dominion Hotel → Pender
+  Community Health Centre (way
+  299756768): 136258922 ×170→1 (the
+  single remainder is suite 177's
+  protected header prose), 299756768
+  ×0→169 (145 '{ id: … }' + 12
+  'byId.get(…)' + 11 check names + 1
+  bespoke), 'Dominion Hotel' ×15→3
+  (prose only). All protected counts
+  unchanged ('Union Bank Building' 12,
+  '136258921' 9, 'London Hotel' 13,
+  '136962412' 8, 'Dougall House' 15,
+  '299755495' 8, '295876023' 12, 'The
+  Taylor' 7, '153486642' 8, '149 of 353
+  named' 1); suite 152's SUPERSEDE NOTE
+  hash-asserted byte-untouched. WO34
+  signature leg for ART-178 — verified
+  by this pass from the commit itself
+  (pass 77's method): the committed WO34
+  content hashes to 0f30a0c4…
+  (byte-identical to the worktree file)
+  and verifies OK against the .sig
+  extracted from 020c2e2 (152 bytes);
+  manifest entry exactly 1. The lane
+  added its entry ([136258922, 'Dominion
+  Hotel'] — confirmed verbatim at line
+  232 of the committed content) and the
+  registry-size assertion
+  BUILDING_ART.size === 165 (line 252,
+  fossil label 'registry dresses exactly
+  100 footprints' intact), and re-signed
+  at final content per the standing
+  entry rule — the ART-129 failure mode
+  did not recur. PROOF RE-RUN GREEN BY
+  THIS PASS (all from the repo root):
+  suite 178 24/24 (ending 'ART-178 OK';
+  amber components ≥200 px outside the
+  lit field ZERO, tight-amber 894
+  in-field / 0 out, enclosed-plum leak
+  ZERO unscoped — re-confirmed in the
+  re-run output), WO34 668/668, boot
+  BOOT OK (180 frames), full ART sweep
+  158/158 suites by exit code (021–178,
+  zero failures). Supersede AFTER state
+  verified by independent grep over
+  suites 021–177 (NOT re-run): 156 ×
+  'dressedNamed.length === 162' / 0 ×
+  '=== 161' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… identical
+  across 1258b42, 020c2e2 and the
+  worktree — byte-untouched) / 144 ×
+  'exactly 162 named polygons dressed' /
+  1 × 'audit: 162 named polygons
+  dressed' + 1 × 'dressed === 162'
+  (suite 165's variants, its size check
+  carried as 'registry holds 165
+  entries') / 12 × '162 of 353 named
+  polygons dressed' variants / 14 ×
+  'BUILDING_ART.size === 165' (suites +
+  WO34) / 0 × 'BUILDING_ART.size ===
+  164' / 136258922 ×1 in suites 021–177
+  (the single occurrence, inside suite
+  177's protected header prose) /
+  299756768 ×169 in suites 021–177 /
+  'Dominion Hotel' ×3 in suites 021–177
+  (prose only) / 'Pender Community
+  Health Centre' ×12 in suites 021–177 —
+  matching the lane's guarded record.
+  Ledger entry d27629952916276c,
+  verified present by grep in the ledger
+  by this pass (ledger-0001.jsonl seq
+  22590, exactly 1 hit, actor
+  art178-lane). The lane's 167 paths are
+  status-clean after its post-commit
+  restore — re-verified by this pass (0
+  of the 167 paths appears in git
+  status; the pre-existing tools/rust
+  dirt and operator-kit/__pycache__ are
+  foreign and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..178). NEXT computed from
+  the shipped geometry by the lane:
+  Pender Community Health Centre (way
+  299756768, 427.1 m) — ART-179, in
+  flight at the time of this pass; then
+  Grand Union Hotel (390908516, 427.6 m)
+  → Leeson, Dickie, Gross & Co.
+  Warehouse (136258919, 432.5 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 126): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

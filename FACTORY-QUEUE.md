@@ -27405,3 +27405,239 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 101 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 100 — ART-153 (Simon K.Y. Lee
+  Seniors Care Home), landed in a
+  single commit 5ab009f (142 paths) on
+  parent eac8ce5 (pass 100, which
+  landed mid-lane and was built on,
+  not disturbed). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-154
+  (Kane Block, way 136571590) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–100, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-153 — SIMON K.Y. LEE
+  SENIORS CARE HOME BESPOKE ART
+  2026-11-26
+  (receipts/RFC004-ART-153.md, commit
+  5ab009f): the hundred-and-thirty-third
+  advance of the RFC-004 art slice,
+  dressed 137 of 353 named polygons.
+  BOOKING: verified on all four legs
+  by this pass — receipt on disk
+  (16,649 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  5ab009f, and the committed receipt
+  blob sha256 53b5ace3… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables:
+  each committed blob hashes to its
+  signed hash, each .sig extracted from
+  5ab009f is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt 53b5ace3…,
+  asset simon-ky-lee-seniors-care-home.png
+  d107ef1e…, building-art.js
+  89473094…, suite
+  tools/rfc004_art153_test.mjs
+  ffeb65e1…, WO34 f26b1abe…. (The lane
+  had signed and re-verified all five
+  at final content before committing
+  and again from the commit itself;
+  this pass verified independently
+  anyway, per pass 91's lesson.)
+  IDENTITY: way 153486312, 555 Carrall
+  St — ONE whole building, the whole
+  Carrall block face Pender→Keefer
+  (~43.0 × 84.1 m). The geometry's
+  name IS the building's own
+  commemorative name (the operator
+  S.U.C.C.E.S.S.'s own words: "named
+  in honour of its key supporter, Mr.
+  Simon K.Y. Lee"). The way's
+  operator:wikidata Q10871751 points
+  at the ORGANIZATION, not the
+  building (the ART-128/132
+  operator-tag pattern); the way's
+  operator:zh names are the OPERATOR's
+  Chinese name, not the building's.
+  NEIGHBOUR TRAP FENCED: way 147226230
+  (509 Carrall, CRHP 7899, start_date
+  1901) is a DIFFERENT building — its
+  heritage tag was NOT inherited.
+  FINDINGS: opened 24 September 2001;
+  THREE STOREYS agreed three ways
+  (VCH "a three storey building" /
+  CD-1 (378) max height 3 storeys +
+  14 m / OSM levels=3) — agreement
+  stated, not manufactured into a
+  conflict. ARCHITECT FOUND: Davidson
+  Yuen Simpson Architects — verified
+  from the CD-1 (378) consolidated
+  by-law document itself (June 18,
+  1997 hearing: their application,
+  form of development "generally as
+  prepared by Davidson Yuen Simpson
+  Architects", stamped received Sept
+  16, 1996; DE402704 followed) — the
+  by-law-record attribution class;
+  ART-151's fencing of the 599 Carrall
+  Phase 2 work noted as cross-reference
+  only. COUNTS disclosed, never
+  converted: 109 rooms (VCH: 104
+  single + 5 double = OSM flats 109)
+  vs 103 beds (Simon K.Y. Lee
+  Foundation) vs the 1997 hearing's
+  100-bed PROPOSAL figure. HERITAGE at
+  its TRUE level — NEITHER a clean
+  negative nor a listing: CRHP has NO
+  entry at 555 Carrall (0 "Simon"
+  hits), BUT the City dataset carries
+  record id 232 AT the address (name
+  N/A, eval N/A, municipal designation
+  Yes, HRA No), and the 2003 Heritage
+  Register Update Appendix E (read in
+  full) revised this register address
+  from 535–573 Carrall → 555 Carrall
+  under the footnote "Provincially
+  designated but without a formal 'A',
+  'B' or 'C' evaluation" (1971
+  provincial Chinatown designation).
+  ADDRESS VARIANTS disclosed, never
+  settled: 555 / 599 (former, Phase
+  2a) / 535–573 Carrall. PHOTOGRAPHS:
+  hunt exhausted — exactly ONE
+  grounding photograph (Commons
+  "2010-08 SUCCESS Seniors Home.jpg",
+  SHA-1 9066d6554…): brick end
+  pavilions with stacked sage-green
+  projecting bays, white band course,
+  recessed grey centre with ribbon
+  band + glazed ground floor +
+  entrance canopy, raised parapet
+  block with louvre; three Garden
+  frames fenced as neighbours. SIGNS:
+  NO name sign on the facade — none
+  portrayed, none invented; the
+  operator's Chinese name is the
+  OPERATOR's, not the building's —
+  recorded as such, never dealt as
+  the building's sign. PORTRAIT/BUILD:
+  master-a accepted with NO correction;
+  b rejected (invented pavilion doors,
+  two centre ribbon bands, flush
+  bays); c rejected (two centre ribbon
+  bands); d rejected (three lit areas,
+  two ribbon bands, overhanging bays).
+  Dealt variations disclosed on the
+  receipt + registry: one oriel per
+  pavilion, partial centre mid-bands,
+  plain-brick pavilion ground floors.
+  Interior-slot correction 2,010 px /
+  271 pockets, facade leak ZERO;
+  asset 2750×5448 (exactly 2× the draw
+  rect), sha256 d107ef1e…,
+  deterministic across two runs,
+  chunked-append installed with
+  readback-hash match. LIT invariant
+  FLAT: exactly 3,854 tight-amber px,
+  ALL inside the lit window's field
+  x 487..568, y 2477..2608, strays
+  ZERO (one paired window, west
+  pavilion) — re-confirmed in this
+  pass's suite re-run output. WO34
+  SIGNATURE LEG verified by this pass
+  FROM THE COMMIT ITSELF (pass 77's
+  method): the suite content extracted
+  from 5ab009f hashes to f26b1abe…
+  (byte-identical to the worktree
+  file) and verifies OK against the
+  .sig extracted from 5ab009f (152
+  bytes); manifest entry for
+  f26b1abe…: exactly 1. The WO34 entry
+  ([153486312, 'Simon K.Y. Lee Seniors
+  Care Home'], confirmed at line 207
+  of the committed content) and the
+  registry-size assertion 139→140
+  (line 227, fossil label intact) were
+  added by the lane, which re-signed
+  WO34 at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossils disclosed on the receipt,
+  not cleaned: the '(The Packing
+  House)' null-check label in the
+  older suites now fronts way
+  136571590 (Kane Block); WO34's
+  registry-size check still carries
+  its historical label 'registry
+  dresses exactly 100 footprints'
+  (operative value now 140, at line
+  227 of the committed content);
+  History blocks in suites 021–030 end
+  at ART-091. PROOF: suite
+  tools/rfc004_art153_test.mjs 30/30
+  (re-run green by this pass); WO34
+  568/568 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep
+  ART-021..153 = 133 suites green per
+  the lane; supersede of suites
+  021..152 run ONCE by the lane behind
+  the two-phase count-guard (the guard
+  caught the lane's own wrong
+  expectation pre-write — 132 vs
+  measured 133 assertion occurrences —
+  NOTHING written on the failed pass;
+  post-write: exactly 1 remaining
+  153486312 (ART-152's historical
+  supersede-note line, byte-untouched),
+  200 × 136571590). Ledger entry
+  f72e246919cd9365, verified present
+  by grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22481). The
+  lane's 142 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (none of
+  the 142 paths appears in git status;
+  the pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..153). Next in chain
+  per the receipt: Kane Block (way
+  136571590, 379.2 m); Sakura So (way
+  297829610) follows at 379.3 m; 312
+  Main excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 101): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

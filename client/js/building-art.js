@@ -5801,6 +5801,90 @@ export const BUILDING_ART = new Map([
   // 349.5 m from the anchor.
   // Receipt: receipts/RFC004-ART-142.md.
   [297829598, 'the-cordova'],
+  // ART-143 — Hall of One Hundred Rivers & Courtyard (way
+  // 298855114): a whole building=yes polygon, ~10.9 x 12.3 m,
+  // the 2004-wing banquet and exhibition hall of the Dr. Sun
+  // Yat-Sen Classical Chinese Garden (578 Carrall Street),
+  // standing south of the Garden Gift Shop (ART-129) across
+  // the entrance court. The way carries roof:colour #9b9798
+  // and NO building:levels, NO street address of its own and
+  // NO wikidata — nothing to distrust and nothing to lean on.
+  // CRHP 20664 covers the garden as ONE place: its
+  // character-defining built elements name China Maple Hall,
+  // the double corridor, the Jade Water Pavilion, the
+  // Scholar's Study and the Ting — the Hall of One Hundred
+  // Rivers appears NOWHERE in the entry (the ART-119/129
+  // pattern: covered by the place listing, not individually
+  // named). ARCHITECT FOUND with a DATE CONFLICT disclosed,
+  // never settled silently: the Garden's own history (quoted
+  // verbatim by two independent blogs) says 'In June 2004,
+  // the $1.9 million new wing, designed by Joe Wai Architects
+  // and featuring the Hall of One Hundred Rivers, was
+  // opened', and the register says the garden was 'expanded
+  // in 2004' — while the Garden's CURRENT rentals page says
+  // the hall was 'built as an extension to the original
+  // Garden development in 2010'. The hall is the Garden's
+  // preeminent banquet and event space (1,300 sq ft, 160
+  // seats / 200 standing, Tagvenue), home to its rotating
+  // art exhibition, with a private courtyard and a
+  // wheelchair-accessible entrance from Carrall Street as
+  // well as from the Garden interior. Chinese name: Bai
+  // Chuan Tang, documented in ROMANIZATION ONLY by two
+  // secondary sources (Waymarking's garden description and
+  // Atlas Obscura) — RECORDED, NOT TRANSCRIBED; no character
+  // is portrayed. NO source states a storey count — the
+  // portrait follows the photographs (one tall volume; the
+  // ART-133 rule). PHOTOGRAPH HUNT, disclosed: the full
+  // Commons garden category was judged file by file (the
+  // numbered series 01-19, both Courtyard DSC files, the
+  // Entrance file, the Park file, Through the gate, the (js)
+  // pair and more — every frame a fenced neighbour, an
+  // interior or pond scenery); the Garden's own site blocks
+  // image downloads (HTTP 403), so its page images ground
+  // NOTHING (the ART-109 rule). NO face-on exterior
+  // photograph of this hall is inspectable. The portrait
+  // grounds in the ONE photograph taken from the hall's own
+  // front: Commons Garden 14 (s14, sha-verified in ART-129's
+  // scratch and re-verified this lane), shot from UNDER the
+  // hall's north colonnade across the entrance court — it
+  // proves the courtyard front's fabric: red-brown round
+  // pillars on grey stone drum bases, a dark slatted soffit
+  // with a meander fretwork beam, a rectangular hanging
+  // lantern, and a white end wall carrying one large
+  // coin-lattice leak window; the hall's interior (Commons
+  // Garden 13) matches the documented interior point for
+  // point (dark timber beams and rafters, carved lattice
+  // doors, stone-tile floors, lit rectangular lanterns) and
+  // is RECORDED, not used. The portrait deals the COURTYARD
+  // (north) elevation: a broad grey tile roof (the OSM
+  // roof:colour; its profile above the colonnade is
+  // JUDGEMENT from the garden's documented fabric, labelled
+  // as such), the colonnade across the front with its
+  // pillars, drum bases and fretwork beam, the shadowed
+  // lattice doors and windows behind them, white plaster
+  // end walls and the stone-tile terrace. SIGN AUDIT: no
+  // exterior lettering is photographed anywhere for this
+  // hall — NO sign is portrayed and none invented (the
+  // ART-136 rule). The one lit element is the veranda
+  // lantern (the family's device applied to the documented
+  // light source: the lantern type is photographed unlit in
+  // s14 and lit in the hall's interior). Master-a accepted;
+  // master-b rejected (its flanking white walls protrude
+  // past the roof silhouette with grey caps, reading as
+  // separate walls, and its end pillars are doubled). Build:
+  // content 1816x993 flattened to the family plum from the
+  // master's own plum (116,46,100) (348,744 px); interior
+  // plum 0 px — leak class ZERO. Placement: UNIFORM-STRIDE
+  // SHED on both axes (columns 1816 -> 760, rows 993 -> 877;
+  // every kept line used exactly once, no growth). The lit
+  // invariant is FLAT: asset tight-amber totals 596 px, ALL
+  // inside the lantern field (x 364..395, y 396..545 — the
+  // lantern's three panels plus its 6 px tassel), strays
+  // ZERO, so no field scoping is needed. Asset 760x877,
+  // sha256 f16129856c0e9472c13ed5a006604087352ae87392756e0acd2561497331e3b1.
+  // 350.0 m from the anchor.
+  // Receipt: receipts/RFC004-ART-143.md.
+  [298855114, 'hall-of-one-hundred-rivers'],
 ]);
 
 export function buildingArtKey(building) {

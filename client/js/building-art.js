@@ -5316,6 +5316,187 @@ export const BUILDING_ART = new Map([
   // anchor. Receipt:
   // receipts/RFC004-ART-136.md.
   [298855116, 'ting'],
+  // ART-137: Lim Sai Hor
+  // Association Building (way
+  // 147226228), 525 Carrall
+  // Street — ONE building
+  // spanning the full block
+  // depth from Carrall Street
+  // (east frontage, 9.19 m) to
+  // Shanghai Alley (west
+  // frontage, 8.45 m); live
+  // OSM building:levels=3.5,
+  // start_date=1903, heritage:
+  // website = CRHP id 2809,
+  // wikidata Q136377531
+  // VERIFIED as this building
+  // (label + address + its
+  // coordinates inside the
+  // way's bbox; the ART-113
+  // check ran). CRHP 2809
+  // (read in full): built
+  // 1903 for the Chinese
+  // Empire Reform Association;
+  // the Lim Sai Hor Kow Mock
+  // Benevolent Association
+  // moved into the upper
+  // floors in 1923; Architect/
+  // Designer W.H. Chow (the
+  // 1914 Carrall Street
+  // frontage alteration); the
+  // bay-window alterations of
+  // 1903-1914 'perhaps by
+  // Samuel Buttrey Birds' —
+  // tentative, disclosed; no
+  // architect is named for
+  // the 1903 original.
+  // STOREY COUNTS DISCLOSED,
+  // not settled: the register
+  // calls it four-storey
+  // (including the 'cheater'
+  // storey) and the original
+  // three-storey building;
+  // OSM says 3.5; the portrait
+  // follows the Carrall
+  // photographs (ground + two
+  // recessed-balcony floors).
+  // Portrait: the CARRALL
+  // STREET (east, address)
+  // elevation, grounded in
+  // two SHA-1-verified Commons
+  // photographs of the
+  // building itself (28 May +
+  // 15 Sep 2024, judged
+  // sequentially): pale grey
+  // stucco, dark green trim;
+  // the semicircular pediment
+  // with the raised date 1903
+  // and three stars (PORTRAYED
+  // — permanent lettering,
+  // glyph-verified on native
+  // crops of the photograph,
+  // the master and the asset);
+  // the white sign band with
+  // the five raised characters
+  // dealt in the photograph's
+  // installed arrangement
+  // (left-to-right as installed
+  // 堂總河西林, reading
+  // right-to-left 林西河總堂 —
+  // PORTRAYED, glyph-verified
+  // character by character;
+  // the small signature column
+  // at the band's left end is
+  // dealt as small dark marks:
+  // its top glyph 林 is
+  // legible in the photograph,
+  // the two below it are not
+  // glyph-legible — recorded,
+  // not transcribed); two
+  // plain gold discs flank the
+  // band (glyph-less devices,
+  // the ART-125 rule); the
+  // arched loggia floor and
+  // the tall-window balcony
+  // floor, both with white
+  // crisscross lattice
+  // railings (the register's
+  // recessed balconies); the
+  // dark green storefront.
+  // The window sign 'LIM SAI
+  // HOR KOW MOCK BENEVOLENT
+  // ASSOCIATION' and door
+  // texts are dressing,
+  // recorded not transcribed.
+  // The SHANGHAI ALLEY (west)
+  // elevation — original 1903
+  // storefront + cheater
+  // storey + three double-
+  // height bay windows + the
+  // iron fire-escape — is NOT
+  // drawn (one portrait per
+  // building); the register's
+  // own photographs show it in
+  // a since-repainted teal
+  // scheme, massing only.
+  // FENCED OFF: the Sam Kee
+  // Building (147226229,
+  // ART-122) north of the
+  // unnamed way 147226230, and
+  // that unnamed way itself.
+  // Build: master-c accepted
+  // (masters a/b rejected —
+  // both dealt the pediment's
+  // '1' as a diagonal slash,
+  // malformed beyond reading,
+  // the ART-122 rule; b also
+  // dealt the lit element as
+  // a radial ground-floor glow
+  // and an extra lunette arch
+  // line). ONE DISCLOSED
+  // TARGETED CORRECTION (the
+  // ART-125/127 class):
+  // master-c dealt the
+  // pediment's arch trim in
+  // the pilaster grey; the
+  // photographs show it in the
+  // cornice's dark green —
+  // 53,718 grey px inside the
+  // pediment region only were
+  // recoloured to the master's
+  // own sampled cornice green
+  // (0,114,44); the trim reads
+  // wider than the photograph's
+  // rim and small grey feet
+  // remain at its base, both
+  // disclosed on the receipt.
+  // Background flattening
+  // 383,249 px (threshold
+  // measured against the
+  // master's own plum
+  // (146,48,115)); interior
+  // plum pockets ZERO — leak
+  // class ZERO; uniform-stride
+  // shed on both axes (the
+  // ART-119/136 remedy; glyph
+  // and lit lines shed at the
+  // same rate as every other
+  // line) to 470x1176 pasted
+  // centred on the 2236x1208
+  // canvas (exactly 2x the
+  // draw rect); the built
+  // asset passed visual audit
+  // (band glyphs legible at
+  // asset scale). Dealt
+  // variations disclosed: the
+  // second balcony floor dealt
+  // as three tall arched
+  // windows (the photographs'
+  // window wall is more
+  // finely divided, partly
+  // tree-occluded). LIT
+  // INVARIANT, honestly
+  // scoped: exactly ONE lit
+  // window — the second
+  // balcony floor's centre
+  // window, its amber seen
+  // through the lattice
+  // railing; the tight amber
+  // box counts 7,832 px
+  // facade-wide, of which
+  // 7,827 px sit inside the
+  // lit field x 1080..1155,
+  // y 680..875 and exactly 5
+  // px stray (the gold
+  // flagpole's tip highlights
+  // and the band discs' edge
+  // pixels — the gold fabric
+  // shares the amber family,
+  // disclosed, the ART-122/
+  // 134 precedent). 341.1 m
+  // from the anchor. Receipt:
+  // receipts/RFC004-ART-137.md.
+  [147226228, 'lim-sai-hor-association-building'],
 ]);
 
 export function buildingArtKey(building) {

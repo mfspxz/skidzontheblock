@@ -367,6 +367,9 @@
 // ART-135 supersede: The Stanley Hotel (way 136251337) is now
 // dressed (119 of 353); the null example moves to the Ting
 // (way 298855116).
+// ART-137 supersede: The Lim Sai Hor Association Building (way 147226228) is now
+// dressed (121 of 353); the null example moves to the Jade Water
+// Pavilion (way 1369715860).
 // ART-136 supersede: The Ting (way 298855116) is now
 // dressed (120 of 353); the null example moves to the Lim Sai
 // Hor Association Building (way 147226228).
@@ -660,7 +663,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 120 named polygons dressed after ART-080', dressedNamed.length === 120,
+check('audit: exactly 121 named polygons dressed after ART-080', dressedNamed.length === 121,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Maple Hotel: registry, geometry, asset, placement ---
@@ -670,7 +673,7 @@ check('geometry carries way 299338913', Boolean(src));
 check('way 299338913 is Maple Hotel', src && src.name === 'Maple Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to maple-hotel', buildingArtKey({ id: ID }) === 'maple-hotel');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 147226228 }) === null);
+  buildingArtKey({ id: 1369715860 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'maple-hotel.png');
 check('asset maple-hotel.png exists', existsSync(file));

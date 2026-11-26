@@ -118,7 +118,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 120 named polygons dressed', dressedNamed.length === 120);
+check('exactly 121 named polygons dressed', dressedNamed.length === 121);
 
 // Ting identity
 const tg = DTES_BUILDINGS.find((b) => Number(b.id) === 298855116);
@@ -126,10 +126,10 @@ check('geometry carries way 298855116', !!tg);
 check('way 298855116 is named Ting', tg && tg.name === 'Ting');
 check('buildingArtKey resolves Ting to ting',
   buildingArtKey({ id: 298855116 }) === 'ting');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 147226228);
-check('geometry carries way 147226228 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 147226228'})`,
-  buildingArtKey({ id: 147226228 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 1369715860);
+check('geometry carries way 1369715860 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 1369715860'})`,
+  buildingArtKey({ id: 1369715860 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/ting.png';

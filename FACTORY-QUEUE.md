@@ -23513,3 +23513,215 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+
+- FACTORY-QUEUE CLOSURE PASS 87 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 86 — ART-139 (Keefer Rooms),
+  landed in a single commit 8da49e7
+  (128 paths). The entry below was
+  verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; the ART-139 WO34 signature leg
+  was additionally verified from the
+  commit itself, per pass 77's method.
+  ART-140 (Veterans Memorial Manor,
+  way 297830903) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  The gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85/86, and is NOT booked.
+  Boundaries stand as the receipt
+  states them: no entry below promotes
+  a boundary its receipt did not.
+
+- RFC004 ART-139 — KEEFER ROOMS
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-139.md, commit
+  8da49e7): the hundred-and-nineteenth
+  advance of the RFC-004 art slice,
+  dressed 123 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (13,514
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 8da49e7, and the
+  committed receipt blob sha256
+  8802315f… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY: live OSM way
+  297610727 v5 — a WHOLE BUILDING (not
+  a structure, not an amalgamation):
+  building=apartments, building:flats
+  =48, building:levels=4, start_date
+  =1912, addr 222 Keefer Street,
+  heritage:website = CRHP 2746,
+  verified as this building's own
+  entry; NO wikidata tag (nothing to
+  distrust, nothing to lean on). CRHP
+  2746 read in full: a tall narrow
+  four-storey SRO, rooms over
+  ground-floor retail; its
+  character-defining elements include
+  the cornice and the brick detailing
+  below it, the one-over-one sash bay
+  windows on the upper three floors,
+  and the side entrance and large sign
+  advertising 'Rooms'. CONFLICTS
+  disclosed, never settled: ADDRESS —
+  register 218 Keefer vs OSM 222 vs
+  the building's own entrance sign
+  "222 / KEEFER ST." (the portrait
+  follows OSM + the sign); ROOMS — 74
+  (until 1974) → 45 (1975) per the
+  register vs 48 flats (OSM). Storeys
+  agree everywhere (4). ARCHITECT: the
+  register's Architect/Designer field
+  is n/a, but its text attributes the
+  building to Rogers and McKay as
+  owners/designers/contractors
+  ("perhaps speculatively") — recorded
+  as a found attribution with the
+  hedge. FENCED neighbours: the lower
+  restaurant building to the west and
+  the wider white-panel-bay brick
+  building to the east (ART-114/125
+  had both fenced CRHP 2746 in their
+  own hunts; those mentions stand
+  byte-untouched). SIGN AUDIT: the
+  entrance sign IS portrayed,
+  glyph-verified letter-by-letter on a
+  native crop of the SHA-1-verified
+  2022 Commons photograph: white
+  panel, black KEEFER header, red
+  R-O-O-M-S stacked, black
+  222 / KEEFER ST. footer (the
+  ART-124 rule — register-listed +
+  glyph-legible). Recorded, not
+  transcribed: the large painted
+  east-wall sign (KEEFER / ROOMS /
+  奇化旅館, glyph-verified from the
+  2006 photograph — an undrawn
+  elevation, the ART-129/137 rule);
+  the faded west-wall painted sign
+  (documented, NOT glyph-legible —
+  the ART-134 SWIFT shape); the
+  restaurant's blade sign + awning
+  lettering (dressing); door-glass
+  characters (the ART-083 rule).
+  BUILD: master-b ACCEPTED; master-a
+  REJECTED (its sign header dealt
+  ROOMS for KEEFER and its footer 1912
+  for 222 — wrong texts, unrepairable
+  by permutation — plus invented
+  centre-pier windows against all
+  three photographs). ONE disclosed
+  targeted correction (letter-cell
+  deletion, the ART-117/123 class):
+  master-b dealt the stack R-E-O-O-M-S;
+  the spurious E cell + trailing gap
+  (46 rows) was deleted inside the
+  sign strip only, O,O,M,S shifted up,
+  vacated rows filled with the panel's
+  own white — no glyph redrawn; the
+  built sign re-verified glyph-by-glyph
+  on a native crop of the asset
+  (KEEFER / R O O M S / 222 exactly).
+  Background flattening 142,177 px.
+  Interior plum pockets 0 (leak class
+  ZERO). Uniform-stride shed to
+  574×2509 (exactly 2× the draw rect);
+  deterministic (two runs
+  byte-identical); visual audit
+  passed. Asset keefer-rooms.png
+  sha256 7f0151c6…, installed via the
+  chunked-append writer with readback
+  verify; the committed asset blob
+  re-verified from 8da49e7 at
+  7f0151c6… by this pass, matching the
+  signed asset. LIT, honestly scoped:
+  exactly ONE lit window (left bay,
+  middle floor); master tight-amber
+  22,991 = window cluster 22,989
+  (x 286..484, y 923..1142) + 2 single
+  anti-alias pixels inside the sign's
+  R glyph, disclosed and shed; on the
+  asset exactly 10,854 tight-amber px,
+  ALL inside the lit window field
+  x 98..234 / y 1121..1271, 0 strays
+  (16 components, split only by the
+  window's own sash bars). SIGNATURES
+  VERIFIED FOR REAL by the lane and
+  re-verified by this pass: op=verify
+  OK on all five deliverables (receipt,
+  asset, suite
+  tools/rfc004_art139_test.mjs, registry
+  client/js/building-art.js, WO34),
+  manifest entries exactly 1 each at
+  current hash, every .sig 152 bytes,
+  all committed inside 8da49e7 (128
+  paths, status-clean after the lane's
+  post-commit restore — verified by
+  this pass: none of the 128 paths
+  appears in git status). WO34
+  SIGNATURE LEG verified by this pass
+  FROM THE COMMIT ITSELF (pass 77's
+  method): the suite content extracted
+  from 8da49e7 hashes to 3a4bc80a… and
+  verifies OK against the .sig
+  extracted from 8da49e7 (152 bytes,
+  byte-identical to the disk .sig);
+  manifest entry for 3a4bc80a…:
+  exactly 1. The lane added its entry
+  ([297610727, 'Keefer Rooms'] in
+  EXPECTED_NAMES — confirmed verbatim
+  in the committed content) and the
+  registry-size assertion 125→126, and
+  re-signed at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossil disclosed on the receipt, not
+  cleaned: WO34's registry-size check
+  still carries its historical label
+  'registry dresses exactly 100
+  footprints' (operative value now
+  126) — the ART-137/138 fossil class.
+  PROOF: suite
+  tools/rfc004_art139_test.mjs 28/28
+  (re-run green by this pass);
+  supersede run ONCE behind the
+  two-phase count-guard (390
+  substitutions; grep-verified —
+  operative '=== 122' zero remaining;
+  the way id survives only in History
+  blocks, ART-086's fencing prose,
+  ART-138's own header, and WO34's new
+  entry); full sweep ART-021..139 =
+  119/119 suites green per the lane,
+  WO34 512/512 (re-run green by this
+  pass) and boot test OK (re-run by
+  this pass, 180 frames). Ledger entry
+  a880dae8ba1d5a25, verified present by
+  grep in the ledger by this pass.
+  Boundary: TEST-VERIFIED. Not in the
+  live v15 bundle; rides the next
+  deploy (v16, with ART-073..139).
+  Next in chain per the receipt:
+  Veterans Memorial Manor (way
+  297830903, 346.2 m); 312 Main
+  excluded (WO-9).
+
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 87): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

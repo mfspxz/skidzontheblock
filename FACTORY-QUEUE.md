@@ -31864,3 +31864,461 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 115 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 114 — ART-167
+  (Somerville Place), landed in a
+  single commit d04052b (156 paths) on
+  parent 3455ec8 (pass 114). It was
+  verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; all five signature legs were
+  additionally verified from the
+  commit itself, per pass 77's method,
+  and the proof legs were re-run by
+  this pass. ART-168 (Atlantic
+  Furnished Rooms, way 136258923) is
+  IN FLIGHT at the time of this pass
+  and is NOT booked. The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–114, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-167 — SOMERVILLE PLACE
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-167.md, commit
+  d04052b): the
+  hundred-and-forty-seventh advance of
+  the RFC-004 art slice, dressed 151
+  of 353 named polygons. BOOKING:
+  verified on all four legs by this
+  pass — receipt on disk (12,234
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside d04052b, and the
+  committed receipt blob sha256
+  b32944b4… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from
+  d04052b is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt b32944b4…,
+  asset somerville-place.png
+  b8e51574…, building-art.js
+  ec665903…, suite 167 b955b078…, WO34
+  23ee73d2…. IDENTITY — the geometry's
+  name IS the building's own operating
+  name: Somerville Place, 377 Powell
+  Street, Vancouver BC V6A 1G5 — 31
+  studio apartments of affordable
+  housing operated by The Bloom Group
+  Community Services Society; way
+  297830109, 405.5 m from the Main ×
+  Hastings anchor by the node-centroid
+  convention. PROOF CHAIN: the way's
+  own tags (name, addr 377 Powell
+  Street, building=apartments,
+  building:flats 31, building:levels
+  4, description 'Housing for those at
+  risk of homelessness', operator 'The
+  Bloom Group', website = the
+  operator's affordable-housing page;
+  the way carries NO wikidata and NO
+  heritage:website tags — nothing to
+  distrust, nothing to lean on); the
+  operator's own page, read in full
+  ('Somerville Place provides
+  affordable housing for 31
+  individuals on fixed and/or low
+  incomes in studio apartments in the
+  Downtown Eastside', location 377
+  Powell St, V6A 1G5); the City
+  non-market-housing dataset IndexNum
+  344 (Somerville Place, 377 Powell
+  St, operator The Bloom Group,
+  project_status Completed,
+  occupancy_year 2002, design fields 2
+  accessible studios + 29 standard
+  studios = 31 studios), its point
+  (-123.09593061, 49.2833689) proven
+  INSIDE the way's bounds (the
+  point-in-bounds test, not
+  proximity); the Feb 2021 FOI
+  non-market-housing inventory row,
+  verbatim: 'Somerville Place | St.
+  James Community Service Society |
+  377 Powell St | 31 | 6080 | DEOD |
+  2002' (The Bloom Group is the
+  renamed St. James Community Service
+  Society — the FOI inventory's
+  operator name for this building);
+  Council minutes, July 27, 1999 (item
+  16, read in full): 'Amenity Bonusing
+  Proposal - 377 Powell Street'
+  (report dated July 9, 1999, File
+  2608 / RTS 882) — the 0.40 FSR
+  density bonus (2,428 sq ft) for the
+  project (DE404082, Zone DEOD,
+  approved by the Development Permit
+  Board June 28, 1999) approved, and
+  the lease to St. James Community
+  Services Society (already approved)
+  amended to restrict sub-leasing of
+  the bonused space so it continues as
+  a social service centre at nominal
+  rent to a non-profit social service
+  agency. DCL annual reports list 377
+  Powell under year 2000, 31 units,
+  $38,075 exemption (single-source
+  class: the City's DCL report
+  series). A BC Gazette estate notice
+  (Sept 20, 2012) gives a resident
+  'formerly of 403 - 377 Powell
+  Street' — 400-series unit numbers
+  corroborate the documented four
+  storeys. DATES disclosed, never
+  settled: development permit approved
+  1999 / DCL accounting year 2000 /
+  occupancy 2002 (the NMH dataset and
+  the FOI inventory agree on 2002). NO
+  architect was found in any source
+  read — a stated negative (the RTS
+  882 report body itself was not
+  retrieved; only the minutes' summary
+  of it was read). COMPOSITION
+  (satellite overlay, Esri z20): ONE
+  building under the polygon — a main
+  grey flat roof over the
+  western/central mass and a lower
+  brown-surfaced roof strip along the
+  east side carrying two long
+  skylight/planter-like rectangles;
+  the polygon's NE-corner notch
+  matches a roof step; the big
+  skylight roof EAST of the polygon
+  (toward Dunlevy) is a NEIGHBOUR,
+  fenced; the building stands on the
+  NORTH side of Powell Street and
+  fronts Powell on its SOUTH edge (the
+  drawn elevation); game-px bounds
+  551.25 × 1177.68 px (17.2 m Powell
+  frontage × 36.8 m deep). Neighbours
+  fenced on the receipt: Santiago
+  Lodge (333 Powell, west), Cecilia
+  House (315 Powell), Sakura So (374
+  Powell, south side), New World
+  Hotel;Tamura House (396 Powell,
+  south side — ART-165), Roddan Lodge
+  (124 Dunlevy), The View (250
+  Powell), the unnamed building
+  immediately west. SITE HISTORY at
+  the address is PREDECESSOR use,
+  fenced from this building (the
+  current building is the DE404082
+  project): 1930 Wrigleys directory
+  lists Shibuya S & Company and Ebata
+  I Company at 377 Powell; the 1941 BC
+  Japanese Directory places Shibuya at
+  374–378 Powell; Ebisuzaki shōten
+  stood at 377 Powell until 1942
+  (Landscapes of Injustice); the
+  1942/1943 directories read 377
+  Powell 'Vacant'; 1949 lists Grognet
+  J, scale repair. The Bloom Group's
+  OFFICE address, 391 Powell St, is
+  the operator's office — fenced, not
+  this building; the 1995 Council
+  report's Victory House at 391 Powell
+  is a different address and is not
+  conflated with this one. HERITAGE
+  NEGATIVE — proven two ways: (1) the
+  City heritage-sites dataset, live
+  300 m query (31 records): NO record
+  inside the way's bounds, none at 377
+  Powell, none named Somerville
+  (nearest hits are neighbours: id
+  1356 New World Hotel, 390-396 Powell
+  — ART-165's building, outside the
+  bounds; id 1350 Imperial Hotel, 401
+  Powell); (2) the cached full CRHP
+  Vancouver list (sha256 d9f06814…,
+  verified as the real list because it
+  holds the Lipsett entry, idm 2525):
+  0 hits for 'Somerville', 0 hits for
+  '377 Powell'. Corroboration: a live
+  site:historicplaces.ca search for
+  'Somerville Vancouver' returned only
+  unrelated Ontario/New Brunswick
+  Somerville entries. DEOD is zoning
+  only, never heritage. CITATION
+  CAUTION disclosed on the receipt:
+  ART-165/166 receipts cite the cached
+  list as sha256 51e0b1e1…; that
+  hash's file was NOT located this
+  lane (the estate was searched) —
+  this receipt cites the d9f06814 file
+  actually read, with its own hash.
+  PHOTOGRAPHS — hunt EXHAUSTED, none
+  inspectable: Wikimedia Commons
+  geosearch (500 m) plus title
+  searches ('Powell Street Vancouver',
+  '377 Powell', 'Somerville
+  Vancouver') plus the Category:Powell
+  Street, Vancouver listing hold no
+  file depicting it. The three nearest
+  frames were downloaded,
+  SHA-1-verified against the Commons
+  API and judged SEQUENTIALLY, all
+  FENCED: (a) 342 Powell Street
+  (4928×3264, sha1 c54874e2…) — a FILM
+  SET for Rogue ep #101 per its own
+  Commons description: a rain-night
+  street with HOTEL/BAR neon and HOTEL
+  EUROPE signage — set dressing,
+  grounds nothing; (b) 346 Powell
+  Street (3264×4928, sha1 0c6a3bd2…) —
+  a FILM LOCATION for Fear the Walking
+  Dead ep #102: a modern glass tower
+  entrance with '346' numerals and
+  'CITY OF VANCOUVER POLICE
+  DEPARTMENT' door decals — depicts
+  neither 346 Powell nor this
+  building; (c) Powell Street,
+  Vancouver (1807×2000, sha1
+  7bb6d0a1…, UBC Library) — an
+  early-1900s Powell Street view —
+  predecessor streetscape, grounds
+  nothing for a 2002 building. Flickr
+  search returned HTTP 403
+  (access-gated; grounds nothing; not
+  retried). The operator's current
+  site serves a bot-check interstitial
+  to direct fetch (its text was read
+  via the browser); the 2014-09-29
+  Wayback snapshot carries the same
+  Somerville text but its only content
+  image 404'd in the archive and its
+  banner is the 250 Powell remand
+  graphic — no Somerville photograph
+  extractable. The City Archives
+  search page returned no extractable
+  content. Changing Vancouver has no
+  post on this building. Mapillary was
+  not attempted (JS/token-gated).
+  CONSEQUENCE (the ART-115/163
+  discipline): the portrait is dealt
+  from DOCUMENTED FACTS with every
+  dealt feature labelled JUDGEMENT.
+  Documented: four storeys; 31 studio
+  apartments; flat roof (satellite);
+  Powell (south) street frontage 17.2
+  m; deep narrow mass 36.8 m; the
+  ground floor includes the bonused
+  social service centre space (2,428
+  sq ft). JUDGEMENT (never stated as
+  fact): facade material (pale
+  stucco), facade colour, window
+  rhythm (four per upper floor),
+  entrance placement (central, within
+  the storefront band). SIGNS: NO sign
+  is documented in any source read —
+  none portrayed. No address numerals
+  are documented — none dealt.
+  Master-d's invented fascia name sign
+  was a rejection ground (below). The
+  accepted master's door carries one
+  small dark BLANK panel (no glyphs) —
+  dealt as a plain panel and recorded
+  on the receipt. MASTERS, judged
+  sequentially: a NOT CHOSEN (correct
+  massing — ground floor + three upper
+  rows — and one lit window, but it
+  dealt a plaque with pseudo-letter
+  marks beside the door — no sign is
+  documented — plus a round clock-like
+  device above the door); b REJECTED
+  (three storeys and a wide two-part
+  mass against the documented four
+  storeys and narrow frontage; poster
+  panels with pseudo-text in the
+  storefront); c ACCEPTED CLEAN — no
+  correction (four storeys, narrow
+  frontage, flat parapet roof, regular
+  window grid with sills, ground-floor
+  storefront band with a central door,
+  exactly ONE lit window; two PIL
+  crops of the ground floor — left
+  half and door half — verified there
+  is no plaque, no poster text and no
+  lettering anywhere in the master —
+  the features the thumbnail suggested
+  were glass reflection wedges and the
+  door's blank panel); d REJECTED
+  (dealt an invented fascia name sign
+  ('MAPLE HOUSE') across the ground
+  floor — no sign is documented for
+  this building). TWO dealt variations
+  disclosed on the receipt: (1) the
+  second floor's windows are dealt
+  taller than the first and third
+  floors'; (2) the storefront band is
+  dealt as five dark glass panels plus
+  the door, where the documented fact
+  is only that the service-centre
+  space exists at the ground floor.
+  BUILD: master-c 1120×2240; master
+  plum (58,25,61) measured from its
+  own corners; content 733×1852;
+  flattened 95,157 px to family plum
+  (89,25,91); interior pockets 824
+  components / 43,416 px — enclosed
+  plum-family accents inside glass and
+  frame areas — restored by ring
+  median (the ART-163 interior-slot
+  correction class); enclosed-plum
+  leak ZERO on the built asset.
+  IN-BUILD REPAIR, caught by the
+  visual audit and disclosed on the
+  receipt: the first build's
+  integer-stride shed, with nh (2423)
+  > content height (1852) and the
+  stride rounding to 1, repeated the
+  content's last row ~570 times and
+  shipped a streaked dark void below
+  the ground floor (asset sha256
+  4ceca64c…, discarded); the shed now
+  samples proportionally (nearest
+  native pixel, no interpolation — the
+  only resample remains the family's
+  LANCZOS place step) and the rebuilt
+  asset was visually audited clean.
+  Growth x 1.505 / y 1.308 (bound ≤2×
+  per axis); heightPx 34 by the
+  family's ID-based formula. Asset
+  somerville-place.png 1103×2423,
+  297,742 bytes, sha256 b8e51574…,
+  deterministic across two runs,
+  installed by chunked-append with
+  readback sha256 MATCH; painted
+  96.2%; pale stucco 805,224 px; dark
+  glass 883,165 px; night mass 41.1%
+  (low because the dealt facade is
+  pale stucco — the fabric, stated).
+  LIT: exactly ONE lit window; the
+  master's lit fill MEETS the family's
+  tight-amber line (r>=225, g
+  140..200, b<110, r-b>=140): exactly
+  13,709 tight-amber px in the asset,
+  ALL inside the lit window's field x
+  639..710, y 909..1156 — speckle
+  outside ZERO — re-confirmed in this
+  pass's suite re-run ('tight-amber
+  count is exactly 13,709 px (the one
+  lit window)'; 'ALL tight-amber px
+  inside the lit field x 639..710, y
+  909..1156'). WO34 SIGNATURE LEG
+  verified by this pass FROM THE
+  COMMIT ITSELF (pass 77's method):
+  the suite content extracted from
+  d04052b hashes to 23ee73d2…
+  (byte-identical to the worktree
+  file) and verifies OK against the
+  .sig extracted from d04052b (152
+  bytes); manifest entry for
+  23ee73d2…: exactly 1. The WO34 entry
+  ([297830109, 'Somerville Place'],
+  confirmed at line 221 of the
+  committed content) and the
+  registry-size assertion 153→154
+  (line 241, fossil label intact) were
+  added by the lane, which re-signed
+  WO34 at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossils disclosed on the receipt,
+  not cleaned: WO34's registry-size
+  check still carries its historical
+  label 'registry dresses exactly 100
+  footprints' (operative value now
+  154, at line 241 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art167_test.mjs 19/19
+  (re-run green by this pass; its
+  check set follows this building's
+  actual fabric); WO34 624/624 (re-run
+  green by this pass); boot test OK
+  (re-run by this pass, 180 frames);
+  full sweep ART-021..167 green per
+  the lane (147 suites); supersede of
+  suites 021–166 run ONCE by the lane
+  behind the two-phase count-guard
+  (protected count-recording lines
+  measured 0; BEFORE dressed 150 /
+  registry 153 / way 297830109 ×262;
+  AFTER verified by this pass across
+  suites 021–166: 0 ×
+  'dressedNamed.length === 150' / 146
+  × 'dressedNamed.length === 151' /
+  144 × 'exactly 151 named polygons
+  dressed' / 1 × 'audit: 151 named
+  polygons dressed' / 1 × '151 of 353
+  named polygons dressed' (suite 166's
+  variant) / 0 × 297830109 / 262 ×
+  136258923; suite 165's variant
+  operative phrasings ('audit: 150
+  named polygons dressed', 'dressed
+  === 150') and suite 166's 'exactly
+  150 of 353…' variant were superseded
+  by the same guarded pass — verified
+  by this pass at suite 165 line 152
+  ('registry holds 154 entries',
+  BUILDING_ART.size === 154) and suite
+  166 line 154 ('registry now holds
+  154 footprints'); older suites'
+  History blocks and historical
+  null-example records left
+  byte-untouched per convention; prose
+  lines that merely FRONT the way
+  (next-slice pointers in the newer
+  suites) were superseded with the id,
+  disclosed — the replaceable class).
+  Ledger entry 01121a3f124156a6,
+  verified present by grep in the
+  ledger by this pass
+  (ledger-0001.jsonl seq 22534,
+  exactly 1 hit). The lane's 156 paths
+  are status-clean after its
+  post-commit restore — re-verified by
+  this pass (none of the 156 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..167). Next in chain
+  per the receipt: Atlantic Furnished
+  Rooms (way 136258923, 409.7 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 115): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

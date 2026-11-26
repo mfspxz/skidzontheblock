@@ -120,7 +120,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 161 named polygons dressed', dressedNamed.length === 161);
+check('exactly 162 named polygons dressed', dressedNamed.length === 162);
 
 // The Stanley identity — the name is read from the geometry,
 // never retyped.
@@ -137,7 +137,7 @@ check('the Packing House fence (way 136251338) stays dressed as the-packing-hous
 const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136255880);
 check('geometry carries way 136255880 (the next unbuilt slice entry)', !!nx);
 check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136255880'})`,
-  buildingArtKey({ id: 136258922 }) === null);
+  buildingArtKey({ id: 299756768 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/stanley-hotel.png';

@@ -9424,6 +9424,7 @@ export const BUILDING_ART = new Map([
   [299755495, 'dougall-house'],
   [136962412, 'london-hotel'],
   [136258921, 'union-bank-building'],
+  [136258922, 'dominion-hotel'],
 ]);
 
 export function buildingArtKey(building) {

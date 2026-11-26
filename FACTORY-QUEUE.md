@@ -26987,3 +26987,193 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 99 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 98 — ART-151 (The Chinese
+  Benevolent Assocation Manor), landed
+  in a single commit 4d20464 (140
+  paths). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-152
+  (Phoenix Building, way 299753783) is
+  IN FLIGHT at the time of this pass and
+  is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in passes
+  85–98, and is NOT booked. Boundaries
+  stand as the receipts state them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC004 ART-151 — THE CHINESE
+  BENEVOLENT ASSOCATION MANOR BESPOKE
+  ART 2026-11-25
+  (receipts/RFC004-ART-151.md, commit
+  4d20464): the hundred-and-thirty-first
+  advance of the RFC-004 art slice,
+  dressed 135 of 353 named polygons.
+  BOOKING: verified on all four legs
+  by this pass — receipt on disk
+  (14,694 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  4d20464, and the committed receipt
+  blob sha256 264dfeeb… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables:
+  each committed blob hashes to its
+  signed hash, each .sig extracted from
+  4d20464 is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt 264dfeeb…,
+  asset
+  chinese-benevolent-assocation-manor.png
+  1834feae…, building-art.js
+  1331baa9…, suite
+  tools/rfc004_art151_test.mjs
+  5599c4cc…, WO34 7ff4f6b3…. (The lane
+  had signed and re-verified all five
+  at final content before committing
+  and again from the commit itself;
+  this pass verified independently
+  anyway, per pass 91's lesson.)
+  IDENTITY: way 153486640 is the CD-1
+  (348) Phase 1 complex on Block 17 —
+  TWO buildings under ONE polygon: the
+  7-storey CBA Manor + the 4-storey
+  S.U.C.C.E.S.S. Social Service Centre
+  (By-law 7556; DE400437, Joe Wai
+  Architects Inc. architect of record;
+  Davidson Yuen Simpson + Joe Wai on
+  the rezoning form). Shoelace
+  ≈1,924 m² vs the by-law's 1,909.5 m²
+  site (0.7% agreement) — the
+  two-buildings-one-polygon case.
+  DISCLOSED, NEVER SETTLED: the
+  stored-name misspelling "Assocation"
+  is carried verbatim in the registry
+  and WO34; units ~39 (1995 hearing)
+  vs 44 (City dataset); addresses
+  32/34/50 W Pender; operator name
+  variant; HERITAGE NEGATIVE proven
+  two ways (HA-1 + Chinatown NHS
+  district coverage only, stated at
+  that level); the 104–108 E Pender
+  CBA Building (CRHP 7800) fenced as a
+  different building; 安居樓 recorded,
+  not portrayed; the S.U.C.C.E.S.S.
+  sign recorded, its entrance panel
+  dealt PLAIN; live-OSM fetch failure
+  disclosed (identity rests on shipped
+  geometry + City dataset + permit
+  record). PORTRAIT/BUILD: the Pender
+  elevation in the one photographed
+  treatment (glass bays, sage-green
+  spandrels, dark red-brown piers, tan
+  pier, canopy ground floor) at the
+  documented 7 levels; the 4-storey
+  mass's E-W placement labelled
+  JUDGEMENT (no invented step).
+  Master-a accepted with ONE disclosed
+  window-row deletion (221 rows; the
+  master dealt 8 levels; lit asserted
+  untouched); masters b/c/d rejected
+  with reasons on the receipt.
+  Interior-slot correction 1,223
+  px/762 pockets, leak ZERO; uniform
+  placement at exactly 2.000× growth,
+  centred (plum side margins
+  disclosed); asset 3179×3933, sha256
+  1834feae…, deterministic across two
+  runs, visually audited. LIT
+  invariant FLAT: exactly 32,084
+  tight-amber px, ALL inside the lit
+  window's field x 1843..2030,
+  y 1715..1974, strays ZERO (the tan
+  pier measures below the band — no
+  field scoping needed) — re-confirmed
+  in this pass's suite re-run output.
+  WO34 SIGNATURE LEG verified by this
+  pass FROM THE COMMIT ITSELF (pass
+  77's method): the suite content
+  extracted from 4d20464 hashes to
+  7ff4f6b3… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  4d20464 (152 bytes); manifest entry
+  for 7ff4f6b3…: exactly 1. The WO34
+  entry ([153486640, 'The Chinese
+  Benevolent Assocation Manor'] — the
+  stored string verbatim, confirmed at
+  line 205 of the committed content)
+  and the registry-size assertion
+  137→138 (line 225, fossil label
+  intact) were added by the lane,
+  which re-signed WO34 at final content
+  per the standing entry rule — the
+  ART-129 failure mode did not recur.
+  Known fossils disclosed on the
+  receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  the older suites now fronts way
+  299753783 (Phoenix Building); WO34's
+  registry-size check still carries
+  its historical label 'registry
+  dresses exactly 100 footprints'
+  (operative value now 138, at line
+  225 of the committed content);
+  History blocks in suites 021–030 end
+  at ART-091. PROOF: suite
+  tools/rfc004_art151_test.mjs 30/30
+  (re-run green by this pass); WO34
+  560/560 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep
+  ART-021..151 = 131 suites green per
+  the lane; supersede of suites
+  021..150 run ONCE by the lane behind
+  the two-phase count-guard (guard
+  asserted pre-write: 190 id
+  occurrences / 130 assertions / 5
+  audit comments / 1 prose line left
+  untouched; verified post-write).
+  Ledger entry 6d6079cf19a22c88,
+  verified present by grep in the
+  ledger by this pass (ledger-0001.jsonl
+  seq 22476). The lane's 140 paths are
+  status-clean after its post-commit
+  restore — re-verified by this pass
+  (none of the 140 paths appears in
+  git status; the pre-existing
+  tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..151). Next in chain
+  per the receipt: Phoenix Building
+  (way 299753783, 373.1 m); following
+  candidate Simon K.Y. Lee Seniors
+  Care Home (way 153486312, 376.4 m);
+  312 Main excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 99): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

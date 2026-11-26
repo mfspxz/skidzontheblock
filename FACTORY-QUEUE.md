@@ -40545,3 +40545,424 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 137 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 136 — ART-189 (Arno Hotel),
+  landed in a single commit b3991f5
+  (178 paths) on parent 05d9b06 (pass
+  136). It was verified the established
+  way: receipt on disk, wsign verify,
+  the receipt's presence inside its
+  named commit, and the committed
+  receipt blob's sha256 matching the
+  signed file; all five signature legs
+  were additionally verified from the
+  commit itself, per pass 77's method,
+  and the proof legs were re-run by
+  this pass (from the repo root — the
+  pass-123 CWD lesson). TWO scope items
+  are carried here, NOT booked: (1)
+  ART-190 (Phnom Penh Restaurant, way
+  147224794 — the chain's next,
+  computed from the shipped geometry by
+  the ART-189 lane) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–136, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-189 — ARNO HOTEL
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-189.md, commit
+  b3991f5): the hundred-and-sixty-
+  ninth advance of the RFC-004 art
+  slice, dressed 173 of 353 named
+  polygons. BOOKING: verified on all
+  four legs by this pass — receipt on
+  disk (11,935 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  b3991f5, and the committed receipt
+  blob sha256 33fdfcef… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE
+  COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from b3991f5 is 152 bytes
+  and verifies OK against the
+  extracted committed content, manifest
+  entries exactly 1 each (receipt
+  33fdfcef…, asset arno-hotel.png
+  02fe34d2…, building-art.js
+  bdb859d1…, suite 189 6a9d9674…, WO34
+  5d671fa1…). IDENTITY: the stored
+  name 'Arno Hotel', read
+  programmatically from the shipped
+  geometry, is the building's OWN
+  operating name — live OSM way v8
+  (291 East Georgia Street,
+  building=apartments, building:levels
+  4, and no wikidata or heritage tag);
+  BC Residential Tenancy Branch
+  decisions of 16 Oct 2013 and 13 Jan
+  2017 style the landlord 'ARNO HOTEL'
+  for this address; The Mainlander
+  (7 May 2012) counts 34 rooms at the
+  Arno (single-source, carried as
+  such). The name variant 'Arno Rooms'
+  is disclosed, never normalized: the
+  Vancouver Heritage Foundation's Site
+  Finder page for this address says it
+  today houses Arno Rooms upstairs
+  (sourcing John Mackie, Vancouver
+  Sun, March 2016), and the University
+  of Victoria's Landscapes of
+  Injustice custodian-case index
+  records a lodging-house proprietor
+  employed by Arno Rooms, 291 East
+  Georgia Street, in the 1940s. The
+  building is a long-running SRO over
+  a ground-floor market — a housing
+  use, stated as exactly that, never
+  promoted to a heritage fact. FENCED:
+  42 East Cordova Street (CRHP 7901, a
+  six-storey white enamelled brick
+  Gastown building) carries 'Arno
+  Rooms' as an other name — a
+  DIFFERENT building that also once
+  traded under an Arno name; none of
+  its facts are imported. The only
+  'arno'-substring name hit in the
+  full live dataset pull is id 2617
+  'C.S. Arnold Residence', 6237 Adera
+  St — Arnold is not Arno; fenced. The
+  adjacent-id Albert Block (way
+  297468435, ART-169) is fenced
+  entirely: way-id proximity is not
+  evidence, and none of its facts
+  (tenancy, sign, dates) are used
+  here. Geometry: 5 distinct nodes (6
+  raw points); bounds 580.74 × 538.60
+  game px; centroid 453.4 m from the
+  Main × Hastings anchor by the
+  distinct-node-centroid convention.
+  HERITAGE: VHR LISTING, NOT
+  designated. CRHP 7891, read in full
+  by the lane: Recognition Authority
+  City of Vancouver, Statute Vancouver
+  Charter s.582, Recognition Type
+  Community Heritage Register,
+  Formally Recognized 1986/09/23,
+  listed on the Canadian Register
+  2007/08/07, Fed/Prov/Terr Identifier
+  DhRs-479, Other Name(s) n/a, Builder
+  n/a (stated). Construction 1911,
+  built for Leon Way and Company. The
+  CRHP architect/designer field names
+  Edward Evans Blackmore; the
+  Statement of Significance states the
+  building was designed by architects
+  Edward Evans Blackmore and Samuel
+  Buttrey Birds (not formally
+  partners) — both carried as the SoS
+  states, neither dropped. The City of
+  Vancouver heritage-sites dataset was
+  RUN LIVE by the lane (fresh full
+  pull, 2,495 records): exactly ONE
+  record falls inside this way — id
+  663, '291-297 E GEORGIA ST' (address
+  range), building name N/A,
+  evaluationgroup B, and EVERY
+  designation flag No (municipal,
+  provincial, HRA, interior,
+  landscape, conservation area,
+  covenant, federal all No), status
+  Active, localarea Strathcona. The
+  record was placed by point-in-
+  polygon against an affine fitted
+  from this way's own OSM nodes to its
+  dealt points (residuals ≤ 0.02 px);
+  the dataset point sits 0.4 m from
+  the way's centroid. A register 'B'
+  listing with no designation agrees
+  with the CRHP s.582 listing — no
+  conflict. This is the same dataset
+  point ART-182 measured 22 m from its
+  own way (663 Gore Ave) and fenced as
+  a neighbour; proven here to be THIS
+  building's own record (the ART-165
+  shape). Nearest records outside are
+  neighbours, not inherited: Stratford
+  Hotel id 858 (609 Gore Ave) at 54.9
+  m; id 662 (252-260 E Georgia) at
+  60.9 m; King Block id 661 at 108.9
+  m. The estate's cached CRHP list
+  (sha256 d9f06814…, verified via the
+  Lipsett row, idm 2525) corroborates:
+  '291 East Georgia Street', idm 7891.
+  PHOTOGRAPHS: the building stands on
+  the NE corner of East Georgia and
+  Gore Avenue; the drawn elevation is
+  the EAST (Gore Avenue) facade — the
+  register's own first-captioned
+  photograph. Commons holds NO
+  photograph of this building (name
+  and address searches return only
+  unrelated book scans; a 120 m
+  geosearch returns neighbours only).
+  The portrait is grounded in the CRHP
+  page's own two frames, judged on
+  sequential reads + PIL crops: image
+  26919 'Gore Avenue (east) facade'
+  (sha256 9bc2c245…) and image 26920
+  'Corner facades' (sha256 911f3459…).
+  Both agree: four storeys (three
+  residential floors over a retail
+  ground floor); red-brown brick; the
+  angled corner bay stack at the south
+  end of the Gore face and a second
+  bay stack at its north end, each
+  three windows per floor in weathered
+  grey-brown render; between them two
+  plain single window columns and the
+  black metal fire escape standing
+  hard against the corner bay; a
+  projecting cornice; ground-floor
+  storefronts under awnings with the
+  corner entry at the south end. CRHP
+  character-defining elements carried:
+  the corner lot filled most of the
+  lot; brick facade with three bay
+  windows (at the corner and at either
+  end, on Gore Avenue and East Georgia
+  Street), the cornice, and the fire
+  escape; the strategic corner entry
+  into one of the retail shops with a
+  bay window above it; upper floors
+  residential; ground floor divided
+  for retail, especially services and
+  groceries; and remnants of signs
+  painted on the side of the building.
+  SIGNS: the painted GHOST SIGN high
+  on the Gore wall is register-
+  documented character-defining
+  fabric, but it is NOT glyph-legible
+  letter-by-letter in any inspectable
+  photograph: on a PIL crop of the
+  register's own frame its top band
+  partially reads '…INTERNATIONAL
+  ROOMS' (the leading letters are lost
+  at the corner; the lower painted
+  lines are illegible) — recorded, NOT
+  transcribed (the ART-123/134/172
+  ghost-sign shape); the portrait
+  deals it as a pale illegible smear.
+  The large white market sign with
+  Chinese characters on the Gore wall
+  and the ground-floor awnings are
+  TENANT DRESSING — recorded, not
+  transcribed; the sign is dealt as a
+  plain blank white panel. No other
+  permanent name lettering exists on
+  the drawn elevation; none is
+  portrayed.
+  BUILD: 4 generation calls, 4 masters
+  landed, 0 failures. Master-a CHOSEN,
+  ACCEPTED CLEAN, NO correction
+  (1920×1280, sha256 d1641f40…): both
+  bay stacks at three windows per
+  floor, exactly three residential
+  floors, the fire escape with three
+  landings, the ghost sign as a pale
+  illegible smear with no readable
+  letters, the tenant sign as a plain
+  blank white panel, the corner
+  entrance and three storefronts under
+  plain green awnings, exactly ONE lit
+  window (north bay, lowest
+  residential floor, centre window;
+  master dealt 4,277 px in two
+  sash-split components ≥ 200 px,
+  tight 914 px). Rejected: master-b
+  (triple-window units invented on the
+  flat wall; the south bay clipped to
+  two windows per floor at the frame
+  edge); master-c (two lit windows
+  with a broad glow wash across the
+  wall — the ART-149/159 rejection
+  ground); master-d (sound rhythm and
+  the best brick, but its fire-escape
+  door deals a dim orange-brown fill
+  measured outside both amber bands
+  (dealt 2,032 / tight 0 px in the
+  door's window region) that reads as
+  a second lit element). DEALT
+  VARIATIONS disclosed on the receipt:
+  the brick deals with a salmon-pink
+  cast where the photographs show
+  red-brown (the east wall weathered
+  grey-brown); the fire escape deals
+  one window column north of its
+  photographed position hard against
+  the corner bay, with a single window
+  column on each side of it; the
+  ground floor deals three discrete
+  storefronts where the photographs
+  show a near-continuous market
+  frontage under awnings. Family
+  pipeline: content bbox by the
+  largest connected component of
+  non-plum (distance > 35 from the
+  master's own plum (77,40,71), the
+  border mode): x 236..1598, y
+  118..1174 → 1363×1057; growth x
+  0.852, y 1.098. Background flattened
+  onto family plum (89,25,91) at
+  euclidean threshold 30 from the
+  master's plum — restated with its
+  reason (the plum wash is tight: dist
+  ≤ 12 holds 1,108,171 of 2,457,600 px
+  and the 12–30 tail is ~37,400 px of
+  wash gradient, while the 30–35 band
+  is facade-proximate texture):
+  128,678 px flattened. Interior
+  pockets ring-median restored: 14,129
+  components, 34,068 px — texture-
+  scale speckle (the ART-163/180
+  shape), the pass running at the
+  suite checker's own 4-connectivity;
+  post-place pocket pass ZERO. Placed
+  by the family's proportional-sample
+  shed onto the 1161×1161 canvas
+  (exactly 2× the draw rect: bounds
+  580.74 × (538.60 + heightPx 42),
+  heightPx by the family's ID-based
+  FNV formula). Asset arno-hotel.png,
+  1,800,910 bytes, sha256 02fe34d2…;
+  saved-file enclosed-plum leak ZERO,
+  unscoped (no see-through fabric
+  dealt); border plum exactly
+  (89,25,91); deterministic
+  double-build hash-equal; installed
+  via the chunked-append writer
+  (readback hash MATCH); visual audit
+  passed pre-install. Census (shipped
+  asset): painted 93.4%; pale 99,092
+  px (the bay stacks' grey render, the
+  ghost-sign smear, the plain sign
+  panel); dark glass 491,952 px;
+  red-family 47,781 px; night mass
+  63.7% of all pixels. Lit,
+  FIELD-SCOPED (field x 997..1068, y
+  647..823 — the union of the lit
+  window's two ≥ 200 px sash
+  components, pad (10,26)): dealt-
+  amber 3,970 px in-field / 0 outside;
+  tight-amber 853 px in-field / 0
+  outside; no amber component ≥ 30 px
+  outside the field at all. GATES
+  re-run green by this pass (from the
+  repo root): suite 189 24/24 RUN
+  checks (24 PASS / 0 FAIL, ending
+  'ART-189 OK'; tight-amber outside
+  the lit field ZERO, amber components
+  ≥ 200 px outside ZERO, enclosed-plum
+  leak ZERO unscoped — re-confirmed in
+  the re-run output), WO34 712/712
+  ('WO34 ART OK'), boot BOOT OK (180
+  frames), full ART sweep 169/169
+  suites by exit code (021–189, zero
+  failures) + WO34 exit OK = 170
+  green. SUPERSEDE AFTER state
+  verified by this pass by independent
+  grep over suites 021–188 (NOT
+  re-run): 167 × 'dressedNamed.length
+  === 173' (168 including suite 189) /
+  0 × '=== 172' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… under the
+  with-newline sha256 convention,
+  identical across 05d9b06, b3991f5
+  and the worktree — byte-untouched;
+  the lanes' receipts cite a line sha
+  86a0397c… under their own hashing
+  convention, which this pass did not
+  reproduce — byte-identity across the
+  two commits and the worktree is
+  proven directly and governs, the
+  same finding as passes 132–136) /
+  25 × 'BUILDING_ART.size === 176'
+  over suites 021–188 + WO34 / 0 ×
+  'BUILDING_ART.size === 175' /
+  297468436 ×4 in suites 021–188 —
+  protected NEXT-chain prose only, one
+  each in suites 185, 186, 187 and
+  188 / 147224794 ×204 in suites
+  021–188 (201 new operative + 3
+  protected NEXT prose) / 'Arno Hotel'
+  ×4 / 'Phnom Penh Restaurant' ×25 /
+  protected ids byte-untouched at the
+  recorded counts: 224056912 ×12,
+  295769098 ×11, 299756769 ×12,
+  299756768 ×12, 390908516 ×12,
+  136258919 ×11, 1190904678 ×11,
+  297968282 ×12, 136570550 ×12,
+  136570553 ×12 / suite 132's 'litAll
+  === 16500' ×1 present. The
+  protection refinement stands on the
+  receipt: two of the four NEXT-prose
+  lines (suites 186, 187) wrap — the
+  id ends the line ('…Arno Hotel
+  (297468436,') with '453.4 m' on the
+  next line — so the guard protects
+  lines carrying '453.4' or lines
+  ending in the wrapped name form; the
+  same-line rule alone would have
+  rewritten protected prose. (Suite
+  189's own occurrences of its subject
+  id are its own subject matter,
+  outside the superseded set.) Ledger
+  entry 34b182449abf0918, verified
+  present by grep in the ledger by
+  this pass (ledger-0001.jsonl seq
+  22640, exactly 1 hit, actor
+  art189-lane). The lane's 178 paths
+  are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 178 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..189). NEXT,
+  re-verified from the shipped
+  geometry by the ART-189 lane:
+  Phnom Penh Restaurant (way
+  147224794, 458.8 m) — ART-190, in
+  flight at the time of this pass;
+  then Brickhouse (295769099, 459.1
+  m), then Cook Block (136570547,
+  460.4 m), then International Village
+  (37111511, 466.3 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 137): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

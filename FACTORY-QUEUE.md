@@ -26550,3 +26550,440 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 98 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 97 — ART-150 (Music Pavilion),
+  landed in a single commit 353468c
+  (139 paths). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-151
+  (The Chinese Benevolent Assocation
+  Manor, way 153486640 — the name as
+  stored, "Assocation" included) is
+  IN FLIGHT at the time of this pass and
+  is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in passes
+  85–97, and is NOT booked. Boundaries
+  stand as the receipts state them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC004 ART-150 — MUSIC PAVILION
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-150.md, commit
+  353468c): the hundred-and-thirtieth
+  advance of the RFC-004 art slice,
+  dressed 134 of 353 named polygons.
+  BOOKING: verified on all four legs
+  by this pass — receipt on disk
+  (14,862 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  353468c, and the committed receipt
+  blob sha256 c4055adc… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables:
+  each committed blob hashes to its
+  signed hash, each .sig extracted from
+  353468c is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt c4055adc…,
+  asset music-pavilion.png
+  c839bc9a…, building-art.js
+  9a8323ee…, suite
+  tools/rfc004_art150_test.mjs
+  a0a2a50c…, WO34 b87f56eb…. (The lane
+  had signed and re-verified all five
+  at final content before committing
+  and again from the commit itself;
+  this pass verified independently
+  anyway, per pass 91's lesson.)
+  IDENTITY: live OSM way 867181094 v4
+  (changeset 163873065): building=yes,
+  name "Music Pavilion",
+  roof:colour #757374, addr:city /
+  addr:province only — NO
+  building:levels, NO street address
+  of its own, NO wikidata: nothing to
+  distrust and nothing to lean on.
+  Six distinct nodes, ≈4.7 m E-W ×
+  ≈10.8 m N-S. The way is a WHOLE
+  building polygon (building=yes —
+  the ART-121/129/143/146 case), NOT
+  one of the garden's building=roof
+  structure fragments (ways
+  1369715858/859/860 are
+  building=roof; this way is not):
+  the covered gallery along the WEST
+  side of the Scholar's Courtyard in
+  the Dr. Sun Yat-Sen Classical
+  Chinese Garden, running south from
+  beside the Scholar's Study (way
+  298855118, ART-146) and ending in a
+  wider open chamber at its south
+  end. NAME VARIANT disclosed, never
+  normalized: the garden's own
+  literature names this structure the
+  "Musician's Gallery" — docent Frank
+  Abbott's garden history in the 2024
+  Fête Chinoise Design Annual, fetched
+  and read in full by the lane ("a
+  bench inside the Musician's Gallery
+  in a quiet corner of the Scholar's
+  Courtyard"); the geometry's "Music
+  Pavilion" governs the registry and
+  WO34. Bruce Byfield's 2007 garden
+  account corroborates the function (a
+  small raised area at the end of the
+  walkway for a musician to serenade
+  the scholar). HERITAGE AT ITS TRUE
+  LEVEL: CRHP 20664 was read IN FULL
+  by the lane — the word "music"
+  appears NOWHERE in the entry, and
+  its character-defining built
+  elements are exactly China Maple
+  Hall, the double corridor, the Jade
+  Water Pavilion, the Scholar's Study
+  and the Ting: the Music Pavilion is
+  NOT individually named and is
+  covered at PLACE level only (the
+  ART-119/129/143 pattern), stated
+  plainly. The PLACE is formally
+  recognized 2003/01/14 (Heritage
+  Designation, City of Vancouver,
+  Vancouver Charter s.593), also
+  inside the provincial Chinatown
+  designation (1971) and the National
+  Historic Site of Vancouver's
+  Chinatown (2011); the CITY DATASET
+  (the lane's 300 m query, 71 records)
+  carries ONLY the place record —
+  "578 CARRALL ST | eval N/A | desig
+  Yes | HRA No" — and NO separate
+  Music Pavilion record exists,
+  consistent with place-level
+  coverage; the pavilion itself
+  carries no individual listing or
+  designation. ATTRIBUTION: place
+  level only — Suzhou Garden
+  Administration (the register),
+  whose chief architect was Wang
+  Zuxing, working with Vancouver
+  architect Joe Wai (Abbott) — carried
+  as what it is, never promoted; NO
+  pavilion-specific architect exists
+  in any source. STATED NEGATIVES,
+  plainly: NO source states a storey
+  count for this structure (no OSM
+  tag; none found) — the portrait
+  follows the photograph (one open
+  gallery level); no unit count; no
+  address of its own (578 Carrall is
+  the place's); no structure-specific
+  construction date (the place's 1986
+  completion and 2004 expansion are
+  place-level — the 2004 expansion is
+  the Hall of One Hundred Rivers
+  wing's era, not promoted to this
+  structure, the ART-142 rule).
+  PHOTO HUNT — exhausted, ONE
+  grounding frame: the full Commons
+  category "Dr. Sun Yat-Sen Classical
+  Chinese Garden" (99 files) was
+  fetched fresh by the lane, imageinfo
+  (URL/size/SHA-1) recorded for all 99
+  and triage thumbnails judged
+  SEQUENTIALLY (the ART-105 rule); the
+  garden lanes' whole on-disk corpus
+  was also triaged (ART-143's
+  g-series and ART-129's s-series
+  SHA-1-mapped to their Commons
+  records — all 17 mapped files match
+  the Commons API SHA-1s exactly;
+  ART-121's courtyard frames re-read).
+  GROUNDING — Commons "Dr. Sun
+  Yat-Sen Classical Chinese Garden
+  11.jpg" (6000×4000, SHA-1
+  28d1f254936f…, verified against the
+  Commons API record; file sha256
+  08038021…): the Scholar's Courtyard
+  looking southwest — the courtyard's
+  white west wall with TWO square
+  cloud-scroll leak windows under a
+  dark tile coping, Taihu rocks and
+  pebble pavement in the foreground,
+  and at the wall's south end the
+  pavilion chamber: dark grey tile
+  roof with a strongly upturned horn
+  eave and drip tiles, red-brown round
+  pillar on a stone base, red-brown
+  meander (key-fret) lattice spandrels
+  under the eave, white back wall, a
+  low grey stone balustrade along its
+  raised stone terrace, and a wooden
+  BENCH inside — Abbott's bench. It
+  is the ONLY frame of the structure
+  in the category or the corpus.
+  CORROBORATION — DSC09829 (ART-146's
+  grounding frame, SHA-1 re-verified
+  by the lane): taken from the
+  courtyard's south end looking north
+  at the study; the grey stone
+  balustrade across its foreground
+  matches the chamber terrace
+  balustrade in Garden 11 — the
+  reading that DSC09829 was shot FROM
+  the pavilion's own terrace is
+  disclosed as a reading (the ART-143
+  pattern: a photograph shot FROM the
+  structure grounds its fabric).
+  Garden 10 corroborates courtyard
+  fabric only. FENCED, each judged:
+  the Fête Chinoise Website frames
+  (the double corridor, ART-127's
+  structure; the Ting over the pond,
+  ART-119's — the article's section
+  photographs are not captioned to
+  their sections, the ART-146
+  caution); hall and study interiors
+  (recorded, not portrayed, the
+  ART-121 rule); the Jade Water
+  Pavilion's circular screen from
+  inside (ART-138's fabric); the
+  entrance court from under the Hall
+  of One Hundred Rivers' colonnade
+  (ART-143); the main pond court;
+  scholar stones and pebble pavement
+  details; pond panoramas and the
+  public Park's pond pavilion; the
+  garden's Carrall Street exterior
+  and entrance (ART-129's territory);
+  gardenJPG and f9555 = the public
+  PARK. HUNT LIMITS disclosed: Garden
+  11's Commons file carries only a
+  generic description and no GPS; no
+  operator map naming the structure
+  was found; no photograph of the
+  gallery's long walkway run from
+  inside exists in the hunted corpus —
+  the portrait's wall run rests on
+  Garden 11's photographed wall face.
+  SIGN AUDIT: NO lettering is
+  photographed on the structure — none
+  portrayed, none invented (the
+  ART-136 rule). The grounding
+  photograph shows one small dark
+  rectangular plaque on the courtyard
+  wall beside the chamber; its text is
+  not legible in any photograph —
+  dealt as a PLAIN panel, recorded,
+  not transcribed. NO Chinese-
+  character name for the pavilion
+  exists in any inspected source —
+  none portrayed. The Scholar's
+  Study's interior plaque belongs to
+  ART-146's building and is not this
+  structure's fabric. PORTRAIT: the
+  EAST (courtyard-facing) elevation,
+  drawn as seen from the courtyard
+  looking west — the chamber (south
+  end) at LEFT, the leak-window wall
+  run extending RIGHT (north, toward
+  the study); orientation disclosed
+  on the receipt.
+  BUILD: master-c
+  ACCEPTED: the whole structure in
+  frame with plum margins; chamber
+  with horn-eaved grey tile roof and
+  drip tiles, red-brown pillars,
+  meander spandrels, white back wall,
+  bench, stone balustrade and terrace;
+  wall run under a low tile coping
+  with drip tiles; the plain dark
+  plaque panel beside the chamber;
+  TWO square leak windows, exactly ONE
+  lit. Master-a REJECTED: the wall run
+  cropped at the right frame edge —
+  the structure is not whole in frame
+  — and its lit window carries a
+  radial glow halo. Master-b REJECTED:
+  a full raised tile roof dealt over
+  the wall run where the photograph
+  shows a low tile coping only; the
+  plaque dealt after the lit window
+  instead of beside the chamber; an
+  invented lower second wall section.
+  Master-d REJECTED: the chamber roof
+  dealt as a smooth untilled slab (the
+  photographs show a tiled roof) and
+  its lit fill a deep orange outside
+  the amber family (196 tight-amber
+  px). Flattening 535,703 px to the
+  family plum (89,25,91) from the
+  master's own plum (84,33,71),
+  measured from its corners, lit
+  asserted unchanged. Interior-slot
+  correction (the ART-120/121 class)
+  filled 6,283 px in 12 pockets (the
+  largest, 5,580 px, the plum slit
+  inside the chamber's west bay; the
+  chamber's remaining see-through at
+  the content's left edge touches the
+  border and is dealt see-through, not
+  filled) — facade leak ZERO after
+  correction. Placement: uniform-
+  stride plan (columns 2637 → 304,
+  rows 655 → 759 — within the ≤2×
+  growth bound) onto the 304×759
+  canvas = exactly 2× the draw rect
+  (303.70 × 759.04); the footprint-
+  driven canvas compresses the long
+  low gallery horizontally by the
+  family's own rule (the ART-127
+  case) — the distortion is the
+  family's, disclosed, not remedied.
+  Asset music-pavilion.png, sha256
+  c839bc9a…, installed by the
+  chunked-append writer (64 KB
+  appends) with readback-hash verify;
+  byte-identical across two build
+  runs; visual audit passed (full
+  frame + chamber crop: roof,
+  spandrels, bench, balustrade,
+  plaque, both leak windows and the
+  pebble strip all read in place).
+  Dealt variations disclosed on the
+  receipt: master-c's spandrels are
+  dealt PALE (the photograph's are
+  red-brown); the leak-window lattice
+  is dealt as a geometric pattern (the
+  photograph's is cloud-scroll); the
+  balustrade is dealt as a parapet
+  with posts (the photograph's is an
+  open stone rail); the chamber roof
+  carries a slight right-hand sweep
+  (the photograph's horn is at the
+  outer corner). LIT invariant —
+  DEALT-AMBER BAND scoping (a new
+  disclosed scoping precedent):
+  exactly ONE lit element ships — the
+  SOUTHERN leak window glowing with
+  lantern light through its lattice
+  (the ART-127 device for a structure
+  whose documented light source is a
+  lantern behind a leak window; no
+  window is invented). Master-c deals
+  that amber at (218,170,89), BELOW
+  the family's tight-amber line (r≥225;
+  the master holds exactly 2 such px,
+  the built asset 0). The invariant is
+  therefore asserted on the dealt-amber
+  band (r≥205, g 140..200, b 60..140,
+  (r−b)≥100), measured on the master to
+  isolate exactly the lit window's
+  fill (21,822 dealt-amber px in the
+  master, ALL inside the window's
+  neighbourhood): on the built asset,
+  exactly 2,707 dealt-amber px, ALL
+  inside the lit window's field
+  x 155..174, y 407..603 (the field is
+  the built amber's own bbox), strays
+  ZERO — re-confirmed in this pass's
+  suite re-run output. NO pixel was
+  recoloured to fit the test; the
+  scoping is disclosed in the suite
+  header, the registry comment and the
+  receipt. WO34 SIGNATURE LEG verified
+  by this pass FROM THE COMMIT ITSELF
+  (pass 77's method): the suite
+  content extracted from 353468c
+  hashes to b87f56eb… (byte-identical
+  to the worktree file) and verifies
+  OK against the .sig extracted from
+  353468c (152 bytes); manifest entry
+  for b87f56eb…: exactly 1. The WO34
+  entry ([867181094, 'Music Pavilion']
+  in EXPECTED_NAMES, confirmed
+  verbatim at line 204 of the committed
+  content) and the registry-size
+  assertion 136→137 were added by the
+  lane, which re-signed WO34 at final
+  content per the standing entry rule
+  — the ART-129 failure mode did not
+  recur. Known fossils disclosed on
+  the receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  109 older suites now fronts way
+  153486640 (The Chinese Benevolent
+  Assocation Manor); WO34's
+  registry-size check still carries
+  its historical label 'registry
+  dresses exactly 100 footprints'
+  (operative value now 137, at line
+  224 of the committed content);
+  History blocks in suites 021–030 end
+  at ART-091. PROOF: suite
+  tools/rfc004_art150_test.mjs 29/29
+  (re-run green by this pass); WO34
+  556/556 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep
+  ART-021..150 = 130/130 suites green
+  per the lane; supersede of suites
+  021–149 run ONCE by the lane behind
+  the two-phase count-guard (guard
+  counts matched pre-write: 186
+  executable way-id occurrences,
+  129+129 count assertions/labels, 4
+  audit comment lines, 2 prose lines
+  left byte-untouched; verified after:
+  way 867181094 remains ONLY in the 2
+  prose lines, suites 021..149 now
+  carry the null example 153486640
+  and the dressed count 134). Ledger
+  entry 05a7e60ebfb59b65, verified
+  present by grep in the ledger by
+  this pass (ledger-0001.jsonl seq
+  22472). The lane's 139 paths are
+  status-clean after its post-commit
+  restore — re-verified by this pass
+  (none of the 139 paths appears in
+  git status; the pre-existing
+  tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..150). Next in chain
+  per the receipt: The Chinese
+  Benevolent Assocation Manor (way
+  153486640, 370.2 m — the name carried
+  exactly as the geometry stores it,
+  "Assocation" as stored); following
+  candidates Phoenix Building (way
+  299753783, 373.1 m) and Simon K.Y.
+  Lee Seniors Care Home (way
+  153486312, 376.4 m); 312 Main
+  excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 98): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

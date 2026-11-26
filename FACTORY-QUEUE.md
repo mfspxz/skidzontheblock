@@ -35876,3 +35876,274 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 123 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 122 — ART-175
+  (Dougall House), landed in a single
+  commit 4008316 (164 paths) on parent
+  1401b4c (pass 122). It was verified
+  the established way: receipt on
+  disk, wsign verify, the receipt's
+  presence inside its named commit,
+  and the committed receipt blob's
+  sha256 matching the signed file; all
+  five signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. TWO
+  scope items are carried here, NOT
+  booked: (1) ART-176 (London Hotel,
+  way 136962412 — anomaly pickup 4 of
+  4, the last; then the chain returns
+  to Union Bank Building, way
+  136258921) is IN FLIGHT at the time
+  of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk
+  gate on the two third-party repos),
+  as noted in passes 85–122, and is
+  NOT booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-175 — DOUGALL HOUSE
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-175.md, commit
+  4008316): the
+  hundred-and-fifty-fifth advance of
+  the RFC-004 art slice, dressed 159
+  of 353 named polygons. BOOKING:
+  verified on all four legs by this
+  pass — receipt on disk (15,104
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 4008316, and the
+  committed receipt blob sha256
+  dbb6afc8… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from
+  4008316 is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt dbb6afc8…,
+  asset dougall-house.png bdab2f5e…,
+  building-art.js 9adba384…, suite 175
+  4d0bee1d…, WO34 2c0bff6e… (key
+  d452a6b7bdefd1ac). IDENTITY (proven
+  fresh by the lane): the way IS in
+  the 353 named set — stored name
+  'Dougall House' read programmatically
+  from the shipped geometry, 7
+  distinct nodes, bounds 800.15 ×
+  737.36 game px, anchor 417.0 m from
+  Main × Hastings re-measured by the
+  distinct-node-centroid convention;
+  the way was genuinely undressed at
+  lane start. OSM live: 306 Abbott
+  Street, start_date 1890, levels 3,
+  victorian, masonry. CRHP 2804 read
+  in full via the way's own
+  heritage:website: a Heritage
+  DESIGNATION under Vancouver Charter
+  s.593 — formally recognized
+  2003/01/14, listed 2005/04/01; other
+  names Winsome Rooms / Devon Rooms;
+  DhRs-481; architect R. Mackay Fripp
+  named in the CRHP entry itself (the
+  register-named class, strongest).
+  The City heritage-sites dataset was
+  queried LIVE (the estate's cached
+  pull is proven incomplete and cannot
+  carry a negative): id 8 re-proven as
+  Dougall House — 306 ABBOTT ST,
+  evaluationgroup B, municipal
+  designation Yes / provincial No /
+  HRA No / covenant No — its point
+  proven INSIDE the way by an explicit
+  point-in-polygon test, exactly one
+  record inside over the full
+  156-record live 300 m set; Cook
+  Block id 7 proven NOT inside, as
+  contrast. The VHR policy document
+  corroborates '306 ABBOTT ST Dougall
+  House M, HA' and the 72-76 W Cordova
+  cross-reference. The architect's
+  spelling variant is disclosed, never
+  normalized: Mackay in CRHP, the
+  Biographical Dictionary and Artists
+  in Canada vs McKay in the way's
+  architect tag, Wikidata and
+  Wikipedia — Wikidata Q52385226
+  verified live as this architect.
+  Name history fenced: an 1886–87
+  Dougall House hotel stood at the
+  same corner (Matthews) — a
+  predecessor; the standing building
+  is the 1890 build, and the
+  predecessor's facts are not
+  imported. PHOTOGRAPHS: grounded in
+  Wikimedia Commons '306 Abbott
+  Street.jpg', SHA-1 VERIFIED (WLM
+  2017), plus the CRHP page's own
+  photograph (an earlier storefront
+  state, disclosed as such);
+  photographic judgements made
+  sequentially with PIL crops.
+  Satellite: one building, one flat
+  brown roof (the way's roof:colour
+  #877976 consistent — stated, not
+  manufactured into a conflict); the
+  Metropole roof to the south fenced.
+  SIGNS: no glyph-legible permanent
+  lettering exists in any inspectable
+  photograph — NONE portrayed; the
+  Army & Navy storefront is tenant
+  dressing and an illegible round
+  medallion is recorded, neither
+  transcribed. BUILD: five masters
+  generated; master-a accepted CLEAN
+  — no corrections. ONE disclosed
+  build treatment: the
+  register-documented open balustered
+  parapet is dealt SEE-THROUGH —
+  pocket fill and the suite's leak
+  check are scoped below the measured
+  parapet base line (156 components /
+  9,708 px of balustrade gaps kept as
+  dealt see-through; 23 components /
+  29 px below the line filled; 1
+  post-place px). Six dealt variations
+  disclosed on the receipt. Asset
+  dougall-house.png 1600×1527,
+  1,613,438 bytes, sha256 bdab2f5e…,
+  deterministic across two builds,
+  installed by the chunked-append
+  writer with readback MATCH, and
+  visually audited. Census: painted
+  93.0%, pale facade 927,478 px, dark
+  glass 940,880 px, night mass 55.8%.
+  Lit: exactly one lit window —
+  dealt-amber 6,727 px all in-field /
+  0 out; tight-amber core ZERO (a
+  muted fill — the dealt band scopes
+  the invariant, disclosed, the
+  ART-169 shape). Saved-file leak
+  BELOW the parapet base line ZERO;
+  border plum exactly family plum
+  (89,25,91). GATES at the lane: suite
+  175 22/22 · WO34 656/656 · full ART
+  sweep 155/155 · boot OK. SUPERSEDE:
+  run ONCE behind the two-phase
+  count-guard — BEFORE asserted
+  exactly (299755495 ×162 = 144
+  '{ id: … }' + 9 'byId.get(…)' + 9
+  check-names; 136962412 ×0; the
+  dressed/registry forms at their
+  measured counts) → AFTER verified
+  from disk by independent re-measure
+  (159/162 forms exact; 299755495 ×0;
+  136962412 ×162); null example moved
+  Dougall House → London Hotel.
+  Protected byte-untouched: suite
+  152's SUPERSEDE NOTE (hash-asserted),
+  suite 165's '149 of 353 named', 7
+  'Dougall House' prose occurrences, 5
+  'London Hotel' prose occurrences,
+  295876023 ×12, 'Union Bank Building'
+  ×5, 'The Taylor' ×4, 153486642 ×8.
+  WO34 SIGNATURE LEG for ART-175 —
+  verified by this pass from the
+  commit itself (pass 77's method):
+  the committed WO34 content hashes to
+  2c0bff6e… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  4008316 (152 bytes); manifest entry
+  exactly 1. The lane added its entry
+  ([299755495, 'Dougall House'] —
+  confirmed verbatim at line 229 of
+  the committed content) and the
+  registry-size assertion
+  BUILDING_ART.size === 162 (line 249,
+  fossil label 'registry dresses
+  exactly 100 footprints' intact), and
+  re-signed at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. PROOF
+  RE-RUN GREEN BY THIS PASS: suite 175
+  22/22 (22 PASS / 0 FAIL, ending
+  'ART-175 OK'; dealt-amber
+  outside-field ZERO, tight-amber ZERO
+  in/out, enclosed-plum leak below the
+  parapet base line ZERO — all
+  re-confirmed in the re-run output),
+  WO34 656/656, boot BOOT OK (180
+  frames), full ART sweep 155/155
+  (suites 021–175, zero failures, run
+  from the repo root). Supersede AFTER
+  state verified by independent grep
+  over suites 021–174 (NOT re-run):
+  153 × 'dressedNamed.length === 159'
+  / 0 × '=== 158' / the single
+  remaining 'dressedNamed.length ===
+  155' occurrence is suite 152's
+  protected count-recording line (line
+  167, present exactly once, in that
+  file only, line-hash b4a836bf…
+  identical across 1401b4c, 4008316
+  and the worktree — byte-untouched) /
+  144 × 'exactly 159 named polygons
+  dressed' / 0 × 'exactly 158 named
+  polygons dressed' / 1 × 'audit: 159
+  named polygons dressed' + 1 ×
+  'dressed === 159' (suite 165's
+  variants, its size check carried as
+  'registry holds 162 entries') / 9 ×
+  '159 of 353 named polygons dressed'
+  variants / 10 × 'BUILDING_ART.size
+  === 162' / 0 × 'BUILDING_ART.size
+  === 161' / 299755495 ×0 in suites
+  021–174 / 136962412 ×162 /
+  'Dougall House' ×7 (the protected
+  prose occurrences) / 'London Hotel'
+  ×14 = 5 prose + 9 check-names /
+  295876023 ×12 / 153486642 ×8 /
+  'The Taylor' ×4 / 'Union Bank
+  Building' ×5 / suite 165's '149 of
+  353 named' ×1 — matching the lane's
+  guarded record. Ledger entry
+  2a9d66310155af53, verified present
+  by grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22578, exactly
+  1 hit, actor art175-lane). The
+  lane's 164 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (0 of the
+  164 paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..175). Next in chain
+  per the receipt: London Hotel (way
+  136962412, 417.9 m) — ART-176, in
+  flight at the time of this pass
+  (anomaly pickup 4 of 4, the last;
+  then the chain returns to Union Bank
+  Building, way 136258921).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 123): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

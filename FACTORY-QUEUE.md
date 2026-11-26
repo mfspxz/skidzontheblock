@@ -28677,3 +28677,466 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 106 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 105 — ART-158 (Sun Wah
+  Centre), landed in a single commit
+  efbd618 (147 paths) on parent d87ea76
+  (pass 105). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. NOTE the
+  recovery history, carried on the
+  entry below: the ORIGINAL ART-158
+  lane ended silently with no report
+  and no commit (HEAD stayed at pass
+  105); a completion lane audited the
+  scratch first and then completed the
+  portrait in efbd618. ART-159 (Paris
+  Block, way 299753781) is IN FLIGHT at
+  the time of this pass and is NOT
+  booked. The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–105, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-158 — SUN WAH CENTRE
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-158.md, commit
+  efbd618): the
+  hundred-and-thirty-eighth advance of
+  the RFC-004 art slice, dressed 142 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (13,315 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside efbd618, and the committed
+  receipt blob sha256 9d0663ea…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  SIGNATURES verified by this pass FROM
+  THE COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from efbd618 is 152 bytes
+  and verifies OK against the extracted
+  committed content, and manifest
+  entries are exactly 1 each — receipt
+  9d0663ea…, asset sun-wah-centre.png
+  50d9334d…, building-art.js 062b7586…,
+  suite 158 7e19ba7b…, WO34 f33d9552….
+  RECOVERY: the ORIGINAL ART-158 lane
+  ended silently with no report and no
+  commit (HEAD was still d87ea76,
+  closure pass 105; no receipt
+  existed). The completion lane audited
+  the scratch
+  (~/workspace/skidz-art158-scratch/)
+  before touching anything and found:
+  the identity hunt substantially done
+  (OSM way XML, CRHP search page, City
+  dataset query script, the centre's
+  own site, the ZAS project page, the
+  Culture Crawl page, twelve
+  photographs); four masters generated;
+  build.py already run (asset.png
+  existed in scratch). Two scratch
+  scripts were STALE ART-157 copies
+  (install.py still pointed at
+  ART-157's asset and
+  malkin-building.png; supersede.py
+  still carried ART-157's ids and
+  counts) — both replaced with ART-158
+  versions by the completion lane, and
+  the replacements are what ran. What
+  the completion lane redid on its own
+  authority: re-read the identity
+  evidence in full; re-ran the City
+  dataset query live; completed the
+  heritage negative's second leg from
+  the estate's cached full CRHP
+  Vancouver list (the original lane's
+  own CRHP-list fetch had 404'd);
+  SHA-1-verified both Commons
+  downloads; judged every photograph
+  and all four masters sequentially
+  itself; re-ran build.py and confirmed
+  the asset byte-identical
+  (deterministic); and completed the
+  install, registry, suite, WO34 entry,
+  supersede, signing and commit. The
+  original lane's master choice
+  (master-c) was CONFIRMED on the
+  completion lane's own audit, not
+  inherited. IDENTITY: the geometry's
+  name IS the building's own name —
+  shipped geometry name 'Sun Wah
+  Centre' (read programmatically); OSM
+  name:zh-Hant 新華中心; the way's own
+  website tag is the centre's own site
+  (sunwahcentre.com), whose header
+  reads 'SUN WAH CENTRE 新華中心'. ONE
+  whole building: 10 nodes (9 distinct
+  + closing), bounds ≈ 61.3 m Keefer
+  Street frontage × 38.9 m deep, 386.9
+  m from the anchor; no building:part
+  complication — one mall/parkade
+  building; a node on the way is tagged
+  amenity=parking_entrance (the parkade
+  entrance is part of this building).
+  Address 268 Keefer Street (OSM addr
+  tags; the centre's own site; BC
+  Artscape; the Culture Crawl) — no
+  address conflict in any source read.
+  The way carries NO wikidata tag and
+  NO heritage:website tag — nothing to
+  distrust and nothing to lean on (the
+  ART-139/140 pattern). THE BUILDING: a
+  red-brown brick shopping mall +
+  parkade in Chinatown — ground floor
+  of retail storefronts with a brick
+  entrance arch and teal-green
+  entrance, one floor of large
+  rectangular windows, one floor of
+  small arched windows with a round
+  window and the gold name sign, and
+  TWO open parking deck levels on top.
+  OSM building:levels=6, shop=mall; the
+  centre's own site advertises 200+
+  in-building parking spaces; the
+  photographic composition (ground +
+  large-window floor + arched floor + 2
+  decks, over a lower ground) is
+  consistent with six levels. TENANCY
+  FENCED: BC Artscape Sun Wah — a
+  TENANCY, opened March 2018 under a
+  10-year lease — occupies the Lower
+  Ground, 3rd and 4th floors (49,000 sq
+  ft / 4,552 m², 55+ studios, 70+
+  tenants). ZAS Architects + Interiors
+  was retained by BC Artscape for the
+  feasibility study and
+  tenant-improvement design — a TI /
+  feasibility attribution ONLY, never
+  promoted to the building's architect.
+  NEGATIVES stated plainly: NO
+  construction date found in any source
+  read (the centre's site, BC Artscape,
+  the Culture Crawl, Heritage
+  Vancouver's Shaping Vancouver 2019
+  page, two web searches). The lobby's
+  elevator wrap reads '新華 30 載情濃 / SUN
+  WAH CENTRE 30 YEARS' — an ANNIVERSARY
+  wrap, photographed beside a
+  Year-of-the-Pig poster on the
+  centre's site and still up in a 2026
+  social post; its year is not
+  established and it is NOT promoted to
+  a construction date (the ART-142
+  program-date ruling). NO original
+  architect found in any source read —
+  stated plainly (the ART-126/149
+  negative shape). HERITAGE NEGATIVE,
+  proven two ways: (1) the City
+  heritage-sites dataset, 300 m query
+  at the way's centroid — 68 records,
+  NONE at 268 Keefer and none named Sun
+  Wah (the records falling inside the
+  way's bounding rectangle are all at
+  other addresses — E Pender, Gore Ave,
+  E Georgia, and the Keefer Rooms at
+  218–222 Keefer); (2) the full CRHP
+  list for Vancouver — 0 hits for 'Sun
+  Wah' and 0 for '268 Keefer'; a CRHP
+  name search for the building likewise
+  returned no results. NOT on the
+  Vancouver Heritage Register, NOT on
+  the CRHP — stated at exactly that
+  level. Heritage Vancouver discusses
+  the Centre as 'an important place due
+  to its current use rather than for
+  its aesthetic' — a significance
+  comment, NOT a listing, not promoted.
+  NEIGHBOUR FENCED: the Keefer Rooms,
+  218–222 Keefer Street (neighbouring
+  way 297610727; City dataset id 1073,
+  eval C, designation No; CRHP '218
+  Keefer Street') IS a listed building
+  — its listing is its own, NOT
+  inherited by this way. PHOTOGRAPHS:
+  judged SEQUENTIALLY with PIL crops
+  (the ART-105 rule); downloads
+  verified by hash before grounding
+  (the ART-117 rule). (1) 'Vancouver
+  Chinatown pano.jpg' (Wikimedia
+  Commons; download SHA-1 verified
+  eefb7ea8…) — Keefer Street at Gore
+  Avenue looking west, and its two
+  crops: THE grounding photographs (the
+  Keefer (south) elevation: red-brown
+  brick; ground floor of storefronts
+  with a brick entrance arch; one floor
+  of large rectangular windows; one
+  floor of small arched windows in
+  groups with a round window and the
+  gold name sign; two open parking deck
+  levels on top with railings and
+  parked cars; the stone-quoined
+  building at the corner signed 'FAN
+  TOWER SOUTH' is a NEIGHBOUR, fenced).
+  (2) 'Keefer Street, Chinatown,
+  Vancouver - panoramio.jpg' (Wikimedia
+  Commons; download SHA-1 verified
+  4e97412e…) — a LANE view between
+  NEIGHBOURING brick buildings (a
+  flight-centre storefront,
+  bay-windowed brick blocks); it does
+  NOT depict this building's facade —
+  FENCED, grounds nothing (the
+  ART-115/126 pattern: a verified hash
+  proves the file, not the subject).
+  (3) The centre's own site photographs
+  (3) — INTERIORS: a mall tenant
+  storefront row; the Keefer entrance
+  doors (teal-green frames —
+  corroborating the entrance treatment;
+  the '268' door-glass numerals and the
+  floor directory LG/3/4 visible); the
+  elevator lobby (the 30-years wrap).
+  Interiors ground interiors; the
+  entrance frame corroborates the
+  teal-green entrance. (4) The ZAS
+  Architects project photographs (4) —
+  Artscape INTERIORS (gallery, studios,
+  offices); two show the building's
+  arched windows from inside
+  (teal-green frames, round arches) —
+  corroboration of the arched floor,
+  recorded as such; they ground no
+  facade. The drawn elevation is the
+  Keefer Street (south) front, as
+  photographed. SIGN AUDIT: the
+  building's own permanent gold name
+  sign stands on the Keefer facade — a
+  gold 'S' device above 新華中心 with SUN
+  WAH CENTRE in gold letters below, set
+  into the arched floor right of the
+  round window, flanked by decorative
+  brick corbel strips. The sign's TEXT
+  is documented (OSM name:zh-Hant; the
+  centre's own site header), but its
+  glyphs are NOT glyph-legible at
+  native resolution in the only
+  inspectable photographs (the sign
+  crop shows gold character shapes that
+  cannot be verified
+  character-by-character). Under the
+  ART-142 rule the sign is dealt as an
+  ABSTRACT GOLD BAND OF MARKS and
+  RECORDED, not transcribed — no
+  character is portrayed, none
+  approximated. The '268' numerals on
+  the entrance door glass are entrance
+  dressing (the ART-083 rule) —
+  recorded, not transcribed. The red
+  'WELCOME TO SUN WAH' banner over the
+  entrance is an event banner —
+  dressing. Tenant fascias and
+  storefront signs are dressing.
+  INTERIOR lettering recorded, not
+  transcribed (the ART-121 rule): the
+  elevator-lobby wraps and the mall's
+  interior tenant signage. PORTRAIT:
+  master-c accepted with NO correction
+  (ground floor with the brick arch +
+  teal-green framed entrance and
+  dark-awning storefronts; one floor of
+  large rectangular windows with
+  exactly ONE lit window unit (two
+  sashes); one floor of small arched
+  windows + the round window + the gold
+  sign dealt as an abstract band of
+  marks; the two open parking deck
+  levels dealt as one tall open section
+  with two railing bands, its plum bays
+  dealt SEE-THROUGH (the ART-136/138
+  class)). Master-a NOT CHOSEN (it
+  dealt a SURPLUS window floor between
+  the arched floor and the ground — two
+  window floors against the
+  photographed one — and put the round
+  window on that surplus floor at the
+  far right); master-b NOT CHOSEN (its
+  sign dealt large PSEUDO-GLYPH marks
+  imitating characters — the
+  approximation failure the sign rules
+  forbid; its round window dealt as a
+  solid amber disc — a false lit
+  element; the decks dealt as one
+  railed terrace, losing the two
+  levels; no ground arch); master-d NOT
+  CHOSEN (bright red-orange brick; the
+  deck bays dealt DARK ENCLOSED, not
+  see-through; the arched floor mixed
+  with deck bays at its ends; a gold
+  sign BAR with pseudo-marks; no brick
+  arch — a teal portal instead). Dealt
+  variations disclosed on the receipt:
+  the two deck levels are dealt as one
+  tall open section with two railing
+  bands; the sign band spans the facade
+  above the arched row (the
+  photographed sign is a compact group
+  within the arched floor, right of the
+  round window); the round window is
+  dealt at the arched floor's far right
+  (the photographs place it left of the
+  sign group); the arched row is dealt
+  as twelve even arches (the
+  photographs show grouped arches —
+  five west of the round window on the
+  south face, more on the west face);
+  the teal canopy is dealt as a wide
+  flat band above the arch (the
+  photographed canopy is smaller, over
+  the entrance proper); a small gabled
+  penthouse pier is dealt at the deck's
+  centre (the photographs show a
+  triangular gable element within the
+  deck level); the portrait is
+  stride-grown x 1.658 / y 2.000.
+  Build: master plum (83,15,74)
+  measured from the master's own
+  corners; content 2366×828 flattened
+  to the family plum (89,25,91) —
+  438,837 px, tight-amber asserted
+  unchanged through flattening; the
+  open decks' see-through bays measure
+  281,633 px in 77 components —
+  classified as dealt see-through, NOT
+  filled; NO interior plum pockets
+  below the deck band (no interior-slot
+  correction was needed), facade leak
+  ZERO; placement per the family
+  formula (per-axis stride: 2366×828 →
+  3924×1656 at offset (0,475), growth x
+  1.658 / y 2.000, both within the 2×
+  bound) centred on the 3924×2607
+  canvas (exactly 2× the draw rect,
+  heightPx 58); deterministic
+  (identical sha256 across two runs,
+  verified by the completion lane's
+  re-run); asset sun-wah-centre.png
+  738,441 bytes, sha256 50d9334d…,
+  installed via the chunked-append
+  writer with readback-hash verify
+  (MATCH). LIT invariant FIELD-SCOPED
+  (the gold sign band's anti-aliased
+  edges share the lit window's colour
+  family, the ART-141/147 shape):
+  exactly ONE lit element ships — one
+  large-window-floor window unit;
+  exactly 65,484 tight-amber px inside
+  the lit window's field x 1542..1940,
+  y 1405..1655; the remaining 5,562
+  tight-amber px of the asset's 71,046
+  are the sign band's edge
+  anti-aliasing, disclosed, not strays;
+  no pixel was recoloured —
+  re-confirmed in this pass's suite
+  re-run output (71,046 tight-amber px
+  total, 65,484 in-field). WO34
+  SIGNATURE LEG verified by this pass
+  FROM THE COMMIT ITSELF (pass 77's
+  method): the suite content extracted
+  from efbd618 hashes to f33d9552…
+  (byte-identical to the worktree file)
+  and verifies OK against the .sig
+  extracted from efbd618 (152 bytes);
+  manifest entry for f33d9552…: exactly
+  1. The WO34 entry ([297610723, 'Sun
+  Wah Centre'], confirmed at line 212
+  of the committed content) and the
+  registry-size assertion 144→145 (line
+  232, fossil label intact) were added
+  by the completion lane, which
+  re-signed WO34 at final content per
+  the standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossils disclosed on the receipt, not
+  cleaned: the '(The Packing House)'
+  null-check label in the older suites
+  now fronts way 299753781 (Paris
+  Block); WO34's registry-size check
+  still carries its historical label
+  'registry dresses exactly 100
+  footprints' (operative value now 145,
+  at line 232 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art158_test.mjs 30/30
+  (re-run green by this pass — the
+  painted threshold is set at ≥45% WITH
+  THE REASON STATED on the receipt (the
+  open decks are dealt see-through
+  plum; painted 49.3%, plum left
+  50.7%), and every palette count
+  matched build.py's independent counts
+  exactly); WO34 588/588 (re-run green
+  by this pass); boot test OK (re-run
+  by this pass, 180 frames); full sweep
+  ART-021..158 = 138 suites green per
+  the lane; supersede of suites 021–157
+  run ONCE by the completion lane
+  behind the two-phase count-guard
+  (BEFORE asserted 226/138/138/1; AFTER
+  verified 1/226/0/138/0/138 — the ONE
+  remaining 297610723 is suite 157's
+  protected count-recording line ('0 x
+  297610723' in its supersede note),
+  byte-untouched, the ART-153
+  precedent; the ONE pre-existing
+  299753781 is suite 152's
+  identity-chain prose ('(299753781, 53
+  W Hastings) immediately west' — the
+  Paris Block named as the Phoenix
+  Building's neighbour), fencing prose,
+  counted in both phases,
+  byte-untouched). Ledger entry
+  f078eb94af7d7ffb, verified present by
+  grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22495). The
+  lane's 147 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (none of the
+  147 paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..158). Next in chain per
+  the receipt: Paris Block (way
+  299753781, 53 W Hastings, 389.0 m);
+  312 Main excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 106): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's
+  mechanism finding).

@@ -41676,3 +41676,492 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 140 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 139 — ART-192 (Cook Block),
+  landed in a single commit ce08391
+  (181 paths) on parent 5208f50 (pass
+  139). PROVENANCE, stated plainly: the
+  original ART-192 lane ended with NO
+  final report and NO commit. An
+  audit-first completion lane audited
+  the inherited hunt/build state in
+  ~/workspace/skidz-art192-scratch/ (the
+  CRHP 2505 page and its photograph, the
+  Commons 2018 frame and crops, a live
+  full City dataset pull, the VHF
+  fetch, twelve masters with generation
+  sidecars, build.py, and a built
+  cook-block.png) and found it SOUND:
+  build.py was audited line-by-line and
+  re-run by the completion lane,
+  reproducing the inherited built file
+  byte-for-byte (deterministic
+  double-build; asset sha256
+  fd7cc1ca…); no install.py or
+  supersede.py existed in scratch —
+  nothing stale to diff. ONE inherited
+  defect was found and disclosed:
+  build.py's own printed pocket
+  component count (30,931) double-counts
+  components its row loop reprocesses —
+  the completion lane's own scipy
+  measurement gives 12,277 distinct
+  components / 144,345 px, and the pixel
+  total agrees. The completion lane
+  completed everything downstream: the
+  dataset point-in-polygon re-run, the
+  install, the registry entry, suite
+  192, the WO34 entry, the supersede,
+  the receipt, the signatures, the
+  commit, and the ledger entry (id
+  a1799203fa3b294d, actor art192-lane),
+  appended via the local-ledger-append
+  wrapper (ledger.py no longer accepts
+  direct appends) with the completion
+  provenance stated in its text. This
+  pass verified the item the established
+  way: receipt on disk, wsign verify,
+  the receipt's presence inside its
+  named commit, and the committed
+  receipt blob's sha256 matching the
+  signed file; all five signature legs
+  were additionally verified from the
+  commit itself, per pass 77's method,
+  and the proof legs were re-run by
+  this pass (from the repo root — the
+  pass-123 CWD lesson). TWO scope items
+  are carried here, NOT booked: (1)
+  ART-193 (International Village, way
+  37111511 — the chain's next, computed
+  from the shipped geometry by the
+  ART-192 lane) is IN FLIGHT at the time
+  of this pass and is NOT booked. (2)
+  The gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–139, and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-192 — COOK BLOCK
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-192.md, commit
+  ce08391): the hundred-and-seventy-second
+  advance of the RFC-004 art slice,
+  dressed 176 of 353 named polygons.
+  IDENTITY: the geometry's stored name,
+  read programmatically, is "Cook
+  Block" — and it is the building's OWN
+  name (the register's title; the
+  building was built for and by Edward
+  Cook), carried verbatim in the
+  registry and WO34. The live OSM way v7
+  (2025-03-03) carries name "Cook
+  Block", addr 105 West Cordova Street,
+  building commercial, building:levels
+  4, height 15, start_date 1892,
+  heritage yes and a heritage:website
+  link to the Canadian Register place
+  id 2505 — VERIFIED against the
+  register by this lane's predecessor:
+  the entry at that id is this building
+  at this address (Fed/Prov/Terr
+  identifier DhRs-204), so the way's
+  external identifier points at its own
+  building (the ART-149/178/181 verified
+  shape, not the ART-113 trap).
+  Geometry: 6 distinct nodes (7 raw
+  points); bounds 489.49 × 608.40 game
+  px; centroid 460.4 m from the
+  Main×Hastings anchor by the family's
+  distinct-node-centroid convention.
+  HERITAGE — DESIGNATED: the Canadian
+  Register entry CRHP 2505 (read in
+  full) records a Heritage Designation
+  under the Vancouver Charter, s.593,
+  recognition authority City of
+  Vancouver, formally recognized
+  2003/01/01, listed on the Canadian
+  Register 2005/03/07. Construction
+  1892–1909: a four storey plus lower
+  level brick building built in two
+  parts and added to over time, with two
+  adjacent but complementary front
+  facades facing West Cordova Street,
+  significant for its connection to
+  Edward Cook, pioneer Vancouver
+  contractor, land-owner and developer,
+  and as a survivor of the West Cordova
+  commercial sequence (the Savoy
+  Restaurant, Vancouver's first gourmet
+  dining room, was located in the Cook
+  Block). BUILDER: Edward Cook —
+  carried as builder, never promoted.
+  ARCHITECT / DESIGNER: n/a IN THE
+  REGISTER ITSELF — a stated negative
+  of the register's own making.
+  DATASET LEG (re-run by the completion
+  lane over the original lane's live
+  full pull of the City heritage-sites
+  dataset, 2,495 records;
+  point-in-polygon against an affine
+  fitted from this way's own OSM nodes
+  to its dealt points, max residual
+  0.014 px): ZERO records fall inside
+  this way. The Cook Block's own dataset
+  record — id 7, "Cook Block,105-109 W
+  Cordova B(M)", its street address
+  carried as 289 ABBOTT ST,
+  evaluationgroup N/A, EVERY designation
+  flag No (municipal, HRA, covenant,
+  conservation area, federal,
+  provincial, interior, landscape) —
+  shares its point with Runkle Block's
+  id 6 (eval B, municipal designation
+  Yes) at game px (148618.60,
+  133059.49), which falls INSIDE THE
+  RUNKLE WAY, 10.61 px (0.33 m) east of
+  the shared Cook–Runkle polygon edge —
+  OUTSIDE this way (ART-187 measured
+  both records inside Runkle's way from
+  the other side; the two measurements
+  agree). The dataset's all-No flags on
+  its own Cook record against the CRHP
+  designation is a SOURCE VARIANCE,
+  disclosed, never settled — the
+  register designation governs the
+  stated status. The dataset's address
+  range 105-109 W Cordova rides beside
+  the register/OSM 105 W Cordova,
+  disclosed. Nearest other record:
+  Central City Mission id 5 at 22.1 m
+  OUTSIDE, fenced. VHF: the Site Finder
+  page for 105 W Cordova returns Page
+  Not Found — no VHF page for this
+  building. FENCES: Runkle Block (way
+  136570550, ART-187) — the pair share
+  the dataset point AND a polygon edge;
+  the boundary between the two buildings
+  is proven from the geometry and the
+  photographs, never from the dataset
+  point. The red parkade structure at
+  the Commons frame's west edge and the
+  buff-brick building at its east edge
+  are neighbours, fenced by subject.
+  Other Cook Blocks elsewhere are fenced
+  by address/coordinates.
+  PHOTOGRAPHS AND SIGNS: TWO inspectable
+  photographs of this building itself
+  ground the portrait, judged
+  sequentially first-hand. (1) Wikimedia
+  Commons "Cook Block in Vancouver, BC
+  in 2018.jpg" (photographed 2018-10-08;
+  original 3456×4608, SHA-1 ba107f33…
+  per the Commons imageinfo; the hunt's
+  1280 px copy sha256 39b6b2ff…),
+  showing the SOUTH (West Cordova)
+  elevation: the WEST half in pale
+  painted brick — top floor four
+  round-arched double-hung windows
+  (red-brown frames, multi-paned upper
+  sashes), a dentil band below the
+  parapet, the heavy bracketed cornice,
+  two stacked oriel bay windows (storeys
+  2 and 3, four lights each), stone
+  stringcourses, rusticated stone piers
+  at the ground floor; the EAST half in
+  red brick — top floor four
+  round-arched windows (blue frames)
+  under a corbelled brick parapet band,
+  storeys 2–3 four flat double-hung
+  windows each under continuous
+  rough-dressed sandstone lintel bands
+  (blue frames, stone sills), stone
+  piers at the ground floor. (2) The
+  CRHP page's own photograph (image
+  4928, captioned "South elevation" in
+  the register entry; the hunt's large
+  copy sha256 9a83e3ac…) — an earlier
+  state (the eastern storefront then a
+  café frontage) corroborating the
+  massing and the window counts. The
+  drawn elevation is the south (West
+  Cordova) elevation in both frames.
+  (ART-187 fenced a Commons Cook Block
+  frame that showed only Runkle's edge;
+  the 2018 file grounding this portrait
+  was judged first-hand here against the
+  register description, the dataset
+  record and the OSM address — it
+  depicts this building's full Cordova
+  elevation.) SIGNS: the tenant fascias
+  "IGNITE" (west storefront) and
+  "TATTOO" with its "GASTOWN" window
+  roundel (east storefront) in the 2018
+  frame, and the café storefront and
+  round sign of the CRHP frame's era,
+  are TENANT DRESSING across time —
+  recorded, not transcribed; the fascias
+  are dealt as plain panels. NO
+  permanent building name lettering and
+  no address numerals are glyph-legible
+  on the drawn elevation in any
+  inspectable photograph — none is
+  portrayed.
+  GENERATION AND BUILD: 12 media calls,
+  12 masters landed, 0 failures (each
+  generation sidecar records status ok).
+  MASTER-K CHOSEN, ACCEPTED CLEAN, NO
+  correction (1920×1280, sha256
+  05081ee7…): joined silhouette, four
+  storeys, both halves at their
+  documented counts, exactly ONE lit
+  window (the east half's fourth
+  top-floor arched window), no text —
+  the original lane's pick, confirmed by
+  the completion lane's own judging.
+  Rejected: master-a (three storeys — a
+  full floor missing on both halves);
+  master-b (the halves split by a
+  full-height plum gap, reading as two
+  buildings; the whole west bay lit);
+  master-c (split silhouette; west half
+  one bay level); master-d (three
+  storeys; two side-by-side bays
+  invented on one level); master-e
+  (invented flat windows flanking both
+  west bays; an oversized glow wash
+  around the lit window); master-f
+  (split silhouette; multiple lit panes
+  in the upper bay); master-g (the frame
+  crops the ground floor; east half a
+  floor short); master-h (frame cropped
+  at the base; east half a floor short);
+  master-i (the west bays dealt with
+  strongly splayed perspective
+  side-lights, distorting the shallow
+  oriel form); master-j (split
+  silhouette; frame cropped at the
+  base); master-l (an invented extra
+  floor of arched windows on the west
+  half between the cornice and the upper
+  bay; splayed bay side-lights). DEALT
+  VARIATIONS DISCLOSED: (1) the west
+  bays are dealt narrower and centred
+  (about 40% of the half's width)
+  against the photographed bays spanning
+  most of the half width; (2) the east
+  storefront is dealt as four plain dark
+  openings between stone piers and the
+  west storefront as plain dark glazing
+  under a plain black fascia band — the
+  photographed shopfront fit-outs and
+  both tenant fascias are dressing,
+  dealt plain; (3) the two halves'
+  parapet bands are dealt as drawn by
+  the master (dentil band west,
+  corbelled band east), as photographed
+  in kind. BUILD (family pipeline):
+  content bbox 1541×1147 by the largest
+  4-connected component of non-plum;
+  growth x 0.635, y 1.134 (inside the 2×
+  cap). Background flattened onto family
+  plum (89,25,91) at euclidean threshold
+  60 from the master's plum — restated
+  WITH ITS REASON on the receipt (the
+  facade's near-black glass sits at dist
+  ~91 from the master plum and the brick
+  shading's 5th percentile at ~62, so
+  the family 110 would flatten glass and
+  shading into the field; 60 keeps the
+  glass and ≥95% of the brick shading
+  while flattening the plum fringe):
+  245,110 content-bbox px flattened.
+  Interior pockets ring-median restored
+  on the placed canvas: 12,277 distinct
+  components, 144,345 px (measured by
+  the completion lane with scipy on the
+  shed canvas; build.py's own printed
+  component count, 30,931, double-counts
+  components its row loop reprocessed —
+  the pixel total agrees; the disclosed
+  inherited defect). Asset
+  cook-block.png, 979×1301 (exactly 2×
+  the draw rect: bounds 489.49 × (608.40
+  + heightPx 42)),  sha256 fd7cc1ca40d666
+  aadf1ff8834a7e26a491161b79ca549fa3b1df
+  6d2741a0e7b9. CENSUS (shipped asset):
+  painted 97.5%; pale 327,163 px (the
+  painted west half, the stone
+  lintels/stringcourses and the east
+  storefront piers in one band); dark
+  mass 480,516 px (the dark glass and
+  the ink in one band); red brick band
+  134,468 px (the east half's brick
+  field); night mass 56.9% of all
+  pixels. LIT, FIELD-SCOPED: the lit
+  window is split by its own horizontal
+  sash bar into TWO dealt-amber
+  components (2,049 px and 2,330 px —
+  the ART-181/182 mullion-split shape),
+  with its glow-wash satellite
+  components at its west edge; the field
+  is the union of the two window
+  components, x 874..934, y 220..442.
+  Dealt-amber 4,451 px in-field /
+  exactly 32 px OUTSIDE (14 components,
+  the largest 11 px — dispersed brick
+  speckle; ZERO dealt components ≥30 px
+  outside the field); tight-amber 331 px
+  in-field / exactly 0 px outside.
+  Never recoloured to force a band.
+  Saved-file enclosed-plum leak ZERO,
+  UNSCOPED (only 4 plum components on
+  the saved file, all border-connected;
+  no see-through fabric dealt); border
+  4,548 of 4,560 px exactly (89,25,91)
+  within 12 (99.7% — the silhouette
+  touches the canvas edges at 12 px
+  where the facade spans the full draw
+  rect; stated, not rounded up).
+  Deterministic double-build hash-equal;
+  installed via the chunked-append
+  writer (readback hash MATCH); visual
+  audit passed pre-install.
+  GATES, re-run by this pass from the
+  repo root: suite 192 25 PASS / 0 FAIL
+  (25 checks run, ending "ART-192 OK";
+  dealt-amber components ≥30 px outside
+  the lit field ZERO, tight-amber
+  components ≥30 px outside ZERO,
+  enclosed-plum leak ZERO unscoped —
+  re-confirmed in the re-run output) ·
+  WO34 724/724 · BOOT OK (180 frames) ·
+  full ART sweep 173 pass / 0 fail by
+  exit code (172 suites 021–192 +
+  WO34), zero failures. The completion
+  lane's own re-runs agree (suite 192
+  25/25, WO34 724/724, sweep 173 green,
+  BOOT OK).
+  SIGNATURES, verified by this pass FROM
+  THE COMMIT ITSELF (pass 77's method):
+  all five deliverables' committed blobs
+  hash to their signed hashes — receipt
+  990f9dca…, asset fd7cc1ca…,
+  building-art.js b87f781f…, suite 192
+  697cfb6c…, WO34 a429b448… — every
+  extracted .sig is 152 bytes and
+  verifies OK against the extracted
+  committed content, and the manifest
+  holds exactly 1 entry per hash. WO34
+  leg in particular: the committed WO34
+  content carries the entry [136570547,
+  'Cook Block'] at line 246 and the
+  registry-size assertion
+  BUILDING_ART.size === 179 at line 266
+  (the fossil label 'registry dresses
+  exactly 100 footprints' intact), and
+  the lane re-signed WO34 at its final
+  content per the standing entry rule —
+  the ART-129 failure mode did not
+  recur.
+  SUPERSEDE (the lane's, run ONCE behind
+  the two-phase count-guard, suites
+  021–191): dressed 175 → 176 (170
+  operative dressedNamed.length lines +
+  suite 165's dressed === variant),
+  registry 178 → 179 (27 operative size
+  lines), null example Cook Block
+  (136570547) → International Village
+  (37111511); 136570547 ×213 → ×3;
+  37111511 ×3 → ×213; "Cook Block" ×32 →
+  ×7; "International Village" ×4 → ×29;
+  suite 165's variant phrasings
+  ('registry holds 178 entries',
+  'audit: 175 named polygons dressed',
+  dressed === 175) and suite 166's 'of
+  353' variant moved in the same guarded
+  pass; protected way-id totals
+  byte-untouched. AFTER state verified
+  by independent grep by this pass over
+  suites 021–191 (NOT re-run): 170 ×
+  'dressedNamed.length === 176' plus 1 ×
+  'dressed === 176' (suite 165's
+  variant) / 0 × '=== 175' / 27 ×
+  'BUILDING_ART.size === 179' / 0 ×
+  'BUILDING_ART.size === 178' /
+  136570547 ×3 — protected NEXT-chain
+  prose only, one each in suites 189,
+  190 and 191 / 37111511 ×213 (210 new
+  operative + 3 protected NEXT prose) /
+  "Cook Block" ×7 / protected ids
+  byte-untouched at the recorded counts:
+  224056912 ×12, 299756769 ×12,
+  299756768 ×12, 390908516 ×12,
+  136258919 ×11, 1190904678 ×11,
+  297968282 ×12, 136570550 ×12,
+  136570553 ×12, 147224794 ×12,
+  297468436 ×12, and 295769098 ×11 over
+  suites 021–190 plus exactly ×1 in
+  suite 191's own fencing prose (its
+  subject matter, outside the superseded
+  set) = ×12 over 021–191 / suite 132's
+  'litAll === 16500' ×1 present / suite
+  152's diff in ce08391 is exactly its
+  two operative lines, and BOTH of its
+  protected lines are byte-identical
+  across 5208f50, ce08391 and the
+  worktree — measured by this pass: the
+  SUPERSEDE NOTE's first line (line 161)
+  hashes 86a0397c… and the
+  count-recording line (line 167, the
+  'dressedNamed.length === 155' line)
+  hashes b4a836bf…, both under the
+  with-newline sha256 convention (sed
+  line extraction). The two hashes that
+  passes 132–139 and the lanes' receipts
+  respectively cite are TWO DIFFERENT
+  LINES of the same note block, each
+  byte-untouched — the standing
+  discrepancy is resolved by
+  measurement, not just carried.
+  (Suite 192's own occurrences of its
+  subject id are its own subject matter,
+  outside the superseded set.) Ledger
+  entry a1799203fa3b294d verified
+  present by grep in the ledger by this
+  pass (exactly 1 hit, actor
+  art192-lane, ts 2026-11-26T21:40:38Z)
+  — appended by the completion lane via
+  the local-ledger-append wrapper, as
+  its text states. The lane's 181 paths
+  are status-clean — re-verified by this
+  pass (0 of the 181 paths appears in
+  git status; the pre-existing
+  tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..192). NEXT, re-verified
+  from the shipped geometry by the
+  ART-192 lane: International Village
+  (way 37111511, 466.3 m) — ART-193, in
+  flight at the time of this pass; then
+  Murrin Rectifier Station (136962420,
+  468.3 m), then Settlement Building
+  (297830916, 468.6 m), then Woodward's
+  pedestrian bridge (363413673, 471.3 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 140): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

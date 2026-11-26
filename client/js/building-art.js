@@ -8564,6 +8564,158 @@ export const BUILDING_ART = new Map([
   // 394.4 m from the anchor.
   // Receipt: receipts/RFC004-ART-162.md.
   [1496426575, 'lore-krill-housing-co-operative'],
+  // ART-163: The FOMO (way 297468428) —
+  // the geometry's name is the TENANT's:
+  // The FOMO Gallery, a 2,000 sq ft events
+  // venue (12794187 Canada Inc) that held
+  // Unit 100 (the ground floor) of the
+  // building at 221 East Georgia Street
+  // c. 2021-2023; a venue listing marks it
+  // permanently closed and a 2024 account
+  // states it no longer exists. The
+  // BUILDING is the three-storey brick
+  // block at 221 East Georgia (built 1912
+  // per the City property-tax record for
+  // PID 015-662-128, Lot 12 Block 17 Plan
+  // VAP184 DL196 — single-source; NO
+  // architect found in any source read).
+  // The way's own addr tags read 221 Main
+  // Street — a CONFLICT, disclosed: the
+  // polygon stands on the north side of
+  // E Georgia ~150 m east of Main, and the
+  // venue's own site, the City business
+  // licence records and the tax record
+  // (postal V6A 1Z6) all place the building
+  // at 221 E Georgia, which governs. The
+  // ground floor's earlier occupant was
+  // 221A Artist Run Centre (2008 - exited
+  // 2020-03-31), which took its NAME from
+  // this address; the space housed the
+  // Pollyanna Library 2017-2020. ONE whole
+  // narrow building, 7.2 x 23.0 m, flat
+  // roof (satellite overlay, sha256
+  // bda7cb09...), fronting SOUTH onto
+  // Georgia. Neighbours fenced: WEST the
+  // unnamed six-storey building (way
+  // 136962430); EAST the Lore Krill
+  // co-op's SECOND building (way
+  // 297468429; OSM addr 239 E Georgia,
+  // ART-162's sources gave 230 — the
+  // sibling's own conflict, not this
+  // building's); ACROSS Georgia the King
+  // Block (222-226 E Georgia) and the
+  // London Hotel (208-212 E Georgia).
+  // HERITAGE NEGATIVE two ways: the City
+  // heritage-sites dataset at 300 m
+  // returns 67 records, NONE at this
+  // address and NONE inside the way's
+  // bounds (nearest are the neighbours
+  // above); the cached full CRHP
+  // Vancouver list (333 rows) holds 0
+  // hits for the address. Zoning HA-1A
+  // (tax record) is zoning only, never
+  // heritage. PORTRAIT: the Georgia
+  // (south) elevation. The GROUND FLOOR is
+  // grounded in THREE inspectable
+  // photographs judged sequentially — the
+  // ArtsBuild Ontario 221A case study's
+  // captioned "221A's flagship space on
+  // E Georgia (2014)" frame (PDF-extracted,
+  // sha256 62b18bf5...) and two FOMO-era
+  // Eventective frames (sha256 abe40958...,
+  // 08930489...) — one consistent black
+  // storefront system across both
+  // tenancies: full-height glazing in
+  // black frames (large window west,
+  // glass double doors centre, window
+  // pair east), black tile surround, a
+  // black fascia band and a dark bulkhead
+  // beam. The UPPER FLOORS are
+  // UNPHOTOGRAPHED after an exhausted
+  // hunt (Commons geosearch 250 m holds
+  // NO photograph of this building; the
+  // Flickr static CDN rate-limited the
+  // hunt — 429, scope stopped, disclosed;
+  // a Wayback image fetch returned HTML)
+  // and are dealt JUDGEMENT from the
+  // documented facts: three storeys (the
+  // way's building:levels tag), weathered
+  // dark brick (the sliver visible above
+  // the storefront beam in the dusk
+  // frame), two windows per floor, flat
+  // parapet. The case study's other
+  // frames depict 825 Pacific and the
+  // King Block across the street —
+  // fenced. NO permanent name sign of the
+  // building is documented — none
+  // portrayed: 221A's lit box sign and the
+  // FOMO fascia letters + door decals are
+  // TENANT dressing, recorded, not
+  // transcribed; the fascia is dealt
+  // PLAIN black. No address numerals are
+  // legible in the grounding photographs
+  // — none dealt. Master-a accepted
+  // CLEAN (no correction): correct three
+  // storeys, the grounded storefront
+  // layout, blank fascia, exactly ONE lit
+  // window. Master-b NOT CHOSEN (three
+  // brick floors over the storefront —
+  // four storeys against the documented
+  // three — plus invented stone string
+  // courses). Master-c NOT CHOSEN (the
+  // storefront dealt as solid black
+  // panels, its glazing lost). Master-d
+  // NOT CHOSEN (an invented stone cornice
+  // cap and a mid-height string-course
+  // ledge; storefront panelled solid).
+  // Dealt variations disclosed: the upper
+  // windows are dealt as tall two-sash
+  // units and their two-per-floor rhythm
+  // is JUDGEMENT (unphotographed floors);
+  // the doors are dealt panelled glass
+  // (the photographs show flat glass
+  // doors under tenant decals); the brick
+  // is dealt uniform dark grey (the
+  // photographed sliver reads weathered
+  // grey-brown); the slim pale parapet
+  // coping is dealt from the flat-roof
+  // satellite reading. Build: master plum
+  // (98,41,80) measured from master-a's
+  // own corners; content 656x1831
+  // flattened to the family plum
+  // (89,25,91) — 204,061 px, lit asserted
+  // unchanged through flattening; interior
+  // plum pockets filled with their ring
+  // median (3,082 pockets, 118,898 px —
+  // the ART-120/121/146 interior-slot
+  // class at texture scale: master-a's
+  // gradient plum background put the dark
+  // brick/glass texture's anti-alias
+  // speckle within the flatten threshold;
+  // the fill restored each speck from its
+  // own ring; the built asset was audited
+  // visually and reads clean), facade leak
+  // ZERO (edge-connected flood fill on the
+  // final asset); placement per-axis
+  // stride 656x1831 -> 462x1538 (growth
+  // x 0.704 / y 0.840, within the 2x
+  // bound) on the 462x1538 canvas (exactly
+  // 2x the draw rect); deterministic
+  // across two runs (identical sha256).
+  // LIT: exactly ONE lit element — one
+  // window on the second dealt floor; the
+  // lit invariant is FLAT on the family's
+  // tight-amber band (no amber-family
+  // fabric on this building): exactly
+  // 19,760 lit px, ALL inside the lit
+  // window's field x 290..364,
+  // y 661..949 — speckle outside ZERO.
+  // Asset 462x1538, sha256 8613986cffbcfcc
+  // 7ec729c2e8c1e2a932eb55af6ff46d561602f
+  // 01d68ee6ae24.
+  // 394.8 m from the anchor.
+  // Receipt: receipts/RFC004-ART-163.md.
+  [297468428, 'the-fomo'],
 ]);
 
 export function buildingArtKey(building) {

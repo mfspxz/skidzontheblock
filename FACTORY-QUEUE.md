@@ -21604,4 +21604,208 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 79 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 78 — ART-132 (Lotus Light
+  Temple), landed in a single commit
+  98f77c8 (121 paths). The entry below
+  was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; the WO34 signature leg was
+  additionally verified from the commit
+  itself, per pass 77's method. ART-133
+  (Victory House, way 297829057) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. Boundaries stand as
+  the receipts state them: no entry
+  below promotes a boundary its receipt
+  did not.
+- RFC004 ART-132 — LOTUS LIGHT TEMPLE
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-132.md, commit
+  98f77c8): the hundred-and-twelfth
+  advance of the RFC-004 art slice,
+  dressed 116 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (12,835
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 98f77c8, and the
+  committed receipt blob sha256
+  3c030c5d… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY PROVEN BEFORE
+  ANY MASTER WAS TRUSTED: live OSM way
+  297424756 v3 = the Lotus Light Temple
+  （華光雷藏寺）, a temple
+  (building:levels=2, start_date=1996,
+  name 華光雷藏寺 / Lotus Light Temple);
+  NO addr, wikidata or heritage tags on
+  the way — the ART-113 check ran:
+  nothing to distrust, nothing to lean
+  on. Address 347 E Hastings Street,
+  V6A 1P3, from the operator's own site
+  and the temple's Facebook; the temple
+  est. 1996 is corroborated by its own
+  30th-anniversary (1996–2026) posts.
+  The society's #200-357 E Hastings
+  office address is the EAST
+  neighbour's building — disclosed,
+  fenced. The Facebook rebuild/relocate
+  appeal is a PROPOSAL, fenced (the
+  ART-117 rule). STOREYS: TWO, no
+  conflict across sources. Architect
+  NOT FOUND (negative stated plainly).
+  BOTH ART-131 FLAGS CONFIRMED AND
+  HANDLED: the shipped geometry carries
+  the temple's name DOUBLE-ENCODED via
+  a windows-1252 lens (0x85→U+2026
+  etc.) — the suite pins the byte-
+  decode to 華光雷藏寺 and the WO34 entry
+  was inserted programmatically from
+  the geometry's own string, never
+  typed; the Tweedale Block (way
+  297424755, ART-124) is the physical
+  WEST neighbour, fenced (the suite
+  asserts its registry key stays
+  'tweedale-block'). HERITAGE NEGATIVE
+  proven two ways (the ART-130 best
+  practice): the City heritage-sites
+  dataset distance query (300 m)
+  returned 65 hits including the
+  Tweedale Block (341) and the
+  Salvation Army Temple (301), NONE at
+  347; the full CRHP list carries 0
+  hits for the temple — the single
+  '347' hit is Hartney Chambers, 347
+  WEST PENDER, a different building,
+  fenced — not on the Vancouver
+  Heritage Register, no CRHP entry.
+  PHOTOGRAPHS judged SEQUENTIALLY
+  (ART-105 rule): a face-on Instagram
+  photograph of the built front grounds
+  the portrait, judged with native
+  crops and proven UNMIRRORED glyph-by-
+  glyph. ELEVATION DRAWN: the NORTH
+  (E Hastings, address) elevation, west
+  at LEFT — the family convention
+  (ART-124/128). SIGN AUDIT: the band
+  reads 華光雷藏寺 LEFT-TO-RIGHT as
+  installed, glyph-verified character
+  by character → PORTRAYED. The
+  medallions are DEVICES: their micro-
+  character interiors are not glyph-
+  legible, so they are dealt as plain
+  gold discs and their interiors
+  RECORDED, NOT TRANSCRIBED. The deer–
+  wheel–deer device is shape-verified
+  and portrayed as dealt. Event banners
+  are DRESSING, dealt as plain red
+  panels. The '347' numerals are not
+  photograph-visible → RECORDED, NOT
+  TRANSCRIBED. MASTERS (sequential
+  audit): master-a ACCEPTED (glyphs
+  correct at native crops); masters
+  b/d REJECTED (the stack inverted —
+  windows dealt above the band);
+  master-c REJECTED (a two-tier pagoda
+  dealt for the pavilion, the porch a
+  third of its photographed width).
+  BUILD (native pixels only, zero
+  resampling): two-step background
+  flattening, measured — the master's
+  plum gradient spans dist 0..20 from
+  its modal while the building's plum-
+  brown shadows sit at dist ≥27, so a
+  single ≤30 rule (which ate 17,384
+  shadow px) was REJECTED in favour of
+  the two-step rule; interior plum
+  measured and classified (ART-120
+  rule): 35 px of anti-alias speckle on
+  the asset, leak class ZERO; a
+  uniform-stride column shed 1798 → 857
+  and the ART-128 row growth plan
+  (lit-field rows exactly once)
+  1233 → 2047, to exactly 2× the draw
+  rect (857×2047); the built asset
+  passed visual audit (the ART-119
+  rule) — glyphs still legible at asset
+  scale. LIT INVARIANT HONESTLY SCOPED
+  (the ART-116/122 precedent): the
+  facade's gold fabric shares the lit
+  window's amber family (the naive
+  predicate counts 40,793 px in the
+  master), so the suite's calibrated
+  flat-fill predicate pins exactly
+  3,642 lit px on the asset, ALL inside
+  field x 390..495, y 1102..1261, zero
+  strays, with the facade-wide
+  calibrated count of 16,500 px
+  disclosed beside it. Asset 857×2047,
+  sha256 f7c0bc98… (1,046,546 bytes),
+  installed by the chunked-append
+  writer with readback-hash verify; the
+  committed asset blob re-verified by
+  this pass from 98f77c8 at f7c0bc98…,
+  matching the signed file (manifest
+  entry exactly 1). WO34 SIGNATURE LEG
+  — verified by this pass from the
+  commit itself (pass 77's method):
+  the lane added its entry (registry
+  118→119, the name inserted
+  programmatically from the geometry's
+  own double-encoded string) and RE-
+  SIGNED tools/wo34_art_test.mjs at
+  final content per the standing WO34
+  entry rule — the suite content
+  extracted from 98f77c8 (sha256
+  3ad809cb…) verifies OK against the
+  .sig extracted from 98f77c8, manifest
+  entry for 3ad809cb… exactly 1, .sig
+  152 bytes. The ART-129 failure mode
+  did not recur. SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all
+  five deliverables (receipt, asset,
+  suite, registry, WO34), manifest
+  entries exactly 1 each, every .sig
+  152 bytes, all committed inside
+  98f77c8; the lane's 121 paths status-
+  clean after its post-commit restore
+  (closure pass 78 landed mid-lane
+  touching only FACTORY-QUEUE.md — no
+  path overlap), sibling dirt
+  untouched. PROOF: suite 28/28;
+  supersede run ONCE behind a two-phase
+  count-guard (all phase-1 counts
+  asserted) and grep-verified in phase
+  3 ('=== 115' / '115 dressed' zero
+  remaining; the temple's way id
+  survives only in 021–030 history
+  lines and ART-130's historical
+  header); full sweep ART-021..132 all
+  green, WO34 484/484 (registry 119),
+  boot test OK (the ART-132 suite and
+  WO34 re-run green by this pass).
+  Ledger entry 16317e553915a667.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the
+  live v15 bundle (which carries
+  through ART-072); it rides the next
+  deploy (v16, with ART-073..132).
+  Next: Victory House (way 297829057),
+  ART-133, in flight.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 79): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).
 

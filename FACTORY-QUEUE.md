@@ -30797,3 +30797,278 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 112 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 111 — ART-164 (Lore
+  Krill Housing Co-op), landed in a
+  single commit f7bf3d7 (153 paths) on
+  parent 62872bb (pass 111). It was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-165
+  (New World Hotel;Tamura House, way
+  297829611 — a semicolon name, two
+  names in one geometry) is IN FLIGHT
+  at the time of this pass and is NOT
+  booked. The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–111, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-164 — LORE KRILL HOUSING
+  CO-OP BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-164.md, commit
+  f7bf3d7): the
+  hundred-and-forty-fourth advance of
+  the RFC-004 art slice, dressed 148 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (17,237 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside f7bf3d7, and the committed
+  receipt blob sha256 9ad69fbb…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  SIGNATURES verified by this pass FROM
+  THE COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from f7bf3d7 is 152 bytes
+  and verifies OK against the extracted
+  committed content, and manifest
+  entries are exactly 1 each — receipt
+  9ad69fbb…, asset
+  lore-krill-housing-co-op.png
+  c88f495f…, building-art.js
+  3bdeb440…, suite 164 0177308d…, WO34
+  36b79df0…. IDENTITY — proven FRESH by
+  the lane: ART-162's and ART-163's
+  fencing prose about this way was
+  treated as a pointer, not evidence,
+  and no fact was imported from it. The
+  geometry's name IS the building's own
+  name: Lore Krill Housing Co-op, the
+  co-operative's SECOND building, at
+  239 East Georgia Street. Way
+  297468429, 398.2 m from the Main ×
+  Hastings anchor by the node-centroid
+  convention. ARCHITECT: JYW
+  Architecture Inc. (Joe Y. Wai), from
+  the firm's own project record read in
+  full: 97 dwelling units, 10 storeys,
+  5,000 sf of ground-floor commercial,
+  HA-1A zoning, completed July 2002,
+  $12M, reddish brick + muted textured
+  concrete + glass. FENCED, NOT
+  IMPORTED: Henriquez Partners
+  Architects and the 2004 Governor
+  General's Medal belong to the CORDOVA
+  SIBLING (65 West Cordova, ART-162) —
+  the Canadian Architect project record
+  for that building, read in full,
+  gives Henriquez, 86+20 units, May
+  2002, $11M; none of it is this
+  building's fact. IDENTITY CHAIN: the
+  City non-market-housing inventory
+  point for 239 E Georgia (IndexNum
+  386; its design fields sum to exactly
+  97 units; occupancy 2002) falls
+  INSIDE this way, while the 65 W
+  Cordova point (106 units) falls
+  inside ART-162's way. Council's 2003
+  Woodward's update, read in full,
+  gives two buildings and 203 units in
+  total at 65 W Cordova + 239 E
+  Georgia — 106 + 97 = 203, reconciled
+  exactly (the fetched text's run-
+  together "2030 units" and "239127
+  East Georgia" are disclosed on the
+  receipt as an extraction artefact,
+  not figures). TAX RECORD: Strata Plan
+  LMS4618 — 8 strata lots addressed
+  223–237 E Georgia, year_built 2002 on
+  every lot. ADDRESS CONFLICT — this
+  building's own, disclosed, never
+  settled silently: 239 GOVERNS, on
+  five sources (the way's own OSM tags,
+  JYW's project record, BC Housing, the
+  City NMH inventory, Council). 230
+  appears ONLY in CHF BC's summary
+  prose, while CHF BC's own address
+  field reads "239 East Georgia
+  Street*" — one source contradicting
+  itself, verified first-hand by the
+  lane from the cached CHF data. The
+  way's OSM building:levels=1 tag is
+  FLATLY WRONG against the documented
+  10 storeys — disclosed, not followed
+  (the ART-145/152 geometry-tag rule).
+  HERITAGE — NEGATIVE, proven two ways:
+  (1) the City heritage-sites dataset
+  300 m query, run live: 65 records,
+  NONE inside the way's bounds and none
+  at 239 or 230 E Georgia. (2) The
+  estate's cached full CRHP Vancouver
+  list (sha256 51e0b1e1…): 0 hits. The
+  site's HA-1A zoning is district-level
+  only, never a heritage listing or
+  designation, stated at that level.
+  PHOTOGRAPHS, every one judged
+  SEQUENTIALLY with PIL crops (the
+  ART-105 rule): the portrait is
+  grounded in the architect's own two
+  frames — Lore1 (sha256 fa117a4c…),
+  the whole Georgia elevation, and
+  Lore2 (8cc69a47…), upper-floor fabric
+  and the roof pergola. Only the two
+  files NAMED for this project were
+  taken from the JYW one-pager; the
+  preceding-project images on it are
+  fenced and ground nothing here. CHF
+  BC's featured frame (9ef0bc1b…)
+  depicts the COURTYARD elevation —
+  corroboration, not ground. Wikimedia
+  Commons holds NO photograph of this
+  building — hunt limit disclosed on
+  the receipt. SIGNS: NO name sign is
+  documented in any inspected source —
+  none portrayed, none invented. The
+  blue podium banner visible in Lore1
+  is changeable dressing — recorded,
+  not transcribed. PORTRAIT — master-a
+  accepted CLEAN, no correction.
+  Master-b NOT CHOSEN (a flat two-bay
+  west step; the tower dealt too
+  central). Master-c NOT CHOSEN (an
+  invented cascading slab diagonal and
+  double-height glass). Master-d NOT
+  CHOSEN (a flat annex, an invented
+  tower door, awning slabs). FIVE dealt
+  variations disclosed on the receipt.
+  BUILD: asset
+  lore-krill-housing-co-op.png
+  3024×2216, 1,512,801 bytes, sha256
+  c88f495f…, installed by the 64 KB
+  chunked-append writer with readback
+  sha256 MATCH, deterministic across
+  two runs; content 1803×1036;
+  flattened 364,503 px to family plum,
+  the lit count asserted unchanged
+  through flattening; interior plum
+  pockets filled with their ring median
+  (847 pockets, 4,840 px — the
+  ART-120/121/146 interior-slot
+  correction class); facade leak ZERO;
+  growth x 1.677 / y 2.000; heightPx 42
+  by the family's ID-based FNV formula
+  over the way id; painted 75.5%, night
+  mass 28.3%, reddish-brown brick
+  912,916 px, cream balcony bands
+  1,183,432 px, near-black glass
+  1,455,840 px, plum left 24.5%. LIT
+  invariant scoped to the DEALT-AMBER
+  BAND (the ART-150/162 shape): the lit
+  window's shaded pane falls below the
+  family's tight-amber line, so the
+  invariant is asserted on the dealt
+  band that actually isolates it and
+  the master was NOT recoloured to
+  force the family band — exactly 6,766
+  dealt-amber px, ALL inside the lit
+  window's field x 2093..2218, y
+  1314..1448, speckle outside ZERO
+  (tight-amber core 2,954 px) —
+  re-confirmed in this pass's suite
+  re-run output (6,766 dealt-amber px
+  total, 6,766 in-field, facade-wide
+  identical — zero strays). WO34
+  SIGNATURE LEG verified by this pass
+  FROM THE COMMIT ITSELF (pass 77's
+  method): the suite content extracted
+  from f7bf3d7 hashes to 36b79df0…
+  (byte-identical to the worktree file)
+  and verifies OK against the .sig
+  extracted from f7bf3d7 (152 bytes);
+  manifest entry for 36b79df0…: exactly
+  1. The WO34 entry ([297468429, 'Lore
+  Krill Housing Co-op'], confirmed at
+  line 218 of the committed content)
+  and the registry-size assertion
+  150→151 (line 238, fossil label
+  intact) were added by the lane, which
+  re-signed WO34 at final content per
+  the standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossils disclosed on the receipt, not
+  cleaned: WO34's registry-size check
+  still carries its historical label
+  'registry dresses exactly 100
+  footprints' (operative value now 151,
+  at line 238 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art164_test.mjs 29/29
+  (re-run green by this pass; its
+  thresholds carry their reasons stated
+  in the checks); WO34 612/612 (re-run
+  green by this pass); boot test OK
+  (re-run by this pass, 180 frames);
+  full sweep ART-021..164 green per the
+  lane (144 suites); supersede of
+  suites 021–163 run ONCE by the lane
+  behind the two-phase count-guard
+  (BEFORE asserted 257 × 297468429 /
+  144 × 'dressedNamed.length === 147' /
+  protected fencing lines 2; the
+  guard's FIRST run stopped the lane on
+  its own wrong 143 expectation —
+  suite 152's marching prose line —
+  before any write; the expectation was
+  corrected, re-measured and disclosed
+  on the receipt, and the supersede
+  then ran once; AFTER verified by this
+  pass across suites 021–163: 2 ×
+  297468429 — exactly the two protected
+  fencing lines, suite 162's header
+  line 40 and suite 163's header line
+  74, byte-untouched — / 255 ×
+  297829611 / 144 ×
+  'dressedNamed.length === 148' / 0 ×
+  'dressedNamed.length === 147').
+  Ledger entry 58ca0d1ac184b45b,
+  verified present by grep in the
+  ledger by this pass (ledger-0001.jsonl
+  seq 22521, exactly 1 hit). The lane's
+  153 paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (none of the 153 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..164). Next in chain per
+  the receipt: New World Hotel;Tamura
+  House (way 297829611, 399.2 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 112): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's
+  mechanism finding).

@@ -23944,3 +23944,347 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+
+- FACTORY-QUEUE CLOSURE PASS 89 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 88 — ART-141 (Terminus Lofts),
+  landed in a single commit 3caf61b
+  (130 paths) by an audit-first
+  COMPLETION lane after the original
+  ART-141 lane died silently (see the
+  entry). This is the pass's SECOND
+  dispatch: the first pass-89 lane also
+  died silently, before touching
+  anything — HEAD still 3caf61b and
+  this file byte-untouched since pass
+  88, both verified at this pass's
+  start. The entry below was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; the ART-141
+  WO34 signature leg was additionally
+  verified from the commit itself, per
+  pass 77's method. ART-142 (The
+  Cordova, way 297829598) is IN FLIGHT
+  at the time of this pass and is NOT
+  booked. The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–88, and is NOT
+  booked. Boundaries stand as the
+  receipt states them: no entry below
+  promotes a boundary its receipt did
+  not.
+
+- RFC004 ART-141 — TERMINUS LOFTS
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-141.md, commit
+  3caf61b): the hundred-and-twenty-
+  first advance of the RFC-004 art
+  slice, dressed 125 of 353 named
+  polygons. BOOKING VERIFIED on all
+  four legs by this pass: receipt on
+  disk (10,408 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  3caf61b, and the committed receipt
+  blob sha256 981c3d68… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). INCIDENT +
+  RECOVERY: the original ART-141 lane
+  died silently (platform completion
+  with no report — the
+  ART-062/086/099/104 incident pattern)
+  after building the asset, running the
+  supersede and adding the WO34 entry,
+  but before signing, ledgering or
+  committing; the work was durable but
+  unsigned and uncommitted in the tree.
+  The completion lane audited every leg
+  independently — identity re-verified
+  against the live OSM record and both
+  register entries fetched in full, the
+  asset re-run through its suite and
+  visually audited against the
+  architects' elevation photograph, the
+  supersede end-state grep-verified,
+  the WO34 state checked, the full
+  sweep re-run green — found NO claim
+  needing correction, then wrote the
+  real receipt, signed all five
+  deliverables, ledgered, and
+  committed. The completion lane also
+  caught its own pathspec padding bug
+  ('art0021') via the pre-commit
+  staged-set assertion and fixed it
+  pre-commit, disclosed per the ART-123
+  rule. IDENTITY: way 136571587 is ONE
+  2008 building behind TWO retained
+  heritage facades — the amalgamation
+  case (the ART-110/120 pattern). Live
+  OSM way v9 (changeset 178214460):
+  building=apartments,
+  building:levels=4, addr 36 Water
+  Street, name 'Terminus Lofts'; NO
+  wikidata tag, NO heritage tag
+  (nothing to distrust, nothing to lean
+  on). The geometry's name IS the whole
+  amalgamated building's own current
+  name (strata BCS3229 'Terminus'; 50
+  homes) — the ART-131/133/140
+  counterpoint, not a tenant or
+  program. EAST — Grand Hotel: built
+  1889-90 as the Granville Hotel,
+  renamed Grand Hotel at its 1903-04
+  expansion. ARCHITECT FOUND: Noble
+  Stonestreet Hoffar, named on the
+  building's own plaque and its
+  register entry. CRHP 1521 (fetched in
+  full), filed under 'Granville Hotel'
+  with 'Grand Hotel' as its Other Name
+  — the name variant disclosed, never
+  normalized; the entry is THIS
+  building, proven by the other-name
+  field, the architect, the dates and
+  the plaque (the ART-128 check run in
+  the direction that confirms).
+  DhRs-225; formally recognized
+  2003/01/14. City heritage-sites
+  dataset (300 m query): 'Grand Hotel
+  (28-32 Water)' at 36 WATER ST,
+  evaluation B, designated Yes, HRA
+  Yes. Character-defining elements are
+  the photographed fabric:
+  segmental-arch second floor,
+  round-arch third floor, running
+  corbels, pilasters, sheet-metal
+  cornice, storefront cornice, two
+  types of cast-iron columns. The
+  Grand's building structure was
+  demolished (VHC supported the loss;
+  facade retained); a one-storey
+  street-wall addition above the facade
+  was part of the 2005 HRA scheme.
+  WEST — Terminus Hotel: built 1901.
+  ARCHITECT FOUND: Emil Guenther (CRHP
+  1525 + the plaque). CRHP 1525
+  (fetched in full): 28-38 Water
+  Street, DhRs-392, recognized
+  2003/01/14; the current structure is
+  the THIRD of the name at the site;
+  character-defining: three
+  double-height projecting bay windows
+  with flared roofs, the name 'Terminus
+  Hotel' in the pediment, sheet-metal
+  cornice, 1-over-1 windows, cast-iron
+  columns. City dataset: 'Terminus
+  Hotel' at 36 WATER ST, evaluation A,
+  designated Yes, HRA Yes. Much of the
+  hotel was destroyed by fire in 2000
+  (the plaque's date); the facade stood
+  braced by steel and its key elements
+  were reconstructed (2005 HRA record).
+  THE 2008 BUILDING: Acton Ostry
+  Architects' 'Terminus + Grand' for
+  The Salient Group, completed 2008,
+  5,250 sqm (architects' own project
+  page); the building's own City of
+  Vancouver heritage plaque states the
+  two hotels were 'rehabilitated with
+  the Grand Hotel as a single project
+  in 2008'. CONFLICTS disclosed, never
+  settled: STOREYS — OSM levels=4
+  (matches neither the 3-storey facades
+  nor the new building) · 2005 HRA
+  massing 6 behind the Grand / 5 behind
+  the Terminus, both stepped back ·
+  current realty '7 storeys' — the
+  portrait follows the photographs.
+  ADDRESSES — civic 36 Water (OSM) ·
+  CRHP 28-38 (Terminus) and 24-26
+  (Granville/Grand) · City dataset
+  28-32 (Grand) · 2005 hearing 24-36 —
+  the ranges overlap because the site
+  amalgamates both hotels. FENCED: the
+  white stone building at the east edge
+  of the elevation photograph (~18-20
+  Water, Cordage Building) and the
+  orange-red building and grey Kane
+  Block west (44-50 Water) are NOT this
+  way. The Commons photograph 'The
+  Terminus Hotel 2' depicts the SOUTH
+  (Blood Alley) elevation — recorded,
+  not drawn. The 1929 sepia photograph
+  is a HISTORIC STATE — massing and
+  identity only; its 'GRAND HOTEL'
+  window glass and projecting sign are
+  historic dressing. SIGN AUDIT:
+  PORTRAYED — the pediment band
+  'TERMINUS HOTEL', white serif
+  capitals on the dark frieze band,
+  glyph-verified letter-by-letter
+  across TWO photographs (2014 native
+  crop: TERMINU- fully legible, H and E
+  fragments through branches;
+  architects' elevation crop: the full
+  string with S and HOTEL legible; CRHP
+  1525 lists the pediment name as
+  character-defining; tree-occluded
+  letters completed only from the
+  documented name, the ART-120/129
+  rule), re-verified glyph-by-glyph on
+  a native crop of the accepted master,
+  and spot-checked again by the
+  completion lane on the 2014 crop
+  itself (TERMINU- legible, S/H/E
+  fragments through branches, exactly
+  as recorded). Recorded, not
+  transcribed: the City heritage
+  plaque's full text (dealt as a plain
+  panel on the Grand pier at portrait
+  scale — the plaque is itself a
+  source: it names both architects,
+  both build dates, the 2000 fire and
+  the 2008 single-project
+  rehabilitation); tenant storefront
+  signage ('ishara', 'obakki',
+  'WAFFLELAND', the gold transom
+  arches, door-glass 'terminus') —
+  DRESSING. The south elevation is
+  recorded, not drawn. BUILD: master-a
+  ACCEPTED (sha256 3effe007…);
+  master-b REJECTED (sha256 85cb3d37…):
+  it dealt the double-height bays as
+  single-height under an invented flat
+  window row — contradicting the
+  photographed fabric and CRHP 1525 —
+  and dealt sparkle glyphs inside its
+  lit window. Dealt variations in
+  master-a, disclosed: the Grand
+  addition floor dealt with 8 windows
+  against 6 photographed; the Grand's
+  segmental and round arch rows both
+  dealt round-arched; the Terminus
+  dentil cornice dealt above the sign
+  band (photographs: band above
+  cornice); the Terminus bays dealt
+  with three glass levels against two
+  window levels + panel photographed;
+  the sign dealt in block pixel
+  capitals against the installed serif
+  face (text exact, glyph-verified);
+  the set-back glass addition sliver
+  above the Terminus parapet in the
+  architects' photographs is not dealt.
+  Background flattening 153,319 px
+  (threshold measured against the
+  master's own modal plum (83,38,76)).
+  Interior plum pockets 40 px in 37
+  components (anti-alias speckle, the
+  ART-128/132 class — leak class ZERO).
+  Uniform-stride placement on both axes
+  (growth scale 1.2218, max source-line
+  duplication 2) to exactly 2192×3254 =
+  2× the draw rect. Asset
+  terminus-lofts.png sha256 a295f073…,
+  1,104,893 bytes, installed via the
+  chunked-append writer with readback
+  hash verified; the committed asset
+  blob re-verified from 3caf61b at
+  a295f073… by this pass, matching the
+  signed asset. The built asset passed
+  visual audit by the completion lane
+  (segmentation, both arch rows,
+  pediment, sign legibility, single lit
+  window all read correctly at asset
+  scale, checked against the architects'
+  water-street elevation photograph,
+  sha256 5d591cab…). LIT, honestly
+  scoped (FIELD-SCOPED, the ART-132
+  shape): exactly ONE lit window (Grand
+  facade, lower arch floor); the
+  Terminus cream fabric is amber-family
+  — tight-amber totals 40,769 px on the
+  asset: 11,459 inside the lit window
+  field x 231..429 / y 1700..2023 (the
+  window's two sash components 6,638 +
+  4,806 px + 15 fringe px) and 29,310
+  outside, every one measured cream
+  fabric (pediment gable, facade field,
+  bay spandrel panels, storefront
+  band). SIGNATURES VERIFIED FOR REAL
+  by the completion lane and re-verified
+  by this pass: op=verify OK on all
+  five deliverables (receipt, asset,
+  suite tools/rfc004_art141_test.mjs,
+  registry client/js/building-art.js,
+  WO34), manifest entries exactly 1
+  each at current hash, every .sig 152
+  bytes, all committed inside 3caf61b
+  (130 paths, status-clean after the
+  completion lane's post-commit restore
+  — verified by this pass: none of the
+  130 paths appears in git status).
+  WO34 SIGNATURE LEG verified by this
+  pass FROM THE COMMIT ITSELF (pass
+  77's method): the suite content
+  extracted from 3caf61b hashes to
+  191d2148… and verifies OK against the
+  .sig extracted from 3caf61b (152
+  bytes, byte-identical to the disk
+  .sig); manifest entry for 191d2148…:
+  exactly 1. The WO34 entry
+  ([136571587, 'Terminus Lofts'] in
+  EXPECTED_NAMES — confirmed verbatim
+  at line 195 of the committed content)
+  and the registry-size assertion
+  127→128 were already present from the
+  dead lane; the completion lane
+  re-signed at final content per the
+  standing entry rule and verified from
+  the commit itself — the ART-129
+  failure mode did not recur. Known
+  fossil disclosed on the receipt, not
+  cleaned: WO34's registry-size check
+  still carries its historical label
+  'registry dresses exactly 100
+  footprints' (operative value now 128,
+  line 215 of the committed content) —
+  the ART-137/138 fossil class. PROOF:
+  suite tools/rfc004_art141_test.mjs
+  28/28 (re-run green by this pass);
+  supersede end-state grep-verified by
+  the completion lane: 121 suite files
+  at the operative dressed count 125, 0
+  at stale 124; the null example moved
+  to The Cordova (way 297829598) in 121
+  files; exactly one ART-141 History
+  block in each of suites 021–030 (no
+  ART-092 duplication); full sweep
+  ART-021..141 = 121/121 suites green
+  per the completion lane, WO34 520/520
+  (re-run green by this pass) and boot
+  test OK (re-run by this pass, 180
+  frames). Ledger entry
+  007f3ab20e7f9329, verified present by
+  grep in the ledger by this pass.
+  Boundary: TEST-VERIFIED. Not in the
+  live v15 bundle; rides the next
+  deploy (v16, with ART-073..141).
+  Next in chain per the receipt: The
+  Cordova (way 297829598, 349.5 m);
+  312 Main excluded (WO-9).
+
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 89): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

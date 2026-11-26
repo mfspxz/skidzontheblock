@@ -6271,6 +6271,75 @@ export const BUILDING_ART = new Map([
   // 361.0 m from the anchor.
   // Receipt: receipts/RFC004-ART-147.md.
   [136255885, 'fortin-building'],
+
+  // ART-148: Ian Lehman Place -- way
+  // 299753766, 27 West Pender Street.
+  // Live OSM v5: building=apartments,
+  // levels=5, start_date 2000, operator
+  // British Columbia Indigenous Housing
+  // Society, roof:colour #b8b4b3; NO
+  // wikidata, NO heritage tags. ONE
+  // whole building polygon (~43.7 m of
+  // Pender frontage, north elevation
+  // drawn). The geometry's name IS the
+  // building's own commemorative name:
+  // the operator's history (BCIHS) --
+  // 'In November 2000, BCIHS opened Ian
+  // Lehman Place at 27 West Pender...
+  // designed by architect Joe Wai' --
+  // architect FOUND (Joe Wai). Name
+  // VARIANT disclosed, never normalized:
+  // the City non-market housing dataset
+  // and the operator's own archived
+  // VNHS pages spell it 'Ian Leman
+  // Place'; OSM + current BCIHS say
+  // 'Lehman' -- the geometry governs.
+  // Units 98 (City dataset record sums
+  // to 98; BC Gov news 2012 concurs).
+  // Storeys 5 (OSM tag; the photographs
+  // agree -- no second textual source
+  // states a count). HERITAGE NEGATIVE
+  // two ways: City heritage dataset
+  // 300 m query, 122 records, none at
+  // 27 W Pender; full CRHP-derived list,
+  // 0 'lehman' hits -- a 2000 building
+  // in heritage STYLE (operator: 'Van-
+  // couver Heritage style yellow
+  // brick'), not a listing. Portrait
+  // grounds in TWO Changing Vancouver
+  // rephotographs of this address
+  // (Flickr 8387246051, _b sha256
+  // 7969e076..., and 5921981301):
+  // yellow-tan brick, grey stone string
+  // bands, rusticated stone ground
+  // floor, green metal-and-glass canopy,
+  // two stacked projecting balcony bays
+  // on a round column, stepped glazed
+  // bay at the right. The entryway
+  // mural (Jerry Whitehead + tenants,
+  // Community Works Mural Project) is
+  // INTERIOR -- recorded on the
+  // receipt, not portrayed. NO name
+  // sign on the facade in either frame
+  // -- none portrayed, none invented.
+  // Build: master-a accepted with one
+  // disclosed correction (two surplus
+  // lit windows returned to the
+  // master's own dark glass; the kept
+  // lit window asserted untouched);
+  // master-b rejected (detached triple
+  // balcony column, full-height glass
+  // grid tower). Lit invariant FIELD-
+  // SCOPED against the yellow brick:
+  // 33,126 tight-amber px inside the
+  // lit window's field x 1277..1390,
+  // y 709..1005, and 269,925 brick-
+  // fabric px outside it, disclosed.
+  // Asset 2809x2697, sha256
+  // 134e3e17768be6d4024ed66b6717586895d6b768a63552bbaa7ef90ed94b07da.
+  // 365.9 m from the anchor.
+  // Receipt: receipts/RFC004-ART-148.md.
+  [299753766, 'ian-lehman-place'],
 ]);
 
 export function buildingArtKey(building) {

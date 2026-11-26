@@ -93,14 +93,14 @@ check('stored name is exactly "Dougall House"', src && src.name === 'Dougall Hou
 const distinct = new Set(src.points.map(p => p.join(',')));
 check('polygon has exactly 7 distinct nodes', distinct.size === 7, `${distinct.size}`);
 check('registry maps 299755495 to dougall-house', BUILDING_ART.get(299755495) === 'dougall-house');
-check('registry now holds 180 footprints', BUILDING_ART.size === 180, `${BUILDING_ART.size}`);
+check('registry now holds 181 footprints', BUILDING_ART.size === 181, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 177 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 177,
+check('audit: exactly 178 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 178,
   `${dressedNamed.length}/${named.length}`);
-check('null example moved on: Murrin Rectifier Station (136962420) is not dressed',
-  buildingArtKey(byId.get(136962420)) === null);
+check('null example moved on: Settlement Building (297830916) is not dressed',
+  buildingArtKey(byId.get(297830916)) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'dougall-house.png');
 check('asset dougall-house.png exists', existsSync(file));

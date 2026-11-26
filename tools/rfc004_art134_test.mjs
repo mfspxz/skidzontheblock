@@ -72,7 +72,7 @@
 // count (34,546 px) exceeds the field count; the exact
 // assertion is the field's 12,905 px. Supersedes ART-133's
 // audit: the slice audit in ART-021..133 now counts 353 named
-// polygons with exactly 118 dressed; the null example moves
+// polygons with exactly 119 dressed; the null example moves
 // to the Stanley Hotel — the geometry carries its name (way
 // 136251337).
 import { readFileSync, existsSync } from 'node:fs';
@@ -122,11 +122,11 @@ check('WO-4 storefront card funky-winker-beans still present',
 check('WO-4 storefront card the-44 still present',
   STOREFRONT_CARDS.some((c) => c.key === 'the-44'));
 
-// audit: 353 named polygons, exactly 118 dressed
+// audit: 353 named polygons, exactly 119 dressed
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 118 named polygons dressed', dressedNamed.length === 118);
+check('exactly 119 named polygons dressed', dressedNamed.length === 119);
 
 // The Packing House identity — the name is read from the
 // geometry, never retyped.
@@ -138,10 +138,10 @@ check('buildingArtKey resolves The Packing House to the-packing-house',
   buildingArtKey({ id: 136251338 }) === 'the-packing-house');
 check('the east-addition fence (way 136251324) stays dressed as swift-canadian-packing-house-extension',
   buildingArtKey({ id: 136251324 }) === 'swift-canadian-packing-house-extension');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136251337);
-check('geometry carries way 136251337 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136251337'})`,
-  buildingArtKey({ id: 136251337 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 298855116);
+check('geometry carries way 298855116 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 298855116'})`,
+  buildingArtKey({ id: 298855116 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/the-packing-house.png';

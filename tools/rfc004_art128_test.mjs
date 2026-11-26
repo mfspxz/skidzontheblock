@@ -135,7 +135,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 118 named polygons dressed', dressedNamed.length === 118);
+check('exactly 119 named polygons dressed', dressedNamed.length === 119);
 
 // Portland Hotel identity
 const ph = DTES_BUILDINGS.find((b) => Number(b.id) === 224056913);
@@ -144,7 +144,7 @@ check('way 224056913 is named Portland Hotel', ph && ph.name === 'Portland Hotel
 check('buildingArtKey resolves Portland Hotel to portland-hotel',
   buildingArtKey({ id: 224056913 }) === 'portland-hotel');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136251337 }) === null);
+  buildingArtKey({ id: 298855116 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/portland-hotel.png';

@@ -5036,6 +5036,170 @@ export const BUILDING_ART = new Map([
   // from the anchor.
   // Receipts/RFC004-ART-134.md.
   [136251338, 'the-packing-house'],
+  // ART-135: The Stanley
+  // (Stanley Hotel), 53 West
+  // Cordova Street (way
+  // 136251337) — the five-
+  // storey supportive-housing
+  // building (80 units, BC
+  // Housing owned, PHS
+  // Community Services Society
+  // operated) completed
+  // October 2023 to Henriquez
+  // Partners Architects'
+  // design (project DE419722,
+  // 33 West Cordova) behind
+  // the retained 1899 front
+  // facade of the New Fountain
+  // Hotel (CRHP 2532, two
+  // storeys plus lower level,
+  // formally recognized
+  // 2003/01/14, VHR 'B'). The
+  // way carries ONLY
+  // building=yes and
+  // name=Stanley Hotel (v3,
+  // 2026, redrawn from survey;
+  // its v2 tag read 36 West
+  // Cordova Street) — no
+  // address, levels or
+  // wikidata tags: nothing to
+  // distrust, nothing to lean
+  // on. FENCES: the eastern
+  // way 136251339 is the
+  // 11-storey Blood Alley
+  // market-rental tower (23
+  // West Cordova, Westbank),
+  // whose Cordova frontage
+  // retains the FULL three-
+  // storey 1906 facade of the
+  // Hotel Stanley (CRHP 2531,
+  // Grant and Henderson) —
+  // the historic Stanley's
+  // fabric stands in front of
+  // the tower, NOT this way;
+  // the name moved west with
+  // the redevelopment. The
+  // numeric neighbour way
+  // 136251338 (The Packing
+  // House, ART-134) is NOT
+  // physically adjacent in
+  // the world frame. The mews
+  // and its glass canopy sit
+  // at this way's east edge —
+  // passage furniture, not
+  // dealt. Address conflicts
+  // disclosed, never settled:
+  // 36 Blood Alley Square
+  // (both CRHP entries) / 21
+  // West Cordova (Heritage
+  // Site Finder, the Stanley)
+  // / 27 West Cordova (BC
+  // Housing, the New Fountain)
+  // / 33 West Cordova (the
+  // permit) / 23-51 West
+  // Cordova (the project
+  // range) / 53 West Cordova
+  // (the new Stanley, BC Gov
+  // opening release). Storeys:
+  // the new building is FIVE
+  // (the Province's release,
+  // the ministry service plans
+  // and the photographs
+  // agree); the retained
+  // facade is the New
+  // Fountain's registered
+  // TWO-storey form (ground +
+  // one upper floor); the
+  // Hotel Stanley's registered
+  // THREE-storey form stands
+  // retained on the eastern
+  // segment (fenced). Units:
+  // 80 for this building (the
+  // Province); the ministry
+  // table's 77+1 for the
+  // combined 142-unit project
+  // entry is disclosed beside
+  // it, not settled. The
+  // SOUTH (West Cordova)
+  // elevation, west at LEFT,
+  // as photographed straight-
+  // on by the architect: five
+  // wide dark storefronts
+  // with plain black awnings
+  // between pale tan brick
+  // piers; FIFTEEN segmental-
+  // arched windows with
+  // sandstone corner blocks
+  // between continuous rough-
+  // dressed sandstone
+  // stringcourses; the heavy
+  // black bracketed sheet-
+  // metal cornice; then three
+  // new floors of dark
+  // charcoal-brown brick in a
+  // regular grid of tall
+  // windows; flat roof. SIGN
+  // AUDIT: NO permanent facade
+  // lettering stands on this
+  // elevation in any
+  // photograph — nothing is
+  // transcribed. The
+  // storefront door numerals
+  // 45 and 49 are entrance
+  // dressing (recorded, the
+  // ART-083 rule); the plain
+  // black awnings carry no
+  // lettering; the historic
+  // 'CLUB 23 WEST' neon in the
+  // 2012 Commons frames is
+  // tenant dressing on the
+  // since-demolished SRO state
+  // (recorded); Douglas
+  // Coupland's 'Blood Alley'
+  // mural stands on the
+  // TOWER's east facade — the
+  // neighbour's fabric,
+  // recorded, not transcribed.
+  // Build: master-b dealt
+  // SIXTEEN bays; flattened by
+  // flood-fill from the
+  // master's own background
+  // (147,49,120) to the family
+  // plum, then one disclosed
+  // BAY-UNIT DELETION (bay 8,
+  // strip x 963..1045, pier-
+  // centre to pier-centre, its
+  // ground-floor segment
+  // inside one storefront's
+  // glass) giving the
+  // photographed FIFTEEN bays;
+  // then uniform native growth
+  // to exactly 2x the draw
+  // rect, every source line
+  // duplicated at most once.
+  // Interior plum pockets
+  // measured: ZERO. LIT
+  // INVARIANT: exactly one
+  // window glows amber — the
+  // third row from the top,
+  // fifth bay from the left;
+  // the calibrated predicate
+  // (R>=235, G>=150, 80<=B<=
+  // 130, R-B>=120) counts
+  // exactly 7,834 px FACADE-
+  // WIDE, all inside the lit
+  // window's field (the main
+  // component is 7,813 px; 21
+  // px are the same window's
+  // anti-alias fringe); the
+  // pale tan brick (214,187,
+  // 130) measures R-B = 84,
+  // outside the predicate, so
+  // no field scoping is
+  // needed. 340.3 m from the
+  // anchor. Receipt:
+  // receipts/RFC004-ART-135.md.
+  [136251337, 'stanley-hotel'],
 ]);
 
 export function buildingArtKey(building) {

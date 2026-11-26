@@ -22890,3 +22890,288 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+
+- FACTORY-QUEUE CLOSURE PASS 84 SCOPE
+  NOTE 2026-11-25: this pass records the
+  two completions landed since closure
+  pass 83 — JOURNAL-PANEL-FIT, landed in
+  a single commit f905fb8 (6 paths), and
+  ART-137 (Lim Sai Hor Association
+  Building), landed in a single commit
+  c48c7c6 (126 paths). Each entry below
+  was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; the ART-137 WO34 signature leg
+  was additionally verified from the
+  commit itself, per pass 77's method. A
+  frame-hardening lane
+  (client/js/main.js,
+  tools/frame_hardening_test.mjs) and
+  ART-138 (Jade Water Pavilion, way
+  1369715860) are IN FLIGHT at the time
+  of this pass and are NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+
+- JOURNAL-PANEL-FIT — PAUSE/JOURNAL
+  PANEL TITLES FIT THE 390PX PHONE
+  VIEWPORT 2026-11-25 (receipts/JOURNAL-
+  PANEL-FIT.md, commit f905fb8): the
+  phone-fit fix from Zack's playtest
+  remainders. BOOKING VERIFIED on all
+  four legs by this pass: receipt on
+  disk (4,871 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  f905fb8, and the committed receipt
+  blob sha256 a59a0539… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). REPRODUCTION
+  (measured at HEAD before fixing): the
+  pause/journal panels are canvas-drawn
+  by drawPanel in client/js/ui.js on the
+  fixed 960×540 backing store; at a 390
+  CSS px phone viewport the display-fit
+  boost is 2, doubling every scaled
+  font; the panel rect itself already
+  fit (capped at 928 canvas px → 377.0
+  CSS px displayed, 6.5 CSS px
+  margins/side); the defect was the
+  TITLE: drawn at the full scaled size
+  regardless of the capped panel — the
+  pause title 'PAUSED — EVEN THE PIGEONS
+  ARE WAITING' measures 1101.1 canvas
+  px, its recorded box spans [−70.6,
+  1030.6] and its honest glyph extent
+  [−74.1, 1034.1], i.e. 30.1 CSS px past
+  each canvas edge; displayed title
+  width 447.3 CSS px vs the 390 px
+  viewport — exactly the clip the
+  PLAYTEST-JOURNAL-FIX embodied
+  screenshots showed; the journal
+  surface at HEAD fit (panel 570 → 231.6
+  CSS px) but rides the same drawPanel,
+  so the shared fix covers it and the
+  gate now pins it. THE FIX (smallest
+  targeted, geometry only, in drawPanel
+  only): when the scaled title's measure
+  outruns the capped panel (titleW >
+  panelW − 64), the title draws at the
+  largest size whose measure fits the
+  panel's own title allowance — the same
+  64 px the widen rule grants — and the
+  recorded panel-title box uses the
+  fitted size; panel geometry untouched
+  (panelH still reflows off the unfitted
+  size, so no row moves); content,
+  order, colours, face and weight
+  unchanged; when the title fits — every
+  desktop case — the fit factor is
+  exactly 1 and the dealt font string is
+  byte-identical to before; after the
+  fix at phone shape: title box [55.6,
+  904.4], inside the panel [16, 944];
+  displayed 344.8 CSS px ≤ 390; no drawn
+  text crosses the canvas edge.
+  SIGNATURES VERIFIED FOR REAL by the
+  lane and re-verified by this pass:
+  op=verify OK on all three deliverables
+  (client/js/ui.js,
+  tools/panel_phone_fit_test.mjs,
+  receipt), manifest entries exactly 1
+  each, every .sig 152 bytes, all
+  committed inside f905fb8 (exactly the
+  6 paths: ui.js + .sig, the gate +
+  .sig, the receipt + .sig). PROOF: new
+  gate tools/panel_phone_fit_test.mjs
+  20/20 PASS (re-run green by this pass:
+  20/20 checks pass) — phone: panel +
+  title resolve ≤ 390 CSS px displayed,
+  title inside panel, no layout box
+  leaves the canvas, no text clips, for
+  both pause and journal; desktop: boost
+  exactly 1, pre-fix panel widths
+  preserved (pause 614.6, journal 570),
+  title still 'bold 24px monospace'; the
+  gate verified in BOTH directions by
+  the lane: against the pre-fix ui.js it
+  exits 1 with exactly the four pause-
+  title checks red. Boot test OK (re-run
+  by this pass). Adjacent suites all
+  green per the lane: wo_x04_a11y OK ·
+  hud_readability 33/33 · hud_layout
+  1269/1269 · journal_open 14/14 ·
+  dialogue_ui OK · credits 91/91 ·
+  mobile_controls 42/42. OUT OF SCOPE,
+  untouched as briefed: the ui.js
+  journal dead toggle branch, J-while-
+  paused, main.js, building-art.js /
+  wo34 / FACTORY-QUEUE.md / dist /
+  sw.js. Boundary: TEST-VERIFIED
+  (honest-ctx node proof; an embodied
+  phone check is Zack's next play report
+  — not claimed). Not deployed; rides
+  the next bundle.
+
+- RFC004 ART-137 — LIM SAI HOR
+  ASSOCIATION BUILDING BESPOKE ART
+  2026-11-25
+  (receipts/RFC004-ART-137.md, commit
+  c48c7c6): the hundred-and-seventeenth
+  advance of the RFC-004 art slice,
+  dressed 121 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (16,140
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside c48c7c6, and the
+  committed receipt blob sha256
+  d3f886c6… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY: ONE whole
+  building spanning the block depth, 525
+  Carrall St. Live OSM v7: levels=3.5,
+  start_date=1903, note "This building
+  contains a 'cheater' floor",
+  heritage:website = CRHP 2809, name:zh
+  林西河總堂九牧公所大樓. Node geometry proves the
+  Carrall frontage is the EAST short
+  edge (9.19 m), Shanghai Alley the WEST
+  (8.45 m). Wikidata Q136377531 VERIFIED
+  as this building (address +
+  coordinates inside the way's bbox —
+  the ART-113 check passed). CRHP 2809
+  read in full: built 1903 (Chinese
+  Empire Reform Association), Lim Sai
+  Hor Kow Mock Benevolent Association in
+  from 1923; Carrall frontage altered
+  1914 to designs of W. H. Chow (the
+  register's Architect/Designer — found
+  attribution); 1903–1914 alterations
+  "perhaps by Samuel Buttrey Birds"
+  (tentative, disclosed); no architect
+  named for the 1903 original. STOREY
+  CONFLICT disclosed: the register's
+  "four-storey incl. cheater" vs its own
+  "original three-storey" vs OSM 3.5 vs
+  the photographs' three Carrall levels
+  — the portrait follows the
+  photographs. NO competing romanization
+  found in any source — the expected
+  trap was checked and did not
+  materialize. Sam Kee (147226229)
+  fenced: the unnamed way 147226230
+  stands between the polygons. PORTRAIT:
+  Carrall (address) elevation, grounded
+  in the only two Commons photographs of
+  the building (May + Sep 2024,
+  SHA-1-verified against the API, judged
+  sequentially + native PIL crops); the
+  register's own photos show a since-
+  repainted teal scheme — massing only.
+  The band portrayed glyph-verified in
+  the installed arrangement (dealt LTR
+  堂總河西林 = reads RTL 林西河總堂); pediment
+  1903 portrayed glyph-verified; the
+  signature column dealt as marks (only
+  its top glyph 林 legible; the rest
+  recorded, not transcribed); gold discs
+  dealt plain; window/door texts are
+  dressing, recorded. The Shanghai Alley
+  elevation (cheater storey + three
+  double-height bays + fire escape)
+  recorded, not drawn. BUILD (native
+  pixels only, zero resampling):
+  master-c accepted; a/b rejected (both
+  dealt the pediment "1" as a diagonal
+  slash — the ART-122 malformed-glyph
+  rule; b also a radial ground-floor lit
+  glow). ONE disclosed targeted
+  correction: pediment arch trim grey →
+  the master's own cornice green
+  (0,114,44), 53,718 px, pediment region
+  only, lit asserted unchanged; trim
+  width + grey feet disclosed as
+  remnants. Flattening 383,249 px
+  (threshold measured vs the master's
+  own plum); interior plum 0 (leak class
+  ZERO); uniform-stride shed to 470×1176
+  centred on the 2236×1208 canvas =
+  exactly 2× the draw rect;
+  deterministic (two runs byte-
+  identical); visual audit passed. Asset
+  2236×1208, sha256 fa334277…, installed
+  via the chunked-append writer with
+  readback verify; the committed asset
+  blob re-verified by this pass from
+  c48c7c6 at fa334277…, matching the
+  signed file (manifest entry exactly
+  1). LIT INVARIANT (honestly scoped):
+  one lit window, tight amber 7,832
+  facade-wide / 7,827 in field / exactly
+  5 gold-fabric strays (flagpole tip +
+  disc edges) disclosed. WO34 SIGNATURE
+  LEG — verified by this pass from the
+  commit itself (pass 77's method): the
+  lane added its entry ([147226228, 'Lim
+  Sai Hor Association Building'] at the
+  end of EXPECTED_NAMES, the registry-
+  size assertion moved 123→124) and RE-
+  SIGNED tools/wo34_art_test.mjs at
+  final content per the standing WO34
+  entry rule — the suite content
+  extracted from c48c7c6 (sha256
+  378eca8c…) verifies OK against the
+  .sig extracted from c48c7c6, manifest
+  entry for 378eca8c… exactly 1, .sig
+  152 bytes. The ART-129 failure mode
+  did not recur. SIGNATURES VERIFIED FOR
+  REAL by the lane and re-verified by
+  this pass: op=verify OK on all five
+  deliverables (receipt, asset, suite,
+  registry, WO34), manifest entries
+  exactly 1 each, every .sig 152 bytes,
+  all committed inside c48c7c6; the
+  lane's 126 paths status-clean after
+  its post-commit restore (closure pass
+  83 and a journal-panel lane landed
+  mid-lane and were fenced out, along
+  with foreign worktree edits to
+  main.js/rust tools), sibling dirt
+  untouched. PROOF: suite 27/27 and WO34
+  504/504 (both re-run green by this
+  pass: 27 passed, 0 failed; WO34
+  504/504 checks pass), boot test OK
+  (re-run by this pass); full sweep
+  ART-021..137 all green (117/117) per
+  the lane; supersede run ONCE behind a
+  two-phase count-guard: 376 counted
+  substitutions (audit 120→121, null →
+  Jade Water Pavilion 1369715860, nx
+  forms in 131–136, History ×10 in
+  021–030); the "(The Packing House)"
+  fossil check-name in suites 021–130
+  disclosed on the receipt (operative id
+  moved, label left). Ledger entry
+  9d33839db54355b3, verified present by
+  grep in the ledger by this pass.
+  Boundary: TEST-VERIFIED at the data
+  level. The portrait is NOT in the live
+  v15 bundle (which carries through
+  ART-072); it rides the next deploy
+  (v16, with ART-073..137). Next: Jade
+  Water Pavilion (way 1369715860),
+  ART-138, in flight.
+
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 84): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

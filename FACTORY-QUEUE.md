@@ -43492,3 +43492,281 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 145 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 144 — ART-197 (Gastown
+  Hotel), landed in a single commit
+  dc6b723 (186 paths) on parent
+  18bc08c (pass 144). This pass
+  verified the item the established
+  way: receipt on disk, wsign verify,
+  the receipt's presence inside its
+  named commit, and the committed
+  receipt blob's sha256 matching the
+  signed file; all five signature legs
+  were additionally verified from the
+  commit itself, per pass 77's method,
+  and the proof legs were re-run by
+  this pass (from the repo root — the
+  pass-123 CWD lesson). TWO scope
+  items are carried here, NOT booked:
+  (1) ART-198 (Mavis McMullen Place
+  Downtown, way 297968283 — the
+  chain's next, computed from the
+  shipped geometry by the ART-197
+  lane) is IN FLIGHT at the time of
+  this pass and is NOT booked. (2) The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–144, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-197 — GASTOWN HOTEL
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-197.md, commit
+  dc6b723): the hundred-and-seventy-
+  seventh advance of the RFC-004 art
+  slice, dressed 181 of 353 named
+  polygons. VERIFIED BY THIS PASS on
+  all four legs before writing:
+  receipt on disk (13,974 bytes, .sig
+  152 bytes) · wsign verify OK ·
+  receipt present inside dc6b723 ·
+  committed receipt blob sha256 ==
+  signed file: 41062848… on both
+  sides. All five deliverables
+  verified FROM THE COMMIT ITSELF:
+  every committed blob hashes to its
+  signed hash, every extracted .sig is
+  152 bytes and verifies OK against
+  the extracted committed content,
+  manifest entries exactly 1 each
+  (receipt 41062848…, asset gastown-
+  hotel.png 81da9122…, building-art.js
+  1b24e1c6…, suite 197 0c094e87…, WO34
+  cb1ce4b2…). The stored name is
+  "Gastown Hotel" (read
+  programmatically) = the building's
+  own OPERATING name (live OSM way v9
+  + operator Community Builders' own
+  site); 10 raw points, 9 distinct
+  nodes; bounds 675.67 × 1438.40 game
+  px; distinct-node centroid
+  (148687.34, 131044.48); 473.9 m from
+  the Main×Hastings anchor; polygon
+  area 457.9 m²; the 181st named
+  polygon outward. The REGISTER name
+  Thompson Rooming House is carried
+  beside, never substituted; CRHP
+  other name Butler Hotel. Built
+  1912/13 for Dr. Alfred Thompson,
+  architects Sharp and Thompson,
+  designed as the identical twin of
+  the Des Brisay Block (west).
+  Variances disclosed, never settled:
+  address 110 Water St
+  (register/dataset/BC Gov) vs OSM's
+  112 (a photographed storefront unit
+  numeral — dressing); seven storeys
+  (CRHP + conservation plan + facade)
+  vs the OSM levels=8 mapper tag; C.J.
+  Thompson dates 1878–1974
+  (conservation plan) vs 1878-1961
+  (CRHP). 95 units; SRO Renewal
+  Initiative reopening 2015-02-27; BC
+  Housing owned. Heritage DESIGNATED,
+  leg by leg: City of Vancouver
+  heritage-sites dataset RUN LIVE
+  (2,495 records / 2,495 unique ids) —
+  exactly ONE record inside the way:
+  id 2393 "Thompson Rooming House",
+  eval C, municipaldesignation Yes,
+  HRA No. Instrument: Heritage By-law
+  No. 4837 (12.17.1974) per
+  conservation plan §2.1; GHAPC
+  minutes code it "C (VHR), M". CRHP
+  2533: Formally Recognized
+  2003/01/14, Listed 2005/03/10; also
+  inside the Gastown NHS district —
+  stated as district-level. VHF: no
+  readable page surfaced — a stated
+  hunt limit, not a negative.
+  Neighbours fenced (the Des Brisay
+  record 3.8 m outside the west edge;
+  orientation proven from dataset
+  points against the way's bounds).
+  Signs: the register-listed early
+  neon sign is RECORDED, NOT PORTRAYED
+  — absent from every inspectable
+  current photo; the 1973 Archives
+  sign frame CVA 1095-08019 is access-
+  gated (empty first fetch, then HTTP
+  403) — grounds nothing. Transom
+  glass "HOTEL / GASTOWN / 110" glyph-
+  verified but NOT transcribed (the
+  ART-083 rule); the "112" numeral =
+  dressing; the portrait carries no
+  text. Build: 4 generation calls, 4
+  landed, 0 failures; master-a ACCEPT-
+  CLEAN, NO corrections (buff brick, 3
+  bays, 5 shaft rows over the dark
+  2-level base, green-patina cornice
+  lines, stepped parapet, exactly one
+  lit sash, no text); rejected: b (two
+  lit windows, one-level base), c
+  (four shaft rows, diffuse glow), d
+  (two lit windows, one-level base).
+  MASK-BASED vs the master's own plum
+  (88,50,82), content bbox stable x
+  90..1027, y 102..2131 at thr 30–60;
+  content 938×2030 scaled 1.4403
+  (growth 1.440/line, ≤2×) to
+  1351×2924 at (0,2) on the 1351×2929
+  canvas; pockets 227 comps / 633 px
+  ring-median restored; deterministic
+  (two runs byte-identical); chunked-
+  append install readback-equal;
+  visual audit passed. Asset gastown-
+  hotel.png 1351×2929, 3,480,931
+  bytes, sha256 81da9122…; census
+  painted 93.5%, pale 1,131,469 px,
+  dark glass 2,516,696 px; lit FIELD-
+  SCOPED to the lit sash (x 600..735,
+  y 1049..1326): dealt-amber 18,474 in
+  / 5,246 out as buff-brick speckle
+  (largest out component 40 px; suite
+  threshold ≥64 px set WITH THE REASON
+  STATED), tight-amber 2,166 in / 0
+  out; enclosed-plum leak ZERO on the
+  full canvas.
+- WO34 signature leg for ART-197 —
+  verified by this pass from the
+  commit itself (pass 77's method):
+  the committed WO34 content hashes to
+  cb1ce4b2… and verifies OK against
+  the .sig extracted from dc6b723 (152
+  bytes); manifest entry exactly 1.
+  The lane added its entry
+  ([136570540, 'Gastown Hotel'] —
+  confirmed verbatim at line 251 of
+  the committed content) and the
+  registry-size assertion
+  BUILDING_ART.size === 184 (line 271,
+  fossil label 'registry dresses
+  exactly 100 footprints' intact), and
+  re-signed at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur.
+- Proof re-run green by this pass (all
+  from the repo root): suite 197 28
+  PASS / 0 FAIL (28 checks run,
+  counted from PASS lines, ending
+  "ART-197 OK"; dealt-amber components
+  ≥64 px outside the lit field ZERO,
+  enclosed-plum leak ZERO full canvas
+  — re-confirmed in the re-run
+  output), WO34 744/744, boot BOOT OK
+  (180 frames), full ART sweep 178
+  pass / 0 fail by exit code (177
+  suite files 021–197 plus WO34, zero
+  failures) — the same total the lane
+  reported (178/178 over suites
+  021–197 + WO34); no item fails.
+  Supersede AFTER state verified by
+  independent grep over suites 021–197
+  (NOT re-run): every old code shape
+  for 136570540 ×0 / 176 ×
+  'dressedNamed.length === 181' plus
+  suite 165's 'dressed === 181'
+  variant ×1 / 0 × '=== 180' in any
+  dressed form / 'exactly 181 of 353'
+  ×32, 'exactly 180' ×0 / 'audit: 181
+  named polygons dressed' ×1 / 33 ×
+  'BUILDING_ART.size === 184' over the
+  suites plus WO34's own (34 total) /
+  0 × '=== 183' / 'registry now holds
+  184 footprints' ×32 plus 'registry
+  holds 184 entries' ×1 / 136570540 ×4
+  over suites 021–196 — protected
+  comment-line NEXT prose only (suites
+  193–196, one each) / the new null
+  example 297968283 at exactly the old
+  subject's BEFORE code counts over
+  suites 021–196 (byId.get ×31, { id:
+  } ×164, null-name ×30 = code 225),
+  with comment-line ×3 (the NEXT prose
+  of suites 194–196; suite 193's chain
+  comment stops at Gastown Hotel — a
+  chain-position artifact, measured
+  and reconciled by this pass, not a
+  supersede defect; the total 228 vs
+  the old subject's BEFORE 229 is
+  exactly that one comment line) / all
+  17 protected way-id totals byte-
+  untouched at the values measured by
+  pass 144 over suites 021–195, all
+  lines (224056912 ×12, 295769098 ×12,
+  299756769 ×12, 299756768 ×12,
+  390908516 ×12, 136258919 ×11,
+  1190904678 ×11, 297968282 ×12,
+  136570550 ×13, 136570553 ×12,
+  147224794 ×12, 297468436 ×12,
+  295769099 ×13, 136570547 ×15,
+  136962420 ×14, 297830916 ×12) — each
+  re-measured by this pass and
+  matching — plus the 17th, 363413673:
+  ×4 over suites 021–195 (protected
+  NEXT prose only), ×12 over suites
+  021–196 (suite 196's own ×8 subject
+  references), ×2 fencing references
+  in suite 197 / suite 132's 'litAll
+  === 16500' ×1 present. Suite 152 —
+  pass 140–144's resolution re-
+  asserted by this pass's own
+  measurement and recorded as SETTLED:
+  both protected lines are byte-
+  identical in the worktree — the
+  SUPERSEDE NOTE's first line (line
+  161) hashes 86a0397c… and the count-
+  recording line (line 167) hashes
+  b4a836bf…, both under the with-
+  newline sha256 convention (sed line
+  extraction). Ledger entry
+  65494e69780a405d… verified present
+  by grep in the ledger by this pass
+  (exactly 1 hit, actor skidz-
+  art197-lane; seq 22672). The lane's
+  186 paths are status-clean —
+  verified by this pass (0 of the 186
+  paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary: TEST-
+  VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..197). NEXT, re-
+  verified from the shipped geometry:
+  Mavis McMullen Place Downtown (way
+  297968283, 474.0 m) — ART-198, in
+  flight at the time of this pass;
+  then The Argyll (299783925, 474.1
+  m), then Des Brisay Block
+  (136570551, 484.1 m), then Roddan
+  Lodge (297987912, 493.0 m), then
+  Lotus Hotel (299783926, 495.8 m),
+  then Solheim Place (295769096, 503.7
+  m — computed by the ART-197 lane).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 145): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

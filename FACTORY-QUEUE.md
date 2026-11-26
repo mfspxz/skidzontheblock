@@ -24465,3 +24465,218 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 91 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 90 — ART-143 (Hall of One Hundred
+  Rivers & Courtyard), landed in a
+  single commit 7e96363 (129 paths).
+  The entry below was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; the ART-143
+  WO34 signature leg was additionally
+  verified from the commit itself, per
+  pass 77's method. ONE LEG FAILED and
+  the entry is booked at its true state:
+  three of the lane's five deliverables
+  are NOT signed at their committed
+  content (detailed in the entry) — the
+  lane's claim that all five were signed
+  and verified does not hold, and this
+  pass does not book them as signed.
+  ART-144 (Hazelwood Hotel, way
+  297426488) is IN FLIGHT at the time of
+  this pass and is NOT booked. The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–90, and is NOT booked.
+  Boundaries stand as the receipt
+  states them: no entry below promotes
+  a boundary its receipt did not.
+
+- RFC004 ART-143 — HALL OF ONE HUNDRED
+  RIVERS & COURTYARD BESPOKE ART
+  2026-11-25 (receipts/RFC004-ART-143.md,
+  commit 7e96363): the hundred-and-
+  twenty-third advance of the RFC-004
+  art slice, dressed 127 of 353 named
+  polygons. BOOKING: the receipt leg
+  verified on all four legs by this
+  pass — receipt on disk (10,914 bytes,
+  .sig 152 bytes), wsign verify OK,
+  present inside 7e96363, and the
+  committed receipt blob sha256
+  55798001… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). The WO34 signature leg
+  and the proof legs verified (below).
+  The remaining signature legs FAILED
+  verification by this pass and are
+  booked as failed, not repaired here
+  (this pass's fencing is the queue
+  file alone): the asset
+  hall-of-one-hundred-rivers.png
+  (sha256 f1612985…) has NO .sig on
+  disk, NO .sig inside 7e96363, and NO
+  manifest entry; suite
+  tools/rfc004_art143_test.mjs (sha256
+  72cd6198…) likewise has NO .sig on
+  disk, NO .sig inside 7e96363, and NO
+  manifest entry; client/js/building-
+  art.js at its committed ART-143
+  content (sha256 36e2cec7…) carries
+  ART-142's STALE signature — the .sig
+  committed in 7e96363 is the ART-142
+  sig (9c0b7ce6…, over content
+  fa5d481c…) — wsign verify at the
+  current content returns SIGNATURE
+  INVALID, and the manifest holds NO
+  entry at 36e2cec7…. This is the
+  ART-095 incident class (signatures
+  claimed that do not exist at the
+  committed content). A RE-SIGN REPAIR
+  IS OWED: sign the asset, suite 143
+  and building-art.js at their committed
+  content, force-add the three .sig
+  files, and commit; until that repair
+  lands, ART-143's signature leg stands
+  PARTIAL — 2 of 5 deliverables signed
+  (receipt, WO34). IDENTITY: way
+  298855114 is a whole building=yes
+  polygon (~10.9 × 12.3 m, roof:colour
+  #9b9798, no levels/address/wikidata) —
+  the Dr. Sun Yat-Sen Garden's
+  banquet/exhibition hall south of the
+  Gift Shop across the entrance court,
+  350.0 m from the anchor. CRHP 20664
+  does NOT individually name this hall
+  (0 "Hundred" mentions — the
+  ART-119/129 pattern), stated plainly
+  on the receipt. Architect FOUND: Joe
+  Wai Architects (the 2004 wing
+  featuring the hall). DATE CONFLICT
+  disclosed, never settled: the Garden's
+  own quoted history + the register say
+  the wing opened June 2004; the
+  Garden's current hall page says
+  "built as an extension… in 2010".
+  Chinese name Bai Chuan Tang documented
+  in romanization only by two secondary
+  sources (with the Waymarking
+  reliability caveat vs ART-138's
+  glyph-verified 涵碧亭) — recorded,
+  not transcribed. NO storey count
+  exists in any source — stated plainly.
+  PHOTO HUNT exhausted: the full
+  Commons garden category judged file
+  by file (numbered series 01–19, both
+  Courtyard DSCs, Entrance, Park,
+  Through the gate, (js) pair, more) —
+  every frame a fenced neighbour, an
+  interior, or pond scenery; the
+  Garden's own site 403-blocks image
+  downloads (grounds nothing, the
+  ART-109 rule); one crossed image read
+  occurred and was discarded, the file
+  re-proven from its full frame (the
+  ART-105 discipline). The portrait
+  grounds in Commons Garden 14 — shot
+  from UNDER the hall's own colonnade —
+  proving the courtyard front's fabric
+  (red-brown pillars on stone drum
+  bases, meander fretwork beam,
+  rectangular lantern, coin-lattice
+  leak window in the white end wall);
+  Garden 13's interior matches the
+  documented description point-for-point
+  and is recorded, not used. The roof
+  profile above the colonnade is
+  labelled JUDGEMENT on the receipt —
+  the one dealt feature no photograph
+  covers. NO sign portrayed, none
+  invented (the ART-136 rule). BUILD:
+  master-a accepted; master-b rejected
+  (flanking walls protrude past the
+  roof silhouette; doubled end pillars).
+  Content 1816×993, flattened to family
+  plum from the master's own
+  (116,46,100); interior plum 0;
+  uniform-stride shed on both axes to
+  exactly 760×877; asset sha256
+  f1612985… (chunked-append install,
+  readback-verified). LIT invariant
+  FLAT: exactly 596 tight-amber px, ALL
+  inside the lantern field, strays
+  ZERO. WO34 SIGNATURE LEG verified by
+  this pass FROM THE COMMIT ITSELF
+  (pass 77's method): the suite content
+  extracted from 7e96363 hashes to
+  2883231a… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  7e96363 (152 bytes); manifest entry
+  for 2883231a…: exactly 1. The WO34
+  entry ([298855114, 'Hall of One
+  Hundred Rivers & Courtyard'] in
+  EXPECTED_NAMES — confirmed verbatim
+  at line 197 of the committed content)
+  and the registry-size assertion
+  129→130 were added by the lane, which
+  re-signed WO34 at final content per
+  the standing entry rule — the ART-129
+  failure mode did not recur for WO34.
+  Known fossils disclosed on the
+  receipt, not cleaned: the "(The
+  Packing House)" null-check label in
+  the suites; WO34's registry-size
+  check still carries its historical
+  label 'registry dresses exactly 100
+  footprints' (operative value now
+  130); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art143_test.mjs 28/28
+  (re-run green by this pass); WO34
+  528/528 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep
+  ART-021..143 = 123/123 suites green
+  per the lane; supersede run ONCE by
+  the lane behind the two-phase
+  count-guard (122 files, 12 nx-shape,
+  verify bad 0). Ledger entry
+  988588d715b6393f, verified present by
+  grep in the ledger by this pass. The
+  lane's 129 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (none of the
+  129 paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED as the receipt states
+  for the content, build and proof
+  legs, with the signature leg PARTIAL
+  as detailed above — this booking does
+  not promote ART-143 past that state,
+  and the re-sign repair remains owed.
+  Not in the live v15 bundle; rides the
+  next deploy (v16, with ART-073..143).
+  Next in chain per the receipt:
+  Hazelwood Hotel (way 297426488,
+  354.8 m); 312 Main excluded (WO-9).
+
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 91): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

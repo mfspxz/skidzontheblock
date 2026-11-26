@@ -35129,3 +35129,311 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 121 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 120 — ART-173
+  (312 Main), landed in a single
+  commit 9f90e69 (162 paths) on parent
+  0212d57 (pass 120). It was verified
+  the established way: receipt on
+  disk, wsign verify, the receipt's
+  presence inside its named commit,
+  and the committed receipt blob's
+  sha256 matching the signed file; all
+  five signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. THREE
+  scope items are carried here, NOT
+  booked: (1) the ART-169 City-dataset
+  heritage-negative LIVE re-check has
+  COMPLETED CONFIRMED-LIVE (ledger
+  f8d56f9e64791ea1, seq 22562): the
+  live radius query returns 61 records
+  (the cached leg claimed 56; measured
+  over the cache itself, only 51
+  unique ids fall within 300 m — the
+  2,495-row cache holds just 2,256
+  unique ids); the full-dataset name
+  search 'Albert' returns exactly 1
+  hit (id 1229, 'Alberta Wheat Pool',
+  3333 New Brighton Rd) — precisely
+  the receipt's claim; the E Georgia
+  street list shows a numbering gap at
+  245; the point-in-bounds test finds
+  zero records inside the way; the
+  cache's incompleteness is quantified
+  — 10 records present live within
+  300 m are missing from the cached
+  pull (ids 381, 661, 710, 713, 718,
+  723, 731, 778, 780, 860) — and
+  ART-169's negative stands on live
+  evidence; the re-check edited no
+  ART files. (2) ART-174 (The Taylor,
+  way 153486642 — anomaly pickup 2 of
+  4; then Dougall House, London Hotel,
+  Union Bank Building) is IN FLIGHT at
+  the time of this pass and is NOT
+  booked. (3) The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–120, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-173 — 312 MAIN
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-173.md, commit
+  9f90e69): the
+  hundred-and-fifty-third advance of
+  the RFC-004 art slice, dressed 157
+  of 353 named polygons. BOOKING:
+  verified on all four legs by this
+  pass — receipt on disk (16,652
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 9f90e69, and the
+  committed receipt blob sha256
+  1ccef2e8… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from
+  9f90e69 is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt 1ccef2e8…,
+  asset 312-main.png ac38a6b5…,
+  building-art.js e399a326…, suite 173
+  43f55238…, WO34 5803a44c… (key
+  d452a6b7bdefd1ac). FIRST VERIFY (run
+  by the lane before any building, per
+  the anomaly-pickup brief): (a) way
+  295876023 IS in the 353 named set —
+  stored name '312 Main' read
+  programmatically from the shipped
+  geometry, 11 distinct nodes, bounds
+  1209.05 × 1536.76 game px, anchor
+  134.4 m from Main × Hastings by the
+  distinct-node-centroid convention
+  (the other anomaly distances
+  re-measured on the same pass: The
+  Taylor 416.6 m, Dougall House
+  417.0 m, London Hotel 417.9 m, Union
+  Bank Building 420.2 m); (b) the way
+  was genuinely UNDRESSED before the
+  lane — zero occurrences in
+  building-art.js, no building:part
+  tag, and the dressed neighbours are
+  different polygons. IDENTITY — the
+  stored name is an ADDRESS-as-name,
+  stated plainly on the receipt: the
+  register name is Vancouver Public
+  Safety Building (the way's
+  old_name); '312 Main' is the current
+  operating name (312main.ca, Centre
+  for Social and Economic Innovation).
+  ONE polygon = two coordinated
+  buildings of one commission: the
+  4-storey 1953 block (north) + the
+  6-storey 1954 south extension.
+  Architect: Townley Matheson and
+  Partners — CRHP 8782's
+  Architect/Designer field; the City's
+  1996 amendment document confirms the
+  firm designed both the 1953 building
+  and the 1954 addition (B category).
+  The register's 'the 1954 addition by
+  Dawson and Hall' is resolved on the
+  receipt: Dawson and Hall Ltd. was a
+  Vancouver CONSTRUCTION company
+  (Dawson Group's building division,
+  inc. 1946) — carried as the
+  addition's BUILDER, never promoted
+  to architect. Fred Townley / the
+  March 3, 1956 opening are
+  single-source (Scout), labelled as
+  such. The VPD departure date is a
+  three-way variance across sources
+  (2010 / 2011 / 2012), disclosed on
+  the receipt, never settled.
+  HERITAGE at its true level: CRHP
+  8782 — formally recognized
+  1996/08/27 under Vancouver Charter
+  s.582 (Community Heritage Register)
+  — a LISTING, not a s.593
+  designation; listed 2008/02/13;
+  DhRs-242. The City dataset leg ran
+  LIVE (the ART-172 rule): exactly one
+  record falls inside the way by an
+  explicit point-in-polygon test —
+  id 1132 ('Public Safety Building',
+  evaluationgroup B, designation No
+  across all five designation fields).
+  The s.582 listing and the dataset's
+  designation No are consistent at
+  their own levels; both are stated
+  exactly. The cached CRHP list was
+  used as positive corroboration only.
+  PHOTOGRAPHS: the portrait grounds in
+  the CRHP page's own oblique
+  photograph (sha256 60038b13…) + the
+  building's own site photographs
+  (312-exterior.jpg, 312-main-st-1.jpg,
+  hashes verified); the CRHP carousel
+  thumbnails all depict neighbours and
+  are fenced. Commons holds NO
+  photograph of the building
+  (geosearch 500 m + three title
+  searches — hunt limit disclosed);
+  the VHF Site Finder page for the
+  address was not located — disclosed.
+  Satellite: one complex of flat
+  roofs; a several-metre registration
+  offset at the west edge is disclosed
+  on the receipt, so the mass split
+  (≈54/46) is dealt as JUDGEMENT.
+  SIGNS: the register lists 'simple
+  lettering' as character-defining,
+  but no glyph-legible lettering
+  exists in any inspectable photograph
+  — NONE is portrayed. BUILD:
+  master-h chosen from 12 masters,
+  projection-measured (left ground+4
+  strips, right exactly 6 bands,
+  exactly one lit window). THREE
+  disclosed corrections: (1) the
+  column plan — the junction pier's
+  plain slice [592,608) inserted ×4
+  (+64 cols → growth x 1.988); (2) a
+  column-scoped floor-unit deletion —
+  strip unit 2, rows [783,1054), over
+  columns [0,590) only (the slab held
+  zero dealt-amber, asserted); (3)
+  plain-row compensation, +271 rows in
+  the block's own plain zones, so the
+  shared base stays aligned;
+  dealt-amber identical before/after
+  the corrections (1,153 px). The
+  FIRST-BUILD DEFECT is disclosed on
+  the receipt: the first build used
+  split 545 / slice [548,580) from a
+  mis-scaled crop read, leaving a
+  stepped remnant in the junction —
+  caught on the built asset's visual
+  audit, that asset discarded (never
+  installed), and the build redone on
+  the projection-measured split
+  (strips to x 588, edge line 588–589,
+  pier 590–618). Final asset
+  312-main.png 2418×3174, 1,381,780
+  bytes, sha256 ac38a6b5…,
+  deterministic across two runs,
+  chunked-append install readback
+  MATCH, saved-file leak ZERO (border
+  plum = family plum exactly). Census:
+  painted 83.5%, pale andesite
+  2,761,225 px, dark glass 2,427,825
+  px, red granite 119,295 px, night
+  mass 51.7%. Lit: exactly one lit
+  window — dealt-amber 4,022 px all
+  in-field, zero out; tight-amber zero
+  in/out (soft gradient fill; the
+  dealt band scopes the invariant,
+  the ART-169 shape, disclosed). Seven
+  dealt variations are disclosed on
+  the receipt. The WO34 entry
+  ([295876023, '312 Main'], confirmed
+  at line 227 of the committed
+  content) and the registry-size
+  assertion (BUILDING_ART.size === 160
+  at line 247, fossil label 'registry
+  dresses exactly 100 footprints'
+  intact) were added by the lane,
+  which re-signed WO34 at final
+  content per the standing entry rule
+  — the ART-129 failure mode did not
+  recur. PROOF: suite
+  tools/rfc004_art173_test.mjs 23/23
+  (re-run green by this pass; its
+  check set follows this building's
+  actual fabric); WO34 648/648 (re-run
+  green by this pass); boot test OK
+  (re-run by this pass, 180 frames);
+  full sweep ART-021..173 re-run green
+  by this pass (153/153 suites);
+  supersede of suites 021–172 run ONCE
+  by the lane behind the two-phase
+  count-guard and NOT re-run by this
+  pass: the AFTER state was verified
+  by independent grep over suites
+  021–173 by this pass — 152 ×
+  'dressedNamed.length === 157' / 0 ×
+  'dressedNamed.length === 156' / the
+  single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, hash-identical across 0212d57,
+  9f90e69 and the worktree —
+  byte-untouched) / 144 × 'exactly 157
+  named polygons dressed' / 0 ×
+  'exactly 156 named polygons dressed'
+  / 1 × 'audit: 157 named polygons
+  dressed' + 1 × 'dressed === 157'
+  (suite 165's variant operative
+  phrasings, with 'registry holds 160
+  entries' carrying its size check) /
+  8 × '157 of 353 named polygons
+  dressed' variants / 9 ×
+  'BUILDING_ART.size === 160' / 0 ×
+  'BUILDING_ART.size === 159' / 0 ×
+  136258921 anywhere in the suites /
+  'Union Bank Building' remaining only
+  in fencing prose — the 3 protected
+  occurrences (suite 168 line 43,
+  suite 171 line 96, suite 172 line
+  110) plus suite 173's own header
+  prose documenting this pickup / the
+  null example now The Taylor
+  (153486642): 160 occurrences across
+  152 files, in both code forms and
+  the check-names (suite 173's own
+  null check at lines 416–417);
+  protected lines measured, never
+  assumed. Ledger entry
+  eaf792af883d5c4e, verified present
+  by grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22571,
+  exactly 1 hit). The lane's 162 paths
+  are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 162 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..173). Next in chain
+  per the receipt: The Taylor (way
+  153486642, 416.6 m) — ART-174, in
+  flight at the time of this pass
+  (anomaly pickup 2 of 4; then Dougall
+  House, London Hotel, Union Bank
+  Building).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 121): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

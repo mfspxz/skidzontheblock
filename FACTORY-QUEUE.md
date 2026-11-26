@@ -29609,3 +29609,316 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 109 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 108 — ART-161 (Sun
+  K. S. Floral / Ing Suey Sun Tong
+  Association), landed in a single
+  commit 2cd036a (150 paths) on parent
+  19d79d6 (pass 108). It was verified
+  the established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-162
+  (Lore Krill Housing Co-operative,
+  way 1496426575) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  The gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–108, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-161 — SUN K. S. FLORAL /
+  ING SUEY SUN TONG ASSOCIATION
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-161.md, commit
+  2cd036a): the
+  hundred-and-forty-first advance of
+  the RFC-004 art slice, dressed 145 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (12,150 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside 2cd036a, and the committed
+  receipt blob sha256 943539ff…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  SIGNATURES verified by this pass FROM
+  THE COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from 2cd036a is 152 bytes
+  and verifies OK against the extracted
+  committed content, and manifest
+  entries are exactly 1 each — receipt
+  943539ff…, asset sun-k-s-floral.png
+  06091812…, building-art.js
+  6b83872a…, suite 161 7720ef99…, WO34
+  08f67837…. IDENTITY — the geometry's
+  name was the TENANT's: way 297424757
+  'Sun K. S. Floral' is the Ing Suey
+  Sun Tong Association headquarters,
+  389 East Hastings; the geometry name
+  is the street-level Chinese florist
+  (OSM shop=florist, phone
+  +1-604-687-4094 — the same number and
+  point the listings carry for 'Ing
+  Suey Sun Tong Association Sun K.S.
+  Floral'). Proof: the BC Heritage
+  Branch clan-association study, read
+  in full — built 1901, purchased by
+  the association through member
+  donations in 1920, originally built
+  for Thomas Jeffs by contractor
+  Robert E. Maxwell (carried as
+  CONTRACTOR, never promoted; NO
+  architect named in any source read).
+  The 1949 directory puts the
+  association at 389½ — this building's
+  upper floor (the store at 389 was
+  Sunkist Produce then; the florist
+  today). The way carries NO wikidata
+  and NO heritage:website tag — nothing
+  to distrust, nothing to lean on (the
+  ART-158 shape). Way 297424757, 394.3 m
+  from the anchor, 8.5 m × 26.5 m.
+  COMPOSITION: ONE whole building,
+  proven by satellite imagery with the
+  OSM polygon projected onto it — the
+  flat-roofed one-storey storefront
+  addition at its south end, the
+  steep-roofed house behind it, a lower
+  rear addition, and the yard wall
+  along Dunlevy at its north end; the
+  detached houses west (383 East
+  Hastings and neighbours) are
+  NEIGHBOURS, fenced, and the beige
+  gable visible behind the storefront
+  in the grounding photograph is the
+  western neighbour's — fenced, NOT
+  dealt; the hotel east across Dunlevy
+  (403 East Hastings) is a neighbour,
+  fenced. HERITAGE — NEGATIVE, proven
+  two ways: (1) City heritage-sites
+  dataset, 300 m query run live: 64
+  records, NONE inside the way's
+  bounds, NONE at 389 East Hastings,
+  none named Ing Suey Sun Tong; (2) the
+  estate's cached full CRHP Vancouver
+  list: 0 hits for 'Ing Suey', 0 for
+  'Jeffs', no entry at 389 East
+  Hastings. The clan-association
+  study's inclusion is a heritage STUDY
+  mention, NOT a register listing or a
+  designation — stated at exactly that
+  level (the ART-140/155 rule). The
+  1901 date is SINGLE-SOURCE (the clan
+  study, labelled single-source); a
+  City property-tax year_built lookup
+  was attempted and the dataset's field
+  schema rejected the query — no
+  tax-record date is claimed,
+  disclosed. NO unit count is stated in
+  any source read — stated plainly.
+  PHOTOGRAPHS: exactly ONE inspectable
+  photograph of the building after an
+  exhausted hunt — the clan study's
+  own, extracted from the study PDF
+  (358×253, sha256 d9a78c6a…), judged
+  SEQUENTIALLY with PIL crops (the
+  ART-105 rule); the study's second
+  photograph depicts the Kong Chow
+  Benevolent Association building at
+  251 East Pender — a neighbour in the
+  document, fenced (a document's second
+  photograph is not your building);
+  hunt limits disclosed (Commons
+  geosearch at 250 m holds NO
+  photograph of this building — the
+  Tweedale Block frames it returns are
+  the neighbour at 341 East Hastings,
+  fenced; Street View endpoints dead;
+  an Instagram post describing the
+  sign could not be extracted as a
+  file — noted, grounds nothing).
+  SIGNS: the building's own permanent
+  sign IS portrayed — the white box
+  sign mounted on the addition's roof
+  against the house's south wall: red
+  characters 伍胥山公所 over black
+  capitals ING SUEY SUN TONG
+  ASSOCIATION, read left-to-right as
+  installed and verified
+  letter-by-letter in the photograph.
+  The association is the building's
+  owner-occupant since 1920 and the
+  building is documented under its
+  name — the ART-140/141 own-sign
+  shape, NOT the ART-153 operator rule
+  (that operator's sign stood on a
+  NEIGHBOURING way's building; this
+  headquarters IS this building). The
+  florist tenant's fascia panels (SUN
+  K.S. FL…, partly occluded by the
+  traffic light in the photograph;
+  新奇士 — the tenant's own name, Sun
+  Kei Si) are TENANT dressing: dealt
+  PLAIN, recorded, not transcribed. The
+  vertical character sign on the
+  Dunlevy yard wall stands on the
+  UNDRAWN east elevation: recorded, not
+  transcribed. CORRECTION (the ART-145
+  glyph-cell class, disclosed):
+  master-a dealt 伍督山公所 — glyph 2
+  督 (U+7763) where the building's sign
+  reads 胥 (U+80E5). NO master dealt 胥
+  (b 脊, c 督, d 脊), so NO sibling
+  donor existed; the wrong glyph was
+  erased WHOLE-CELL and 胥 was stamped
+  in from a stencil (the character
+  rendered in Noto Serif CJK Bold,
+  coloured with the master's own sign
+  red sampled from glyph 1, sized to
+  the neighbouring glyphs' dealt ink
+  box). First attempt disclosed: a flat
+  panel-white fill left a visible patch
+  and clipped the English line's
+  anti-aliasing — redone with per-row
+  horizontal interpolation between the
+  panel pixels flanking the cell, the
+  erase box stopping 13 px above the
+  English line's measured top; changes
+  asserted confined to the cell box;
+  the built sign re-verified glyph by
+  glyph from a crop (伍胥山公所 + ING
+  SUEY SUN TONG ASSOCIATION; the
+  English line byte-untouched outside
+  the cell); the serif-vs-brush
+  difference of the stencil glyph is
+  disclosed on the receipt. Master-b
+  NOT CHOSEN (spire roof; fire escape
+  floating off the silhouette; glyph
+  脊). Master-c NOT CHOSEN (pyramid
+  roof with finial; four-flight fire
+  escape spilling off the silhouette;
+  glyph 督). Master-d NOT CHOSEN
+  (truncated flat-topped roof;
+  lit-window glow halo; glyph 脊).
+  FIVE dealt variations disclosed on
+  the receipt (the front-gable roof
+  deal; the two-balcony fire-escape
+  deal; the south-wall window pair as
+  JUDGEMENT; the full-height
+  scissor-gate entry deal; the stencil
+  glyph). BUILD: asset
+  sun-k-s-floral.png 547×1814,
+  1,182,958 bytes, sha256 06091812…,
+  installed via the chunked-append
+  writer with readback-hash verify
+  (MATCH), deterministic across two
+  runs; content 739×1728; flattened
+  216,505 px to family plum; interior
+  plum pockets filled (281 pockets,
+  437 px — the ART-120/121/146
+  interior-slot correction class),
+  facade leak ZERO; growth x 0.740 (a
+  uniform-stride shed) / y 1.050;
+  heightPx 58 by the family's ID-based
+  FNV formula over the way id; painted
+  83.1%, white wall 382,841 px, slate
+  roof 39,385 px, near-black glass/gate
+  159,938 px, sign red 6,669 px, plum
+  left 16.9%. LIT invariant
+  FIELD-SCOPED: exactly ONE lit element
+  ships; exactly 2,541 tight-amber px,
+  ALL inside the lit window's field x
+  370..441, y 505..710 — speckle
+  outside ZERO, disclosed —
+  re-confirmed in this pass's suite
+  re-run output (2,541 tight-amber px
+  total, 2,541 in-field). WO34
+  SIGNATURE LEG verified by this pass
+  FROM THE COMMIT ITSELF (pass 77's
+  method): the suite content extracted
+  from 2cd036a hashes to 08f67837…
+  (byte-identical to the worktree file)
+  and verifies OK against the .sig
+  extracted from 2cd036a (152 bytes);
+  manifest entry for 08f67837…:
+  exactly 1. The WO34 entry
+  ([297424757, 'Sun K. S. Floral'],
+  confirmed at line 215 of the
+  committed content) and the
+  registry-size assertion 147→148 (line
+  235, fossil label intact) were added
+  by the lane, which re-signed WO34 at
+  final content per the standing entry
+  rule — the ART-129 failure mode did
+  not recur. Known fossils disclosed on
+  the receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  the older suites now fronts way
+  1496426575 (Lore Krill Housing
+  Co-operative); WO34's registry-size
+  check still carries its historical
+  label 'registry dresses exactly 100
+  footprints' (operative value now 148,
+  at line 235 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art161_test.mjs 30/30
+  (re-run green by this pass); WO34
+  600/600 (re-run green by this pass);
+  boot test OK (re-run by this pass,
+  180 frames); full sweep ART-021..161
+  green per the lane; supersede of
+  suites 021–160 run ONCE by the lane
+  behind the two-phase count-guard
+  (BEFORE asserted 240 × 297424757 /
+  0 × 1496426575 / 141 ×
+  'dressedNamed.length === 144' / 0 ×
+  'dressedNamed.length === 145' / 141 ×
+  '144 named polygons dressed' / 0 ×
+  '145 named polygons dressed'; AFTER
+  verified by this pass across suites
+  021–160: 0 / 240 / 0 / 141 / 0 / 141;
+  protected count-recording lines:
+  NONE — the guard's '\d+ x 297424757'
+  pattern matched zero lines, measured
+  by this pass at 0, not assumed).
+  Ledger entry 52aef20b60e395c3,
+  verified present by grep in the
+  ledger by this pass (ledger-0001.jsonl
+  seq 22510, exactly 1 hit). The lane's
+  150 paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (none of the 150 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..161). Next in chain per
+  the receipt: Lore Krill Housing
+  Co-operative (way 1496426575,
+  394.4 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 109): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's
+  mechanism finding).

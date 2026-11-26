@@ -194,7 +194,7 @@
 // named polygons dressed' / 0 x 299753767
 // across suites 021..154; AFTER verified
 // 0 / 0 / 0 / 210 with 135 x '=== 139' and
-// 134 x '141 named polygons dressed'). No
+// 134 x '142 named polygons dressed'). No
 // suite carries a count-recording line
 // against this way's id, so nothing is
 // protected — the fossil 'fronts way' prose
@@ -208,7 +208,7 @@
 // Fossil check-names: after this lane's
 // supersede, the '(The Packing House)' null-
 // check label carried by the older suites now
-// fronts way 297610723; WO34's stale 'registry
+// fronts way 299753781; WO34's stale 'registry
 // dresses exactly 100 footprints' label stands
 // at operative 142.
 
@@ -263,7 +263,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 141 named polygons dressed', dressedNamed.length === 141);
+check('exactly 142 named polygons dressed', dressedNamed.length === 142);
 
 // Sakura So identity — the geometry name is the
 // building's own operating name (operator
@@ -274,10 +274,10 @@ check('way 297829610 is named Sakura So in the geometry',
   !!ss && ss.name === 'Sakura So');
 check('buildingArtKey resolves Sakura So to sakura-so',
   buildingArtKey({ id: 297829610 }) === 'sakura-so');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 297610723);
-check('geometry carries way 297610723 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 297610723'})`,
-  buildingArtKey({ id: 297610723 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 299753781);
+check('geometry carries way 299753781 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 299753781'})`,
+  buildingArtKey({ id: 299753781 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/sakura-so.png';

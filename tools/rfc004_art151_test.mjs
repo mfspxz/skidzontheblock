@@ -158,7 +158,7 @@
 // Fossil check-names: after this lane's supersede,
 // the '(The Packing House)' null-check label
 // carried by 110 older suites now fronts way
-// 297610723; WO34's stale 'registry dresses exactly
+// 299753781; WO34's stale 'registry dresses exactly
 // 100 footprints' label stands at operative 138.
 
 import { readFileSync, existsSync } from 'node:fs';
@@ -212,7 +212,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 141 named polygons dressed', dressedNamed.length === 141);
+check('exactly 142 named polygons dressed', dressedNamed.length === 142);
 
 // CBA Manor identity — the geometry name carries the
 // stored misspelling 'Assocation' (read from the geometry
@@ -224,10 +224,10 @@ check('way 153486640 is named The Chinese Benevolent Assocation Manor in the geo
   !!cb && cb.name === 'The Chinese Benevolent Assocation Manor');
 check('buildingArtKey resolves the CBA Manor to chinese-benevolent-assocation-manor',
   buildingArtKey({ id: 153486640 }) === 'chinese-benevolent-assocation-manor');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 297610723);
-check('geometry carries way 297610723 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 297610723'})`,
-  buildingArtKey({ id: 297610723 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 299753781);
+check('geometry carries way 299753781 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 299753781'})`,
+  buildingArtKey({ id: 299753781 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/chinese-benevolent-assocation-manor.png';

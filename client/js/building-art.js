@@ -7725,6 +7725,171 @@ export const BUILDING_ART = new Map([
   // 385.1 m from the anchor.
   // Receipt: receipts/RFC004-ART-157.md.
   [136258926, 'malkin-building'],
+  // ART-158: Sun Wah Centre (way 297610723),
+  // 268 Keefer Street. The geometry's name IS
+  // the building's own name (OSM name tag;
+  // name:zh-Hant 新華中心; the way's own
+  // website tag is the centre's own site,
+  // whose header reads "SUN WAH CENTRE
+  // 新華中心"). ONE whole building (10
+  // nodes, 9 distinct + closing; bounds
+  // x 168456.89..170418.95, y 146519.56..
+  // 147765.28 px, ~61.3 m Keefer frontage x
+  // ~38.9 m deep): a red-brown brick
+  // mall/parkade -- ground floor of
+  // storefronts with a brick entrance arch
+  // and the teal-green framed main entrance,
+  // one floor of large rectangular windows,
+  // one floor of small arched windows with a
+  // round window and the building's gold
+  // name sign, and TWO open parking deck
+  // levels on top (OSM building:levels=6;
+  // 200+ in-building parking spaces, the
+  // centre's own site). BC Artscape Sun Wah
+  // (opened March 2018, a tenancy) occupies
+  // the Lower Ground, 3rd and 4th floors;
+  // ZAS Architects was the ARTSCAPE tenant-
+  // improvement/feasibility architect, NOT
+  // the building's architect -- carried as a
+  // TI attribution only. NO construction
+  // date and NO original architect found in
+  // any source read -- stated plainly; the
+  // lobby's "SUN WAH CENTRE 30 YEARS" wrap
+  // is an anniversary wrap, NOT a
+  // construction date (the ART-142
+  // program-date ruling). HERITAGE NEGATIVE,
+  // proven two ways: (1) the City
+  // heritage-sites dataset, 300 m query at
+  // the way's centroid -- 68 records, NONE
+  // at 268 Keefer and none named Sun Wah;
+  // (2) the full CRHP list for Vancouver --
+  // 0 hits for "Sun Wah" and 0 for "268
+  // Keefer" (a CRHP name search likewise
+  // returned no results). NOT on the
+  // Vancouver Heritage Register, NOT on the
+  // CRHP. The NEIGHBOUR Keefer Rooms,
+  // 218-222 Keefer (dataset id 1073, eval C;
+  // CRHP "218 Keefer Street") IS listed --
+  // fenced, its facts NOT inherited.
+  // SIGN AUDIT: the building's own permanent
+  // gold name sign stands on the Keefer
+  // facade (a gold "S" device + 新華中心 +
+  // SUN WAH CENTRE, right of the round
+  // window) -- documented as the building's
+  // name (OSM name:zh-Hant; the centre's own
+  // header), but its glyphs are NOT
+  // glyph-legible at native resolution in
+  // the only inspectable photographs, so it
+  // is dealt as an abstract gold band of
+  // marks and RECORDED, not transcribed
+  // (the ART-142 rule). The "268" door-glass
+  // numerals are entrance dressing (the
+  // ART-083 rule); the red "WELCOME TO SUN
+  // WAH" banner is an event banner,
+  // dressing; tenant fascias are dressing.
+  // Interior lettering (the lobby's
+  // 新華文化中心 elevator wrap) recorded,
+  // not transcribed (the ART-121 rule).
+  // PHOTOGRAPHS: the hunt was exhausted;
+  // grounding is the Wikimedia Commons
+  // panorama "Vancouver Chinatown pano.jpg"
+  // (Keefer at Gore, looking west; download
+  // SHA-1 verified eefb7ea8a87a6948aab8d4
+  // 5a284df576bcdce487) and its crops,
+  // judged SEQUENTIALLY with PIL crops (the
+  // ART-105 rule): the Keefer (south)
+  // elevation -- red-brown brick, ground
+  // arch + teal entrance, large-window
+  // floor, arched floor + round window +
+  // gold sign, two open decks. The Commons
+  // Panoramio Keefer frame (SHA-1 verified)
+  // depicts a LANE between NEIGHBOURING
+  // brick buildings -- fenced, grounds
+  // nothing. The centre's own site photos
+  // are interiors (mall storefronts, the
+  // entrance doors, the elevator lobby) and
+  // the ZAS project photos are Artscape
+  // interiors -- recorded, grounding no
+  // facade; two ZAS interiors corroborate
+  // the arched windows from inside.
+  // PORTRAIT: the Keefer Street (south)
+  // elevation as photographed. Master-c
+  // accepted with NO correction (ground
+  // floor brick arch + teal-green framed
+  // entrance, one floor of large rectangular
+  // windows with exactly ONE lit window
+  // unit, one floor of small arched windows
+  // + the round window + the gold sign dealt
+  // as an abstract band of marks, the two
+  // open parking deck levels dealt as one
+  // tall open section with two railing
+  // bands, its plum bays dealt SEE-THROUGH,
+  // the ART-136/138 class). Master-a NOT
+  // CHOSEN (it dealt a SURPLUS window floor
+  // between the arched floor and the ground,
+  // and put the round window on that floor
+  // at the far right). Master-b NOT CHOSEN
+  // (its sign dealt large PSEUDO-GLYPH marks
+  // imitating characters; its round window
+  // dealt as a solid amber disc; the decks
+  // dealt as one railed terrace; no ground
+  // arch). Master-d NOT CHOSEN (bright
+  // red-orange brick; the deck bays dealt
+  // DARK enclosed, not see-through; the
+  // arched floor mixed with deck bays; a
+  // gold sign BAR with pseudo-marks; no
+  // brick arch). Dealt variations disclosed:
+  // the two deck levels are dealt as one
+  // tall open section; the sign band spans
+  // the facade above the arched row (the
+  // photographed sign is a compact group
+  // within the arched floor); the round
+  // window is dealt at the arched floor's
+  // far right (the photographs place it
+  // left of the sign group); the arched row
+  // is dealt as twelve even arches (the
+  // photographs show grouped arches); the
+  // teal canopy is dealt as a wide flat band
+  // above the arch (the photographed canopy
+  // is smaller, over the entrance proper); a
+  // small gabled penthouse pier is dealt at
+  // the deck's centre; the portrait is
+  // stride-grown x 1.658 / y 2.000.
+  // Build: master plum (83,15,74) measured
+  // from the master's own corners; content
+  // 2366x828 flattened to the family plum
+  // (89,25,91) -- 438,837 px, lit asserted
+  // unchanged; the open decks' see-through
+  // bays measure 281,633 px in 77 components
+  // (classified, NOT filled); NO interior
+  // plum pockets below the deck band (no
+  // interior-slot correction was needed),
+  // facade leak ZERO; placement per the
+  // family formula (per-axis stride:
+  // 2366x828 -> 3924x1656, growth x 1.658 /
+  // y 2.000, within the 2x bound) centred on
+  // the 3924x2607 canvas (exactly 2x the
+  // draw rect), plum margins of 475 px above
+  // and 476 px below the dealt band;
+  // deterministic across two runs (identical
+  // sha256). LIT: exactly ONE lit element --
+  // one large-window-floor window unit (two
+  // sashes). The gold sign's anti-aliased
+  // edges share the lit window's colour
+  // family, so the invariant is FIELD-SCOPED
+  // (the ART-141/147 shape): exactly 65,484
+  // tight-amber px inside the lit window's
+  // field x 1542..1940, y 1405..1655; the
+  // remaining 5,562 tight-amber px of the
+  // asset's 71,046 are the gold sign band's
+  // edge anti-aliasing, disclosed, not
+  // strays.
+  // Asset 3924x2607, sha256 50d9334d97b42dae
+  // 9df2c7f699afc3fdabd0c295743a1d9c4794ed383
+  // 0e2db02.
+  // 386.9 m from the anchor.
+  // Receipt: receipts/RFC004-ART-158.md.
+  [297610723, 'sun-wah-centre'],
 ]);
 
 export function buildingArtKey(building) {

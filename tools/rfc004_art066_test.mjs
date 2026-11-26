@@ -107,7 +107,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 164 named polygons dressed after ART-080', dressedNamed.length === 164,
+check('audit: exactly 165 named polygons dressed after ART-080', dressedNamed.length === 165,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Templeton Building: registry, geometry, asset, placement ---
@@ -117,7 +117,7 @@ check('geometry carries way 299584078', Boolean(src));
 check('way 299584078 is Templeton Building', src && src.name === 'Templeton Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to templeton-building', buildingArtKey({ id: ID }) === 'templeton-building');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136258919 }) === null);
+  buildingArtKey({ id: 1190904678 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'templeton-building.png');
 check('asset templeton-building.png exists', existsSync(file));

@@ -241,14 +241,14 @@ check('stored name is exactly "Rees & Higgins Block"', src && src.name === 'Rees
 const distinct = new Set(src.points.map(p => p.join(',')));
 check('polygon has exactly 4 distinct nodes', distinct.size === 4, `${distinct.size}`);
 check('registry maps 1496426574 to rees-and-higgins-block', BUILDING_ART.get(1496426574) === 'rees-and-higgins-block');
-check('registry now holds 167 footprints', BUILDING_ART.size === 167, `${BUILDING_ART.size}`);
+check('registry now holds 168 footprints', BUILDING_ART.size === 168, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 164 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 164,
+check('audit: exactly 165 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 165,
   `${dressedNamed.length}/${named.length}`);
-check('null example moved on: Leeson, Dickie, Gross & Co. Warehouse (136258919) is not dressed',
-  buildingArtKey(byId.get(136258919)) === null);
+check('null example moved on: Strathcona Edge (1190904678) is not dressed',
+  buildingArtKey(byId.get(1190904678)) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'rees-and-higgins-block.png');
 check('asset rees-and-higgins-block.png exists', existsSync(file));

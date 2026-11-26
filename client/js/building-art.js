@@ -9427,6 +9427,7 @@ export const BUILDING_ART = new Map([
   [136258922, 'dominion-hotel'],
   [299756768, 'pender-community-health-centre'],
   [390908516, 'grand-union-hotel'],
+  [136258919, 'leeson-dickie-gross-co-warehouse'],
 ]);
 
 export function buildingArtKey(building) {

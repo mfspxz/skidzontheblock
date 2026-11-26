@@ -8368,6 +8368,202 @@ export const BUILDING_ART = new Map([
   // 394.3 m from the anchor.
   // Receipt: receipts/RFC004-ART-161.md.
   [297424757, 'sun-k-s-floral'],
+  // ART-162: Lore Krill Housing Co-operative
+  // (way 1496426575), 65 West Cordova
+  // Street, Vancouver. The geometry's name
+  // IS the building's own name — the way's
+  // own tags carry addr:housenumber 65 /
+  // addr:street West Cordova Street and no
+  // wikidata and no heritage:website tag —
+  // nothing to distrust, nothing to lean
+  // on. A non-market housing co-operative
+  // designed by Henriquez Partners
+  // Architects (team: Gregory Henriquez,
+  // Shawn Strasman, Jaime Dejo, Fred
+  // Markowsky, John Maki, Frank Stebner,
+  // Jason Martin — the Canadian Architect
+  // project record), opened fall 2002,
+  // winner of a 2004 Governor General's
+  // Medal in Architecture (cited as "Lore
+  // Krill Housing Co-op and City of
+  // Vancouver Parkade"; the City Council
+  // minutes of 2004-07-06 congratulate the
+  // co-op for the award "for 65 West
+  // Cordova St."). Named in honour of Lore
+  // Krill, the late Downtown Eastside
+  // co-op and poverty activist (d. 1999).
+  // ONE whole COMPLEX inside one way,
+  // proven by satellite imagery with the
+  // OSM polygon projected onto it: two
+  // connected eight-storey slabs around a
+  // multi-level courtyard, joined by a
+  // ground-floor podium and two galvanized
+  // steel bridges, over a three-level
+  // underground parkade owned by the City
+  // of Vancouver. 11 nodes, 10 distinct;
+  // bounds x 150050.43..151614.51,
+  // y 132527.44..134110.84 px, 48.9 m x
+  // 49.5 m. Neighbours fenced: the Rees &
+  // Higgins Block (way 1496426574, sharing
+  // two nodes) west; the Fortin Building,
+  // 57 W Cordova, east; and the
+  // co-operative's SECOND building at 230
+  // East Georgia (way 297468429) — a
+  // different building of the same co-op,
+  // its 97 units are NOT this building's.
+  // UNITS, disclosed never settled: 106 at
+  // THIS building (Canadian Architect:
+  // 86 non-market + 20 market; CHF BC's
+  // directory: "106 apartments at 65 West
+  // Cordova"; the CMHC tour page's own
+  // 2003 charge table sums to 106) vs the
+  // tour page's prose "213 units" (its own
+  // table contradicts it) vs ~203 quoted
+  // co-op-wide (106 here + 97 at 230 East
+  // Georgia per CHF BC = 203 — a co-op
+  // total, not this building). A UBC
+  // student wiki gives the co-op's address
+  // as 239 East Georgia — that is the
+  // OTHER building's address (CHF BC's
+  // headline address is the Georgia
+  // building's), fenced, not imported. A
+  // City Council parkade report spells the
+  // name "Laurie Krill" — a document
+  // misspelling, disclosed; the co-op's
+  // own name governs.
+  // HERITAGE — NOT a clean negative, NOT
+  // a listing, carried at exactly what the
+  // record says (the ART-153 shape): the
+  // City heritage-sites dataset carries a
+  // record AT this address — id 2289,
+  // 65-69 W CORDOVA ST, its point INSIDE
+  // the way's bounds — category HERITAGE
+  // BUILDINGS, building name "N/A",
+  // evaluation group "N/A", municipal
+  // designation Yes, provincial No, HRA
+  // No, status Active (the 300 m query
+  // returned 157 records; every other
+  // in-range record is another address,
+  // fenced). The record names no building
+  // and evaluates none — it is not
+  // promoted to a listing of the co-op
+  // building, and it is not flattened
+  // into a negative either. The estate's
+  // cached full CRHP Vancouver list (the
+  // ART-093 cache) holds 0 hits for "Lore
+  // Krill", "Krill" or 65 (West) Cordova:
+  // no CRHP entry. The Gastown historic
+  // district context is stated as
+  // context, not as this building's
+  // status.
+  // SIGN AUDIT: NO permanent name sign is
+  // documented in any photograph judged —
+  // none portrayed, none invented. No
+  // address numerals are legible in the
+  // photographs — recorded, not dealt. The
+  // ground-floor storefront glazing
+  // carries no legible lettering in the
+  // grounding frames.
+  // PHOTOGRAPHS: the CMHC Faculty Design
+  // Summit 2003 tour gallery (tboake.com)
+  // — 20 frames, sha256-verified, judged
+  // SEQUENTIALLY with PIL crops (the
+  // ART-105 rule). Grounding for the
+  // Cordova elevation: lore2590 (street
+  // oblique: continuous dark canopy,
+  // setback glazed ground floor between
+  // brick piers) and lore2588 (upward
+  // view: basket-weave brick, wide
+  // windows with red frames, dark
+  // diagonally-braced spandrel panels).
+  // The courtyard, bridge, roof-terrace
+  // and rear frames are recorded, not
+  // drawn (red steel bridges; concrete
+  // courtyard faces with wood-tone
+  // frames; the north elevation's
+  // sawtooth angled bays; five landscaped
+  // roof terraces). One gallery frame
+  // (lore2629) depicts a DIFFERENT
+  // building — small punched windows, a
+  // bank storefront, uniform brick —
+  // fenced, grounds nothing (a gallery
+  // can hold another building). Wikimedia
+  // Commons geosearch at 250 m holds NO
+  // photograph of this building
+  // (neighbours only) — hunt limit
+  // disclosed. Satellite imagery (Esri
+  // z20, polygon projected) proves the
+  // complex composition and the roof
+  // terraces.
+  // PORTRAIT: the West Cordova (south)
+  // elevation as photographed. Master-a
+  // accepted with ONE disclosed correction
+  // (the ART-134 floor-unit-duplication
+  // class): it dealt five upper window
+  // rows over the ground floor (six
+  // levels) against the documented eight
+  // storeys, so floor units 2 and 3
+  // (measured units 142-234 and 235-326
+  // in content coords) were duplicated in
+  // place; the lit window's unit was NOT
+  // duplicated and the dealt-amber count
+  // is asserted identical before/after
+  // (1,122 px). Masters b/c/d NOT CHOSEN
+  // (b: four upper rows of ribbon strips,
+  // lit-window glow spilling onto the
+  // brick above it; c: six rows of
+  // curtain-glass bays against the
+  // photographed brick-dominant facade,
+  // the lit element a half-window sliver;
+  // d: six rows, plum notches through the
+  // ground floor at both ends, bays dealt
+  // as a glass curtain). Dealt variations
+  // disclosed: the brick is dealt with a
+  // herringbone-woven texture (the
+  // building's documented "basket weave"
+  // is TONAL — barely discernible brick
+  // colour differences bay by bay over
+  // running bond); the parapet line
+  // undulates slightly bay to bay (the
+  // photographed parapet is flat); the
+  // window rows are dealt uniform (the
+  // photographs show narrower punched
+  // windows on the upper floors); the
+  // stepped penthouse element of the
+  // Cordova face is not dealt. Build:
+  // master plum (75,38,71) measured from
+  // the corrected master's own corners;
+  // content 2517x774 flattened to the
+  // family plum (89,25,91) — 44,065 px,
+  // lit asserted unchanged through
+  // flattening; interior plum pockets
+  // filled with their ring median (92
+  // pockets, 177 px — the ART-120/121/146
+  // interior-slot class), facade leak
+  // ZERO; placement per the family formula
+  // (per-axis stride: 2517x774 ->
+  // 3128x1548, growth x 1.243 / y 2.000,
+  // within the 2x bound) on the 3128x3251
+  // canvas (exactly 2x the draw rect);
+  // deterministic across two runs
+  // (identical sha256).
+  // LIT: exactly ONE lit element — one
+  // window on the sixth dealt row. The
+  // master's lit fill falls BELOW the
+  // family's tight-amber line, so the
+  // invariant is scoped to the DEALT-AMBER
+  // band that isolates the lit core (the
+  // ART-150 shape): exactly 2,770
+  // dealt-amber px, ALL inside the lit
+  // window's field x 1144..1220,
+  // y 1867..1993 — speckle outside ZERO,
+  // disclosed.
+  // Asset 3128x3251, sha256 447147f0ee3116
+  // 692fedadf8800f5a1e5cdf89003c0d3007d1a7
+  // aef2d29cfa26.
+  // 394.4 m from the anchor.
+  // Receipt: receipts/RFC004-ART-162.md.
+  [1496426575, 'lore-krill-housing-co-operative'],
 ]);
 
 export function buildingArtKey(building) {

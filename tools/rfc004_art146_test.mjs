@@ -163,7 +163,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 145 named polygons dressed', dressedNamed.length === 145);
+check('exactly 146 named polygons dressed', dressedNamed.length === 146);
 
 // Scholar's Study identity — the geometry name is DOUBLE-ENCODED
 // (the ART-132 case): mapping its characters back through the
@@ -190,10 +190,10 @@ check('way 298855118 name double-decodes to the study name',
   decoded === 'Scholar’s Study & Courtyard');
 check('buildingArtKey resolves the study to scholars-study',
   buildingArtKey({ id: 298855118 }) === 'scholars-study');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 1496426575);
-check('geometry carries way 1496426575 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 1496426575'})`,
-  buildingArtKey({ id: 1496426575 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 297468428);
+check('geometry carries way 297468428 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 297468428'})`,
+  buildingArtKey({ id: 297468428 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/scholars-study.png';

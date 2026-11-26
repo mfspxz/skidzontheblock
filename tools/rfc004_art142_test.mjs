@@ -170,7 +170,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 133 named polygons dressed', dressedNamed.length === 133);
+check('exactly 134 named polygons dressed', dressedNamed.length === 134);
 
 // The Cordova identity
 const tc = DTES_BUILDINGS.find((b) => Number(b.id) === 297829598);
@@ -179,10 +179,10 @@ check('way 297829598 is named The Cordova',
   tc && tc.name === 'The Cordova');
 check('buildingArtKey resolves The Cordova to the-cordova',
   buildingArtKey({ id: 297829598 }) === 'the-cordova');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 867181094);
-check('geometry carries way 867181094 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 867181094'})`,
-  buildingArtKey({ id: 867181094 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 153486640);
+check('geometry carries way 153486640 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 153486640'})`,
+  buildingArtKey({ id: 153486640 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/the-cordova.png';

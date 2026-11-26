@@ -132,7 +132,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 133 named polygons dressed', dressedNamed.length === 133);
+check('exactly 134 named polygons dressed', dressedNamed.length === 134);
 
 // Tweedale Block identity
 const tw = DTES_BUILDINGS.find((b) => Number(b.id) === 297424755);
@@ -141,7 +141,7 @@ check('way 297424755 is named Tweedale Block', tw && tw.name === 'Tweedale Block
 check('buildingArtKey resolves Tweedale Block to tweedale-block',
   buildingArtKey({ id: 297424755 }) === 'tweedale-block');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 867181094 }) === null);
+  buildingArtKey({ id: 153486640 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/tweedale-block.png';

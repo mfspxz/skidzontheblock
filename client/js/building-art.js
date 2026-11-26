@@ -6436,6 +6436,134 @@ export const BUILDING_ART = new Map([
   // 364.6 m from the anchor.
   // Receipt: receipts/RFC004-ART-149.md.
   [904555429, 'robinson-block'],
+
+  // ART-150: Music Pavilion -- way
+  // 867181094, the Dr. Sun Yat-Sen
+  // Classical Chinese Garden (578 Carrall
+  // Street). Live OSM v4 (changeset
+  // 163873065, the garden changeset):
+  // building=yes, roof:colour #757374,
+  // addr:city/province only -- NO levels,
+  // NO street address of its own, NO
+  // wikidata: nothing to distrust and
+  // nothing to lean on. ONE whole
+  // building polygon (building=yes -- the
+  // ART-121/129/143/146 case, NOT one of
+  // the garden's building=roof ways),
+  // ~4.7 x 10.8 m: the covered gallery on
+  // the WEST side of the Scholar's
+  // Courtyard, running south from beside
+  // the Scholar's Study (ART-146) and
+  // ending in a wider open chamber. The
+  // geometry's name "Music Pavilion" is
+  // the structure's own name as the
+  // garden's literature gives it in
+  // variant form -- docent Frank Abbott's
+  // garden history (Fete Chinoise 2024
+  // Design Annual, read in full) calls it
+  // the "Musician's Gallery": "a bench
+  // inside the Musician's Gallery in a
+  // quiet corner of the Scholar's
+  // Courtyard"; the variant is disclosed,
+  // never normalized, and the geometry's
+  // name governs. CRHP 20664 covers the
+  // garden as ONE place and does NOT name
+  // this structure individually (the word
+  // "music" appears nowhere in the
+  // entry) -- place-level coverage (the
+  // ART-119/129/143 pattern), stated
+  // plainly; place facts: formally
+  // recognized 2003/01/14, Heritage
+  // Designation (Vancouver Charter
+  // s.593), Architect/Designer (place
+  // level) Suzhou Garden Administration,
+  // completed 1986, DhRs-881; the City
+  // dataset carries the place record
+  // only ("578 CARRALL ST", desig Yes) --
+  // NO separate record for the pavilion.
+  // NO source states a storey count --
+  // the portrait follows the photograph:
+  // ONE open gallery level. NO lettering
+  // is photographed on the structure, so
+  // none is portrayed (the ART-136 rule);
+  // the small dark plaque on the
+  // courtyard wall beside the chamber is
+  // dealt as the plain panel it is, its
+  // text not legible in any photograph --
+  // recorded, not transcribed.
+  // Portrait: the EAST (courtyard)
+  // elevation, south end at LEFT as seen
+  // from the courtyard looking west,
+  // grounded in Commons "Dr. Sun Yat-Sen
+  // Classical Chinese Garden 11.jpg"
+  // (SHA-1 verified against the Commons
+  // API record; the file sat in ART-143's
+  // scratch): the chamber's grey tile
+  // roof with its upturned horn eave and
+  // drip tiles, red-brown round pillar on
+  // a stone base, meander lattice
+  // spandrels, white back wall, the
+  // wooden bench inside, low stone
+  // balustrade on its raised terrace; and
+  // the gallery run's courtyard face --
+  // white plaster wall with TWO square
+  // cloud-scroll leak windows under a
+  // dark tile coping with drip tiles.
+  // The 99-file Commons category and the
+  // garden lanes' whole on-disk corpus
+  // were triaged; this is the ONLY frame
+  // of the structure. Master-c accepted;
+  // masters a/b/d rejected (a: the wall
+  // run cropped at the frame edge + a
+  // radial glow at its lit window; b: a
+  // full raised tile roof over the wall
+  // run where the photograph shows a low
+  // coping only, plaque misplaced; d: the
+  // roof dealt as a smooth untilled slab,
+  // its lit fill a deep orange outside
+  // the amber family). Build: content
+  // 2637x655 flattened to the family plum
+  // from the master's own (84,33,71) --
+  // 535,703 px, lit asserted unchanged;
+  // interior-slot correction (the
+  // ART-120/121 class) filled 6,283 px in
+  // 12 pockets (the largest, 5,580 px,
+  // the plum slit inside the chamber's
+  // west bay), facade leak ZERO;
+  // UNIFORM-STRIDE placement (columns
+  // 2637 -> 304, rows 655 -> 759) to
+  // exactly 304x759 (2x the draw rect) --
+  // the footprint-driven canvas
+  // compresses the long low gallery
+  // horizontally by the family's own rule
+  // (the ART-127 case); the distortion is
+  // the family's, disclosed, not
+  // remedied; deterministic across two
+  // runs. Dealt variations disclosed on
+  // the receipt: the spandrels dealt pale
+  // (the photograph's are red-brown), the
+  // leak-window lattice dealt as a
+  // geometric pattern (the photograph's
+  // is cloud-scroll), the balustrade
+  // dealt as a parapet with posts.
+  // Exactly one lit element ships -- the
+  // southern leak window glowing with
+  // lantern light (the ART-127 device);
+  // master-c deals that amber at
+  // (218,170,89), below the family's
+  // tight-amber line (r>=225; the master
+  // holds 2 such px), so the lit
+  // invariant is asserted on the
+  // DEALT-amber band (r>=205, g 140..200,
+  // b 60..140, r-b>=100), which isolates
+  // exactly the lit fill: exactly 2,707
+  // dealt-amber px, ALL inside the
+  // window's field x 155..174, y 407..603,
+  // strays ZERO. Asset 304x759, sha256
+  // c839bc9a663d867b379b672ae92df606c433a98dd2df0cbe1e3dad7516f2d8f5.
+  // 368.7 m from the anchor.
+  // Receipt: receipts/RFC004-ART-150.md.
+  [867181094, 'music-pavilion'],
 ]);
 
 export function buildingArtKey(building) {

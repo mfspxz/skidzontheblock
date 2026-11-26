@@ -206,7 +206,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 133 named polygons dressed', dressedNamed.length === 133);
+check('exactly 134 named polygons dressed', dressedNamed.length === 134);
 
 // Terminus Lofts identity
 const tl = DTES_BUILDINGS.find((b) => Number(b.id) === 136571587);
@@ -215,10 +215,10 @@ check('way 136571587 is named Terminus Lofts',
   tl && tl.name === 'Terminus Lofts');
 check('buildingArtKey resolves Terminus Lofts to terminus-lofts',
   buildingArtKey({ id: 136571587 }) === 'terminus-lofts');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 867181094);
-check('geometry carries way 867181094 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 867181094'})`,
-  buildingArtKey({ id: 867181094 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 153486640);
+check('geometry carries way 153486640 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 153486640'})`,
+  buildingArtKey({ id: 153486640 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/terminus-lofts.png';

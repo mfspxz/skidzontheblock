@@ -141,7 +141,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 133 named polygons dressed', dressedNamed.length === 133);
+check('exactly 134 named polygons dressed', dressedNamed.length === 134);
 
 // Garden Gift Shop identity
 const gs = DTES_BUILDINGS.find((b) => Number(b.id) === 298855112);
@@ -151,7 +151,7 @@ check('way 298855112 is named Dr. Sun Yat Sen Classical Chinese Garden Gift Shop
 check('buildingArtKey resolves Garden Gift Shop to garden-gift-shop',
   buildingArtKey({ id: 298855112 }) === 'garden-gift-shop');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 867181094 }) === null);
+  buildingArtKey({ id: 153486640 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/garden-gift-shop.png';

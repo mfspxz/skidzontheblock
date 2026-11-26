@@ -147,7 +147,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 133 named polygons dressed after ART-089', dressedNamed.length === 133,
+check('audit: exactly 134 named polygons dressed after ART-089', dressedNamed.length === 134,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Burrard Iron Works: registry, geometry, asset, placement ---
@@ -157,7 +157,7 @@ check('geometry carries way 295880560', Boolean(src));
 check('way 295880560 is Burrard Iron Works', src && src.name === 'Burrard Iron Works', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to burrard-iron-works', buildingArtKey({ id: ID }) === 'burrard-iron-works');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 867181094 }) === null);
+  buildingArtKey({ id: 153486640 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'burrard-iron-works.png');
 check('asset burrard-iron-works.png exists', existsSync(file));

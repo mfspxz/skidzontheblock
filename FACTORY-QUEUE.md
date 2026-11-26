@@ -38934,3 +38934,457 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 133 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 132 — ART-185 (Abbot Mansion),
+  landed in a single commit f187371
+  (174 paths) on parent b470a89 (pass
+  132). It was verified the established
+  way: receipt on disk, wsign verify,
+  the receipt's presence inside its
+  named commit, and the committed
+  receipt blob's sha256 matching the
+  signed file; all five signature legs
+  were additionally verified from the
+  commit itself, per pass 77's method,
+  and the proof legs were re-run by
+  this pass (from the repo root — the
+  pass-123 CWD lesson). TWO scope items
+  are carried here, NOT booked: (1)
+  ART-186 (Hugh Bird Residence, way
+  297968282 — the chain's next,
+  computed from the shipped geometry by
+  the ART-185 lane) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–132, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-185 — ABBOT MANSION
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-185.md, commit
+  f187371): the hundred-and-sixty-fifth
+  advance of the RFC-004 art slice,
+  dressed 169 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (12,247
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside f187371, and the
+  committed receipt blob sha256
+  718aded7… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from f187371 is 152
+  bytes and verifies OK against the
+  extracted committed content, manifest
+  entries exactly 1 each (receipt
+  718aded7…, asset abbot-mansion.png
+  0126101d…, building-art.js
+  b26ac733…, suite 185 7f29d23c…, WO34
+  81f9d879…). IDENTITY: the building is
+  ABBOTT MANSIONS, 404 Abbott Street,
+  Vancouver BC V6B 2L1 — stored name
+  'Abbot Mansion' read programmatically
+  from the shipped geometry — 4
+  distinct nodes, bounds 893.95 ×
+  1248.56 game px, 441.9 m from the
+  Main × Hastings anchor by the
+  distinct-node-centroid convention;
+  live OSM way v8: building=commercial,
+  building:levels=5, 404 Abbott Street,
+  operator Central City Foundation. A
+  five-storey single-room-occupancy
+  apartment hotel: 72 rooms at rents at
+  or below the shelter allowance,
+  commercial tenants on the ground
+  floor; owned by the Central City
+  Foundation (a charitable foundation
+  established 1907), which re-opened it
+  in 1999, and operated by the Central
+  City Housing Society (the 72-room
+  count and a recommended $648,313
+  repair grant are from City Council
+  report RTS 18493, 2026-02-24). The
+  stored geometry name is a shortened
+  spelling variant of the building's
+  own name (one 't', singular): the
+  building's own entrance transom reads
+  'ABBOTT MANSIONS' (the operator's own
+  photograph, glyph-verified
+  letter-by-letter by the lane), the
+  operator's page is titled 'Abbott
+  Mansion', and City Council reports
+  say 'Abbott Mansions' — carried as
+  exactly that. Address variance
+  disclosed, never settled: OSM, the
+  Foundation and Council 2026 give 404
+  Abbott Street; the City's 2022 SRA
+  appendix lists 'Abbott Mansions — 84
+  W HASTINGS ST'. Construction date NOT
+  FOUND and architect NOT FOUND —
+  stated negatives after register,
+  operator, Council and directory
+  searches; the building stands in the
+  1941 BC & Yukon Directory, which
+  lists an elevator operator for
+  'Abbott Mansions'. FENCED: the Grand
+  Union Hotel (way 390908516, ART-180)
+  shares this way's two east nodes —
+  the buildings share a full party wall
+  (its west wall is this building's
+  east wall); it is a separate building
+  fronting Hastings and nothing of it
+  is carried here. HERITAGE: NEGATIVE,
+  proven three ways. (1) The City of
+  Vancouver heritage-sites dataset was
+  RUN LIVE: 130 records within 300 m of
+  the centroid, ZERO inside the way by
+  point-in-polygon; no record at 404
+  Abbott (the full ABBOTT ST list holds
+  10 records, none at 404); the only
+  name hit for 'Abbot' in the whole
+  dataset is id 1039 'Abbott House',
+  720 Jervis Street — a different
+  building, fenced. Nearest record:
+  id 2305 (106 W Hastings St,
+  evaluation B, municipal designation
+  No) at 36.3 m — outside, not
+  inherited. (2) The estate's cached
+  CRHP list (sha256 d9f06814…, verified
+  as the real list via the Lipsett
+  Building entry, idm 2525; 340 rows)
+  holds no Abbot/Abbott Mansion row and
+  no 404 Abbott row; its Abbott Street
+  rows are all neighbours (Central City
+  Mission idm 2503, Dominion Hotel
+  2502, Dougall House 2804, Hickey
+  Block 2510, Hotel Metropole 2801,
+  Leeson, Dickie, Gross & Co. 2501,
+  Rees & Higgins 6316, Runkle Block
+  2504). A live CRHP keyword fetch was
+  attempted; its fetched text carried
+  no results (the search is
+  script-driven), so this leg rests on
+  the verified cache, disclosed (the
+  ART-158/167 shape). (3) The Vancouver
+  Heritage Foundation Site Finder has
+  no page for either address form (both
+  slugs return 404). SRA status at its
+  true level only: the building IS an
+  SRA-designated property in the City's
+  Single Room Accommodation inventory
+  (Victory Square policy area) — a
+  housing-regulation status, stated as
+  exactly that, NOT a heritage listing
+  or designation. State, exactly: no
+  heritage listing or designation of
+  this building is recorded in any of
+  the three registers checked.
+  PHOTOGRAPHS (judged sequentially, PIL
+  crops only): Wikimedia Commons holds
+  NO photograph of this building
+  (geosearch within 500 m plus name
+  searches — hunt limit disclosed;
+  three SHA-1-verified near frames were
+  judged and fenced: an alley beside
+  the Hotel Metropole, the Grand Union
+  Hotel corner, the Grand Union's lane
+  face). The portrait is grounded in
+  two photographs read directly: (1) an
+  August 1993 Flickr frame of the
+  Abbott Street face (1024×681, sha256
+  1afbedce…) — weathered grey concrete
+  render with vertical pilaster strips
+  and a string course, large deeply
+  recessed windows, ground-floor
+  storefronts; crop-verified: one full
+  upper row of three WIDE triple
+  windows (centre mullion + casement,
+  sloped sills) plus one NARROW single
+  window at the far end, and a
+  projecting blade sign over the
+  entrance; (2) the operator's own
+  entrance photograph (1354×898, sha256
+  7805af3b…) — a recessed entrance in a
+  deep-maroon plaster vestibule, wood
+  double doors with white kick panels
+  and glass uppers, sidelights, a red
+  sprinkler standpipe at the left, the
+  transom sign 'ABBOTT MANSIONS' in
+  white block capitals and the numerals
+  '404' above it, both glyph-verified
+  letter-by-letter. The drawn elevation
+  is the Abbott Street (west) face. The
+  south face is recorded, not drawn:
+  red-brown brick with a metal fire
+  escape (Council RTS 18493 confirms
+  the south-facing external fire
+  escape, closed for structural
+  deterioration) and a faded 'ABBOTT
+  MANSIONS / Furnished Suites' sign
+  (2025–2026 indexed photo descriptions;
+  the frames sit on a platform the lane
+  could not download from — second-hand
+  descriptions, disclosed). SIGNS:
+  PORTRAYED — the entrance transom
+  'ABBOTT MANSIONS' and the numerals
+  '404', the building's own permanent
+  entrance sign, glyph-verified from
+  the operator's photograph ('404' is
+  dealt on the rail BELOW the transom
+  panel where the photograph carries it
+  ABOVE the panel — a disclosed dealt
+  variation; glyphs verified).
+  Recorded, not portrayed: the 1993
+  blade sign 'ABBOTT MANSIONS / SUITES
+  & ROOMS / VACANCY' (glyph-verified
+  from the 1993 frame; current presence
+  not proven — the ART-176 shape); the
+  south-face painted sign and fire
+  escape (undrawn elevation); the
+  door-glass notice 'ABSOLUTELY NO
+  VISITORS 10PM–8:30AM' (door-glass
+  rule); all tenant signage across time
+  (dry cleaning/alterations, Jesus Is
+  Lord Revival Centre, shoe repair with
+  Chinese characters, key cut,
+  Lubik's/Carib's Confectionery, A.W.
+  Centre Clinic, Wellness Pharmacy —
+  dressing). BUILD: four masters
+  generated, judged sequentially; the
+  image service did not fail in this
+  lane (4/4 landed, 0 failures — the
+  2026-11-26 outage did not recur).
+  Master-b dealt SIX storeys and the
+  numerals '404' twice — rejected.
+  Master-c dealt SIX storeys with a
+  second amber sliver in a middle
+  window — rejected. Master-d dealt
+  five storeys and five bays but
+  invented washed ghost lettering
+  across the ground-floor fascia and a
+  full-height red pipe down the facade
+  — rejected. MASTER-A CHOSEN
+  (1344×1792), ACCEPTED CLEAN with NO
+  corrections: five storeys, weathered
+  pale-grey render with staining, four
+  wide recessed triple windows per
+  upper floor, a tall ground floor of
+  two wide storefronts flanking the
+  recessed entrance, the transom sign
+  and '404' glyph-clean (both
+  crop-verified), wood double doors,
+  the red standpipe as a small red pipe
+  cluster at the entrance's left jamb,
+  a plain parapet, exactly ONE lit
+  window with its amber halo wash. Five
+  dealt variations disclosed: (1) four
+  wide bays per upper floor — the
+  oblique 1993 frame crop-verifies the
+  window type and rhythm (three wide
+  bays plus a partial fourth) but not
+  the full-face count, so the bay count
+  is JUDGEMENT; (2) the ground floor is
+  dealt as the entrance flanked by two
+  wide storefronts — the real 35 m face
+  carries more storefront units
+  (draw-rect abstraction); (3) '404' is
+  dealt on the rail below the transom
+  panel where the photograph carries it
+  above the panel (placement variation;
+  glyphs verified); (4) the standpipe
+  is dealt as a pipe cluster at the
+  entrance's left jamb; (5) the lit
+  window's amber halo wash stains the
+  render around it and is carried
+  inside the scoped lit field. Build:
+  content 960×1522 by the largest
+  connected component at euclidean
+  distance > 35 from the master's own
+  plum (stable at thresholds 25/35/45 —
+  the left edge moves 1 px between 25
+  and 35, the right edge 1–2 px at 45,
+  disclosed); growth x 1.863, y 1.696
+  (inside the 2× cap); canvas 1788×2581
+  (heightPx 42 by the family's ID-based
+  formula; exactly 2× the draw rect).
+  Background flattened at euclidean
+  distance ≤ 20 from the master's own
+  plum (71,36,68) onto family plum
+  (89,25,91): 58,733 px. The flatten
+  threshold is restated at 20 with the
+  reason on the record: the master's
+  plum core sits within distance 12
+  (1,003,432 px) with a thin tail to 20
+  (+2,624 px), while its watercolour
+  texture tail runs to distance 30–35
+  (+68,728 px between 30 and 35) and
+  the grey render fabric is nowhere
+  near plum — thr 20 flattens the core
+  without chasing the texture tail.
+  Interior pockets: 87 components /
+  138 px, all ring-median restored;
+  post-place ZERO; final ZERO. The
+  build is deterministic (two runs,
+  identical hash) and the built asset
+  was visually audited before install.
+  Installed via the chunked-append
+  writer (64 KB appends + readback-hash
+  verify, MATCH). Lit invariant
+  FIELD-SCOPED, stated in full: the
+  master's one lit window's amber fill
+  is split by its own mullions into
+  NINE components ≥ 30 px tiling one
+  window rect (master x 688–849, y
+  628–738; 2,913 px in all) together
+  with its halo blush; all remaining
+  master amber is sub-30 px speckle
+  (197 px). On the shipped asset the
+  lit field (x 890–1250, y 801–1047)
+  holds dealt-amber 9,891 px and
+  tight-amber 2,168 px; outside the
+  field dealt-amber is 132 px and
+  tight-amber ZERO — speckle only, and
+  NO dealt|tight amber component
+  ≥ 200 px exists outside the field. No
+  see-through fabric is dealt, so the
+  enclosed-plum leak check is unscoped:
+  ZERO on the saved file. Census of the
+  shipped asset: painted 96.0%, pale
+  grey render 2,081,456 px, dark glass
+  1,581,578 px, red standpipe family
+  10,802 px, night mass 45.7%. Asset:
+  abbot-mansion.png, 1788×2581,
+  2,861,666 bytes, sha256 0126101d….
+  GATES re-run by this pass from the
+  repo root: suite 185 green — 24 PASS
+  / 0 FAIL, ending 'ART-185 OK'
+  (dealt-amber outside the lit field
+  exactly 132 px speckle, tight-amber
+  outside the lit field ZERO, amber
+  components ≥ 200 px outside the lit
+  field ZERO, enclosed-plum leak ZERO
+  unscoped — re-confirmed in the re-run
+  output; ONE measured correction to
+  the lane's count: the receipt states
+  '25/25 PASS', which counts the
+  suite source's 25 check( occurrences
+  including the helper definition at
+  line 208 — 24 checks actually run,
+  all PASS; the check set follows this
+  building's fabric and the measured
+  count governs this booking), WO34
+  696/696, boot BOOT OK (180 frames),
+  full ART sweep 165/165 suites by exit
+  code (021–185, zero failures) + WO34
+  exit OK. WO34 signature leg verified
+  by this pass from the commit itself
+  (pass 77's method): the committed
+  WO34 content hashes to 81f9d879…
+  (byte-identical to the worktree file)
+  and verifies OK against the .sig
+  extracted from f187371 (152 bytes);
+  manifest entry exactly 1. The lane
+  added its entry ([224056912, 'Abbot
+  Mansion'] — confirmed verbatim at
+  line 239 of the committed content)
+  and the registry-size assertion
+  BUILDING_ART.size === 172 (line 259,
+  fossil label 'registry dresses
+  exactly 100 footprints' intact), and
+  re-signed at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. Supersede
+  AFTER state verified by independent
+  grep over suites 021–184 by this pass
+  (NOT re-run): 163 ×
+  'dressedNamed.length === 169' / 0 ×
+  '=== 168' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… under the
+  with-newline convention, identical
+  across b470a89, f187371 and the
+  worktree — byte-untouched; the lane's
+  receipt cites a line sha 86a0397c…
+  under its own hashing convention,
+  which this pass did not reproduce
+  under either the with-newline
+  (b4a836bf…) or the no-newline
+  (4aba474b…) hash — byte-identity
+  across the two commits and the
+  worktree is proven directly and
+  governs, the same finding as pass
+  132) / 144 × 'exactly 169 named
+  polygons dressed' / 0 × 'exactly 168
+  named polygons dressed' / 19 × '169
+  of 353 named polygons dressed'
+  variants / 1 × 'audit: 169 named
+  polygons dressed' + 1 × 'dressed
+  === 169' + 1 × 'registry holds 172
+  entries' + 19 × 'registry now holds
+  172' / 20 × 'BUILDING_ART.size
+  === 172' in suites 021–184 (21 ×
+  including WO34) / 0 ×
+  'BUILDING_ART.size === 171' /
+  224056912 ×3 in suites 021–184 —
+  protected NEXT-pointer prose only,
+  one each in suites 182, 183 and 184 /
+  297968282 ×192 in suites 021–184
+  (189 new operative + 3 protected;
+  suite 185's own occurrences of its
+  null-example id are its own subject
+  matter, outside the superseded set) /
+  protected ids byte-untouched at the
+  lane's recorded counts: 295769098
+  ×11, 299756769 ×12, 299756768 ×12,
+  390908516 ×11, 136258919 ×11,
+  1190904678 ×11 / suite 132's
+  'litAll === 16500' ×1 present. (Suite
+  185's own null example is Hugh Bird
+  Residence (297968282) — its own
+  subject matter, outside the
+  superseded set.) Ledger entry
+  0fa9b2bf129df242, verified present by
+  grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22617, exactly
+  1 hit, actor art185-lane). The lane's
+  174 paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 174 paths appears
+  in git status; the pre-existing
+  tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..185). NEXT re-verified
+  from the shipped geometry by the
+  lane: Hugh Bird Residence (way
+  297968282, 447.0 m) — ART-186, in
+  flight at the time of this pass; then
+  Runkle Block (136570550, 450.9 m),
+  Central City Mission (136570553,
+  452.1 m), Arno Hotel (297468436,
+  453.4 m) — all undressed.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 133): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

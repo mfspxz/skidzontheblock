@@ -8974,6 +8974,58 @@ export const BUILDING_ART = new Map([
   // 398.2 m from the anchor.
   // Receipt: receipts/RFC004-ART-164.md.
   [297468429, 'lore-krill-housing-co-op'],
+  // ART-165: New World Hotel;Tamura House
+  // (way 297829611) — ONE building with TWO
+  // names: the Tamura Building (Tamura
+  // Hotel), 396 Powell Street, at the
+  // southwest corner of Powell and Dunlevy,
+  // and its historic hotel name, the New
+  // World Hotel — the City register's own
+  // 2025 administrative update adds 'Tamura
+  // Building' to the New World Hotel
+  // listing (one listing, two names).
+  // Four-storey Edwardian Commercial block,
+  // built 1912 (Statement of Significance;
+  // the conservation plan says 1912/13, VHF
+  // 1912-1914, the OSM start_date tag 1914 —
+  // disclosed, never settled), designed by
+  // Townsend & Townsend (Joseph and Alfred
+  // Townsend, the way's own architect tag)
+  // for Shinkichi Tamura. Vancouver
+  // Heritage Register 'A' resource (City
+  // dataset id 1356 at 390-396 Powell,
+  // evaluation A, point inside this way);
+  // municipal designation No, provincial
+  // No, HRA No — a register listing, NOT a
+  // designation, and no entry in the cached
+  // full CRHP Vancouver list. Restored
+  // 2016, completed January 2017, Merrick
+  // Architecture (rehabilitation
+  // attribution, never promoted); now
+  // provincially owned SRO housing, 109
+  // units, operated by the Lookout Society.
+  // The drawn elevation is Powell (north):
+  // buff face brick, three upper floors of
+  // punched windows in four bays, applied
+  // sheet-metal Corinthian columns (a pair
+  // at the corner, one at the west end),
+  // the bracketed sheet-metal cornice, and
+  // the centred roof-top gabled pediment
+  // carrying the building's own permanent
+  // sign TAMURA / BUILDING (glyph-verified
+  // letter-by-letter from the restoration
+  // architect's own photographs), flanked
+  // by urns. The Dunlevy (east) elevation —
+  // the hotel entry with its HOTEL WORLD
+  // sign (verified letter-by-letter) and
+  // the corner suite entry pediment — is
+  // recorded on the receipt, not drawn.
+  // Asset 1384x2514, sha256 d6530e9bc0ad11
+  // cebdd7d1d8b15cb4e3af4b79564d24020cea
+  // c558bad5a48ee8.
+  // 399.2 m from the anchor.
+  // Receipt: receipts/RFC004-ART-165.md.
+  [297829611, 'new-world-hotel-tamura-house'],
 ]);
 
 export function buildingArtKey(building) {

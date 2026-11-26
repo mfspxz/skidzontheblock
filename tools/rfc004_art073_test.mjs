@@ -212,7 +212,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 148 named polygons dressed after ART-080', dressedNamed.length === 148,
+check('audit: exactly 149 named polygons dressed after ART-080', dressedNamed.length === 149,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Orange Hall: registry, geometry, asset, placement ---
@@ -222,7 +222,7 @@ check('geometry carries way 297417375', Boolean(src));
 check('way 297417375 is Orange Hall', src && src.name === 'Orange Hall', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to orange-hall', buildingArtKey({ id: ID }) === 'orange-hall');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 297829611 }) === null);
+  buildingArtKey({ id: 136571594 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'orange-hall.png');
 check('asset orange-hall.png exists', existsSync(file));

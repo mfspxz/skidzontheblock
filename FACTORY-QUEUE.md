@@ -39679,3 +39679,433 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 135 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 134 — ART-187 (Runkle Block),
+  landed in a single commit 4b3d13a
+  (176 paths) on parent d3f0d87 (pass
+  134). It was verified the established
+  way: receipt on disk, wsign verify,
+  the receipt's presence inside its
+  named commit, and the committed
+  receipt blob's sha256 matching the
+  signed file; all five signature legs
+  were additionally verified from the
+  commit itself, per pass 77's method,
+  and the proof legs were re-run by
+  this pass (from the repo root — the
+  pass-123 CWD lesson). TWO scope items
+  are carried here, NOT booked: (1)
+  ART-188 (Central City Mission, way
+  136570553 — the chain's next,
+  computed from the shipped geometry by
+  the ART-187 lane) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–134, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-187 — RUNKLE BLOCK
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-187.md, commit
+  4b3d13a): the hundred-and-sixty-
+  seventh advance of the RFC-004 art
+  slice, dressed 171 of 353 named
+  polygons. BOOKING: verified on all
+  four legs by this pass — receipt on
+  disk (11,496 bytes, .sig 152 bytes),
+  wsign verify OK, present inside
+  4b3d13a, and the committed receipt
+  blob sha256 8ebe3d89… matching the
+  signed file (manifest entry for that
+  sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE
+  COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from 4b3d13a is 152 bytes
+  and verifies OK against the
+  extracted committed content, manifest
+  entries exactly 1 each (receipt
+  8ebe3d89…, asset runkle-block.png
+  ab989236…, building-art.js
+  3e5ce0f8…, suite 187 89c49db1…,
+  WO34 d6b7cdf2…). IDENTITY: the
+  stored name 'Runkle Block' is the
+  building's OWN name — read
+  programmatically from the shipped
+  geometry — 6 distinct nodes (7 raw
+  points), bounds 438.64 × 578.16 game
+  px, distinct-node centroid
+  (148726.7, 133099.2), 450.9 m from
+  the Main × Hastings anchor by the
+  family convention; live OSM way v5.
+  The building stands at the northwest
+  corner of Abbott and West Cordova
+  Streets, Gastown. Built 1911 (CRHP
+  construction date; OSM start_date;
+  building permit 2 Dec 1910); four
+  storeys. Architects Sharp and
+  Thompson — named in CRHP 2504's
+  Statement of Significance (register
+  Architect/Designer field 'G.L.T.
+  Sharp'); the way's own architect tag
+  gives the fuller form 'George Lister
+  Thornton Sharp; Charles Joseph
+  Thompson' (register governs the
+  headline, the tag's fuller form
+  disclosed beside it); corroborated
+  first-hand by the Dictionary of
+  Architects in Canada (Sharp page:
+  'RUNKLE BLOCK, Abbott Street,
+  1910-11 (City of Vancouver b.p.
+  2 Dec. 1910)' under SHARP & THOMPSON
+  commercial works). Address variance
+  disclosed, never settled: OSM addr
+  tag 101 West Cordova Street (also a
+  CRHP other-name); CRHP headline 247
+  Abbott Street (the pre-2013 register
+  form — Council's 2013 Heritage
+  Register annual update, read in-lane,
+  corrected the cross-reference for
+  101 / 105-109 W Cordova to 289
+  Abbott); the current VHR (February
+  2026) and the City dataset carry 289
+  ABBOTT ST. Other names (CRHP): 101
+  West Cordova Street; Cosmopolitan
+  Hotel (a historic hotel name for
+  this building — carried, not merged
+  with any other Cosmopolitan). The
+  way's heritage=yes is a mapper tag,
+  carried as such; the register entry
+  governs. HERITAGE: DESIGNATED,
+  proven at its true level. CRHP 2504
+  (read in full in-lane): Heritage
+  Designation under Vancouver Charter
+  s.593; formally recognized
+  2003/01/14; listed on the Canadian
+  Register 2005/03/07; BCAHP
+  identifier DhRs-203. The City of
+  Vancouver heritage-sites dataset was
+  RUN LIVE (full pull, 2,495 records):
+  exactly TWO records fall inside the
+  way at the IDENTICAL point
+  (projected with the map transform
+  plus the dealt building layer's
+  uniform (+2322,+1781) px offset —
+  the method validated against
+  ART-181's proven hit): id 6 —
+  'Runkle Block, 101 W Cordova', 289
+  ABBOTT ST, evaluation B, municipal
+  designation Yes, every other flag
+  No — this building's own record,
+  CONSISTENT with the CRHP designation
+  (no conflict); id 7 — 'Cook Block,
+  105-109 W Cordova B(M)', 289 ABBOTT
+  ST, evaluation N/A, every
+  designation flag No — the
+  neighbouring Cook Block's record at
+  the identical point (the ART-181
+  dual-record shape, here with SPLIT
+  designation), carried at exactly
+  what it says; its fabric is NOT
+  imported. Nearest records outside
+  (not inherited): Central City
+  Mission id 5 at 20.8 m; Union Bank
+  Building id 2292 at 32.4 m; Rees &
+  Higgins Block id 11 at 38.5 m;
+  Dougall House id 8 at 53.8 m. The
+  cached CRHP list (sha256 d9f06814…,
+  verified as the real list via the
+  Lipsett Building entry, idm 2525)
+  holds the row 'Runkle Block, 247
+  Abbott Street, idm 2504' —
+  corroborating. VHF Site Finder: NO
+  page (289-abbott-st /
+  101-w-cordova-st / 247-abbott-st
+  slugs all HTTP 404) — a VHF absence
+  does not diminish a register-proven
+  designation. PHOTOGRAPHS: Wikimedia
+  Commons holds NO photograph of the
+  building (name search returns only
+  unrelated Runkle-surname book scans;
+  300 m geosearch returns neighbours
+  only — hunt limit disclosed). The
+  Commons Cook Block frame (SHA-1
+  ba107f33…, 2018) shows only this
+  building's Cordova-facade edge —
+  corroborating, fenced as the
+  neighbour's subject. The portrait is
+  grounded in the CRHP page's OWN two
+  2004 photographs (City of
+  Vancouver), judged on sequential
+  reads + PIL crops only: image 4926
+  (sha256 59209700…), the register's
+  corner view; image 4927 (sha256
+  a57c86a1…), captioned 'East
+  elevation'. The drawn elevation is
+  the EAST (Abbott Street) elevation
+  from 4927: yellow brick main facade,
+  precast concrete trim, FIVE paired
+  windows with transoms on floors
+  three and four (crop-counted), FIVE
+  wide centre-pivot openings on floor
+  two, wider centre bay, stepped
+  parapet with raised centre and
+  corner piers. SIGNS: the register
+  documents decorative cartouches
+  bearing the initials of the original
+  owner, J.C. Runkle; the initials are
+  NOT glyph-legible in any inspectable
+  photograph (cartouche crop read
+  in-lane) — the cartouche is dealt as
+  a PLAIN decorative device, the
+  initials recorded, not transcribed.
+  NO permanent name lettering exists
+  on the drawn elevation — NONE
+  portrayed. The plain sloped red
+  canopy over the storefronts in the
+  2004 register photograph is dealt
+  PLAIN (tenant-awning class). The
+  current ground-floor tenant at 101
+  W Cordova (La Casita) is dressing;
+  its signage is not transcribed.
+  Tenant signage on the fenced Cook
+  Block frame (IGNITE, TATTOO) is the
+  neighbour's, not transcribed. BUILD:
+  4 generation calls, 4 masters
+  landed, 0 failures (the 2026-11-26
+  outage did not recur). MASTER-A
+  CHOSEN — the only master dealing the
+  photographed rhythm: five paired
+  bays on the upper floors, five wide
+  openings on floor two, stepped brick
+  parapet with raised centre and
+  corner piers, plain shield
+  cartouche, plain canopy, exactly ONE
+  lit window (master dealt-amber
+  14,047 / tight 1,908) — with ONE
+  disclosed correction. Rejected:
+  master-b (four storeys but a
+  seven-unit rhythm — centre bay deals
+  THREE narrow windows, outer bays
+  single windows, against the
+  photograph's five paired units);
+  master-c (five levels, centre
+  triple-window unit, a second amber
+  glint, crenellated parapet the
+  photographs do not show); master-d
+  (five levels, arched second-floor
+  openings, an elaborate Dutch-gable
+  parapet). Correction (family class):
+  FLOOR-UNIT DELETION — master-a deals
+  FIVE levels (three paired rows + the
+  wide row + ground) against the
+  documented FOUR storeys; the TOP
+  paired row's unit — master rows
+  [185,455) (windows glass 230..420
+  plus the frieze band above and the
+  spandrel below) — was deleted; the
+  parapet fabric drops onto the second
+  paired row (floor four), the lit row
+  becomes floor three, the wide row
+  stays floor two. Assertions (the
+  ART-178 refinement): the band held
+  ZERO tight-amber and ZERO lit
+  fabric; its dealt-amber is exactly
+  1,037 px of warm brick-wash speckle
+  (including one 266 px pier-wash
+  component at master x 827..847,
+  y 192..228, inspected on a PIL crop
+  and judged brick, not a lit
+  element), and the dealt census after
+  deletion (13,010) equals the before
+  census minus exactly that band
+  speckle; the lit window (master
+  x 892..1089, y 635..794 incl. its
+  pier halo strip) is untouched. Dealt
+  variations disclosed: the frieze
+  band between parapet and top window
+  row reads shallower after the
+  deletion; the five bays are dealt
+  uniform where the photograph's
+  centre bay is slightly wider. Build:
+  content bbox by the LARGEST
+  CONNECTED COMPONENT of non-plum
+  (euclidean dist > 35 from the
+  master's own plum (112,45,79)) on
+  the corrected image: [320,78]–
+  [1600,949], content 1281×872; canvas
+  877×1272 (bounds 438.64 × 578.16
+  game px; heightPx 58 by the
+  ID-based formula); growth x 0.685,
+  y 1.459 (inside the 2× cap); exactly
+  2× draw rect; native pixels only.
+  Background flattened onto family
+  plum (89,25,91) at euclidean
+  threshold 25 from the master's own
+  plum — WITH ITS REASON: the master's
+  watercolour plum wash spreads to
+  ~25 per the distance histogram,
+  while the nearest documented fabric
+  (the dark-red canopy at ~40) stays
+  clear: 133,740 px flattened.
+  Interior pockets: 824 components /
+  1,872 px, all ring-median restored;
+  post-place pocket pass ZERO. No
+  see-through fabric is dealt, so the
+  enclosed-plum leak check is
+  unscoped: ZERO on the saved file;
+  border plum EXACTLY family plum
+  (89,25,91). Deterministic
+  double-build hash-equal. The built
+  asset was visually audited before
+  install (four storeys as documented,
+  one lit window, plain cartouche, no
+  slivers or duplicated rows).
+  Installed via the chunked-append
+  writer (64 KB appends + readback-
+  hash verify). Lit invariant
+  FIELD-SCOPED, stated in full: the
+  lit field is the master's one lit
+  window (asset x 362..556, y
+  389..681), its amber split by its
+  own frame into TWO pane components
+  (4,334 + 4,079 px) plus a halo-wash
+  strip on the pier beside it in three
+  4-connected sub-components (753 +
+  750 + 626 px), tiling one window
+  rect. Dealt-amber in field 11,674
+  px; outside exactly 1,344 px of
+  brick-wash speckle (the master's
+  yellow brick sits in the dealt-amber
+  band — the ART-178 shape; largest
+  outside component 158 px);
+  tight-amber in field 1,913 px,
+  outside ZERO; amber components
+  ≥ 200 px outside the field: ZERO.
+  The speckle was never recoloured to
+  force the band. Census of the
+  shipped asset: painted 88.2%, pale
+  brick/stone 220,388 px, dark glass
+  524,903 px, red-family 4,130 px
+  (canopy band, cartouche, frames),
+  night mass 65.2%. Asset:
+  runkle-block.png, 877×1272,
+  1,023,098 bytes, sha256 ab989236….
+  GATES re-run by this pass from the
+  repo root: suite 187 24/24 PASS (24
+  PASS / 0 FAIL, ending 'ART-187 OK';
+  amber components ≥ 200 px outside
+  the lit field ZERO, enclosed-plum
+  leak ZERO unscoped — re-confirmed
+  in the re-run output), WO34 704/704,
+  boot BOOT OK (180 frames), full ART
+  sweep 167/167 by exit code (167
+  suites 021–187, zero failures) +
+  WO34 exit OK. WO34 signature leg
+  verified by this pass from the
+  commit itself (pass 77's method):
+  the committed WO34 content hashes to
+  d6b7cdf2… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  4b3d13a (152 bytes); manifest entry
+  exactly 1. The lane added its entry
+  ([136570550, 'Runkle Block'] —
+  confirmed verbatim at line 241 of
+  the committed content) and the
+  registry-size assertion
+  BUILDING_ART.size === 174 (line
+  261, fossil label 'registry dresses
+  exactly 100 footprints' intact), and
+  re-signed at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur.
+  Supersede AFTER state verified by
+  independent grep over suites
+  021–186 by this pass (NOT re-run):
+  166 × 'dressedNamed.length === 171'
+  / 0 × '=== 170' / the single
+  remaining 'dressedNamed.length ===
+  155' occurrence is suite 152's
+  protected count-recording line (line
+  167, present exactly once, in that
+  file only, line-hash b4a836bf…
+  under the with-newline sha256
+  convention, identical across
+  d3f0d87, 4b3d13a and the worktree —
+  byte-untouched; the lane's receipts
+  cite a line sha 86a0397c… under
+  their own hashing convention, which
+  this pass did not reproduce —
+  byte-identity across the two commits
+  and the worktree is proven directly
+  and governs, the same finding as
+  passes 132/133/134) / 144 × 'exactly
+  171 named polygons dressed' / 0 ×
+  'exactly 170 named polygons
+  dressed' / 22 × '171 of 353 named
+  polygons dressed' variants / 1 ×
+  'audit: 171 named polygons dressed'
+  + 1 × 'dressed === 171' + 1 ×
+  'registry holds 174 entries' + 22 ×
+  'registry now holds 174' / 23 ×
+  'BUILDING_ART.size === 174' over
+  suites 021–187 / 0 ×
+  'BUILDING_ART.size === 173' /
+  136570550 ×4 in suites 021–186 —
+  protected NEXT-chain prose only, one
+  each in suites 183, 184, 185 and 186
+  / 136570553 ×198 in suites 021–186
+  (195 new operative + 3 protected
+  NEXT prose) / protected ids
+  byte-untouched at the lane's
+  recorded counts: 224056912 ×12,
+  295769098 ×11, 299756769 ×12,
+  299756768 ×12, 390908516 ×12,
+  136258919 ×11, 1190904678 ×11 /
+  suite 132's 'litAll === 16500' ×1
+  present. (Suite 187's own
+  occurrences of its subject id are
+  its own subject matter, outside the
+  superseded set.) Ledger entry
+  4572b59ae1df9bd3, verified present
+  by grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22627,
+  exactly 1 hit, actor art187-lane).
+  The lane's 176 paths are
+  status-clean after its post-commit
+  restore — re-verified by this pass
+  (0 of the 176 paths appears in git
+  status; the pre-existing tools/rust
+  dirt and operator-kit/__pycache__
+  are foreign and untouched).
+  Boundary: TEST-VERIFIED. Not in the
+  live v15 bundle; rides the next
+  deploy (v16, with ART-073..187).
+  NEXT re-verified from the shipped
+  geometry by the lane: Central City
+  Mission (way 136570553, 452.1 m) —
+  ART-188, in flight at the time of
+  this pass; then Arno Hotel
+  (297468436, 453.4 m), Phnom Penh
+  Restaurant (147224794, 458.8 m),
+  Keefer Rooms (136258920, 476.7 m) —
+  all undressed.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 135): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

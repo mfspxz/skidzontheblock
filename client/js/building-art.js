@@ -5200,6 +5200,122 @@ export const BUILDING_ART = new Map([
   // anchor. Receipt:
   // receipts/RFC004-ART-135.md.
   [136251337, 'stanley-hotel'],
+  // ART-136: the Ting (way
+  // 298855116) — a STRUCTURE,
+  // not a whole building: live
+  // OSM building=roof, layer=1,
+  // name "Ting", NO roof:colour,
+  // levels, address or wikidata
+  // tags (nothing to distrust,
+  // nothing to lean on). The
+  // roof polygon over the small
+  // hexagonal open pavilion of
+  // the Dr. Sun Yat-Sen
+  // Classical Chinese Garden,
+  // 578 Carrall Street: ~6.0 x
+  // 5.5 m, perched on a mound
+  // of craggy Taihu rocks at
+  // the pond's edge — the
+  // garden's focal point, its
+  // tallest structure
+  // (Ornamentum, Spring/Summer
+  // 2023, which also names it
+  // the Cloudy and Colourful
+  // Pavilion — a variant
+  // disclosed, not adopted).
+  // CRHP 20664 (the Garden +
+  // Park) names "the Ting
+  // (garden structure)"
+  // INDIVIDUALLY in its
+  // character-defining
+  // elements (the ART-121/127
+  // pattern); the register's
+  // designer for the place is
+  // the Suzhou Garden
+  // Administration. NO source
+  // states a storey count; the
+  // photographs show one open
+  // pavilion level, stated
+  // plainly. Portrait: the
+  // face-on elevation grounded
+  // in DSC09784 (SHA-1 verified
+  // against the Commons
+  // record): the steep
+  // concave-swept dark grey
+  // tile roof with upturned
+  // eave corners and apex
+  // finial, the red-brown
+  // frieze, round posts, low
+  // crisscross lattice
+  // railings, the short stone
+  // steps, the Taihu rock
+  // mound. IDENTITY TRAP
+  // DISCLOSED: the pond
+  // pavilion of DSC09808 and
+  // blog IMG_3437 (hip roof,
+  // lattice screens, white
+  // terrace over water) is NOT
+  // the Ting — the register's
+  // own captioned "View of
+  // Ting" (2013) and the
+  // Ornamentum aerial both
+  // show the steep swept roof
+  // on the rock mound; that
+  // pavilion is fenced off.
+  // SIGN AUDIT: NO lettering
+  // is documented or
+  // photographed on the Ting —
+  // nothing is transcribed;
+  // no Chinese name for the
+  // Ting was found in any
+  // inspected source, and none
+  // is invented. Build:
+  // master-b accepted
+  // (master-a rejected: its
+  // roof flares to twice the
+  // body width, a gate-style
+  // roof the photographs do
+  // not show); background
+  // flattening (1,029,547 px,
+  // measured against the
+  // master's own plum);
+  // interior plum 62,466 px
+  // in 35 components
+  // classified DEALT
+  // SEE-THROUGH — the open
+  // pavilion's bays and
+  // railing gaps showing the
+  // master's own background,
+  // exactly as photographed
+  // (the ART-130/131 class);
+  // leak class ZERO; uniform-
+  // stride shed on both axes
+  // (the ART-119 remedy at a
+  // ~3.7x reduction) to
+  // 386x393 pasted centred on
+  // the 386x405 canvas; the
+  // built asset passed visual
+  // audit. LIT INVARIANT:
+  // exactly ONE lit element —
+  // the amber lantern hanging
+  // inside the pavilion
+  // (DSC09800 documents the
+  // lantern glow inside the
+  // Ting; the ART-119 lantern
+  // rule: the structure has
+  // no conventional windows);
+  // the tight amber box
+  // counts exactly 108 px on
+  // the asset (the shed's
+  // stride subset of the
+  // master's 1,582 px,
+  // disclosed), ALL inside
+  // the lantern field x
+  // 182..202, y 202..217, zero
+  // strays. 340.9 m from the
+  // anchor. Receipt:
+  // receipts/RFC004-ART-136.md.
+  [298855116, 'ting'],
 ]);
 
 export function buildingArtKey(building) {

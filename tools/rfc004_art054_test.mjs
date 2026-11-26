@@ -97,7 +97,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 119 named polygons dressed after ART-080', dressedNamed.length === 119,
+check('audit: exactly 120 named polygons dressed after ART-080', dressedNamed.length === 120,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- The Globe: registry, geometry, asset, placement ---
@@ -107,7 +107,7 @@ check('geometry carries way 1307085042', Boolean(src));
 check('way 1307085042 is The Globe', src && src.name === 'The Globe', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to the-globe', buildingArtKey({ id: ID }) === 'the-globe');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 298855116 }) === null);
+  buildingArtKey({ id: 147226228 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'the-globe.png');
 check('asset the-globe.png exists', existsSync(file));

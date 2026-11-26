@@ -66,7 +66,7 @@
 // all inside the lit window's field (main component 7,813 px;
 // 21 px are the same window's anti-alias fringe). Supersedes
 // ART-134's audit: the slice audit in ART-021..134 now counts
-// 353 named polygons with exactly 119 dressed; the null
+// 353 named polygons with exactly 120 dressed; the null
 // example moves to the Ting — the geometry carries its name
 // (way 298855116).
 import { readFileSync, existsSync } from 'node:fs';
@@ -116,11 +116,11 @@ check('WO-4 storefront card funky-winker-beans still present',
 check('WO-4 storefront card the-44 still present',
   STOREFRONT_CARDS.some((c) => c.key === 'the-44'));
 
-// audit: 353 named polygons, exactly 119 dressed
+// audit: 353 named polygons, exactly 120 dressed
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 119 named polygons dressed', dressedNamed.length === 119);
+check('exactly 120 named polygons dressed', dressedNamed.length === 120);
 
 // The Stanley identity — the name is read from the geometry,
 // never retyped.
@@ -134,10 +134,10 @@ check('the Blood Alley tower fence (way 136251339) stays undressed',
   buildingArtKey({ id: 136251339 }) === null);
 check('the Packing House fence (way 136251338) stays dressed as the-packing-house',
   buildingArtKey({ id: 136251338 }) === 'the-packing-house');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 298855116);
-check('geometry carries way 298855116 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 298855116'})`,
-  buildingArtKey({ id: 298855116 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 147226228);
+check('geometry carries way 147226228 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 147226228'})`,
+  buildingArtKey({ id: 147226228 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/stanley-hotel.png';

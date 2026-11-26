@@ -42165,3 +42165,332 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 141 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 140 — ART-193 (International
+  Village), landed in a single commit
+  3cd6a54 (182 paths) on parent 5f9fac7
+  (pass 140). This pass verified the
+  item the established way: receipt on
+  disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  TWO scope items are carried here, NOT
+  booked: (1) ART-194 (Murrin Rectifier
+  Station, way 136962420 — the chain's
+  next, computed from the shipped
+  geometry by the ART-193 lane) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. (2) The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–140, and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-193 — INTERNATIONAL
+  VILLAGE BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-193.md, commit
+  3cd6a54): the hundred-and-seventy-third
+  advance of the RFC-004 art slice,
+  dressed 177 of 353 named polygons.
+  IDENTITY: the geometry's stored name,
+  read programmatically, is
+  "International Village" — and it is
+  the whole complex's OWN name, carried
+  verbatim in the registry and WO34.
+  Geometry: 76 raw points, 75 distinct
+  nodes; bounds 3763.92 × 4466.32 game
+  px (117.6 × 139.6 m at 32 px/m);
+  distinct-node centroid 466.3 m from
+  the Main×Hastings anchor by the
+  family's convention. The live OSM way
+  v18 carries name "International
+  Village", addr 88 West Pender Street,
+  building=retail, building:levels 3,
+  shop=mall, website
+  internationalvillagemall.ca, wikidata
+  Q38378070. THE COMPLEX QUESTION,
+  PROVEN by the lane: the way is the
+  ONLY building way on its block (the
+  block's live OSM map data read in
+  full) and covers the ENTIRE complex
+  bounded by Pender (north), Abbott
+  (west), Taylor (east) and Keefer
+  (south) — the three-storey retail
+  podium (the mall, its galleria and the
+  cinema), the residential floors above
+  the south podium, the galleria's
+  arched glass roof, the cinema drum at
+  the northwest corner and the plaza at
+  the southwest corner; Council records
+  agree (the 1999 CD-1 report's
+  description of the complex at 88 West
+  Pender bounded by the same four
+  streets). The complex opened in
+  December 1999, developed by Henderson
+  Development (Canada) Ltd. (Council
+  records: formerly Interville
+  Development Ltd.). The towers around
+  it (Espana, Firenze, Paris Place) are
+  SEPARATE ways outside this polygon,
+  fenced; the wider 21-acre
+  "International Village" CD-1 district
+  (By-law No. 6747, CD-1 (265)) is
+  district context, NOT this building —
+  fenced. ARCHITECT: the City's hearing
+  / permit record names the applicant
+  firm "International Village
+  Architects", on behalf of Henderson
+  Development (Canada) Ltd. (1995
+  rezoning / hearing minutes; a named
+  individual, Jeff Olsen, of that firm
+  appears in the 1995-05-30 Council
+  minutes) — carried at exactly the
+  permit-record class, never promoted
+  beyond it; no other architect is named
+  in any source hunted (a stated
+  negative). RESIDENTIAL COMPONENT NAME:
+  a plaque photographed on the building
+  reads "PARIS SQUARE at INTERNATIONAL
+  VILLAGE" — the Keefer-side residential
+  component's name (single photographic
+  source), carried beside the complex
+  name, never substituted (the ART-188
+  shape). WIKIDATA: the way's Q38378070
+  tag resolves to "International Village
+  Cinemas" — P31 cinema, P856
+  cineplex.com, address 88 W. Pender
+  Street, and coordinates that convert
+  to game px INSIDE this way by the
+  lane's point-in-polygon test. Verdict:
+  the tag points at the CINEMA TENANT
+  inside the building, NOT the building
+  itself (the ART-128/132 tenant shape);
+  carried exactly as that. HERITAGE —
+  NEGATIVE, proven three ways: (1) the
+  City of Vancouver heritage-sites
+  dataset RUN LIVE (fresh full pull,
+  2,495 records; the estate's cached
+  pull is proven incomplete and was not
+  relied on): affine fitted from this
+  way's own OSM nodes, max residual
+  0.024 px; ZERO records fall inside
+  this way; the nearest record, Arco
+  Hotel id 2377, sits 99.3 m away
+  OUTSIDE the way, a neighbour, fenced.
+  (2) The estate's cached CRHP list
+  (sha256 d9f06814…, verified as the
+  real list via the Lipsett row, idm
+  2525) holds NO hit for this building
+  or address. (3) The Vancouver Heritage
+  Foundation's Site Finder slugs for 88
+  W Pender both return 404. Chinatown
+  National Historic Site coverage is
+  district-level only, not a listing of
+  this building.
+  PHOTOGRAPHS: eight frames judged
+  sequentially by the lane (sequential
+  reads + PIL crops; the ART-105 rule).
+  The DRAWN ELEVATION is the SOUTH
+  (Keefer) face: a paired-round-column
+  colonnade with its entablature, four
+  balconied residential floors above,
+  the pergolas, and the fin pylon.
+  SIGNS: NO glyph-legible permanent
+  building lettering exists on the drawn
+  elevation — none is portrayed. The
+  globe's ring lettering at the plaza is
+  street furniture — recorded, not
+  portrayed. The Tinseltown neon /
+  CINEPLEX ODEON letters sit on the
+  NORTHWEST cinema drum, which is NOT
+  the drawn elevation, and are the
+  cinema TENANT's signage (the 1998
+  Council sign report records that the
+  sign identifies the major tenant) —
+  recorded, not portrayed (lettering on
+  an undrawn elevation + tenant
+  dressing, both standing rules). Tenant
+  fascias on the drawn face are dealt
+  PLAIN. BUILD: four generation calls,
+  four masters landed, ZERO failures.
+  MASTER-C was chosen, ACCEPTED CLEAN,
+  NO correction (the third sanctioned
+  answer, ART-152..192 class). Rejected:
+  master-a (an extra mezzanine band the
+  photographs do not show); master-b (an
+  amber halo around the lit pane);
+  master-d (the lit pane dealt inside a
+  dark window, plus an extra
+  colonnetted level). Placement is the
+  ART-162 variant: content 2546×783,
+  growth capped at exactly 2.000/2.000,
+  placed 5092×1566 centred at (1218,
+  3725) on the 7528×9017 canvas — the
+  largest dressed canvas in the family,
+  because this way spans a full city
+  block. Background flattened onto
+  family plum (89,25,91) at threshold 60
+  from the master's own plum, WITH ITS
+  REASON on the receipt: 1,380,320 px
+  flattened. Interior pockets ring-median
+  restored: 50,562 components /
+  496,092 px (the lane's own scipy
+  count — measured, not a build script's
+  printed figure). The pergola is dealt
+  SEE-THROUGH: 530 components / 51,812 px
+  of lattice sky stand inside the scoped
+  zone (rows 3725–3944), and the
+  enclosed-plum leak OUTSIDE that zone
+  is ZERO on the saved file (the suite
+  re-confirms the in-zone figure at
+  exactly 51,812 px). Deterministic
+  double-build hash-equal; installed via
+  the chunked-append writer (readback
+  MATCH); visual audit passed
+  pre-install. Asset
+  international-village.png: 7528×9017,
+  sha256 62f37a9c…. CENSUS (shipped
+  asset): painted share 10.4% — the
+  placement shape, stated plainly: the
+  portrait is placed on a full-block
+  canvas, so the family's 95% floor does
+  not apply and is not claimed; pale
+  3,089,632 px; dark mass 3,476,612 px;
+  night mass 94.9%. LIT (FIELD-SCOPED):
+  field x 2124..2349, y 4423..4608 — the
+  union of the one lit window's
+  components (the window is mullion-split
+  into 6 dealt-amber components, the
+  ART-181/182/185 shape). Dealt-amber
+  15,836 px in-field / ZERO outside;
+  tight-amber 3,796 px in-field / ZERO
+  outside. Exactly ONE lit window; never
+  recoloured. GATES (re-run by THIS PASS
+  from the repo root): suite 193 26 PASS
+  / 0 FAIL (26 checks run, ending
+  "ART-193 OK") · WO34 728/728 · BOOT OK
+  (180 frames) · full ART sweep 174 pass
+  / 0 fail by exit code (173 suites
+  021–193 + WO34), zero failures.
+  SIGNATURE LEGS (verified by THIS PASS
+  from the commit 3cd6a54 itself, pass
+  77's method): receipt ed17889b…, asset
+  62f37a9c…, building-art.js 68dee6f7…,
+  suite 193 c6a1b376…, WO34 d1b24b95… —
+  for each, the committed blob's sha256
+  equals the signed file's sha256, the
+  .sig extracted from the commit is
+  exactly 152 bytes and verifies OK
+  against the extracted committed
+  content, and the manifest entry count
+  is exactly 1. The WO34 entry
+  ([37111511, 'International Village'])
+  is confirmed verbatim at line 247 of
+  the committed WO34 content, and the
+  registry-size assertion
+  BUILDING_ART.size === 180 at line 267
+  (the fossil label 'registry dresses
+  exactly 100 footprints' intact) — the
+  lane re-signed WO34 at final content
+  per the standing entry rule; the
+  ART-129 failure mode did not recur.
+  SUPERSEDE (verified by independent
+  grep by THIS PASS over suites 021–193,
+  NOT re-run): 172 ×
+  'dressedNamed.length === 177' plus
+  suite 165's 'dressed === 177' ×1 / 0 ×
+  '=== 176' / 29 × 'BUILDING_ART.size
+  === 180' over the suites plus WO34's
+  own / 0 × '=== 179' / 37111511 ×4 over
+  suites 021–192 — exactly one each in
+  suites 189, 190, 191 and 192, all
+  protected NEXT-chain prose (the
+  wrapped form in suites 189/190) /
+  136962420 ×216 over suites 021–192
+  (the receipt's AFTER figure; ×220
+  including suite 193's own
+  subject-matter occurrences) / the
+  fossil check-name 'exactly 175 named
+  polygons dressed' unchanged ×144 /
+  protected ids byte-untouched at the
+  receipt's measured counts (scope
+  suites 021–192): 224056912 ×12,
+  295769098 ×12, 299756769 ×12,
+  299756768 ×12, 390908516 ×12,
+  136258919 ×11, 1190904678 ×11,
+  297968282 ×12, 136570550 ×13,
+  136570553 ×12, 147224794 ×12,
+  297468436 ×12, 295769099 ×11,
+  136570547 ×11 / suite 132's 'litAll
+  === 16500' ×1 present / suite 152's
+  SUPERSEDE NOTE block byte-untouched —
+  this pass hash-asserted BOTH of its
+  protected lines under the with-newline
+  sha256 convention (sed line
+  extraction): the note's first line
+  (line 161) hashes 86a0397c… and the
+  count-recording line (line 167)
+  hashes b4a836bf…, identical in the
+  worktree and in 5f9fac7. Pass 140's
+  resolution stands SETTLED: the two
+  hashes are two different lines of the
+  same note block, each byte-untouched.
+  (Suite 193's own occurrences of its
+  subject id are its own subject matter,
+  outside the superseded set.) GUARD
+  DISCLOSURE, carried from the receipt:
+  the supersede's two-phase count-guard
+  stopped ONCE on the lane's own wrong
+  expectation (the 'stays null' BEFORE
+  count is 160, not the 187 first
+  asserted — the catalogue's two line
+  shapes share one substring); the
+  expectation was corrected and the run
+  re-done from a clean tree. Two further
+  receipt claims were caught and fixed
+  pre-signing (a distance restated
+  11.515→11.516; the variant phrasings
+  are suite 165's, not 166's). Ledger
+  entry 43ed0ff8a8bc763c verified
+  present by grep in the ledger by this
+  pass (exactly 1 hit, actor
+  art193-lane, ts 2026-11-26T22:08:19Z;
+  seq 22658 as the lane recorded). The
+  lane's 182 paths are status-clean —
+  re-verified by this pass (0 of the 182
+  paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..193). NEXT, re-verified
+  from the shipped geometry by the
+  ART-193 lane: Murrin Rectifier Station
+  (way 136962420, 468.3 m) — ART-194, in
+  flight at the time of this pass; then
+  Settlement Building (297830916,
+  468.6 m), then Woodward's pedestrian
+  bridge (363413673, 471.3 m), then
+  Gastown Hotel (136570540, 473.9 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 141): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

@@ -4787,6 +4787,90 @@ export const BUILDING_ART = new Map([
   // 337.5 m from the anchor.
   // Receipts/RFC004-ART-132.md.
   [297424756, 'lotus-light-temple'],
+  // ART-133: Victory House,
+  // 353 East Cordova Street
+  // (way 297829057) — the
+  // purpose-built Special
+  // Needs Residential Facility
+  // (opened under the June 27
+  // 1995 Council HRA deal;
+  // operator The Bloom Group,
+  // formerly St. James Social
+  // Service Society) that
+  // replaced the original
+  // Victory House at 391
+  // Powell (operated there
+  // since 1977, fenced). The
+  // way is ONE building (no
+  // building:part ways):
+  // cream stucco, THREE
+  // window levels under a
+  // steep dark shingled
+  // pitched roof with gabled
+  // dormers (NO source states
+  // a storey count — the
+  // portrait follows the
+  // operator-side engineer's
+  // photograph, JSD
+  // Engineering). Heritage
+  // NEGATIVE: no entry at
+  // 353 E Cordova in the City
+  // heritage-sites dataset
+  // (58 sites within 300 m,
+  // incl. the HRA-restored
+  // Lambert House at 347) and
+  // no CRHP entry. Architect
+  // NOT FOUND. The NORTH
+  // (East Cordova, address)
+  // elevation, west at LEFT:
+  // tall glazed centre bay,
+  // big curtained windows,
+  // large ground-floor grid
+  // windows, glass entrance
+  // doors under the stucco
+  // band carrying the gold
+  // serif VICTORY HOUSE
+  // letters (glyph-verified
+  // from the photograph; the
+  // smaller second line under
+  // them is not legible in
+  // any inspectable
+  // photograph — recorded,
+  // not transcribed; no
+  // address numerals are
+  // photograph-visible —
+  // recorded, not
+  // transcribed). Dealt
+  // variation disclosed: the
+  // entrance sits at the
+  // right end of the portrait
+  // where the photograph
+  // shows it right of centre
+  // with a plainer wing
+  // beyond. Units conflict
+  // disclosed: 47 (the way's
+  // building:flats, the
+  // operator, 211 BC) vs 48
+  // (a 2013 award text) vs 33
+  // (a 1998 City report's
+  // grant-list figure). LIT
+  // INVARIANT: one second-
+  // floor window in the east
+  // half glows amber; the
+  // calibrated flat-fill
+  // predicate (254,174,94)-
+  // family isolates exactly
+  // 14,712 px on the asset,
+  // ALL inside field
+  // x 1163..1350, y
+  // 1726..1889, zero strays;
+  // the sign's darker gold
+  // (156,115,20)-family falls
+  // outside the predicate by
+  // both thresholds. 338.3 m
+  // from the anchor.
+  // Receipts/RFC004-ART-133.md.
+  [297829057, 'victory-house'],
 ]);
 
 export function buildingArtKey(building) {

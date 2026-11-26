@@ -85,7 +85,7 @@
 // window); the tight box isolates exactly 12,174 px on the
 // asset, ALL inside field x 1065..1234, y 229..361, zero
 // strays. This suite pins the shipped state: the audit now
-// counts 353 named polygons with exactly 116 dressed; the
+// counts 353 named polygons with exactly 117 dressed; the
 // null example moves to the Lotus Light
 // Temple (way 297424756).
 import { readFileSync, existsSync } from 'node:fs';
@@ -135,11 +135,11 @@ check('WO-4 storefront card funky-winker-beans still present',
 check('WO-4 storefront card the-44 still present',
   STOREFRONT_CARDS.some((c) => c.key === 'the-44'));
 
-// audit: 353 named polygons, exactly 116 dressed
+// audit: 353 named polygons, exactly 117 dressed
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 116 named polygons dressed', dressedNamed.length === 116);
+check('exactly 117 named polygons dressed', dressedNamed.length === 117);
 
 // UBC Learning Exchange identity
 const ub = DTES_BUILDINGS.find((b) => Number(b.id) === 295869694);
@@ -148,8 +148,8 @@ check('way 295869694 is named UBC Learning Exchange',
   ub && ub.name === 'UBC Learning Exchange');
 check('buildingArtKey resolves UBC Learning Exchange to ubc-learning-exchange',
   buildingArtKey({ id: 295869694 }) === 'ubc-learning-exchange');
-check('buildingArtKey stays null for the next unbuilt slice entry (Victory House)',
-  buildingArtKey({ id: 297829057 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
+  buildingArtKey({ id: 136251338 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/ubc-learning-exchange.png';

@@ -152,7 +152,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 116 named polygons dressed', dressedNamed.length === 116);
+check('exactly 117 named polygons dressed', dressedNamed.length === 117);
 
 // The Edge identity
 const te = DTES_BUILDINGS.find((b) => Number(b.id) === 255837632);
@@ -160,8 +160,8 @@ check('geometry carries way 255837632', !!te);
 check('way 255837632 is named The Edge', te && te.name === 'The Edge');
 check('buildingArtKey resolves The Edge to the-edge',
   buildingArtKey({ id: 255837632 }) === 'the-edge');
-check('buildingArtKey stays null for the next unbuilt slice entry (Victory House)',
-  buildingArtKey({ id: 297829057 }) === null);
+check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
+  buildingArtKey({ id: 136251338 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/the-edge.png';

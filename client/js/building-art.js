@@ -6701,6 +6701,187 @@ export const BUILDING_ART = new Map([
   // 370.2 m from the anchor.
   // Receipt: receipts/RFC004-ART-151.md.
   [153486640, 'chinese-benevolent-assocation-manor'],
+
+  // ART-152: Phoenix Building -- way
+  // 299753783. The geometry's name IS
+  // the building's own name: the City
+  // Council Hastings Street Renaissance
+  // Program report (2009-11-17) names
+  // "45 West Hastings Street: The
+  // Phoenix Building" at this address.
+  // ONE whole building (8 distinct
+  // nodes, through-block polygon,
+  // ~18.4 m Hastings frontage x ~40.3 m
+  // deep, sharing a party-wall node
+  // with the Paris Block way 299753781
+  // immediately west). Uses (2009
+  // Council report): Brasilian Capoeira
+  // store and studio + rehearsal space
+  // for dance, theatre and multi-media
+  // art; non-profit partner East
+  // Vancouver Arts Cooperative. Operator
+  // The Narrow Group ("45 West": 13,000
+  // sq ft, artist studios, opened 2008
+  // -- the studio-space opening, NOT a
+  // construction date; no construction
+  // date and no architect were found in
+  // any source read, stated plainly).
+  // HERITAGE NEGATIVE proven two ways:
+  // (1) City heritage-sites dataset
+  // 300 m query -- 156 records, NO
+  // record at 45 W Hastings and no
+  // "Phoenix" name; (2) the full CRHP
+  // list -- the only "Phoenix" hit is
+  // the fenced namesake. The Cambie-
+  // Gore stretch of Hastings is a
+  // recognised Historic Area (the 2009
+  // report) -- AREA-level recognition
+  // only, never promoted to a listing.
+  // NAME-COLLISION FENCED: the Phoenix
+  // Hotel, 237 East Hastings (CRHP
+  // 8501, built 1908, architect Henry
+  // B. Watson, five storeys, originally
+  // the Empress Hotel) is a DIFFERENT
+  // building; NONE of its facts
+  // imported. NAME VARIANT disclosed:
+  // a City business-licence listing
+  // names a licence holder "Pheonix
+  // Building Co-op" at the address
+  // (licence-database misspelling);
+  // the geometry's "Phoenix" governs.
+  // STOREY CONFLICT disclosed, never
+  // settled: OSM tags building:levels=2,
+  // but the ONE grounding photograph
+  // shows a ground floor + TWO full
+  // upper levels + a small-window attic
+  // band under the parapet -- the
+  // portrait follows the photograph
+  // (the ART-145 rule: a geometry tag
+  // contradicted by the photographic
+  // record is not followed). No unit
+  // count exists in any source read.
+  // SIGN AUDIT: no name sign is
+  // documented on the facade in any
+  // inspected source -- none portrayed,
+  // none invented. Tenant lettering
+  // (the Phoenix Gallery, Grupo Axe
+  // Capoeira, Kultura Tattoo, a FOR
+  // SALE board in the grounding frame)
+  // is DRESSING, recorded not
+  // transcribed. The neighbour Paris
+  // Block's wall lettering in the
+  // historic photograph (PIERRE PARIS /
+  // HOTEL STRATHCONA) stands on the
+  // NEIGHBOUR's fabric -- recorded, not
+  // transcribed (the ART-100/101 rule).
+  // PHOTOGRAPHS: the hunt was exhausted
+  // (Commons category + geosearch +
+  // title checks, four web searches;
+  // frames judged SEQUENTIALLY, the
+  // ART-105 rule; downloads SHA-1/
+  // SHA-256 verified). Exactly ONE
+  // inspectable photograph of the
+  // Hastings facade exists: Commons
+  // "Skid Row, Vancouver, BC -
+  // panoramio (1).jpg" -- white-painted
+  // brick, dark chocolate-brown trim,
+  // a two-storey projecting bay window
+  // at the west end (panelled spandrel
+  // between levels, dentilled cap),
+  // flat double-hung windows east of
+  // the bay on two levels, a row of
+  // small square attic windows under a
+  // dark parapet cap, dark storefronts
+  // under a dark dentilled cornice
+  // band. Identity chain: the frame's
+  // grey building is the Paris Block
+  // (its own Commons photograph + the
+  // City dataset record at 51-53 W
+  // Hastings), and the shipped geometry
+  // puts the Phoenix immediately east
+  // of the Paris Block, sharing a
+  // party-wall node -- the white bay
+  // building east of the Paris Block in
+  // the frame is this building. FENCED
+  // frames: the Paris Block's own
+  // photograph (the WEST neighbour);
+  // a historic photograph of the Paris
+  // Block's PIERRE PARIS wall ad with
+  // a single-storey GRAND UNION PUBLIC
+  // MARKET abutting (neighbour /
+  // predecessor fabric, historic state,
+  // recorded not transcribed); the
+  // Abbott-intersection frame (Lotus
+  // Hotel / Sun Tower context); the
+  // geosearch hits "Marked By a Star"
+  // (a USB dead-drop wall detail) and
+  // "Hildon Hotel" (50 W Cordova, a
+  // different building). PORTRAIT: the
+  // Hastings elevation as photographed.
+  // Dealt variations disclosed: the
+  // attic row is dealt at eight small
+  // windows (the photograph resolves
+  // at least four; the full-frontage
+  // count is JUDGEMENT within the
+  // photographed pattern); the upper
+  // windows' photographed states
+  // (blinds, boards, one painted with
+  // artwork -- studio dressing) are
+  // dealt as uniform dark glass.
+  // Master-a accepted with NO
+  // correction (levels, continuous
+  // two-storey bay, dark storefronts,
+  // white brick, exactly one lit
+  // window all as photographed).
+  // Master-b REJECTED (cream-yellow
+  // brick cast; panelled unglazed
+  // ground floor against the
+  // photographed dark storefronts;
+  // pale-yellow lit fill). Master-c
+  // REJECTED (deals THREE flat upper
+  // levels against the photographed
+  // two; bay floats off the facade's
+  // west edge; glow halo on the lit
+  // window). Master-d REJECTED (bay
+  // dealt as two separate stacked
+  // oriels against the photographed
+  // continuous bay; tan trim; the lit
+  // window dealt in the attic band
+  // with a glow halo). Build: master
+  // plum (92,23,80) measured from the
+  // master's own corners; content
+  // 1220x1166 flattened to the family
+  // plum (89,25,91) -- 104,424 px, lit
+  // asserted unchanged; interior-slot
+  // correction: no pockets, facade
+  // leak ZERO; placement per the
+  // family formula (per-axis stride,
+  // growth x 0.966 / y 2.000, both
+  // within the 2x bound) centred on
+  // the 1179x2629 canvas (exactly 2x
+  // the draw rect) -- the non-uniform
+  // stride is the ART-127 canvas-
+  // distortion class, disclosed;
+  // plum margins of 148 px stand at
+  // top and bottom; deterministic
+  // across two runs (identical
+  // sha256). Exactly ONE lit element
+  // ships: one upper window in the
+  // second flat bay. Lit invariant on
+  // the family's tight-amber band:
+  // exactly 20,878 px, ALL inside the
+  // lit window's field x 724..807,
+  // y 676..1075 (the field is the
+  // built amber's own bbox), strays
+  // ZERO -- the invariant is asserted
+  // FLAT, no field scoping needed
+  // (the white brick and brown trim
+  // measure outside the band).
+  // Asset 1179x2629, sha256
+  // 7af37fa422c23dc921561d67ce71caec507f3c6055caa81a00f3b4370e1b7231.
+  // 373.1 m from the anchor.
+  // Receipt: receipts/RFC004-ART-152.md.
+  [299753783, 'phoenix-building'],
 ]);
 
 export function buildingArtKey(building) {

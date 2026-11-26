@@ -175,11 +175,11 @@ check('WO-4 storefront card funky-winker-beans still present',
 check('WO-4 storefront card the-44 still present',
   STOREFRONT_CARDS.some((c) => c.key === 'the-44'));
 
-// audit: 353 named polygons, exactly 134 dressed
+// audit: 353 named polygons, exactly 135 dressed
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 134 named polygons dressed', dressedNamed.length === 134);
+check('exactly 135 named polygons dressed', dressedNamed.length === 135);
 
 // Fortin Building identity — the geometry name is CLEAN
 // ('Fortin Building', read from the geometry itself).
@@ -189,10 +189,10 @@ check('way 136255885 is named Fortin Building in the geometry',
   !!fb && fb.name === 'Fortin Building');
 check('buildingArtKey resolves the Fortin Building to fortin-building',
   buildingArtKey({ id: 136255885 }) === 'fortin-building');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 153486640);
-check('geometry carries way 153486640 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 153486640'})`,
-  buildingArtKey({ id: 153486640 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 299753783);
+check('geometry carries way 299753783 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 299753783'})`,
+  buildingArtKey({ id: 299753783 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/fortin-building.png';

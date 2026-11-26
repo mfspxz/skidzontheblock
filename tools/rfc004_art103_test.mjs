@@ -223,7 +223,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 134 named polygons dressed after ART-103', dressedNamed.length === 134,
+check('audit: exactly 135 named polygons dressed after ART-103', dressedNamed.length === 135,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Beacon Hotel: registry, geometry, asset, placement ---
@@ -233,7 +233,7 @@ check('geometry carries way 299753772', Boolean(src));
 check('way 299753772 is Beacon Hotel', src && src.name === 'Beacon Hotel', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to beacon-hotel', buildingArtKey({ id: ID }) === 'beacon-hotel');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 153486640 }) === null);
+  buildingArtKey({ id: 299753783 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'beacon-hotel.png');
 check('asset beacon-hotel.png exists', existsSync(file));

@@ -6564,6 +6564,143 @@ export const BUILDING_ART = new Map([
   // 368.7 m from the anchor.
   // Receipt: receipts/RFC004-ART-150.md.
   [867181094, 'music-pavilion'],
+
+  // ART-151: The Chinese Benevolent
+  // Assocation Manor -- way 153486640.
+  // The geometry's stored name carries
+  // the misspelling "Assocation" (read
+  // programmatically from the shipped
+  // geometry; the registry and WO34
+  // carry the stored string verbatim,
+  // never silently corrected). The way
+  // is ONE polygon for the CD-1 (348)
+  // Phase 1 complex on Block 17 (34 W
+  // Pender St, By-law 7556, effective
+  // 1996-04-23): TWO buildings approved
+  // together -- the 7-storey CBA Manor
+  // (non-market housing) and the
+  // 4-storey S.U.C.C.E.S.S. Social
+  // Service Centre -- physically
+  // connected under one footprint (the
+  // ART-110/120/141 amalgam pattern).
+  // City non-market housing dataset:
+  // "The CBA Manor", 32 W Pender St,
+  // occupancy 1998, operator CBA
+  // Housing Society, 44 units (families
+  // 17 + seniors 27). The 1995 hearing
+  // record says "about 39" units --
+  // CONFLICT disclosed, never settled.
+  // Address variants disclosed: 32
+  // (dataset), 34 (by-law title), 50
+  // (application address, DE400437).
+  // Architect of record for the built
+  // form: Joe Wai Architects Inc.
+  // (DE400437, approved 1996-04-23);
+  // the rezoning form of development
+  // was prepared by Davidson Yuen
+  // Simpson Architects and Joe Wai
+  // Architects -- both carried.
+  // HERITAGE NEGATIVE proven two ways
+  // (City heritage-sites dataset 300 m
+  // query: no record at 32/34 W Pender;
+  // full CRHP list: no CBA Manor hit).
+  // The complex stands in the Chinatown
+  // HA-1 area and the Chinatown
+  // National Historic Site district --
+  // area/district coverage only, never
+  // promoted to an individual listing.
+  // NAME-COLLISION FENCED: the Chinese
+  // Benevolent Association Building,
+  // 104-108 E Pender St (CRHP 7800,
+  // 1909) is the association's HQ, a
+  // DIFFERENT building; none of its
+  // facts imported. Chinese name from
+  // the City-commissioned society-
+  // buildings study glossary: CBA
+  // Manor An ju lou, "opened in 1998"
+  // -- documented but NOT glyph-
+  // verified in any photograph:
+  // recorded, not portrayed. SIGN
+  // AUDIT: no glyph-verified permanent
+  // lettering exists for this portrait
+  // -- the S.U.C.C.E.S.S. entrance sign
+  // is documented (a 2026 eyewitness
+  // description) but not glyph-legible
+  // in any inspected photograph; the
+  // entrance sign panel is dealt PLAIN,
+  // its content recorded on the
+  // receipt. PHOTOGRAPHS: an exhausted
+  // hunt (Commons name + geosearch at
+  // three radii + title search + web)
+  // found exactly ONE grounding frame
+  // of this complex ("Entrance to
+  // Vancouver Chinatown - panoramio",
+  // SHA-1 verified): the Pender
+  // frontage's west portion -- vertical
+  // glass bays, dark red-brown brick
+  // piers, one tan brick pier, sage-
+  // green spandrel panels, canopy
+  // ground floor. A second frame shows
+  // the 4-level east flank on Shanghai
+  // Alley (attribution to the 4-storey
+  // SUCCESS component is the reading
+  // the storey count supports; the
+  // manor-podium alternative is not
+  // excluded -- both stated on the
+  // receipt). PORTRAIT: the Pender
+  // elevation at the manor's documented
+  // 7 levels. JUDGEMENT disclosed: the
+  // E-W placement of the 4-storey mass
+  // on this elevation is not
+  // photographically resolved; a step
+  // at an unphotographed position would
+  // be invented geometry, so the
+  // frontage is drawn in the ONE
+  // photographed treatment. Master-a
+  // accepted with ONE disclosed
+  // correction: a WINDOW-ROW DELETION
+  // (221 master rows, one full upper
+  // level) -- the master dealt 7 upper
+  // levels + ground = 8 levels against
+  // the documented 7 storeys; the lit
+  // window asserted untouched (8,021
+  // tight-amber px before and after).
+  // Masters b/c/d rejected (b: punched
+  // sash windows + a storey-tall blank
+  // fascia; c: invented twin orange
+  // end walls + radial-glow lit fill;
+  // d: an invented curved glass sail
+  // mass at the right end). Build:
+  // content 1280x1465 flattened to the
+  // family plum from the master's own
+  // (88,23,72) -- 402,173 px, lit
+  // asserted unchanged; interior-slot
+  // correction filled 1,223 px in 762
+  // pockets (anti-alias speckle class),
+  // facade leak ZERO; UNIFORM placement
+  // at exactly 2.000x growth both axes
+  // (1280x1465 -> 2560x2930), centred
+  // on the 3179x3933 canvas (exactly 2x
+  // the draw rect) -- the master is
+  // narrower than the canvas at the 2x
+  // bound, so plum margins stand at
+  // both sides, disclosed; deterministic
+  // across two runs. Exactly ONE lit
+  // element ships: one upper window in
+  // the fourth bay. Lit invariant on
+  // the family's tight-amber band:
+  // exactly 32,084 px, ALL inside the
+  // lit window's field x 1843..2030,
+  // y 1715..1974 (the field is the
+  // built amber's own bbox), strays
+  // ZERO -- the tan brick pier stays
+  // below the band (r < 225), so no
+  // field scoping was needed. Asset
+  // 3179x3933, sha256
+  // 1834feaeb79e4ee012fa31d409d6d5f28051da0825c61f806a7aba46b8e87b73.
+  // 370.2 m from the anchor.
+  // Receipt: receipts/RFC004-ART-151.md.
+  [153486640, 'chinese-benevolent-assocation-manor'],
 ]);
 
 export function buildingArtKey(building) {

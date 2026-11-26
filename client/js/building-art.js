@@ -5621,6 +5621,7 @@ export const BUILDING_ART = new Map([
   // Receipt:
   // receipts/RFC004-ART-139.md.
   [297610727, 'keefer-rooms'],
+  [297830903, 'veterans-memorial-manor'],
 ]);
 
 export function buildingArtKey(building) {

@@ -9026,6 +9026,89 @@ export const BUILDING_ART = new Map([
   // 399.2 m from the anchor.
   // Receipt: receipts/RFC004-ART-165.md.
   [297829611, 'new-world-hotel-tamura-house'],
+  // ART-166: Lipsett Building
+  // (way 136571594) — the geometry's name
+  // IS the building's own name: the
+  // Lipsett Building, 66-68 Water Street,
+  // Gastown — ONE whole building built in
+  // TWO STAGES under ONE listing: the
+  // eastern half built 1906 of brick with
+  // heavy timber frame for Edward Lipsett
+  // (sail and tent factory) on the site of
+  // the former Gold Hotel, doubled in 1912
+  // by a western half in board-formed
+  // poured-in-place concrete, almost
+  // identical in look. Designed by Dalton
+  // and Eveleigh (the way's architect tag
+  // names the partners individually,
+  // Eveleigh first; architect:wikidata
+  // points at Eveleigh alone — the firm
+  // governs). The CRHP's Other Name is
+  // 'Gold Building' — carried as an other
+  // name, never merged. The way's
+  // wikidata Q102362984 VERIFIED as this
+  // building (P477 CRHP id 2525, coords
+  // inside the way, address 66 Water).
+  // Canadian Register place 2525: formally
+  // recognized 2003/01/14, listed
+  // 2005/03/08; City heritage dataset
+  // record id 2429 (66-68 Water, eval C,
+  // municipal designation Yes, provincial
+  // No, HRA No, point inside this way).
+  // Address variants disclosed: 68 (way
+  // tag) / 66-68 (VHF + dataset) / 66
+  // (CRHP + wikidata). The drawn elevation
+  // is Water Street (north): red-brown
+  // brick storefront ground floor under a
+  // sheet-metal storefront cornice, three
+  // cream-painted upper floors carrying
+  // the CRHP's twin bands of ribbon
+  // windows per half with sandstone sills,
+  // projecting metal cornice, flat roof.
+  // NO permanent name sign is documented
+  // in any inspected photograph — none
+  // portrayed; tenant awnings (Fabric
+  // Night Club, World Wrap Place) are
+  // dressing, recorded not transcribed.
+  // The way's building:colour #27201C is
+  // the dark SIDE/REAR wall colour (proven
+  // by photograph), NOT the cream front —
+  // photographs govern. The rear (lane)
+  // elevation and the east party wall's
+  // worn patches (possible ghost-sign
+  // remnants, not glyph-legible) are
+  // recorded on the receipt, not drawn.
+  // Master-b accepted with ONE disclosed
+  // correction (ART-148 surplus-lit class):
+  // it dealt TWO adjacent lit windows; the
+  // left-hand one was returned to the
+  // master's own dark glass (9,143 warm px,
+  // window-rectangle only), the kept
+  // window's dealt-amber count asserted
+  // identical before/after (7,742). The
+  // lit fill (210,139,70) falling to
+  // (186,122,68) sits below the family's
+  // tight-amber line, so the invariant is
+  // scoped to the DEALT-AMBER BAND that
+  // isolates it (r 175..230, g 110..160,
+  // b 50..100, r-b>=100 — the ART-150/162
+  // shape): exactly 23,700 dealt-amber px
+  // in the asset, ALL inside the lit
+  // window's field x 824..901,
+  // y 1213..1578 — speckle outside ZERO.
+  // The background flatten threshold is 12,
+  // not the family-usual 30: the master's
+  // dark maroon brick sits at distance
+  // 24..33 from its plum, and a 30
+  // threshold flattened the brick piers to
+  // plum (caught in-build, disclosed on
+  // the receipt).
+  // Asset 1969x3158, sha256 86777a46408888
+  // 0c26e8bcb87daa2af3374f18f24147f0d929f9
+  // b05f361a3970.
+  // 399.5 m from the anchor.
+  // Receipt: receipts/RFC004-ART-166.md.
+  [136571594, 'lipsett-building'],
 ]);
 
 export function buildingArtKey(building) {

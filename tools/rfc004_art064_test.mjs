@@ -111,7 +111,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 149 named polygons dressed after ART-080', dressedNamed.length === 149,
+check('audit: exactly 150 named polygons dressed after ART-080', dressedNamed.length === 150,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Framework: registry, geometry, asset, placement ---
@@ -121,7 +121,7 @@ check('geometry carries way 297295627', Boolean(src));
 check('way 297295627 is Framework', src && src.name === 'Framework', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to framework', buildingArtKey({ id: ID }) === 'framework');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136571594 }) === null);
+  buildingArtKey({ id: 297830109 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'framework.png');
 check('asset framework.png exists', existsSync(file));

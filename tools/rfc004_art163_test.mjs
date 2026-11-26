@@ -240,7 +240,7 @@
 // Fossil check-names: after this lane's
 // supersede, the '(The Packing House)'
 // null-check label carried by the older
-// suites now fronts way 136571594; WO34's
+// suites now fronts way 297830109; WO34's
 // stale 'registry dresses exactly 100
 // footprints' label stands at operative 150.
 import { readFileSync, existsSync } from 'node:fs';
@@ -294,7 +294,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 149 named polygons dressed', dressedNamed.length === 149);
+check('exactly 150 named polygons dressed', dressedNamed.length === 150);
 
 // The FOMO identity — the geometry name is the
 // tenant venue's name, not the building's.
@@ -304,10 +304,10 @@ check('way 297468428 is named The FOMO in the geometry',
   !!ss && ss.name === 'The FOMO');
 check('buildingArtKey resolves The FOMO to the-fomo',
   buildingArtKey({ id: 297468428 }) === 'the-fomo');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136571594);
-check('geometry carries way 136571594 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136571594'})`,
-  buildingArtKey({ id: 136571594 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 297830109);
+check('geometry carries way 297830109 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 297830109'})`,
+  buildingArtKey({ id: 297830109 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/the-fomo.png';

@@ -341,14 +341,14 @@ check('stored name is exactly "Hotel Metropole"', src && src.name === 'Hotel Met
 const distinct = new Set(src.points.map(p => p.join(',')));
 check('polygon has exactly 6 distinct nodes', distinct.size === 6, `${distinct.size}`);
 check('registry maps 512160936 to hotel-metropole', BUILDING_ART.get(512160936) === 'hotel-metropole');
-check('registry now holds 163 footprints', BUILDING_ART.size === 163, `${BUILDING_ART.size}`);
+check('registry now holds 164 footprints', BUILDING_ART.size === 164, `${BUILDING_ART.size}`);
 
 const named = DTES_BUILDINGS.filter(b => b.name);
 const dressedNamed = named.filter(b => BUILDING_ART.has(Number(b.id)));
-check('audit: exactly 160 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 160,
+check('audit: exactly 161 of 353 named polygons dressed', named.length === 353 && dressedNamed.length === 161,
   `${dressedNamed.length}/${named.length}`);
-check('null example moved on: Union Bank Building (136258921) is not dressed',
-  buildingArtKey(byId.get(136258921)) === null);
+check('null example moved on: Dominion Hotel (136258922) is not dressed',
+  buildingArtKey(byId.get(136258922)) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'hotel-metropole.png');
 check('asset hotel-metropole.png exists', existsSync(file));

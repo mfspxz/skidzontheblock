@@ -220,7 +220,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 160 named polygons dressed', dressedNamed.length === 160);
+check('exactly 161 named polygons dressed', dressedNamed.length === 161);
 
 // Pender Hotel identity — the geometry name is
 // the register name (CRHP 7742; the City dataset
@@ -234,7 +234,7 @@ check('buildingArtKey resolves Pender Hotel to pender-hotel',
 const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136255880);
 check('geometry carries way 136255880 (the next unbuilt slice entry)', !!nx);
 check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136255880'})`,
-  buildingArtKey({ id: 136258921 }) === null);
+  buildingArtKey({ id: 136258922 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/pender-hotel.png';

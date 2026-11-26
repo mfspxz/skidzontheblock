@@ -112,7 +112,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 160 named polygons dressed after ART-080', dressedNamed.length === 160,
+check('audit: exactly 161 named polygons dressed after ART-080', dressedNamed.length === 161,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- F. Morgan Building: registry, geometry, asset, placement ---
@@ -122,7 +122,7 @@ check('geometry carries way 295882769', Boolean(src));
 check('way 295882769 is F. Morgan Building', src && src.name === 'F. Morgan Building', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to f-morgan-building', buildingArtKey({ id: ID }) === 'f-morgan-building');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136258921 }) === null);
+  buildingArtKey({ id: 136258922 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'f-morgan-building.png');
 check('asset f-morgan-building.png exists', existsSync(file));

@@ -2041,29 +2041,53 @@ function draw() {
   V1.drawOverlay(ctx);
 }
 
+// FRAME-HARDENING (the DEPLOY-V15 receipt's named remainder):
+// frame() used to schedule the next frame AFTER update/draw,
+// so one mid-play throw anywhere in the frame body skipped
+// the requestAnimationFrame call and the loop froze silently
+// — the v15 boot watchdog backstops boot only, never mid-play.
+// The loop now schedules FIRST: a callback registered from
+// inside a running frame fires on the next frame either way,
+// so the happy path is unchanged (one frame per tick, same
+// update-then-draw order, same rAF timestamp), while a throw
+// can no longer unschedule the future. The body additionally
+// runs under a catch that logs each distinct error message
+// once — a fault that recurs every frame must not spam the
+// console sixty times a second — and lets the next scheduled
+// frame proceed.
+const frameErrorMessages = new Set();
+
 function frame(time) {
-  if (previousTime === null) previousTime = time;
-
-  // U-019/U-023: the real Vancouver day cycle advances once
-  // per frame; every 07:00 rollover it reports — including
-  // the offline gap's backlog on the first frame — is
-  // consumed in order by the dawn rite.
-  for (const ev of dayCycle.update(Date.now())) consumeRollover(ev);
-
-  const frameDelta = Math.min((time - previousTime) / 1000, MAX_FRAME_DELTA);
-  previousTime = time;
-  accumulator += frameDelta * Juice.timeScale();
-
-  while (accumulator >= FIXED_DT) {
-    update(FIXED_DT);
-    // U-021 TIME_TICK emission: one per fixed step, emitted in
-    // frame() so subscribers see a uniform tick across states.
-    gameBus.emit(BUS_EVENTS.TIME_TICK, { dt: FIXED_DT, hour: game.hour });
-    accumulator -= FIXED_DT;
-  }
-
-  draw();
   requestAnimationFrame(frame);
+  try {
+    if (previousTime === null) previousTime = time;
+
+    // U-019/U-023: the real Vancouver day cycle advances once
+    // per frame; every 07:00 rollover it reports — including
+    // the offline gap's backlog on the first frame — is
+    // consumed in order by the dawn rite.
+    for (const ev of dayCycle.update(Date.now())) consumeRollover(ev);
+
+    const frameDelta = Math.min((time - previousTime) / 1000, MAX_FRAME_DELTA);
+    previousTime = time;
+    accumulator += frameDelta * Juice.timeScale();
+
+    while (accumulator >= FIXED_DT) {
+      update(FIXED_DT);
+      // U-021 TIME_TICK emission: one per fixed step, emitted in
+      // frame() so subscribers see a uniform tick across states.
+      gameBus.emit(BUS_EVENTS.TIME_TICK, { dt: FIXED_DT, hour: game.hour });
+      accumulator -= FIXED_DT;
+    }
+
+    draw();
+  } catch (err) {
+    const message = err && err.message ? err.message : String(err);
+    if (!frameErrorMessages.has(message)) {
+      frameErrorMessages.add(message);
+      console.error('frame(): a frame fault was caught; the loop continues:', err);
+    }
+  }
 }
 
 function boot() {

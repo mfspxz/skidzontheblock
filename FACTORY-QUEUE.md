@@ -42776,3 +42776,418 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 143 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 142 — ART-195 (Settlement
+  Building), landed in a single commit
+  e3c1325 (184 paths) on parent 32c8e1a
+  (pass 142). This pass verified the
+  item the established way: receipt on
+  disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  TWO scope items are carried here,
+  NOT booked: (1) ART-196 (Woodward's
+  pedestrian bridge, way 363413673 —
+  the chain's next, computed from the
+  shipped geometry by the ART-195 lane)
+  is IN FLIGHT at the time of this pass
+  and is NOT booked. (2) The
+  gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–142, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-195 — SETTLEMENT BUILDING
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-195.md, commit
+  e3c1325): the hundred-and-seventy-fifth
+  advance of the RFC-004 art slice,
+  dressed 179 of 353 named polygons.
+  VERIFIED BY THIS PASS on all four
+  legs before writing: receipt on disk
+  (11,625 bytes, .sig 152 bytes), wsign
+  verify OK; receipt present inside
+  e3c1325; committed receipt blob
+  sha256 3ceb6fca… == the signed file
+  on both sides. All five deliverables
+  verified FROM THE COMMIT ITSELF:
+  every committed blob hashes to its
+  signed hash, every extracted .sig is
+  152 bytes and verifies OK against
+  the extracted committed content,
+  manifest entries exactly 1 each
+  (receipt 3ceb6fca…, asset
+  settlement-building.png 805fdf42…,
+  building-art.js cef00206…, suite 195
+  6250f7e5…, WO34 6235fd99…). IDENTITY:
+  the geometry's stored name, read
+  programmatically, is "Settlement
+  Building" — the building's OWN name
+  (the archived own site, the OSM
+  website tag, all press). The way has
+  5 distinct nodes (6 raw points),
+  bounds 945.99 × 1169.84 game px,
+  distinct-node centroid 468.6 m from
+  the Main×Hastings anchor — the 179th
+  named polygon outward, the position
+  ART-194's NEXT prose predicted. Live
+  OSM way v11 (2024-07-29): 55 Dunlevy
+  Avenue, Vancouver V6A 3A3;
+  building=commercial, building:
+  material=cement_block, roof:shape=
+  flat; no wikidata or heritage tags.
+  OSM's building:levels=2 is carried as
+  a MAPPER TAG: the photographed volume
+  is one tall storey (24-foot ceilings
+  — Destination Vancouver's Belgard
+  Kitchen listing) — a tag-vs-photograph
+  variance, carried as such. DUAL
+  address disclosed, never settled: 55
+  Dunlevy Ave / 397 Alexander St (venue
+  listings and a Cushman & Wakefield
+  leasing brochure carry 397 Alexander
+  for the same building; the numerals
+  '397' appear on the Alexander-side
+  face in the own site's hero frame).
+  Built 1923 as a steel foundry
+  manufacturing machinery parts
+  (Destination Vancouver, read in full).
+  Opened spring 2012 as a makers'
+  collective. In 2023 the OPERATING
+  COLLECTIVE renamed itself "Vancouver
+  Urban" (Scout Magazine, read in full)
+  — an operator-side rename, carried
+  beside the building's name, never
+  substituted for it. bcliving.ca's
+  Omer Arbel line is carried as a
+  RENOVATION / interior attribution
+  only (single source), never promoted
+  to original architect. The original
+  architect and the 1923 foundry firm
+  are NOT FOUND in any source read —
+  stated negatives. The foundry facts
+  at CRHP 144-146 Alexander Street
+  (Terminal City Iron Works, architects
+  Braunton and Liebert, 1912-13)
+  describe a DIFFERENT building and are
+  fenced, never imported. The building's
+  own website domain is today squatted
+  by an unrelated gambling portal (read
+  live) and grounds nothing; the
+  archived 2015 site (Wayback Machine)
+  is the own-site evidence used.
+  HERITAGE: NEGATIVE, proven three
+  ways. (1) The City of Vancouver
+  heritage-sites dataset was RUN LIVE
+  (Explore v2.1 full export: 2,495
+  records / 2,495 unique ids — the
+  estate's cached pull is proven
+  incomplete and was not used for this
+  negative): ZERO records inside the
+  way (point-in-polygon against the
+  way's own OSM nodes, affine residual
+  0.011 px); no record at 55 Dunlevy
+  and no 'Settlement' name anywhere in
+  the dataset; nearest id 2625 'Fleck
+  Bros. Warehouse', 365 Railway St,
+  eval C, at 62.4 m — OUTSIDE the way,
+  fenced (next: id 1350 Imperial Hotel
+  at 87.8 m, id 47 Japanese Hall/School
+  at 120.1 m — all fenced). (2) The
+  estate's cached CRHP list (sha256
+  d9f06814…, verified via the Lipsett
+  entry, idm 2525, present): ZERO
+  'Settlement' rows and ZERO 'Dunlevy'
+  rows in the full list. (3) VHF Site
+  Finder: slugs 55-dunlevy-ave and
+  55-dunlevy-avenue both return 404.
+  Scout boilerplate's "heritage
+  building" is colloquial, NOT a listing
+  (the ART-155 rule), carried as exactly
+  that. No designation, no listing, no
+  evaluation exists for this building in
+  any source read. PHOTOGRAPHS AND
+  SIGNS: Wikimedia Commons holds NO
+  photograph of this building (name
+  search returns noise; a 300 m
+  geosearch on the way centroid returns
+  neighbours only). The building's own
+  archived site grounds ONE exterior
+  frame (background.jpg, Wayback
+  20150923195219, sha256 8b229de5…): a
+  dusk view of the Alexander-side block
+  face — concrete-block industrial face,
+  small paired square windows, a large
+  open drive-in loading doorway,
+  skylight domes behind, port cranes
+  beyond, the numerals '397' at the
+  left edge — RECORDED, NOT PORTRAYED
+  (undrawn elevation; which face exactly
+  is not provable from the frame alone
+  and is carried as judgement). The
+  site's three other archived frames
+  are interiors / product shots and
+  ground nothing about the facade;
+  Destination Vancouver's article images
+  are likewise interiors and food. The
+  DRAWN elevation is the west (Dunlevy)
+  principal facade, grounded by Emily
+  Lorenz's photograph published by Scout
+  Magazine (2023): white-painted
+  concrete-block wall with visible block
+  coursing, the massive dark timber
+  entrance doors standing open (the
+  building's famous doors, imported from
+  a historic cathedral in South America
+  and over 100 years old — Destination
+  Vancouver), and a window with wooden
+  shutters/panels and a pale sill above
+  the door head at the right. Two
+  Belgard Kitchen Instagram frames
+  (indexed descriptions only —
+  second-hand, disclosed, not
+  independently inspected) corroborate
+  the same face. SIGNS: every lettering
+  on this building is OPERATOR / TENANT
+  dressing — the painted '55 Dunlevy /
+  THE BELGARD KITCHEN' wall sign
+  (tenant), the black door sign panel
+  '55 / VANCOUVER URBAN COLLECTIVE / AT
+  55 DUNLEVY / THE BELGARD KITCHEN / VAN
+  URBAN' (operator, photographed by
+  Lorenz), and A-frame sidewalk signs —
+  RECORDED, NOT TRANSCRIBED, none
+  portrayed. No permanent BUILDING name
+  lettering exists on the building; none
+  is portrayed. The window rhythm beyond
+  the photographed entrance zone is NOT
+  covered by any inspectable frame; it
+  is dealt in the documented fabric
+  language (white-painted block, large
+  multi-pane industrial sash windows in
+  one high row) and is labelled
+  JUDGEMENT — partial photographic
+  coverage (the ART-194 shape). Dealt
+  fabric: flat parapet, white-painted
+  block wall, EIGHT large industrial
+  sash windows, the great dark timber
+  double doors at centre under a thin
+  canopy line, exactly ONE lit window
+  (the fifth sash). Disclosed variations:
+  the canopy line over the doors (the
+  photograph shows none — a minor dealt
+  element), and block coursing rendered
+  at brick scale in the master's ink.
+  BUILD: 4 generation calls, 4 masters
+  landed, 0 failures (the image service
+  held for this lane). Master-a ACCEPTED
+  CLEAN, NO correction — discrete
+  black-glass sash windows (clean
+  isolation), exactly one window unit
+  carrying amber, the great timber
+  doors, flat parapet, no invented
+  detail. Rejected: b (continuous
+  clerestory band whose unlit glass is
+  plum-toned — an isolation hazard), c
+  (amber spans TWO sash units and an
+  invented stippled frieze band above
+  the windows), d (invented weathering
+  stipple across the wall). No master
+  was corrected outside the family
+  classes. The shipped build is
+  MASK-BASED (the ART-194 sanctioned
+  variant): the master's own plum is
+  (86,44,77) — 36 from family plum
+  (89,25,91), the ART-170 trap — so the
+  mask is measured against the master's
+  OWN plum at dist > 40 (content bbox
+  stable x 79..2653, y 47..831 across
+  thresholds 36/40/48) and every
+  non-content pixel is set to family
+  plum exactly. PLACEMENT variant (the
+  ART-193 shape, stated plainly): the
+  footprint canvas is portrait (946 ×
+  1204 game px) while the elevation is
+  a wide band; the content is scaled to
+  1844×562 (factor 0.716 — a shrink,
+  per-line growth <1×, native pixels,
+  zero upsampling) and centred at x 24,
+  y 923; the painted share of 20.8% is
+  the placement shape and no fill floor
+  is forced onto it. 143 interior pocket
+  components totalling 162 px
+  (resampling pinholes inside the dark
+  glass) were restored to their ring
+  median and counted. Asset
+  settlement-building.png is 1892×2408
+  (exactly 2× the draw rect; heightPx 34
+  by the ID-based formula), 1,251,326
+  bytes, sha256 805fdf42…. Census of
+  the SHIPPED asset (re-measured by the
+  lane, not inherited): painted 20.8%;
+  pale painted-block wall (sum>380)
+  534,352 px; dark glass/timber
+  (sum<300, non-plum) 380,911 px;
+  content bbox x 24..1867, y 960..1478.
+  LIT (FIELD-SCOPED — the sash's own
+  mullions split its amber into pane
+  components, the ART-181/185 shape;
+  field x 998..1180, y 1002..1219, the
+  measured union x 1032..1146, y
+  1036..1185, padded): dealt-amber
+  4,726 px in-field / exactly 0 outside.
+  Enclosed-plum leak ZERO on the full
+  canvas, UNSCOPED (no see-through
+  fabric dealt). NO night-mass check:
+  the face is pale (the ART-194 rule).
+  The built asset was audited visually
+  before install; installed via the
+  chunked-append writer (64 KB appends,
+  readback hash verified equal). GATES
+  (re-run by this pass from the repo
+  root): suite 195 25 PASS / 0 FAIL (25
+  checks run, counted from its PASS
+  lines, ending "ART-195 OK") · WO34
+  736/736 (the lane's entry [297830916,
+  'Settlement Building'] confirmed
+  verbatim at line 248 of the committed
+  content, and the registry-size
+  assertion BUILDING_ART.size === 182
+  at line 269, fossil label 'registry
+  dresses exactly 100 footprints'
+  intact — re-signed at final content
+  per the standing entry rule, the
+  ART-129 failure mode did not recur) ·
+  boot BOOT OK (180 frames) · full ART
+  sweep 176 pass / 0 fail by exit code
+  (175 suites 021–195 + WO34). COUNT
+  RECONCILIATION: the lane's receipt
+  states the sweep as "175/175 suites
+  PASS (021–195)" — a suites-only count;
+  this pass counts 175 suite files
+  (021–195) plus WO34 = 176 items, every
+  one green; no item fails under either
+  count. SUPERSEDE (verified by
+  independent grep over suites 021–195,
+  NOT re-run): every old code shape for
+  297830916 ×0 over suites 021–194
+  (null-check, byId.get, { id: } all
+  zero); the new null example 363413673
+  at exactly the old subject's BEFORE
+  counts (null-check ×28, byId.get ×29,
+  { id: } ×162); 174 ×
+  'dressedNamed.length === 179' over
+  suites 021–195 plus suite 165's
+  'dressed === 179' variant ×1 / 0 ×
+  '=== 178' in any form; 'exactly 179
+  of 353' ×29 / 0 × 'exactly 178';
+  'audit: 179 named polygons dressed'
+  ×1; 31 × 'BUILDING_ART.size === 182'
+  over the suites (incl. suite 195's
+  own) plus WO34's own / 0 × '=== 181';
+  'registry now holds 182 footprints'
+  ×29 plus 'registry holds 182 entries'
+  ×1; 297830916 ×4 over suites 021–194 —
+  protected comment-line NEXT prose
+  only, one each in suites 191, 192, 193
+  and 194 (suite 192's is the WRAPPED
+  form — the name ends one line, the way
+  id opens the next, verified at suite
+  192 line 231; suite 195's own ×8 are
+  its subject references, not protected
+  prose); 136962420 ×12 over suites
+  021–194 (×4 protected NEXT prose over
+  021–193 plus suite 194's own ×8
+  subject references) — unchanged, with
+  suite 195 carrying ×2 fencing
+  references; suite 132's 'litAll ===
+  16500' ×1 present. Suite 152 — pass
+  140/141/142's resolution re-asserted
+  by this pass's own measurement and
+  recorded as SETTLED: both protected
+  lines are byte-identical in the
+  worktree — the SUPERSEDE NOTE's first
+  line (line 161) hashes 86a0397c… and
+  the count-recording line (line 167)
+  hashes b4a836bf…, both under the
+  with-newline sha256 convention (sed
+  line extraction); the two hashes are
+  two different lines of the same note
+  block, each byte-untouched. The
+  supersede itself (the lane's record):
+  two-phase count-guard — BEFORE
+  code-line counts: 'Settlement Building
+  (297830916) is not dressed' ×28,
+  'byId.get(297830916)' ×29, '{ id:
+  297830916 }' ×162, 'dressedNamed.length
+  === 178' ×173, 'exactly 178 of 353'
+  ×29, 'dressed === 178' ×1, 'audit: 178
+  named polygons dressed' ×1,
+  'BUILDING_ART.size === 181' ×30,
+  'registry now holds 181 footprints'
+  ×29, 'registry holds 181 entries' ×1 →
+  AFTER every old string ×0; dressed
+  178→179, registry 181→182, null
+  example Settlement Building
+  (297830916) → Woodward's pedestrian
+  bridge (363413673, apostrophe escaped
+  per family practice); protected prose
+  held exactly (comment-line 297830916
+  ×4 before/after; every protected way
+  id from the ART-194 guard plus
+  136962420 itself unchanged at ×12).
+  The guard's first run stopped on the
+  lane's own wrong expectation (the
+  subject's TOTAL count must fall by
+  design — 223 → 4, the 4 being exactly
+  the protected comment-line
+  occurrences); the expectation was
+  corrected, the guard re-run clean, and
+  the supersede itself was applied
+  exactly once (the re-run was
+  idempotent, BEFORE == AFTER) —
+  disclosed on the lane's receipt.
+  Ledger entry 86e124e3e65e865f…
+  verified present by grep in the ledger
+  by this pass (exactly 1 hit, actor
+  art195-lane; seq 22665). The lane's
+  184 paths are status-clean — verified
+  by this pass (0 of the 184 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..195). NEXT, re-verified
+  from the shipped geometry: Woodward's
+  pedestrian bridge (way 363413673,
+  471.3 m) — ART-196, in flight at the
+  time of this pass; then Gastown Hotel
+  (136570540, 473.9 m), then Mavis
+  McMullen Place Downtown (297968283,
+  474.0 m), then The Argyll (299783925,
+  474.1 m), then Des Brisay Block
+  (136570551, 484.1 m — computed by the
+  ART-195 lane).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 143): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

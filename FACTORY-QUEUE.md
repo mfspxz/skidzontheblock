@@ -23321,3 +23321,195 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+
+- FACTORY-QUEUE CLOSURE PASS 86 SCOPE
+  NOTE 2026-11-25: this pass records the
+  one completion landed since closure
+  pass 85 — ART-138 (Jade Water
+  Pavilion), landed in a single commit
+  4935e19 (127 paths). The entry below
+  was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; the ART-138 WO34 signature leg
+  was additionally verified from the
+  commit itself, per pass 77's method.
+  ART-139 (Keefer Rooms, way 297610727)
+  is IN FLIGHT at the time of this pass
+  and is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in pass
+  85, and is NOT booked. Boundaries
+  stand as the receipt states them: no
+  entry below promotes a boundary its
+  receipt did not.
+
+- RFC004 ART-138 — JADE WATER PAVILION
+  BESPOKE ART 2026-11-25
+  (receipts/RFC004-ART-138.md, commit
+  4935e19): the hundred-and-eighteenth
+  advance of the RFC-004 art slice,
+  dressed 122 of 353 named polygons.
+  BOOKING VERIFIED on all four legs by
+  this pass: receipt on disk (8,207
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 4935e19, and the
+  committed receipt blob sha256
+  382668bd… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). IDENTITY: live OSM way
+  1369715860 v1 — building=roof,
+  layer=2, roof:colour #716c72, NO
+  building:levels, NO address, NO
+  wikidata (nothing to distrust, nothing
+  to lean on). The way is a STRUCTURE,
+  not a conventional building: the roof
+  polygon over the Jade Water Pavilion
+  of the Dr. Sun Yat-Sen Classical
+  Chinese Garden, 578 Carrall Street,
+  ~9.3 × 9.6 m. CRHP 20664 names the
+  Jade Water Pavilion INDIVIDUALLY among
+  the place's character-defining
+  elements, and the register's own
+  captioned photograph ("View of Jade
+  Water Pavilion from within gardens,
+  2013", crhp-80523.jpg) proves the pond
+  pavilion ART-119/121/127/136 fenced as
+  "not the Ting / a different structure"
+  IS this pavilion — ART-136's central
+  warning resolved by register caption +
+  coordinates, never captions alone.
+  Register designer for the place:
+  Suzhou Garden Administration (found,
+  garden-level). STOREYS: no source
+  states a count — stated plainly; the
+  portrait follows the photographs (one
+  open pavilion level, the garden
+  structures' standing pattern). FENCED
+  neighbours: Moon Gate (1369715858),
+  China Maple Hall (298855113), Double
+  Corridor (1369715859 — the corridor
+  runs Moon Gate to THIS pavilion),
+  Garden Gift Shop (298855112), Hall of
+  One Hundred Rivers (298855114), the
+  Ting (298855116), Scholar's Study
+  (298855118), the garden wall, and two
+  unnamed garden roof polygons
+  (1369715861, 1369715856). SIGN AUDIT:
+  NO exterior lettering portrayed — no
+  lettering stands on the exterior in
+  any judged photograph. The INTERIOR
+  name plaque above the screen reads
+  涵碧亭 right-to-left as installed
+  (glyph-verified on native crops) and
+  the INTERIOR couplet panel reads
+  天光萬古涵 top-to-bottom,
+  glyph-legible — interior fabric,
+  recorded, not transcribed (the
+  ART-121/127 rule). BUILD: master-a
+  ACCEPTED; master-b REJECTED (it dealt
+  a blue WATER band at the base — not
+  fabric — and its circular opening is
+  small/high against the photographs'
+  large centred circle). Background
+  flattening 419,010 px (threshold
+  measured vs the master's own plum).
+  Interior plum pockets 15,322 px in 29
+  components = the master's background
+  seen through the OPEN side bays, dealt
+  see-through (the ART-136 class); leak
+  class ZERO. Dealt variation disclosed:
+  the side bays are dealt as closed
+  lattice panels where one face-on
+  photograph shows them more open.
+  Uniform-stride shed on both axes (the
+  ART-119 remedy at this reduction).
+  Asset jade-water-pavilion.png 593×733
+  (exactly 2× the draw rect), 352,946
+  bytes, sha256 ade231f0…, deterministic
+  across three build runs, visual audit
+  passed; the committed asset blob
+  re-verified from 4935e19 at ade231f0…
+  by this pass, matching the signed
+  asset. LIT, honestly scoped: the
+  structure has no conventional windows,
+  so the family's one-lit-element device
+  applies to its documented light
+  source — exactly ONE amber lantern;
+  on the asset exactly 815 tight-amber
+  px, ALL inside the lantern field
+  x 268..319 / y 361..447, 0 strays; the
+  master's only other tight pixel (one
+  gold glint on the left ridge ornament)
+  was shed in the build and is disclosed
+  on the receipt. SIGNATURES VERIFIED
+  FOR REAL by the lane and re-verified
+  by this pass: op=verify OK on all five
+  deliverables (receipt, asset, suite
+  tools/rfc004_art138_test.mjs, registry
+  client/js/building-art.js, WO34),
+  manifest entries exactly 1 each at
+  current hash, every .sig 152 bytes,
+  all committed inside 4935e19 (127
+  paths, status-clean after the lane's
+  post-commit restore — verified by this
+  pass: none of the 127 paths appears in
+  git status). WO34 SIGNATURE LEG
+  verified by this pass FROM THE COMMIT
+  ITSELF (pass 77's method): the suite
+  content extracted from 4935e19 hashes
+  to 386ba960… and verifies OK against
+  the .sig extracted from 4935e19
+  (152 bytes, byte-identical to the disk
+  .sig); manifest entry for 386ba960…:
+  exactly 1. The lane added its entry
+  ([1369715860, 'Jade Water Pavilion'] in
+  EXPECTED_NAMES — confirmed verbatim in
+  the committed content) and the
+  registry-size assertion 124→125, and
+  re-signed at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossil disclosed on the receipt, not
+  cleaned: WO34's registry-size check
+  still carries its historical label
+  'registry dresses exactly 100
+  footprints' (operative value now 125)
+  — the ART-137 fossil class. PROOF:
+  suite tools/rfc004_art138_test.mjs
+  28/28 (re-run green by this pass);
+  supersede run ONCE behind the
+  two-phase count-guard (384
+  substitutions; grep-verified — the way
+  id survives only in historical blocks,
+  the ART-121/129 fencing prose,
+  ART-137's own header, and WO34's new
+  entry); full sweep ART-021..138 =
+  118/118 suites green per the lane,
+  WO34 508/508 (re-run green by this
+  pass) and boot test OK (re-run by this
+  pass, 180 frames). Ledger entry
+  14cfc80012762af1, verified present by
+  grep in the ledger by this pass.
+  Boundary: TEST-VERIFIED. Not in the
+  live v15 bundle; rides the next deploy
+  (v16, with ART-073..138). Next in
+  chain per the receipt: Keefer Rooms
+  (way 297610727, 345.4 m), then Veterans
+  Memorial Manor (way 297830903,
+  346.2 m); 312 Main excluded (WO-9).
+
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-25 (closure pass 86): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

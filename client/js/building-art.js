@@ -5622,6 +5622,85 @@ export const BUILDING_ART = new Map([
   // receipts/RFC004-ART-139.md.
   [297610727, 'keefer-rooms'],
   [297830903, 'veterans-memorial-manor'],
+  // ART-141: Terminus Lofts
+  // (way 136571587), 36 Water
+  // Street — ONE 2008
+  // building behind TWO
+  // retained heritage
+  // facades, dealt as one
+  // continuous streetwall
+  // with the segmentation
+  // disclosed: EAST (left)
+  // the Grand Hotel (1889-90,
+  // built as the Granville
+  // Hotel, renamed at its
+  // 1903-04 expansion;
+  // architect Noble
+  // Stonestreet Hoffar;
+  // CRHP 1521, filed under
+  // Granville Hotel with
+  // Grand Hotel as its other
+  // name), three-storey red
+  // brick: segmental-arch
+  // second floor, round-arch
+  // third (both dealt round-
+  // arched), corbels, sheet-
+  // metal cornice, cast-iron
+  // storefront columns, and
+  // the one-storey street-
+  // wall addition above the
+  // cornice dealt with 8
+  // windows against 6
+  // photographed; WEST
+  // (right) the Terminus
+  // Hotel (1901, architect
+  // Emil Guenther; CRHP
+  // 1525), three-storey
+  // cream-painted brick:
+  // three double-height
+  // projecting bays with
+  // flared roofs (dealt with
+  // three glass levels
+  // against two window
+  // levels + panel
+  // photographed), sheet-
+  // metal cornice, and the
+  // pediment name TERMINUS
+  // HOTEL portrayed glyph-
+  // verified (the register
+  // lists it as character-
+  // defining). The facades
+  // front Acton Ostry
+  // Architects' 2008
+  // building for The Salient
+  // Group (50 homes, strata
+  // BCS3229); storey counts
+  // conflict (OSM 4; the 2005
+  // HRA massing 6 behind the
+  // Grand / 5 behind the
+  // Terminus; realty 7) —
+  // the portrait deals the
+  // streetwall as
+  // photographed. The City
+  // heritage plaque on the
+  // Grand pier is dealt as a
+  // plain panel, its text
+  // recorded on the receipt.
+  // Exactly ONE lit window
+  // (Grand facade, lower
+  // arch floor): 11,459
+  // tight-amber px inside
+  // its field x 231..429,
+  // y 1700..2023; the
+  // Terminus cream fabric is
+  // amber-family — 29,310
+  // tight px outside the
+  // field are that fabric,
+  // measured and disclosed.
+  // 348.1 m from the anchor.
+  // Receipt:
+  // receipts/RFC004-ART-141.md.
+  [136571587, 'terminus-lofts'],
 ]);
 
 export function buildingArtKey(building) {

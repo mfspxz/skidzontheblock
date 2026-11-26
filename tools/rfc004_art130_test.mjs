@@ -139,7 +139,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 124 named polygons dressed', dressedNamed.length === 124);
+check('exactly 125 named polygons dressed', dressedNamed.length === 125);
 
 // UBC Learning Exchange identity
 const ub = DTES_BUILDINGS.find((b) => Number(b.id) === 295869694);
@@ -149,7 +149,7 @@ check('way 295869694 is named UBC Learning Exchange',
 check('buildingArtKey resolves UBC Learning Exchange to ubc-learning-exchange',
   buildingArtKey({ id: 295869694 }) === 'ubc-learning-exchange');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136571587 }) === null);
+  buildingArtKey({ id: 297829598 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/ubc-learning-exchange.png';

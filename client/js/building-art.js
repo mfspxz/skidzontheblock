@@ -8716,6 +8716,264 @@ export const BUILDING_ART = new Map([
   // 394.8 m from the anchor.
   // Receipt: receipts/RFC004-ART-163.md.
   [297468428, 'the-fomo'],
+  // ART-164: Lore Krill Housing Co-op
+  // (way 297468429) — the geometry's name
+  // IS the building's own name: the Lore
+  // Krill Housing Co-operative's SECOND
+  // building, at 239 East Georgia Street.
+  // (ART-162 dressed the co-op's FIRST
+  // building, 65 West Cordova, way
+  // 1496426575; ART-162/163 fenced THIS
+  // way as the sibling — its facts are
+  // proven fresh here, not imported.)
+  // IDENTITY: the architect's own project
+  // record (JYW Architecture Inc. — Joe
+  // Y. Wai Architect Inc., read in full):
+  // "LORE KRILL CO-OPERATIVE HOUSING, 239
+  // East Georgia Street" — a 97-dwelling-
+  // unit 10-storey affordable housing
+  // project with 5,000 sq ft of ground-
+  // level commercial, in the HA-1A
+  // historical area, completed July 2002,
+  // construction cost $12M; traditional
+  // reddish brick with muted textured
+  // concrete and glass, colourful accent
+  // colours at window sashes, canopies,
+  // balconies and outdoor playspace
+  // elements. Henriquez Partners is the
+  // CORDOVA building's architect — NOT
+  // imported here (Canadian Architect's
+  // project record, read in full, is the
+  // sibling's in every particular:
+  // Henriquez, 86 non-market + 20 market
+  // units, completed May 2002, $11M).
+  // The City's non-market housing
+  // inventory (queried live) carries the
+  // project at 239 E Georgia, operator
+  // Lore Krill Co-operative Housing
+  // Association, occupancy year 2002, 97
+  // units (the design-field sum), its
+  // point (-123.09841302, 49.27881639)
+  // INSIDE this way's bounds — the
+  // identity chain proving which of the
+  // co-op's two buildings this polygon is
+  // (the inventory's 65 W Cordova point
+  // falls inside ART-162's way, fenced).
+  // A City Council Woodward's update
+  // (April 2003, read in full) records
+  // the Lore Krill Co-op's two buildings
+  // with a total of 203 units at 65 West
+  // Cordova and 239 East Georgia — 106 +
+  // 97 = 203, reconciled (the fetched
+  // text runs the figures together,
+  // "2030 units" / "239127 East
+  // Georgia" — an extraction artefact,
+  // disclosed). The City property-tax
+  // record for the parcel (Strata Plan
+  // LMS4618, eight strata lots addressed
+  // 223-237 E Georgia, PIDs 025-329-553
+  // through 025-329-634, legal type
+  // STRATA) reads year_built 2002 and
+  // big_improvement_year 2002 for every
+  // lot, zoning HA-1A, postal code
+  // V6A 1Z6 — corroborating 2002.
+  // ADDRESS CONFLICT, this building's
+  // own, disclosed never settled
+  // silently: 239 East Georgia is carried
+  // by the way's own addr tags, the
+  // architect's record, BC Housing's zone
+  // listing, the City inventory and the
+  // Council update; 230 East Georgia
+  // appears ONLY in CHF BC's summary
+  // prose ("97 apartments at 230 East
+  // Georgia") — while CHF BC's own
+  // address field for the co-op reads
+  // "239 East Georgia Street*": one source
+  // contradicting itself, 239 governing
+  // on five independent sources, 230
+  // carried as CHF BC's variant; the tax
+  // record's strata addresses (223-237)
+  // are the parcel's, disclosed beside
+  // both. The co-operative is named in
+  // honour of Lore Krill, the late
+  // activist who worked tirelessly for
+  // the area's residents (Canadian
+  // Architect). NO award is claimed for
+  // this building (the 2004 Governor
+  // General's Medal cited 65 West Cordova
+  // — the sibling's, not imported).
+  // COMPOSITION: ONE whole building on
+  // the full lot, Georgia frontage to the
+  // lane — proven by the Esri z20
+  // satellite frame with the polygon
+  // projected (overlay in the lane
+  // scratch): a ten-storey slab whose
+  // west end steps down, a podium
+  // courtyard with trees at the centre-
+  // south, rooftop penthouses and a tan
+  // tower element at the north-east, the
+  // long white roof plane along the east
+  // edge. 14 points, 13 distinct; bounds
+  // x 167689.24..169201.07, y
+  // 148051.68..149117.84 px, 47.2 m x
+  // 33.3 m. The way's building:levels tag
+  // reads 1 — flatly WRONG against the
+  // documented ten storeys, disclosed,
+  // not followed (the ART-145/152/163 tag
+  // rule). NEIGHBOURS FENCED: WEST way
+  // 297468428 (The FOMO, ART-163), sharing
+  // this way's west edge at the south, and
+  // the unnamed six-storey building (OSM
+  // way 136962430) beyond; EAST the
+  // unnamed way 297468430 and the Albert
+  // Block, 245 E Georgia (way 297468435);
+  // SOUTH across Georgia the King Block
+  // (222-226 E Georgia) and the London
+  // Hotel (208 E Georgia); NORTH across
+  // the lane the Keefer-side buildings
+  // incl. Sparrow Chinatown (239 Keefer).
+  // The large flat gravel roof at the
+  // satellite frame's north-west reads
+  // continuous WEST past the polygon's
+  // edge — a satellite observation, NOT
+  // an amalgamation claim (the ART-163
+  // shape).
+  // HERITAGE NEGATIVE — proven two ways:
+  // (1) the City heritage-sites dataset
+  // 300 m query run live returns 65
+  // records, NONE inside the way's bounds
+  // and NONE at 239 or 230 E Georgia (the
+  // nearest are the fenced neighbours:
+  // King Block id 661 across Georgia,
+  // 252-260 E Georgia id 662, Keefer Rooms
+  // id 1073); (2) the estate's cached full
+  // CRHP Vancouver list (the ART-093
+  // cache, sha256 51e0b1e1...) holds 0 hits
+  // for Lore Krill, 239 or 230 East
+  // Georgia — its Georgia entries are
+  // neighbours'. The HA-1A zoning is
+  // district-level only, NOT a listing
+  // (the ART-151 district rule). NO
+  // wikidata or heritage:website tag rides
+  // on the way — nothing to distrust,
+  // nothing to lean on.
+  // PHOTOGRAPHS — judged SEQUENTIALLY
+  // with PIL crops: the architect's own
+  // project photographs ground the
+  // portrait — Lore1 (sha256 fa117a4c...):
+  // an elevated view from the south-east
+  // of the whole Georgia elevation (the
+  // stepped west end, brick piers, cream
+  // balcony bands, the podium terrace,
+  // the tan tower at the north-east, the
+  // ground-floor storefronts under glass
+  // canopies, a blue project banner at the
+  // podium face — dressing, recorded, not
+  // transcribed); Lore2 (sha256
+  // 8cc69a47...): the upper floors close
+  // up (cream textured concrete panels,
+  // solid balcony parapets, red brick
+  // piers, the wooden roof pergola). The
+  // JYW page is a one-pager: only the two
+  // files NAMED for this project were
+  // taken as its own — the images in the
+  // preceding HTML segment belong to the
+  // preceding project, fenced. CHF BC's
+  // featured photograph for the co-op
+  // (sha256 9ef0bc1b..., its file named
+  // for E Georgia, its listing coordinates
+  // this building's point) shows the
+  // courtyard elevation — the recessed
+  // centre bay stack, brick wings and the
+  // roof pergola matching Lore1/Lore2's
+  // fabric — recorded as corroboration,
+  // not the drawn elevation's ground.
+  // Wikimedia Commons geosearch at 250 m
+  // holds NO photograph of this building
+  // (50 files, neighbours only) — a hunt
+  // limit, disclosed.
+  // SIGN AUDIT: NO permanent name sign is
+  // documented in any photograph judged —
+  // none portrayed, none invented. No
+  // address numerals are legible in the
+  // photographs — recorded, not dealt.
+  // PORTRAIT: the Georgia (south)
+  // elevation. Master-a accepted CLEAN
+  // (no correction): the documented ten
+  // storeys (ground commercial + nine
+  // rows); the terraced step-down at the
+  // west end; reddish-brown brick piers
+  // and cream balcony bands; the podium
+  // terrace with wooden railing; the
+  // wooden pergola on the roof; the plain
+  // tan brick tower above the east roof;
+  // exactly ONE lit window. Master-b NOT
+  // CHOSEN (the west end dealt as one flat
+  // two-bay step, the tower too wide and
+  // too central, the lit fill a dull
+  // brown-orange). Master-c NOT CHOSEN
+  // (an invented cascading diagonal of
+  // cantilevered slabs across the west
+  // half, double-height glass walls).
+  // Master-d NOT CHOSEN (a flat five-
+  // storey west annex, double-height glass
+  // bays, an invented black door on the
+  // tower's face, solid white awning slabs
+  // at the second level). Dealt variations
+  // disclosed: the west step-down is dealt
+  // as a regular five-step terrace (the
+  // photographs show a less regular
+  // stepping in two main stages); the
+  // podium terrace is dealt at the centre
+  // at the third level (the photographs
+  // place it centre-west at the second);
+  // the balconies are dealt as uniform
+  // cream spandrel bands on every bay (the
+  // photographs show projecting solid-
+  // parapet balconies in the centre bays,
+  // flush bands elsewhere); the ground
+  // floor is dealt as uniform storefront
+  // glazing (the photographs show varied
+  // storefronts and a recessed entrance
+  // zone); the tower is dealt at the
+  // roof's east edge (the satellite places
+  // it at the north-east, slightly in from
+  // the edge). Build: master plum
+  // (115,58,103) measured from master-a's
+  // own corners; content 1803x1036
+  // flattened to the family plum
+  // (89,25,91) — 364,503 px, lit asserted
+  // unchanged; interior plum pockets
+  // filled with their ring median (847
+  // pockets, 4,840 px — the ART-120/121/
+  // 146 interior-slot class), facade leak
+  // ZERO; placement 1803x1036 ->
+  // 3024x2072 at offset (0,72) (growth
+  // x 1.677 / y 2.000, within the 2x
+  // bound) on the 3024x2216 canvas
+  // (exactly 2x the draw rect);
+  // deterministic across two runs
+  // (identical sha256).
+  // LIT: exactly ONE lit element — one
+  // window (two panes, the left in shade)
+  // in the slab's eastern half. The
+  // window's shaded pane falls below the
+  // family's tight-amber line, so the
+  // invariant is scoped to the DEALT-AMBER
+  // BAND that isolates the window (r>=180,
+  // 120<=g<=200, 40<=b<=120, r-b>=110 —
+  // the ART-150/162 shape): exactly 6,766
+  // dealt-amber px, ALL inside the lit
+  // window's field x 2093..2218,
+  // y 1314..1448 — speckle outside ZERO
+  // (the tight-amber core inside the same
+  // window measures 2,954 px).
+  // Asset 3024x2216, sha256 c88f495fcaadfe
+  // 5b316ce13a8f313195fea2189b8c9c7bbb158
+  // 88096aac99b52.
+  // 398.2 m from the anchor.
+  // Receipt: receipts/RFC004-ART-164.md.
+  [297468429, 'lore-krill-housing-co-op'],
 ]);
 
 export function buildingArtKey(building) {

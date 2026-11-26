@@ -29356,3 +29356,256 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 108 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 107 — ART-160 (China
+  Villa), landed in a single commit
+  698d3c1 (149 paths) on parent b2b1eca
+  (pass 107). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-161
+  (Sun K. S. Floral, way 297424757) is
+  IN FLIGHT at the time of this pass
+  and is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–107, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-160 — CHINA VILLA BESPOKE
+  ART 2026-11-26
+  (receipts/RFC004-ART-160.md, commit
+  698d3c1): the
+  hundred-and-fortieth advance of
+  the RFC-004 art slice, dressed 144 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (9,084 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside 698d3c1, and the committed
+  receipt blob sha256 88199448…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  SIGNATURES verified by this pass FROM
+  THE COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from 698d3c1 is 152 bytes
+  and verifies OK against the extracted
+  committed content, and manifest
+  entries are exactly 1 each — receipt
+  88199448…, asset china-villa.png
+  f20716c3…, building-art.js
+  3f25f2aa…, suite 160 3efc4861…, WO34
+  e34a3555…. IDENTITY: the geometry's
+  name IS the building's own operating
+  name — a seniors assisted-living
+  residence operated by the Christ
+  Church of China at 300 E Pender
+  Street; BC Housing 'Housing for
+  Seniors & Adults with Disabilities —
+  Zone 6' (May 2025): 51 units (Bach
+  48, BR1 3, BR2 0); way 1031493991,
+  391.6 m from the anchor, 51.9 m ×
+  16.8 m. The way carries NO wikidata
+  and NO heritage:website tag — nothing
+  to distrust, nothing to lean on (the
+  ART-158 shape). COMPOSITION: ONE
+  whole building of a COMPLEX, proven
+  by satellite imagery with both OSM
+  polygons projected onto the image:
+  the way is the long rectangular EAST
+  block of the Christ Church of China
+  complex; the church building on the
+  neighbouring way 299600872 is FENCED
+  (church fabric is not dealt), the
+  tall red-brown apartment building on
+  way 299600873 is a NEIGHBOUR, fenced,
+  and the grey H-roofed building south
+  of the lane is another neighbour,
+  fenced. HERITAGE — NEGATIVE, proven
+  two ways: (1) City heritage-sites
+  dataset, 300 m query run live: 67
+  records, NONE inside the way's
+  bounds, NONE at 300 E Pender, none
+  named China Villa; (2) the estate's
+  cached full CRHP Vancouver list (367
+  rows, sha256-verified cache): 0 hits
+  for 'China Villa', 0 for 'Christ
+  Church', no entry at 300 E Pender.
+  The site's zoning CD-1 (52B) is
+  stated as zoning only, NOT a heritage
+  listing or designation; the
+  neighbouring CD-1 (396) at 333 E
+  Pender (Grace Seniors Home) is a
+  DIFFERENT building — fenced, its
+  height limit NOT inherited.
+  NEGATIVES stated plainly: NO
+  architect found for the villa or the
+  complex in any source read; NO
+  villa-specific build date — the City
+  property-tax record gives the
+  parcel's year_built 1970, and the
+  church's ~1974 opening is NOT
+  promoted to the villa's construction
+  date (the ART-142 program-date
+  ruling); NO source states a storey
+  count — the portrait follows the
+  photographs. SIGNS: NO 'China Villa'
+  name sign is documented in any
+  inspected source — none portrayed,
+  none invented; the operator's
+  vertical character column
+  (中華基督教會 over 'THE CHRIST CHURCH
+  OF CHINA') beside the complex
+  entrance is the OPERATOR's sign —
+  recorded, NOT portrayed on the villa
+  portrait (the ART-153 rule); the
+  small rectangular sign by the
+  entrance is not legible — recorded,
+  not transcribed. PHOTOGRAPHS: the
+  church's own site photographs of the
+  complex's Pender frontage, a 2016
+  partner-page entrance close-up, and a
+  Feb 2024 forum front view ground the
+  facade; satellite imagery (z19/z20
+  stitched, both OSM polygons
+  projected) proves the roof form and
+  the complex composition; a first crop
+  read of the Commons 'Vancouver
+  Chinatown pano.jpg' was a CROSSED
+  READ and was DISCARDED — systematic
+  crops proved the pano depicts only
+  the Keefer/Gore intersection (the
+  ART-105 hazard, live instance); hunt
+  limits disclosed (Commons holds NO
+  photograph of this building —
+  geosearch 250 m = zero files;
+  KartaView image hosts unreachable;
+  Street View endpoints dead; Flickr
+  403; the Assisted Living Registry
+  403'd and was NOT read — no ALR
+  claims are made). PORTRAIT: master-a
+  accepted with NO correction (blank
+  off-white wall, continuous dark
+  clerestory band with exactly ONE
+  amber-lit segment, long brown gabled
+  roof, flat-canopy portico on two
+  posts at the east end); master-b NOT
+  CHOSEN (pitched portico canopy; lit
+  segment a tiny sliver); master-c NOT
+  CHOSEN (broad multi-pane lit stretch;
+  white glass-block grid band);
+  master-d NOT CHOSEN (pitched shingled
+  portico canopy; white-mullioned
+  band); THREE dealt variations
+  disclosed on the receipt. BUILD:
+  asset china-villa.png 3324×1192,
+  558,698 bytes, sha256 f20716c3…,
+  installed via the chunked-append
+  writer with readback-hash verify
+  (MATCH), deterministic across two
+  runs; content 1876×390; flattened
+  105,093 px to family plum; interior
+  plum pockets filled (73 pockets, 296
+  px — the ART-120/121/146
+  interior-slot correction class),
+  facade leak ZERO; growth x 1.772 / y
+  2.000; heightPx 58 by the family's
+  ID-based FNV formula over the way id;
+  painted 56.1%, off-white wall
+  1,125,372 px, near-black glass
+  627,160 px. LIT invariant
+  FIELD-SCOPED: exactly ONE lit element
+  ships; exactly 4,582 tight-amber px,
+  ALL inside the lit segment's field x
+  2037..2250, y 346..496 — speckle
+  outside ZERO, disclosed — re-confirmed
+  in this pass's suite re-run output
+  (4,582 tight-amber px total, 4,582
+  in-field). WO34 SIGNATURE LEG
+  verified by this pass FROM THE COMMIT
+  ITSELF (pass 77's method): the suite
+  content extracted from 698d3c1 hashes
+  to e34a3555… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  698d3c1 (152 bytes); manifest entry
+  for e34a3555…: exactly 1. The WO34
+  entry ([1031493991, 'China Villa'],
+  confirmed at line 214 of the
+  committed content) and the
+  registry-size assertion 146→147 (line
+  234, fossil label intact) were added
+  by the lane, which re-signed WO34 at
+  final content per the standing entry
+  rule — the ART-129 failure mode did
+  not recur. Known fossils disclosed on
+  the receipt, not cleaned: the '(The
+  Packing House)' null-check label in
+  the older suites now fronts way
+  297424757 (Sun K. S. Floral); WO34's
+  registry-size check still carries its
+  historical label 'registry dresses
+  exactly 100 footprints' (operative
+  value now 147, at line 234 of the
+  committed content); History blocks in
+  suites 021–030 end at ART-091. PROOF:
+  suite tools/rfc004_art160_test.mjs
+  29/29 (re-run green by this pass —
+  the night-mass threshold is ≥18% WITH
+  THE REASON STATED on the suite:
+  blank off-white wall); WO34 596/596
+  (re-run green by this pass); boot
+  test OK (re-run by this pass, 180
+  frames); full sweep ART-021..160
+  green per the lane; supersede of
+  suites 021–159 run ONCE by the lane
+  behind the two-phase count-guard
+  (BEFORE asserted 236 × 1031493991 /
+  140 × 'dressedNamed.length === 143' /
+  140 × '143 named polygons dressed' /
+  0 × 297424757; AFTER verified by this
+  pass across suites 021–159:
+  1 / 235 / 0 / 140 / 0 / 140 — the ONE
+  remaining 1031493991 is suite 159's
+  protected count-recording line ('0 x
+  1031493991', at its line 130),
+  byte-untouched). Ledger entry
+  8f02e12ef6401756, verified present by
+  grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22507, exactly
+  1 hit). The lane's 149 paths are
+  status-clean after its post-commit
+  restore — re-verified by this pass
+  (none of the 149 paths appears in git
+  status; the pre-existing tools/rust
+  dirt and operator-kit/__pycache__ are
+  foreign and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..160). Next in chain per
+  the receipt: Sun K. S. Floral (way
+  297424757, 394.3 m); 312 Main excluded
+  (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 108): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's
+  mechanism finding).

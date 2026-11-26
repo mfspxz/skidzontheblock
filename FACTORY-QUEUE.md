@@ -24680,3 +24680,260 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 92 SCOPE NOTE
+  2026-11-25: this pass records the two
+  completions landed since closure pass 91
+  — the ART-143 SIGNATURE REPAIR (commit
+  1ed31bf, exactly 3 .sig paths), which
+  closes the repair pass 91 named as owed
+  and updates ART-143's booked state, and
+  ART-144 (Hazelwood Hotel), landed in a
+  single commit 320e05b (133 paths). Both
+  were verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt blob's
+  sha256 matching the signed file; the
+  ART-144 WO34 signature leg was
+  additionally verified from the commit
+  itself, per pass 77's method, as were
+  ART-144's remaining signature legs and
+  the repair's three legs. ART-145
+  (BLUESKY Chinatown, way 295869691) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit go-
+  ahead (runtime execution-risk gate on
+  the two third-party repos), as noted in
+  passes 85–91, and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a boundary
+  its receipt did not.
+- RFC004 ART-143 — SIGNATURE REPAIR BOOKED
+  2026-11-25 (commit 1ed31bf): the re-sign
+  repair named as owed in closure pass 91
+  has LANDED, and ART-143's booked state
+  is UPDATED by this pass: the signature
+  leg is now WHOLE — 5 of 5 deliverables
+  signed at their committed content — and
+  ART-143 stands TEST-VERIFIED on all
+  legs. VERIFIED by this pass FROM THE
+  COMMIT ITSELF: the diff 24d5174..1ed31bf
+  is exactly 3 paths, all .sig — the asset
+  hall-of-one-hundred-rivers.png.sig
+  (new), suite 143's
+  rfc004_art143_test.mjs.sig (new), and
+  building-art.js.sig (updated — ART-142's
+  stale signature replaced); no content
+  file changed. Each .sig extracted from
+  1ed31bf is 152 bytes and verifies OK
+  against the file content extracted from
+  1ed31bf: the asset at sha256 f1612985…,
+  suite 143 at sha256 72cd6198…, building-
+  art.js at its ART-143 content sha256
+  36e2cec7…; manifest entries at those
+  three hashes: exactly 1 each. Together
+  with the two legs verified in pass 91
+  from 7e96363 (receipt 55798001…,
+  manifest exactly 1; WO34 2883231a…,
+  manifest exactly 1), all five
+  deliverables — receipt, asset, building-
+  art.js, suite 143, WO34 — are now signed
+  at committed content with verifying
+  signatures. The ART-095 incident-class
+  failure recorded in pass 91 is closed by
+  this repair; ART-143's content, build
+  and proof legs stand as booked in pass
+  91 (suite 143 28/28, WO34 528/528, boot
+  OK, ledger 988588d715b6393f). Boundary:
+  TEST-VERIFIED on all legs. Not in the
+  live v15 bundle; rides the next deploy
+  (v16, with ART-073..143).
+- RFC004 ART-144 — HAZELWOOD HOTEL BESPOKE
+  ART 2026-11-25
+  (receipts/RFC004-ART-144.md, commit
+  320e05b): the hundred-and-twenty-fourth
+  advance of the RFC-004 art slice,
+  dressed 128 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (15,595
+  bytes, .sig 152 bytes), wsign verify OK,
+  present inside 320e05b, and the
+  committed receipt blob sha256 18112c66…
+  matching the signed file (manifest entry
+  for that sha256: exactly 1). SIGNATURES
+  verified by this pass FROM THE COMMIT
+  ITSELF for all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from 320e05b
+  is 152 bytes and verifies OK against the
+  extracted committed content, and
+  manifest entries are exactly 1 each —
+  receipt 18112c66…, asset hazelwood-
+  hotel.png 07c6b9e6…, building-art.js,
+  suite tools/rfc004_art144_test.mjs,
+  WO34. (The lane, warned by pass 91's
+  finding, had re-verified all five at
+  final content before committing and
+  again from the commit itself; this pass
+  verified independently anyway.)
+  IDENTITY: ONE whole building=hotel
+  polygon (~16.3 × 37.5 m), five storeys +
+  basement, south side of E Hastings
+  between Gore and Dunlevy. Live OSM v5:
+  levels=5, start_date=1911,
+  heritage:website → the site-finder page
+  for 342 E Hastings — CHECKED and
+  verified as this building (its City of
+  Vancouver photograph is this facade).
+  ADDRESS CONFLICT disclosed, never
+  settled: SoS / Heritage Conservation
+  Plan / site finder / City dataset say
+  342; operator (PHS), BC Housing lists
+  and a City FOI list say 344; the
+  building's own storefront transoms carry
+  342 (east) and 346 (west) — the frontage
+  spans 342–346. DATE SPLIT disclosed:
+  1911 (OSM, PHS, site finder) vs 1912
+  (SoS construction dates, CAEE seismic
+  paper); the plan itself says both
+  ('Built in 1911-1912' / 'dating from
+  1912'). ARCHITECT FOUND: Thomas Hooper
+  (SoS register field + conservation
+  plan). Builder: SoS says unknown; site
+  finder names contractor J.J. Frantz
+  ($75,000, 120 rooms) — both carried.
+  Units: 120 rooms as built vs 107 today
+  (PHS; operator was MPA Society in the
+  2023 FOI list, PHS since June 2024).
+  Storeys agree everywhere: 5 — no
+  conflict. HERITAGE STATUS stated
+  plainly: Vancouver Heritage Register
+  C-listing (added May 2013; City dataset
+  queried this lane within 300 m: eval C,
+  designation No, HRA No); SoS records
+  Recognition: Not Recognized, and name +
+  both addresses return 0 hits in the full
+  CRHP-derived list — a register listing,
+  not a designation. Heritage Award of
+  Recognition 2017 for the exterior
+  restoration. Fenced: the 2015 survey's
+  garbled 'Hazelwood / 7 W Hastings' row
+  (a column-misalignment artifact — that's
+  the Beacon; no name move), the eastern
+  neighbour (356 E Hastings / thrift
+  store), the western neighbour, and all
+  tenant signage. Character-defining
+  elements followed: painted buff brick,
+  four levels of twinned windows flanking
+  a centre column of singles in original
+  wood frames, sheet-metal cornice +
+  articulated parapet, and the
+  storefront's free-standing Doric columns
+  + Doric end piers carrying the facade on
+  steel I-beams. SIGN AUDIT: the T-form
+  blade sign IS portrayed — HAZELWOOD
+  across the arm, HOTEL down the drop,
+  silver block letters on dark panels,
+  maple-leaf device at the foot — glyph-
+  verified letter by letter on a native
+  crop of the operator's photograph; it is
+  the building's own permanent name sign
+  and a heritage conservation item (plan
+  §3.2.17: the 1940s-era neon,
+  reconstructed under the SRO renewal from
+  the 1947 photograph — the ART-140/141
+  rule). Transom numerals 346 and 342
+  portrayed, glyph-verified on native
+  crops (346 corroborated by the c.1920s
+  photograph's twin 346 numerals; 342's
+  '3' partly behind a mullion, completed
+  only from the documented address — the
+  ART-141 fragments rule, disclosed).
+  Recorded, not transcribed: the painted
+  HOTEL HAZELWOOD ghost sign on the east
+  side wall (historic photo, undrawn
+  elevation); the Pigeon Park Savings
+  tenant blade sign; the covered hexagonal
+  tile. BUILD: master-b accepted; master-a
+  REJECTED (its sign drop dealt H-O-T-E
+  plus the leaf — the L missing, a wrong
+  text no permutation can repair, the
+  ART-139 rule). Dealt variations
+  disclosed: panelled frieze band under
+  the cornice (the cornice's own
+  articulation, in cornice grey, not
+  glazing); two faint vertical brick seams
+  flanking the centre column; the sign
+  drop pointed at its foot where the
+  photograph shows a flat foot; the lit
+  window's patterned curtain texture.
+  Content 1081×1720, flattened to family
+  plum from the master's own (73,23,66) —
+  191,578 px, tight-amber unchanged 9,444
+  → 9,444; interior plum 0, leak ZERO;
+  uniform-stride shed preserving aspect to
+  1045×1663 pasted centred on the
+  1045×2452 canvas (the ART-137/139
+  shape); deterministic across two runs;
+  visual audit passed; asset sha256
+  07c6b9e6…. LIT invariant FIELD-SCOPED:
+  8,783 total = 8,781 inside the one lit
+  window's field (x 488..557, y 951..1122)
+  + exactly 2 strays (one 2 px buff-brick
+  glint at (710..711, 1129), disclosed).
+  WO34 SIGNATURE LEG verified by this pass
+  FROM THE COMMIT ITSELF (pass 77's
+  method): the suite content extracted
+  from 320e05b hashes to 2b3764f4… (byte-
+  identical to the worktree file) and
+  verifies OK against the .sig extracted
+  from 320e05b (152 bytes); manifest entry
+  for 2b3764f4…: exactly 1. The WO34 entry
+  ([297426488, 'Hazelwood Hotel'] in
+  EXPECTED_NAMES — confirmed verbatim at
+  line 198 of the committed content) and
+  the registry-size assertion 130→131 were
+  added by the lane, which re-signed WO34
+  at final content per the standing entry
+  rule — the ART-129 failure mode did not
+  recur. Known fossils disclosed on the
+  receipt, not cleaned: the '(The Packing
+  House)' null-check label in the suites;
+  WO34's registry-size check still carries
+  its historical label 'registry dresses
+  exactly 100 footprints' (operative value
+  now 131, at line 218 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art144_test.mjs 28/28 (re-
+  run green by this pass); WO34 532/532
+  (re-run green by this pass); boot test
+  OK (re-run by this pass, 180 frames);
+  full sweep ART-021..144 = 124/124 suites
+  green per the lane; supersede run ONCE
+  by the lane behind the two-phase count-
+  guard (123 files, 13 nx-shape, verify
+  bad 0). Ledger entry af908b273193f805,
+  verified present by grep in the ledger
+  by this pass. The lane's 133 paths are
+  status-clean after its post-commit
+  restore — re-verified by this pass (none
+  of the 133 paths appears in git status;
+  the pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign and
+  untouched). Boundary: TEST-VERIFIED. Not
+  in the live v15 bundle; rides the next
+  deploy (v16, with ART-073..144). Next in
+  chain per the receipt: BLUESKY Chinatown
+  (way 295869691, 355.6 m); 312 Main
+  excluded (WO-9).
+- FACTORY-QUEUE SIGNATURE NOTE 2026-11-25
+  (closure pass 92): this pass signs the
+  updated file and commits BOTH FACTORY-
+  QUEUE.md and FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean for
+  them (the hygiene lane's mechanism
+  finding).

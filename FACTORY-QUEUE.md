@@ -43191,3 +43191,304 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 144 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 143 — ART-196 (Woodward's
+  pedestrian bridge), landed in a single
+  commit c034c6a (185 paths) on parent
+  7a9adea (pass 143). This pass verified
+  the item the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  TWO scope items are carried here,
+  NOT booked: (1) ART-197 (Gastown
+  Hotel, way 136570540 — the chain's
+  next, computed from the shipped
+  geometry by the ART-196 lane) is IN
+  FLIGHT at the time of this pass and
+  is NOT booked. (2) The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–143, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-196 — WOODWARD'S PEDESTRIAN
+  BRIDGE BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-196.md, commit
+  c034c6a): the hundred-and-seventy-sixth
+  advance of the RFC-004 art slice,
+  dressed 180 of 353 named polygons.
+  VERIFIED BY THIS PASS on all four
+  legs before writing: receipt on disk
+  (15,829 bytes, .sig 152 bytes) ·
+  wsign verify OK · receipt present
+  inside c034c6a · committed receipt
+  blob sha256 == signed file: 1dd5ae33…
+  on both sides. All five deliverables
+  verified FROM THE COMMIT ITSELF:
+  every committed blob hashes to its
+  signed hash, every extracted .sig is
+  152 bytes and verifies OK against
+  the extracted committed content,
+  manifest entries exactly 1 each
+  (receipt 1dd5ae33…, asset
+  woodwards-pedestrian-bridge.png
+  a71347fb…, building-art.js
+  8e720bb3…, suite 196 8a71ee0f…,
+  WO34 71a657e5…). The stored name is
+  exactly "Woodward's pedestrian
+  bridge" (read programmatically;
+  apostrophe, escaped per ART-096/097).
+  A STRUCTURE, not a building: live
+  OSM way v6 — building=corridor,
+  levels=3, min_level=3, height=10,
+  min_height=6, layer=2; no
+  wikidata/heritage tags; 10 distinct
+  nodes, bounds 193.42 × 621.96 game
+  px, centroid (147939.05, 133511.29),
+  471.3 m from the Main×Hastings
+  anchor, area 46.3 m², the 180th
+  named polygon outward. The way is
+  the BRIDGE ONLY (the Cordova St
+  crossing, Woodward's development ↔
+  Gastown Parkade); all other complex
+  fabric is fenced throughout.
+  Lineage: the 1972 overpass (removed
+  by Nov 1998, Council report RTS
+  00177 read in full) → DP 217797
+  replacement → the standing bridge
+  is part of the 2010
+  Westbank/Henriquez redevelopment
+  (Glotman Simpson, read in full).
+  The bridge's own construction
+  date/architect: NOT FOUND — a
+  stated negative. Heritage: City of
+  Vancouver heritage-sites dataset
+  RUN LIVE (2,495 records / 2,495
+  unique ids) — ZERO inside the way;
+  the only Woodward record, id 2306
+  "Woodwards" (111 W Hastings, eval
+  C, designation Yes, HRA Yes), sits
+  ~68 m south OUTSIDE the way — the
+  store site's record, fenced. The
+  cached CRHP list (sha d9f06814…,
+  Lipsett idm 2525 verified) carries
+  ZERO Woodward rows; VHF carries
+  the store only — no bridge page.
+  Designation stated at its TRUE
+  level: the SITE is designated
+  (By-law 4837; HRA 9269), but the
+  bridge STRUCTURE is not an
+  enumerated designated component —
+  it CARRIES one: Schedule B
+  "Parking Bridge (ASK-2)" places
+  the Parking sign on the bridge;
+  the "replica" (report
+  body/Schedule B) vs "1 historic
+  Parking sign" (Appendix B) wording
+  tension is disclosed, never
+  settled.
+  Photographs: NONE of the standing
+  bridge after an exhausted hunt
+  (Commons geosearch + name searches;
+  three SHA-1-verified frames
+  inspected and fenced as
+  atrium/tower fabric). The portrait
+  is dealt from documented facts
+  alone, every dealt feature
+  JUDGEMENT (the ART-115/167/191
+  shape). The Parking sign is
+  RECORDED, NOT PORTRAYED — dealt as
+  a plain blank panel (the ART-147
+  shape); the one-lit-pane device
+  applies for a windowless structure.
+  Build: 4 generation calls, 4
+  landed, 0 failures; master-b
+  ACCEPTED CLEAN, NO correction (13
+  panes, amber confined to exactly
+  one pane); rejected: a
+  (flanking-pane tint), c (glow
+  bleed + projecting end blocks), d
+  (three-pane glow). Disclosed
+  variations: thirteen panes in the
+  glazed band (JUDGEMENT count within
+  the documented corridor form); the
+  Parking-sign panel centred on the
+  spandrel (placement JUDGEMENT,
+  content plain per the sign ruling);
+  the lit pane's position within the
+  band (JUDGEMENT); no mid-span pier
+  (none documented); the transposed
+  placement itself. MASK-BASED
+  isolation vs the master's own plum
+  (118,38,108) at sum-dist > 40 (the
+  ART-194/195 variant); TRANSPOSED
+  PLACEMENT variant stated plainly
+  (clockwise quarter-turn, lossless
+  permutation, scale 0.4746 → content
+  201×1240 at (93,36) on the 387×1312
+  canvas; heightPx 34); pockets 0/0;
+  double-build hash-equal; visual
+  audit passed; chunked-append
+  install readback-equal. Asset
+  woodwards-pedestrian-bridge.png,
+  523,193 bytes, sha256 a71347fb…;
+  census painted 46.9% (placement
+  shape, stated — not the 95%
+  floor), pale 94,660 px, dark glass
+  133,452 px, content bbox x 97..293,
+  y 36..1275; dealt-amber 6,387 px in
+  the lit field (x 150..280, y
+  910..1020) / 0 outside;
+  enclosed-plum leak ZERO full-canvas
+  unscoped. Gates: suite 196 25/25
+  RUN checks · WO34 740/740 · full
+  ART sweep 176/176 (suites 021–196)
+  by the lane's count · boot BOOT
+  OK, re-run by the lane.
+  The supersede (suites 021–195, run
+  ONCE behind the two-phase
+  count-guard; GUARD OK first run):
+  BEFORE null-name ×29 (incl. the
+  'null example moved on:' variant
+  ×10), byId.get ×30, { id: } ×163,
+  dressedNamed-179 ×174, exactly-179
+  ×30, dressed-179 ×1, audit-179 ×1,
+  size-182 ×31, now-holds-182 ×30,
+  holds-182-entries ×1, subject total
+  226 (code 222 + comment 4) → AFTER
+  every old string ×0, subject total
+  4 = exactly its protected
+  comment-line count, all 16
+  protected way-id totals unchanged.
+  WO34 signature leg for ART-196 —
+  verified by this pass from the
+  commit itself (pass 77's method):
+  the committed WO34 content hashes
+  to 71a657e5… and verifies OK
+  against the .sig extracted from
+  c034c6a (152 bytes); manifest entry
+  exactly 1. The lane added its entry
+  ([363413673, 'Woodward\'s pedestrian
+  bridge'] — confirmed verbatim at
+  line 250 of the committed content)
+  and the registry-size assertion
+  BUILDING_ART.size === 183 (line
+  270, fossil label 'registry dresses
+  exactly 100 footprints' intact),
+  and re-signed at final content per
+  the standing entry rule — the
+  ART-129 failure mode did not recur.
+  Proof re-run green by this pass
+  (all from the repo root): suite 196
+  25 PASS / 0 FAIL (25 checks run,
+  counted from PASS lines, ending
+  "ART-196 OK"; dealt-amber
+  components ≥30 px outside the lit
+  field ZERO, enclosed-plum leak ZERO
+  full-canvas unscoped — re-confirmed
+  in the re-run output), WO34
+  740/740, boot BOOT OK (180 frames),
+  full ART sweep 177 pass / 0 fail by
+  exit code (176 suites 021–196 +
+  WO34, zero failures). Count
+  reconciliation (recorded here): the
+  lane's receipt states the sweep as
+  "176/176" — a suites-only count
+  (176 suite files 021–196, WO34
+  reported separately at 740/740);
+  this pass counts 176 suite files
+  plus WO34 = 177 items, every one
+  green; no item fails under either
+  count. Supersede AFTER state
+  verified by independent grep over
+  suites 021–195 (NOT re-run): every
+  old code shape for 363413673 ×0 /
+  the new null example 136570540 at
+  exactly the old subject's BEFORE
+  counts (null-name ×29, byId.get
+  ×30, { id: } ×163) / 174 ×
+  'dressedNamed.length === 180' plus
+  suite 165's 'dressed === 180'
+  variant ×1 / 0 × '=== 179' in any
+  form / 'exactly 180 of 353' ×30,
+  'exactly 179' ×0 / 'audit: 180
+  named polygons dressed' ×1 / 31 ×
+  'BUILDING_ART.size === 183' over
+  the suites plus WO34's own (32
+  total) / 0 × '=== 182' / 'registry
+  now holds 183 footprints' ×30 plus
+  'registry holds 183 entries' ×1 /
+  363413673 ×4 over suites 021–195 —
+  protected comment-line NEXT prose
+  only (suites 192–195) / all 16
+  protected way-id totals
+  byte-untouched at the receipt's own
+  measured values over suites
+  021–195, all lines (224056912 ×12,
+  295769098 ×12, 299756769 ×12,
+  299756768 ×12, 390908516 ×12,
+  136258919 ×11, 1190904678 ×11,
+  297968282 ×12, 136570550 ×13,
+  136570553 ×12, 147224794 ×12,
+  297468436 ×12, 295769099 ×13,
+  136570547 ×15, 136962420 ×14,
+  297830916 ×12) — each re-measured
+  by this pass and matching / suite
+  132's 'litAll === 16500' ×1
+  present. Suite 152 — pass
+  140–143's resolution re-asserted by
+  this pass's own measurement and
+  recorded as SETTLED: both protected
+  lines are byte-identical in the
+  worktree — the SUPERSEDE NOTE's
+  first line (line 161) hashes
+  86a0397c… and the count-recording
+  line (line 167) hashes b4a836bf…,
+  both under the with-newline sha256
+  convention (sed line extraction).
+  Ledger entry 3e3f661bd360043f…
+  verified present by grep in the
+  ledger by this pass (exactly 1 hit,
+  actor art196-lane; seq 22667). The
+  lane's 185 paths are status-clean —
+  verified by this pass (0 of the 185
+  paths appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..196). NEXT,
+  re-verified from the shipped
+  geometry: Gastown Hotel (way
+  136570540, 473.9 m) — ART-197, in
+  flight at the time of this pass;
+  then Mavis McMullen Place Downtown
+  (297968283, 474.0 m), then The
+  Argyll (299783925, 474.1 m), then
+  Des Brisay Block (136570551, 484.1
+  m), then Roddan Lodge (297987912,
+  493.0 m — computed by the ART-196
+  lane).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 144): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

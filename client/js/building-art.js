@@ -7340,6 +7340,205 @@ export const BUILDING_ART = new Map([
   // 379.3 m from the anchor.
   // Receipt: receipts/RFC004-ART-155.md.
   [297829610, 'sakura-so'],
+  // ART-156: Pender Hotel (way 299753767),
+  // 31 West Pender Street. The geometry's
+  // name IS the register name: CRHP place
+  // 7742 "Pender Hotel" (the way's own
+  // heritage:website tag points at 7742;
+  // the City heritage-sites dataset record
+  // id 2367, "29-31 W PENDER ST | Pender
+  // Hotel", eval B, has its point INSIDE
+  // this way's bounds). OPERATING NAME
+  // variant disclosed, never normalized:
+  // Skwachays Lodge (the name given to the
+  // building in a 2012 ceremony by Chief
+  // Ian Campbell of the Squamish Nation;
+  // the operator's site and awning) -- the
+  // geometry/register name "Pender Hotel"
+  // governs. Historic other names (CRHP):
+  // Palmer Rooms (the original 1913 name)
+  // and Wingate Hotel (from 1946, under
+  // owner Lai Hing). Operator variants
+  // disclosed: Vancouver Native Housing
+  // Society (VNHS, the 2010-12 developer)
+  // and British Columbia Indigenous
+  // Housing Society (BCIHS, the society's
+  // later name; Wikipedia's current
+  // operator). ONE whole building (8
+  // nodes, 7 distinct + closing; bounds
+  // x 150488.60..151109.71, y 139715.68..
+  // 140930.76 px, ~19.4 m Pender frontage
+  // x ~38.0 m deep): the RETAINED 1913
+  // heritage facade fronting the 2012
+  // building behind it (the ART-135/154
+  // retained-facade shape -- the facade is
+  // dealt as photographed; the building
+  // behind it is disclosed, never dealt as
+  // the facade's own storeys). BUILT 1913
+  // for Storey and Campbell (developers
+  // Jonathan Storey and Roderick Campbell
+  // Jr.), architect W. T. Whiteway (CRHP +
+  // the way's architect tag agree),
+  // builders Campbell & Wilkie (CRHP);
+  // opened as the Palmer Rooms, lodging
+  // rooms over a ground-floor retail
+  // store. HERITAGE at its true level,
+  // with a DESIGNATION CONFLICT disclosed,
+  // never settled: CRHP 7742 formally
+  // recognized 1994/11/21, listed on the
+  // Canadian Register 2007/07/17; the City
+  // dataset records municipal designation
+  // No / HRA No, while the City Council
+  // 2015 SRO report states heritage
+  // designation and a Heritage
+  // Revitalization Agreement were approved
+  // in the 2010 conversion, and the
+  // Whiteway biography likewise calls it
+  // designated -- carried at exactly what
+  // each source says. Character-defining
+  // elements (CRHP, front elevation):
+  // stepped parapet; elaborate pressed-
+  // metal cornice with brackets, dentils
+  // and rosettes; segmental-arched third-
+  // floor windows with terra cotta lintels
+  // and keystones; flat-headed second-
+  // floor windows; terra cotta friezes
+  // between the second and third storeys
+  // and (with a wreath motif) between the
+  // first and second; terra cotta
+  // pilasters at the ground floor;
+  // recessed entry doors. REDEVELOPMENT:
+  // the City purchased the building in
+  // 2008; VNHS demolished the building
+  // with care to preserve the heritage
+  // facade (BC Gov News 2011ENER0039) and
+  // built the new building behind it --
+  // redevelopment architect Joe Wai (Joe
+  // Wai Architects; VNHS's own words via
+  // Vancity: "Our architect for the
+  // project, Joe Wai"; the longhouse is
+  // his design) -- a REDEVELOPMENT
+  // attribution, never the 1913 architect
+  // (the ART-149/154 shape). Skwachays
+  // Lodge opened in 2012: 24 supportive
+  // apartments + healing lodge apartments,
+  // a rooftop traditional longhouse and
+  // the 40.5-foot "Dreamweaver" story
+  // pole by master carver Francis Horn
+  // Sr. (also spelled Horne -- variant
+  // disclosed; a secondary narration's
+  // attribution to Chief Janice George
+  // conflicts and is not followed). UNIT
+  // CONFLICT disclosed, never settled: 24
+  // + 13 healing-lodge apartments (the
+  // 2010 Council permit; BC Gov 2011) vs
+  // 24 + 18 (the 2012 opening releases;
+  // the 18 later became the hotel rooms).
+  // STOREYS: the dealt FACADE is three
+  // (CRHP + OSM building:levels=3 + both
+  // photographs agree); the new building's
+  // total is 5 (Wikipedia floor count) vs
+  // 7 (Montecristo, single source) --
+  // disclosed, neither dealt beyond the
+  // photographed crown; the operator calls
+  // the former hotel "three-and-a-half-
+  // story" (its own phrasing, disclosed).
+  // ADDRESS: 31 W Pender (OSM, CRHP) = the
+  // dataset's range 29-31 (the operator's
+  // "29/31 West Pender"; the awning's 29
+  // and 31 numerals) -- disclosed.
+  // SIGN AUDIT: no permanent name sign on
+  // the heritage facade (the CRHP
+  // character-defining elements list
+  // none) -- none portrayed, none
+  // invented. The red ground-floor awning
+  // carries the operator's lettering
+  // ("SKWACHAYS LODGE / HOTEL / GALLERY",
+  // 2017 photograph): awning lettering is
+  // DRESSING, recorded not transcribed;
+  // the canopy is dealt PLAIN red (the
+  // ART-122/145 rule). The entrance
+  // welcome pole (Vancity) stands at the
+  // entry, in shadow in both photographs
+  // -- recorded, not portrayed. Lamppost
+  // banners and sandwich boards are
+  // dressing. The CRHP page's nearby-
+  // places thumbnails depict OTHER
+  // buildings (one judged: a cream-brick
+  // building of many narrow windows) --
+  // fenced, not this building (the
+  // ART-147 carousel rule).
+  // PORTRAIT: the Pender (south) elevation
+  // as photographed in two SHA-1-verified
+  // Commons frames (2012, just opened;
+  // 2017, the awning in place) + the
+  // CRHP's own front-elevation photograph:
+  // golden-brown brick, five bays;
+  // segmental-arched third floor, flat-
+  // headed second floor, the two terra
+  // cotta friezes, the cream pressed-metal
+  // cornice, the stepped parapet, the dark
+  // storefront ground floor; above the
+  // parapet the grey longhouse gable with
+  // its two pale formline panels and the
+  // story pole, as photographed.
+  // Master-d accepted with NO correction.
+  // Master-a REJECTED (FOUR facade
+  // storeys -- two flat-headed floors
+  // dealt against the documented three
+  // storeys). Master-b REJECTED (four
+  // storeys again, and its longhouse gable
+  // dealt as a stepped pyramid against the
+  // photographed pitched gable). Master-c
+  // REJECTED (FIVE facade levels; its
+  // gable panels dealt as figurative whale
+  // and eagle line drawings, not formline;
+  // a staircase parapet). Dealt variations
+  // disclosed: the story pole is dealt as
+  // a carved strip recessed in the gable,
+  // not standing proud above the ridge as
+  // photographed; two beam ends are dealt
+  // (the photographs show several); the
+  // parapet steps are dealt as cream block
+  // piers; the ground-floor pilasters are
+  // dealt as rusticated brick piers; the
+  // formline panels are dealt as symmetric
+  // face motifs (the photographed panels
+  // are asymmetric compositions); the
+  // portrait is stretched by the stride
+  // plan (growth x 1.003 / y 1.529).
+  // Build: master plum (105,35,83)
+  // measured from the master's own
+  // corners; content 1238x1623 flattened
+  // to the family plum (89,25,91) --
+  // 427,421 px, lit asserted unchanged; NO
+  // interior plum pockets found (no
+  // interior-slot correction was needed),
+  // facade leak ZERO; placement per the
+  // family formula (per-axis stride:
+  // 1238x1623 -> 1242x2482, growth
+  // x 1.003 / y 1.529, within the 2x
+  // bound) on the 1242x2482 canvas
+  // (exactly 2x the draw rect), no
+  // margins; deterministic across two
+  // runs (identical sha256). Exactly ONE
+  // lit element ships: the third-floor
+  // CENTRE arched window (pale amber). The
+  // golden-brown brick shares the lit
+  // window's colour family, so the lit
+  // invariant is FIELD-SCOPED (the
+  // ART-142/148/155 shape): exactly 11,063
+  // tight-amber px inside the lit window's
+  // field x 551..702, y 848..1292; the
+  // remaining 31,139 tight-amber px of the
+  // asset's 42,202 are golden-brown brick
+  // fabric, disclosed, not strays.
+  // Asset 1242x2482, sha256 5a059d3efda3de
+  // 9652bdbcdf1084879d184c16ca07ca410ec4e
+  // 25b9b4a3ff369.
+  // 381.2 m from the anchor.
+  // Receipt: receipts/RFC004-ART-156.md.
+  [299753767, 'pender-hotel'],
 ]);
 
 export function buildingArtKey(building) {

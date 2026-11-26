@@ -7000,6 +7000,160 @@ export const BUILDING_ART = new Map([
   // 376.4 m from the anchor.
   // Receipt: receipts/RFC004-ART-153.md.
   [153486312, 'simon-ky-lee-seniors-care-home'],
+  // ART-154: Kane Block (way 136571590), 50
+  // Water Street. The geometry's name IS the
+  // building's own name (CRHP 1173 "Kane Block";
+  // the City dataset and the shared plaque use
+  // "Kane Building" -- variant disclosed, the
+  // geometry's "Block" governs). ONE whole
+  // building (5 nodes, 4 distinct + closing;
+  // bounds x 151125.98..152097.48, y 131162.76..
+  // 132697.36 px, ~19.2 m Water Street frontage
+  // x ~44 m deep), sharing its whole east edge
+  // (both corner points) with the Robinson
+  // Block (way 904555429, ART-149).
+  // HERITAGE at its true level: CRHP 1173 --
+  // formally recognized 2003/01/14 (heritage
+  // DESIGNATION, Vancouver Charter s.593),
+  // listed on the Canadian Register 2004/02/27;
+  // City dataset id 2388: "50 WATER ST | Kane
+  // Building | eval C | municipal designation
+  // Yes | HRA Yes", its point inside the way's
+  // bounds. Wikidata Q102227680 VERIFIED as
+  // this building (coordinates inside the bbox,
+  // P477 = 1173, P6375 "50 Water Street",
+  // P3611 DhRs-228 -- the check ran and passed).
+  // BUILT 1906 for owner Jacob Sam Kane (CRHP,
+  // OSM start_date, Wikidata, the plaque) --
+  // DATE SPLIT disclosed, never settled: the
+  // January 16, 2004 Council HRA report for
+  // this building (as "52 Water Street", the
+  // Beulah Mission, DE407839, read in full)
+  // states it was "constructed in 1912".
+  // ADDRESS VARIANT disclosed: 50 Water (OSM /
+  // CRHP / dataset / Wikidata) vs 52 Water (the
+  // 2004 report). Other names (CRHP): Beulah
+  // Mission; Tomlinson and Cook Building. By
+  // 1942 this was the Beulah Rescue Mission,
+  // here for over thirty years. ORIGINAL
+  // ARCHITECT: NOT FOUND in any source read
+  // (CRHP names none) -- stated plainly.
+  // REHABILITATION architect: Busby +
+  // Associates Architects (the 2004 report:
+  // they submitted DE407839 on the owner's
+  // behalf; HRA + $50,000 facade grant; the
+  // work: retain and restore the rusticated
+  // stone facing, windows and cornice, re-
+  // arrange the cast iron columns to create a
+  // single entry storefront, add a two-storey
+  // addition -- the building then occupied
+  // only half the depth of its property; the
+  // plaque dates the completed rehabilitation
+  // 2006) -- a rehab attribution only, never
+  // promoted (the ART-149 rule). Fast + Epp's
+  // project page for the combined "44 and 50
+  // Water Street" project names Perkins + Will
+  // as architect and Inform Interiors as
+  // client; Introba (mechanical) describes a
+  // three-storey, 28,500 sq ft rebuild behind
+  // the retained Water Street facade -- the
+  // THREE-STOREY descriptions attach to the
+  // rebuilt complex behind the facade; the
+  // facade itself is TWO storeys (CRHP, OSM
+  // levels=2, the photographs) and the
+  // portrait follows the facade. The way's
+  // building:colour #996256 matches neither
+  // the pre-restoration buff blocks nor the
+  // current charcoal paint -- recorded; the
+  // photographs govern.
+  // THE SHARED PLAQUE: the City heritage
+  // plaque stands on the ROBINSON BLOCK's pier
+  // (the east neighbour's fabric, visible at
+  // the frame edge in kane-02), NOT on this
+  // facade -- not dealt here (the ART-100/101
+  // neighbour-fabric rule). Its second
+  // paragraph IS this building's text --
+  // verified against CRHP 1173 point for point
+  // (1906; Jacob Sam Kane; pre-cast concrete
+  // blocks meant to resemble stone; the Beulah
+  // Rescue Mission by 1942; both buildings
+  // rehabilitated in 2006): the paragraph
+  // ART-149 fenced as the neighbour's is
+  // claimed here as this building's own, on
+  // this way's register record. The full text
+  // is recorded on the receipt.
+  // SIGN AUDIT: no name sign on the facade in
+  // any frame -- none portrayed, none invented.
+  // The tenant "INFORM" window lettering
+  // (Inform Interiors), the small gold "50"
+  // above the entry doors and the reversed
+  // poster text in one upper window are
+  // dressing, recorded not transcribed; the
+  // pre-2006 awning lettering in kane-04 is
+  // dressing on a fenced historic state.
+  // PORTRAIT: the Water Street (north)
+  // elevation as photographed post-restoration
+  // -- dark charcoal-painted pre-cast concrete
+  // blocks: rusticated bands above and below a
+  // smooth-faced field, tall 1-over-1 windows,
+  // an elaborate projecting sheet-metal
+  // cornice, the exposed black iron I-beam
+  // with rosettes, and the full-width glazed
+  // storefront (transom row, recessed central
+  // entry, double doors). Master-c accepted
+  // with NO correction. Master-a REJECTED
+  // (FOUR storeys dealt -- two window rows;
+  // nine windows a row; TWO lit windows).
+  // Master-b REJECTED (FOURTEEN multi-pane
+  // grid-sash windows against the documented
+  // eleven 1-over-1; its lit fill dealt as a
+  // dull orange spill mostly below the family
+  // amber band, washing the lit window's
+  // surround). Master-d REJECTED (windows
+  // dealt as plain recessed panels without
+  // glass or sashes; rustication only as side
+  // quoins; invented cornice caps). Dealt
+  // variations disclosed: TWELVE windows dealt
+  // against ELEVEN documented (counted
+  // programmatically on the master and the
+  // built asset -- the dealt rhythm is one bay
+  // denser); the windows are dealt as plain
+  // dark slits without the 1-over-1 meeting
+  // rail; one extra smooth ashlar course band
+  // is dealt between the sill-level rusticated
+  // band and the I-beam; a soft glow halo
+  // stands around the lit window (outside the
+  // tight-amber band, measured); the portrait
+  // is vertically stretched by the stride plan
+  // (growth x 1.499 / y 2.000). Build: master
+  // plum (80,25,123) measured from the master's
+  // own corners; content 1296x1028 flattened to
+  // the family plum (89,25,91) -- 120,132 px,
+  // lit asserted unchanged; NO interior plum
+  // pockets found, facade leak ZERO; placement
+  // per the family formula (per-axis stride:
+  // 1296x1028 -> 1943x2056, growth x 1.499 /
+  // y 2.000, both within the 2x bound) centred
+  // on the 1943x3137 canvas (exactly 2x the
+  // draw rect) -- the non-uniform stride is
+  // the ART-127 canvas-distortion class,
+  // disclosed; plum margins of 540 px above
+  // and 541 px below the dealt band;
+  // deterministic across two runs (identical
+  // sha256). Exactly ONE lit element ships:
+  // one upper window. Lit invariant on the
+  // family's tight-amber band: exactly 20,740
+  // px, ALL inside the lit window's field
+  // x 1146..1227, y 1058..1409 (the field is
+  // the built amber's own bbox), strays ZERO
+  // -- asserted FLAT (the charcoal blocks, the
+  // black beam and the dark glass measure
+  // outside the band). Asset 1943x3137,
+  // sha256 ea9607395d6cdcb22fae9447fc00df1566
+  // 6b6ddbbdd7cdbc16532e9532a2bf01.
+  // 379.2 m from the anchor.
+  // Receipt: receipts/RFC004-ART-154.md.
+  [136571590, 'kane-block'],
 ]);
 
 export function buildingArtKey(building) {

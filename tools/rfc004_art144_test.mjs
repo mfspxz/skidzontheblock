@@ -159,7 +159,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 137 named polygons dressed', dressedNamed.length === 137);
+check('exactly 138 named polygons dressed', dressedNamed.length === 138);
 
 // Hazelwood Hotel identity
 const hh = DTES_BUILDINGS.find((b) => Number(b.id) === 297426488);
@@ -168,10 +168,10 @@ check('way 297426488 is named Hazelwood Hotel',
   hh && hh.name === 'Hazelwood Hotel');
 check('buildingArtKey resolves the hotel to hazelwood-hotel',
   buildingArtKey({ id: 297426488 }) === 'hazelwood-hotel');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136571590);
-check('geometry carries way 136571590 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136571590'})`,
-  buildingArtKey({ id: 136571590 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 297829610);
+check('geometry carries way 297829610 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 297829610'})`,
+  buildingArtKey({ id: 297829610 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/hazelwood-hotel.png';

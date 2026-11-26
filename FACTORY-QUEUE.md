@@ -32322,3 +32322,455 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 116 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 115 — ART-168
+  (Atlantic Furnished Rooms), landed
+  in a single commit c9a3e1e (157
+  paths) on parent 71a7699 (pass 115).
+  It was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed
+  file; all five signature legs were
+  additionally verified from the
+  commit itself, per pass 77's method,
+  and the proof legs were re-run by
+  this pass. ART-169 (Albert Block,
+  way 297468435) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  The gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–115, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-168 — ATLANTIC FURNISHED
+  ROOMS BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-168.md, commit
+  c9a3e1e): the
+  hundred-and-forty-eighth advance of
+  the RFC-004 art slice, dressed 152
+  of 353 named polygons. BOOKING:
+  verified on all four legs by this
+  pass — receipt on disk (12,093
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside c9a3e1e, and the
+  committed receipt blob sha256
+  b7f47705… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each
+  committed blob hashes to its signed
+  hash, each .sig extracted from
+  c9a3e1e is 152 bytes and verifies OK
+  against the extracted committed
+  content, and manifest entries are
+  exactly 1 each — receipt b7f47705…,
+  asset atlantic-furnished-rooms.png
+  255afa56…, building-art.js
+  572fb8df…, suite 168 044c5ef2…, WO34
+  4c39ad0b…. IDENTITY — the geometry's
+  name IS the building's own name:
+  Atlantic Furnished Rooms, 81 West
+  Cordova Street, Gastown — a
+  two-storey Edwardian rooming house;
+  way 136258923, 409.7 m from the Main
+  × Hastings anchor by the
+  node-centroid convention. PROOF
+  CHAIN: the way's own tags (name,
+  addr:housenumber 81, addr:street
+  West Cordova Street, building=yes,
+  heritage=yes — a MAPPER tag, carried
+  as such, not a listing; the way
+  carries NO wikidata and NO
+  heritage:website tags — nothing to
+  distrust, nothing to lean on); CRHP
+  2540, the Canadian Register entry,
+  read in full (titled 'Atlantic
+  Furnished Rooms', 81 West Cordova
+  Street; formally recognized
+  2003/01/14; listed on the Canadian
+  Register 2005/03/08; construction
+  date 1906; Other Name(s) n/a; source
+  cited by the register: City of
+  Vancouver, Heritage Planning Street
+  Files); the City heritage-sites
+  dataset record id 2291 (streetnumber
+  '81-85', W CORDOVA ST,
+  buildingnamespecifics 'Atlantic
+  Furnished Rooms', category HERITAGE
+  BUILDINGS, evaluationgroup C,
+  municipaldesignationm Yes,
+  provincialdesignationp No,
+  heritagerevitalizationagreementh No
+  — the dataset's m/p/h suffixed field
+  names read by SEMANTICS, the
+  ART-166 trap), its point
+  (-123.10638606, 49.28303251) proven
+  INSIDE the way's bounds (the
+  point-in-bounds test, not
+  proximity); the cached full CRHP
+  Vancouver list (sha256 d9f06814…,
+  verified as the real list via the
+  Lipsett entry, idm 2525) holds this
+  building's own row (idm 2540, lat
+  49.283 / lon -123.107, matching the
+  way); the Vancouver Heritage
+  Foundation Site Finder page for the
+  building repeats the register's
+  account in substance (its URL
+  carries the range 81-85 W Cordova
+  while its title reads '81 W Cordova
+  St'). Built 1906 for Baron and
+  Marquis James Canby Cyprian
+  DeBiddle Cope, a speculative British
+  investor who acquired the site as a
+  holding property in 1890 (Cope and
+  his family owned the site until
+  1927); the building went up in the
+  wave of Cordova Street hotel
+  construction that followed the July
+  1, 1906 liquor-licensing change
+  abolishing free-standing saloons,
+  and lodged the seasonal
+  resource-trades workforce (fishing,
+  logging), with commercial services
+  at the ground floor and lodging
+  rooms above. NO architect is named
+  in any source read — a stated
+  negative. ADDRESS disclosed, never
+  settled: 81 (OSM way + CRHP) vs the
+  range 81-85 (City dataset
+  streetnumber + the VHF page's URL).
+  The current ground-floor occupant,
+  Neighbour menswear (81 W Cordova
+  St), is a TENANCY, not the building;
+  Hopping Kovach Grinnell Design
+  Consultants, listed at the same
+  address, is likewise a tenancy.
+  COMPOSITION (satellite overlay, Esri
+  z20): ONE whole building under the
+  polygon — a single grey flat roof
+  carrying a skylight strip; the
+  brown-roofed building WEST of the
+  polygon and the roof-deck building
+  EAST of it are NEIGHBOURS, fenced.
+  The building stands on the NORTH
+  side of Cordova Street and fronts
+  Cordova on its SOUTH edge (the drawn
+  elevation); game-px bounds 442.80 ×
+  556.80 px (13.8 m × 17.4 m).
+  Neighbours fenced on the receipt:
+  Union Bank Building (93-95 W
+  Cordova, dataset id 2292, point 8.9
+  m west), Rees & Higgins Block
+  (234-238 Abbott, id 11), Hickey
+  Block (228 Abbott, id 4), and the
+  dataset record id 2289 at 65-69 W
+  Cordova (name/eval N/A — the
+  ART-162 Lore Krill Cordova record,
+  NOT this building); the New Fountain
+  Hotel's CRHP text (36 Blood Alley
+  Square) shares the register's
+  boilerplate sentence about segmental
+  arched windows and an elaborate
+  cornice — a DIFFERENT building; its
+  facts are not imported. HERITAGE at
+  its true level: CRHP 2540 (formally
+  recognized 2003/01/14, listed
+  2005/03/08) + City dataset id 2291,
+  eval C, municipal designation Yes /
+  provincial designation No / HRA No.
+  PHOTOGRAPHS — grounding = the
+  register's OWN front-elevation
+  photograph on the CRHP page,
+  captioned 'Exterior view of the
+  Atlantic Furnished Rooms; City of
+  Vancouver, 2004' (372×500 file
+  sha256 256c3dfd…; its medium
+  thumbnail also downloaded and
+  hash-recorded), judged SEQUENTIALLY
+  with PIL crops (cornice/upper band
+  and ground band read separately):
+  tan brick front with sandstone
+  detailing; SIX segmental-arched
+  second-floor windows with roller
+  blinds and keystone-crowned arches;
+  a sheet-metal cornice with a dentil
+  row and raised end blocks over a
+  plain frieze; a continuous sill
+  band; two large sloped storefront
+  awnings; stone piers; ONE cast-iron
+  column at the storefront; a wooden
+  double door at the east end under a
+  pale transom panel; a dark window
+  above the entry bay. The red-brick
+  building at the photograph's right
+  (east) edge and the stone building
+  at its left edge are NEIGHBOURS,
+  fenced. This matches the register's
+  character-defining elements, read in
+  full (form/scale/massing — symmetry,
+  two storeys, flat roof, rectangular
+  plan; siting on the property lines
+  with no setbacks; tan brick cladding
+  with rough-dressed sandstone
+  detailing on the front facade;
+  common red brick rear facade with
+  segmental arched openings and
+  sandstone sills — the rear is an
+  UNDRAWN elevation; monolithic
+  granite storefront threshold blocks;
+  six segmental arched window openings
+  on the second floor front facade
+  with corbelled recesses at the
+  sides; sheet metal cornice at
+  parapet level; one cast iron column
+  at storefront; a small passageway at
+  rear). Wikimedia Commons holds NO
+  photograph of this building:
+  geosearch (500 m) returned ZERO
+  files, and title searches ('Atlantic
+  Furnished Rooms', 'Cordova Street
+  Vancouver', '81 West Cordova')
+  return only other buildings (310/316
+  /320 West Cordova Street and
+  similar) — hunt limit disclosed. The
+  CRHP page's nearby-places thumbnails
+  depict other places (the ART-147
+  carousel rule) — fenced, ground
+  nothing. SIGNS: NO permanent name
+  sign is documented in any source
+  read — none portrayed. The two
+  sloped awnings in the 2004
+  photograph are tenant dressing —
+  dealt PLAIN, no lettering. The entry
+  door's pale transom panel carries
+  text in the photograph that is NOT
+  glyph-legible at the register
+  photograph's resolution — dealt as a
+  PLAIN panel, recorded not
+  transcribed (the ART-142/158 rule).
+  No address numerals are
+  glyph-verified on the drawn
+  elevation — none dealt. MASTERS,
+  judged sequentially: a ACCEPTED
+  CLEAN — no correction (two storeys,
+  tan brick, sheet-metal cornice with
+  a dentil row and raised end blocks
+  carrying a square inset panel, plain
+  frieze band, six arched windows with
+  exactly ONE lit, continuous sill
+  band, two plain awnings, ONE black
+  cast-iron column between the
+  storefronts, dark shop windows,
+  wooden double door at the right
+  (east) end with a blank pale transom
+  panel, no text anywhere; PIL crops
+  of the lit window verified its fill
+  is a smooth pale-amber gradient with
+  pane divisions — no lettering, no
+  device); b NOT chosen (ashlar
+  stone-block wall treatment against
+  the documented tan BRICK; the lit
+  window's fill dim and sparkled;
+  glazed entry doors against the
+  photograph's solid wooden door); c
+  NOT chosen (cornice end blocks
+  reduced to small plain posts against
+  the photograph's elaborated end
+  blocks; an oversized blank fascia
+  panel spanning the entry bay); d NOT
+  chosen (the 'lit' window dealt as a
+  dull orange blind, not lit glass; an
+  ornate scrolled cornice frieze
+  beyond the documented fabric;
+  blue-grey awnings). FIVE dealt
+  variations disclosed on the receipt:
+  (1) the window arches are dealt
+  round-headed where the register
+  documents SEGMENTAL arches; (2) the
+  upper windows are dealt with
+  multi-pane sash divisions where the
+  2004 photograph shows the openings
+  filled by roller blinds (interior
+  dressing); (3) the cornice end
+  blocks are dealt with a square inset
+  panel device; (4) the dark window
+  above the entry bay in the 2004
+  photograph is not dealt — the bay is
+  dealt as transom panel + door; (5)
+  the storefront bulkhead is dealt
+  pale stone and the monolithic
+  granite threshold blocks are not
+  separately distinguished.
+  BUILD: master-a 1920×1280; master
+  plum (68,40,71) measured from its
+  own corners; content 1363×1091;
+  flattened 192,833 px to family plum
+  (89,25,91); interior pockets 6,361
+  components / 51,003 px — enclosed
+  plum-family components inside glass
+  and shadow areas — restored by ring
+  median (the ART-163 interior-slot
+  correction class). TWO IN-BUILD
+  REPAIRS, caught by measurement and
+  disclosed on the receipt: the
+  LANCZOS place step stranded 122 px
+  of enclosed plum inside the fabric,
+  restored by a post-place pass (same
+  correction class, at asset scale);
+  a saved-file verify+repair loop then
+  found a final 4 px at the building's
+  base (colour (80,37,84), dist
+  exactly 12 — a plum-gradient shadow
+  channel whose ring median was itself
+  plum-family and left the residue in
+  place round after round) and filled
+  them with the nearest non-plum
+  pixel's colour by BFS (a copied
+  non-plum colour is non-plum by the
+  same test, so the plum count
+  strictly decreases), verifying ZERO
+  on the saved file. Enclosed-plum
+  leak ZERO on the built asset; built
+  asset visually audited clean. Growth
+  x 0.650 / y 1.083 (bound ≤2× per
+  axis); heightPx 34 by the family's
+  ID-based formula. Asset
+  atlantic-furnished-rooms.png
+  886×1182, 1,260,705 bytes, sha256
+  255afa56…, deterministic across two
+  runs, installed by chunked-append
+  with readback sha256 MATCH; painted
+  90.6%; tan brick 118,877 px; cream
+  stone 338,328 px; dark glass 202,347
+  px; night mass 37.4%. LIT: exactly
+  ONE lit window, dealt FIELD-SCOPED
+  (the ART-156/165 shape): the
+  window's fill is a PALE amber
+  gradient ((229,211,177) bright core
+  to (178,149,113) median in the
+  master) sharing the colour family of
+  the building's own tan brick / cream
+  stone, so no colour band isolates
+  the whole window and none was
+  recoloured to force one — the
+  tight-amber band (r>=225, g 140..200,
+  b<110, r-b>=140) counts exactly 75
+  px, ALL inside the lit field x
+  471..552, y 353..678 — speckle
+  outside ZERO; the wider dealt-amber
+  band counts 5,896 px in-field and
+  74,207 px of brick/stone fabric
+  outside the field, disclosed —
+  re-confirmed in this pass's suite
+  re-run ('tight-amber count is
+  exactly 75 px (the one lit window
+  bright core)'; 'ALL tight-amber px
+  inside the lit field x 471..552, y
+  353..678'; 'dealt-amber band count
+  in-field is exactly 5,896 px';
+  'dealt-amber band count outside the
+  field is exactly 74,207 px
+  (brick/stone fabric, disclosed)').
+  WO34 SIGNATURE LEG verified by this
+  pass FROM THE COMMIT ITSELF (pass
+  77's method): the suite content
+  extracted from c9a3e1e hashes to
+  4c39ad0b… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  c9a3e1e (152 bytes); manifest entry
+  for 4c39ad0b…: exactly 1. The WO34
+  entry ([136258923, 'Atlantic
+  Furnished Rooms'], confirmed at line
+  222 of the committed content) and
+  the registry-size assertion 154→155
+  (line 242, fossil label intact) were
+  added by the lane, which re-signed
+  WO34 at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossils disclosed on the receipt,
+  not cleaned: WO34's registry-size
+  check still carries its historical
+  label 'registry dresses exactly 100
+  footprints' (operative value now
+  155, at line 242 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art168_test.mjs 22/22
+  (re-run green by this pass; its
+  check set follows this building's
+  actual fabric); WO34 628/628 (re-run
+  green by this pass); boot test OK
+  (re-run by this pass, 180 frames);
+  full sweep ART-021..168 green per
+  the lane (148 suites); supersede of
+  suites 021–167 run ONCE by the lane
+  behind the two-phase count-guard
+  (protected count-recording lines
+  measured 0; BEFORE dressed 151 /
+  registry 154 / way 136258923 ×264;
+  AFTER verified by this pass across
+  suites 021–167: 0 ×
+  'dressedNamed.length === 151' / 147
+  × 'dressedNamed.length === 152' /
+  144 × 'exactly 152 named polygons
+  dressed' / 1 × 'audit: 152 named
+  polygons dressed' (suite 165's
+  variant) / 2 × '152 of 353 named
+  polygons dressed' variants (suites
+  166 and 167) / 0 × 136258923 / 265 ×
+  297468435 — the one pre-existing
+  fencing-prose occurrence of the new
+  id measured BEFORE and carried in
+  the AFTER expectation, disclosed;
+  suites 165–167 variant phrasings
+  superseded by the same guarded pass
+  — verified by this pass at suite 165
+  line 152 ('registry holds 155
+  entries', BUILDING_ART.size === 155)
+  and suite 167 line 170 ('registry
+  now holds 155 footprints');
+  older suites' History blocks and
+  historical null-example records left
+  byte-untouched per convention; prose
+  lines that merely FRONT the way
+  (next-slice pointers in the newer
+  suites) were superseded with the id,
+  disclosed — the replaceable class).
+  Ledger entry 984cb3f043d9f997,
+  verified present by grep in the
+  ledger by this pass
+  (ledger-0001.jsonl seq 22539,
+  exactly 1 hit). The lane's 157 paths
+  are status-clean after its
+  post-commit restore — re-verified by
+  this pass (0 of the 157 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..168). Next in chain
+  per the receipt: Albert Block (way
+  297468435, 411.6 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 116): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those
+  two paths, so the real index ends
+  clean for them (the hygiene lane's
+  mechanism finding).

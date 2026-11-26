@@ -5573,6 +5573,54 @@ export const BUILDING_ART = new Map([
   // the anchor. Receipt:
   // receipts/RFC004-ART-138.md.
   [1369715860, 'jade-water-pavilion'],
+  // ART-139: Keefer Rooms
+  // (way 297610727), 222
+  // Keefer St (the register,
+  // CRHP 2746, says 218 —
+  // conflict disclosed, the
+  // building's own entrance
+  // sign reads 222): live
+  // OSM building=apartments,
+  // flats=48, levels=4,
+  // start_date=1912, built
+  // by owners/designers/
+  // contractors Rogers and
+  // McKay. Portrait: the
+  // Keefer (south) elevation
+  // — bracketed cornice with
+  // brick detailing below,
+  // TWO weathered green bay
+  // columns over the upper
+  // three floors, plain
+  // brick piers, ground-
+  // floor retail dealt
+  // plain; the entrance
+  // sign KEEFER / ROOMS /
+  // 222 portrayed glyph-
+  // verified (the register
+  // lists the side entrance
+  // and its 'Rooms' sign as
+  // character-defining; the
+  // master's spurious sixth
+  // letter cell was deleted
+  // in a disclosed targeted
+  // correction). The large
+  // painted KEEFER ROOMS
+  // wall sign stands on the
+  // EAST elevation —
+  // recorded, not drawn.
+  // Exactly ONE lit window
+  // (left bay, middle
+  // floor): the tight amber
+  // box counts 10,854 px,
+  // ALL inside the window
+  // field x 98..234,
+  // y 1121..1271, zero
+  // strays on the asset.
+  // 345.4 m from the anchor.
+  // Receipt:
+  // receipts/RFC004-ART-139.md.
+  [297610727, 'keefer-rooms'],
 ]);
 
 export function buildingArtKey(building) {

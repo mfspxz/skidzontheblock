@@ -31072,3 +31072,395 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 113 SCOPE
+  NOTE 2026-11-26: this pass records
+  the one completion landed since
+  closure pass 112 — ART-165 (New World
+  Hotel;Tamura House), landed in a
+  single commit 4ef510f (154 paths) on
+  parent 9405770 (pass 112). It was
+  verified the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass. ART-166
+  (Lipsett Building, way 136571594) is
+  IN FLIGHT at the time of this pass
+  and is NOT booked. The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in
+  passes 85–112, and is NOT booked.
+  Boundaries stand as the receipts
+  state them: no entry below promotes
+  a boundary its receipt did not.
+- RFC004 ART-165 — NEW WORLD
+  HOTEL;TAMURA HOUSE BESPOKE ART
+  2026-11-26
+  (receipts/RFC004-ART-165.md, commit
+  4ef510f): the
+  hundred-and-forty-fifth advance of
+  the RFC-004 art slice, dressed 149 of
+  353 named polygons. BOOKING: verified
+  on all four legs by this pass —
+  receipt on disk (14,775 bytes, .sig
+  152 bytes), wsign verify OK, present
+  inside 4ef510f, and the committed
+  receipt blob sha256 7ea7119a…
+  matching the signed file (manifest
+  entry for that sha256: exactly 1).
+  SIGNATURES verified by this pass FROM
+  THE COMMIT ITSELF for all five
+  deliverables: each committed blob
+  hashes to its signed hash, each .sig
+  extracted from 4ef510f is 152 bytes
+  and verifies OK against the extracted
+  committed content, and manifest
+  entries are exactly 1 each — receipt
+  7ea7119a…, asset
+  new-world-hotel-tamura-house.png
+  d6530e9b…, building-art.js
+  6d04259f…, suite 165 1246a645…, WO34
+  52399a0b…. IDENTITY — the semicolon
+  resolved as ONE building with TWO
+  names, proven from the registers: not
+  two buildings under one polygon and
+  not a building behind a retained
+  facade. The way's own
+  heritage:website — the Vancouver
+  Heritage Foundation's Heritage Site
+  Finder page for this location,
+  fetched and read in full by the lane
+  — titles the page "New World Hotel /
+  Tamura Building" and treats the two
+  names as one building throughout (its
+  identity verified against the way's
+  coordinates and corner before use).
+  The building's Statement of
+  Significance (Appendix A2 of the 2012
+  conservation plan by McGinn
+  Engineering & Preservation Ltd. /
+  Barry McGinn Architect, the PDF read
+  in full) is headed "Tamura Hotel",
+  396 Powell Street, gives Other
+  Name(s): "New World Hotel", and
+  describes the four-storey masonry
+  mixed-use building at the SOUTHWEST
+  corner of Powell Street and Dunlevy
+  Avenue — this way's corner. The City
+  register's own 2025 administrative
+  update (Council report, May 6, 2025,
+  RTS 17899) records "390-396 Powell St
+  — New World Hotel — Add 'Tamura
+  Building' to Name". The satellite
+  overlay proves ONE whole building —
+  one flat roof, one central light
+  court — 21.6 m Powell frontage ×
+  38.5 m deep (bounds 691.94 × 1230.76
+  game px); way 297829611, 399.2 m from
+  the Main × Hastings anchor by the
+  node-centroid convention. ARCHITECT:
+  Townsend & Townsend (the way's own
+  architect tag names the brothers
+  individually — "Joseph Townsend;
+  Alfred Townsend"; the firm name
+  governs in prose). Built for
+  Shinkichi Tamura. Builder: unknown —
+  the SoS states it plainly.
+  RESTORATION: Merrick Architecture is
+  carried as the 2016 restoration
+  attribution ONLY (project completed
+  January 2017, $11M, 109 residential
+  suites, Lookout Society operator) —
+  a rehabilitation attribution, never
+  promoted; the conservation plan's
+  author is a conservation consultant,
+  not the building's architect.
+  Neighbours fenced: Sakura So (way
+  297829610, ART-155) immediately west;
+  Oppenheimer Park across Dunlevy; the
+  Imperial Hotel (401 Powell) across
+  Powell. HERITAGE — a Vancouver
+  Heritage Register 'A' resource, NOT
+  a designation, stated at exactly that
+  level: the City heritage-sites
+  dataset 300 m query, run live (37
+  records), returns exactly ONE record
+  inside the way's bounds — id 1356,
+  390-396 POWELL ST, "New World Hotel",
+  evaluation A, municipal designation
+  No, provincial No, HRA No, its point
+  proven INSIDE this way (the record
+  ART-155's lane fenced as a neighbour
+  is this building's own). The estate's
+  cached full CRHP Vancouver list
+  (sha256 51e0b1e1…) holds NO Tamura /
+  New World entry and no 390-396 Powell
+  entry; a live historicplaces.ca
+  keyword search returned no result
+  links, so the finding rests on the
+  cached list, stated as such. The SoS
+  is the CITY's document, not a CRHP
+  listing. Bush, Bohlman & Partners'
+  "designated Class A heritage
+  building" is colloquial — the
+  dataset's designation No governs and
+  the phrasing is NOT promoted (the
+  ART-155 rule). The SoS's own
+  boilerplate slip — "The
+  character-defining elements of the
+  Sunrise Hotel include:" — is
+  disclosed as a source artefact (a
+  copy artefact from another building's
+  SoS); the elements listed are this
+  building's. Zoning is the DEOD
+  Comprehensive Development District —
+  zoning and design-guideline coverage
+  only, never a listing. CONFLICTS —
+  disclosed, never settled: DATE, four
+  ways — 1912 (the SoS's Construction
+  Dates) vs 1912/13 (the conservation
+  plan) vs 1912-1914 (VHF; Heritage
+  Vancouver) vs 1914 (the OSM
+  start_date tag; Bush Bohlman); the
+  portrait follows no date and none is
+  portrayed. ADDRESS, four variants —
+  396 (OSM addr tags, the SoS, the
+  conservation plan) / 390-396 (the
+  dataset, the 2025 register update,
+  VHF's address field) / 394-396
+  (Heritage Vancouver) / 390 (the VHF
+  award text; Heritage Vancouver 2019).
+  NAME VARIANT: Merrick's "Hotel World"
+  prose against every other source's
+  New World Hotel — corroborated as the
+  later hotel name by the building's
+  own entry sign (below), carried as
+  such, never normalized away. UNITS:
+  109 (Merrick + Bush Bohlman,
+  agreeing); no other count was found
+  and none is manufactured.
+  PHOTOGRAPHS, every one judged
+  SEQUENTIALLY with PIL crops (the
+  ART-105 rule): grounding is Merrick
+  Architecture's six project frames,
+  all named for this project,
+  downloaded and sha256-verified —
+  54_Tamura_Main-1 (0761baaa…, the
+  corner from Powell × Dunlevy), Sub1-1
+  (efed1300…, the corner closer), Sub2
+  (b5a8c563…, the pediment close-up and
+  cornice detail), Sub3 (9c75b7ca…, the
+  Dunlevy storefronts and cornice
+  detail), Sub4-1 (7372243f…, the
+  Dunlevy corner entry), Sub5
+  (8273aaf5…, the dusk aerial). They
+  are POST-RESTORATION frames (the 2016
+  work replicated the sheet-metal
+  pediments and urns from historic
+  photographs), so they govern the
+  current facade. Wikimedia Commons
+  holds NO photograph of this building
+  (geosearch 250 m returned 50 files —
+  Oppenheimer Park, the Powell Street
+  Festival and neighbours, none of this
+  building; title search returned no
+  file) — hunt limit disclosed on the
+  receipt. The conservation plan's
+  captioned "Tamura House, 1920s"
+  photograph is HISTORIC — massing
+  only; the plan's 1912 original Powell
+  Street elevation drawing corroborates
+  the pediment-and-columns design.
+  SIGNS — letter-by-letter: PORTRAYED,
+  the pediment sign TAMURA / BUILDING
+  on two lines, black letters on the
+  white frieze panel of the Powell
+  pediment, glyph-verified
+  letter-by-letter from the Sub2
+  close-up and corroborated in the Sub1
+  crop — the building's own permanent
+  name sign (the ART-140/141 shape).
+  RECORDED, NOT TRANSCRIBED: the HOTEL
+  WORLD sign at the hotel entry on the
+  UNDRAWN Dunlevy elevation (verified
+  letter-by-letter from Sub3 crops,
+  green open lettering under the entry
+  canopy); the door-glass numerals
+  "396" (corner entry door) and "394"
+  (Dunlevy storefront door) — door-glass
+  text, the ART-083 rule. The POWELL ST
+  street sign is street furniture, not
+  building fabric. No sign is invented
+  anywhere. PORTRAIT — master-c
+  accepted CLEAN, no correction: the
+  documented four storeys (ground
+  storefront floor + three upper
+  floors), four window bays, buff face
+  brick, the column pair at the corner
+  (east) end and the single column at
+  the west end with their panelled
+  bases, the bracketed cornice, the
+  centred gabled pediment carrying
+  TAMURA / BUILDING flanked by urns,
+  and exactly ONE lit window. Master-a
+  NOT CHOSEN (the sign dealt on ONE
+  line against the photographed two;
+  the urns dealt on the roof beside the
+  pediment). Master-b NOT CHOSEN (the
+  top two floors dealt as merged
+  three-pane window strips against the
+  photographs' separate floors; the lit
+  fill a soft gradient glow). Master-d
+  NOT CHOSEN (column pairs at BOTH ends
+  against the photographed
+  pair-plus-single; paired windows in
+  every bay; a facade-wide oversized
+  pediment; the 'lit' window dealt in
+  the brick's own buff — a false lit
+  element). FIVE dealt variations
+  disclosed on the receipt (the cornice
+  dealt as a dentil/drop band vs the
+  photographed scroll brackets with
+  ball finials; the column capitals
+  dealt white vs the photographed dark
+  capitals on white shafts; the windows
+  dealt as plain two-pane units vs the
+  photographed decorative transom
+  panels; the pediment pavilion dealt
+  lower and wider than the photographed
+  tall pavilion, with two small finials
+  at its gable ends; the Powell ground
+  floor dealt as three storefront bays
+  vs the photographed multi-suite
+  storefront run under its clerestory
+  band). BUILD: asset
+  new-world-hotel-tamura-house.png
+  1384×2514, 672,348 bytes, sha256
+  d6530e9b…, installed by the 64 KB
+  chunked-append writer with readback
+  sha256 MATCH, deterministic across
+  two runs; content 1147×1618;
+  flattened 376,040 px to family plum,
+  the lit count asserted unchanged
+  through flattening; interior plum
+  pockets filled with their ring median
+  (5 pockets, 96 px — the
+  ART-120/121/146 interior-slot
+  correction class); facade leak ZERO;
+  growth x 1.207 / y 1.554; heightPx 26
+  by the family's ID-based FNV formula
+  over the way id; painted 79.7%, night
+  mass 38.7%, buff-brick fabric 994,885
+  px, cream/white (columns + sign
+  panel) 231,446 px, dark glass
+  1,313,250 px, green-metal (cornice +
+  storefronts) 156,869 px. ONE
+  mid-build correction, disclosed by
+  the lane: the first build used
+  lat/lon-reprojected bounds
+  (1382×2511) and WO34's own draw-rect
+  check caught it — the portrait was
+  rebuilt on the geometry's game-px
+  bounds (691.94 × 1230.76 → 1384×2514),
+  re-installed, the suite literals
+  updated, and all legs re-verified.
+  LIT invariant scoped to the
+  DEALT-AMBER BAND that isolates the
+  window from the buff brick and
+  FIELD-SCOPED (the ART-155/157 shape):
+  the buff brick (202,154,84) shares
+  the lit window's colour family, so
+  the invariant is asserted on the band
+  r>=225, g 120..210, b<=80 (the
+  window's fill is (230,168,75); the
+  brick's red channel is 202 < 225) —
+  exactly 18,664 px on the band, ALL
+  inside the lit window's field x
+  767..878, y 1110..1392, speckle
+  outside ZERO — re-confirmed by this
+  pass's independent recount of the
+  committed asset (18,664 total, 18,664
+  in-field) and in the suite re-run.
+  WO34 SIGNATURE LEG verified by this
+  pass FROM THE COMMIT ITSELF (pass
+  77's method): the suite content
+  extracted from 4ef510f hashes to
+  52399a0b… (byte-identical to the
+  worktree file) and verifies OK
+  against the .sig extracted from
+  4ef510f (152 bytes); manifest entry
+  for 52399a0b…: exactly 1. The WO34
+  entry ([297829611, 'New World
+  Hotel;Tamura House'], confirmed at
+  line 219 of the committed content)
+  and the registry-size assertion
+  151→152 (line 239, fossil label
+  intact) were added by the lane, which
+  re-signed WO34 at final content per
+  the standing entry rule — the ART-129
+  failure mode did not recur. Known
+  fossils disclosed on the receipt, not
+  cleaned: WO34's registry-size check
+  still carries its historical label
+  'registry dresses exactly 100
+  footprints' (operative value now 152,
+  at line 239 of the committed
+  content); History blocks in suites
+  021–030 end at ART-091. PROOF: suite
+  tools/rfc004_art165_test.mjs 18/18
+  (re-run green by this pass; its check
+  set follows this building's actual
+  fabric); WO34 616/616 (re-run green
+  by this pass); boot test OK (re-run
+  by this pass, 180 frames); full sweep
+  ART-021..165 green per the lane (145
+  suites); supersede of suites 021–164
+  run ONCE by the lane behind the
+  two-phase count-guard (BEFORE 145 ×
+  'dressedNamed.length === 148' / 144 ×
+  'exactly 148 named polygons dressed'
+  / 260 × 297829611 / protected 0 —
+  measured: every occurrence of this
+  way id in the older suites is a
+  marched null-example line or
+  supersede-note prose, and suite 155's
+  fencing of this dataset record is by
+  name and address, not by this way id;
+  AFTER verified by this pass across
+  suites 021–164: 0 ×
+  'dressedNamed.length === 148' / 145 ×
+  'dressedNamed.length === 149' / 144 ×
+  'exactly 149 named polygons dressed'
+  / 0 × 297829611 / 260 × 136571594).
+  Ledger entry 1c06252405a038fb,
+  verified present by grep in the
+  ledger by this pass (ledger-0001.jsonl
+  seq 22525, exactly 1 hit). The lane's
+  154 paths are status-clean after its
+  post-commit restore — re-verified by
+  this pass (none of the 154 paths
+  appears in git status; the
+  pre-existing tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..165). Next in chain per
+  the receipt: Lipsett Building (way
+  136571594, 399.5 m).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 113): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's
+  mechanism finding).

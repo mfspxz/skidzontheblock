@@ -268,7 +268,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 171 named polygons dressed', dressedNamed.length === 171);
+check('exactly 172 named polygons dressed', dressedNamed.length === 172);
 
 // Simon K.Y. Lee Seniors Care Home identity — the
 // geometry name is the building's own commemorative
@@ -283,7 +283,7 @@ check('buildingArtKey resolves the Simon K.Y. Lee Seniors Care Home to simon-ky-
 const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136255880);
 check('geometry carries way 136255880 (the next unbuilt slice entry)', !!nx);
 check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136255880'})`,
-  buildingArtKey({ id: 136570553 }) === null);
+  buildingArtKey({ id: 297468436 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/simon-ky-lee-seniors-care-home.png';

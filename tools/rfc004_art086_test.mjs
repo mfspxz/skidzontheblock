@@ -182,7 +182,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 171 named polygons dressed after ART-086', dressedNamed.length === 171,
+check('audit: exactly 172 named polygons dressed after ART-086', dressedNamed.length === 172,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Keefer Block: registry, geometry, asset, placement ---
@@ -192,7 +192,7 @@ check('geometry carries way 136962410', Boolean(src));
 check('way 136962410 is Keefer Block', src && src.name === 'Keefer Block', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to keefer-block', buildingArtKey({ id: ID }) === 'keefer-block');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136570553 }) === null);
+  buildingArtKey({ id: 297468436 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'keefer-block.png');
 check('asset keefer-block.png exists', existsSync(file));

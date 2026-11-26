@@ -145,7 +145,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 171 named polygons dressed', dressedNamed.length === 171);
+check('exactly 172 named polygons dressed', dressedNamed.length === 172);
 
 // Lotus Light Temple identity — the geometry name is DOUBLE-ENCODED
 // (the brief's flag, proven in the file): its characters are the
@@ -179,7 +179,7 @@ check('the Tweedale Block fence (way 297424755) stays dressed as tweedale-block'
 const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136255880);
 check('geometry carries way 136255880 (the next unbuilt slice entry)', !!nx);
 check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136255880'})`,
-  buildingArtKey({ id: 136570553 }) === null);
+  buildingArtKey({ id: 297468436 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/lotus-light-temple.png';

@@ -37954,3 +37954,342 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 130 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 129 — ART-182 (Strathcona Edge),
+  landed in a single commit 536b712 (171
+  paths) on parent a38ef0b (pass 129). It
+  was verified the established way:
+  receipt on disk, wsign verify, the
+  receipt's presence inside its named
+  commit, and the committed receipt
+  blob's sha256 matching the signed file;
+  all five signature legs were
+  additionally verified from the commit
+  itself, per pass 77's method, and the
+  proof legs were re-run by this pass
+  (from the repo root — the pass-123 CWD
+  lesson). TWO scope items are carried
+  here, NOT booked: (1) ART-183 (Arco
+  Hotel, way 299756769 — the chain's
+  next, computed from the shipped
+  geometry by the ART-182 lane) is IN
+  FLIGHT at the time of this pass and is
+  NOT booked. (2) The gamedev-skills
+  adoption remains BLOCKED on Zack's
+  explicit go-ahead (runtime
+  execution-risk gate on the two
+  third-party repos), as noted in passes
+  85–129, and is NOT booked. Boundaries
+  stand as the receipts state them: no
+  entry below promotes a boundary its
+  receipt did not.
+- RFC004 ART-182 — STRATHCONA EDGE
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-182.md, commit
+  536b712): the hundred-and-sixty-second
+  advance of the RFC-004 art slice,
+  dressed 166 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (9,133
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside 536b712, and the
+  committed receipt blob sha256
+  e907cddb… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from 536b712 is 152
+  bytes and verifies OK against the
+  extracted committed content, manifest
+  entries exactly 1 each (receipt
+  e907cddb…, asset strathcona-edge.png
+  659794a6…, building-art.js c3a3aec7…,
+  suite 182 22d15852…, WO34 7a7df320…).
+  IDENTITY: Strathcona Edge, 663 Gore
+  Avenue, Vancouver BC V6A 2Z8 — the
+  name is the building's OWN development
+  name, carried as exactly that (not a
+  tenant, not an operator); stored name
+  'Strathcona Edge' read programmatically
+  from the shipped geometry — 5 distinct
+  nodes (6 raw points), bounds 528.94 ×
+  702.84 game px, anchor 433.5 m,
+  genuinely undressed at lane start.
+  Live OSM way v4 carries name +
+  addr:city/province ONLY — no levels,
+  no street address, no wikidata, no
+  heritage tags. Facts with variances,
+  disclosed, never settled: FOUR
+  storeys (Zealty); 16 units (Zealty; BC
+  Condos and Homes) vs 15 suites (The
+  Mainlander, 2012 — which also records
+  the rezoning fight that produced the
+  building); built 2010 (Zealty and the
+  MLS records) vs 2011 (BC Condos and
+  Homes). Construction: wood frame,
+  brick + stone exterior (MLS data
+  carried in the #306 listing).
+  ARCHITECT and DEVELOPER: NOT FOUND in
+  two web searches — carried as a stated
+  negative, not invented. HERITAGE:
+  NEGATIVE, proven three ways. The City
+  heritage-sites dataset was run LIVE
+  (54 records within 300 m of the way's
+  centroid): ZERO records inside the way
+  by an explicit point-in-polygon test,
+  and none stands at 663 Gore; the
+  nearest records are all outside — id
+  663 (291-297 E Georgia St, name N/A,
+  22 m), id 858 the Stratford Hotel (609
+  Gore Ave, 32 m — a CRHP-listed
+  neighbour whose status is NOT
+  inherited), id 662 (252-260 E Georgia,
+  81 m), id 661 the King Block (222-226
+  E Georgia, 134 m). The cached CRHP
+  list (sha256 d9f06814…, verified as
+  the real list via the Lipsett Building
+  entry idm 2525) holds NO Strathcona
+  Edge row and no 663 Gore row among its
+  ~340 entries. VHF Site Finder: NO page
+  for 663 Gore Ave (its 663 E Pender St
+  page is a different address — fenced).
+  PHOTOGRAPHS (sequential reads + PIL
+  crops only): grounding photograph =
+  the MLS drone oblique of the building
+  itself (Zealty listing set for #205,
+  sha256 4cb73ad7…), crop-verified floor
+  by floor; the drawn elevation is the
+  Gore Avenue (west) face: a tall ground
+  floor of wide storefront glazing
+  (three glass bays, a recessed entry
+  alcove in the second bay, a narrower
+  door bay at the right); floors 2–3 of
+  four wide horizontal windows with pale
+  gold frames between brick piers; a top
+  floor of four wide bays with black
+  balcony railings under cream spandrel
+  panels carrying plain round medallion
+  discs; a narrow end bay with stacked
+  vertical windows and inset balconies;
+  a dark standing-seam metal parapet cap
+  over a flat roof. The penthouse
+  roof-deck photograph (same listing
+  set, sha256 5ba1281c…) shows the
+  set-back penthouse walls in cream
+  metal siding with gold-framed windows
+  — set back from the front plane;
+  recorded, not drawn. Satellite (Esri
+  World Imagery): ONE building, ONE flat
+  roof, MacLean Park's trees across Gore
+  to the east. Commons holds NO
+  photograph of this building (geosearch
+  300 m + name search, both read in
+  full). SIGNS: NO permanent name
+  lettering exists on the drawn
+  elevation — NONE portrayed. The
+  graffiti tags, the storefront poster
+  and the round pier lights are
+  dressing/fixtures, recorded not
+  transcribed; the medallions are plain
+  discs, not glyphs. BUILD: six masters
+  generated, 0 failures (the 2026-11-26
+  image-service outage did NOT recur in
+  this lane — 6/6 landed), judged
+  sequentially: a (five levels; its lit
+  window carries ZERO tight-band amber),
+  b (five levels; 39 px tight amber; the
+  end bay dealt as a perspective turret),
+  c (five levels; a half-lit window), d
+  (five levels; square single-pane
+  windows against the photographed wide
+  ribbons; heavy speckle) and e (five
+  levels — a second balcony floor the
+  building does not have) all rejected;
+  master-f CHOSEN (1920×1280) — it deals
+  EXACTLY the documented four storeys —
+  and accepted CLEAN, NO corrections.
+  Four dealt variations disclosed on the
+  receipt: (1) the right end bay is
+  dealt with cream spandrel panels where
+  the photograph's end bay is brick with
+  inset balconies; (2) a small canopy is
+  dealt over the entry where the
+  photograph shows a flat recessed
+  alcove; (3) the one lit window's left
+  sidelight is dealt dark — one window
+  unit, partially lit; (4) the set-back
+  penthouse level and roof deck are not
+  dealt (not on the front elevation
+  plane). Asset strathcona-edge.png,
+  content 1279×1029 — taken by row/column
+  extent (euclidean distance > 35 from
+  the master's own plum, rows/cols with
+  > 20 evidence px), because the
+  master's dark glass and shadowed brick
+  fragment under the largest-component
+  rule; the extent is stable at
+  thresholds 25/35/45, disclosed on the
+  receipt; growth x 0.827 / y 1.448
+  (inside the 2× cap); canvas 1058×1490
+  (heightPx 42); 1,900,550 bytes, sha256
+  659794a6…; deterministic across two
+  builds; background flattened at
+  distance ≤ 30 from the master's own
+  plum (91,40,73) onto family plum:
+  24,491 px; interior pockets 3,454
+  comps / 9,508 px, ALL ring-median
+  restored; post-place 3 comps / 19 px,
+  restored; final ZERO; visually audited
+  before install; border plum exactly
+  family plum (89,25,91). Census on the
+  shipped asset: painted 98.9%;
+  red-brown brick 500,556 px; dark glass
+  675,428 px; pale cream + gold 165,349
+  px; night mass 65.7%. Lit invariant
+  FIELD+COMPONENT-SCOPED, stated in full
+  on the receipt: the building's only
+  amber-family material is window glass
+  (its pale gold frames sit below both
+  amber bands); the master's one lit
+  window's amber fill is split by its
+  own mullion grid into SIX components
+  ≥500 px tiling one window rect (14,696
+  px in all), and the only other amber
+  component ≥100 px in the master is a
+  single 100-px speckle outside it; on
+  the shipped asset the LIT FIELD (x
+  504–699, y 850–1091) holds dealt-amber
+  17,341 px and tight-amber 6,752 px;
+  outside the field dealt-amber is 96 px
+  and tight-amber 1 px — speckle only,
+  and NO dealt|tight amber component
+  ≥200 px exists outside the field.
+  Saved-file enclosed-plum leak ZERO,
+  unscoped (no see-through fabric is
+  dealt; border-mode plum definition).
+  GATES at the lane: suite 182 24/24 ·
+  WO34 684/684 · full ART sweep 162/162
+  (021–182) · boot BOOT OK — all
+  re-verified from the commit itself by
+  the lane. SUPERSEDE: run ONCE behind
+  the two-phase count-guard over suites
+  021–181 (161 files changed) — dressed
+  165→166, registry 168→169, null
+  example Strathcona Edge → Arco Hotel;
+  BEFORE counts measured exactly
+  (1190904678 total ×182 = 180 operative
+  + 2 protected prose); AFTER verified
+  from disk (1190904678 ×2 protected
+  prose only — the NEXT-pointer prose in
+  suites 180 and 181; 299756769 ×182 =
+  180 new + 2 protected — suite 179's
+  fencing prose naming the Arco Hotel's
+  own way and suite 181's NEXT prose;
+  136258919 ×11, 390908516 ×11 and
+  299756768 ×11 unchanged, incl. their
+  protected prose occurrences; suite
+  152's SUPERSEDE NOTE hash-asserted
+  byte-untouched; suite 132's 'litAll
+  === 16500' untouched). WO34 signature
+  leg for ART-182 — verified by this
+  pass from the commit itself (pass 77's
+  method): the committed WO34 content
+  hashes to 7a7df320… (byte-identical to
+  the worktree file) and verifies OK
+  against the .sig extracted from
+  536b712 (152 bytes); manifest entry
+  exactly 1. The lane added its entry
+  ([1190904678, 'Strathcona Edge'] —
+  confirmed verbatim at line 236 of the
+  committed content) and the
+  registry-size assertion
+  BUILDING_ART.size === 169 (line 256,
+  fossil label 'registry dresses exactly
+  100 footprints' intact), and re-signed
+  at final content per the standing
+  entry rule — the ART-129 failure mode
+  did not recur. PROOF RE-RUN GREEN BY
+  THIS PASS (all from the repo root):
+  suite 182 24/24 (24 PASS / 0 FAIL,
+  ending 'ART-182 OK'; dealt-amber
+  outside the lit field speckle only,
+  tight-amber 6,752 in-field, amber
+  components ≥200 px outside the lit
+  field ZERO, enclosed-plum leak ZERO
+  unscoped — re-confirmed in the re-run
+  output), WO34 684/684, boot BOOT OK
+  (180 frames), full ART sweep 162/162
+  suites by exit code (021–182, zero
+  failures) + WO34 exit OK. Supersede
+  AFTER state verified by independent
+  grep over suites 021–181 by this pass
+  (NOT re-run): 160 ×
+  'dressedNamed.length === 166' / 0 ×
+  '=== 165' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… identical
+  across a38ef0b, 536b712 and the
+  worktree — byte-untouched) / 144 ×
+  'exactly 166 named polygons dressed' /
+  16 × '166 of 353 named polygons
+  dressed' variants / 1 × 'audit: 166
+  named polygons dressed' + 1 × 'dressed
+  === 166' + 1 × 'registry holds 169
+  entries' + 16 × 'registry now holds
+  169' (suite 165's and the family's
+  variants) / 18 × 'BUILDING_ART.size
+  === 169' (suites + WO34) / 0 ×
+  'BUILDING_ART.size === 168' /
+  1190904678 ×2 in suites 021–181 — both
+  protected NEXT prose, in suites 180
+  and 181 only / 299756769 ×182 in
+  suites 021–181 (180 operative + 2
+  protected, matching the lane's guarded
+  record) / 136258919 ×11, 390908516 ×11
+  and 299756768 ×11 in suites 021–181,
+  unchanged / suite 132's 'litAll ===
+  16500' ×1 present. (Suite 182's own
+  occurrences of its subject id (×9) and
+  of 299756769 (×4) are its own subject
+  matter — its null example is the Arco
+  Hotel — outside the superseded set.)
+  Ledger entry 7d5dc0b1bbc7dda0, verified
+  present by grep in the ledger by this
+  pass (ledger-0001.jsonl seq 22608,
+  exactly 1 hit, actor art182-lane). The
+  lane's 171 paths are status-clean
+  after its post-commit restore —
+  re-verified by this pass (0 of the
+  lane's deliverable paths appears in
+  git status; the pre-existing
+  tools/rust dirt and
+  operator-kit/__pycache__ are foreign
+  and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..182). NEXT re-verified
+  from the shipped geometry by the lane:
+  Arco Hotel (way 299756769, 437.4 m) —
+  ART-183, in flight at the time of this
+  pass; then Ginger (way 295769098,
+  439.0 m), then Abbot Mansion
+  (224056912, 441.9 m), Hugh Bird
+  Residence (297968282, 447.0 m) — all
+  undressed.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 130): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

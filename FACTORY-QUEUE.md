@@ -43770,3 +43770,395 @@ U-002 lands and the tree is worth mirroring.
   two paths, so the real index ends
   clean for them (the hygiene lane's
   mechanism finding).
+- FACTORY-QUEUE CLOSURE PASS 146 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 145 — ART-198 (Mavis McMullen
+  Place Downtown), landed in a single
+  commit 86e2b7b (187 paths) on parent
+  4f0edcf (pass 145). This pass verified
+  the item the established way: receipt
+  on disk, wsign verify, the receipt's
+  presence inside its named commit, and
+  the committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  TWO scope items are carried here, NOT
+  booked: (1) ART-199 (The Argyll, way
+  299783925 — the chain's next, computed
+  from the shipped geometry by the
+  ART-198 lane) is IN FLIGHT at the time
+  of this pass and is NOT booked. (2)
+  The gamedev-skills adoption remains
+  BLOCKED on Zack's explicit go-ahead
+  (runtime execution-risk gate on the
+  two third-party repos), as noted in
+  passes 85–145, and is NOT booked.
+  Boundaries stand as the receipts state
+  them: no entry below promotes a
+  boundary its receipt did not.
+- RFC004 ART-198 — MAVIS McMULLEN PLACE
+  DOWNTOWN BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-198.md, commit
+  86e2b7b): the hundred-and-seventy-
+  eighth advance of the RFC-004 art
+  slice, dressed 182 of 353 named
+  polygons. VERIFIED BY THIS PASS on all
+  four legs before writing: receipt on
+  disk (11,681 bytes, .sig 152 bytes) ·
+  wsign verify OK · receipt present
+  inside 86e2b7b · committed receipt
+  blob sha256 == signed file: 97008846…
+  on both sides. All five deliverables
+  verified FROM THE COMMIT ITSELF: every
+  committed blob hashes to its signed
+  hash, every extracted .sig is 152
+  bytes and verifies OK against the
+  extracted committed content, manifest
+  entries exactly 1 each (receipt
+  97008846…, asset mavis-mcmullen-place-
+  downtown.png 34817d25…, building-
+  art.js 2e6cd0c0…, suite 198 a99db585…,
+  WO34 cf787a31…). The stored name is
+  "Mavis McMullen Place Downtown" (read
+  programmatically) and is carried
+  exactly; its "Downtown" suffix appears
+  in NO source read — the building's own
+  name is Mavis McMullen Place, 430 E
+  Cordova St, V6A 1L6 (operator's own
+  site, BC Housing Housing Registry Zone
+  6 listings ×2, Benevity/CanadaHelps
+  charity profiles). Live OSM way v4:
+  building=apartments,
+  building:levels=4, operator Mavis
+  McMullen Housing Society, website the
+  society's own site (the website tag
+  identifies the operator; the
+  operator's own pages name this
+  building as its first building — the
+  ART-194 identifier shape, verified
+  consistent). 27 raw points, 26
+  distinct nodes; bounds 927.41 ×
+  1185.52 game px; distinct-node
+  centroid (177752.87, 137196.30); 474.0
+  m from the Main×Hastings anchor;
+  polygon area 817.7 m²; heightPx 58 by
+  the family's ID-based FNV formula; the
+  181st named polygon outward. Opened
+  1988 as the society's first building:
+  34 units (bachelor to 3-bedroom) of
+  non-market housing for low-income
+  women and their families, across E
+  Cordova St from Oppenheimer Park, with
+  a protected inner courtyard
+  (operator's words). The name honours
+  TWO women (the operator's Our Story,
+  read in full): Mavis Hippolyte, who
+  lived and worked in a storefront on
+  the Downtown Eastside and died in 1984
+  after falling ill at night, and Helen
+  McMullen, the society's first
+  president, a sociologist researching
+  women living in impoverished
+  communities — "Mavis McMullen" is not
+  a single person, and no single
+  person's biography is imported.
+  Society-dates variance disclosed,
+  never settled: Our Story (the
+  operator's own) says the society began
+  in 1986 and incorporated in 1987;
+  Benevity/CanadaHelps say "incorporated
+  in 1986"; VolunteerConnector says
+  incorporated 1987 — the operator's own
+  account governs the headline, the
+  profile variance is carried here. The
+  building's architect is NOT FOUND in
+  any source read — a stated negative.
+  Site predecessors fenced: city
+  directories place a Church of the Holy
+  Cross at 430 E Cordova in 1942 and
+  "Apartments" at 430 E Cordova in 1949
+  — earlier occupancy of the site, NOT
+  the standing 1988 building; no facts,
+  dates or fabric are imported from
+  them. The society's second building,
+  Haley Place (East Vancouver), is a
+  different building — fenced
+  throughout; its dates are not this
+  building's facts and are not imported.
+  Heritage NEGATIVE, proven three ways:
+  City of Vancouver heritage-sites
+  dataset RUN LIVE (2,495 records /
+  2,495 unique ids, export sha256
+  4e7af0ab…; affine fit from the way's
+  own OSM nodes to game px, max residual
+  0.123 px) — ZERO records inside the
+  way, and a full-dataset name search
+  for "Mavis" and "McMullen" returns
+  nothing; the nearest record is id 380,
+  304 Dunlevy Av (buildingnamespecifics
+  N/A, evaluationgroup B, EVERY
+  designation flag No — municipal/provin
+  cial/HRA/interior/landscape/conservati
+  on-area/covenant/federal all No,
+  status Active), 34.4 m west OUTSIDE
+  the way — fenced, not inherited by
+  proximity. CRHP: the estate's cached
+  full list (sha256 d9f06814…; cache
+  verified via the Lipsett Building
+  entry, idm 2525, present with
+  provinceId 100004; the same cache
+  carries ART-197's Thompson Rooming
+  House at idm 2533) carries ZERO
+  Mavis/McMullen rows and no 430 Cordova
+  row; a site:historicplaces.ca search
+  for the building/address also returned
+  nothing. VHF: the Heritage Site Finder
+  location slug for 430 E Cordova St
+  returns HTTP 404 — no Site Finder page
+  exists for the address. No district-
+  level or conservation-area coverage is
+  claimed for the site by any source
+  read; the building's non-market
+  housing status is a housing fact,
+  stated as exactly that, never promoted
+  to heritage. Photographs: NONE
+  inspectable after an exhausted hunt —
+  Wikimedia Commons name searches for
+  the building return no photograph; a
+  geosearch on the building's
+  coordinates at 150 m returns 50
+  frames, all Oppenheimer Park / Powell
+  Street Festival subjects plus one
+  Flickr chapel frame at 64 m, none
+  depicts this building, all fenced by
+  subject; the operator's own site
+  carries NO photograph of the building
+  (the homepage's only photograph is an
+  Unsplash stock image, a named stock
+  photographer's file — fenced, grounds
+  nothing; the remaining site imagery is
+  icons, logos and illustrations); web
+  photo searches surfaced no facade
+  photograph (the results that did
+  surface depict other buildings, fenced
+  by subject). The portrait is therefore
+  dealt from documented facts alone (the
+  ART-115/167/191/196 shape), with every
+  dealt feature labelled JUDGEMENT
+  except the one documented massing
+  fact: four storeys (OSM
+  building:levels=4); the drawn
+  elevation is the north (E Cordova)
+  frontage, the principal frontage
+  across from Oppenheimer Park; wall
+  material, fenestration rhythm, bay
+  count, the entrance's position and the
+  lit window's position are all
+  JUDGEMENT. Sign rulings: no permanent
+  lettering on the building is
+  documented in any source read, and no
+  photograph exists in which lettering
+  could be glyph-verified — none is
+  portrayed; the portrait carries no
+  text (the society's lotus wordmark
+  exists only on its website and
+  publications — operator branding, not
+  building fabric; recorded, not
+  portrayed). Build: 4 generation calls,
+  4 landed, 0 failures; master-a
+  ACCEPTED CLEAN, NO corrections (four
+  storeys, five bays, plain pale
+  rendered walls, flat roof with a thin
+  cap, regular window grid, exactly ONE
+  lit window — the centre window of the
+  second row from the top — central
+  ground-floor entrance, no text);
+  rejected: b (landscape massing against
+  the portrait draw rect; irregular
+  asymmetric ground floor, three windows
+  across eight bays), c (five levels
+  against the documented four), d (five
+  levels against the documented four).
+  Dealt variations, disclosed:
+  everything dealt beyond the four-
+  storey massing is JUDGEMENT — the
+  five-bay rhythm, the pale render, the
+  small square window over the entrance,
+  and the lit window's position are the
+  master's, labelled as such; no
+  variation is silently shipped because
+  no dealt feature is claimed as
+  documented. MASK-BASED (the
+  ART-194/195/196/197 variant): the
+  master's own plum is (111,43,78), 22
+  from family plum (89,25,91) by max
+  channel — the ART-170 trap — so
+  isolation is measured against the
+  master's OWN plum at sum-dist >40
+  (content bbox stable x 194..1148, y
+  247..1555 at thresholds 30/40/50/60)
+  and every non-content pixel is set to
+  family plum exactly; content 955×1309
+  scaled 1.900 (per-line growth 1.9005 x
+  / 1.8999 y, within the ≤2× bound) to
+  1815×2487, placed at (20, 0) on the
+  1855×2487 canvas — a full-height
+  placement variant (the ART-193/195
+  shape), stated plainly; pockets 29
+  components / 93 px ring-median
+  restored; build run twice, byte-
+  identical (deterministic); installed
+  via the chunked-append writer (64 KB
+  appends + readback-hash verify,
+  EQUAL); visual audit passed. Asset
+  mavis-mcmullen-place-downtown.png
+  1855×2487, 4,303,562 bytes, sha256
+  34817d25…; census painted 94.4%,
+  content bbox x 20..1834, y 0..2486,
+  pale mass 3,322,590 px, dark glass
+  956,362 px (dark counted among painted
+  pixels, the suite convention — a first
+  audit pass that counted dark over all
+  pixels, plum included, read 1,215,961
+  and was corrected against the suite's
+  own measurement before signing,
+  disclosed); lit FIELD-SCOPED to the
+  lit window (field x 808..1044, y
+  776..1105; the window's two dealt-
+  amber components, 13,059 + 10,918 px,
+  are split by its own mullion): dealt-
+  amber 24,342 in / 0 out, tight-amber
+  13,393 in / 0 out; enclosed-plum leak
+  ZERO on the full canvas, unscoped
+  (verified under both 4- and
+  8-connectivity; 11 plum components,
+  all border-touching — an apparent 2-px
+  defect in the lane's summary was
+  resolved by scipy labelling under both
+  connectivities: those pixels belong to
+  a border-touching component; the
+  lane's hand-rolled BFS was the error,
+  not the asset).
+- WO34 signature leg for ART-198 —
+  verified by this pass from the commit
+  itself (pass 77's method): the
+  committed WO34 content hashes to
+  cf787a31… and verifies OK against the
+  .sig extracted from 86e2b7b (152
+  bytes); manifest entry exactly 1. The
+  lane added its entry ([297968283,
+  'Mavis McMullen Place Downtown'] —
+  confirmed verbatim at line 252 of the
+  committed content) and the registry-
+  size assertion BUILDING_ART.size ===
+  185 (line 272, fossil label 'registry
+  dresses exactly 100 footprints'
+  intact), and re-signed at final
+  content per the standing entry rule —
+  the ART-129 failure mode did not
+  recur.
+- Proof re-run green by this pass (all
+  from the repo root): suite 198 28 PASS
+  / 0 FAIL (28 checks run, counted from
+  PASS lines, ending "ART-198 OK";
+  dealt-amber components ≥64 px outside
+  the lit field ZERO, enclosed-plum leak
+  ZERO full canvas — re-confirmed in the
+  re-run output), WO34 748/748, boot
+  BOOT OK (180 frames), full ART sweep
+  179 pass / 0 fail by exit code (178
+  suite files 021–198 plus WO34, zero
+  failures) — the same total the lane
+  reported (179/179 over suites 021–198
+  + WO34); no item fails. Supersede
+  AFTER state verified by independent
+  grep over suites 021–197 (NOT re-run):
+  every old code shape for 297968283 ×0
+  / 176 × 'dressedNamed.length === 182'
+  plus suite 165's 'dressed === 182'
+  variant ×1 / 0 × '=== 181' in any
+  dressed form / 'exactly 182 of 353'
+  ×32, 'exactly 181' ×0 / 'audit: 182
+  named polygons dressed' ×1 / 33 ×
+  'BUILDING_ART.size === 185' over the
+  suites plus WO34's own (34 total) / 0
+  × '=== 184' / 'registry now holds 185
+  footprints' ×32 plus 'registry holds
+  185 entries' ×1 / 297968283 ×3 over
+  suites 021–197 — protected comment-
+  line NEXT prose only (suites 194–196,
+  one each) / the new null example
+  299783925 at exactly the old subject's
+  BEFORE code counts over suites 021–197
+  (null-name ×31, byId.get ×32, { id: }
+  ×165 = code 228), with comment-line ×2
+  (the NEXT prose of suites 195–196;
+  suite 197's chain comment carries no
+  Argyll line — a chain-position
+  artifact, measured and reconciled by
+  this pass, not a supersede defect; the
+  total 230 vs the old subject's BEFORE
+  231 is exactly that one comment line)
+  / all 18 protected way-id totals byte-
+  untouched at the ART-198 lane's
+  measured BEFORE counts over suites
+  021–197, all lines (224056912 ×12,
+  295769098 ×12, 299756769 ×12,
+  299756768 ×12, 390908516 ×12,
+  136258919 ×11, 1190904678 ×11,
+  297968282 ×12, 136570550 ×13,
+  136570553 ×12, 147224794 ×12,
+  297468436 ×12, 295769099 ×13,
+  136570547 ×19, 136962420 ×16,
+  297830916 ×16, 363413673 ×14,
+  136570540 ×12) — each re-measured by
+  this pass and matching / suite 132's
+  'litAll === 16500' ×1 present. Suite
+  152 — pass 140–145's resolution re-
+  asserted by this pass's own
+  measurement and recorded as SETTLED:
+  both protected lines are byte-
+  identical in the worktree — the
+  SUPERSEDE NOTE's first line (line 161)
+  hashes 86a0397c… and the count-
+  recording line (line 167) hashes
+  b4a836bf…, both under the with-newline
+  sha256 convention (sed line
+  extraction). Ledger entry
+  9ce3ed685887c22c… verified present by
+  grep in the ledger by this pass
+  (exactly 1 hit, actor art198-lane; seq
+  22675). The lane's 187 paths are
+  status-clean — verified by this pass
+  (0 of the 187 paths appears in git
+  status; the pre-existing tools/rust
+  dirt and operator-kit/__pycache__ are
+  foreign and untouched). Boundary:
+  TEST-VERIFIED. Not in the live v15
+  bundle; rides the next deploy (v16,
+  with ART-073..198). NEXT, re-verified
+  from the shipped geometry: The Argyll
+  (way 299783925, 474.1 m) — ART-199, in
+  flight at the time of this pass; then
+  Des Brisay Block (136570551, 484.1 m),
+  then Roddan Lodge (297987912, 493.0
+  m), then Lotus Hotel (299783926, 495.8
+  m), then Solheim Place (295769096,
+  503.7 m), then Waldorf Studios
+  (299783922, 505.6 m — computed by the
+  ART-198 lane).
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 146): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

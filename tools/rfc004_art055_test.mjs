@@ -100,7 +100,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 140 named polygons dressed after ART-080', dressedNamed.length === 140,
+check('audit: exactly 141 named polygons dressed after ART-080', dressedNamed.length === 141,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Bank of Commerce: registry, geometry, asset, placement ---
@@ -110,7 +110,7 @@ check('geometry carries way 136962434', Boolean(src));
 check('way 136962434 is Bank of Commerce', src && src.name === 'Bank of Commerce', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to bank-of-commerce', buildingArtKey({ id: ID }) === 'bank-of-commerce');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136258926 }) === null);
+  buildingArtKey({ id: 297610723 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'bank-of-commerce.png');
 check('asset bank-of-commerce.png exists', existsSync(file));

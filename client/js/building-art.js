@@ -7539,6 +7539,192 @@ export const BUILDING_ART = new Map([
   // 381.2 m from the anchor.
   // Receipt: receipts/RFC004-ART-156.md.
   [299753767, 'pender-hotel'],
+  // ART-157: Malkin Building (way 136258926),
+  // 55 Water Street. The geometry's name IS
+  // the building's own name: CRHP place 2604
+  // "Malkin Building" (the way's own
+  // heritage:website tag points at 2604; the
+  // City heritage-sites dataset record id
+  // 2428, "53-57 WATER ST | Malkin Building",
+  // eval B, has its point INSIDE this way's
+  // bounds; the way's wikidata Q56706461 is
+  // VERIFIED as this building -- P477 = 2604
+  // and its coordinates fall inside the
+  // way's bounds). Other names (CRHP):
+  // Malkin's Warehouse, Third Malkin
+  // Warehouse. NAME-COLLISIONS fenced, their
+  // facts NOT imported: the McLuckie
+  // Warehouse, 353 Water Street (CRHP 2557),
+  // carries "W.H. Malkin Building" as an
+  // OTHER NAME -- a different building
+  // (1901-02; Malkin was its first TENANT);
+  // the Twigge Block, 141 Water Street
+  // (CRHP 2536), carries "Malkin Warehouse"
+  // as an other name -- also a different
+  // building. ONE whole building (8 nodes,
+  // 7 distinct + closing; bounds
+  // x 151638.21..153226.18, y 129278.32..
+  // 130896.64 px, ~49.6 m Water Street
+  // frontage x ~50.6 m deep). BUILT in two
+  // halves for W.H. Malkin Co., wholesale
+  // grocers (the third Malkin warehouse on
+  // Water Street, the first the firm
+  // OWNED): the west half 1907, designed by
+  // John Edmeston Parr and Thomas A. Fee;
+  // the eastern half 1911-12, designed and
+  // built by J.M. McLuckie (CRHP) --
+  // ATTRIBUTION SPLIT disclosed: gastown.org
+  // credits Parr & Fee as the architects
+  // with McLuckie as the east half's
+  // BUILDER; CRHP, the register of record,
+  // governs as stated. DATE SPLIT disclosed:
+  // CRHP construction 1907 (west half) vs
+  // the way's start_date 1912 (the east
+  // half's completion); gastown.org gives
+  // the range 1907-1912. HERITAGE at its
+  // true level: CRHP 2604 formally
+  // recognized 2003/01/14 (heritage
+  // designation), listed on the Canadian
+  // Register 2005/03/14; the City dataset
+  // records eval B, municipal designation
+  // Yes, HRA Yes, provincial No -- against
+  // which the City Council administrative
+  // report (RTS 02172, July 9, 2001, read in
+  // full) states the building "was
+  // designated, along with many other
+  // buildings in Gastown and Chinatown, by
+  // the Provincial Government in 1971" --
+  // both carried as the sources state them,
+  // never settled. Character-defining
+  // elements (CRHP): massive six-storey plus
+  // lower level Edwardian masonry commercial
+  // warehouse; flat-roofed cubic massing
+  // with no setbacks; tripartite division --
+  // articulated base, shaft, heavy
+  // projecting cornice at the roofline;
+  // rectangular storefront openings with a
+  // metal cornice above; tan high-fire
+  // pressed brick cladding on the front
+  // facade, sandstone sills, common red
+  // brick side and rear walls; heavy timber
+  // post-and-beam interior. The Council
+  // report adds decorative coursing and
+  // medallions at the upper levels (the
+  // diamond medallions dealt between the
+  // lowest upper row's windows). FABRIC-
+  // DESCRIPTION SPLIT disclosed: the
+  // Council report says "clad in red brick"
+  // and the way's facade colour tag reads
+  // tan (#BDA18D) -- the photographs govern:
+  // the front is a warm red-brown pressed
+  // brick. STOREYS AGREE: six plus a lower
+  // level (CRHP) = the way's levels 6,
+  // height 21 m; the photographs show the
+  // tall storefront level + FIVE upper
+  // window rows (crop-counted on the
+  // portrait frame). UNITS: the way's flats
+  // tag reads 56 -- single source, stated
+  // as such (upper floors are residential
+  // live/work studios since the 2001 HRA
+  // conversion, DE405358; the Old Spaghetti
+  // Factory has held the ground floor since
+  // the adaptive-reuse era). ADDRESS: 55
+  // Water (way/CRHP/Council) vs the
+  // dataset's range 53-57 -- disclosed,
+  // never settled. SIGN AUDIT: no permanent
+  // name sign on the facade -- none
+  // portrayed. The yellow "55 WATER / FOR
+  // RENT" leasing banner hung over one bay
+  // in the 2012 photographs is temporary
+  // DRESSING, recorded not transcribed; the
+  // tenant fascias and awnings (Old
+  // Spaghetti Factory, Michelle's) are
+  // dressing, the awnings dealt plain
+  // green; the "Malkin's Best" trademark
+  // sign is known from a 1929 photograph
+  // (VPL 11552, noted not inspected) -- a
+  // historic state, recorded not portrayed.
+  // PHOTOGRAPHS: six Commons frames of this
+  // building, downloads verified by SHA-1
+  // against the Commons API before
+  // grounding, judged SEQUENTIALLY (the
+  // ART-105 rule): "Malkin Building 01.JPG"
+  // (2012, the way's wikidata image, SHA-1
+  // 5a35b5fe0e6b051b8ff44daacbb06aedc86b6891)
+  // a street oblique of the lower floors;
+  // "Malkin Building 02.JPG" (SHA-1
+  // 144136dca6ce851a82f2cdcbffaa14a3537e759b)
+  // front-on lower five floors; "Malkin
+  // Building 03.JPG" (SHA-1
+  // 603e94dd9460f6223a1728b839e5738cbe9be28c)
+  // the portrait full-height frame (cornice
+  // to storefront); "Malkin Building
+  // 04.JPG" (SHA-1
+  // 244e8f0941660a4f07b6bf14c8723f17f0e4f15b)
+  // a 2006 renovation-era view (the
+  // DE405358 application sign legible at
+  // its edge -- the Council report's own
+  // permit); "Malkin Building 2.jpg"
+  // (SHA-1 74dff234d7c81c96e58aef2d1edefcd
+  // 939a7c3e1) a small full-facade frame;
+  // "Malkin Building 3.jpg" (SHA-1
+  // 94ca888055368baab28473437cbd845451c16f37)
+  // the REAR elevation from the railway
+  // side -- common red brick, large
+  // industrial sash -- recorded, NOT the
+  // drawn elevation. The drawn elevation
+  // is the Water Street (south) front.
+  // PORTRAIT: master-d accepted with NO
+  // correction (six storeys, seven bays,
+  // one lit window, single medallion band,
+  // cream modillions and sills, green
+  // storefront cornice and awnings).
+  // Master-a NOT CHOSEN (it dealt a SECOND
+  // diamond-medallion band the photographs
+  // do not show, and grouped its windows).
+  // Master-b NOT CHOSEN (its cornice dealt
+  // dark green against the photographed
+  // pale metal; five bays). Master-c
+  // REJECTED (FOUR upper rows -- five
+  // levels against six documented). Dealt
+  // variations disclosed: the main
+  // cornice's slab is dealt red-brown with
+  // cream modillions (the photographs show
+  // a pale metal cornice); seven bays are
+  // dealt against the photographed eleven-
+  // bay rhythm; the brick is dealt flat.
+  // Build: master plum (92,33,91) measured
+  // from the master's own corners; content
+  // 1128x1628 flattened to the family plum
+  // (89,25,91) -- 189,147 px, lit asserted
+  // unchanged; NO interior plum pockets
+  // found (no interior-slot correction was
+  // needed), facade leak ZERO; placement
+  // per the family formula (per-axis
+  // stride: 1128x1628 -> 2256x3256, growth
+  // x 2.000 / y 2.000, within the 2x bound)
+  // on the 3176x3353 canvas (exactly 2x
+  // the draw rect), no margins;
+  // deterministic across two runs
+  // (identical sha256). LIT: exactly ONE
+  // lit element -- one upper-floor window
+  // (flat amber). The cream sills and
+  // modillions shed anti-alias speckle
+  // into the lit window's colour family,
+  // so the invariant is FIELD-SCOPED (the
+  // ART-144/149 shape): exactly 38,968
+  // tight-amber px inside the lit window's
+  // field x 1770..1960, y 1358..1668; the
+  // remaining 128 tight-amber px of the
+  // asset's 39,096 are cream-fabric
+  // anti-alias speckle, disclosed, not
+  // strays.
+  // Asset 3176x3353, sha256 dda1969c9bcb4c
+  // 0a5a7a00ec8f419aa60d988e5deac325a2a7ec8
+  // 2b104a9a43a.
+  // 385.1 m from the anchor.
+  // Receipt: receipts/RFC004-ART-157.md.
+  [136258926, 'malkin-building'],
 ]);
 
 export function buildingArtKey(building) {

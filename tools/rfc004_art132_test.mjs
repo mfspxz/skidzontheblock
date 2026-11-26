@@ -145,7 +145,7 @@ check('WO-4 storefront card the-44 still present',
 const named = DTES_BUILDINGS.filter((b) => b.name);
 const dressedNamed = named.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('geometry carries 353 named polygons', named.length === 353);
-check('exactly 140 named polygons dressed', dressedNamed.length === 140);
+check('exactly 141 named polygons dressed', dressedNamed.length === 141);
 
 // Lotus Light Temple identity — the geometry name is DOUBLE-ENCODED
 // (the brief's flag, proven in the file): its characters are the
@@ -176,10 +176,10 @@ check('buildingArtKey resolves the temple to lotus-light-temple',
   buildingArtKey({ id: 297424756 }) === 'lotus-light-temple');
 check('the Tweedale Block fence (way 297424755) stays dressed as tweedale-block',
   buildingArtKey({ id: 297424755 }) === 'tweedale-block');
-const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 136258926);
-check('geometry carries way 136258926 (the next unbuilt slice entry)', !!nx);
-check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 136258926'})`,
-  buildingArtKey({ id: 136258926 }) === null);
+const nx = DTES_BUILDINGS.find((b) => Number(b.id) === 297610723);
+check('geometry carries way 297610723 (the next unbuilt slice entry)', !!nx);
+check(`buildingArtKey stays null for the next unbuilt slice entry (${nx ? nx.name : 'way 297610723'})`,
+  buildingArtKey({ id: 297610723 }) === null);
 
 // asset: exactly 2x the draw rect, opaque RGB PNG
 const assetPath = 'client/assets/buildings/lotus-light-temple.png';

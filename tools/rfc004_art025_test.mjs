@@ -664,7 +664,7 @@ const byId = new Map(DTES_BUILDINGS.map((b) => [Number(b.id), b]));
 const namedPolygons = DTES_BUILDINGS.filter((b) => b.name && b.name.trim());
 const dressedNamed = namedPolygons.filter((b) => BUILDING_ART.has(Number(b.id)));
 check('audit: 353 named polygons in the shipped geometry', namedPolygons.length === 353, `${namedPolygons.length}`);
-check('audit: exactly 140 named polygons dressed after ART-080', dressedNamed.length === 140,
+check('audit: exactly 141 named polygons dressed after ART-080', dressedNamed.length === 141,
   dressedNamed.map((b) => b.name).join(' · '));
 
 // --- Jubilee Rooms: registry, geometry, asset, placement ---
@@ -674,7 +674,7 @@ check('geometry carries way 295880553', Boolean(src));
 check('way 295880553 is Jubilee Rooms', src && src.name === 'Jubilee Rooms', src ? src.name : 'missing');
 check('buildingArtKey resolves the building to jubilee-rooms', buildingArtKey({ id: ID }) === 'jubilee-rooms');
 check('buildingArtKey stays null for the next unbuilt slice entry (The Packing House)',
-  buildingArtKey({ id: 136258926 }) === null);
+  buildingArtKey({ id: 297610723 }) === null);
 
 const file = path.join(repoRoot, 'client', 'assets', 'buildings', 'jubilee-rooms.png');
 check('asset jubilee-rooms.png exists', existsSync(file));

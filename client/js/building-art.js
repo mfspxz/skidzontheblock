@@ -5497,6 +5497,82 @@ export const BUILDING_ART = new Map([
   // from the anchor. Receipt:
   // receipts/RFC004-ART-137.md.
   [147226228, 'lim-sai-hor-association-building'],
+  // ART-138: Jade Water
+  // Pavilion (way 1369715860),
+  // a STRUCTURE in the Dr.
+  // Sun Yat-Sen Classical
+  // Chinese Garden (578
+  // Carrall St): live OSM
+  // building=roof, layer=2,
+  // roof:colour #716c72, no
+  // levels, no address, no
+  // wikidata. The way IS
+  // individually named in
+  // CRHP 20664's character-
+  // defining elements, and
+  // the register's own
+  // captioned photograph of
+  // it proves the pond
+  // pavilion ART-136 fenced
+  // as 'not the Ting' IS
+  // this pavilion. Portrait:
+  // the pond-facing front —
+  // dark grey tile roof with
+  // upturned horn eaves and
+  // ridge ornaments, red-
+  // brown meander frieze,
+  // lattice screen front
+  // with the large circular
+  // screen opening centred,
+  // red-brown posts and
+  // terrace railing, white
+  // plaster terrace, grey
+  // Taihu rocks at both
+  // corners. SIGN AUDIT: no
+  // exterior lettering in
+  // any judged photograph;
+  // the interior name plaque
+  // (read right-to-left as
+  // installed) and the
+  // interior couplet panel
+  // are recorded, not
+  // transcribed (the ART-121/
+  // 127 rule). Dealt
+  // variations disclosed:
+  // the side bays dealt as
+  // closed lattice panels
+  // (one face-on photograph
+  // reads them more open);
+  // the open side bays'
+  // see-through slits are
+  // dealt see-through
+  // (15,322 px interior plum
+  // in 29 components, two
+  // large side-bay slits
+  // 7,185 + 7,464 px; leak
+  // class ZERO). LIT
+  // INVARIANT, honestly
+  // scoped: the structure
+  // has no conventional
+  // windows — exactly ONE
+  // lit element ships, the
+  // amber lantern hanging
+  // inside the circular
+  // opening (the documented
+  // light source); the tight
+  // amber box counts 815 px,
+  // ALL inside the lantern
+  // field x 268..319,
+  // y 361..447, zero strays
+  // on the asset (the
+  // master's only other
+  // tight pixel, one gold
+  // glint on the left ridge
+  // ornament, was shed in
+  // the build). 344.6 m from
+  // the anchor. Receipt:
+  // receipts/RFC004-ART-138.md.
+  [1369715860, 'jade-water-pavilion'],
 ]);
 
 export function buildingArtKey(building) {

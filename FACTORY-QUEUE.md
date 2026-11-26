@@ -39388,3 +39388,294 @@ U-002 lands and the tree is worth mirroring.
   paths, so the real index ends clean
   for them (the hygiene lane's mechanism
   finding).
+- FACTORY-QUEUE CLOSURE PASS 134 SCOPE
+  NOTE 2026-11-26: this pass records the
+  one completion landed since closure
+  pass 133 — ART-186 (Hugh Bird
+  Residence), landed in a single commit
+  f73a161 (175 paths) on parent 63dcb78
+  (pass 133). It was verified the
+  established way: receipt on disk,
+  wsign verify, the receipt's presence
+  inside its named commit, and the
+  committed receipt blob's sha256
+  matching the signed file; all five
+  signature legs were additionally
+  verified from the commit itself, per
+  pass 77's method, and the proof legs
+  were re-run by this pass (from the
+  repo root — the pass-123 CWD lesson).
+  TWO scope items are carried here, NOT
+  booked: (1) ART-187 (Runkle Block, way
+  136570550 — the chain's next,
+  computed from the shipped geometry by
+  the ART-186 lane) is IN FLIGHT at the
+  time of this pass and is NOT booked.
+  (2) The gamedev-skills adoption
+  remains BLOCKED on Zack's explicit
+  go-ahead (runtime execution-risk gate
+  on the two third-party repos), as
+  noted in passes 85–133, and is NOT
+  booked. Boundaries stand as the
+  receipts state them: no entry below
+  promotes a boundary its receipt did
+  not.
+- RFC004 ART-186 — HUGH BIRD RESIDENCE
+  BESPOKE ART 2026-11-26
+  (receipts/RFC004-ART-186.md, commit
+  f73a161): the hundred-and-sixty-sixth
+  advance of the RFC-004 art slice,
+  dressed 170 of 353 named polygons.
+  BOOKING: verified on all four legs by
+  this pass — receipt on disk (15,835
+  bytes, .sig 152 bytes), wsign verify
+  OK, present inside f73a161, and the
+  committed receipt blob sha256
+  156a8b92… matching the signed file
+  (manifest entry for that sha256:
+  exactly 1). SIGNATURES verified by
+  this pass FROM THE COMMIT ITSELF for
+  all five deliverables: each committed
+  blob hashes to its signed hash, each
+  .sig extracted from f73a161 is 152
+  bytes and verifies OK against the
+  extracted committed content, manifest
+  entries exactly 1 each (receipt
+  156a8b92…, asset
+  hugh-bird-residence.png 3f61824f…,
+  building-art.js 3ad1ce01…, suite 186
+  48096275…, WO34 5afa8e9c…). IDENTITY:
+  'Hugh Bird Residence' is the
+  building's OWN operating name — 420
+  East Cordova Street, Vancouver V6A
+  1G6; stored name read
+  programmatically from the shipped
+  geometry — 16 distinct nodes, bounds
+  860.50 × 1188.00 game px, 447.0 m
+  from the Main × Hastings anchor by
+  the distinct-node-centroid
+  convention, centroid ≈ (49.28195,
+  −123.09481); live OSM way v5. A
+  64-unit social-housing building in a
+  seven-storey reinforced-concrete
+  structure with a commercial ground
+  floor, operated by the Portland
+  Hotel Society for Metro Vancouver
+  Housing (the OSM way and the
+  operator's own page agree: 64 units).
+  The BCBEC Elements Spring/Summer
+  2016 cover story (read in full)
+  names JRS Engineering Ltd. as the
+  envelope-rehabilitation designer
+  (2010) — carried as a REHABILITATION
+  attribution only, never promoted to
+  original architect. Original
+  architect NOT FOUND and construction
+  date NOT FOUND — stated negatives.
+  Site history carried with its limit
+  stated: a 1979 clinic/residence
+  approval at 412–420 E Cordova. The
+  namesake Hugh S. Bird is carried as
+  an unverified association, not
+  asserted. HERITAGE: NEGATIVE, proven
+  three ways. (1) The City of
+  Vancouver heritage-sites dataset was
+  RUN LIVE (2,495 records): ZERO
+  inside the way by point-in-polygon;
+  no record at 420 E Cordova; the
+  nearest record is id 380 (304
+  Dunlevy, evaluation B, every
+  designation flag No) at 21.9 m —
+  outside, not inherited. (2) The
+  cached CRHP list (sha256 d9f06814…,
+  verified as the real list via the
+  Lipsett Building entry, idm 2525)
+  holds no row. (3) The VHF Site
+  Finder has no page (404). The
+  building's City-owned SRO-list
+  status is stated as housing-portfolio
+  only, never promoted to heritage.
+  PHOTOGRAPHS: Wikimedia Commons holds
+  NO photograph of the building (a
+  SHA-1-verified chapel frame at the
+  same corner is fenced — the chapel
+  is its subject). The portrait is
+  grounded in the BCBEC article's own
+  JRS photographs, judged on sequential
+  reads + PIL crops only: Fig. 2
+  (after repairs) governs; Fig. 1
+  (before state) is fenced to massing.
+  The drawn elevation is the north
+  face. SIGNS: NO permanent name
+  lettering exists on the drawn
+  elevation — NONE portrayed. BUILD:
+  26 generation calls: 23 masters
+  landed, 3 failed HTTP 500 (i, m, s —
+  not re-issued, disclosed). Every
+  correct-count landscape master
+  breached growth_y on this tall
+  footprint; every growth-passing
+  portrait inflated unit counts (9–11)
+  or broke fabric. MASTER-E CHOSEN —
+  tall strips of exactly 6 units
+  crop-verified, wing 3, ONE lit
+  window (dealt 8,762 / tight 1,310 px
+  in the master) — with TWO disclosed
+  corrections (the ART-174 pair): C1,
+  a column-scoped floor-unit deletion
+  (wing rows [850,986) over columns
+  [0,560); the slab holds ZERO
+  dealt-amber; census identical
+  before/after); C2, a column-scoped
+  row plan +230 (tall segment: header
+  + 5 spandrel blocks; shorter
+  segments: pure-plum sky insertions;
+  every block holds ZERO dealt-amber;
+  census identical; bases aligned). A
+  FIRST full-width-block build was
+  caught at visual audit (duplicated
+  step rooflines dealt as floating
+  slivers — the ART-173 shape),
+  discarded uninstalled (sha
+  e88639a7…), and rebuilt scoped; the
+  rebuilt asset passed visual audit.
+  Build: corrected content 1767×1245;
+  growth x 0.974, y 1.950 (inside the
+  2× cap); canvas 1721×2428 (heightPx
+  26). Background flattened 753,477 px
+  at threshold 20 from the master's
+  own plum onto family plum (89,25,91),
+  the threshold restated with its
+  reason on the record. Interior
+  pockets: 88 components / 632 px, all
+  ring-median restored. No see-through
+  fabric is dealt, so the enclosed-plum
+  leak check is unscoped: ZERO on the
+  saved file; border plum exactly
+  (89,25,91). Lit invariant
+  FIELD-SCOPED, stated in full: on the
+  shipped asset the lit field holds
+  dealt-amber 16,756 px and
+  tight-amber 2,532 px; outside the
+  field dealt-amber is ZERO and
+  tight-amber is ZERO, and exactly ONE
+  amber component ≥ 200 px exists
+  (16,623 px, the lit window). Census
+  of the shipped asset: painted 65.8%
+  (the suite restates the family
+  threshold at ≥60% with the reason on
+  record — this tall pale fabric),
+  pale 1,231,228 px, dark glass
+  1,126,908 px, red 16,734 px, night
+  mass 67.1%. Asset:
+  hugh-bird-residence.png, 1721×2428,
+  2,143,241 bytes, sha256 3f61824f….
+  GATES re-run by this pass from the
+  repo root: suite 186 24/24 PASS (24
+  PASS / 0 FAIL, ending 'ART-186 OK';
+  dealt-amber outside the lit field
+  ZERO, tight-amber outside ZERO,
+  amber components ≥ 200 px outside
+  ZERO, enclosed-plum leak ZERO
+  unscoped — re-confirmed in the
+  re-run output), WO34 700/700, boot
+  BOOT OK (180 frames), full ART sweep
+  167/167 by exit code (166 suites
+  021–186 + WO34, zero failures). WO34
+  signature leg verified by this pass
+  from the commit itself (pass 77's
+  method): the committed WO34 content
+  hashes to 5afa8e9c… (byte-identical
+  to the worktree file) and verifies
+  OK against the .sig extracted from
+  f73a161 (152 bytes); manifest entry
+  exactly 1. The lane added its entry
+  ([297968282, 'Hugh Bird Residence'] —
+  confirmed verbatim at line 240 of
+  the committed content) and the
+  registry-size assertion
+  BUILDING_ART.size === 173 (line 260,
+  fossil label 'registry dresses
+  exactly 100 footprints' intact), and
+  re-signed at final content per the
+  standing entry rule — the ART-129
+  failure mode did not recur.
+  Supersede AFTER state verified by
+  independent grep over suites 021–185
+  by this pass (NOT re-run): 164 ×
+  'dressedNamed.length === 170' / 0 ×
+  '=== 169' / the single remaining
+  'dressedNamed.length === 155'
+  occurrence is suite 152's protected
+  count-recording line (line 167,
+  present exactly once, in that file
+  only, line-hash b4a836bf… under the
+  with-newline sha256 convention,
+  identical across 63dcb78, f73a161
+  and the worktree — byte-untouched;
+  the lane's receipt cites a line sha
+  86a0397c… under its own hashing
+  convention, which this pass did not
+  reproduce — byte-identity across the
+  two commits and the worktree is
+  proven directly and governs, the
+  same finding as passes 132/133) /
+  144 × 'exactly 170 named polygons
+  dressed' / 0 × 'exactly 169 named
+  polygons dressed' / 20 × '170 of 353
+  named polygons dressed' variants /
+  1 × 'audit: 170 named polygons
+  dressed' + 1 × 'dressed === 170' +
+  1 × 'registry holds 173 entries' +
+  20 × 'registry now holds 173' / 22 ×
+  'BUILDING_ART.size === 173' (suites +
+  WO34) / 0 × 'BUILDING_ART.size ===
+  172' / 297968282 ×4 in suites
+  021–185 — protected NEXT-chain prose
+  only, one each in suites 182, 183,
+  184 and 185 / 136570550 ×195 in
+  suites 021–185 (192 new operative +
+  3 protected NEXT prose) / protected
+  ids byte-untouched at the lane's
+  recorded counts: 224056912 ×12,
+  295769098 ×11, 299756769 ×12,
+  299756768 ×12, 390908516 ×12,
+  136258919 ×11, 1190904678 ×11 /
+  suite 132's 'litAll === 16500' ×1
+  present. (Suite 186's own
+  occurrences of its subject id are
+  its own subject matter, outside the
+  superseded set.) Ledger entry
+  7e12f0c2eb874378, verified present
+  by grep in the ledger by this pass
+  (ledger-0001.jsonl seq 22625,
+  exactly 1 hit, actor art186-lane).
+  The lane's 175 paths are
+  status-clean after its post-commit
+  restore — re-verified by this pass
+  (0 of the 175 paths appears in git
+  status; the pre-existing tools/rust
+  dirt and operator-kit/__pycache__
+  are foreign and untouched).
+  Boundary: TEST-VERIFIED. Not in the
+  live v15 bundle; rides the next
+  deploy (v16, with ART-073..186).
+  NEXT re-verified from the shipped
+  geometry by the lane: Runkle Block
+  (way 136570550, 450.9 m) — ART-187,
+  in flight at the time of this pass;
+  then Central City Mission
+  (136570553, 452.1 m), Arno Hotel
+  (297468436, 453.4 m), Phnom Penh
+  Restaurant (147224794, 458.8 m) —
+  all undressed.
+- FACTORY-QUEUE SIGNATURE NOTE
+  2026-11-26 (closure pass 134): this
+  pass signs the updated file and
+  commits BOTH FACTORY-QUEUE.md and
+  FACTORY-QUEUE.md.sig. After
+  committing, this pass also runs git
+  restore --staged on exactly those two
+  paths, so the real index ends clean
+  for them (the hygiene lane's mechanism
+  finding).

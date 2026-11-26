@@ -6340,6 +6340,102 @@ export const BUILDING_ART = new Map([
   // 365.9 m from the anchor.
   // Receipt: receipts/RFC004-ART-148.md.
   [299753766, 'ian-lehman-place'],
+  // ART-149: Robinson Block -- way
+  // 904555429, 46 Water Street. Live
+  // OSM v2: building=commercial,
+  // levels=2, material brick, start_
+  // date 1889, addr 46 Water St,
+  // heritage:website -> CRHP 1172,
+  // wikidata Q102227006 (both verified
+  // as THIS building against its own
+  // coordinates/register facts). ONE
+  // whole building polygon: ~10.5 m of
+  // Water St frontage (north elevation
+  // drawn) x ~44 m deep to Trounce
+  // Alley -- the 1889 front + the
+  // c.1905-1909 rear half (CRHP). The
+  // geometry's name IS the building's
+  // own name (CRHP 1172 + the City
+  // heritage plaque mounted on its
+  // pier). NAME COLLISION fenced: the
+  // 'Town and Robinson Block', 214
+  // Carrall St (CRHP 2513, ART-141) is
+  // a DIFFERENT building -- its archi-
+  // tect Wickenden is NOT imported
+  // here. DATE SPLIT disclosed, never
+  // settled: built 1889 (CRHP, OSM,
+  // the building's own plaque) vs the
+  // City Council report (Jan 13, 2004)
+  // 'constructed in 1887 or 1888'.
+  // Original architect NOT FOUND in
+  // any source read; rehabilitation
+  // architect Busby + Associates
+  // (2004 HRA application, Council
+  // report); both this building and
+  // the Kane Building 'rehabilitated
+  // in 2006' (plaque). HERITAGE at its
+  // true level: CRHP formally recog-
+  // nized 2003/01/14; City dataset hit
+  // = eval C + municipally DESIGNATED
+  // Yes + HRA Yes. The present facade
+  // is the HRA reconstruction of the
+  // original: five tall arched windows
+  // over a storefront (the Council
+  // report's archival description
+  // matches the photographed facade).
+  // Portrait grounds in Commons
+  // rb-02/rb-03/robinson-block.jpg +
+  // franks-2 (the HPC list's own image
+  // for CRHP 1172), SHA-1-verified:
+  // salmon-red painted brick, five
+  // tall arched windows, black dentil-
+  // led cornice, black storefront,
+  // recessed brick entry bay at the
+  // left, wooden door at the right.
+  // Fenced: franks-1/rb-04 (the pre-
+  // reconstruction stucco state --
+  // historic state, massing only),
+  // franks-4 (the Trounce Alley rear
+  // -- recorded, undrawn), the Kane
+  // Building (50 Water, west neigh-
+  // bour; the shared plaque's second
+  // paragraph is ITS text). SIGN
+  // AUDIT: no building name sign --
+  // none portrayed. The City heritage
+  // plaque is dealt as a PLAIN panel
+  // on the right pier, its text
+  // recorded on the receipt, not
+  // transcribed. Transom numerals:
+  // '44' over the left entry is glyph-
+  // verified in rb-03 AND clean in the
+  // master -- portrayed; '46' over the
+  // wooden door is glyph-legible in
+  // rb-03 but BOTH masters malformed
+  // the 6 and two photo-stencil
+  // extractions failed on the frosted
+  // glass -- its panel is dealt PLAIN,
+  // the numeral recorded, not dealt
+  // (the ART-142/145 discipline).
+  // Tenant lettering (m0851 blade +
+  // window text) is DRESSING. Build:
+  // master-a accepted with the one
+  // disclosed whole-cell correction
+  // above; master-b rejected (two lit
+  // windows, black right door, grid
+  // sashes). Exactly ONE lit element
+  // ships: the centre upper window.
+  // Lit invariant FIELD-SCOPED: 28,914
+  // bright-amber px inside the lit
+  // window's field x 654..751, y
+  // 945..1493, and 146 px outside it
+  // (the wooden door's warm speck,
+  // grown, + window-edge anti-alias),
+  // disclosed. Asset 1406x3004,
+  // sha256
+  // 0c59f0a2ea2ccd8b1d445f1c5846d4c3d04a2a578ed1628fdaf8260164cd487f.
+  // 364.6 m from the anchor.
+  // Receipt: receipts/RFC004-ART-149.md.
+  [904555429, 'robinson-block'],
 ]);
 
 export function buildingArtKey(building) {

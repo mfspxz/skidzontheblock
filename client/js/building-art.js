@@ -5885,6 +5885,105 @@ export const BUILDING_ART = new Map([
   // 350.0 m from the anchor.
   // Receipt: receipts/RFC004-ART-143.md.
   [298855114, 'hall-of-one-hundred-rivers'],
+  // ART-144 — Hazelwood Hotel (way 297426488): ONE whole
+  // building=hotel polygon, ~16.3 x 37.5 m, the five-storey
+  // (plus basement) Edwardian SRO hotel on the south side
+  // of East Hastings between Gore and Dunlevy. Live OSM v5:
+  // building:levels 5, start_date 1911, heritage:website =
+  // the Vancouver Heritage Foundation's site-finder page
+  // for 342 E Hastings — VERIFIED as this building.
+  // ADDRESS CONFLICT disclosed, never settled: the
+  // Statement of Significance, the Heritage Conservation
+  // Plan, the site finder and the City heritage-sites
+  // dataset all say 342 E Hastings; the operator (PHS),
+  // BC Housing's SRO lists and a City FOI list say 344 E
+  // Hastings; the building's own storefront transoms carry
+  // 342 (east tenancy) and 346 (west tenancy) — the
+  // frontage spans 342-346 and every source is carried.
+  // DATE SPLIT disclosed: OSM/PHS/site-finder 1911 vs the
+  // SoS construction date and the CAEE seismic paper 1912;
+  // the conservation plan itself says 'Built in 1911-1912'
+  // and 'dating from 1912'. ARCHITECT FOUND: Thomas Hooper
+  // (the SoS's register field; the conservation plan
+  // concurs). BUILDER: the SoS says unknown; the site
+  // finder names the contractor J.J. Frantz ($75,000, 120
+  // rooms) — both carried. UNITS: 120 rooms as built (site
+  // finder) vs 107 units today (PHS; the City's 2023 FOI
+  // list, operator then MPA Society; PHS since June 2024).
+  // STOREYS AGREE everywhere: 5 (OSM, SoS, plan, CAEE).
+  // HERITAGE STATUS stated plainly: on the Vancouver
+  // Heritage Register as a C-listing (added May 2013; City
+  // dataset eval C, municipal designation No, HRA No); the
+  // SoS records Recognition: Not Recognized, and the name
+  // and both addresses are ABSENT from the full
+  // CRHP-derived list (0 hits) — a register listing, not a
+  // designation. City of Vancouver Heritage Award of
+  // Recognition 2017 for the exterior restoration
+  // (storefronts reinstated; the blade sign reconstructed).
+  // Character-defining elements (SoS + plan s1.3): siting
+  // with no setbacks; rectangular massing, two side light
+  // courts, flat roof; detailed buff brick (now painted
+  // beige); four levels of twinned windows flanking a
+  // centre column of single windows in original wood
+  // frames; the sheet-metal cornice and articulated
+  // parapet; the storefront's free-standing classical
+  // Doric columns and flanking Doric end piers carrying
+  // the facade on steel I-beams. The portrait deals the
+  // HASTINGS (north) elevation exactly as photographed in
+  // the restored state (the City of Vancouver photograph
+  // on the site-finder page, sha256 1ea2627c..., and two
+  // PHS photographs, sha256 43afab76... / 5871b772...):
+  // painted buff brick, the window rhythm, cornice and
+  // parapet, the grey storefront band with its two Doric
+  // columns and two tenancies. SIGN AUDIT: the T-form
+  // blade sign IS portrayed — HAZELWOOD across the
+  // horizontal arm, HOTEL down the vertical drop, silver
+  // block letters on dark panels, a small maple-leaf
+  // device at the drop's foot — glyph-verified letter by
+  // letter on a native crop of the operator's photograph;
+  // the sign is the building's own permanent name sign
+  // and a heritage conservation item (plan s3.2.17: the
+  // 1940s-era neon sign, reconstructed under the SRO
+  // renewal from the 1947 photograph) — the ART-140/141
+  // rule. The transom numerals 346 (west) and 342 (east)
+  // are portrayed, glyph-verified on native crops (346
+  // corroborated by the c.1920s photograph's twin 346
+  // storefront numerals; 342's 3 partly behind a mullion,
+  // completed from the documented address — the ART-141
+  // fragments rule, disclosed). RECORDED, not transcribed:
+  // the painted HOTEL HAZELWOOD ghost sign on the EAST
+  // side wall (the c.1920s photograph — an undrawn
+  // elevation and a historic state); the Pigeon Park
+  // Savings blade sign and all tenant lettering
+  // (dressing); the thrift-store signage (the eastern
+  // NEIGHBOUR's fabric, fenced). Dealt variations
+  // disclosed: a panelled frieze band under the cornice
+  // (read as the cornice's own articulation); two faint
+  // vertical brick seams flanking the centre column; the
+  // sign drop pointed at its foot where the photograph
+  // shows a flat foot; the lit window's patterned curtain
+  // texture. Master-b accepted; master-a REJECTED (its
+  // sign drop dealt H-O-T-E plus the leaf — the L missing,
+  // a wrong text no permutation can repair, the ART-139
+  // rule). Build: content 1081x1720 flattened to the
+  // family plum from the master's own plum (73,23,66)
+  // (191,578 px; tight-amber unchanged 9,444 before and
+  // after); interior plum 0 px — leak class ZERO.
+  // Placement: UNIFORM-STRIDE SHED preserving aspect
+  // (1081x1720 -> 1045x1663) pasted CENTRED on the
+  // 1045x2452 canvas (the ART-137/139 shape — the canvas
+  // follows the deep lot). Lit invariant FIELD-SCOPED
+  // (the ART-141/142 shape): asset tight-amber totals
+  // 8,783 = 8,781 inside the one lit window's field
+  // (x 488..557, y 951..1122 — the centre single window
+  // of the second floor from the top, both sashes) +
+  // exactly 2 strays (one 2 px buff-brick glint at
+  // (710..711, 1129), the ART-140 glint class, disclosed).
+  // Asset 1045x2452, sha256
+  // 07c6b9e674a1c877a7ec1835fc3c55d424fe87c8c05184d14be0686708b82705.
+  // 354.8 m from the anchor.
+  // Receipt: receipts/RFC004-ART-144.md.
+  [297426488, 'hazelwood-hotel'],
 ]);
 
 export function buildingArtKey(building) {

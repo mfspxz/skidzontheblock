@@ -287,10 +287,10 @@ function buildPlan(transaction) {
 function init(target = null, options = {}) {
   let supplied = target;
   if (typeof supplied?.getState === 'function') supplied = supplied.getState();
-  else if (supplied?.state && !Object.hasOwn(supplied, 'cash')) supplied = supplied.state;
+  else if (supplied?.state && !Object.prototype.hasOwnProperty.call(supplied, 'cash')) supplied = supplied.state;
   if (supplied && !isObject(supplied)) throw new TypeError('Economy.init expects a state object or a context with getState().');
-  if (!supplied || !Object.hasOwn(supplied, 'cash')) {
-    options = isObject(target) && !Object.hasOwn(target || {}, 'cash') ? target : options;
+  if (!supplied || !Object.prototype.hasOwnProperty.call(supplied, 'cash')) {
+    options = isObject(target) && !Object.prototype.hasOwnProperty.call(target || {}, 'cash') ? target : options;
     supplied = createState();
   }
   if (!isObject(supplied.inventory)) supplied.inventory = {};

@@ -795,7 +795,7 @@ function interact(game) {
     trainRide = {
       x0: origin.x, y0: origin.y, x1: dest.x, y1: dest.y, t: 0,
       dur: Math.max(0.5, Math.hypot(dest.x - origin.x, dest.y - origin.y) / SKYTRAIN_SPEED_PX_S),
-      toName: dest.name || event.to.replaceAll('-', ' '),
+      toName: dest.name || event.to.split('-').join(' '),
     };
     Player.x = origin.x;
     Player.y = origin.y;
@@ -1549,7 +1549,7 @@ function drawOverlay(ctx) {
   // in the player's face, while it lasts.
   if (zoneStatusCache?.mode === 'party') {
     panel(ctx, 12, stackBase + 152, 300, 34);
-    centered(ctx, `BLOCK PARTY · ${(zoneStatusCache.zone || '').replaceAll('-', ' ').toUpperCase()}`, 162, stackBase + 174, '#e0f780', 'bold 12px monospace');
+    centered(ctx, `BLOCK PARTY · ${(zoneStatusCache.zone || '').split('-').join(' ').toUpperCase()}`, 162, stackBase + 174, '#e0f780', 'bold 12px monospace');
   }
   if (state.notice) {
     panel(ctx, width / 2 - 280, stackBase + 198, 560, 44);

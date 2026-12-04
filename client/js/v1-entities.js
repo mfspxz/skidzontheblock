@@ -1292,7 +1292,7 @@ function addPerson(role, x, y, seed) {
     color: COLORS[seed % COLORS.length], speed: 12 + random(seed * 83 + 5) * 22,
     direction: random(seed * 89 + 7) * Math.PI * 2, phase: random(seed * 97 + 13) * 10,
     offer: null, offerCooldown: random(seed * 101 + 17) * 10,
-    name: role === 'pig-cop' ? 'PIGGY PATROL' : role.replaceAll('-', ' ').toUpperCase(),
+    name: role === 'pig-cop' ? 'PIGGY PATROL' : role.split('-').join(' ').toUpperCase(),
   });
 }
 
@@ -1587,7 +1587,7 @@ function updateCityTruck(vehicle, dt, state) {
     if (item) {
       inventory[item] -= 1;
       state.merchCooldown = 15;
-      context.notify(`${vehicle.name} confiscated one ${item.replaceAll('_', ' ')}. Municipal convenience.`);
+      context.notify(`${vehicle.name} confiscated one ${item.split('_').join(' ')}. Municipal convenience.`);
       AudioSFX.play('warning');
     }
   }

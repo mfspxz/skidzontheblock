@@ -33,6 +33,7 @@ const SHELL = [
   './manifest.webmanifest',
   './style.css',
   './js/main.js',
+  './js/compat.js',
   './js/config.js',
   './js/input.js',
   './js/map.js',

@@ -58,7 +58,12 @@ export const SW_CACHE = {
   // gained install-time skipWaiting and the shell gained the
   // boot watchdog; the bump gives the fixed worker a clean cache
   // namespace and retires every v4 cache on activate.
-  version: 5,
+  // Version 6 (2026-12-04, BUG-A52 low-end fix): the shell gained
+  // js/compat.js (API shims + device tier, precached) and the
+  // replaceAll/hasOwn call sites were rewritten ES2019-safe; the
+  // bump retires every v5 cache on activate so returning players
+  // on old phone browsers actually receive the fix.
+  version: 6,
   weatherKey: 'last-known-weather',
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',

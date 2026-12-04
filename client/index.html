@@ -182,6 +182,21 @@
           markHealed();
           heal();
         }, 7000);
+        // BUG-A52 (2026-12-04): the heal above only covers
+        // service-worker-CONTROLLED pages — the stale-shell case.
+        // A first visit that fails to boot (the A52 case: an old
+        // phone browser missing a JS API the boot path calls)
+        // has no controller, so the check above returns silently
+        // and the player gets the same black canvas with no word
+        // said. There is nothing to heal on an uncontrolled page,
+        // but the honest failure surface is still owed. Longer
+        // fuse than the heal: a cheap phone on a slow connection
+        // may legitimately still be loading modules at 7s.
+        setTimeout(function () {
+          if (document.body && document.body.dataset && document.body.dataset.gameReady === 'true') return;
+          if ('serviceWorker' in navigator && navigator.serviceWorker.controller) return; // heal path owns it
+          showFailure();
+        }, 20000);
       });
     })();
   </script>

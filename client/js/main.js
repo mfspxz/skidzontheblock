@@ -1,5 +1,11 @@
 // Boots the V1 game loop and owns the game state machine.
 
+// compat.js FIRST, on purpose (BUG-A52): its API shims and device
+// tier must evaluate before every other game module — a missing
+// String.prototype.replaceAll on an old phone browser killed
+// V1.init mid-boot and left a black canvas under live controls.
+import { DEVICE, markTierOnBody } from './compat.js';
+
 import { CONFIG } from './config.js';
 import { Input } from './input.js';
 import { Map } from './map.js';
@@ -2116,6 +2122,8 @@ function boot() {
   refreshOwned();
   UI.showMenu(game.state);
   UI.setHUD(game);
+  markTierOnBody();
+  if (DEVICE.tier === 'low') console.info('SkidZ: low-end device tier', DEVICE.reasons);
   document.body.dataset.gameReady = 'true';
   const params = new URLSearchParams(window.location.search);
   if (params.has('demo')) V1.demo(game, params.get('demo') || 'mira');

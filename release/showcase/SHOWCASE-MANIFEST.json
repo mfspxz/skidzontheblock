@@ -1,0 +1,44 @@
+{
+  "pack": "SkidZ Player Audit + Estate Showcase",
+  "staged": "2026-12-04",
+  "baseline_branch": "release-v16",
+  "baseline_commit": "8d7cb250928cdc6ea3cf09c345508f2aea2ede6a",
+  "audit_dedup": {
+    "uploaded_copies": 4,
+    "distinct_sha256": 1,
+    "byte_identical": true,
+    "verdict": "PROVEN \u2014 all four audit uploads are byte-identical; one canonical staged copy is used.",
+    "canonical_sha256": "957634385662c7efced4a4b75e45e6c411dc6e1d4b0c38afbc6e5f395576c0a8"
+  },
+  "uploads": [
+    {
+      "upload": "workspace/user/files/SKIDZ-PLAYER-AUDIT-AND-ESTATE-SHOWCASE_3_1sg2.md",
+      "bytes": 24380,
+      "sha256": "957634385662c7efced4a4b75e45e6c411dc6e1d4b0c38afbc6e5f395576c0a8"
+    },
+    {
+      "upload": "workspace/user/files/SKIDZ-PLAYER-AUDIT-AND-ESTATE-SHOWCASE__3__4_if9c.md",
+      "bytes": 24380,
+      "sha256": "957634385662c7efced4a4b75e45e6c411dc6e1d4b0c38afbc6e5f395576c0a8"
+    },
+    {
+      "upload": "workspace/user/files/SKIDZ-PLAYER-AUDIT-AND-ESTATE-SHOWCASE__2__5_fesg.md",
+      "bytes": 24380,
+      "sha256": "957634385662c7efced4a4b75e45e6c411dc6e1d4b0c38afbc6e5f395576c0a8"
+    },
+    {
+      "upload": "workspace/user/files/SKIDZ-PLAYER-AUDIT-AND-ESTATE-SHOWCASE__1__7_def5.md",
+      "bytes": 24380,
+      "sha256": "957634385662c7efced4a4b75e45e6c411dc6e1d4b0c38afbc6e5f395576c0a8"
+    },
+    {
+      "upload": "workspace/user/files/SKIDZ-SITUATED-EXPLORATION-NOTES_2_2pv0.md",
+      "bytes": 7925,
+      "sha256": "2cadf469541c7841b451405b9cc36198a5e5ba7c44d2f39348b372b8d6ee3118"
+    }
+  ],
+  "staged_files": {
+    "release/showcase/SKIDZ-PLAYER-AUDIT-AND-ESTATE-SHOWCASE.md": "957634385662c7efced4a4b75e45e6c411dc6e1d4b0c38afbc6e5f395576c0a8",
+    "release/showcase/SKIDZ-SITUATED-EXPLORATION-NOTES.md": "2cadf469541c7841b451405b9cc36198a5e5ba7c44d2f39348b372b8d6ee3118"
+  }
+}

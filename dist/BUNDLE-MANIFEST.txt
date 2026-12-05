@@ -1,9 +1,9 @@
-SkidZ on the Block — WO-011 offline bundle (v16, release closure: passes 140-146 + A52/Chromium 83 boot fix)
-Build-Id: skidz-bundle-v16-0de2d93a99a6
-Inventory-Sha256: 0de2d93a99a6d4b21e946af00bac0cef182d82477b3d1acf93380c14ccd72f1e
-Assembled: 2026-12-04 by the release-closure lane, from branch release-v16 at commit 75f2175 (base: deployed v15 source 746085b; merged main passes through 28bbf03; A52 fix commit 75f2175; clean worktree, no working-tree dirt rides in)
+SkidZ on the Block — WO-011 offline bundle (v17, EILEEN RUN: unblocked approach, one payout, a save that holds)
+Build-Id: skidz-bundle-v17-8e27be0ae2
+Inventory-Sha256: 8e27be0ae20cd103b247471e4d133c36521155b998da4ced044b49721b79ffd3
+Assembled: 2026-12-04 by the Eileen run lane, from branch release-v16 at fix commit 809ee0cf (on 55886185 EPIC4 showcase freeze, on 8d7cb250 Gonzo staging; base live build v16 97f52fe4)
 Assembly: rm -rf dist && cp -a client/. dist/ && find dist -name '*.sig' -delete && rm -rf dist/.edge-v1-* (full rebuild, under the v5 exclusion rule below)
-Assembly hygiene: inventory verified by construction — 624 content files. Derivation proven against v15: sorted "<path> <sha256>" lines + trailing newline, sha256 of the joined lines reproduces de6b534b1306 on the v15 dist exactly.
+Assembly hygiene: inventory verified by construction — 624 content files. Derivation proven against v15 and v16: sorted "<path> <sha256>" lines (this manifest excluded) + trailing newline, sha256 of the joined lines reproduces 0de2d93a99a6 on the v16 dist exactly.
 EXCLUSION RULE (v5, carried verbatim): the bundle EXCLUDES (a) *.sig sidecars (the standing rule) and (b) every .edge-v1-* directory (full Microsoft Edge BROWSER PROFILES).
-Gate: boot_test BOOT OK; tools/chromium83_boot_test.mjs CHROMIUM83 BOOT OK (unpatched control BOOT FAIL at v1-entities.js:1295); sw_guard_test 934/934; sw_cache_test PASS; bundle_test on this dist.
+Gate: boot_test BOOT OK; tools/chromium83_boot_test.mjs CHROMIUM83 BOOT OK; sw_guard_test 937/937; sw_cache_test PASS; jobs 47 + jobs2 26; dialogue 76+25+24 + UI OK; save_schema 30; wo011_save 9/9; secret_loop 21/21; eileen_run_test 12/12 + refresh 3/3 (the journey, walked); bundle_test on this dist (see receipts/DEPLOY-V17.md).
 Working-tree provenance: assembled in the dedicated release-v16 worktree; the main checkout's uncommitted ART-199 work was excluded by construction.

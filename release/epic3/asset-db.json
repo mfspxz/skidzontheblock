@@ -1,0 +1,4687 @@
+{
+ "meta": {
+  "name": "SkidZ EPIC3 Asset Database",
+  "version": "1.0-draft (parent freezes with the EPIC3 packet)",
+  "generatedBy": "release/epic3/gen_asset_db.py",
+  "humanBaseline": "size.heightRel/widthRel are relative to a standard human = 1.0/1.0",
+  "pigLaw": "ALL pigs: height 1.5-1.8x human, width 1.5-4x human. Super pig exception: height 1.5-3.0x, width 0.75-1.25x, 2% total spawn rate.",
+  "spawnMix": {
+   "human": 0.5,
+   "chauvinistPig": 0.3,
+   "lawAndInbroPig": 0.2,
+   "superPigShareOfTotal": 0.02
+  },
+  "busWrapRule": "1 in 5 buses carries a sarcastic vinyl wrap (class bus-wrap).",
+  "origins": "OPERATOR = Dec 4 2026 order verbatim; RECOVERED = prior estate canon (RECOVERED-CANON.md); INVENTED = East Van additions the operator ordered invented."
+ },
+ "assets": [
+  {
+   "id": "crutches-stolen",
+   "name": "Crutches (stolen off someone)",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "A pair of aluminium crutches carried or used as a slow hobble-aid; one grip wrapped in stolen hospital tape.",
+   "size": {
+    "heightRel": 0.95,
+    "widthRel": 0.5
+   },
+   "palette": "hospital silver, tape-white",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Used as mobility and as an improvised weapon pickup; original owner may appear and want them back.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "walker",
+   "name": "Walker",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Four-legged aluminium walker with tennis-ball feet, grocery bag hanging off the bar.",
+   "size": {
+    "heightRel": 0.9,
+    "widthRel": 0.7
+   },
+   "palette": "dull aluminium, yellow tennis-ball feet",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Slow shuffle; bag holds cans for the depot run.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "skateboard",
+   "name": "Skateboard",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Standard popsicle deck, worn graphic, one chipped tail.",
+   "size": {
+    "heightRel": 0.12,
+    "widthRel": 0.35
+   },
+   "palette": "deck graphic varies (percyphon)",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Fast on pavement, loud on brick; kickflip idle animation.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "longboard",
+   "name": "Longboard",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Long pintail deck, big soft wheels.",
+   "size": {
+    "heightRel": 0.12,
+    "widthRel": 0.45
+   },
+   "palette": "natural wood + percyphon graphic",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Cruises arterials; carves downhill toward the water.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "board-dog-tow",
+   "name": "Skateboard/longboard pulled by dog",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Rider on board, leash clipped to an eager street dog doing the pulling.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 0.8
+   },
+   "palette": "dog varies (see street-dog)",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Dog sets the speed; rider just steers and yells encouragement.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "bmx",
+   "name": "BMX",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "20-inch BMX, pegs, no brakes worth mentioning.",
+   "size": {
+    "heightRel": 0.75,
+    "widthRel": 0.5
+   },
+   "palette": "chrome / rattle-can black",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Hops curbs; couriers and teens.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "mountain-bike",
+   "name": "Mountain bike",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Front-suspension MTB, knobby tires, mud on the downtube.",
+   "size": {
+    "heightRel": 0.8,
+    "widthRel": 0.5
+   },
+   "palette": "mud-brown over percyphon frame colour",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Cuts through alleys and park trails.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "road-bike",
+   "name": "Road bike",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Drop-bar road bike, skinny tires, courier-grade lock coiled on the frame.",
+   "size": {
+    "heightRel": 0.85,
+    "widthRel": 0.45
+   },
+   "palette": "percyphon frame colour",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Fastest unpowered street vehicle; hates streetcar-track grooves (none here, hates potholes instead).",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "ebike",
+   "name": "E-bike",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Pedal-assist e-bike with fat battery downtube; delivery-bag variants common.",
+   "size": {
+    "heightRel": 0.85,
+    "widthRel": 0.55
+   },
+   "palette": "black battery slab, percyphon frame",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Whines faintly uphill; delivery riders swarm at meal hours.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "tricycle",
+   "name": "Tricycle",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Adult trike with a big rear basket full of cans and bottles.",
+   "size": {
+    "heightRel": 0.85,
+    "widthRel": 0.8
+   },
+   "palette": "rust red, tarp over the basket",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "The bottle-economy's pickup truck. Slow, unstoppable.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "etrike",
+   "name": "E-trike",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Electric trike, cargo box front or rear, high-vis flag.",
+   "size": {
+    "heightRel": 0.9,
+    "widthRel": 0.85
+   },
+   "palette": "safety orange flag",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Depot runs and accessibility transport; beeps in reverse.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "pedicab-full",
+   "name": "Full-size pedicab",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Three-wheel pedicab with passenger bench, canopy, MOTUS livery (rides F11/F12 canon).",
+   "size": {
+    "heightRel": 1.1,
+    "widthRel": 1.1
+   },
+   "palette": "canopy percyphon colour, warm string lights",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "The operator's own trade. Passengers wave hearts (WO-12 pedicab hearts).",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "wheelchair",
+   "name": "Wheelchair",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Manual wheelchair, spoke guards, gloves on the push rims.",
+   "size": {
+    "heightRel": 0.75,
+    "widthRel": 0.75
+   },
+   "palette": "percyphon frame + spoke-guard art",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Full street speed; ramps and dropped curbs are the fast lanes.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "wheelchair-electric",
+   "name": "Electric wheelchair",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Power chair with joystick pod and headrest; shopping bag on the back hook.",
+   "size": {
+    "heightRel": 0.85,
+    "widthRel": 0.8
+   },
+   "palette": "deep red / navy",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Quiet hum; curb-cut commuter, all weather.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "roller-blades",
+   "name": "Roller blades",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Inline skates, neon wheels, knee pads worn as fashion.",
+   "size": {
+    "heightRel": 1.02,
+    "widthRel": 0.4
+   },
+   "palette": "neon wheels",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Fast, wobbly on gravel; see the special Roller Girl entry.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "mobility-scooter",
+   "name": "Mobility scooter",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Four-wheel scooter with basket, flag, and at least one bumper sticker.",
+   "size": {
+    "heightRel": 0.85,
+    "widthRel": 0.8
+   },
+   "palette": "burgundy / teal",
+   "spawnZones": [
+    "sidewalk",
+    "dtes",
+    "commercial-drive",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Owns the sidewalk centre line; basket full of groceries and opinions.",
+   "spraypaintable": false,
+   "notes": "Personal mobility \u2014 rideable/stealable where sensible.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "roller-girl",
+   "name": "Roller Girl (special)",
+   "class": "mobility",
+   "origin": "OPERATOR",
+   "shape": "Vancouver celebrity on roller blades: retro quad-skate energy on inline wheels, flowing outfit, waves at everyone like the seawall is a parade.",
+   "size": {
+    "heightRel": 1.05,
+    "widthRel": 0.42
+   },
+   "palette": "rainbow retro, headband",
+   "spawnZones": [
+    "seawall",
+    "waterfront",
+    "gastown"
+   ],
+   "rarity": "rare",
+   "spawnWeight": 1,
+   "behaviour": "Loops the waterfront on a fixed joyful route; passing her grants a tiny morale/sanity tick; local-celebrity spawn, one at a time.",
+   "spraypaintable": false,
+   "notes": "SPECIAL ITEM per operator: roller blades special = Roller Girl, Vancouver celebrity.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "knife",
+   "name": "Knife",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Kitchen knife, taped handle.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "nunchucks",
+   "name": "Nunchucks",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Foam-padded practice chucks that still hurt.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "pipe-steel",
+   "name": "Steel pipe",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Length of galvanized steel pipe, threaded end.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "pipe-cast-iron",
+   "name": "Cast-iron pipe",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Short heavy cast-iron pipe section; two-hand energy.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "pipe-copper",
+   "name": "Copper pipe",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Bent copper pipe, green at the creases; also worth money at the scrap yard.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "bodega-knife-fashion",
+   "name": "Fashion bodega knife",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Gas-station folding knife with a mall-ninja graphic on the blade.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "ninja-sword",
+   "name": "Ninja sword",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Wall-hanger katana, stainless, mall-grade; the scabbard is the real weapon.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Claw hammer, jobsite-worn.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "sledgehammer",
+   "name": "Sledgehammer",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Full sledge; slow, final.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "tazer",
+   "name": "Tazer",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Handheld stun device, crackles when brandished.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "cattle-prod",
+   "name": "Cattle prod",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Long electric prod with a suspicious farm smell.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "machete",
+   "name": "Machete",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Brush machete, edge kept honest.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "broken-bottle",
+   "name": "Broken bottle",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Bottle neck with the classic jagged crown.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "brass-knuckles",
+   "name": "Brass knuckles",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Knuckle duster, pawn-shop shine.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "broom",
+   "name": "Broom",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Push broom; the janitor's lance.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dildo",
+   "name": "Dildo",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "A formidable rubber implement. Nobody asks.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "chain",
+   "name": "Chain",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Two feet of bike chain with a lock as a handle.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "two-by-four",
+   "name": "2x4",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Length of framing lumber with one nail of destiny.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "stick",
+   "name": "Stick",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "A good stick. It was a great stick, once.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "bear-mace",
+   "name": "Bear mace",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Bear spray canister, orange safety cap.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "axe-spray-flamethrower",
+   "name": "Axe body spray (flamethrower)",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Aerosol can + lighter = the bodega flamethrower. Short bursts, big opinions.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "glass-breaker",
+   "name": "Emergency car glass breaker",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Spring-loaded glass punch with a seatbelt cutter; pocket-sized mischief.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "sock-change",
+   "name": "Sock full of change",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Tube sock weighted with loonies and toonies; swings like a pension.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "eightball-sock",
+   "name": "8-ball in a sock",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Pool-hall classic: one billiard ball, one athletic sock.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "spray-paint-weapon",
+   "name": "Spray paint (weapon)",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "A rattle can used up close: blinding paint blast, then it's art supplies again.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "tranq-pipe",
+   "name": "Tranq pipe",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Improvised pipe passed hand to hand in the alleys; using it is a dice roll with the night.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "hockey-stick",
+   "name": "Hockey stick",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "Taped blade, senior flex; slapshot optional.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "weighted-gloves",
+   "name": "Weighted gloves",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "SAP/weighted-knuckle gloves; quiet and mean.",
+   "size": {
+    "heightRel": 0.3,
+    "widthRel": 0.15
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "World pickup (ACT to take) + shop/stash item; damage class by material weight.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dirty-rig-fent",
+   "name": "Dirty rig (fent)",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "A used rig carrying the fent debuff lottery; found in alleys, washrooms, and bad decisions.",
+   "size": {
+    "heightRel": 0.1,
+    "widthRel": 0.05
+   },
+   "palette": "biohazard amber",
+   "spawnZones": [
+    "alleys",
+    "washrooms",
+    "dtes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 3,
+   "behaviour": "Thrown/stab hazard: applies a random status from its variant; handling without gloves is its own gamble.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (dirty rig variants verbatim)"
+  },
+  {
+   "id": "dirty-rig-carfent",
+   "name": "Dirty rig (carfent)",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "A used rig carrying the carfent debuff lottery; found in alleys, washrooms, and bad decisions.",
+   "size": {
+    "heightRel": 0.1,
+    "widthRel": 0.05
+   },
+   "palette": "biohazard amber",
+   "spawnZones": [
+    "alleys",
+    "washrooms",
+    "dtes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 3,
+   "behaviour": "Thrown/stab hazard: applies a random status from its variant; handling without gloves is its own gamble.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (dirty rig variants verbatim)"
+  },
+  {
+   "id": "dirty-rig-aids",
+   "name": "Dirty rig (aids)",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "A used rig carrying the aids debuff lottery; found in alleys, washrooms, and bad decisions.",
+   "size": {
+    "heightRel": 0.1,
+    "widthRel": 0.05
+   },
+   "palette": "biohazard amber",
+   "spawnZones": [
+    "alleys",
+    "washrooms",
+    "dtes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 3,
+   "behaviour": "Thrown/stab hazard: applies a random status from its variant; handling without gloves is its own gamble.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (dirty rig variants verbatim)"
+  },
+  {
+   "id": "dirty-rig-mrsa",
+   "name": "Dirty rig (mrsa)",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "A used rig carrying the mrsa debuff lottery; found in alleys, washrooms, and bad decisions.",
+   "size": {
+    "heightRel": 0.1,
+    "widthRel": 0.05
+   },
+   "palette": "biohazard amber",
+   "spawnZones": [
+    "alleys",
+    "washrooms",
+    "dtes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 3,
+   "behaviour": "Thrown/stab hazard: applies a random status from its variant; handling without gloves is its own gamble.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (dirty rig variants verbatim)"
+  },
+  {
+   "id": "dirty-rig-rock",
+   "name": "Dirty rig (rock)",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "A used rig carrying the rock debuff lottery; found in alleys, washrooms, and bad decisions.",
+   "size": {
+    "heightRel": 0.1,
+    "widthRel": 0.05
+   },
+   "palette": "biohazard amber",
+   "spawnZones": [
+    "alleys",
+    "washrooms",
+    "dtes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 3,
+   "behaviour": "Thrown/stab hazard: applies a random status from its variant; handling without gloves is its own gamble.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (dirty rig variants verbatim)"
+  },
+  {
+   "id": "dirty-rig-side",
+   "name": "Dirty rig (side)",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "A used rig carrying the side debuff lottery; found in alleys, washrooms, and bad decisions.",
+   "size": {
+    "heightRel": 0.1,
+    "widthRel": 0.05
+   },
+   "palette": "biohazard amber",
+   "spawnZones": [
+    "alleys",
+    "washrooms",
+    "dtes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 3,
+   "behaviour": "Thrown/stab hazard: applies a random status from its variant; handling without gloves is its own gamble.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (dirty rig variants verbatim)"
+  },
+  {
+   "id": "dirty-rig-heroin",
+   "name": "Dirty rig (heroin)",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "A used rig carrying the heroin debuff lottery; found in alleys, washrooms, and bad decisions.",
+   "size": {
+    "heightRel": 0.1,
+    "widthRel": 0.05
+   },
+   "palette": "biohazard amber",
+   "spawnZones": [
+    "alleys",
+    "washrooms",
+    "dtes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 3,
+   "behaviour": "Thrown/stab hazard: applies a random status from its variant; handling without gloves is its own gamble.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (dirty rig variants verbatim)"
+  },
+  {
+   "id": "dirty-rig-parmesan",
+   "name": "Dirty rig (parmesan)",
+   "class": "weapon",
+   "origin": "OPERATOR",
+   "shape": "A used rig carrying the parmesan debuff lottery; found in alleys, washrooms, and bad decisions.",
+   "size": {
+    "heightRel": 0.1,
+    "widthRel": 0.05
+   },
+   "palette": "biohazard amber",
+   "spawnZones": [
+    "alleys",
+    "washrooms",
+    "dtes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 3,
+   "behaviour": "Thrown/stab hazard: applies a random status from its variant; handling without gloves is its own gamble.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (dirty rig variants verbatim)"
+  },
+  {
+   "id": "bus-r5-articulated",
+   "name": "R5 articulated bus (double-length)",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "60-foot (18.3 m) articulated RapidBus, green/blue RapidBus livery, three doors, accordion joint mid-body; runs the Hastings corridor Burrard <-> SFU.",
+   "size": {
+    "heightRel": 1.9,
+    "widthRel": 6.0
+   },
+   "palette": "RapidBus green with blue sweep",
+   "spawnZones": [
+    "hastings-corridor",
+    "r5-route"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Fast limited-stop runs on Hastings; all-door boarding; bends at the joint on corners.",
+   "spraypaintable": false,
+   "notes": "Real: R5 Hastings St RapidBus, 60-ft articulated buses (TransLink launch release; Wikipedia R5 Hastings St).",
+   "source": "Operator order 2026-12-04 + TransLink/Wikipedia (web, 2026-12-04)"
+  },
+  {
+   "id": "bus-standard-40",
+   "name": "Standard 40-ft bus",
+   "class": "vehicle",
+   "origin": "INVENTED",
+   "shape": "40-foot city bus, blue/white TransLink livery, bike rack on the nose.",
+   "size": {
+    "heightRel": 1.9,
+    "widthRel": 4.0
+   },
+   "palette": "TransLink blue/white",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Local routes; kneels at stops.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "bus-trolley",
+   "name": "Trolley bus",
+   "class": "vehicle",
+   "origin": "INVENTED",
+   "shape": "40-ft trolley bus under the wires, poles up; sparks at the frogs on rainy nights.",
+   "size": {
+    "heightRel": 1.95,
+    "widthRel": 4.0
+   },
+   "palette": "TransLink blue/white",
+   "spawnZones": [
+    "trolley-routes",
+    "main-st",
+    "broadway"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Bound to wired streets; dewires rarely and dramatically.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "vpd-charger",
+   "name": "VPD Dodge Charger Pursuit",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "Marked patrol sedan: white body, blue gradient door sweep with Haida eagle swoosh, 'Beyond the Call' on the trunk, light bar.",
+   "size": {
+    "heightRel": 0.95,
+    "widthRel": 2.0
+   },
+   "palette": "white/blue VPD livery",
+   "spawnZones": [
+    "citywide",
+    "dtes"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Primary patrol car; chase-capable.",
+   "spraypaintable": false,
+   "notes": "Real fleet: Dodge Charger Pursuit replaced the Crown Victoria fleet (Wikipedia VPD fleet list; Blue Line; 604 Now).",
+   "source": "Web research 2026-12-04: en.wikipedia.org/wiki/Vancouver_Police_Department"
+  },
+  {
+   "id": "vpd-interceptor-utility",
+   "name": "VPD Ford Police Interceptor Utility",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "Marked/unmarked Explorer-based SUV; the modern patrol and supervisor workhorse.",
+   "size": {
+    "heightRel": 1.1,
+    "widthRel": 2.1
+   },
+   "palette": "white/blue marked or plain unmarked",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Patrol + supervisor variants; AWD.",
+   "spraypaintable": false,
+   "notes": "Real fleet: Ford Police Interceptor Utility \u2014 marked, unmarked, and supervisor vehicles (Wikipedia VPD).",
+   "source": "Web research 2026-12-04: Wikipedia VPD"
+  },
+  {
+   "id": "vpd-escape",
+   "name": "VPD Ford Escape",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "Compact SUV in plain colours; community-policing and admin runs.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.9
+   },
+   "palette": "plain / light markings",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Low-profile presence.",
+   "spraypaintable": false,
+   "notes": "Operator-named; VPD operates assorted unmarked SUVs (Tahoe listed; Escape per operator recollection \u2014 flagged as operator-sourced).",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "vpd-paddywagon",
+   "name": "VPD prisoner transport van (paddy wagon)",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "Tall Mercedes-Benz Sprinter-style prisoner transport, small windows, rear cage doors.",
+   "size": {
+    "heightRel": 1.5,
+    "widthRel": 2.6
+   },
+   "palette": "white/blue VPD",
+   "spawnZones": [
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Loads arrestees at scenes; slow, heavy, final.",
+   "spraypaintable": false,
+   "notes": "604 Now (2013): VPD prisoner transports are Mercedes vans.",
+   "source": "Web research 2026-12-04: 604now.com"
+  },
+  {
+   "id": "vpd-unmarked",
+   "name": "VPD unmarked car",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "Any-model sedan, black Ford Interceptor Sedan demonstrators kept by the fleet are canon; hidden grille lights, extra antennas.",
+   "size": {
+    "heightRel": 0.95,
+    "widthRel": 2.0
+   },
+   "palette": "black / civilian colours",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Looks parked until it isn't.",
+   "spraypaintable": false,
+   "notes": "Real: two unmarked black Ford Police Interceptor Sedans kept (Wikipedia VPD).",
+   "source": "Web research 2026-12-04: Wikipedia VPD"
+  },
+  {
+   "id": "vpd-undercover",
+   "name": "VPD undercover car",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "Beat civilian car \u2014 minivan, old sedan, contractor truck; only the antennas and the patience give it away.",
+   "size": {
+    "heightRel": 0.95,
+    "widthRel": 2.0
+   },
+   "palette": "civilian, slightly too clean",
+   "spawnZones": [
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Surveillance; pairs with Undercoverpig (F13/pigs.js).",
+   "spraypaintable": false,
+   "notes": "Pairs with recovered pig canon: Undercoverpig, plainclothes.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "vpd-pickup",
+   "name": "VPD pickup truck",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "Ford F-150 traffic-authority pickup, light bar in the grille.",
+   "size": {
+    "heightRel": 1.1,
+    "widthRel": 2.2
+   },
+   "palette": "white/blue",
+   "spawnZones": [
+    "arterials",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Traffic enforcement and cone duty.",
+   "spraypaintable": false,
+   "notes": "Real: Ford F-150 (traffic authority), F-350 + Expedition (ERT) \u2014 Wikipedia VPD.",
+   "source": "Web research 2026-12-04: Wikipedia VPD"
+  },
+  {
+   "id": "vpd-bearcat",
+   "name": "VPD BearCat (ERT)",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "Lenco BearCat armoured rescue vehicle; the Cambli Thunder 1 ARV is its older sibling.",
+   "size": {
+    "heightRel": 1.6,
+    "widthRel": 2.8
+   },
+   "palette": "matte dark",
+   "spawnZones": [
+    "rare-response"
+   ],
+   "rarity": "rare",
+   "spawnWeight": 1,
+   "behaviour": "Arrives only for the worst nights; event vehicle, not traffic.",
+   "spraypaintable": false,
+   "notes": "Real: BearCat purchase approved; Cambli Thunder 1 delivered 2010 for ERT (Wikipedia VPD).",
+   "source": "Web research 2026-12-04: Wikipedia VPD"
+  },
+  {
+   "id": "translink-supervisor",
+   "name": "TransLink supervisor pickup/SUV",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "TransLink-liveried pickup or SUV with amber light bar; the uniform that can end a bus argument.",
+   "size": {
+    "heightRel": 1.1,
+    "widthRel": 2.1
+   },
+   "palette": "TransLink blue, amber bar",
+   "spawnZones": [
+    "bus-routes",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Parks at incidents and fare disputes; summons calm.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "cov-engineering",
+   "name": "City of Vancouver ENGINEERING vehicle",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "COV Engineering truck/van: city crest, 'ENGINEERING' door lettering, cones and a sign board in the back.",
+   "size": {
+    "heightRel": 1.1,
+    "widthRel": 2.2
+   },
+   "palette": "city white/green crest",
+   "spawnZones": [
+    "citywide",
+    "construction"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Owns every hole in the road; deploys cones, then tea.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "box-truck-logo",
+   "name": "Box truck (procedural business logo)",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "Cube van / box truck whose side logo is procedurally generated from Google business listings: name, trade, phone-ish digits, slogan \u2014 every truck a real-ish East Van business.",
+   "size": {
+    "heightRel": 1.5,
+    "widthRel": 2.8
+   },
+   "palette": "white box, percyphon-generated logo livery",
+   "spawnZones": [
+    "citywide",
+    "commercial-drive",
+    "industrial"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "FULLY SPRAYPAINTABLE \u2014 the box is a rolling wall; owners react to fresh tags.",
+   "spraypaintable": true,
+   "notes": "Logo text generated by percyphonai wordlist machinery from business-listing-shaped data (see PERCYPHON-WIRING.md).",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "cybertruck",
+   "name": "Cybertruck",
+   "class": "vehicle",
+   "origin": "RECOVERED",
+   "shape": "Stainless wedge. Angles only. Fully spraypaintable \u2014 the wedge begs for it.",
+   "size": {
+    "heightRel": 1.05,
+    "widthRel": 2.1
+   },
+   "palette": "bare stainless / fresh tags",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Existing behaviour canon: reckless swerve events (v1-entities.js, LIVE since 2026-11-23).",
+   "spraypaintable": true,
+   "notes": "",
+   "source": "client/js/v1-entities.js (existing in game)"
+  },
+  {
+   "id": "car-general",
+   "name": "General car mix",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "Sedans, hatchbacks, wagons, minivans in commuter colours; a few with roof boxes, one with a mattress strapped on.",
+   "size": {
+    "heightRel": 0.95,
+    "widthRel": 2.0
+   },
+   "palette": "percyphon commuter palette",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Background traffic; some stealable when parked.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "bike-tier-1",
+   "name": "Bicycle ($ tier)",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "$-tier bicycle: beater build, lock quality and theft-attractiveness scale with tier.",
+   "size": {
+    "heightRel": 0.8,
+    "widthRel": 0.5
+   },
+   "palette": "percyphon",
+   "spawnZones": [
+    "citywide",
+    "bike-routes"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Cyclist traffic + parked stock; higher tiers attract more thief attention (and better locks).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "bike-tier-2",
+   "name": "Bicycle ($$ tier)",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "$$-tier bicycle: mid build, lock quality and theft-attractiveness scale with tier.",
+   "size": {
+    "heightRel": 0.8,
+    "widthRel": 0.5
+   },
+   "palette": "percyphon",
+   "spawnZones": [
+    "citywide",
+    "bike-routes"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Cyclist traffic + parked stock; higher tiers attract more thief attention (and better locks).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "bike-tier-3",
+   "name": "Bicycle ($$$ tier)",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "$$$-tier bicycle: carbon build, lock quality and theft-attractiveness scale with tier.",
+   "size": {
+    "heightRel": 0.8,
+    "widthRel": 0.5
+   },
+   "palette": "percyphon",
+   "spawnZones": [
+    "citywide",
+    "bike-routes"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Cyclist traffic + parked stock; higher tiers attract more thief attention (and better locks).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "ebike-tier-2",
+   "name": "E-bike ($$ tier)",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "$$-tier e-bike: mid build, lock quality and theft-attractiveness scale with tier.",
+   "size": {
+    "heightRel": 0.8,
+    "widthRel": 0.5
+   },
+   "palette": "percyphon",
+   "spawnZones": [
+    "citywide",
+    "bike-routes"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Cyclist traffic + parked stock; higher tiers attract more thief attention (and better locks).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "ebike-tier-3",
+   "name": "E-bike ($$$ tier)",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "$$$-tier e-bike: premium build, lock quality and theft-attractiveness scale with tier.",
+   "size": {
+    "heightRel": 0.8,
+    "widthRel": 0.5
+   },
+   "palette": "percyphon",
+   "spawnZones": [
+    "citywide",
+    "bike-routes"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Cyclist traffic + parked stock; higher tiers attract more thief attention (and better locks).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "taxi",
+   "name": "Taxi",
+   "class": "vehicle",
+   "origin": "RECOVERED",
+   "shape": "Yellow-orange-black cab (existing canon livery).",
+   "size": {
+    "heightRel": 0.95,
+    "widthRel": 2.0
+   },
+   "palette": "yellow/orange/black",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Existing traffic type.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "client/js/v1-entities.js"
+  },
+  {
+   "id": "delivery-trucks",
+   "name": "Delivery trucks (UPS/FedEx/Amazon/Canada Post)",
+   "class": "vehicle",
+   "origin": "RECOVERED",
+   "shape": "Existing canon delivery fleet.",
+   "size": {
+    "heightRel": 1.3,
+    "widthRel": 2.4
+   },
+   "palette": "carrier liveries",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Existing traffic types.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "client/js/v1-entities.js"
+  },
+  {
+   "id": "fire-truck",
+   "name": "Fire truck",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "VFRS engine/ladder: red, chrome, lights for days.",
+   "size": {
+    "heightRel": 1.7,
+    "widthRel": 3.4
+   },
+   "palette": "fire red",
+   "spawnZones": [
+    "event-response"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 3,
+   "behaviour": "Responds to dumpster fires and calls; clears traffic by existing.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "ambulance",
+   "name": "Ambulance (BCAS)",
+   "class": "vehicle",
+   "origin": "OPERATOR",
+   "shape": "Mercedes-style ambulance van, BCEHS livery.",
+   "size": {
+    "heightRel": 1.4,
+    "widthRel": 2.5
+   },
+   "palette": "white/red",
+   "spawnZones": [
+    "event-response"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 4,
+   "behaviour": "Responds to ODs and injuries; the block's most-seen hero.",
+   "spraypaintable": false,
+   "notes": "604 Now: Vancouver's replacement ambulances are Mercedes vans.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "spray-box-truck",
+   "name": "Spray-paint box truck",
+   "class": "vehicle",
+   "origin": "RECOVERED",
+   "shape": "Existing canon: the pink spray box truck \u2014 a rolling legal wall.",
+   "size": {
+    "heightRel": 1.5,
+    "widthRel": 2.8
+   },
+   "palette": "hot pink",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Existing traffic type; spraypaintable by name and nature.",
+   "spraypaintable": true,
+   "notes": "",
+   "source": "client/js/v1-entities.js"
+  },
+  {
+   "id": "wrap-odp",
+   "name": "Sarcastic bus vinyl wrap",
+   "class": "bus-wrap",
+   "origin": "OPERATOR",
+   "shape": "\"YOUR RENT IS A FEATURE, NOT A BUG\" \u2014 a full-side wrap of a smiling condo tower stepping on a tent, brought to you by the city-wide ODP.",
+   "size": {
+    "heightRel": 1.9,
+    "widthRel": 4.0
+   },
+   "palette": "full-vinyl parody ad livery",
+   "spawnZones": [
+    "bus-routes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 20,
+   "behaviour": "Applied to exactly 1 in 5 buses (spawnWeight encodes the 20% rule across bus entries); slogan text drawn on the bus side.",
+   "spraypaintable": false,
+   "notes": "Operator: rip on the DTES TOPP, Vancouver TRPP, city-wide ODP, developers paying 120k, TransLink.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "wrap-topp",
+   "name": "Sarcastic bus vinyl wrap",
+   "class": "bus-wrap",
+   "origin": "OPERATOR",
+   "shape": "\"TOPP OF THE MARKET, BOTTOM OF THE LIST\" \u2014 the DTES TOPP rendered as a luxury-brand ad for a neighbourhood it is erasing.",
+   "size": {
+    "heightRel": 1.9,
+    "widthRel": 4.0
+   },
+   "palette": "full-vinyl parody ad livery",
+   "spawnZones": [
+    "bus-routes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 20,
+   "behaviour": "Applied to exactly 1 in 5 buses (spawnWeight encodes the 20% rule across bus entries); slogan text drawn on the bus side.",
+   "spraypaintable": false,
+   "notes": "Operator: rip on the DTES TOPP, Vancouver TRPP, city-wide ODP, developers paying 120k, TransLink.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "wrap-trpp",
+   "name": "Sarcastic bus vinyl wrap",
+   "class": "bus-wrap",
+   "origin": "OPERATOR",
+   "shape": "\"TRPP: TENANTS RETURNING PROMPTLY, PLEASE\" \u2014 fake TransLink-style courtesy notice wrap; the small print admits nobody is returning.",
+   "size": {
+    "heightRel": 1.9,
+    "widthRel": 4.0
+   },
+   "palette": "full-vinyl parody ad livery",
+   "spawnZones": [
+    "bus-routes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 20,
+   "behaviour": "Applied to exactly 1 in 5 buses (spawnWeight encodes the 20% rule across bus entries); slogan text drawn on the bus side.",
+   "spraypaintable": false,
+   "notes": "Operator: rip on the DTES TOPP, Vancouver TRPP, city-wide ODP, developers paying 120k, TransLink.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "wrap-120k",
+   "name": "Sarcastic bus vinyl wrap",
+   "class": "bus-wrap",
+   "origin": "OPERATOR",
+   "shape": "\"$120,000 SAYS THE PARKING SPACE GETS A SAY\" \u2014 developer-consultation wrap: a parking stall in a suit at a podium.",
+   "size": {
+    "heightRel": 1.9,
+    "widthRel": 4.0
+   },
+   "palette": "full-vinyl parody ad livery",
+   "spawnZones": [
+    "bus-routes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 20,
+   "behaviour": "Applied to exactly 1 in 5 buses (spawnWeight encodes the 20% rule across bus entries); slogan text drawn on the bus side.",
+   "spraypaintable": false,
+   "notes": "Operator: rip on the DTES TOPP, Vancouver TRPP, city-wide ODP, developers paying 120k, TransLink.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "wrap-translink",
+   "name": "Sarcastic bus vinyl wrap",
+   "class": "bus-wrap",
+   "origin": "OPERATOR",
+   "shape": "\"WE APOLOGIZE FOR THE CONVENIENCE\" \u2014 a TransLink apology wrap apologizing for apologizing; the bus is, of course, out of service.",
+   "size": {
+    "heightRel": 1.9,
+    "widthRel": 4.0
+   },
+   "palette": "full-vinyl parody ad livery",
+   "spawnZones": [
+    "bus-routes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 20,
+   "behaviour": "Applied to exactly 1 in 5 buses (spawnWeight encodes the 20% rule across bus entries); slogan text drawn on the bus side.",
+   "spraypaintable": false,
+   "notes": "Operator: rip on the DTES TOPP, Vancouver TRPP, city-wide ODP, developers paying 120k, TransLink.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "wrap-developer",
+   "name": "Sarcastic bus vinyl wrap",
+   "class": "bus-wrap",
+   "origin": "OPERATOR",
+   "shape": "\"COMING SOON: LUXURY AIR (BREATHING PERMIT PENDING)\" \u2014 presale wrap for a tower of studios named after the trees it removed.",
+   "size": {
+    "heightRel": 1.9,
+    "widthRel": 4.0
+   },
+   "palette": "full-vinyl parody ad livery",
+   "spawnZones": [
+    "bus-routes"
+   ],
+   "rarity": "uncommon",
+   "spawnWeight": 20,
+   "behaviour": "Applied to exactly 1 in 5 buses (spawnWeight encodes the 20% rule across bus entries); slogan text drawn on the bus side.",
+   "spraypaintable": false,
+   "notes": "Operator: rip on the DTES TOPP, Vancouver TRPP, city-wide ODP, developers paying 120k, TransLink.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "pig-skypig",
+   "name": "Skypig",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Transit overlord in SkyTrain-police dress: peaked cap, fare reader like a sceptre.",
+   "size": {
+    "heightRel": 1.7,
+    "widthRel": 2.2
+   },
+   "palette": "transit navy/gold",
+   "spawnZones": [
+    "skytrain",
+    "stations"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Fare-check, evict, detain, summon train pigs (pigs.js powers). Tier 3.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "pig-greenpig",
+   "name": "Greenpig (gang squad)",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Gang-squad commander in green: the escalation made flesh, raid vest over bulk.",
+   "size": {
+    "heightRel": 1.8,
+    "widthRel": 3.2
+   },
+   "palette": "gang-squad green",
+   "spawnZones": [
+    "streets",
+    "dtes"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Raid, detain, search, disperse, summon SWAT. Tier 4.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "pig-mallpig",
+   "name": "Mallpig",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Private-security mall guard, blazer two sizes optimistic.",
+   "size": {
+    "heightRel": 1.55,
+    "widthRel": 2.6
+   },
+   "palette": "mall-security blazer",
+   "spawnZones": [
+    "mall"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Trespass-warn, evict, hold-for-cop. Tier 1.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "pig-biipig",
+   "name": "Biipig (bylaw, green)",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Bylaw officer \u2014 'City Compliance' \u2014 green-pig variant per operator: clipboard, ticket book, hi-vis.",
+   "size": {
+    "heightRel": 1.6,
+    "widthRel": 2.4
+   },
+   "palette": "bylaw green + hi-vis",
+   "spawnZones": [
+    "streets",
+    "sidewalk",
+    "parks"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Fine, confiscate, move-along, ticket-cart. Tier 1. (Operator's 'bipigs (bylaw) green pigs'.)",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "pig-rcmpig",
+   "name": "RCMPig",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Port enforcer: red-serge echoes over working kit, coastal operations.",
+   "size": {
+    "heightRel": 1.75,
+    "widthRel": 2.4
+   },
+   "palette": "rcmp red/blue",
+   "spawnZones": [
+    "port",
+    "waterfront"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Inspect-cargo, detain, seal-zone, search. Tier 3.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "pig-swatpig",
+   "name": "SWATPig",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Heavy-response unit: armour over an already armoured silhouette.",
+   "size": {
+    "heightRel": 1.8,
+    "widthRel": 4.0
+   },
+   "palette": "matte black kit",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "On call only \u2014 never patrols; raid, breach, detain. Tier 5.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "pig-undercoverpig",
+   "name": "Undercoverpig",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Plainclothes: dressed as nobody, watching everybody; the silhouette gives it away at pig scale.",
+   "size": {
+    "heightRel": 1.65,
+    "widthRel": 2.0
+   },
+   "palette": "civilian drab",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Surveil, infiltrate, mark-target, summon-arrest. Tier 2.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "pig-inbro",
+   "name": "Inbro Society Pig",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Daywalker social pig: blazer, boat shoes, name-dropping aura; law by blacklist.",
+   "size": {
+    "heightRel": 1.7,
+    "widthRel": 1.8
+   },
+   "palette": "yacht-club pastel",
+   "spawnZones": [
+    "bars",
+    "society-rooms",
+    "downtown"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Work-the-room, name-drop, freeze-out, blacklist. Tier 2.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "pig-street-cop",
+   "name": "Street Cop (pigpig)",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Rank-and-file pigpig: the standard patrol body of the Pig Powers; glamorous, femme, drag, fishnets, queer and competent per F13 canon.",
+   "size": {
+    "heightRel": 1.65,
+    "widthRel": 2.8
+   },
+   "palette": "VPD blue",
+   "spawnZones": [
+    "streets",
+    "dtes"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Beat patrol; stop, move-along, detain, summon-backup. Tier 2. Cop shop is a giant muddy pig pen (WO-9).",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "pig-train-pig",
+   "name": "Train Pig",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Yard/train patrol pig, slightly different kit from street cops (WO-9).",
+   "size": {
+    "heightRel": 1.65,
+    "widthRel": 2.6
+   },
+   "palette": "rail navy",
+   "spawnZones": [
+    "rail-yards",
+    "skytrain"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Fare-check, evict, patrol-yard. Tier 2.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "chauvinist-skid",
+   "name": "Chauvinist Pig: Skid",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Streetwise slob, pig-bodied: catcall/follow behaviours (WO-12).",
+   "size": {
+    "heightRel": 1.6,
+    "widthRel": 2.6
+   },
+   "palette": "varies by subtype",
+   "spawnZones": [
+    "streets",
+    "bars",
+    "dtes",
+    "downtown"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Harasser machine from pigs.js: behaviour dealt by role and place (RFC-004 satire rules). Part of the 30% chauvinist-pig spawn share, assortment weighted by neighbourhood zone vibe.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "chauvinist-construction",
+   "name": "Chauvinist Pig: Construction Worker",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Old-school creep in hi-vis; scaffolding is his catwalk (WO-12).",
+   "size": {
+    "heightRel": 1.6,
+    "widthRel": 2.6
+   },
+   "palette": "varies by subtype",
+   "spawnZones": [
+    "streets",
+    "bars",
+    "dtes",
+    "downtown"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Harasser machine from pigs.js: behaviour dealt by role and place (RFC-004 satire rules). Part of the 30% chauvinist-pig spawn share, assortment weighted by neighbourhood zone vibe.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "chauvinist-suit",
+   "name": "Chauvinist Pig: Suit Guy",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Polished 'merit' professional; escalates politely (WO-12).",
+   "size": {
+    "heightRel": 1.6,
+    "widthRel": 2.6
+   },
+   "palette": "varies by subtype",
+   "spawnZones": [
+    "streets",
+    "bars",
+    "dtes",
+    "downtown"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Harasser machine from pigs.js: behaviour dealt by role and place (RFC-004 satire rules). Part of the 30% chauvinist-pig spawn share, assortment weighted by neighbourhood zone vibe.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "chauvinist-canucks-fan",
+   "name": "Chauvinist Pig: Canucks Fan",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Boys'-club die-hard, jersey over bulk; riot-adjacent on game nights (WO-12).",
+   "size": {
+    "heightRel": 1.6,
+    "widthRel": 2.6
+   },
+   "palette": "varies by subtype",
+   "spawnZones": [
+    "streets",
+    "bars",
+    "dtes",
+    "downtown"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Harasser machine from pigs.js: behaviour dealt by role and place (RFC-004 satire rules). Part of the 30% chauvinist-pig spawn share, assortment weighted by neighbourhood zone vibe.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "chauvinist-lounge-lizard",
+   "name": "Chauvinist Pig: Lounge Lizard",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Self-proclaimed ladies' man, cologne radius (WO-12).",
+   "size": {
+    "heightRel": 1.6,
+    "widthRel": 2.6
+   },
+   "palette": "varies by subtype",
+   "spawnZones": [
+    "streets",
+    "bars",
+    "dtes",
+    "downtown"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Harasser machine from pigs.js: behaviour dealt by role and place (RFC-004 satire rules). Part of the 30% chauvinist-pig spawn share, assortment weighted by neighbourhood zone vibe.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "chauvinist-old-man",
+   "name": "Chauvinist Pig: Old Man",
+   "class": "pig",
+   "origin": "RECOVERED",
+   "shape": "Cranky traditionalist; everything was better before (WO-12).",
+   "size": {
+    "heightRel": 1.6,
+    "widthRel": 2.6
+   },
+   "palette": "varies by subtype",
+   "spawnZones": [
+    "streets",
+    "bars",
+    "dtes",
+    "downtown"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Harasser machine from pigs.js: behaviour dealt by role and place (RFC-004 satire rules). Part of the 30% chauvinist-pig spawn share, assortment weighted by neighbourhood zone vibe.",
+   "spraypaintable": false,
+   "notes": "Proportions per operator law: 1.5-1.8x human height, 1.5-4x human width.",
+   "source": "RECOVERED: docs/ENEMY-ROSTER.md + client/js/systems/pigs.js (Wave B, commit d808c0d) + boards client/assets/enemies/official/"
+  },
+  {
+   "id": "pig-super",
+   "name": "Super Pig (North Van dynastic)",
+   "class": "pig",
+   "origin": "OPERATOR",
+   "shape": "RARE: skinny, towering old-money pig \u2014 1.5-3x human height at only 0.75-1.25x human fat; tailored everything, dynastic North Van wealth, inbred-aristocracy posture. Long tailored silhouette, signet energy.",
+   "size": {
+    "heightRel": 2.2,
+    "widthRel": 1.0
+   },
+   "palette": "north-shore tailoring, family-crest pastels",
+   "spawnZones": [
+    "north-van-adjacent",
+    "downtown",
+    "society-rooms"
+   ],
+   "rarity": "legendary",
+   "spawnWeight": 2,
+   "behaviour": "2% TOTAL spawn rate (operator law). Rare skinny tall super pig; where it walks, other pigs straighten up.",
+   "spraypaintable": false,
+   "notes": "Operator: 'rare skinny, tall north van inbred dynastic wealth super pigs 2% total spawn rate, .75-1.25 human fat 1.5-3x height'. Height range 1.5-3.0 encoded in notes; size.heightRel is the midpoint.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "human-skid",
+   "name": "Skid (human)",
+   "class": "human",
+   "origin": "OPERATOR",
+   "shape": "Street family: layered clothes, cart or bag, the block's true locals.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "percyphon layered generation (WO-11 tables)",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Foot population; Percyphon-generated variations (charactergen). Part of the 50% normal-human spawn share.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (archetype list) + WO-11 charactergen"
+  },
+  {
+   "id": "human-hipster",
+   "name": "Hipster",
+   "class": "human",
+   "origin": "OPERATOR",
+   "shape": "Fixed-gear energy, tote bag, strong opinions about natural wine.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "percyphon layered generation (WO-11 tables)",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Foot population; Percyphon-generated variations (charactergen). Part of the 50% normal-human spawn share.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (archetype list) + WO-11 charactergen"
+  },
+  {
+   "id": "human-ghetto",
+   "name": "Ghetto kid",
+   "class": "human",
+   "origin": "OPERATOR",
+   "shape": "Hoodie, bike, corner-posture; runs the block's informal logistics.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "percyphon layered generation (WO-11 tables)",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Foot population; Percyphon-generated variations (charactergen). Part of the 50% normal-human spawn share.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (archetype list) + WO-11 charactergen"
+  },
+  {
+   "id": "human-yuppie",
+   "name": "Yuppie",
+   "class": "human",
+   "origin": "OPERATOR",
+   "shape": "Lululemon-to-brunch pipeline; jogs past the crisis at 6 AM.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "percyphon layered generation (WO-11 tables)",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Foot population; Percyphon-generated variations (charactergen). Part of the 50% normal-human spawn share.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (archetype list) + WO-11 charactergen"
+  },
+  {
+   "id": "human-old-person",
+   "name": "Old person",
+   "class": "human",
+   "origin": "OPERATOR",
+   "shape": "Senior with walker or cane; has seen four versions of this neighbourhood and outlived three.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "percyphon layered generation (WO-11 tables)",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Foot population; Percyphon-generated variations (charactergen). Part of the 50% normal-human spawn share.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (archetype list) + WO-11 charactergen"
+  },
+  {
+   "id": "human-cool-azn",
+   "name": "Cool azn",
+   "class": "human",
+   "origin": "OPERATOR",
+   "shape": "Chinatown-to-Drive crossover style; auntie-approved fit, underground taste.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "percyphon layered generation (WO-11 tables)",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Foot population; Percyphon-generated variations (charactergen). Part of the 50% normal-human spawn share.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (archetype list) + WO-11 charactergen"
+  },
+  {
+   "id": "human-nerd",
+   "name": "Nerd",
+   "class": "human",
+   "origin": "OPERATOR",
+   "shape": "Backpack, handheld console, Steamworks-adjacent glow; knows the sewer map.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "percyphon layered generation (WO-11 tables)",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Foot population; Percyphon-generated variations (charactergen). Part of the 50% normal-human spawn share.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (archetype list) + WO-11 charactergen"
+  },
+  {
+   "id": "human-punk",
+   "name": "Punk",
+   "class": "human",
+   "origin": "INVENTED",
+   "shape": "East Van punk: studs, patches, a dog with a bandana (INVENTED addition in-register).",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "percyphon layered generation (WO-11 tables)",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Foot population; Percyphon-generated variations (charactergen). Part of the 50% normal-human spawn share.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (archetype list) + WO-11 charactergen"
+  },
+  {
+   "id": "human-courier",
+   "name": "Courier",
+   "class": "human",
+   "origin": "INVENTED",
+   "shape": "Delivery rider with a giant square backpack (INVENTED).",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "percyphon layered generation (WO-11 tables)",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Foot population; Percyphon-generated variations (charactergen). Part of the 50% normal-human spawn share.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (archetype list) + WO-11 charactergen"
+  },
+  {
+   "id": "human-busker",
+   "name": "Busker",
+   "class": "human",
+   "origin": "INVENTED",
+   "shape": "Guitar or accordion; the corner's unpaid radio (INVENTED).",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "percyphon layered generation (WO-11 tables)",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Foot population; Percyphon-generated variations (charactergen). Part of the 50% normal-human spawn share.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 (archetype list) + WO-11 charactergen"
+  },
+  {
+   "id": "spawn-mix-law",
+   "name": "POPULATION MIX LAW",
+   "class": "population-rule",
+   "origin": "OPERATOR",
+   "shape": "50% normal humans (foot population, percyphon-generated, all types) / 30% chauvinist pigs (assortment by subculture-hood-zone vibe of the DTES) / 20% law-enforcement + inbro pigs. Super pigs: 2% of TOTAL spawns, inside the law share's tail. Pigs always 1.5-1.8x height, 1.5-4x fat (super pigs excepted per their entry).",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "n/a",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Governs every foot-pop spawn roll; zone vibe tables weight chauvinist subtypes.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "pigeon",
+   "name": "Pigeon (cute)",
+   "class": "critter",
+   "origin": "OPERATOR",
+   "shape": "Plump city pigeon, iridescent neck, one brave foot.",
+   "size": {
+    "heightRel": 0.18,
+    "widthRel": 0.2
+   },
+   "palette": "grey + oil-slick green/purple neck",
+   "spawnZones": [
+    "citywide",
+    "pigeon-park"
+   ],
+   "rarity": "Flocks; scatters at feet and spray; the park's namesake citizens.",
+   "spawnWeight": 10,
+   "behaviour": "",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "rat",
+   "name": "Rat",
+   "class": "critter",
+   "origin": "OPERATOR",
+   "shape": "Sewer-to-alley commuter with a pizza-crumb agenda.",
+   "size": {
+    "heightRel": 0.15,
+    "widthRel": 0.25
+   },
+   "palette": "brown-grey",
+   "spawnZones": [
+    "alleys",
+    "sewers",
+    "dumpsters"
+   ],
+   "rarity": "Dusk-active; dumpster-dives in parallel with the humans.",
+   "spawnWeight": 10,
+   "behaviour": "",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "raccoon",
+   "name": "Raccoon (rare spawn)",
+   "class": "critter",
+   "origin": "OPERATOR",
+   "shape": "Masked trash panda, washing its food in a piss puddle it has judged acceptable.",
+   "size": {
+    "heightRel": 0.35,
+    "widthRel": 0.5
+   },
+   "palette": "bandit grey",
+   "spawnZones": [
+    "alleys",
+    "parks",
+    "chinatown"
+   ],
+   "rarity": "rare",
+   "spawnWeight": 2,
+   "behaviour": "Rare night spawn; opens bins that defeat everyone else.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "street-dog",
+   "name": "Street dog",
+   "class": "critter",
+   "origin": "OPERATOR",
+   "shape": "Off-leash block dog: pitty mixes, a chiweenie tyrant, one ancient lab; some tow skateboards (see board-dog-tow).",
+   "size": {
+    "heightRel": 0.5,
+    "widthRel": 0.5
+   },
+   "palette": "varies",
+   "spawnZones": [
+    "dtes",
+    "citywide"
+   ],
+   "rarity": "Follows owners, guards carts and tents; Dogs Heavens gang membership where zoned.",
+   "spawnWeight": 10,
+   "behaviour": "",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 ('street dogs as well of course')"
+  },
+  {
+   "id": "legend-mrsa-man",
+   "name": "The Literal Giant MRSA Man",
+   "class": "legend",
+   "origin": "OPERATOR",
+   "shape": "A literal giant made of the block's infections: towering, scarred, shambling \u2014 the MRSA mutant presence of WO-10 grown to boss scale.",
+   "size": {
+    "heightRel": 2.6,
+    "widthRel": 2.2
+   },
+   "palette": "wound reds, bandage whites",
+   "spawnZones": [
+    "oppenheimer-park",
+    "dtes"
+   ],
+   "rarity": "legendary",
+   "spawnWeight": 1,
+   "behaviour": "Rare spawn, sometimes at Oppenheimer Park at night; contact applies MRSA status; the swarm (street-life.json MRSA mutants) attends him.",
+   "spraypaintable": false,
+   "notes": "RECOVERED base: MRSA mutants as dealt street presence, client/data/street-life.json (WO-10) + docs/WORK-ORDER-WORLD-EXPANSION.md:133. Giant boss form is the operator's Dec 4 escalation.",
+   "source": "Operator order 2026-12-04 + street-life.json WO-10"
+  },
+  {
+   "id": "legend-sticky-needle-guy",
+   "name": "Sticky Needle Guy",
+   "class": "legend",
+   "origin": "OPERATOR",
+   "shape": "A gaunt figure trailing found rigs that stick to everything he brushes \u2014 the block's walking sharps container, feared and pitied.",
+   "size": {
+    "heightRel": 1.05,
+    "widthRel": 0.7
+   },
+   "palette": "stained hi-vis over grey",
+   "spawnZones": [
+    "alleys",
+    "dtes",
+    "washrooms"
+   ],
+   "rarity": "legendary",
+   "spawnWeight": 1,
+   "behaviour": "Rare spawn; brushing past him can stick a dirty-rig debuff (see dirty rig entries); dogs give him a wide, respectful berth.",
+   "spraypaintable": false,
+   "notes": "Operator-named Dec 4. No prior estate description found in searched sources (see RECOVERED-CANON.md coverage) \u2014 description authored from the name per operator order.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "legend-illuminaughty",
+   "name": "The Illuminaughty",
+   "class": "legend",
+   "origin": "OPERATOR",
+   "shape": "The Robed Ones' public face: a single robed figure with a chalk-eye sigil, gold ring, and minutes of a meeting you were not invited to.",
+   "size": {
+    "heightRel": 1.1,
+    "widthRel": 0.9
+   },
+   "palette": "black robe, gold accents",
+   "spawnZones": [
+    "sewers",
+    "cordova-main",
+    "alleys"
+   ],
+   "rarity": "legendary",
+   "spawnWeight": 1,
+   "behaviour": "Rare spawn from the sewer layer to the street; where he stands, chanting in an unknown meter; vanishes around bends.",
+   "spraypaintable": false,
+   "notes": "RECOVERED base: 'illuminati-cultist / The Robed Ones', client/data/sewers.json cryptids (WO-14), evidence-chain spawn dials included there.",
+   "source": "Operator order 2026-12-04 + sewers.json WO-14"
+  },
+  {
+   "id": "legend-reptilian",
+   "name": "The Reptilian",
+   "class": "legend",
+   "origin": "RECOVERED",
+   "shape": "The tall one, standing in the trunk main, polite as a landlord. Three-toed prints, widely spaced.",
+   "size": {
+    "heightRel": 1.9,
+    "widthRel": 0.9
+   },
+   "palette": "scaled green-grey",
+   "spawnZones": [
+    "sewers"
+   ],
+   "rarity": "legendary",
+   "spawnWeight": 1,
+   "behaviour": "Sewer cryptid on the WO-14 evidence chain: tracks -> sounds -> glimpse -> body (0.06 x 0.18 x 0.045 per type per night, storm x1.8, max 1 body/night).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "client/data/sewers.json cryptids + receipts/WO14-SEWERS.md"
+  },
+  {
+   "id": "legend-grey",
+   "name": "The Grey",
+   "class": "legend",
+   "origin": "RECOVERED",
+   "shape": "Two black lenses at grate height, level with yours, gone.",
+   "size": {
+    "heightRel": 1.3,
+    "widthRel": 0.6
+   },
+   "palette": "grey",
+   "spawnZones": [
+    "sewers"
+   ],
+   "rarity": "legendary",
+   "spawnWeight": 1,
+   "behaviour": "Sewer cryptid, WO-14 evidence chain (see Reptilian entry).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "client/data/sewers.json cryptids"
+  },
+  {
+   "id": "legend-mole-elder",
+   "name": "The Mole Elder",
+   "class": "legend",
+   "origin": "RECOVERED",
+   "shape": "The eldest of the under-people, who remembers the surface streets from before the surface did; knocking code three, three, two.",
+   "size": {
+    "heightRel": 0.8,
+    "widthRel": 0.8
+   },
+   "palette": "earth tones, headlamp",
+   "spawnZones": [
+    "sewers"
+   ],
+   "rarity": "legendary",
+   "spawnWeight": 1,
+   "behaviour": "Sewer cryptid, WO-14 evidence chain.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "client/data/sewers.json cryptids"
+  },
+  {
+   "id": "zone-carrall-spanish-gangs",
+   "name": "Carrall St \u2014 Spanish gangs + the west pub",
+   "class": "zone-population",
+   "origin": "OPERATOR",
+   "shape": "Spanish gangs hold Carrall; the west pub is their parliament \u2014 music, dominoes energy, colours worn openly.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per zone",
+   "spawnZones": [
+    "Carrall St"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Zone population override: these groups dominate their zone's spawn table at their hours.",
+   "spraypaintable": false,
+   "notes": "WO-10 (WORK-ORDER-WORLD-EXPANSION.md) already canonized Pigeon Park smokes + native hustles geography; Dec 4 order extends and rules the rest.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "zone-pigeon-park-smokes",
+   "name": "Pigeon Park \u2014 smokes dealers",
+   "class": "zone-population",
+   "origin": "OPERATOR",
+   "shape": "Smokes sellers on the NW corner and the street going north (WO-10 canon: buy cheap smokes there); pigeons officiate.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per zone",
+   "spawnZones": [
+    "Pigeon Park (Pioneer Place)"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Zone population override: these groups dominate their zone's spawn table at their hours.",
+   "spraypaintable": false,
+   "notes": "WO-10 (WORK-ORDER-WORLD-EXPANSION.md) already canonized Pigeon Park smokes + native hustles geography; Dec 4 order extends and rules the rest.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "zone-hookers-shelters",
+   "name": "Carrall / Abbott / Cordova \u2014 hookers from the women's shelters",
+   "class": "zone-population",
+   "origin": "OPERATOR",
+   "shape": "Hookers permeating out from the women's shelters along the Carrall-Abbott-Cordova triangle; working strolls, lookouts, regulars.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per zone",
+   "spawnZones": [
+    "Carrall, Abbott, Cordova"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Zone population override: these groups dominate their zone's spawn table at their hours.",
+   "spraypaintable": false,
+   "notes": "WO-10 (WORK-ORDER-WORLD-EXPANSION.md) already canonized Pigeon Park smokes + native hustles geography; Dec 4 order extends and rules the rest.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "zone-hookers-dunlevy-pandora",
+   "name": "Dunlevy & Hastings + Pandora \u2014 hookers",
+   "class": "zone-population",
+   "origin": "OPERATOR",
+   "shape": "Second stroll: Dunlevy & Hastings and out toward Pandora.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per zone",
+   "spawnZones": [
+    "Dunlevy & Hastings; Pandora Ave"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Zone population override: these groups dominate their zone's spawn table at their hours.",
+   "spraypaintable": false,
+   "notes": "WO-10 (WORK-ORDER-WORLD-EXPANSION.md) already canonized Pigeon Park smokes + native hustles geography; Dec 4 order extends and rules the rest.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "zone-natives-columbia-gore",
+   "name": "North side Columbia->Gore \u2014 Natives",
+   "class": "zone-population",
+   "origin": "OPERATOR",
+   "shape": "Native hustles and family on the north side (WO-10 canon: the native hustles, Hastings north side going east) \u2014 EXCEPT in front of OPS/Insite.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per zone",
+   "spawnZones": [
+    "N side of Hastings, Columbia to Gore"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Zone population override: these groups dominate their zone's spawn table at their hours.",
+   "spraypaintable": false,
+   "notes": "WO-10 (WORK-ORDER-WORLD-EXPANSION.md) already canonized Pigeon Park smokes + native hustles geography; Dec 4 order extends and rules the rest.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "zone-dogs-heavens-ops",
+   "name": "In front of OPS/Insite \u2014 Dogs Heavens gang",
+   "class": "zone-population",
+   "origin": "OPERATOR",
+   "shape": "Dogs Heavens gang holds the OPS/Insite frontage: street dogs and their people, a pack with a code.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per zone",
+   "spawnZones": [
+    "OPS / Insite frontage, Hastings"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Zone population override: these groups dominate their zone's spawn table at their hours.",
+   "spraypaintable": false,
+   "notes": "WO-10 (WORK-ORDER-WORLD-EXPANSION.md) already canonized Pigeon Park smokes + native hustles geography; Dec 4 order extends and rules the rest.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "zone-dogs-heavens-gore-south",
+   "name": "South side on Gore \u2014 Dogs Heavens",
+   "class": "zone-population",
+   "origin": "OPERATOR",
+   "shape": "Dogs Heavens' south-side chapter on Gore.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per zone",
+   "spawnZones": [
+    "S side at Gore"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Zone population override: these groups dominate their zone's spawn table at their hours.",
+   "spraypaintable": false,
+   "notes": "WO-10 (WORK-ORDER-WORLD-EXPANSION.md) already canonized Pigeon Park smokes + native hustles geography; Dec 4 order extends and rules the rest.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "zone-chinatown-triad-elders",
+   "name": "Chinatown \u2014 elderly Chinese triad men",
+   "class": "zone-population",
+   "origin": "OPERATOR",
+   "shape": "Elderly Chinese criminal triad men: tea, chess, mahjong, and phones that settle things; quiet, courteous, absolute.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per zone",
+   "spawnZones": [
+    "Chinatown (Pender/Keefer/Main)"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Zone population override: these groups dominate their zone's spawn table at their hours.",
+   "spraypaintable": false,
+   "notes": "WO-10 (WORK-ORDER-WORLD-EXPANSION.md) already canonized Pigeon Park smokes + native hustles geography; Dec 4 order extends and rules the rest.",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-hobo-sitting",
+   "name": "Hobo sitting",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Seated figure against a wall, sign optional, cup out.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-hobo-sleeping",
+   "name": "Hobo sleeping",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Sleeping figure on cardboard or a bench; the block steps around.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-cardboard",
+   "name": "Cardboard bedding / cardboard castles",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Flattened boxes to full cardboard castles with turrets of milk crates.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-umbrella",
+   "name": "Umbrellas",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Rain umbrellas up and collapsed; the city's true flag.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-tent-night",
+   "name": "Tents at night",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Night tents along Hastings and side streets; zipped, glowing faintly.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-bonfire",
+   "name": "Little bonfires",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Barrel and pallet bonfires; warmth, sparks, stories.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-shopping-cart",
+   "name": "Shopping carts",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Carts as homes, trucks, and filing systems; the block's real fleet.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-tarp",
+   "name": "Tarps",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Blue tarps over everything the rain wants.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-sro-gathering",
+   "name": "Skidz gatherings in front of SROs",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Groups in front of every SRO up Hastings and the side streets: chairs, smokes, news, weather.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-piss-puddle",
+   "name": "Piss puddles",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Many more piss puddles; Piss Alley earns its name (WO-10).",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-garbage",
+   "name": "Garbage",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Wind-sorted garbage drifts; gulls arbitrate.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-dumpster-diver",
+   "name": "Dumpster divers",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Divers in and around the bins; finds announced like lottery wins.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-cleaner",
+   "name": "People cleaning up",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Orange-vest and volunteer cleaners; the block sweeping itself (WO-15 washroom attendants' kin).",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-dumpster-fire",
+   "name": "Dumpster fires",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Full-send bin fires; fire truck dispatch event chained to it.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "dress-ads",
+   "name": "Ads",
+   "class": "street-dressing",
+   "origin": "OPERATOR",
+   "shape": "Posters, wheatpaste, fake luxury-condo ads (see bus wraps) and real show bills.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "event-murder-scene",
+   "name": "Murder scene",
+   "class": "ambient-event",
+   "origin": "OPERATOR",
+   "shape": "Tape, chalk, quiet pigs, quieter crowd; rare, sombre, the block goes still.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "event-od-response",
+   "name": "OD + ambulance response",
+   "class": "ambient-event",
+   "origin": "OPERATOR",
+   "shape": "Ambient OD with fall-down (WO-10 canon), naloxone, ambulance arrival.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "event-arrest",
+   "name": "Arrest in progress",
+   "class": "ambient-event",
+   "origin": "OPERATOR",
+   "shape": "Pigs effecting an arrest; crowd commentary; paddy wagon inbound.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "event-conga",
+   "name": "Ken Sim conga line",
+   "class": "ambient-event",
+   "origin": "RECOVERED",
+   "shape": "RECOVERED: lines of 13-25 cardboard-sign jock guys, sign backs 'Ken Sim! Prz herp!', chanting 'bro bro bro bro' (WO-10).",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "per item",
+   "spawnZones": [
+    "dtes",
+    "hastings",
+    "alleys",
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Ambient dressing/event layer; density scales with the density dials (street-life.json).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04 + WO-10"
+  },
+  {
+   "id": "inv-drive-italian-nonni",
+   "name": "Commercial Drive nonni",
+   "class": "human",
+   "origin": "INVENTED",
+   "shape": "Nonni on benches outside the Italian cafes, judging everyone's parking since 1974.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "in-register percyphon variation",
+   "spawnZones": [
+    "commercial-drive"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Invented East Van colour, same register; marked INVENTED per operator order to add more.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Invented for EPIC3 (operator ordered additions)"
+  },
+  {
+   "id": "inv-drive-dykes-on-bikes",
+   "name": "Dykes on Bikes patio crew",
+   "class": "human",
+   "origin": "INVENTED",
+   "shape": "Motorcycle leathers at the Drive patios; the friendliest security in East Van.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "in-register percyphon variation",
+   "spawnZones": [
+    "commercial-drive"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Invented East Van colour, same register; marked INVENTED per operator order to add more.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Invented for EPIC3 (operator ordered additions)"
+  },
+  {
+   "id": "inv-strathcona-porch",
+   "name": "Strathcona porch sitters",
+   "class": "human",
+   "origin": "INVENTED",
+   "shape": "Porch and garden people of Strathcona: heritage houses, free libraries, strong lemonade.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "in-register percyphon variation",
+   "spawnZones": [
+    "strathcona"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Invented East Van colour, same register; marked INVENTED per operator order to add more.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Invented for EPIC3 (operator ordered additions)"
+  },
+  {
+   "id": "inv-gw-drum-circle",
+   "name": "Grandview-Woodland drum circle",
+   "class": "human",
+   "origin": "INVENTED",
+   "shape": "Park drum circle with two dogs asleep through all of it.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "in-register percyphon variation",
+   "spawnZones": [
+    "grandview-woodland",
+    "parks"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Invented East Van colour, same register; marked INVENTED per operator order to add more.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Invented for EPIC3 (operator ordered additions)"
+  },
+  {
+   "id": "inv-trout-lake-market",
+   "name": "Trout Lake market crowd",
+   "class": "human",
+   "origin": "INVENTED",
+   "shape": "Farmers-market families, buskers, and one man buying only garlic.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "in-register percyphon variation",
+   "spawnZones": [
+    "trout-lake"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Invented East Van colour, same register; marked INVENTED per operator order to add more.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Invented for EPIC3 (operator ordered additions)"
+  },
+  {
+   "id": "inv-hastings-sunrise-bakers",
+   "name": "Hastings-Sunrise bakery line",
+   "class": "human",
+   "origin": "INVENTED",
+   "shape": "The morning line at the Italian bakeries; nonnas with strategy.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "in-register percyphon variation",
+   "spawnZones": [
+    "hastings-sunrise"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Invented East Van colour, same register; marked INVENTED per operator order to add more.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Invented for EPIC3 (operator ordered additions)"
+  },
+  {
+   "id": "inv-renfrew-ravers",
+   "name": "Renfrew raver spill-out",
+   "class": "human",
+   "origin": "INVENTED",
+   "shape": "Warehouse-party spill-out at dawn near Renfrew: glitter, earplugs, regrets, breakfast.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "in-register percyphon variation",
+   "spawnZones": [
+    "renfrew"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Invented East Van colour, same register; marked INVENTED per operator order to add more.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Invented for EPIC3 (operator ordered additions)"
+  },
+  {
+   "id": "inv-seawall-runner",
+   "name": "Seawall resolution runner",
+   "class": "human",
+   "origin": "INVENTED",
+   "shape": "January-energy runner, all year, in shorts, in the rain.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "in-register percyphon variation",
+   "spawnZones": [
+    "seawall"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Invented East Van colour, same register; marked INVENTED per operator order to add more.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Invented for EPIC3 (operator ordered additions)"
+  },
+  {
+   "id": "inv-cargo-bike-parent",
+   "name": "Cargo-bike parent",
+   "class": "mobility",
+   "origin": "INVENTED",
+   "shape": "Longtail cargo bike with two kids, a dog, and a week of groceries.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "in-register percyphon variation",
+   "spawnZones": [
+    "citywide",
+    "bike-routes"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Invented East Van colour, same register; marked INVENTED per operator order to add more.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Invented for EPIC3 (operator ordered additions)"
+  },
+  {
+   "id": "inv-rain-couver-umbrella-duel",
+   "name": "Umbrella duelists",
+   "class": "ambient-event",
+   "origin": "INVENTED",
+   "shape": "Two umbrellas, one narrow sidewalk, zero yields: a Vancouver standoff.",
+   "size": {
+    "heightRel": 1.0,
+    "widthRel": 1.0
+   },
+   "palette": "in-register percyphon variation",
+   "spawnZones": [
+    "sidewalk"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Invented East Van colour, same register; marked INVENTED per operator order to add more.",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Invented for EPIC3 (operator ordered additions)"
+  },
+  {
+   "id": "radio-false-soft-rock",
+   "name": "FALSE SOFT ROCK",
+   "class": "radio-station",
+   "origin": "OPERATOR",
+   "shape": "Soft rock that is lying to you: yacht-adjacent Vancouver ballads, sax where no sax should be, DJs named after weather.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "audio",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "GTA-style station: MIDI track rotation + generated TTS DJ idents/patter between tracks (see PERCYPHON-WIRING.md radio section).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "radio-rock-and-roldies",
+   "name": "ROCK AND ROLDIES",
+   "class": "radio-station",
+   "origin": "OPERATOR",
+   "shape": "Classic rock + oldies: the Trooper/Prism/Loverboy canon on eternal rotation; 'roldies' are oldies that roll.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "audio",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "GTA-style station: MIDI track rotation + generated TTS DJ idents/patter between tracks (see PERCYPHON-WIRING.md radio section).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "radio-workin-manns",
+   "name": "WORKIN MANNS",
+   "class": "radio-station",
+   "origin": "OPERATOR",
+   "shape": "Blue-collar anthems for the ride to site: working-for-the-weekend music, traffic, and tool-belt horoscopes.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "audio",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "GTA-style station: MIDI track rotation + generated TTS DJ idents/patter between tracks (see PERCYPHON-WIRING.md radio section).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "radio-top-shawty",
+   "name": "TOP SHAWTY",
+   "class": "radio-station",
+   "origin": "OPERATOR",
+   "shape": "Top-40 pop: Mission's own Carly Rae, bbno$, Peach Pit; chart talk every six minutes.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "audio",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "GTA-style station: MIDI track rotation + generated TTS DJ idents/patter between tracks (see PERCYPHON-WIRING.md radio section).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "radio-call-edge",
+   "name": "CALL EDGE",
+   "class": "radio-station",
+   "origin": "OPERATOR",
+   "shape": "The edge: Skinny Puppy to Japandroids \u2014 Vancouver alternative, industrial, and art-damage, late-night heavy.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "audio",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "GTA-style station: MIDI track rotation + generated TTS DJ idents/patter between tracks (see PERCYPHON-WIRING.md radio section).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "radio-cee-bee-cee",
+   "name": "CEE BEE CEE RADIO OHS",
+   "class": "radio-station",
+   "origin": "OPERATOR",
+   "shape": "Public-radio parody: gentle CanCon eclecticism, documentary minutes, and a host who says 'oh' at everything. Radio Ohs.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "audio",
+   "spawnZones": [
+    "citywide"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "GTA-style station: MIDI track rotation + generated TTS DJ idents/patter between tracks (see PERCYPHON-WIRING.md radio section).",
+   "spraypaintable": false,
+   "notes": "",
+   "source": "Operator order 2026-12-04"
+  },
+  {
+   "id": "track-00",
+   "name": "Terry Jacks \u2014 Seasons in the Sun",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1970s, assigned to radio-false-soft-rock.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver-produced (Poppy Family, Vancouver). LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-01",
+   "name": "The Poppy Family \u2014 Which Way You Goin' Billy?",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1970s, assigned to radio-cee-bee-cee.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-02",
+   "name": "Chilliwack \u2014 Lonesome Mary",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1970s, assigned to radio-rock-and-roldies.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-03",
+   "name": "Skylark \u2014 Wildflower",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1970s, assigned to radio-false-soft-rock.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Victoria BC \u2014 flagged BC, not Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-04",
+   "name": "Prism \u2014 Spaceship Superstar",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1970s, assigned to radio-rock-and-roldies.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-05",
+   "name": "Trooper \u2014 We're Here for a Good Time (Not a Long Time)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1970s, assigned to radio-workin-manns.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-06",
+   "name": "Trooper \u2014 Raise a Little Hell",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1970s, assigned to radio-rock-and-roldies.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-07",
+   "name": "D.O.A. \u2014 Disco Sucks",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1970s, assigned to radio-call-edge.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Burnaby/Vancouver hardcore. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-08",
+   "name": "Doug and the Slugs \u2014 Too Bad",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1980s, assigned to radio-rock-and-roldies.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-09",
+   "name": "The Payolas \u2014 Eyes of a Stranger",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1980s, assigned to radio-call-edge.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-10",
+   "name": "Loverboy \u2014 Working for the Weekend",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1980s, assigned to radio-workin-manns.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Formed Calgary, made in Vancouver studios \u2014 flagged. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-11",
+   "name": "Loverboy \u2014 Turn Me Loose",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1980s, assigned to radio-rock-and-roldies.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Formed Calgary \u2014 flagged. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-12",
+   "name": "Chilliwack \u2014 My Girl (Gone, Gone, Gone)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1980s, assigned to radio-rock-and-roldies.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-13",
+   "name": "Bryan Adams \u2014 Run to You",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1980s, assigned to radio-false-soft-rock.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Career built in Vancouver (North Van) \u2014 flagged. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-14",
+   "name": "Bryan Adams \u2014 Cuts Like a Knife",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1980s, assigned to radio-workin-manns.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver-based era \u2014 flagged. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-15",
+   "name": "Skinny Puppy (style slot) \u2014 Down in the Bottom (industrial pastiche slot)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1980s, assigned to radio-call-edge.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver industrial \u2014 pastiche arrangement, no master audio. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-16",
+   "name": "54-40 \u2014 I Go Blind",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1980s, assigned to radio-cee-bee-cee.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Tsawwassen/Delta BC. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-17",
+   "name": "Spirit of the West \u2014 Home for a Rest",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1990s, assigned to radio-cee-bee-cee.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver/North Van. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-18",
+   "name": "Spirit of the West \u2014 And If Venice Is Sinking",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1990s, assigned to radio-false-soft-rock.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-19",
+   "name": "Sarah McLachlan \u2014 Building a Mystery",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1990s, assigned to radio-false-soft-rock.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Halifax-born, Vancouver-based \u2014 flagged. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-20",
+   "name": "Rascalz ft. Kardinal, Choclair, Checkmate, Thrust \u2014 Northern Touch",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1990s, assigned to radio-cee-bee-cee.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver hip-hop landmark. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-21",
+   "name": "Econoline Crush (style slot) \u2014 Testament (style slot)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1990s, assigned to radio-call-edge.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver \u2014 pastiche slot. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-22",
+   "name": "Our Lady Peace (style slot) \u2014 Naveed (style slot)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1990s, assigned to radio-workin-manns.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Toronto \u2014 OUT OF REGION, flagged; replace with Matthew Good Band slot. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-23",
+   "name": "Matthew Good Band \u2014 Ballad of a Thin Man (cover slot)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 1990s, assigned to radio-workin-manns.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Burnaby/Coquitlam. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-24",
+   "name": "The New Pornographers \u2014 Mass Romantic",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2000s, assigned to radio-call-edge.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver supergroup. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-25",
+   "name": "The New Pornographers \u2014 Use It",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2000s, assigned to radio-cee-bee-cee.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-26",
+   "name": "The New Pornographers \u2014 The Bleeding Heart Show",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2000s, assigned to radio-false-soft-rock.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-27",
+   "name": "Hot Hot Heat \u2014 Everything Is Average Nowadays (style slot)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2000s, assigned to radio-top-shawty.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Victoria BC \u2014 flagged. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-28",
+   "name": "Swollen Members \u2014 This Is the Best (style slot)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2000s, assigned to radio-cee-bee-cee.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver hip-hop. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-29",
+   "name": "Destroyer \u2014 City of Daughters (style slot)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-call-edge.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver (Dan Bejar). LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-30",
+   "name": "Destroyer \u2014 Kaputt",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-call-edge.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-31",
+   "name": "Grimes \u2014 Oblivion",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-top-shawty.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Born/raised Vancouver \u2014 flagged. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-32",
+   "name": "Carly Rae Jepsen \u2014 Call Me Maybe",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-top-shawty.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Mission BC. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-33",
+   "name": "Japandroids \u2014 The House That Heaven Built",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-call-edge.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-34",
+   "name": "Dan Mangan \u2014 Robots",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-cee-bee-cee.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-35",
+   "name": "Peach Pit \u2014 Tommy's Party",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-top-shawty.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-36",
+   "name": "Peach Pit \u2014 Seventeen",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-false-soft-rock.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-37",
+   "name": "Mother Mother \u2014 Hayloft",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-top-shawty.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Quadra Island / Port Moody BC \u2014 flagged. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-38",
+   "name": "bbno$ (with Y2K) \u2014 Lalala",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-top-shawty.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver (2019 \u2014 decade boundary, flagged). LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-39",
+   "name": "bbno$ ft. Rich Brian \u2014 edamame",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2020s, assigned to radio-top-shawty.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-40",
+   "name": "Mother Mother \u2014 Hayloft II",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2020s, assigned to radio-cee-bee-cee.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: BC \u2014 flagged. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-41",
+   "name": "The Zolas \u2014 Feels Like Summer (style slot)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-top-shawty.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-42",
+   "name": "White Lung \u2014 Digging for Days (style slot)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-call-edge.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver punk. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-43",
+   "name": "White Lung \u2014 Below (style slot)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-call-edge.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver punk. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  },
+  {
+   "id": "track-44",
+   "name": "Bob Moses \u2014 My Old Ways (style slot)",
+   "class": "radio-track",
+   "origin": "OPERATOR",
+   "shape": "Vancouver/BC-local famous track, 2010s, assigned to radio-false-soft-rock.",
+   "size": {
+    "heightRel": 0,
+    "widthRel": 0
+   },
+   "palette": "MIDI",
+   "spawnZones": [
+    "radio"
+   ],
+   "rarity": "common",
+   "spawnWeight": 10,
+   "behaviour": "Rotation entry; played as an original lead-sheet-style MIDI arrangement (no copyrighted audio, no master samples).",
+   "spraypaintable": false,
+   "notes": "Origin: Vancouver duo. LICENSING: composition remains the writers'/publishers'; cataloguing + original MIDI arrangement only \u2014 in-game use needs the same sync/mechanical clearance any cover would; flagged honestly, not cleared.",
+   "source": "Operator order 2026-12-04 (catalog Vancouver-local famous music, 5 decades)"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "epic": "EPIC3",
+ "status": "DRAFT \u2014 oracle gate wired Dec 4 (operator yes); freeze after EPIC2 validates and file sections are rebuilt on the post-EPIC2 tree",
+ "baseline_branch": "release-v16",
+ "files": {
+  "release/epic3/asset-db.json": "bc8de1741f7a5dbadc19b2644e441a6fb4c3389678d8ebfec621b63d30980cdc",
+  "release/epic3/RECOVERED-CANON.md": "549589f5ccd82b0abd8911bab44faafd222f92389cf2c98c7e16da76f48f55e0",
+  "release/epic3/PERCYPHON-WIRING.md": "4aae88b2829828120fc95224fa21bf3e68f6903fb274dcea24e8188ddb4d2a96",
+  "release/epic3/oracle/ORACLE-GATE.md": "ca3ffbed664937ee5159f68b6f64521d222b683aba034883e7c53a747d496276",
+  "client/js/npc.js": "60169be043512182d1a17ffa55acc1ce932d53da09aaae08408da75826434b07",
+  "client/js/v1-entities.js": "444ff438fadb49dfb33e47564eb85c797fbcbf545e530e67876121e92bd01c5f",
+  "client/js/transit.js": "c0a524e6be365bcda838648514f66457b2675ab056950fa4bf1c8d01b886bbb3",
+  "client/js/map.js": "e8f141bdf8e311b2c53d5ab8e44737238211f930900a34120fb7a7a795f48c86",
+  "client/js/jobs.js": "0a12c560d5ef6907616ddd40995a88ae300c8da2b4a532132880ced461eb7581"
+ },
+ "prompt_sha256": "9fd53ef02b558fdb2b734d1b09538a9d2a40064a826b2c071515bdf5d2fc6650",
+ "packet_sha256": "60d88f2704b48e7464d70c531685e745b8982debf8e5e533dbb59d172e584033",
+ "packet_chars": 496883,
+ "oracle_corpus": [
+  "release/epic3/oracle/corpus/01-gameplay-hud-buttons.jpg",
+  "release/epic3/oracle/corpus/02-gameplay-spray-panel.jpg",
+  "release/epic3/oracle/corpus/03-pause-menu-stack.jpg",
+  "release/epic3/oracle/corpus/04-cambie-street.jpg",
+  "release/epic3/oracle/corpus/05-dtes-street.jpg"
+ ]
+}

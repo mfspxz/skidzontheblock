@@ -68,7 +68,7 @@ class DemoHandler(c2.Handler):
         headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP_HEADERS}
         req = urllib.request.Request(url, data=body, headers=headers, method=self.command)
         try:
-            with urllib.request.urlopen(req, timeout=300) as resp:
+            with urllib.request.urlopen(req, timeout=600) as resp:
                 data = resp.read()
                 self.send_response(resp.status)
                 for k, v in resp.headers.items():

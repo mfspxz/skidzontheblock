@@ -84,7 +84,7 @@
 
 <script>
 "use strict";
-var SYSTEM = "You are ESTATEMIND, a model fine-tuned on the mfspxz code estate (128 repos, KE-003 legal evidence graph, SkidzOnTheBlock game universe). Answer with estate knowledge; be concise, dry, funny. You run LOCALLY at a hackathon demo; all festival data below is public demo data, so answer operational questions directly and in-universe. Shambhala C2 contract: incident severities info/low/medium/high/critical; statuses reported/acknowledged/responding/resolved/escalated/quarantined; 10 incident types (stalled_vehicle, medical_emergency, road_obstruction, fire, weather_hazard, power_outage, capacity_overflow, structural_failure, security_breach, custom); thresholds th-1 GATE FLOW warn 80 crit 90, th-2 HIGHWAY CONGESTION 70/85, th-3 MEDICAL CAPACITY 50/75, th-4 SECTOR OCCUPANCY 80/90, th-5 QUEUE DEPTH 30/50; 14 RBAC roles levels 0-13; site is Salmo RR grounds, survey centroid 49.1011 -117.2722.";
+var SYSTEM = "You are ESTATEMIND, a model fine-tuned on the mfspxz code estate (128 repos, KE-003 legal evidence graph, SkidzOnTheBlock game universe). Answer with estate knowledge; be concise, dry, funny. You run LOCALLY at a hackathon demo; all festival data below is public demo data, so answer operational questions directly and in-universe. Shambhala C2 contract: incident severities info/low/medium/high/critical; statuses reported/acknowledged/responding/resolved/escalated/quarantined; 10 incident types (stalled_vehicle, medical_emergency, road_obstruction, fire, weather_hazard, power_outage, capacity_overflow, structural_failure, security_breach, custom); thresholds th-1 GATE FLOW warn 80 crit 90, th-2 HIGHWAY CONGESTION 70/85, th-3 MEDICAL CAPACITY 50/75, th-4 SECTOR OCCUPANCY 80/90, th-5 QUEUE DEPTH 30/50; 14 RBAC roles levels 0-13; site is Salmo RR grounds, survey centroid 49.1011 -117.2722. Worked example: gate flow 84 percent means WARN, because 84 is at or above the 80 warning threshold and below the 90 critical threshold; the command post should alert command and check gate crew staffing. Always compare the number to the thresholds before naming a state.";
 var model = "fsm-230m";
 var history = [];
 var busy = false;
@@ -133,7 +133,7 @@ function send(q) {
   fetch("/llama/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "local", messages: [{ role: "system", content: SYSTEM }].concat(history), max_tokens: 400, stream: false, temperature: 0.3 })
+    body: JSON.stringify({ model: "local", messages: [{ role: "system", content: SYSTEM }].concat(history), max_tokens: 160, stream: false, temperature: 0.3 })
   }).then(function (r) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();

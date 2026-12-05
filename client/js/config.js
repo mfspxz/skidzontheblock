@@ -63,7 +63,14 @@ export const SW_CACHE = {
   // replaceAll/hasOwn call sites were rewritten ES2019-safe; the
   // bump retires every v5 cache on activate so returning players
   // on old phone browsers actually receive the fix.
-  version: 6,
+  // Version 7 (2026-12-04, EILEEN RUN): v1.js changes — Eileen
+  // stands on occupiable corner ground, the soup bonus pays
+  // once, and the jam state persists across refresh. The bump
+  // retires every v6 cache on activate so the fixed build is
+  // the one returning players actually get. (EPIC2's packet
+  // also planned a 6->7 bump; whichever ships second rebases
+  // to 8 — recorded in receipts/DEPLOY-V17.md.)
+  version: 7,
   weatherKey: 'last-known-weather',
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',

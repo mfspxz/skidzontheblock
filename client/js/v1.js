@@ -16,6 +16,7 @@ import { createEpisodeGate, EPISODE_PACKAGES } from './systems/episodes.js';
 import { createTravelClient } from './systems/travel.js';
 import { fetchTransport, SYNC_DIALS } from './systems/sync.js';
 import { defaultStorage } from './replay.js';
+import { saveSlot, loadSlot } from './systems/save.js';
 import { Secret } from './v1-secret.js';
 import { gameBus } from './systems/bus.js';
 import { Merch } from './v1-merch.js';
@@ -79,13 +80,14 @@ function init(game) {
     noticeQueue: [],
     dialogue: null,
   };
+  restoreJam();
   game.cash = state.cash;
   game.paused = false;
   npcs = [
     { id: 'mira', name: 'MIRA', ...pointOffset(spawn, 100, -28), color: '#e927a9', image: 'passenger', voice: 'voice/the_twenty_dollar_emergency_011.wav', pitch: 0.95, lines: ['Your tab is a personality disorder with a balance.', 'No credit until you stop financing ditches.'] },
     { id: 'marty', name: 'MARTY', ...pointOffset(spawn, 180, -28), color: '#ff941f', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_001.wav', pitch: 1.18, lines: ['Five bucks makes you a cofounder. The ditch is basically a franchise.'] },
     { id: 'roland', name: 'ROLAND', ...pointOffset(spawn, 260, -28), color: '#52634b', image: 'courier', voice: 'voice/the_twenty_dollar_emergency_004.wav', pitch: 0.78, lines: ['The pigeons have jurisdiction. The orange ball is outside their charter.'] },
-    { id: 'eileen', name: 'EILEEN', ...pointOffset(hastings, -60, -28), color: '#f5e84a', image: 'commercial', voice: 'voice/the_twenty_dollar_emergency_016.wav', pitch: 1.08, lines: ['Bring soup, not excuses, dear.'] },
+    { id: 'eileen', name: 'EILEEN', ...pointOffset(hastings, -60, -4), color: '#f5e84a', image: 'commercial', voice: 'voice/the_twenty_dollar_emergency_016.wav', pitch: 1.08, lines: ['Bring soup, not excuses, dear.'] },
     { id: 'rita', name: 'RITA', ...pointOffset(hastings, 40, -28), color: '#e927a9', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_010.wav', pitch: 0.86, lines: ['You look like a poorly supervised decision, kid.'] },
     { id: 'devon', name: 'DEVON', ...pointOffset(hastings, 140, -28), color: '#28d6dc', image: 'commercial', voice: 'voice/the_twenty_dollar_emergency_005.wav', pitch: 1.22, lines: ['The cameras know your sandwich. Your sandwich is compromised.'] },
     { id: 'breeki', name: 'BREEKI', ...pointOffset(hastings, 240, -28), color: '#ff941f', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_000.wav', pitch: 1.12, lines: ['GOOP BADGER! Breeki goop badger! 6up! You see the goof? The goof is the economy.'] },
@@ -195,6 +197,7 @@ function sceneFrozen() {
 function update(dt, game) {
   if (!state || game.paused) return;
   lastGame = game;
+  persistJamIfChanged();
   wireTransitFare();
   state.time += dt;
   state.slow = Math.max(0, state.slow - dt);
@@ -994,7 +997,11 @@ function talk(npc) {
   }
   if (npc.id === 'eileen') {
     Secret.recordRelationship('eileen', `talk:eileen:${++talkCounts.eileen}`);
-    if (state.inventory.soup > 0) {
+    if (state.mission === 'deliver_soup' && state.inventory.soup > 0) {
+      // The mission delivery: the $20 is the one-time mission
+      // bonus, keyed to the deliver_soup objective's own
+      // transition (player audit P1: it previously paid per
+      // bowl carried, so a second bowl collected a second $20).
       state.inventory.soup -= 1;
       state.mission = 'soup_done';
       Secret.recordFavor('eileen-basement');
@@ -1003,6 +1010,15 @@ function talk(npc) {
       showDialogue('EILEEN', missionLine('soup_courier', 'deliver_soup', 0,
         'Hot soup and no excuses. You are learning, dear. Twenty dollars.'), npc.voice, npc.pitch);
       AudioSFX.play('success');
+    } else if (state.inventory.soup > 0) {
+      // Repeat trade, its own price and acknowledgement: an
+      // extra bowl is bought at Mira's price ($3), never at
+      // the mission bonus again.
+      state.inventory.soup -= 1;
+      changeCash(3);
+      gameJournal('Sold Eileen an extra bowl for $3. The twenty was for the errand, once.');
+      showDialogue('EILEEN', 'One bowl was the errand, dear, and the twenty was for the errand. This one I buy for three, like anyone.', npc.voice, npc.pitch);
+      AudioSFX.play('cash');
     } else {
       showDialogue('EILEEN', 'Mira has the soup, dear. I have the twenty dollars and the gossip.', npc.voice, npc.pitch);
     }
@@ -1217,8 +1233,70 @@ function respawn() {
   notify('Respawned.');
 }
 
+// EILEEN RUN (v17): the jam layer's own slice of the save.
+// Before this, init() rebuilt the jam state from scratch on
+// every load — a delivered soup, its $20 and the mission
+// itself evaporated on refresh while the account, governor
+// and player saves around it persisted. The slice rides the
+// save.js envelope under a new key (additive: no existing
+// envelope changes shape), written whenever the slice moves.
+const JAM_SAVE_KEY = 'skidz.jam.v1';
+function persistJam() {
+  if (!state) return;
+  try {
+    saveSlot(defaultStorage(), JAM_SAVE_KEY, {
+      mission: state.mission,
+      cash: state.cash,
+      time: state.time,
+      ipoStatus: state.ipoStatus,
+      ipoPayout: state.ipoPayout,
+      inventory: {
+        soup: state.inventory.soup,
+        phone: state.inventory.phone,
+        ditch_share: state.inventory.ditch_share,
+      },
+      ritaMessages: state.ritaMessages === true,
+    });
+  } catch { /* storage unavailable: the session still plays */ }
+}
+function restoreJam() {
+  try {
+    const loaded = loadSlot(defaultStorage(), JAM_SAVE_KEY);
+    const d = loaded?.data;
+    if (!d || typeof d !== 'object') return;
+    if (!['start', 'deliver_soup', 'soup_done'].includes(d.mission)) return;
+    if (!Number.isFinite(d.cash) || d.cash < 0) return;
+    const inv = d.inventory || {};
+    const count = (n) => (Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0);
+    state.mission = d.mission;
+    state.cash = d.cash;
+    if (Number.isFinite(d.time) && d.time >= 0) state.time = d.time;
+    if (['none', 'pending', 'paid'].includes(d.ipoStatus)) state.ipoStatus = d.ipoStatus;
+    if (Number.isFinite(d.ipoPayout) && d.ipoPayout >= 0) state.ipoPayout = d.ipoPayout;
+    state.inventory.soup = count(inv.soup);
+    state.inventory.phone = count(inv.phone);
+    state.inventory.ditch_share = count(inv.ditch_share);
+    state.ritaMessages = d.ritaMessages === true;
+  } catch { /* a bad jam save falls back to a fresh jam */ }
+}
+
 function changeCash(amount) {
   state.cash = Math.max(0, state.cash + amount);
+}
+
+// The slice is written from update() on a change signature,
+// not from the mutation sites: several flows move cash and
+// inventory in separate statements (buying soup charges first,
+// then increments), and a write taken mid-flow would persist
+// a state that never existed for the player.
+let lastJamSignature = null;
+function persistJamIfChanged() {
+  if (!state) return;
+  const sig = [state.mission, state.cash, state.inventory.soup, state.inventory.phone,
+    state.inventory.ditch_share, state.ipoStatus, state.ritaMessages].join('|');
+  if (sig === lastJamSignature) return;
+  lastJamSignature = sig;
+  persistJam();
 }
 
 function gameJournal(text) {

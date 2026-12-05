@@ -1,0 +1,14 @@
+{
+  "id": "east_van_scooter_scramble",
+  "title": "SCOOTER SCRAMBLE",
+  "start": [480, 360],
+  "max_speed": 175.0,
+  "acceleration": 620.0,
+  "brake_speed": 1100.0,
+  "checkpoint_radius": 30.0,
+  "checkpoints": [
+    {"id": "commercial", "label": "COMMERCIAL", "position": [760, 360]},
+    {"id": "broadway", "label": "BROADWAY", "position": [760, 800]},
+    {"id": "clark", "label": "CLARK FINISH", "position": [272, 800]}
+  ]
+}

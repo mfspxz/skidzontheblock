@@ -1,0 +1,70 @@
+{
+  "id": "a09_conspiracy_uncle",
+  "schema_version": 1,
+  "character": "Conspiracy Uncle",
+  "character_id": "conspiracy_uncle",
+  "asset_type": "top_down_sprite_frames",
+  "original_artwork": true,
+  "format": "svg",
+  "size": { "width": 32, "height": 48 },
+  "shape_rendering": "crispEdges",
+  "pixel_grid": 1,
+  "transparent_background": true,
+  "anchor_pixels": { "x": 16, "y": 44 },
+  "animations": {
+    "south": {
+      "frames": [
+        "assets/art/characters/conspiracy/conspiracy_uncle_south_0.svg",
+        "assets/art/characters/conspiracy/conspiracy_uncle_south_1.svg"
+      ],
+      "frame_duration_seconds": 0.18,
+      "loop": true
+    },
+    "north": {
+      "frames": [
+        "assets/art/characters/conspiracy/conspiracy_uncle_north_0.svg",
+        "assets/art/characters/conspiracy/conspiracy_uncle_north_1.svg"
+      ],
+      "frame_duration_seconds": 0.18,
+      "loop": true
+    },
+    "east": {
+      "frames": [
+        "assets/art/characters/conspiracy/conspiracy_uncle_east_0.svg",
+        "assets/art/characters/conspiracy/conspiracy_uncle_east_1.svg"
+      ],
+      "frame_duration_seconds": 0.18,
+      "loop": true
+    },
+    "west": {
+      "frames": [
+        "assets/art/characters/conspiracy/conspiracy_uncle_west_0.svg",
+        "assets/art/characters/conspiracy/conspiracy_uncle_west_1.svg"
+      ],
+      "frame_duration_seconds": 0.18,
+      "loop": true
+    }
+  },
+  "direction_aliases": {
+    "down": "south",
+    "up": "north",
+    "right": "east",
+    "left": "west"
+  },
+  "palette": {
+    "outline": "#29232A",
+    "coat": "#777044",
+    "coat_highlight": "#A39A5E",
+    "skin": "#D69A70",
+    "beard": "#B9BDB3",
+    "tinfoil": "#B8C7CB",
+    "tinfoil_highlight": "#EDF4EF",
+    "scarf_and_string": "#A54443",
+    "paper": "#DDD0A7"
+  },
+  "import": {
+    "filter": false,
+    "mipmaps": false,
+    "recommended_scale": 3
+  }
+}

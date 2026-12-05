@@ -1,0 +1,4651 @@
+{
+  "format": "skidz-park-survey/1",
+  "purpose": "Surveyed park bounds for register gaps, in the PARKS register field shape. Integration merges each registerEntry into client/js/parks.js (export PARKS); this file is the surveyed patch, not a second register. Full audit: receipts/PARKS-GAP.md; orders: receipts/RFC004-041.md (harbour-green), receipts/RFC004-042.md (coal-harbour), receipts/RFC004-043.md (cathedral-square), receipts/RFC004-044.md (devonian-harbour), receipts/RFC004-045.md (nelson-park), receipts/RFC004-046.md (barclay-heritage-square), receipts/RFC004-047.md (sunset-beach), receipts/RFC004-048.md (alexandra-park), receipts/RFC004-049.md (morton-park), receipts/RFC004-050.md (david-lam-park), receipts/RFC004-051.md (george-wainborn-park), receipts/RFC004-052.md (emery-barnes-park), receipts/RFC004-053.md (coopers-park), receipts/RFC004-054.md (creekside-park), receipts/RFC004-055.md (vanier-park).",
+  "frame": {
+    "originLat": 49.32,
+    "originLon": -123.17,
+    "pixelsPerMeter": 32
+  },
+  "entries": [
+    {
+      "id": "harbour-green",
+      "name": "Harbour Green Park",
+      "address": "1199 W Cordova St, Vancouver, BC",
+      "registerEntry": {
+        "id": "harbour-green",
+        "name": "Harbour Green Park",
+        "lonW": -123.1238371,
+        "lonE": -123.1187192,
+        "latS": 49.2891511,
+        "latN": 49.291232,
+        "note": "Coal Harbour's waterfront park at the foot of Bute — grand staircase, splash pad, seawall lawn."
+      },
+      "polygon": [
+        [
+          -123.1233764,
+          49.29119
+        ],
+        [
+          -123.1237303,
+          49.290954
+        ],
+        [
+          -123.1238371,
+          49.2908804
+        ],
+        [
+          -123.1232575,
+          49.290526
+        ],
+        [
+          -123.1227621,
+          49.2902677
+        ],
+        [
+          -123.1218216,
+          49.2898162
+        ],
+        [
+          -123.1222428,
+          49.2893525
+        ],
+        [
+          -123.1222158,
+          49.2893444
+        ],
+        [
+          -123.1219771,
+          49.2892682
+        ],
+        [
+          -123.1216128,
+          49.2891511
+        ],
+        [
+          -123.1212524,
+          49.2896252
+        ],
+        [
+          -123.1212123,
+          49.2896886
+        ],
+        [
+          -123.1203816,
+          49.2894486
+        ],
+        [
+          -123.1197406,
+          49.2893225
+        ],
+        [
+          -123.1191564,
+          49.2892735
+        ],
+        [
+          -123.1187192,
+          49.2892945
+        ],
+        [
+          -123.1188661,
+          49.2893812
+        ],
+        [
+          -123.1194614,
+          49.2896938
+        ],
+        [
+          -123.1196676,
+          49.2897894
+        ],
+        [
+          -123.1198388,
+          49.289814
+        ],
+        [
+          -123.1199533,
+          49.289836
+        ],
+        [
+          -123.1204493,
+          49.2899619
+        ],
+        [
+          -123.120958,
+          49.2901083
+        ],
+        [
+          -123.1213416,
+          49.290245
+        ],
+        [
+          -123.1218726,
+          49.2904761
+        ],
+        [
+          -123.1223707,
+          49.2907281
+        ],
+        [
+          -123.1226577,
+          49.2908954
+        ],
+        [
+          -123.1231343,
+          49.2912045
+        ],
+        [
+          -123.1232067,
+          49.291232
+        ],
+        [
+          -123.1232722,
+          49.2912318
+        ],
+        [
+          -123.1233764,
+          49.29119
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 23545,
+        "cityHectare": 3.1,
+        "cityM2": 31000
+      },
+      "checks": {
+        "gapPointInsidePolygon": true,
+        "washroomAnchorInsidePolygon": true
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37057434,
+          "tags": {
+            "leisure": "park",
+            "name": "Harbour Green Park",
+            "wikidata": "Q22596778"
+          },
+          "vertices": 31,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T11:44:35Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 21,
+          "name": "Harbour Green Park",
+          "official": 1,
+          "hectare": 3.1,
+          "streetnumber": "1199",
+          "streetname": "W Cordova Street",
+          "ewstreet": "W Cordova Street",
+          "nsstreet": "Bute Street",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "Y",
+          "googlemapdest": {
+            "lon": -123.121924,
+            "lat": 49.290263
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "gapPatch": "client/data/parks-gap.json (receipts/PARKS-GAP.md) — the UNKNOWN this survey closes; register note adapted from its park note."
+      }
+    },
+    {
+      "id": "coal-harbour",
+      "name": "Coal Harbour Park",
+      "address": "323 Jervis St, Vancouver, BC",
+      "registerEntry": {
+        "id": "coal-harbour",
+        "name": "Coal Harbour Park",
+        "lonW": -123.1258903,
+        "lonE": -123.1238565,
+        "latS": 49.2895299,
+        "latN": 49.2904688,
+        "note": "The smaller seawall park at the foot of Jervis St, west of Harbour Green along the Coal Harbour shore."
+      },
+      "polygon": [
+        [
+          -123.1258903,
+          49.289783
+        ],
+        [
+          -123.1256978,
+          49.2901286
+        ],
+        [
+          -123.125658,
+          49.2901788
+        ],
+        [
+          -123.125586,
+          49.2902112
+        ],
+        [
+          -123.125533,
+          49.2903603
+        ],
+        [
+          -123.1253215,
+          49.2903503
+        ],
+        [
+          -123.1249538,
+          49.290385
+        ],
+        [
+          -123.1247141,
+          49.2904364
+        ],
+        [
+          -123.1243986,
+          49.2904688
+        ],
+        [
+          -123.1243478,
+          49.2904664
+        ],
+        [
+          -123.1238565,
+          49.2901476
+        ],
+        [
+          -123.1238815,
+          49.2901232
+        ],
+        [
+          -123.1238969,
+          49.2901041
+        ],
+        [
+          -123.1239257,
+          49.2901079
+        ],
+        [
+          -123.1239575,
+          49.2901077
+        ],
+        [
+          -123.1239992,
+          49.2901024
+        ],
+        [
+          -123.1240357,
+          49.2900914
+        ],
+        [
+          -123.1240822,
+          49.2900693
+        ],
+        [
+          -123.1248764,
+          49.2895432
+        ],
+        [
+          -123.1248869,
+          49.289538
+        ],
+        [
+          -123.1249113,
+          49.2895325
+        ],
+        [
+          -123.1249375,
+          49.2895299
+        ],
+        [
+          -123.1249719,
+          49.2895339
+        ],
+        [
+          -123.1249936,
+          49.2895383
+        ],
+        [
+          -123.1258903,
+          49.289783
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 9228,
+        "cityHectare": 0.95,
+        "cityM2": 9500
+      },
+      "checks": {
+        "gapPointInsidePolygon": true,
+        "washroomAnchorInsidePolygon": true
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 120629480,
+          "tags": {
+            "leisure": "park",
+            "name": "Coal Harbour Park"
+          },
+          "vertices": 25,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T12:00:54Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 13,
+          "name": "Coal Harbour Park",
+          "official": 1,
+          "hectare": 0.95,
+          "streetnumber": "480",
+          "streetname": "Broughton Street",
+          "ewstreet": "W Hastings Street",
+          "nsstreet": "Broughton Street",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.125015,
+            "lat": 49.289981
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "gapPatch": "client/data/parks-gap.json (receipts/PARKS-GAP.md) — the UNKNOWN this survey closes; register note adapted from its park note. ADDRESS DIVERGENCE: the gap patch gives \"323 Jervis St\" (estate geo file, published place result); the City record above gives 480 Broughton Street. The park sits between Jervis and Broughton; the entry address keeps the gap patch's and the City's is carried verbatim — neither smoothed into the other."
+      }
+    },
+    {
+      "id": "cathedral-square",
+      "name": "Cathedral Square",
+      "address": "566 Richards St, Vancouver, BC",
+      "registerEntry": {
+        "id": "cathedral-square",
+        "name": "Cathedral Square",
+        "lonW": -123.1142932,
+        "lonE": -123.1131424,
+        "latS": 49.282114,
+        "latN": 49.2828703,
+        "note": "The small downtown square at Richards & Dunsmuir, named for Holy Rosary Cathedral across Richards St."
+      },
+      "polygon": [
+        [
+          -123.1142792,
+          49.2823498
+        ],
+        [
+          -123.1139285,
+          49.2821244
+        ],
+        [
+          -123.113917,
+          49.2821263
+        ],
+        [
+          -123.1139036,
+          49.2821285
+        ],
+        [
+          -123.1138789,
+          49.282114
+        ],
+        [
+          -123.1131424,
+          49.2825961
+        ],
+        [
+          -123.1132162,
+          49.2826456
+        ],
+        [
+          -123.1135205,
+          49.2828471
+        ],
+        [
+          -123.11353,
+          49.2828534
+        ],
+        [
+          -123.1135555,
+          49.2828703
+        ],
+        [
+          -123.1142807,
+          49.2823888
+        ],
+        [
+          -123.1142905,
+          49.2823774
+        ],
+        [
+          -123.1142932,
+          49.2823677
+        ],
+        [
+          -123.1142894,
+          49.2823576
+        ],
+        [
+          -123.1142792,
+          49.2823498
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 3300,
+        "cityHectare": 0.27,
+        "cityM2": 2700
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": false,
+        "cityDestPointSouthOffsetM": 3.3
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37056022,
+          "tags": {
+            "addr:housenumber": "566",
+            "addr:street": "Richards Street",
+            "leisure": "park",
+            "name": "Cathedral Square",
+            "website": "https://covapp.vancouver.ca/parkfinder/parkdetail.aspx?inparkid=12"
+          },
+          "vertices": 15,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T12:23:20Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 12,
+          "name": "Cathedral Square",
+          "official": 1,
+          "hectare": 0.27,
+          "streetnumber": "566",
+          "streetname": "Richards Street",
+          "ewstreet": "Dunsmuir Street",
+          "nsstreet": "Richards Street",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.113877,
+            "lat": 49.282084
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls 3.3 m SOUTH of the surveyed polygon's southern edge, within the bbox's longitude span — a routing point at the Dunsmuir Street edge, not in the parcel. No containment is claimed for it (contrast 041/042, whose anchors stand inside).",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md name census — the ONLY estate evidence for this park before this order: the census names Cathedral Square among the real in-frame parks and records zero estate sources for it (absence of a source, not of the park). No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's, corroborated by the OSM way's own addr tags (566 Richards Street)."
+      }
+    },
+    {
+      "id": "devonian-harbour",
+      "name": "Devonian Harbour Park",
+      "address": "1929 W Georgia St, Vancouver, BC",
+      "registerEntry": {
+        "id": "devonian-harbour",
+        "name": "Devonian Harbour Park",
+        "lonW": -123.136572,
+        "lonE": -123.1323407,
+        "latS": 49.2927516,
+        "latN": 49.295333,
+        "note": "The harbour-front park at W Georgia & Denman, at the Stanley Park entrance — lawns on the shore where Coal Harbour opens out."
+      },
+      "polygon": [
+        [
+          -123.1358001,
+          49.295333
+        ],
+        [
+          -123.1358062,
+          49.2953203
+        ],
+        [
+          -123.1358182,
+          49.2952696
+        ],
+        [
+          -123.1358222,
+          49.2952235
+        ],
+        [
+          -123.1360721,
+          49.2950211
+        ],
+        [
+          -123.136572,
+          49.294743
+        ],
+        [
+          -123.1365471,
+          49.2946983
+        ],
+        [
+          -123.1365096,
+          49.2946516
+        ],
+        [
+          -123.1364783,
+          49.2946162
+        ],
+        [
+          -123.1364442,
+          49.2945857
+        ],
+        [
+          -123.1364037,
+          49.2945548
+        ],
+        [
+          -123.1356916,
+          49.2940456
+        ],
+        [
+          -123.135357,
+          49.2938153
+        ],
+        [
+          -123.133745,
+          49.2927695
+        ],
+        [
+          -123.1337233,
+          49.292759
+        ],
+        [
+          -123.1337017,
+          49.2927527
+        ],
+        [
+          -123.1336795,
+          49.2927516
+        ],
+        [
+          -123.1336547,
+          49.2927549
+        ],
+        [
+          -123.1336324,
+          49.2927605
+        ],
+        [
+          -123.1336107,
+          49.2927728
+        ],
+        [
+          -123.1330568,
+          49.2931408
+        ],
+        [
+          -123.1327175,
+          49.2933628
+        ],
+        [
+          -123.1325257,
+          49.2935239
+        ],
+        [
+          -123.1323407,
+          49.2936183
+        ],
+        [
+          -123.1325123,
+          49.2937235
+        ],
+        [
+          -123.132588,
+          49.2938043
+        ],
+        [
+          -123.1326303,
+          49.293858
+        ],
+        [
+          -123.1327222,
+          49.2939511
+        ],
+        [
+          -123.1328208,
+          49.2940102
+        ],
+        [
+          -123.1330505,
+          49.2941143
+        ],
+        [
+          -123.133435,
+          49.2942883
+        ],
+        [
+          -123.1335431,
+          49.2943513
+        ],
+        [
+          -123.1335891,
+          49.2943707
+        ],
+        [
+          -123.1336365,
+          49.2944016
+        ],
+        [
+          -123.1336976,
+          49.2944361
+        ],
+        [
+          -123.1337238,
+          49.2945243
+        ],
+        [
+          -123.1337521,
+          49.2945643
+        ],
+        [
+          -123.1337486,
+          49.2945673
+        ],
+        [
+          -123.1336494,
+          49.294667
+        ],
+        [
+          -123.1336394,
+          49.2946785
+        ],
+        [
+          -123.1336359,
+          49.2946925
+        ],
+        [
+          -123.1336344,
+          49.2947131
+        ],
+        [
+          -123.1336371,
+          49.2947321
+        ],
+        [
+          -123.1336475,
+          49.2947614
+        ],
+        [
+          -123.133664,
+          49.2947945
+        ],
+        [
+          -123.1336942,
+          49.294834
+        ],
+        [
+          -123.1337534,
+          49.2949195
+        ],
+        [
+          -123.1337957,
+          49.29496
+        ],
+        [
+          -123.1338396,
+          49.2949946
+        ],
+        [
+          -123.1338815,
+          49.2950211
+        ],
+        [
+          -123.1339616,
+          49.2950681
+        ],
+        [
+          -123.1340776,
+          49.2951251
+        ],
+        [
+          -123.1341822,
+          49.2951717
+        ],
+        [
+          -123.1343435,
+          49.2952419
+        ],
+        [
+          -123.1344424,
+          49.2952865
+        ],
+        [
+          -123.1344943,
+          49.2953043
+        ],
+        [
+          -123.1345377,
+          49.295313
+        ],
+        [
+          -123.1345712,
+          49.2953165
+        ],
+        [
+          -123.1346007,
+          49.2953173
+        ],
+        [
+          -123.1346381,
+          49.2953155
+        ],
+        [
+          -123.1346755,
+          49.2953117
+        ],
+        [
+          -123.1347115,
+          49.2953059
+        ],
+        [
+          -123.1347455,
+          49.2952987
+        ],
+        [
+          -123.1348058,
+          49.2952805
+        ],
+        [
+          -123.1348525,
+          49.2952643
+        ],
+        [
+          -123.1348997,
+          49.2952424
+        ],
+        [
+          -123.1349527,
+          49.2952125
+        ],
+        [
+          -123.135062,
+          49.2951562
+        ],
+        [
+          -123.1351272,
+          49.2951295
+        ],
+        [
+          -123.1351765,
+          49.2951214
+        ],
+        [
+          -123.1352298,
+          49.295118
+        ],
+        [
+          -123.1353697,
+          49.2951257
+        ],
+        [
+          -123.1355566,
+          49.2951769
+        ],
+        [
+          -123.135619,
+          49.2952062
+        ],
+        [
+          -123.1356633,
+          49.295242
+        ],
+        [
+          -123.135704,
+          49.2952822
+        ],
+        [
+          -123.135726,
+          49.295306
+        ],
+        [
+          -123.1357531,
+          49.2953212
+        ],
+        [
+          -123.1358001,
+          49.295333
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 43277,
+        "cityHectare": 4.42,
+        "cityM2": 44200
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "registerOverlap": {
+          "parkId": "stanley-park",
+          "overlaps": true,
+          "intersectionBbox": {
+            "lonW": -123.136572,
+            "lonE": -123.1323407,
+            "latS": 49.293,
+            "latN": 49.295333
+          },
+          "intersectionAreaM2": 79739,
+          "surveyedBboxAreaM2": 88229,
+          "surveyedBboxShareInside": 0.904,
+          "southStripBeyondRegisterM": 27.7,
+          "note": "EXPECTED overlap, on record since receipts/PARKS-GAP.md (\"Examined and excluded\"): the register's Stanley Park bounds cover the shore strip where this park sits, so this surveyed bbox intersects stanley-park's register bbox — measured here, not treated as a defect and not silently excluded. The surveyed bbox's whole longitude span lies inside the register span; 27.7 m of its southern edge falls SOUTH of the register's latS, so the register covers 90% of the surveyed bbox rect, not all of it. How the two entries coexist on merge is integration's decision; this survey records the geometry."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37056115,
+          "tags": {
+            "leisure": "park",
+            "name": "Devonian Harbour Park",
+            "wikidata": "Q22626664"
+          },
+          "vertices": 79,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T13:04:06Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 18,
+          "name": "Devonian Harbour Park",
+          "official": 1,
+          "hectare": 4.42,
+          "streetnumber": "1929",
+          "streetname": "W Georgia Street",
+          "ewstreet": "W Georgia Street",
+          "nsstreet": "Denman Street",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.134654,
+            "lat": 49.294353
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, recomputed in the test) — recorded as the inside it is; the mirror of 043, whose dest point fell 3.3 m outside.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — two records are this park's starting evidence: the name census (Devonian Harbour among the real in-frame parks with zero estate sources — absence of a source, not of the park) and the \"Examined and excluded\" note, which recorded its ground as covered by the register's Stanley Park bounds (lonE −123.11944, latS 49.29300) and so already painted as Stanley Park. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's (the OSM way carries no addr tags, so no second source corroborates it). The overlap the audit predicted is measured in checks.registerOverlap."
+      }
+    },
+    {
+      "id": "nelson-park",
+      "name": "Nelson Park",
+      "address": "1030 Bute St, Vancouver, BC",
+      "registerEntry": {
+        "id": "nelson-park",
+        "name": "Nelson Park",
+        "lonW": -123.1311708,
+        "lonE": -123.128137,
+        "latS": 49.2818516,
+        "latN": 49.2838359,
+        "note": "The West End park at Bute & Nelson — a full city block of lawns."
+      },
+      "polygon": [
+        [
+          -123.1301935,
+          49.2838359
+        ],
+        [
+          -123.1302096,
+          49.2838318
+        ],
+        [
+          -123.130223,
+          49.2838267
+        ],
+        [
+          -123.1302335,
+          49.2838201
+        ],
+        [
+          -123.131138,
+          49.2832223
+        ],
+        [
+          -123.1311692,
+          49.2832017
+        ],
+        [
+          -123.1311708,
+          49.2831977
+        ],
+        [
+          -123.1311701,
+          49.2831936
+        ],
+        [
+          -123.1311355,
+          49.2831708
+        ],
+        [
+          -123.1291253,
+          49.2818686
+        ],
+        [
+          -123.1290995,
+          49.2818516
+        ],
+        [
+          -123.1290847,
+          49.2818536
+        ],
+        [
+          -123.1290573,
+          49.2818712
+        ],
+        [
+          -123.1290046,
+          49.2819072
+        ],
+        [
+          -123.1290002,
+          49.2819149
+        ],
+        [
+          -123.1289923,
+          49.2819417
+        ],
+        [
+          -123.1282611,
+          49.2824257
+        ],
+        [
+          -123.1282373,
+          49.2824346
+        ],
+        [
+          -123.128203,
+          49.2824385
+        ],
+        [
+          -123.1281908,
+          49.2824391
+        ],
+        [
+          -123.1281778,
+          49.2824449
+        ],
+        [
+          -123.1281559,
+          49.2824612
+        ],
+        [
+          -123.1281422,
+          49.2824804
+        ],
+        [
+          -123.128138,
+          49.2824911
+        ],
+        [
+          -123.128137,
+          49.2825118
+        ],
+        [
+          -123.1281445,
+          49.2825282
+        ],
+        [
+          -123.1281504,
+          49.282537
+        ],
+        [
+          -123.1301371,
+          49.283821
+        ],
+        [
+          -123.1301504,
+          49.2838274
+        ],
+        [
+          -123.1301676,
+          49.2838335
+        ],
+        [
+          -123.1301935,
+          49.2838359
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 21663,
+        "cityHectare": 1.16,
+        "cityM2": 11600
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "areaDivergence": {
+          "osmPolygonM2": 21663,
+          "cityM2": 11600,
+          "ratioOsmToCity": 1.87,
+          "note": "MEASURED DIVERGENCE, on record: the OSM polygon measures 21663 m² against the City's published 1.16 ha (11600 m²) — ratio 1.87, outside the magnitude band (0.5–1.5) every earlier order's two sources fell inside (041: 0.76, 042: 0.97, 043: 1.22, 044: 0.98). Both figures ship side by side per 041's rule; this lane does not adjudicate between its sources and does not shrink either figure toward the other."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37056025,
+          "tags": {
+            "leisure": "park",
+            "name": "Nelson Park",
+            "wikidata": "Q28232802"
+          },
+          "vertices": 31,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T13:28:35Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 203,
+          "name": "Nelson Park",
+          "official": 1,
+          "hectare": 1.16,
+          "streetnumber": "1030",
+          "streetname": "Bute Street",
+          "ewstreet": "Nelson Street",
+          "nsstreet": "Bute Street",
+          "neighbourhoodname": "West End",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.129558,
+            "lat": 49.282855
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, recomputed in the test) — recorded as the inside it is, as with 044; the mirror of 043, whose dest point fell 3.3 m outside.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Nelson Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's (the OSM way carries no addr tags, so no second source corroborates it)."
+      }
+    },
+    {
+      "id": "barclay-heritage-square",
+      "name": "Barclay Heritage Square",
+      "address": "1433 Barclay St, Vancouver, BC",
+      "registerEntry": {
+        "id": "barclay-heritage-square",
+        "name": "Barclay Heritage Square",
+        "lonW": -123.1331401,
+        "lonE": -123.1310819,
+        "latS": 49.2865969,
+        "latN": 49.2879155,
+        "note": "The West End heritage square at Barclay & Nicola — a lawn block among the old houses."
+      },
+      "polygon": [
+        [
+          -123.1321311,
+          49.2879095
+        ],
+        [
+          -123.1321415,
+          49.2879137
+        ],
+        [
+          -123.1321551,
+          49.2879155
+        ],
+        [
+          -123.1321694,
+          49.2879152
+        ],
+        [
+          -123.1321857,
+          49.287913
+        ],
+        [
+          -123.1321998,
+          49.2879092
+        ],
+        [
+          -123.13221,
+          49.2879059
+        ],
+        [
+          -123.1322222,
+          49.287898
+        ],
+        [
+          -123.1322582,
+          49.2878741
+        ],
+        [
+          -123.1331193,
+          49.2873071
+        ],
+        [
+          -123.1331319,
+          49.287294
+        ],
+        [
+          -123.1331401,
+          49.2872763
+        ],
+        [
+          -123.1331375,
+          49.2872581
+        ],
+        [
+          -123.1331297,
+          49.2872459
+        ],
+        [
+          -123.1323636,
+          49.2867507
+        ],
+        [
+          -123.1321645,
+          49.286622
+        ],
+        [
+          -123.1321338,
+          49.2866087
+        ],
+        [
+          -123.1321161,
+          49.286602
+        ],
+        [
+          -123.1320981,
+          49.286598
+        ],
+        [
+          -123.1320759,
+          49.2865969
+        ],
+        [
+          -123.1320475,
+          49.2865994
+        ],
+        [
+          -123.1320267,
+          49.2866052
+        ],
+        [
+          -123.1320088,
+          49.2866133
+        ],
+        [
+          -123.1319524,
+          49.2866486
+        ],
+        [
+          -123.1316838,
+          49.2868265
+        ],
+        [
+          -123.1316009,
+          49.2868804
+        ],
+        [
+          -123.1315436,
+          49.2869185
+        ],
+        [
+          -123.1318384,
+          49.287101
+        ],
+        [
+          -123.1315061,
+          49.2873029
+        ],
+        [
+          -123.131223,
+          49.2871306
+        ],
+        [
+          -123.1311928,
+          49.2871515
+        ],
+        [
+          -123.1311793,
+          49.2871537
+        ],
+        [
+          -123.1311499,
+          49.2871552
+        ],
+        [
+          -123.1311267,
+          49.2871609
+        ],
+        [
+          -123.1311083,
+          49.2871724
+        ],
+        [
+          -123.1310981,
+          49.2871824
+        ],
+        [
+          -123.1310871,
+          49.2871931
+        ],
+        [
+          -123.1310819,
+          49.2872121
+        ],
+        [
+          -123.1310863,
+          49.2872265
+        ],
+        [
+          -123.1311011,
+          49.2872449
+        ],
+        [
+          -123.1311094,
+          49.2872506
+        ],
+        [
+          -123.1311396,
+          49.2872713
+        ],
+        [
+          -123.1311581,
+          49.2872784
+        ],
+        [
+          -123.1311777,
+          49.2872824
+        ],
+        [
+          -123.131206,
+          49.2872855
+        ],
+        [
+          -123.1314374,
+          49.2874387
+        ],
+        [
+          -123.1317951,
+          49.2871983
+        ],
+        [
+          -123.1321231,
+          49.2874088
+        ],
+        [
+          -123.1317647,
+          49.287655
+        ],
+        [
+          -123.1319716,
+          49.287791
+        ],
+        [
+          -123.1319783,
+          49.2877974
+        ],
+        [
+          -123.1319797,
+          49.2878082
+        ],
+        [
+          -123.1319845,
+          49.2878172
+        ],
+        [
+          -123.131994,
+          49.2878259
+        ],
+        [
+          -123.1321311,
+          49.2879095
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 9207,
+        "cityHectare": 0.56,
+        "cityM2": 5600
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "areaDivergence": {
+          "osmPolygonM2": 9207,
+          "cityM2": 5600,
+          "ratioOsmToCity": 1.64,
+          "note": "MEASURED DIVERGENCE, on record: the OSM polygon measures 9207 m² against the City's published 0.56 ha (5600 m²) — ratio 1.64, outside the magnitude band (0.5–1.5) four of the earlier orders' two sources fell inside (041: 0.76, 042: 0.97, 043: 1.22, 044: 0.98); 045 diverged the same way (1.87). Both figures ship side by side per 041's rule; this lane does not adjudicate between its sources and does not shrink either figure toward the other."
+        },
+        "washroomFlag": {
+          "cityRecordFlag": "Y",
+          "dealtWashroomsNamingPark": 0,
+          "dealtAnchorsInsidePolygon": 0,
+          "note": "MEASURED DISAGREEMENT, on record: the City parks record flags washrooms \"Y\" for parkid 200, yet the dealt washroom layer (client/data/washrooms.json) names this park 0 times and no dealt washroom anchor falls inside the surveyed polygon. 043/044/045 all carried a City flag of \"N\" agreeing with their empty dealt layers; this order's flag does not agree. Both halves ship as measured; this lane does not adjudicate — the dealt layer stands on its own sources, and integration's §B canon (a washroom for every registered park) speaks when the entry merges."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37056114,
+          "tags": {
+            "addr:housenumber": "1433",
+            "addr:street": "Barclay Street",
+            "leisure": "park",
+            "name": "Barclay Heritage Square",
+            "operator": "Vancouver Board of Parks and Recreation",
+            "operator:type": "government",
+            "website": "https://covapp.vancouver.ca/parkfinder/parkdetail.aspx?inparkid=200"
+          },
+          "vertices": 55,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T13:53:02Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 200,
+          "name": "Barclay Heritage Square",
+          "official": 1,
+          "hectare": 0.56,
+          "streetnumber": "1433",
+          "streetname": "Barclay Street",
+          "ewstreet": "Barclay Street",
+          "nsstreet": "Nicola Street",
+          "neighbourhoodname": "West End",
+          "washrooms": "Y",
+          "googlemapdest": {
+            "lon": -123.132167,
+            "lat": 49.28718
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, recomputed in the test) — recorded as the inside it is, as with 044/045; the mirror of 043, whose dest point fell 3.3 m outside.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Barclay Heritage Square among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's, corroborated by the OSM way's own addr tags (1433 Barclay Street), as with 043."
+      }
+    },
+    {
+      "id": "sunset-beach",
+      "name": "Sunset Beach Park",
+      "address": "1204 Beach Ave, Vancouver, BC",
+      "registerEntry": {
+        "id": "sunset-beach",
+        "name": "Sunset Beach Park",
+        "lonW": -123.1384217,
+        "lonE": -123.1345431,
+        "latS": 49.276026,
+        "latN": 49.2793398,
+        "note": "The West End beach park on English Bay — sand, seawall lawn and the concession along Beach Ave at Bute."
+      },
+      "polygon": [
+        [
+          -123.1381685,
+          49.2788194
+        ],
+        [
+          -123.1383622,
+          49.2786976
+        ],
+        [
+          -123.1383314,
+          49.2786062
+        ],
+        [
+          -123.1383036,
+          49.2784826
+        ],
+        [
+          -123.1383175,
+          49.2782654
+        ],
+        [
+          -123.1383662,
+          49.278059
+        ],
+        [
+          -123.1384214,
+          49.2779219
+        ],
+        [
+          -123.1384217,
+          49.2778708
+        ],
+        [
+          -123.13838,
+          49.2778254
+        ],
+        [
+          -123.1379632,
+          49.2776683
+        ],
+        [
+          -123.1379107,
+          49.2775774
+        ],
+        [
+          -123.1378369,
+          49.2774859
+        ],
+        [
+          -123.1377894,
+          49.2774514
+        ],
+        [
+          -123.1377575,
+          49.2774366
+        ],
+        [
+          -123.1377243,
+          49.2774284
+        ],
+        [
+          -123.1377008,
+          49.2774264
+        ],
+        [
+          -123.1376809,
+          49.277429
+        ],
+        [
+          -123.1376628,
+          49.2774382
+        ],
+        [
+          -123.1376554,
+          49.2774509
+        ],
+        [
+          -123.1376645,
+          49.2775112
+        ],
+        [
+          -123.1376843,
+          49.2775532
+        ],
+        [
+          -123.1377134,
+          49.277577
+        ],
+        [
+          -123.1378365,
+          49.2776626
+        ],
+        [
+          -123.1377603,
+          49.2776935
+        ],
+        [
+          -123.137689,
+          49.277715
+        ],
+        [
+          -123.1376159,
+          49.2777277
+        ],
+        [
+          -123.1375357,
+          49.2777302
+        ],
+        [
+          -123.13741,
+          49.2777171
+        ],
+        [
+          -123.1372447,
+          49.2776849
+        ],
+        [
+          -123.1370958,
+          49.2776324
+        ],
+        [
+          -123.1369261,
+          49.2775512
+        ],
+        [
+          -123.1368072,
+          49.2774735
+        ],
+        [
+          -123.1366915,
+          49.2773843
+        ],
+        [
+          -123.1366014,
+          49.2772773
+        ],
+        [
+          -123.1365508,
+          49.2771946
+        ],
+        [
+          -123.1365084,
+          49.2770784
+        ],
+        [
+          -123.1364576,
+          49.2769083
+        ],
+        [
+          -123.1363775,
+          49.2767303
+        ],
+        [
+          -123.1363262,
+          49.2766467
+        ],
+        [
+          -123.1362186,
+          49.2765118
+        ],
+        [
+          -123.1360918,
+          49.2763387
+        ],
+        [
+          -123.1360425,
+          49.2762339
+        ],
+        [
+          -123.1360284,
+          49.2761472
+        ],
+        [
+          -123.1360295,
+          49.276026
+        ],
+        [
+          -123.1354835,
+          49.2762058
+        ],
+        [
+          -123.1354584,
+          49.2763655
+        ],
+        [
+          -123.1345431,
+          49.2766048
+        ],
+        [
+          -123.1354434,
+          49.2774922
+        ],
+        [
+          -123.136489,
+          49.2785467
+        ],
+        [
+          -123.1368786,
+          49.2789205
+        ],
+        [
+          -123.1370921,
+          49.2791359
+        ],
+        [
+          -123.1371947,
+          49.279236
+        ],
+        [
+          -123.1372999,
+          49.2793398
+        ],
+        [
+          -123.1381685,
+          49.2788194
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 39300,
+        "cityHectare": 3.61,
+        "cityM2": 36100
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": false,
+        "cityDestPointOutside": {
+          "westOfBboxM": 91.4,
+          "northOfBboxM": 208.3,
+          "nearestDistanceToPolygonM": 270.6,
+          "fallsInNeighbourBbox": "English Bay Beach Park (OSM way 37063024)",
+          "note": "MEASURED MISS, on record: the City record's googlemapdest (-123.139681, 49.281211) falls OUTSIDE the surveyed polygon and outside its bounding box — 91.4 m west of the west edge and 208.3 m north of the north edge, 270.6 m from the nearest boundary point — and inside the bbox of the neighbouring English Bay Beach Park (OSM way 37063024, fetched live by the generator). No containment is claimed. 043's dest point missed by 3.3 m due south, within its polygon's longitude span; this one misses on two axes by a quarter-kilometre and lands in the next park's ground. The point is carried verbatim in the provenance as the routing destination it is, not smoothed toward the parcel."
+        },
+        "washroomFlag": {
+          "cityRecordFlag": "Y",
+          "dealtWashroomsNamingPark": 0,
+          "dealtAnchorsInsidePolygon": 0,
+          "cityWashroomSiteInsidePolygon": true,
+          "note": "MEASURED DISAGREEMENT, on record: the City parks record flags washrooms \"Y\" for parkid 207, yet the dealt washroom layer (client/data/washrooms.json) names this park 0 times and no dealt washroom anchor falls inside the surveyed polygon — 046's disagreement. This order adds the third half 046 did not have: the City's own washroom dataset, as dealt into client/data/city-records.json, carries a washroom site for this park (\"Concession\", Park - Field House, -123.1379500438107, 49.27883701378158) with match: null — one of that lane's 46 unmatched City sites — and its point falls INSIDE the surveyed polygon. The City says washrooms stand here twice over (the parks flag and its own washroom point in the parcel); the dealt layer has none. All three halves ship as measured; this lane does not adjudicate — the dealt layer stands on its own sources, and integration's §B canon (a washroom for every registered park) speaks when the entry merges."
+        },
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 31,
+          "coastlineWayIdsInside": [
+            591277597
+          ],
+          "minBoundaryDistanceM": 0,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), the surveyed boundary TOUCHES the coastline (minimum boundary-to-coastline distance 0 m) and 31 coastline points — all of OSM way 591277597, the English Bay shore — fall INSIDE the park polygon: the parcel's seaward edge runs along and across the mapped waterline, as a beach park's should. The waterline-correction polyline (receipts/WATERLINE-CORRECTION.md) spans only the Burrard Inlet south shore (lon −123.12072..−123.075) and does not reach English Bay; it says nothing here — the shore file does. Whether the merged register's ground should stop at the waterline is integration's call; this survey ships the boundary as OSM maps it and the relation as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37063035,
+          "tags": {
+            "leisure": "park",
+            "name": "Sunset Beach Park"
+          },
+          "vertices": 54,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T14:20:29Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 207,
+          "name": "Sunset Beach Park",
+          "official": 1,
+          "hectare": 3.61,
+          "streetnumber": "1204",
+          "streetname": "Beach Avenue",
+          "ewstreet": "Beach Avenue",
+          "nsstreet": "Bute Street",
+          "neighbourhoodname": "West End",
+          "washrooms": "Y",
+          "googlemapdest": {
+            "lon": -123.139681,
+            "lat": 49.281211
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls OUTSIDE the surveyed polygon and outside its bbox — 91.4 m west of the west edge, 208.3 m north of the north edge, 270.6 m from the nearest boundary point, inside the neighbouring English Bay Beach Park's bbox (checks.cityDestPointOutside). No containment is claimed; the miss is recorded as measured.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: \"Sunset Beach\" among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. The census name is the BEACH's name: OSM way 86340766 (natural=beach, surface sand, wikidata Q22445781) carries \"Sunset Beach\"; the park itself is \"Sunset Beach Park\" in both sources — OSM way 37063035, the only leisure=park element bearing the Sunset name in frame (probe sunset-beach-probe2a.json), and City parks record parkid 207. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (1204 Beach Avenue — the way carries no addr tags), as with 044/045."
+      }
+    },
+    {
+      "id": "alexandra-park",
+      "name": "Alexandra Park",
+      "address": "1755 Beach Ave, Vancouver, BC",
+      "registerEntry": {
+        "id": "alexandra-park",
+        "name": "Alexandra Park",
+        "lonW": -123.1427214,
+        "lonE": -123.1414321,
+        "latS": 49.2847227,
+        "latN": 49.2861397,
+        "note": "The West End park on Beach Ave at Bidwell, across the street from English Bay — lawn and big trees above the seawall."
+      },
+      "polygon": [
+        [
+          -123.1414321,
+          49.2855579
+        ],
+        [
+          -123.1414327,
+          49.285544
+        ],
+        [
+          -123.1414382,
+          49.2855302
+        ],
+        [
+          -123.1414452,
+          49.28552
+        ],
+        [
+          -123.1414572,
+          49.2855075
+        ],
+        [
+          -123.1426131,
+          49.2847422
+        ],
+        [
+          -123.1426608,
+          49.2847259
+        ],
+        [
+          -123.1426785,
+          49.2847227
+        ],
+        [
+          -123.1426933,
+          49.2847235
+        ],
+        [
+          -123.1427088,
+          49.2847285
+        ],
+        [
+          -123.142719,
+          49.2847366
+        ],
+        [
+          -123.1427214,
+          49.2847472
+        ],
+        [
+          -123.1427132,
+          49.284848
+        ],
+        [
+          -123.1424525,
+          49.2860908
+        ],
+        [
+          -123.1424451,
+          49.2861093
+        ],
+        [
+          -123.1424274,
+          49.2861238
+        ],
+        [
+          -123.1424159,
+          49.2861292
+        ],
+        [
+          -123.1423936,
+          49.2861362
+        ],
+        [
+          -123.1423711,
+          49.2861397
+        ],
+        [
+          -123.1423514,
+          49.2861397
+        ],
+        [
+          -123.1423341,
+          49.2861362
+        ],
+        [
+          -123.142315,
+          49.2861303
+        ],
+        [
+          -123.1422966,
+          49.2861199
+        ],
+        [
+          -123.1414407,
+          49.2855699
+        ],
+        [
+          -123.1414321,
+          49.2855579
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 7244,
+        "cityHectare": 0.55,
+        "cityM2": 5500
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 0,
+          "coastlineWayIdsInside": [],
+          "minBoundaryDistanceM": 79.7,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), the surveyed boundary does NOT touch the coastline — NO coastline point falls inside the park polygon and the boundary's nearest approach to the coastline is 79.7 m: the parcel stands across Beach Avenue from the English Bay water. 047's boundary TOUCHED the shore (0 m) and held 31 coastline points inside; this park does neither, and the record carries the clearance as measured rather than leaving the shore question unasked for a Beach Ave park. No ground-at-the-waterline decision is owed on this entry; the survey ships the boundary as OSM maps it and the relation as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 117240645,
+          "tags": {
+            "addr:city": "Vancouver",
+            "addr:housenumber": "1755",
+            "addr:street": "Beach Avenue",
+            "leisure": "park",
+            "name": "Alexandra Park",
+            "website": "https://covapp.vancouver.ca/ParkFinder/parkdetail.aspx?inparkid=199"
+          },
+          "vertices": 25,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T14:39:54Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 199,
+          "name": "Alexandra Park",
+          "official": 1,
+          "hectare": 0.55,
+          "streetnumber": "1755",
+          "streetname": "Beach Avenue",
+          "ewstreet": "Beach Avenue",
+          "nsstreet": "Bidwell Street",
+          "neighbourhoodname": "West End",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.14223,
+            "lat": 49.28546
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, recomputed in the test) — recorded as the inside it is, as with 044/045/046; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Alexandra Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. 047's second probe sighted a leisure=park way named \"Alexandra Park\" in its Sunset Beach bbox sweep (way 117240645, 25 points); this order re-probed from the census name as every order here has (probe alexandra-park-probe.json) and the name query returned exactly that way — the sighting confirmed as the park itself, not taken on the earlier lane's say-so. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's, corroborated by the OSM way's own addr tags (1755 Beach Avenue), as with 043/046."
+      }
+    },
+    {
+      "id": "morton-park",
+      "name": "Morton Park",
+      "address": "1800 Morton Ave, Vancouver, BC",
+      "registerEntry": {
+        "id": "morton-park",
+        "name": "Morton Park",
+        "lonW": -123.1423831,
+        "lonE": -123.1414808,
+        "latS": 49.287106,
+        "latN": 49.2881199,
+        "note": "The English Bay park at Davie and Denman — the A-maze-ing Laughter laughing-men statues on the lawn, in two parcels either side of Morton Ave."
+      },
+      "polygon": [
+        [
+          -123.1414881,
+          49.2875717
+        ],
+        [
+          -123.141482,
+          49.2875802
+        ],
+        [
+          -123.1414808,
+          49.2875895
+        ],
+        [
+          -123.1414849,
+          49.2875987
+        ],
+        [
+          -123.1414959,
+          49.287609
+        ],
+        [
+          -123.1422624,
+          49.2881054
+        ],
+        [
+          -123.1422879,
+          49.2881172
+        ],
+        [
+          -123.142313,
+          49.2881199
+        ],
+        [
+          -123.142338,
+          49.2881178
+        ],
+        [
+          -123.142352,
+          49.2881131
+        ],
+        [
+          -123.1423632,
+          49.2881084
+        ],
+        [
+          -123.142378,
+          49.2880955
+        ],
+        [
+          -123.1423831,
+          49.288085
+        ],
+        [
+          -123.1423495,
+          49.2876974
+        ],
+        [
+          -123.1423433,
+          49.2876827
+        ],
+        [
+          -123.1423333,
+          49.2876722
+        ],
+        [
+          -123.1423188,
+          49.2876623
+        ],
+        [
+          -123.1422087,
+          49.2875931
+        ],
+        [
+          -123.1420188,
+          49.2874692
+        ],
+        [
+          -123.1419746,
+          49.2874406
+        ],
+        [
+          -123.1419388,
+          49.2874194
+        ],
+        [
+          -123.1418512,
+          49.2873672
+        ],
+        [
+          -123.1418396,
+          49.2873623
+        ],
+        [
+          -123.1418267,
+          49.2873597
+        ],
+        [
+          -123.1418112,
+          49.2873607
+        ],
+        [
+          -123.1417953,
+          49.287369
+        ],
+        [
+          -123.1416955,
+          49.2874354
+        ],
+        [
+          -123.1416003,
+          49.2874957
+        ],
+        [
+          -123.1414881,
+          49.2875717
+        ]
+      ],
+      "additionalParcels": [
+        {
+          "osmId": 363907229,
+          "polygon": [
+            [
+              -123.1421281,
+              49.2871642
+            ],
+            [
+              -123.1420873,
+              49.2871915
+            ],
+            [
+              -123.1420066,
+              49.2872463
+            ],
+            [
+              -123.1419969,
+              49.2872571
+            ],
+            [
+              -123.1420003,
+              49.2872709
+            ],
+            [
+              -123.1420782,
+              49.2873205
+            ],
+            [
+              -123.1421513,
+              49.2873701
+            ],
+            [
+              -123.1422479,
+              49.2874363
+            ],
+            [
+              -123.1422608,
+              49.2874361
+            ],
+            [
+              -123.1422772,
+              49.2874327
+            ],
+            [
+              -123.1422784,
+              49.2874226
+            ],
+            [
+              -123.1422764,
+              49.2873302
+            ],
+            [
+              -123.142265,
+              49.2872156
+            ],
+            [
+              -123.1422546,
+              49.2871157
+            ],
+            [
+              -123.1422466,
+              49.2871106
+            ],
+            [
+              -123.1422374,
+              49.2871071
+            ],
+            [
+              -123.1422261,
+              49.287106
+            ],
+            [
+              -123.1422178,
+              49.2871084
+            ],
+            [
+              -123.1421281,
+              49.2871642
+            ]
+          ]
+        }
+      ],
+      "area": {
+        "osmPolygonM2": 3176,
+        "cityHectare": 0.22,
+        "cityM2": 2200
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "twoParcels": {
+          "parcels": [
+            {
+              "osmId": 362291266,
+              "vertices": 29,
+              "areaM2": 2754,
+              "role": "primary — the larger parcel; the City dest point stands inside it"
+            },
+            {
+              "osmId": 363907229,
+              "vertices": 19,
+              "areaM2": 422,
+              "role": "second parcel, south of the primary"
+            }
+          ],
+          "disjoint": true,
+          "minBoundaryGapM": 14.3,
+          "combinedAreaM2": 3176,
+          "registerBoundsAreUnionBbox": true,
+          "note": "MEASURED, on record: OpenStreetMap maps Morton Park as TWO disjoint leisure=park ways bearing the park's name — way 362291266 (29 vertices, 2754 m2) and way 363907229 (19 vertices, 422 m2) — no vertex of either inside the other, 14.3 m apart at nearest approach; the City of Vancouver parks dataset holds ONE record for the name (parkid 202). The entry's polygon is the primary parcel verbatim; the second parcel ships verbatim in additionalParcels (parkPolygon('morton-park') returns the primary parcel — the second is additionalParcels[0].polygon). The register entry's bounds are the UNION bbox of the two parcels: the register is bbox-shaped and the union bbox is the surveyed boundary's own bbox, derived from the boundary geometry, never padded — the 14.3 m of ground between the parcels (the Morton Ave corridor the City record names as the park's ewstreet) falls inside the register rect, as the concavities of any single-ring park fall inside its bbox. The combined mapped area (3176 m2) is the figure cross-checked against the City's hectare in the area block; neither parcel alone is the park's area (primary alone 2754 m2, second alone 422 m2). Whether the merged register should hold one entry spanning both parcels or two is integration's call; this survey ships both geometries and the measured relation."
+        },
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 0,
+          "coastlineWayIdsInside": [],
+          "minBoundaryDistanceM": 71,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), NEITHER parcel's boundary touches the coastline — NO coastline point falls inside either parcel and the boundaries' nearest approach to the coastline is 71 m (the primary parcel's; the second parcel stands further clear): the park stands across Beach Avenue from the English Bay water. 047's boundary TOUCHED the shore (0 m) and held 31 coastline points inside; 048's stood 79.7 m clear; this park does neither touch nor hold, and the record carries the clearance as measured rather than leaving the shore question unasked for an English Bay park. No ground-at-the-waterline decision is owed on this entry; the survey ships the boundaries as OSM maps them and the relation as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 362291266,
+          "tags": {
+            "leisure": "park",
+            "name": "Morton Park",
+            "name:en": "Morton Park",
+            "name:ko": "모튼 파크"
+          },
+          "vertices": 29,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T14:59:02Z",
+          "note": "The PRIMARY parcel. Morton Park's OSM boundary is two ways; the second is provenance.secondParcel. Both are carried verbatim; neither was merged into a ring the sources do not draw."
+        },
+        "secondParcel": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 363907229,
+          "tags": {
+            "leisure": "park",
+            "name": "Morton Park"
+          },
+          "vertices": 19,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T14:59:02Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 202,
+          "name": "Morton Park",
+          "official": 1,
+          "hectare": 0.22,
+          "streetnumber": "1800",
+          "streetname": "Morton Avenue",
+          "ewstreet": "Morton Avenue",
+          "nsstreet": "Denman Street",
+          "neighbourhoodname": "West End",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.141955,
+            "lat": 49.28768
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed primary parcel (ray-cast, 17.9 m from its nearest boundary point, recomputed in the test) and NOT inside the second parcel — recorded as the inside it is, with the parcel named, as with 044/045/046/048; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Morton Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes morton-park-probe.json, morton-park-probe-b.json, morton-park-probe2.json) and the name query returned TWO leisure=park ways bearing the name — the first two-parcel boundary in this subproject; both are carried, and the measured relation between them is checks.twoParcels. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (1800 Morton Avenue) — NEITHER way carries addr tags, so unlike 043/046/048 there is no second source to corroborate it, as with 044/045/047."
+      }
+    },
+    {
+      "id": "david-lam-park",
+      "name": "David Lam Park",
+      "address": "1300 Pacific Blvd, Vancouver, BC",
+      "registerEntry": {
+        "id": "david-lam-park",
+        "name": "David Lam Park",
+        "lonW": -123.1268642,
+        "lonE": -123.1221358,
+        "latS": 49.2706334,
+        "latN": 49.2733044,
+        "note": "The Yaletown waterfront park on False Creek at the foot of Drake — seawall, big lawn and the dragon-boat shore."
+      },
+      "polygon": [
+        [
+          -123.1257632,
+          49.2729455
+        ],
+        [
+          -123.1257933,
+          49.272939
+        ],
+        [
+          -123.1258218,
+          49.2729253
+        ],
+        [
+          -123.1258397,
+          49.2729138
+        ],
+        [
+          -123.1258498,
+          49.2729024
+        ],
+        [
+          -123.1258528,
+          49.2728925
+        ],
+        [
+          -123.1258548,
+          49.2728826
+        ],
+        [
+          -123.1258416,
+          49.2726351
+        ],
+        [
+          -123.1258476,
+          49.2725297
+        ],
+        [
+          -123.1258775,
+          49.2724158
+        ],
+        [
+          -123.1259138,
+          49.2723219
+        ],
+        [
+          -123.1259589,
+          49.2722401
+        ],
+        [
+          -123.1259992,
+          49.2721862
+        ],
+        [
+          -123.1260418,
+          49.2721316
+        ],
+        [
+          -123.1261182,
+          49.2720508
+        ],
+        [
+          -123.1261246,
+          49.2720489
+        ],
+        [
+          -123.1261544,
+          49.2720498
+        ],
+        [
+          -123.1261607,
+          49.2720483
+        ],
+        [
+          -123.1261672,
+          49.2720456
+        ],
+        [
+          -123.1262162,
+          49.2719996
+        ],
+        [
+          -123.1262816,
+          49.2719512
+        ],
+        [
+          -123.1262866,
+          49.2719442
+        ],
+        [
+          -123.1262851,
+          49.2719345
+        ],
+        [
+          -123.1262894,
+          49.2719281
+        ],
+        [
+          -123.1266995,
+          49.2716552
+        ],
+        [
+          -123.1267059,
+          49.271654
+        ],
+        [
+          -123.1267237,
+          49.2716549
+        ],
+        [
+          -123.1267306,
+          49.2716529
+        ],
+        [
+          -123.1268473,
+          49.2715779
+        ],
+        [
+          -123.1268586,
+          49.2715694
+        ],
+        [
+          -123.1268629,
+          49.2715635
+        ],
+        [
+          -123.1268642,
+          49.2715561
+        ],
+        [
+          -123.126863,
+          49.2715487
+        ],
+        [
+          -123.1268578,
+          49.2715408
+        ],
+        [
+          -123.1268363,
+          49.2715255
+        ],
+        [
+          -123.1260469,
+          49.2710365
+        ],
+        [
+          -123.12602,
+          49.2709953
+        ],
+        [
+          -123.1264083,
+          49.2706878
+        ],
+        [
+          -123.1264492,
+          49.270658
+        ],
+        [
+          -123.1263081,
+          49.2706334
+        ],
+        [
+          -123.1260165,
+          49.2706356
+        ],
+        [
+          -123.1258308,
+          49.2706455
+        ],
+        [
+          -123.1257714,
+          49.270661
+        ],
+        [
+          -123.1257304,
+          49.2706894
+        ],
+        [
+          -123.125709,
+          49.2706761
+        ],
+        [
+          -123.1255174,
+          49.2707978
+        ],
+        [
+          -123.1258654,
+          49.2710257
+        ],
+        [
+          -123.1247538,
+          49.2718786
+        ],
+        [
+          -123.1247063,
+          49.2719257
+        ],
+        [
+          -123.1246891,
+          49.2719367
+        ],
+        [
+          -123.1246645,
+          49.2719416
+        ],
+        [
+          -123.1246416,
+          49.2719411
+        ],
+        [
+          -123.1246188,
+          49.2719346
+        ],
+        [
+          -123.124414,
+          49.2718101
+        ],
+        [
+          -123.1237628,
+          49.2718119
+        ],
+        [
+          -123.1236902,
+          49.2718618
+        ],
+        [
+          -123.1236703,
+          49.27187
+        ],
+        [
+          -123.1236497,
+          49.2718745
+        ],
+        [
+          -123.1236302,
+          49.2718758
+        ],
+        [
+          -123.1236095,
+          49.2718737
+        ],
+        [
+          -123.1235864,
+          49.271868
+        ],
+        [
+          -123.1235611,
+          49.2718571
+        ],
+        [
+          -123.1226171,
+          49.2712377
+        ],
+        [
+          -123.1226413,
+          49.2712215
+        ],
+        [
+          -123.1224175,
+          49.2710767
+        ],
+        [
+          -123.1221787,
+          49.2712285
+        ],
+        [
+          -123.1221358,
+          49.2712352
+        ],
+        [
+          -123.1223075,
+          49.2713618
+        ],
+        [
+          -123.1227225,
+          49.2717482
+        ],
+        [
+          -123.1232253,
+          49.2720723
+        ],
+        [
+          -123.122467,
+          49.2725733
+        ],
+        [
+          -123.1225149,
+          49.2726043
+        ],
+        [
+          -123.1225176,
+          49.2726095
+        ],
+        [
+          -123.1225133,
+          49.2726198
+        ],
+        [
+          -123.1225142,
+          49.2726252
+        ],
+        [
+          -123.1225426,
+          49.2726438
+        ],
+        [
+          -123.1225823,
+          49.2726677
+        ],
+        [
+          -123.122592,
+          49.272669
+        ],
+        [
+          -123.1226163,
+          49.2726638
+        ],
+        [
+          -123.122625,
+          49.2726648
+        ],
+        [
+          -123.1235882,
+          49.2732874
+        ],
+        [
+          -123.1236098,
+          49.2732983
+        ],
+        [
+          -123.123638,
+          49.2733039
+        ],
+        [
+          -123.1236675,
+          49.2733044
+        ],
+        [
+          -123.1236941,
+          49.2733009
+        ],
+        [
+          -123.124061,
+          49.2732036
+        ],
+        [
+          -123.1246062,
+          49.2730591
+        ],
+        [
+          -123.1247941,
+          49.2730157
+        ],
+        [
+          -123.1250348,
+          49.2729751
+        ],
+        [
+          -123.1252255,
+          49.2729533
+        ],
+        [
+          -123.1253735,
+          49.2729425
+        ],
+        [
+          -123.125449,
+          49.2729412
+        ],
+        [
+          -123.1255318,
+          49.2729397
+        ],
+        [
+          -123.1257632,
+          49.2729455
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 43466,
+        "cityHectare": 4.34,
+        "cityM2": 43400
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "washroomFlag": {
+          "cityRecordFlag": "Y",
+          "dealtWashroomsNamingPark": 0,
+          "dealtAnchorsInsidePolygon": 0,
+          "cityWashroomSiteInsidePolygon": true,
+          "note": "MEASURED DISAGREEMENT, on record: the City parks record flags washrooms \"Y\" for parkid 16, yet the dealt washroom layer (client/data/washrooms.json) names this park 0 times and no dealt washroom anchor falls inside the surveyed polygon — 046's disagreement. And the third half 047 added is here too: the City's own washroom dataset, as dealt into client/data/city-records.json, carries a washroom site for this park (\"West side\", Park - Public Washroom, -123.12541503573891, 49.272383006623514) with match: null — one of that lane's 46 unmatched City sites — and its point falls INSIDE the surveyed polygon. The City says washrooms stand here twice over (the parks flag and its own washroom point in the parcel); the dealt layer has none. All three halves ship as measured; this lane does not adjudicate — the dealt layer stands on its own sources, and integration's §B canon (a washroom for every registered park) speaks when the entry merges."
+        },
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 12,
+          "coastlineWayIdsInside": [
+            850028420
+          ],
+          "minBoundaryDistanceM": 0,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), the surveyed boundary TOUCHES the coastline (minimum boundary-to-coastline distance 0 m) and 12 coastline points — all of OSM way 850028420, the False Creek shore — fall INSIDE the park polygon: the parcel's seaward edge runs along and across the mapped waterline, as a waterfront park's should. This is the survey's second shore-touch (047: English Bay, 31 points of way 591277597; 048 and 049 stood clear at 79.7 m and 71 m). The waterline-correction polyline (receipts/WATERLINE-CORRECTION.md) spans only the Burrard Inlet south shore (lon −123.12072..−123.075), east of this parcel; it says nothing here — the shore file does. Whether the merged register's ground should stop at the waterline is integration's call; this survey ships the boundary as OSM maps it and the relation as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37055742,
+          "tags": {
+            "addr:city": "Vancouver",
+            "addr:housenumber": "1300",
+            "addr:street": "Pacific Boulevard",
+            "leisure": "park",
+            "name": "David Lam Park",
+            "name:etymology:wikidata": "Q465073"
+          },
+          "vertices": 94,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T15:19:18Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 16,
+          "name": "David Lam Park",
+          "official": 1,
+          "hectare": 4.34,
+          "streetnumber": "1300",
+          "streetname": "Pacific Boulevard",
+          "ewstreet": "Drake Street",
+          "nsstreet": "Pacific Boulevard",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "Y",
+          "googlemapdest": {
+            "lon": -123.124145,
+            "lat": 49.272569
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, 63.1 m from the nearest boundary point, recomputed in the test) — recorded as the inside it is, as with 044/045/046/048/049; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: David Lam Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, David Lam Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes david-lam-park-probe.json, david-lam-park-probe-b.json), counting the ways that bear the name before shaping the entry (049's lesson): the leisure=park name query returned exactly ONE way — OSM way 37055742 — and the any-kind query returned that way plus a Mobi bike-share docking station node (5240815608, amenity=bicycle_rental, network Mobi, ref 0136) that carries the park's name as its station name: a namesake point, not the park, and not a boundary source. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's (1300 Pacific Boulevard), corroborated by the way's own addr tags (addr:housenumber 1300, addr:street Pacific Boulevard), as with 043/046/048. The way carries name:etymology:wikidata Q465073 — the wikidata of David Lam, the man the park is named for — and no wikidata tag of its own; the etymology tag ships verbatim in the boundary tags and is not promoted into a park wikidata claim."
+      }
+    },
+    {
+      "id": "george-wainborn-park",
+      "name": "George Wainborn Park",
+      "address": "450 Beach Crescent, Vancouver, BC",
+      "registerEntry": {
+        "id": "george-wainborn-park",
+        "name": "George Wainborn Park",
+        "lonW": -123.1306987,
+        "lonE": -123.1279982,
+        "latS": 49.2716995,
+        "latN": 49.2733283,
+        "note": "The False Creek waterfront park on Beach Crescent at the foot of Richards — lawn, waterfall and seawall, west of David Lam Park along the shore."
+      },
+      "polygon": [
+        [
+          -123.1306987,
+          49.2726949
+        ],
+        [
+          -123.1304961,
+          49.2725608
+        ],
+        [
+          -123.1304545,
+          49.2725058
+        ],
+        [
+          -123.1304762,
+          49.2724496
+        ],
+        [
+          -123.1305102,
+          49.272421
+        ],
+        [
+          -123.1306084,
+          49.2723548
+        ],
+        [
+          -123.1306309,
+          49.2723259
+        ],
+        [
+          -123.1306123,
+          49.2722903
+        ],
+        [
+          -123.1298863,
+          49.2718193
+        ],
+        [
+          -123.1298087,
+          49.2717657
+        ],
+        [
+          -123.1297614,
+          49.2717335
+        ],
+        [
+          -123.1297079,
+          49.2717158
+        ],
+        [
+          -123.1296549,
+          49.2717111
+        ],
+        [
+          -123.1296085,
+          49.2717152
+        ],
+        [
+          -123.1295546,
+          49.2717263
+        ],
+        [
+          -123.1293065,
+          49.271897
+        ],
+        [
+          -123.1292422,
+          49.2719111
+        ],
+        [
+          -123.1291894,
+          49.2719109
+        ],
+        [
+          -123.1291235,
+          49.27189
+        ],
+        [
+          -123.1288165,
+          49.2716995
+        ],
+        [
+          -123.1279982,
+          49.2722264
+        ],
+        [
+          -123.1280223,
+          49.2722403
+        ],
+        [
+          -123.1282037,
+          49.272345
+        ],
+        [
+          -123.128236,
+          49.2723716
+        ],
+        [
+          -123.1282627,
+          49.2724033
+        ],
+        [
+          -123.1282901,
+          49.272454
+        ],
+        [
+          -123.1283081,
+          49.2725113
+        ],
+        [
+          -123.1283089,
+          49.2725759
+        ],
+        [
+          -123.128301,
+          49.2726274
+        ],
+        [
+          -123.1282475,
+          49.2727553
+        ],
+        [
+          -123.1282364,
+          49.2727969
+        ],
+        [
+          -123.1282359,
+          49.2728652
+        ],
+        [
+          -123.1282494,
+          49.2729263
+        ],
+        [
+          -123.1282725,
+          49.2729773
+        ],
+        [
+          -123.1283029,
+          49.2730246
+        ],
+        [
+          -123.1283036,
+          49.2730289
+        ],
+        [
+          -123.1282994,
+          49.2730406
+        ],
+        [
+          -123.1282991,
+          49.2730485
+        ],
+        [
+          -123.1283568,
+          49.2731029
+        ],
+        [
+          -123.1284161,
+          49.2731436
+        ],
+        [
+          -123.1284668,
+          49.2731725
+        ],
+        [
+          -123.1285426,
+          49.2732046
+        ],
+        [
+          -123.1285536,
+          49.2732056
+        ],
+        [
+          -123.128561,
+          49.2732051
+        ],
+        [
+          -123.1285702,
+          49.2732018
+        ],
+        [
+          -123.1285769,
+          49.2732014
+        ],
+        [
+          -123.128709,
+          49.2732323
+        ],
+        [
+          -123.1287867,
+          49.2732427
+        ],
+        [
+          -123.1288712,
+          49.2732461
+        ],
+        [
+          -123.1289602,
+          49.2732418
+        ],
+        [
+          -123.1290415,
+          49.273228
+        ],
+        [
+          -123.1291566,
+          49.2732025
+        ],
+        [
+          -123.1292377,
+          49.2731896
+        ],
+        [
+          -123.1293234,
+          49.2731859
+        ],
+        [
+          -123.1293937,
+          49.2731881
+        ],
+        [
+          -123.1294671,
+          49.2731982
+        ],
+        [
+          -123.1295328,
+          49.2732121
+        ],
+        [
+          -123.1296091,
+          49.2732364
+        ],
+        [
+          -123.1296946,
+          49.2732765
+        ],
+        [
+          -123.1297792,
+          49.2733283
+        ],
+        [
+          -123.1306987,
+          49.2726949
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 23853,
+        "cityHectare": 2.49,
+        "cityM2": 24900
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 0,
+          "coastlineWayIdsInside": [],
+          "minBoundaryDistanceM": 8.5,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), NO coastline point falls inside the park polygon and the surveyed boundary's nearest approach to the coastline is 8.5 m: the parcel's seaward edge stands just off the mapped waterline. This is the survey's closest clearance — neither 047/050's touch (0 m, coastline points inside) nor 048/049's wide clearances (79.7 m across Beach Ave, 71 m over Morton's two parcels): the boundary and the waterline run near-parallel here, a seawall's width apart. The waterline-correction polyline (receipts/WATERLINE-CORRECTION.md) spans only the Burrard Inlet south shore (lon −123.12072..−123.075), east of this parcel; it says nothing here — the shore file does. No ground-at-the-waterline decision is owed on this entry in the touch's form (no coastline point is inside, no boundary point touches); what integration decides for the register generally, it decides with this entry's record as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37055593,
+          "tags": {
+            "leisure": "park",
+            "name": "George Wainborn Park",
+            "wikidata": "Q5545799"
+          },
+          "vertices": 61,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T15:54:01Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 225,
+          "name": "George Wainborn Park",
+          "official": 1,
+          "hectare": 2.49,
+          "streetnumber": "450",
+          "streetname": "Beach Crescent",
+          "ewstreet": "Beach Crescent",
+          "nsstreet": null,
+          "neighbourhoodname": "Downtown",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.129311,
+            "lat": 49.272541
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, 70.3 m from the nearest boundary point, recomputed in the test) — recorded as the inside it is, as with 044/045/046/048/049/050; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: George Wainborn Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, David Lam Park, George Wainborn Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes george-wainborn-park-probe.json, george-wainborn-park-probe-b.json — the probe ran in two stages after the first stage's any-kind query died on five straight Overpass 502s, the second stage loading the landed leisure=park result from the saved file), counting the ways that bear the name before shaping the entry (049's lesson): the count is the cleanest in the survey — exactly ONE element of any kind in frame bears the name, OSM way 37055593 itself; no second parcel (049), no relation, and no namesake point (050's bike station) rides on it. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (450 Beach Crescent — the way carries no addr tags, as with 044/045/047). The way carries wikidata Q5545799 — the park's own wikidata, shipped verbatim in the boundary tags (the mirror of 050, whose way carried only an etymology wikidata for the man, not the park)."
+      }
+    },
+    {
+      "id": "emery-barnes-park",
+      "name": "Emery Barnes Park",
+      "address": "1170 Richards Street, Vancouver, BC",
+      "registerEntry": {
+        "id": "emery-barnes-park",
+        "name": "Emery Barnes Park",
+        "lonW": -123.125079,
+        "lonE": -123.123215,
+        "latS": 49.2759796,
+        "latN": 49.2773531,
+        "note": "The Downtown park at Richards and Davie — a full city block of lawn and trees at 1170 Richards, inland from both shores."
+      },
+      "polygon": [
+        [
+          -123.1236408,
+          49.2769222
+        ],
+        [
+          -123.1234035,
+          49.2770795
+        ],
+        [
+          -123.1238366,
+          49.2773531
+        ],
+        [
+          -123.1250713,
+          49.2765328
+        ],
+        [
+          -123.1250783,
+          49.2765226
+        ],
+        [
+          -123.125079,
+          49.276512
+        ],
+        [
+          -123.1250763,
+          49.2765014
+        ],
+        [
+          -123.125061,
+          49.2764868
+        ],
+        [
+          -123.1242991,
+          49.2759941
+        ],
+        [
+          -123.1242778,
+          49.2759826
+        ],
+        [
+          -123.1242568,
+          49.2759796
+        ],
+        [
+          -123.1242344,
+          49.2759806
+        ],
+        [
+          -123.1242216,
+          49.2759837
+        ],
+        [
+          -123.1241983,
+          49.2759943
+        ],
+        [
+          -123.1240319,
+          49.2761043
+        ],
+        [
+          -123.1239087,
+          49.2761923
+        ],
+        [
+          -123.123215,
+          49.2766573
+        ],
+        [
+          -123.1232339,
+          49.2766695
+        ],
+        [
+          -123.123239,
+          49.2766732
+        ],
+        [
+          -123.1234159,
+          49.2767819
+        ],
+        [
+          -123.1236408,
+          49.2769222
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 10357,
+        "cityHectare": 0.85,
+        "cityM2": 8500
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 0,
+          "coastlineWayIdsInside": [],
+          "minBoundaryDistanceM": 450.4,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), NO coastline point falls inside the park polygon and the surveyed boundary's nearest approach to the coastline is 450.4 m: this is an INLAND parcel (Richards at Davie, Downtown), and 450.4 m is the widest clearance in the survey — the waterfront orders measured a touch (047/050: 0 m, coastline points inside) or a shore-side clearance (048: 79.7 m, 049: 71 m, 051: 8.5 m); this entry's relation is of a different kind, distance across the downtown grid to the nearest mapped waterline, run anyway and recorded as the clearance it is rather than left unasked because the park is inland. The waterline-correction polyline (receipts/WATERLINE-CORRECTION.md) spans only the Burrard Inlet south shore (lon −123.12072..−123.075), east of this parcel; it says nothing here — the shore file does. No ground-at-the-waterline decision is owed on this entry (no coastline point is inside, no boundary point touches); what integration decides for the register generally, it decides with this entry's record as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37055818,
+          "tags": {
+            "check_date:opening_hours": "2025-09-29",
+            "dog": "leashed",
+            "leisure": "park",
+            "name": "Emery Barnes Park",
+            "note": "No Skateboarding or Rollerblading",
+            "opening_hours": "06:00-22:00",
+            "smoking": "no"
+          },
+          "vertices": 21,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T16:04:07Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 20,
+          "name": "Emery Barnes Park",
+          "official": 1,
+          "hectare": 0.85,
+          "streetnumber": "1170",
+          "streetname": "Richards Street",
+          "ewstreet": "Davie Street",
+          "nsstreet": "Richards Street",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.123995,
+            "lat": 49.276458
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, 25.1 m from the nearest boundary point, recomputed in the test) — recorded as the inside it is, as with 044/045/046/048/049/050/051; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Emery Barnes Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, David Lam Park, George Wainborn Park, Emery Barnes Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes emery-barnes-park-probe.json, emery-barnes-park-probe-b.json, emery-barnes-park-city.json — the first 052 lane died after the probe stage and this completion lane built from its saved outputs; the leisure=park query landed first try, the any-kind query absorbed four Overpass 502s in backoff before landing), counting the ways that bear the name before shaping the entry (049's lesson): exactly ONE element of any kind in frame bears the name, OSM way 37055818 itself — as clean a count as 051's; no second parcel (049), no relation, and no namesake point (050's bike station) rides on it. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (1170 Richards Street — the way carries no addr tags, as with 044/045/047/051). The way carries no wikidata tag either — its tags are the park's working tags (leisure, name, dog, opening_hours, smoking, and a note: \"No Skateboarding or Rollerblading\"), shipped verbatim."
+      }
+    },
+    {
+      "id": "coopers-park",
+      "name": "Coopers' Park",
+      "address": "1020 Marinaside Crescent, Vancouver, BC",
+      "registerEntry": {
+        "id": "coopers-park",
+        "name": "Coopers' Park",
+        "lonW": -123.1167518,
+        "lonE": -123.1120359,
+        "latS": 49.2725749,
+        "latN": 49.2740913,
+        "note": "The False Creek north-shore park under the Cambie Bridge at 1020 Marinaside Crescent — courts and lawn between Marinaside Crescent and the seawall."
+      },
+      "polygon": [
+        [
+          -123.1167518,
+          49.2729974
+        ],
+        [
+          -123.1166895,
+          49.2729613
+        ],
+        [
+          -123.1165883,
+          49.2728974
+        ],
+        [
+          -123.116512,
+          49.27284
+        ],
+        [
+          -123.1162648,
+          49.2726432
+        ],
+        [
+          -123.1162333,
+          49.2726368
+        ],
+        [
+          -123.1161358,
+          49.2726119
+        ],
+        [
+          -123.1158861,
+          49.2725918
+        ],
+        [
+          -123.115776,
+          49.2725915
+        ],
+        [
+          -123.115558,
+          49.2726062
+        ],
+        [
+          -123.1153386,
+          49.2725749
+        ],
+        [
+          -123.1151053,
+          49.2725872
+        ],
+        [
+          -123.1150163,
+          49.272613
+        ],
+        [
+          -123.114755,
+          49.2726137
+        ],
+        [
+          -123.1146666,
+          49.2726377
+        ],
+        [
+          -123.114615,
+          49.2726431
+        ],
+        [
+          -123.114573,
+          49.2726573
+        ],
+        [
+          -123.1138273,
+          49.2730094
+        ],
+        [
+          -123.1137783,
+          49.2730075
+        ],
+        [
+          -123.1136958,
+          49.2730083
+        ],
+        [
+          -123.1135939,
+          49.273016
+        ],
+        [
+          -123.1134675,
+          49.2730301
+        ],
+        [
+          -123.1133282,
+          49.2730566
+        ],
+        [
+          -123.1131909,
+          49.2730913
+        ],
+        [
+          -123.1130906,
+          49.2731278
+        ],
+        [
+          -123.1129854,
+          49.2731682
+        ],
+        [
+          -123.1129036,
+          49.2732062
+        ],
+        [
+          -123.1120359,
+          49.2736191
+        ],
+        [
+          -123.1121228,
+          49.2737076
+        ],
+        [
+          -123.1123361,
+          49.2739392
+        ],
+        [
+          -123.1125004,
+          49.2739761
+        ],
+        [
+          -123.1127016,
+          49.2740277
+        ],
+        [
+          -123.1130779,
+          49.2738558
+        ],
+        [
+          -123.1133386,
+          49.2740913
+        ],
+        [
+          -123.1138598,
+          49.2738522
+        ],
+        [
+          -123.1136006,
+          49.2736186
+        ],
+        [
+          -123.1141169,
+          49.2733835
+        ],
+        [
+          -123.1142181,
+          49.2733467
+        ],
+        [
+          -123.1142934,
+          49.2733344
+        ],
+        [
+          -123.1143706,
+          49.2733279
+        ],
+        [
+          -123.1144432,
+          49.273333
+        ],
+        [
+          -123.1144143,
+          49.273606
+        ],
+        [
+          -123.1147362,
+          49.273493
+        ],
+        [
+          -123.1147905,
+          49.2734675
+        ],
+        [
+          -123.1148835,
+          49.2734238
+        ],
+        [
+          -123.1150216,
+          49.2733446
+        ],
+        [
+          -123.1151064,
+          49.2732975
+        ],
+        [
+          -123.1151916,
+          49.273259
+        ],
+        [
+          -123.1152809,
+          49.2732255
+        ],
+        [
+          -123.1153711,
+          49.2732021
+        ],
+        [
+          -123.1154495,
+          49.2731861
+        ],
+        [
+          -123.1155578,
+          49.2731731
+        ],
+        [
+          -123.1156139,
+          49.2731689
+        ],
+        [
+          -123.1156263,
+          49.2731659
+        ],
+        [
+          -123.1156391,
+          49.2731593
+        ],
+        [
+          -123.1156586,
+          49.2731456
+        ],
+        [
+          -123.1156686,
+          49.273142
+        ],
+        [
+          -123.1156831,
+          49.273141
+        ],
+        [
+          -123.1164649,
+          49.2731406
+        ],
+        [
+          -123.1164772,
+          49.273144
+        ],
+        [
+          -123.1164926,
+          49.2731534
+        ],
+        [
+          -123.1165099,
+          49.2731603
+        ],
+        [
+          -123.1165328,
+          49.2731674
+        ],
+        [
+          -123.1165604,
+          49.2731706
+        ],
+        [
+          -123.1167518,
+          49.2729974
+        ]
+      ],
+      "area": {
+        "osmPolygonM2": 23543,
+        "cityHectare": 1.71,
+        "cityM2": 17100
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "washroomFlag": {
+          "cityRecordFlag": "N",
+          "dealtWashroomsNamingPark": 0,
+          "dealtAnchorsInsidePolygon": 0,
+          "cityWashroomSiteInsidePolygon": true,
+          "note": "MEASURED DISAGREEMENT, on record — a combination no earlier order carried: the City parks record flags washrooms \"N\" for parkid 14, and the dealt washroom layer (client/data/washrooms.json) names this park 0 times with no dealt washroom anchor inside the surveyed polygon — flag and dealt layer AGREE, as 048/049/051/052's did. But the third half 047 added is present here WITHOUT 046/047/050's flag disagreement: the City's own washroom dataset, as dealt into client/data/city-records.json, carries a washroom site for this park (\"East side of baskeball court\", Park - Portland Loo, -123.11441858743608, 49.27304228604446) with match: null — one of that lane's 46 unmatched City sites — and its point falls INSIDE the surveyed polygon. The City's two halves therefore disagree WITH EACH OTHER: its parks record says no washroom, its washroom dataset stands a Portland Loo inside the parcel (the site is a real standalone loo by the basketball court, not a field house). The dealt layer sides with the flag only because it never dealt the site. All three halves ship as measured; this lane does not adjudicate — the dealt layer stands on its own sources, and integration's §B canon (a washroom for every registered park) speaks when the entry merges."
+        },
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 10,
+          "coastlineWayIdsInside": [
+            5455076,
+            850028420
+          ],
+          "minBoundaryDistanceM": 0,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), the surveyed boundary TOUCHES the coastline (minimum boundary-to-coastline distance 0 m) and 10 coastline points fall inside the park polygon — 1 of way 5455076 and 9 of way 850028420, the False Creek shore way 050 recorded: the survey's third touch (047: English Bay, 31 points of one way; 050: False Creek, 12 points of one way) and its first touch spanning TWO coastline ways. The parcel's southern edge is the False Creek seawall line under and beside the Cambie Bridge. The waterline-correction polyline (receipts/WATERLINE-CORRECTION.md) spans only the Burrard Inlet south shore east of this parcel; it says nothing here — the shore file does. Whether the merged register draws park ground over the waterline strip the coastline points occupy is integration's call, made with this record as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37058200,
+          "tags": {
+            "addr:housenumber": "1020",
+            "addr:street": "Marinaside Crescent",
+            "leisure": "park",
+            "name": "Coopers' Park",
+            "website": "https://covapp.vancouver.ca/ParkFinder/ParkDetail.aspx?InParkId=14"
+          },
+          "vertices": 65,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T16:23:22Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 14,
+          "name": "Coopers' Park",
+          "official": 1,
+          "hectare": 1.71,
+          "streetnumber": "1020",
+          "streetname": "Marinaside Crescent",
+          "ewstreet": "Nelson Street",
+          "nsstreet": "Marinaside Crescent",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.1139,
+            "lat": 49.273253
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed polygon (ray-cast, 20.9 m from the nearest boundary point, recomputed in the test) — recorded as the inside it is, as with 044/045/046/048/049/050/051/052; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Coopers' Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, David Lam Park, George Wainborn Park, Emery Barnes Park, Coopers' Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes coopers-park-probe.json, coopers-park-probe-b.json, coopers-park-city.json — both Overpass queries and the City fetch landed under the shore-pull discipline), counting the ways that bear the name before shaping the entry (049's lesson): exactly ONE element of any kind in frame bears the name, OSM way 37058200 itself — as clean a count as 051/052's; no second parcel (049), no relation, and no namesake point (050's bike station) rides on it. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is CORROBORATED — the City record's 1020 Marinaside Crescent and the way's own addr tags (addr:housenumber \"1020\", addr:street \"Marinaside Crescent\") agree, as with 043/046/048/050. The way carries no wikidata tag; its website tag points at the City's own ParkFinder page for this park (InParkId=14, the City record's parkid) and ships verbatim."
+      }
+    },
+    {
+      "id": "creekside-park",
+      "name": "Creekside Park",
+      "address": "1455 Quebec Street, Vancouver, BC",
+      "registerEntry": {
+        "id": "creekside-park",
+        "name": "Creekside Park",
+        "lonW": -123.1043834,
+        "lonE": -123.1021586,
+        "latS": 49.2720069,
+        "latN": 49.2755749,
+        "note": "The park at the east end of False Creek at 1455 Quebec Street, beside Science World — lawns, a playground and the seawall at the head of the creek, in two parcels."
+      },
+      "polygon": [
+        [
+          -123.103294,
+          49.2750327
+        ],
+        [
+          -123.1035806,
+          49.2750319
+        ],
+        [
+          -123.1036088,
+          49.2750212
+        ],
+        [
+          -123.1036276,
+          49.2749974
+        ],
+        [
+          -123.10363,
+          49.27491
+        ],
+        [
+          -123.1036817,
+          49.2749085
+        ],
+        [
+          -123.1036817,
+          49.2748847
+        ],
+        [
+          -123.1036276,
+          49.2748839
+        ],
+        [
+          -123.1036279,
+          49.2743749
+        ],
+        [
+          -123.1036757,
+          49.2743656
+        ],
+        [
+          -123.1036969,
+          49.2743307
+        ],
+        [
+          -123.1036963,
+          49.2742939
+        ],
+        [
+          -123.1036915,
+          49.2740041
+        ],
+        [
+          -123.1034562,
+          49.2740096
+        ],
+        [
+          -123.1032473,
+          49.2739805
+        ],
+        [
+          -123.1032051,
+          49.2739556
+        ],
+        [
+          -123.1030372,
+          49.2740547
+        ],
+        [
+          -123.1028476,
+          49.2740476
+        ],
+        [
+          -123.1026568,
+          49.2738946
+        ],
+        [
+          -123.1025225,
+          49.2737231
+        ],
+        [
+          -123.102456,
+          49.2735115
+        ],
+        [
+          -123.1024584,
+          49.2732156
+        ],
+        [
+          -123.1021786,
+          49.2731797
+        ],
+        [
+          -123.1021586,
+          49.273363
+        ],
+        [
+          -123.1021823,
+          49.2735162
+        ],
+        [
+          -123.102209,
+          49.2737092
+        ],
+        [
+          -123.1022419,
+          49.2738109
+        ],
+        [
+          -123.1022716,
+          49.2738434
+        ],
+        [
+          -123.1023305,
+          49.2743036
+        ],
+        [
+          -123.1025351,
+          49.275238
+        ],
+        [
+          -123.1025961,
+          49.2755706
+        ],
+        [
+          -123.1034419,
+          49.2755749
+        ],
+        [
+          -123.1033727,
+          49.2755053
+        ],
+        [
+          -123.1033556,
+          49.2754597
+        ],
+        [
+          -123.1033102,
+          49.2752335
+        ],
+        [
+          -123.103294,
+          49.2750327
+        ]
+      ],
+      "additionalParcels": [
+        {
+          "osmId": 363059124,
+          "polygon": [
+            [
+              -123.1029269,
+              49.2730383
+            ],
+            [
+              -123.102476,
+              49.2730375
+            ],
+            [
+              -123.1023106,
+              49.2730372
+            ],
+            [
+              -123.1022611,
+              49.2730371
+            ],
+            [
+              -123.1022447,
+              49.2730371
+            ],
+            [
+              -123.1022993,
+              49.2729662
+            ],
+            [
+              -123.1023203,
+              49.2729001
+            ],
+            [
+              -123.1023109,
+              49.2728233
+            ],
+            [
+              -123.1023287,
+              49.2724729
+            ],
+            [
+              -123.102357,
+              49.2722978
+            ],
+            [
+              -123.1023735,
+              49.2722174
+            ],
+            [
+              -123.1023648,
+              49.2721807
+            ],
+            [
+              -123.1023677,
+              49.2721598
+            ],
+            [
+              -123.1023897,
+              49.2721511
+            ],
+            [
+              -123.1024107,
+              49.2721382
+            ],
+            [
+              -123.1024258,
+              49.2721219
+            ],
+            [
+              -123.1024376,
+              49.272104
+            ],
+            [
+              -123.1024432,
+              49.2720806
+            ],
+            [
+              -123.1024394,
+              49.2720599
+            ],
+            [
+              -123.1024301,
+              49.2720467
+            ],
+            [
+              -123.1024656,
+              49.2720069
+            ],
+            [
+              -123.1025565,
+              49.2720073
+            ],
+            [
+              -123.1030295,
+              49.2720165
+            ],
+            [
+              -123.1033814,
+              49.2720116
+            ],
+            [
+              -123.1035059,
+              49.2720123
+            ],
+            [
+              -123.1035601,
+              49.2720126
+            ],
+            [
+              -123.1042402,
+              49.272016
+            ],
+            [
+              -123.1043204,
+              49.2720164
+            ],
+            [
+              -123.1043609,
+              49.2720134
+            ],
+            [
+              -123.1043834,
+              49.2720117
+            ],
+            [
+              -123.1043826,
+              49.2720299
+            ],
+            [
+              -123.1043797,
+              49.2720957
+            ],
+            [
+              -123.1043787,
+              49.2721787
+            ],
+            [
+              -123.1043783,
+              49.2721921
+            ],
+            [
+              -123.1043756,
+              49.2722894
+            ],
+            [
+              -123.1034701,
+              49.2722911
+            ],
+            [
+              -123.1034695,
+              49.2723131
+            ],
+            [
+              -123.1034681,
+              49.2723674
+            ],
+            [
+              -123.1033959,
+              49.2723675
+            ],
+            [
+              -123.1033968,
+              49.2722911
+            ],
+            [
+              -123.1031583,
+              49.2722912
+            ],
+            [
+              -123.1030814,
+              49.2723074
+            ],
+            [
+              -123.1030164,
+              49.2723328
+            ],
+            [
+              -123.1029644,
+              49.2723729
+            ],
+            [
+              -123.1029349,
+              49.2724177
+            ],
+            [
+              -123.1029179,
+              49.2724778
+            ],
+            [
+              -123.1029269,
+              49.2730383
+            ]
+          ]
+        }
+      ],
+      "area": {
+        "osmPolygonM2": 24227,
+        "cityHectare": 2.53,
+        "cityM2": 25300
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "twoParcels": {
+          "parcels": [
+            {
+              "osmId": 37058199,
+              "vertices": 36,
+              "areaM2": 16025,
+              "role": "primary — the larger, northern parcel; the City dest point stands inside it"
+            },
+            {
+              "osmId": 363059124,
+              "vertices": 47,
+              "areaM2": 8202,
+              "role": "second parcel, south of the primary, fronting False Creek"
+            }
+          ],
+          "disjoint": true,
+          "minBoundaryGapM": 16.5,
+          "combinedAreaM2": 24227,
+          "registerBoundsAreUnionBbox": true,
+          "note": "MEASURED, on record: OpenStreetMap maps Creekside Park as TWO disjoint leisure=park ways bearing the park's name — way 37058199 (36 vertices, 16025 m2) and way 363059124 (47 vertices, 8202 m2) — no vertex of either inside the other, 16.5 m apart at nearest approach; the City of Vancouver parks dataset holds ONE record for the name (parkid 15). The survey's second two-parcel boundary (049's Morton Park was the first). The entry's polygon is the primary parcel verbatim; the second parcel ships verbatim in additionalParcels (parkPolygon('creekside-park') returns the primary parcel — the second is additionalParcels[0].polygon). The register entry's bounds are the UNION bbox of the two parcels: the register is bbox-shaped and the union bbox is the surveyed boundary's own bbox, derived from the boundary geometry, never padded — the 16.5 m of ground between the parcels falls inside the register rect, as the concavities of any single-ring park fall inside its bbox. The combined mapped area (24227 m2) is the figure cross-checked against the City's hectare in the area block; neither parcel alone is the park's area (primary alone 16025 m2, second alone 8202 m2). The shore relation also splits by parcel (checks.shoreRelation carries the combined record): the primary holds 4 of the inside coastline points (1 of way 236020242, 3 of way 1223181903) and the second holds 9 (1 of way 850173145, 8 of way 1182582796); both parcels' boundaries touch the coastline. Whether the merged register should hold one entry spanning both parcels or two is integration's call; this survey ships both geometries and the measured relation."
+        },
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 13,
+          "coastlineWayIdsInside": [
+            236020242,
+            850173145,
+            1182582796,
+            1223181903
+          ],
+          "minBoundaryDistanceM": 0,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), BOTH parcels' boundaries TOUCH the coastline (minimum boundary-to-coastline distance 0 m, each parcel) and 13 coastline points fall inside the two parcels combined, spanning FOUR coastline ways — the primary parcel holds 4 (1 of way 236020242 and 3 of way 1223181903) and the second parcel holds 9 (1 of way 850173145 and 8 of way 1182582796), the False Creek head shore at Quebec Street. The survey's fourth touch (047: English Bay, 31 points of one way; 050: False Creek, 12 points of one way; 053: False Creek, 10 points of two ways) and its first touch spanning four coastline ways — and its first on a two-parcel park, both parcels touching. (This record carries the combined figures over both parcels, as 049's clearance record did; the per-parcel split is in checks.twoParcels.) The waterline-correction polyline (receipts/WATERLINE-CORRECTION.md) spans only the Burrard Inlet south shore west of this parcel; it says nothing here — the shore file does. Whether the merged register draws park ground over the waterline strips the coastline points occupy is integration's call, made with this record as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 37058199,
+          "tags": {
+            "leisure": "park",
+            "name": "Creekside Park",
+            "name:en": "Creekside Park",
+            "name:ko": "크릭사이드 공원"
+          },
+          "vertices": 36,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T16:33:36Z",
+          "note": "The PRIMARY parcel. Creekside Park's OSM boundary is two ways; the second is provenance.secondParcel. Both are carried verbatim; neither was merged into a ring the sources do not draw."
+        },
+        "secondParcel": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 363059124,
+          "tags": {
+            "leisure": "park",
+            "name": "Creekside Park",
+            "name:en": "Creekside Park",
+            "name:ko": "크릭사이드 공원"
+          },
+          "vertices": 47,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T16:33:36Z"
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 15,
+          "name": "Creekside Park",
+          "official": 1,
+          "hectare": 2.53,
+          "streetnumber": "1455",
+          "streetname": "Quebec Street",
+          "ewstreet": "Terminal Avenue",
+          "nsstreet": "Quebec Street",
+          "neighbourhoodname": "Downtown",
+          "washrooms": "N",
+          "googlemapdest": {
+            "lon": -123.102924,
+            "lat": 49.274415
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed primary parcel (ray-cast, 40.5 m from its nearest boundary point, recomputed in the test) and NOT inside the second parcel (153.3 m from its nearest boundary point) — recorded as the inside it is, with the parcel named, as with 044/045/046/048–053 and 049; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Creekside Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, David Lam Park, George Wainborn Park, Emery Barnes Park, Coopers' Park, Creekside Park, …) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes creekside-park-probe.json, creekside-park-probe-b.json, creekside-park-city.json — the leisure=park query landed first try, the any-kind query absorbed four Overpass 502s in backoff, the City fetch landed first try, all under the shore-pull discipline), counting the ways that bear the name before shaping the entry (049's lesson): exactly TWO elements of any kind in frame bear the name, OSM ways 37058199 and 363059124, both leisure=park — the survey's second two-parcel boundary; no relation and no namesake point (050's bike station) rides on it. No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (1455 Quebec Street) — NEITHER way carries addr tags, so unlike 043/046/048/050/053 there is no second source to corroborate it, as with 044/045/047/049/051/052. Neither way carries a wikidata tag either; both carry name:en and name:ko beside the name, shipped verbatim."
+      }
+    },
+    {
+      "id": "vanier-park",
+      "name": "Vanier Park",
+      "address": "1000 Chestnut Street, Vancouver, BC",
+      "registerEntry": {
+        "id": "vanier-park",
+        "name": "Vanier Park",
+        "lonW": -123.146225,
+        "lonE": -123.1384733,
+        "latS": 49.2740135,
+        "latN": 49.2788843,
+        "note": "The Kitsilano shore park at 1000 Chestnut Street, beside the Maritime Museum — lawns and seawall at the mouth of False Creek, in two parcels."
+      },
+      "polygon": [
+        [
+          -123.1437026,
+          49.275246
+        ],
+        [
+          -123.1438931,
+          49.2754908
+        ],
+        [
+          -123.1440109,
+          49.2756379
+        ],
+        [
+          -123.144111,
+          49.2757291
+        ],
+        [
+          -123.1441841,
+          49.275776
+        ],
+        [
+          -123.144277,
+          49.2758307
+        ],
+        [
+          -123.1443826,
+          49.2758792
+        ],
+        [
+          -123.1444917,
+          49.2759146
+        ],
+        [
+          -123.1445933,
+          49.275942
+        ],
+        [
+          -123.1446642,
+          49.2759594
+        ],
+        [
+          -123.1448345,
+          49.2759864
+        ],
+        [
+          -123.1449597,
+          49.2759953
+        ],
+        [
+          -123.1451634,
+          49.2759987
+        ],
+        [
+          -123.1460245,
+          49.276013
+        ],
+        [
+          -123.1460683,
+          49.276017
+        ],
+        [
+          -123.1460984,
+          49.276027
+        ],
+        [
+          -123.1461176,
+          49.2760359
+        ],
+        [
+          -123.1461322,
+          49.2760479
+        ],
+        [
+          -123.1461432,
+          49.2760648
+        ],
+        [
+          -123.1461406,
+          49.2761297
+        ],
+        [
+          -123.1461323,
+          49.276262
+        ],
+        [
+          -123.1461099,
+          49.2767077
+        ],
+        [
+          -123.146108,
+          49.2767635
+        ],
+        [
+          -123.1461096,
+          49.2767804
+        ],
+        [
+          -123.1461056,
+          49.2768495
+        ],
+        [
+          -123.1460828,
+          49.2780303
+        ],
+        [
+          -123.1457097,
+          49.2781028
+        ],
+        [
+          -123.1453291,
+          49.2786851
+        ],
+        [
+          -123.1451282,
+          49.278789
+        ],
+        [
+          -123.1449082,
+          49.2788538
+        ],
+        [
+          -123.1446549,
+          49.2788835
+        ],
+        [
+          -123.1443812,
+          49.2788843
+        ],
+        [
+          -123.1441159,
+          49.2788569
+        ],
+        [
+          -123.143727,
+          49.2788052
+        ],
+        [
+          -123.1432913,
+          49.2787058
+        ],
+        [
+          -123.1428532,
+          49.2785883
+        ],
+        [
+          -123.1424272,
+          49.2784557
+        ],
+        [
+          -123.1422028,
+          49.2783516
+        ],
+        [
+          -123.1420311,
+          49.2782271
+        ],
+        [
+          -123.1417635,
+          49.2779648
+        ],
+        [
+          -123.1415474,
+          49.2778348
+        ],
+        [
+          -123.1409533,
+          49.2775607
+        ],
+        [
+          -123.140754,
+          49.2773688
+        ],
+        [
+          -123.1406752,
+          49.2773265
+        ],
+        [
+          -123.1406048,
+          49.2773226
+        ],
+        [
+          -123.1405203,
+          49.2773304
+        ],
+        [
+          -123.1404459,
+          49.2773243
+        ],
+        [
+          -123.1404107,
+          49.2773212
+        ],
+        [
+          -123.1403721,
+          49.2773221
+        ],
+        [
+          -123.14036,
+          49.2773181
+        ],
+        [
+          -123.1403527,
+          49.2773103
+        ],
+        [
+          -123.1403513,
+          49.277298
+        ],
+        [
+          -123.1403625,
+          49.2772933
+        ],
+        [
+          -123.1405072,
+          49.2772832
+        ],
+        [
+          -123.1404371,
+          49.2771347
+        ],
+        [
+          -123.1406496,
+          49.2771159
+        ],
+        [
+          -123.1406376,
+          49.2770752
+        ],
+        [
+          -123.1406136,
+          49.2770243
+        ],
+        [
+          -123.1405776,
+          49.2769695
+        ],
+        [
+          -123.1405187,
+          49.2769115
+        ],
+        [
+          -123.1404311,
+          49.2768536
+        ],
+        [
+          -123.1403075,
+          49.2767212
+        ],
+        [
+          -123.1403531,
+          49.276704
+        ],
+        [
+          -123.1402225,
+          49.2765863
+        ],
+        [
+          -123.1401013,
+          49.2764994
+        ],
+        [
+          -123.1400858,
+          49.2764678
+        ],
+        [
+          -123.140033,
+          49.2763598
+        ],
+        [
+          -123.1400124,
+          49.2763177
+        ],
+        [
+          -123.140134,
+          49.2761785
+        ],
+        [
+          -123.1401361,
+          49.2760977
+        ],
+        [
+          -123.139282,
+          49.2749806
+        ],
+        [
+          -123.1389133,
+          49.2749745
+        ],
+        [
+          -123.1388964,
+          49.2749742
+        ],
+        [
+          -123.1388273,
+          49.2748724
+        ],
+        [
+          -123.1387506,
+          49.2747586
+        ],
+        [
+          -123.1385156,
+          49.2744095
+        ],
+        [
+          -123.1384911,
+          49.2743731
+        ],
+        [
+          -123.1384733,
+          49.274337
+        ],
+        [
+          -123.1384753,
+          49.2742995
+        ],
+        [
+          -123.138501,
+          49.2742712
+        ],
+        [
+          -123.1385504,
+          49.2742583
+        ],
+        [
+          -123.1390012,
+          49.2741951
+        ],
+        [
+          -123.1392477,
+          49.2741515
+        ],
+        [
+          -123.1393591,
+          49.2741318
+        ],
+        [
+          -123.1446682,
+          49.2740826
+        ],
+        [
+          -123.1461934,
+          49.2740139
+        ],
+        [
+          -123.146225,
+          49.2740135
+        ],
+        [
+          -123.1462112,
+          49.2743627
+        ],
+        [
+          -123.1461749,
+          49.2752323
+        ],
+        [
+          -123.146167,
+          49.2752506
+        ],
+        [
+          -123.1461578,
+          49.2752576
+        ],
+        [
+          -123.1461347,
+          49.275269
+        ],
+        [
+          -123.1461167,
+          49.2752733
+        ],
+        [
+          -123.1460842,
+          49.2752768
+        ],
+        [
+          -123.1458899,
+          49.2752744
+        ],
+        [
+          -123.1458012,
+          49.2752643
+        ],
+        [
+          -123.1457143,
+          49.2752483
+        ],
+        [
+          -123.1456131,
+          49.2752231
+        ],
+        [
+          -123.1455178,
+          49.2751818
+        ],
+        [
+          -123.1453799,
+          49.2751278
+        ],
+        [
+          -123.1452629,
+          49.2750893
+        ],
+        [
+          -123.145143,
+          49.2750577
+        ],
+        [
+          -123.1450176,
+          49.2750347
+        ],
+        [
+          -123.1448756,
+          49.2750167
+        ],
+        [
+          -123.1444816,
+          49.2750019
+        ],
+        [
+          -123.1442971,
+          49.2750098
+        ],
+        [
+          -123.1441073,
+          49.2750286
+        ],
+        [
+          -123.1439817,
+          49.2750486
+        ],
+        [
+          -123.1438217,
+          49.2750848
+        ],
+        [
+          -123.1436405,
+          49.2751349
+        ],
+        [
+          -123.1434853,
+          49.2751949
+        ],
+        [
+          -123.1430974,
+          49.2753881
+        ],
+        [
+          -123.1429501,
+          49.2754507
+        ],
+        [
+          -123.1408221,
+          49.276146
+        ],
+        [
+          -123.140894,
+          49.2762067
+        ],
+        [
+          -123.1428785,
+          49.2755493
+        ],
+        [
+          -123.1429979,
+          49.2755082
+        ],
+        [
+          -123.1431741,
+          49.2754375
+        ],
+        [
+          -123.1435553,
+          49.2752481
+        ],
+        [
+          -123.1436085,
+          49.2752287
+        ],
+        [
+          -123.143636,
+          49.2752236
+        ],
+        [
+          -123.1436638,
+          49.2752238
+        ],
+        [
+          -123.1436894,
+          49.2752321
+        ],
+        [
+          -123.1437026,
+          49.275246
+        ]
+      ],
+      "additionalParcels": [
+        {
+          "osmId": 1275791647,
+          "polygon": [
+            [
+              -123.1438032,
+              49.2752161
+            ],
+            [
+              -123.1437991,
+              49.2751964
+            ],
+            [
+              -123.1438068,
+              49.2751791
+            ],
+            [
+              -123.1438236,
+              49.2751659
+            ],
+            [
+              -123.1438602,
+              49.2751533
+            ],
+            [
+              -123.1439949,
+              49.2751249
+            ],
+            [
+              -123.1441693,
+              49.2750976
+            ],
+            [
+              -123.1443112,
+              49.2750824
+            ],
+            [
+              -123.1444543,
+              49.2750749
+            ],
+            [
+              -123.1446307,
+              49.2750783
+            ],
+            [
+              -123.1447873,
+              49.2750896
+            ],
+            [
+              -123.1449338,
+              49.2751111
+            ],
+            [
+              -123.145164,
+              49.2751645
+            ],
+            [
+              -123.1452614,
+              49.2751937
+            ],
+            [
+              -123.1453527,
+              49.2752269
+            ],
+            [
+              -123.1454255,
+              49.2752582
+            ],
+            [
+              -123.1455803,
+              49.2753115
+            ],
+            [
+              -123.1456865,
+              49.2753303
+            ],
+            [
+              -123.1458048,
+              49.2753372
+            ],
+            [
+              -123.1460784,
+              49.2753501
+            ],
+            [
+              -123.1461158,
+              49.2753555
+            ],
+            [
+              -123.146132,
+              49.2753597
+            ],
+            [
+              -123.146152,
+              49.275369
+            ],
+            [
+              -123.1461661,
+              49.2753831
+            ],
+            [
+              -123.1461711,
+              49.275402
+            ],
+            [
+              -123.1461475,
+              49.2758942
+            ],
+            [
+              -123.1461307,
+              49.2759156
+            ],
+            [
+              -123.1461079,
+              49.2759302
+            ],
+            [
+              -123.1460672,
+              49.2759432
+            ],
+            [
+              -123.1460156,
+              49.2759507
+            ],
+            [
+              -123.144997,
+              49.275922
+            ],
+            [
+              -123.1448665,
+              49.2759068
+            ],
+            [
+              -123.1447556,
+              49.2758865
+            ],
+            [
+              -123.1446417,
+              49.2758573
+            ],
+            [
+              -123.1444478,
+              49.275804
+            ],
+            [
+              -123.1443313,
+              49.2757586
+            ],
+            [
+              -123.1442304,
+              49.2756976
+            ],
+            [
+              -123.1441442,
+              49.2756377
+            ],
+            [
+              -123.1440177,
+              49.2755118
+            ],
+            [
+              -123.1438032,
+              49.2752161
+            ]
+          ]
+        }
+      ],
+      "area": {
+        "osmPolygonM2": 210903,
+        "cityHectare": 16.95,
+        "cityM2": 169500
+      },
+      "checks": {
+        "cityDestPointInsidePolygon": true,
+        "twoParcels": {
+          "parcels": [
+            {
+              "osmId": 23198536,
+              "vertices": 124,
+              "areaM2": 198785,
+              "role": "primary — the larger parcel, holding the park shore; the City dest point stands inside it"
+            },
+            {
+              "osmId": 1275791647,
+              "vertices": 40,
+              "areaM2": 12118,
+              "role": "second parcel — a separate ring standing in a concavity of the primary's outline (its bbox falls inside the primary's bbox span)"
+            }
+          ],
+          "disjoint": true,
+          "minBoundaryGapM": 6.9,
+          "combinedAreaM2": 210903,
+          "registerBoundsAreUnionBbox": true,
+          "note": "MEASURED, on record: OpenStreetMap maps Vanier Park as ONE multipolygon relation — relation 17511676 — whose two outer member ways are each closed rings: way 23198536 (124 vertices, 198785 m2) and way 1275791647 (40 vertices, 12118 m2) — no vertex of either inside the other, 6.9 m apart at nearest approach, the second ring standing in a concavity of the primary's outline (its bbox falls inside the primary's bbox span); the City of Vancouver parks dataset holds ONE record for the name (parkid 120). The survey's third two-parcel boundary (049's Morton Park, 054's Creekside Park) and its first RELATION boundary: at 049/054 two independently named ways bore the park's name; here a single relation bears it and the parcels are its outer rings. The entry's polygon is the primary ring verbatim (it is way 23198536's geometry point for point); the second ring ships verbatim in additionalParcels (parkPolygon('vanier-park') returns the primary ring — the second is additionalParcels[0].polygon). The register entry's bounds are the UNION bbox of the two rings: the register is bbox-shaped and the union bbox is the surveyed boundary's own bbox, derived from the boundary geometry, never padded — the 6.9 m of ground between the rings falls inside the register rect, as the concavities of any single-ring park fall inside its bbox. The combined mapped area (210903 m2) is the figure cross-checked against the City's hectare in the area block; neither ring alone is the park's area (primary alone 198785 m2, second alone 12118 m2). The shore relation also splits by parcel (checks.shoreRelation carries the combined record): the primary holds all 12 of the inside coastline points (6 of way 174556220, 6 of way 849900151) and its boundary touches the coastline, while the second holds 0 and stands 218.1 m clear. Whether the merged register should hold one entry spanning both rings or two is integration's call; this survey ships both geometries and the measured relation."
+        },
+        "washroomFlag": {
+          "cityRecordFlag": "Y",
+          "dealtWashroomsNamingPark": 0,
+          "dealtAnchorsInsidePolygon": 0,
+          "cityWashroomSiteInsidePolygon": true,
+          "note": "MEASURED DISAGREEMENT, on record: the City parks record flags washrooms \"Y\" for parkid 120, yet the dealt washroom layer (client/data/washrooms.json) names this park 0 times and no dealt washroom anchor falls inside either ring — 046's disagreement. And the third half 047 added is here too: the City's own washroom dataset, as dealt into client/data/city-records.json, carries a washroom site for this park (\"Burrard Civic Marina\", Park - Field House, -123.13985594322915, 49.275196010470154) with match: null — one of that lane's 46 unmatched City sites — and its point falls INSIDE the surveyed primary ring (not inside the second). The City's two halves agree with EACH OTHER (053's check: flag \"Y\" and its own washroom point in the parcel) and disagree with the dealt layer. All three halves ship as measured; this lane does not adjudicate — the dealt layer stands on its own sources, and integration's §B canon (a washroom for every registered park) speaks when the entry merges."
+        },
+        "shoreRelation": {
+          "coastlinePointsInsidePolygon": 12,
+          "coastlineWayIdsInside": [
+            174556220,
+            849900151
+          ],
+          "minBoundaryDistanceM": 0,
+          "note": "MEASURED, on record: against the estate's true coastline (client/data/coal-harbour-shore.json — the SHORE-PULL lane's verbatim OSM natural=coastline ways, receipts/SHORE-PULL.md), the PRIMARY ring's boundary TOUCHES the coastline (minimum boundary-to-coastline distance 0 m over the two rings) and 12 coastline points fall inside the primary ring, spanning TWO coastline ways — 6 of way 174556220 and 6 of way 849900151, the Kitsilano shore at the mouth of False Creek. The survey's fifth touch (047: English Bay, 31 points of one way; 050: False Creek, 12 points of one way; 053: False Creek, 10 points of two ways; 054: both parcels, 13 points of four ways) and its first on a relation boundary. The second ring holds NO coastline point and its boundary stands 218.1 m clear of the shore — this record carries the combined figures over both rings, as 049/054's did; the per-parcel split is in checks.twoParcels. The waterline-correction polyline (receipts/WATERLINE-CORRECTION.md) spans only the Burrard Inlet south shore (lon −123.12072..−123.075), east of this parcel; it says nothing here — the shore file does. Whether the merged register draws park ground over the waterline strips the coastline points occupy is integration's call, made with this record as measured."
+        }
+      },
+      "provenance": {
+        "boundary": {
+          "source": "OpenStreetMap",
+          "osmType": "relation",
+          "osmId": 17511676,
+          "tags": {
+            "leisure": "park",
+            "name": "Vanier Park",
+            "name:en": "Vanier Park",
+            "name:etymology:wikidata": "Q974089",
+            "name:hur": "sən̓aʔqʷ",
+            "official_name": "Vanier Park",
+            "official_name:en": "Vanier Park",
+            "type": "multipolygon",
+            "wikidata": "Q7914902",
+            "wikipedia": "en:Vanier Park"
+          },
+          "vertices": 124,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T17:11:19Z",
+          "members": [
+            {
+              "osmId": 23198536,
+              "role": "outer",
+              "vertices": 124
+            },
+            {
+              "osmId": 1275791647,
+              "role": "outer",
+              "vertices": 40
+            }
+          ],
+          "note": "The park's OSM boundary is a multipolygon RELATION — the survey's first relation boundary. Its two outer member ways are each closed rings: way 23198536 is the primary parcel and ships as the entry's polygon; way 1275791647 is provenance.secondParcel and ships in additionalParcels. The relation has no inner members. Both rings are carried verbatim (each assembled ring equals its member way's geometry point for point — asserted in the generator); neither was merged into a ring the source does not draw. All of the park's tags live on the relation; the member ways are untagged (fetched separately by this lane, vanier-park-members.json)."
+        },
+        "secondParcel": {
+          "source": "OpenStreetMap",
+          "osmType": "way",
+          "osmId": 1275791647,
+          "tags": {},
+          "vertices": 40,
+          "closed": true,
+          "licence": "ODbL",
+          "retrieved": "2026-11-24",
+          "osmBaseTimestamp": "2026-11-24T17:11:19Z",
+          "note": "The second outer ring of relation 17511676. The member way carries NO tags of its own (fetched separately by this lane) — every tag the park carries lives on the relation, provenance.boundary."
+        },
+        "cityRecord": {
+          "dataset": "parks (City of Vancouver open data)",
+          "parkid": 120,
+          "name": "Vanier Park",
+          "official": 1,
+          "hectare": 16.95,
+          "streetnumber": "1000",
+          "streetname": "Chestnut Street",
+          "ewstreet": "Whyte Avenue",
+          "nsstreet": "Chestnut Street",
+          "neighbourhoodname": "Kitsilano",
+          "washrooms": "Y",
+          "googlemapdest": {
+            "lon": -123.143159,
+            "lat": 49.277049
+          },
+          "googlemapdestNote": "Routing destination published by the City — recorded verbatim, NOT a boundary or centroid claim. It falls INSIDE the surveyed primary ring (ray-cast, 143.7 m from its nearest boundary point, recomputed in the test) and NOT inside the second ring (166.9 m from its nearest boundary point) — recorded as the inside it is, with the parcel named, as with 044/045/046/048–054 and 049; the mirror of 043, whose dest point fell 3.3 m outside, and of 047, whose missed the parcel entirely.",
+          "licence": "Open Government Licence — City of Vancouver",
+          "retrieved": "2026-11-24"
+        },
+        "census": "receipts/PARKS-GAP.md — the name census is this park's starting evidence: Vanier Park among the real in-frame parks (Cathedral Square, Devonian Harbour, Nelson Park, Barclay Heritage Square, Sunset Beach, Alexandra Park, Morton Park, David Lam Park, George Wainborn Park, Emery Barnes Park, Coopers' Park, Creekside Park, Vanier Park) with zero hits across every estate source the audit searched (client/, data/, docs/, receipts/, the gis inventory) — absence of a source, not of the park. This order probed from the census name as every order here has (probes vanier-park-probe.json, vanier-park-probe-b.json, vanier-park-city.json, vanier-park-members.json — Overpass 502s absorbed in backoff across three runs and the VM's EPERM write flake forced the probe outputs through a file-only child process, all under the shore-pull discipline), counting the elements that bear the name before shaping the entry (049's lesson): exactly ONE leisure=park element in frame bears the name — OSM relation 17511676, a multipolygon whose two outer ways are each closed rings — and exactly two elements of any kind bear it: the relation, and way 1410217314, a Mobi bike-share docking station (amenity=bicycle_rental, ref 0077, capacity 28) carrying the park's name as its station name — a namesake point's way-shaped cousin, not the park (050's lesson). The relation carries wikidata Q7914902 — the park's own, as 051's way carried its own; its name:etymology:wikidata (Q974089) names the person the park is named for and is carried verbatim, NOT promoted into a park claim (050's discipline). No gap patch holds a point for it and no dealt washroom names it, so the register entry itself is new in this order; the address is the City record's alone (1000 Chestnut Street) — the relation carries no addr tags and the member ways are untagged, so unlike 043/046/048/050/053 there is no second source to corroborate it, as with 044/045/047/049/051/052. This is the THIRTEENTH AND LAST of the thirteen census parks: with this entry the census set is closed — every real in-frame park the PARKS-GAP name census recorded with no estate source now has surveyed bounds in this file."
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+THE EILEEN RUN — PHASE 1 REPRODUCTION EVIDENCE (against the LIVE v16 build)
+=========================================================================
+Build under test: v16, Build-Id skidz-bundle-v16-0de2d93a99a6, source
+release-v16 @ 8d7cb250 (dist/js verified sha256-identical to client/js
+for map.js, player.js, v1.js, config.js before analysis).
+Date: 2026-12-04 (~22:40-23:00 MST). Method: the game's own headless
+harness shape (tools/secret_loop_test.mjs stubs) driving the real
+client/js/main.js in Node; static geometry analysis with the game's
+own collision rule (Player body half 6x8 over TILE=32, Map.isSolid).
+
+THE MISSION (from client/data/missions/v1-missions.json)
+  soup_courier "SOUP, NOT EXCUSES": Mira (Cambie & Hastings) gives a
+  bowl (objective collect_soup, grants soup x1); objective
+  deliver_soup requires_context.recipient = "eileen", consumes
+  soup x1; reward cash 20. Eileen stands at Hastings & Main.
+
+DEFECT 1 — THE BLOCKED APPROACH (player audit P0) — PROVEN
+  Eileen's shipped position (162302, 137499) FAILS the game's own
+  canOccupy test: she is embedded inside a solid building footprint.
+  The footprint's south face runs flush to the Hastings road edge
+  (road spans y 136951..137271) across her whole frontage, so no
+  occupiable ground exists within the 78px interact range on the
+  road side; the only in-range ground is south of/behind the block
+  (the Carnegie benches ground). Nearest occupiable stand point:
+  (162286, 137515), 22.6px due south of her, behind the face.
+  Walked repro (ordinary keys, greedy steering, no teleport):
+    - spawn -> Mira: arrived; talk: mission deliver_soup, soup 1, cash 40.
+    - east along Hastings road lane to Eileen's longitude: arrived.
+    - direct approach steering straight at Eileen: STALLED at
+      (162297, 137270) — pressed against the face on the road edge.
+      Closest approach 228.7px vs the 78px interact range.
+      Mission still deliver_soup. The delivery cannot be made from
+      the approach the game directs.
+  BFS over occupiable cells (4px lattice) shows the world is NOT
+  disconnected — the benches ground behind the block reaches her —
+  matching the audit: the Cordova -> Main -> south route works;
+  the directed Hastings approach is walled at the last step, and
+  the roof/facade hides the probing player (audit's wording).
+  Same-class placements found, OUT OF SCOPE for this run (noted in
+  receipts/DEPLOY-V17.md): Rita, Uncle Len, Jo also stand on
+  non-occupiable points (stand points 11.3 / 67.9 / 28.3px away).
+
+DEFECT 2 — THE PAYOUT PAYS PER BOWL (player audit P1) — PROVEN
+  client/js/v1.js talk() Eileen branch paid changeCash(20) for
+  every bowl carried, with no gate on the mission state.
+  Repro (teleport talks, the game's own test style): buy a second
+  bowl at Mira ($3; cash 40 -> 37, soup 2), talk to Eileen twice:
+    after talk #1: cash 57, soup 1, mission soup_done
+    after talk #2: cash 77, soup 0  <- a second $20 for one errand
+  The audit's live run recorded the same shape (47 -> 67 -> 87).
+  Audit prescription: "If the $20 is the one-time mission bonus,
+  key it to the completed objective. Give repeat trade its own
+  price and acknowledgement."
+
+DEFECT 3 — THE SAVE DOES NOT HOLD THE JOURNEY — PROVEN
+  The v1 jam state (mission, cash, inventory) was never written to
+  storage; V1.init rebuilt it fresh on every load (the account,
+  governor and player-state saves around it do persist).
+  Repro: localStorage captured after a completed delivery was
+  booted in a second process: mission = start, cash = 40, soup = 0.
+  The delivery and the payout evaporate on refresh, so the run's
+  "refresh, and verify the save" step cannot pass on v16.
+
+All three defects sit on the operator's one sentence: fix the
+blocked approach, deliver one bowl for one payout, refresh, and
+verify the save. The v17 fix addresses exactly these three, in
+client/js/v1.js (+ the SW cache bump in client/js/config.js):
+Eileen moves to pointOffset(hastings, -60, -4) = (162302, 137523),
+occupiable corner ground at her building's face, 60px from the
+Main & Hastings corner point; the $20 keys to the deliver_soup
+transition and extra bowls trade at $3 with their own line; the
+jam slice persists under a new additive key skidz.jam.v1.
+Gate: tools/eileen_run_test.mjs (12/12 + 3/3 refresh, walked).

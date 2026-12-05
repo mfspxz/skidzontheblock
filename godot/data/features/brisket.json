@@ -1,0 +1,22 @@
+{
+  "id": "brisket",
+  "display_name": "BRISKET",
+  "spawn_offset": [48, 30],
+  "ball_offset": [82, 32],
+  "fallback_origin": [560, 360],
+  "follow_speed": 1.7,
+  "chase_speed": 4.0,
+  "throw_distance": 220.0,
+  "ball_flight_ticks": 48,
+  "telegraph_ticks": 20,
+  "bark_ticks": 42,
+  "trust_ticks": 72,
+  "follow_distance": 88.0,
+  "catch_distance": 13.0,
+  "return_distance": 30.0,
+  "interaction_range": 72.0,
+  "trust_per_return": 1,
+  "fur": "#b86b3d",
+  "fur_light": "#e6ad67",
+  "ball": "#ff941f"
+}

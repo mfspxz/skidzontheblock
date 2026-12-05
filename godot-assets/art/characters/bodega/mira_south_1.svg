@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="48" viewBox="0 0 32 48" shape-rendering="crispEdges">
+  <title>Mira walking south, frame 1 — original top-down pixel art</title>
+  <g fill="#171426" opacity="0.3"><rect x="7" y="43" width="19" height="3"/><rect x="5" y="44" width="23" height="1"/></g>
+  <path fill="#242037" d="M10 1h12v1h3v2h2v3h1v11h-2v4h-3v2h3v11h3v-12h-4v-2h4v3h2v10h-4v2h-3v7h2v3h-8v-3h-1v-8h-2v8h-1v3H7v-3h2v-7H6v-2H3V24h2v-3h4v2H5v12h3V24h3v-2H8v-4H5V7h1V4h2V2h2z"/>
+  <path fill="#302638" d="M10 2h12v2h3v3h2v10h-3v4H8v-4H6V7h2V4h2z"/>
+  <path fill="#171426" d="M7 7h3v10H8v3H6V9h1zM23 6h3v13h-3v-4h-2V8h2zM11 3h3v3h-3zM18 2h4v3h-4z"/>
+  <path fill="#5A3546" d="M11 3h7v2h-7zM8 6h3v4H8zM21 7h3v5h-3zM9 11h2v3H9z"/>
+  <path fill="#E88B3A" d="M8 7h17v3H8zM10 5h12v2H10z"/>
+  <path fill="#FFB24A" d="M10 7h12v1H10zM23 8h3v2h-3z"/>
+  <path fill="#8F4F3D" d="M9 12h14v8h-2v2H11v-2H9zM5 17h3v4H5zM24 17h3v4h-3z"/>
+  <path fill="#C77B56" d="M11 11h11v3h2v6h-3v2h-9v-2h-2v-6h1z"/>
+  <path fill="#E2A176" d="M12 12h9v3h-2v2h-6v3h-2v-6h1z"/>
+  <path fill="#302638" d="M10 13h3v2h-3zM19 13h4v2h-4zM11 15h2v2h-2zM20 15h2v2h-2z"/>
+  <path fill="#171426" d="M12 15h1v2h-1zM20 15h1v2h-1zM14 20h5v1h-5z"/>
+  <path fill="#8F4F3D" d="M16 16h2v3h-3v-1h1zM14 20h5v1h-5z"/>
+  <path fill="#F5B942" d="M7 18h2v4H7zM24 18h2v4h-2zM7 22h3v1H7zM23 22h3v1h-3z"/>
+  <path fill="#B65D2E" d="M8 23h16v10H8zM4 23h4v9H4zM25 23h4v9h-4z"/>
+  <path fill="#E88B3A" d="M5 23h3v7H5zM25 23h3v6h-3zM9 22h5v4H9zM18 22h5v4h-5z"/>
+  <path fill="#17545B" d="M9 24h14v11H9zM10 22h3v4h-3zM20 22h3v4h-3z"/>
+  <path fill="#237D78" d="M11 25h10v10H11zM11 23h2v4h-2zM20 23h2v4h-2z"/>
+  <path fill="#48B6A3" d="M11 25h2v8h-2zM12 23h8v1h-8z"/>
+  <path fill="#171426" d="M10 33h11v2H10z"/>
+  <path fill="#5B8FA3" d="M11 27h8v7h-8z"/>
+  <path fill="#9CC7CF" d="M12 27h6v1h-6zM17 29h1v4h-1z"/>
+  <path fill="#E8DFC0" d="M12 29h4v1h-4zM13 31h3v1h-3z"/>
+  <path fill="#C77B56" d="M8 30h4v4H8zM25 31h4v3h-4z"/>
+  <path fill="#E2A176" d="M10 30h2v3h-2zM26 31h2v2h-2z"/>
+  <path fill="#3B3048" d="M9 35h5v6H9zM18 35h6v8h-6z"/>
+  <path fill="#66536E" d="M10 35h2v5h-2zM19 35h2v7h-2z"/>
+  <path fill="#242037" d="M7 40h7v3H7zM17 42h8v3h-8z"/>
+  <path fill="#D7D4BF" d="M7 40h6v2H7zM18 43h7v2h-7z"/>
+</svg>

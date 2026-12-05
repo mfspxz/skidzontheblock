@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/features/bicycle_feature.gd" id="1_bicycle_feature"]
+
+[node name="BicycleFeature" type="Node"]
+script = ExtResource("1_bicycle_feature")

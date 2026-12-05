@@ -1,0 +1,26 @@
+{
+  "id": "bodega_counter",
+  "name": "MIRA'S BODEGA",
+  "offers": [
+    {
+      "item_id": "corner_snack",
+      "buy_price": 3,
+      "sell_price": 2
+    },
+    {
+      "item_id": "bodega_coffee",
+      "buy_price": 4,
+      "sell_price": 2
+    },
+    {
+      "item_id": "rainy_day_zine",
+      "buy_price": 7,
+      "sell_price": 4
+    },
+    {
+      "item_id": "reusable_tote",
+      "buy_price": 10,
+      "sell_price": 5
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[package]
+name = "percyphon"
+version = "1.0.0"
+edition = "2021"
+description = "PercyphonAI — deterministic persona/identity engine rebuild (long-002). Reconstructed from Zackary's PALANTOUR pt-percyphon crate via the 32MB repomix pack; closes the 90%->100% gaps: auto-mint dispatch, receipt emission, MCP stdio server."
+
+[[bin]]
+name = "percyphon"
+path = "src/bin/cli.rs"
+
+[[bin]]
+name = "percyphon-mcp"
+path = "src/bin/mcp.rs"
+
+[dependencies]
+organelle-host = { path = "../../../organelles/crates/organelle-host" }
+organelle-manifest = { path = "../../../organelles/crates/organelle-manifest" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+hex = "0.4"
+redb = "2"

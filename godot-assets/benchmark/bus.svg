@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="160" viewBox="0 0 384 160">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2e6d8"/><stop offset=".48" stop-color="#aaa0ac"/><stop offset=".5" stop-color="#E927A9"/><stop offset="1" stop-color="#6e285f"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28D6DC"/><stop offset=".35" stop-color="#28516d"/><stop offset="1" stop-color="#171426"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="192" cy="137" rx="174" ry="13" fill="#171426" opacity=".35"/>
+  <g stroke="#171426" stroke-width="5" stroke-linejoin="round">
+    <path d="M18 44L44 23H331L366 49V118L343 130H32L12 114Z" fill="url(#body)"/>
+    <path d="M44 23H331L366 49H56L18 44Z" fill="#77717B"/>
+    <path d="M32 43H334V81H32Z" fill="url(#glass)"/>
+    <path d="M338 43L359 55V82H338Z" fill="#22445c"/>
+    <path d="M55 48H82V76H55ZM91 48H118V76H91ZM127 48H154V76H127ZM222 48H249V76H222ZM258 48H285V76H258ZM294 48H326V76H294Z" fill="#172b43" stroke-width="2"/>
+    <path d="M164 39H211V119H164Z" fill="#302b3e"/>
+    <path d="M169 42L176 116M180 42L187 116M192 42L199 116M204 42L207 116" fill="none" stroke="#77717B" stroke-width="3"/>
+    <path d="M38 91H357" fill="none" stroke="#f75fc0" stroke-width="3"/>
+    <path d="M35 113H348" fill="none" stroke="#28D6DC" stroke-width="3" opacity=".7"/>
+    <path d="M52 122V136H85V126M294 126V136H329V120" fill="#252131"/>
+    <circle cx="69" cy="126" r="21" fill="#171426"/>
+    <circle cx="69" cy="126" r="10" fill="#77717B"/>
+    <circle cx="312" cy="126" r="21" fill="#171426"/>
+    <circle cx="312" cy="126" r="10" fill="#77717B"/>
+    <path d="M357 91H368V106H356" fill="#F5E84A" filter="url(#glow)"/>
+    <path d="M18 92H28V105H16" fill="#FF941F"/>
+  </g>
+  <rect x="88" y="86" width="83" height="30" rx="3" fill="#171426"/>
+  <text x="129" y="110" text-anchor="middle" fill="#F5E84A" font-family="monospace" font-size="29" font-weight="bold">R5</text>
+  <text x="235" y="106" text-anchor="middle" fill="#f5e9df" font-family="monospace" font-size="11" font-weight="bold">RAPIDBUS</text>
+  <g stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"><path d="M61 51L75 48M100 52L112 49M235 51L248 48M44 98L116 98M226 113L278 113"/></g>
+</svg>

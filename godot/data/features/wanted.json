@@ -1,0 +1,19 @@
+{
+  "id": "wanted_combat",
+  "display_name": "Wanted Combat",
+  "attack_cooldown_seconds": 0.48,
+  "attack_range": 62.0,
+  "attack_arc_dot": 0.15,
+  "attack_suspicion": 18.0,
+  "hit_suspicion": 12.0,
+  "knockback_pixels": 14.0,
+  "suspicion_max": 100.0,
+  "decay_delay_seconds": 3.0,
+  "decay_per_second": 7.0,
+  "response_threshold": 25.0,
+  "response_delay_seconds": 0.85,
+  "response_interval_seconds": 2.6,
+  "response_range": 180.0,
+  "response_damage": 7,
+  "relationship_penalty": 2
+}

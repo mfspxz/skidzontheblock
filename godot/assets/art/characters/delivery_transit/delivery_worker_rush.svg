@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="48" viewBox="0 0 32 48" shape-rendering="crispEdges">
+  <title>Rush delivery worker</title>
+  <desc>Original top-down pixel-grid courier in a navy hoodie and high-visibility vest with a insulated delivery backpack.</desc>
+  <g id="ground-shadow" fill="#11151c" opacity="0.35">
+    <rect x="6" y="40" width="20" height="4"/><rect x="9" y="44" width="14" height="1"/>
+  </g>
+  <g id="legs">
+    <rect x="9" y="33" width="6" height="9" fill="#242938"/><rect x="17" y="33" width="6" height="9" fill="#242938"/>
+    <rect x="7" y="41" width="8" height="4" fill="#101820"/><rect x="17" y="41" width="8" height="4" fill="#101820"/>
+    <rect x="8" y="41" width="6" height="1" fill="#e7e1d2"/><rect x="18" y="41" width="6" height="1" fill="#e7e1d2"/>
+  </g>
+  <g id="hoodie-and-vest">
+    <rect x="6" y="21" width="20" height="15" fill="#202c46"/><rect x="4" y="23" width="5" height="12" fill="#31415f"/>
+    <rect x="23" y="23" width="5" height="12" fill="#31415f"/><rect x="4" y="34" width="5" height="3" fill="#d49a74"/>
+    <rect x="23" y="34" width="5" height="3" fill="#d49a74"/><rect x="7" y="21" width="4" height="14" fill="#e5d54d"/>
+    <rect x="21" y="21" width="4" height="14" fill="#e5d54d"/><rect x="7" y="28" width="4" height="3" fill="#fff4ac"/>
+    <rect x="21" y="28" width="4" height="3" fill="#fff4ac"/>
+  </g>
+  <g id="insulated-pack">
+    <rect x="10" y="20" width="12" height="16" fill="#502f53"/><rect x="11" y="21" width="10" height="13" fill="#8b4b78"/>
+    <rect x="12" y="22" width="8" height="3" fill="#ba6c93"/><rect x="12" y="27" width="8" height="5" fill="#713c67"/>
+    <rect x="14" y="28" width="4" height="3" fill="#f0d5df"/><rect x="15" y="18" width="2" height="3" fill="#e5d54d"/>
+  </g>
+  <g id="head-and-hood">
+    <rect x="8" y="8" width="16" height="13" fill="#202c46"/><rect x="10" y="6" width="12" height="14" fill="#31415f"/>
+    <rect x="11" y="9" width="10" height="10" fill="#d49a74"/><rect x="12" y="17" width="8" height="3" fill="#a96f54"/>
+    <rect x="10" y="6" width="12" height="4" fill="#182136"/><rect x="12" y="7" width="8" height="2" fill="#536787"/>
+    <rect x="9" y="12" width="2" height="5" fill="#182136"/><rect x="21" y="12" width="2" height="5" fill="#182136"/>
+  </g>
+</svg>

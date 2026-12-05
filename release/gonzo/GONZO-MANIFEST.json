@@ -1,0 +1,176 @@
+{
+ "packet": "release/gonzo/GONZO-TWIN-PACKET.md",
+ "packet_sha256": "f3096c318ecac06bdcba9f09443b4b0d411db59452289d1f05311ddf78e9076f",
+ "packet_bytes": 77481,
+ "base_branch": "release-v16",
+ "base_commit": "5ac0727b3ee553fc684ddca1abfe0c7e6c448cfd",
+ "staging_branch": "gonzo-twin",
+ "model_packet_specified": "mistralai/mistral-large-4-1t-a52b",
+ "campaigns": [
+  {
+   "lane": "M01",
+   "prompt": "Prompt 01",
+   "title": "You only get paid once",
+   "points": "001-020",
+   "primary_boundary": "Save/action/checkpoint, opening route",
+   "depends_on": "Pinned base and agreed event/receipt schemas",
+   "subpacket": "release/gonzo/packets/M01-you-only-get-paid-once.md",
+   "subpacket_sha256": "4ad71b7a99fa2426b2934839369d75694c05b194fbd8fd49be4b29030026d107",
+   "subpacket_chars": 21103,
+   "collisions": [
+    "client/js/main.js",
+    "client/js/jobs.js",
+    "client/js/player.js",
+    "client/js/v1.js"
+   ],
+   "status": "PROVISIONAL \u2014 fired against pinned base; integration blocked on EPIC2 validation"
+  },
+  {
+   "lane": "M02",
+   "prompt": "Prompt 02",
+   "title": "The road promises something it can do",
+   "points": "021-040",
+   "primary_boundary": "World compiler, nav graph and frontage",
+   "depends_on": "Pinned maps and shared Place interface",
+   "subpacket": "release/gonzo/packets/M02-the-road-promises-something-it-can-do.md",
+   "subpacket_sha256": "bd59e6b78fc1557b43cdf3839a6fec0be5abc565656a45b6dcaf4ee88952fcbf",
+   "subpacket_chars": 27173,
+   "collisions": [
+    "client/js/map.js"
+   ],
+   "status": "PROVISIONAL \u2014 fired against pinned base; integration blocked on EPIC2 validation"
+  },
+  {
+   "lane": "M03",
+   "prompt": "Prompt 03",
+   "title": "Nothing on top of the game",
+   "points": "041-060",
+   "primary_boundary": "Canvas, interface and visual gate",
+   "depends_on": "M02 anchor fixture, M05 crowd shape",
+   "subpacket": "release/gonzo/packets/M03-nothing-on-top-of-the-game.md",
+   "subpacket_sha256": "38b2778a3207011abbfc02821a223432ba75ea43a67b5b363ac51a2dafc38cb4",
+   "subpacket_chars": 33784,
+   "collisions": [
+    "client/js/ui.js",
+    "client/js/main.js",
+    "client/js/npc.js",
+    "client/js/v1-entities.js",
+    "client/js/map.js",
+    "client/js/config.js"
+   ],
+   "status": "PROVISIONAL \u2014 fired against pinned base; integration blocked on EPIC2 validation"
+  },
+  {
+   "lane": "M04",
+   "prompt": "Prompt 04",
+   "title": "Tonight\u2019s city, with the last ride home",
+   "points": "061-080",
+   "primary_boundary": "City events, repeater adapters and rides",
+   "depends_on": "M02 access connectors, M01 action contract",
+   "subpacket": "release/gonzo/packets/M04-tonight-s-city-with-the-last-ride-home.md",
+   "subpacket_sha256": "72a67c9b3b40babe07a118c63001f02b74377582da6c85947fbfd1de89b870ee",
+   "subpacket_chars": 29621,
+   "collisions": [
+    "client/js/transit.js"
+   ],
+   "status": "PROVISIONAL \u2014 fired against pinned base; integration blocked on EPIC2 validation"
+  },
+  {
+   "lane": "M05",
+   "prompt": "Prompt 05",
+   "title": "A neighbourhood with things to do at dusk",
+   "points": "081-100",
+   "primary_boundary": "Population, encounters, touring and authored effects",
+   "depends_on": "M02 anchors, M04 inputs, M03 UI surface",
+   "subpacket": "release/gonzo/packets/M05-a-neighbourhood-with-things-to-do-at-dusk.md",
+   "subpacket_sha256": "6706f6b67dc2b0cb7de52306586a303ce63877c9bbd4e38c6ac0949b3c145a8f",
+   "subpacket_chars": 31193,
+   "collisions": [
+    "client/js/npc.js",
+    "client/js/jobs.js"
+   ],
+   "status": "PROVISIONAL \u2014 fired against pinned base; integration blocked on EPIC2 validation"
+  },
+  {
+   "lane": "M06",
+   "prompt": "Prompt 06",
+   "title": "A hundred feet changes the question",
+   "points": "101-120",
+   "primary_boundary": "Situated recall and projection",
+   "depends_on": "M02 graph, M04 events, M05 witness fixture",
+   "subpacket": "release/gonzo/packets/M06-a-hundred-feet-changes-the-question.md",
+   "subpacket_sha256": "67946e9eb6cb2d44548e0a490cb4a239eaecd4f1a877cb31937595843b20bed1",
+   "subpacket_chars": 36547,
+   "collisions": [
+    "client/js/ui.js",
+    "client/js/main.js",
+    "client/js/npc.js"
+   ],
+   "status": "PROVISIONAL \u2014 fired against pinned base; integration blocked on EPIC2 validation"
+  },
+  {
+   "lane": "M07",
+   "prompt": "Prompt 07",
+   "title": "Print the story and let the block argue",
+   "points": "121-140",
+   "primary_boundary": "Press, hearings and displacement scenes",
+   "depends_on": "M01 receipts, M06 evidence API",
+   "subpacket": "release/gonzo/packets/M07-print-the-story-and-let-the-block-argue.md",
+   "subpacket_sha256": "3d3dcb727b04a7717db6e93118e7f6241b125119baeffebe0861dcba0a350970",
+   "subpacket_chars": 38103,
+   "collisions": [
+    "client/js/systems/governor.js"
+   ],
+   "status": "PROVISIONAL \u2014 fired against pinned base; integration blocked on EPIC2 validation"
+  },
+  {
+   "lane": "M08",
+   "prompt": "Prompt 08",
+   "title": "The hardware underneath the joke",
+   "points": "141-160",
+   "primary_boundary": "Estate adapters and commerce",
+   "depends_on": "Shared contracts, M01, M02, M06",
+   "subpacket": "release/gonzo/packets/M08-the-hardware-underneath-the-joke.md",
+   "subpacket_sha256": "b045673c66d83e5166fabea6085e5c3b1f24a1df306de5c6304a791aab6c95ed",
+   "subpacket_chars": 32696,
+   "collisions": [
+    "client/js/jobs.js"
+   ],
+   "status": "PROVISIONAL \u2014 fired against pinned base; integration blocked on EPIC2 validation"
+  },
+  {
+   "lane": "M09",
+   "prompt": "Prompt 09",
+   "title": "Where does this street actually go?",
+   "points": "161-180",
+   "primary_boundary": "District content, exploration and coverage",
+   "depends_on": "M01-M08 ports for districts chosen",
+   "subpacket": "release/gonzo/packets/M09-where-does-this-street-actually-go.md",
+   "subpacket_sha256": "84faf453d547331780323532a45f839f5b0a5ed4f42c835b3445914245f78566",
+   "subpacket_chars": 37684,
+   "collisions": [
+    "client/js/map.js",
+    "client/js/npc.js",
+    "client/js/v1-entities.js",
+    "client/js/jobs.js"
+   ],
+   "status": "PROVISIONAL \u2014 fired against pinned base; integration blocked on EPIC2 validation"
+  },
+  {
+   "lane": "M10",
+   "prompt": "Prompt 10",
+   "title": "Prove the candidate, keep the rollback",
+   "points": "181-200",
+   "primary_boundary": "Build and release infrastructure",
+   "depends_on": "Pinned base; consumes every lane receipt",
+   "subpacket": "release/gonzo/packets/M10-prove-the-candidate-keep-the-rollback.md",
+   "subpacket_sha256": "e868339103daeffcc20c9767514fed0dca90e85053b64e017eb684c50396381e",
+   "subpacket_chars": 20918,
+   "collisions": [
+    "release/epic2/EPIC2-PACKET.txt",
+    "release/epic3/EPIC3-PACKET.txt"
+   ],
+   "status": "PROVISIONAL \u2014 fired against pinned base; integration blocked on EPIC2 validation"
+  }
+ ]
+}

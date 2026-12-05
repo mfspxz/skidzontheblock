@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "storage_path": "user://quick_settings.cfg",
+  "toggle_key": "F8",
+  "defaults": {
+    "master_volume": 0.8,
+    "captions": true,
+    "screen_shake": true,
+    "reduced_motion": false,
+    "high_contrast": false,
+    "large_text": false
+  },
+  "volume": {
+    "minimum": 0.0,
+    "maximum": 1.0,
+    "step": 0.05
+  },
+  "captions": {
+    "cash": "Cash register",
+    "collectible": "Collectible found",
+    "pickup": "Item picked up",
+    "arcade_hit": "Arcade impact",
+    "city": "East Van ambience",
+    "secret_ending": "Secret ending music"
+  },
+  "accessibility": {
+    "large_text_scale": 1.2,
+    "high_contrast_text": "#ffffff",
+    "high_contrast_accent": "#f5e84a",
+    "caption_background": "#090712",
+    "caption_foreground": "#fff3cc"
+  }
+}

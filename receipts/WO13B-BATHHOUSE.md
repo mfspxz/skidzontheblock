@@ -1,0 +1,128 @@
+# WO-13B — THE TEAMJERKS BATHHOUSE (the venue itself)
+
+**Lane:** Wave C, WO-13b — the bathhouse on Pender, companion to
+the WO-13 crew system (client/js/systems/teamjerks.js, receipts/
+WO13-TEAMJERKS.md). **Result: TEST-VERIFIED in-tree, NOT wired,
+NOT deployed** — wiring into main.js is the integration lane's
+job, per the brief.
+
+## Deliverables (new files only)
+
+- `client/js/systems/bathhouse.js` — the door, the heal, the
+  picket, the rundown, the turf read. Pure functions + data.
+- `client/data/bathhouse.json` — venue, door policy (with
+  sources), services, protest tables, odyssey beats, staff.
+- `tools/bathhouse_test.mjs` — **58 checks, 0 failures.**
+
+## The place
+
+TEAMJERKS (invented parody name, RFC-004 register) modelled on
+the real **Steamworks Baths, 123 W Pender St, Vancouver**:
+OpenStreetMap node 4404884612 (check_date 2026-11-02) —
+"Private men's gym, sauna, and bathhouse", opening_hours 24/7.
+On the estate grid: the 100-block W Pender runs Cambie
+(−123.10984) to Abbott (−123.10780) in map.js CROSS_SPECS;
+123 W sits ~23% along → lon −123.10937; lat is the Pender
+avenue spec 49.28080. Anchor (140780, 139192), door seed
+(140780, 139560) — the test proves the door and every dealt
+protester stand on legal ground (Map collision grid, no solid
+tile, spawn-clear).
+
+## The schedule citation (WO-13 acceptance)
+
+WO-13's own lookup note names both halves of a conflation —
+"lookup 212… Steamworks Pender… their schedule" — and the real
+sources separate them:
+
+- **Steamworks Baths (123 W Pender)** publishes **no
+  all-genders day**: it is a men's bathhouse, 24/7 (OSM, above).
+  Its recurring broader night is TM4M (trans men 4 men, every
+  third Monday) — still inside the door rule, not an exception
+  to it. (steamworksbaths.ca itself could not be fetched from
+  this VM; the claim rests on OSM + the guides below and is
+  stated at that strength.)
+- **The real published Vancouver bathhouse all-genders
+  schedule is F212 Steam's** (1048 Davie): "All genders are
+  welcome Tuesdays 4 p.m to 8 a.m. and Sundays 12 p.m. to
+  8 a.m." — Pink Ticket Travel, Vancouver guide. Active
+  Vancouver's Pride guide corroborates the Tuesday window
+  ("a dedicated 'All Genders Welcome' event every Tuesday
+  night").
+
+The venue's all-genders windows in the data are F212's two
+windows, adopted as this venue's all-genders day and cited as
+such in `doorPolicy.sources`. Weekday convention 0 = Sunday
+(density.js); windows wrap past midnight.
+
+## Both doors, as specified (WO-13 acceptance)
+
+- **The man's refusal:** on any ordinary moment, `doorFor`
+  refuses a woman and the doorman (staff role `doorman`,
+  Knell) pops out with the authored line **"Boys Only!"** —
+  test B. Men are admitted any day and healed (the standard
+  visit sets health to the vocabulary max: time passes, out
+  healed, the GTA paint-shop shape).
+- **The day's welcome:** inside an all-genders window
+  everyone is admitted; a woman is dealt the **odyssey**
+  service — the acid (buff), a full belly (hunger → 100),
+  max heal (health → 100) — plus `odysseyRundown`, a
+  second-person RPG rundown dealt deterministically per
+  (day, visitor) from five authored beat shelves. Outside
+  the door, the day deals its picket: **4–69** protesters
+  (hash of the day), leather daddies / suits / well-dressed
+  doggy leather dudes, signs only ever the WO's four:
+  "No Gurlz Bro", "Mo Homo", "Pender my Gender",
+  "VagWHY?na!".
+
+## The rule's shape
+
+ONE function answers the door for everyone. It reads the
+character's **chosen presentation** (gender.js
+`presentationOf` — the player's own data) and the calendar,
+nothing else. Counterfactual casts differing in name, look,
+persona, cash, tier, faction and heat deal byte-identical
+door answers; the calendar moves the door, identity fields
+never do. Nonbinary and unchosen presentations are answered
+by the same function and the same refusal scene — the rule
+admits what its data lists (`["man"]`) plus everyone on the
+day; there is no per-character exception path.
+
+## The heal's bounds
+
+Services are data (locker $20 / room $35 / odyssey $20;
+minutes 90 / 240 / 300). `applyVisit` touches exactly the
+six survival-vocabulary stats (health, hunger, exhaustion,
+wet, cold, sanity — survival.js's meters plus health),
+clamps each to [0, 100], and refuses a spec naming any
+seventh stat whole. 200 wild stat records × every service
+stay inside the bounds; inputs are never mutated.
+
+## The turf, consumed not forked
+
+`bathhouseAt` folds a host-supplied crew history through
+teamjerks.js's own `heatAfter` / `escalationLevel` /
+`goodwillOf`, deals the door interaction from
+`interactionFor`, and prices the locker with teamjerks'
+own goodwill threshold (goodwill ≥ 3 → half price, proven
+in test E). This module keeps no heat, no interaction
+tables, and no second escalation ladder.
+
+## Staff
+
+Six residents who work the house (doorman, front-desk, two
+attendants, steam-tech, cleaner), generated by
+charactergen.js itself (`generateResident('teamjerks-
+bathhouse', 'bathhouse', i)`) and stored as data — the test
+round-trips every one through `residentKey`. Each carries
+`role` and a chosen `presentation: 'man'`.
+
+## Honest boundaries
+
+- Not wired into main.js / the loop; no dist rebuild, no
+  deploy (brief).
+- The doorman's refusal scene, the picket, and the odyssey
+  are dealt data + text; no rendering exists yet — the
+  integration lane decides how the loop stages them.
+- Cash actually leaving the character is the loop's till
+  work; `priceFor` states the price, `applyVisit` owns the
+  body, neither touches a wallet.

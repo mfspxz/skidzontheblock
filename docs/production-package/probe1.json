@@ -1,0 +1,1 @@
+{"model": "nim/google/gemma-4-31b-it", "messages": [{"role": "user", "content": "Reply with exactly: NIM ROUTE OK"}], "max_tokens": 32, "temperature": 0}

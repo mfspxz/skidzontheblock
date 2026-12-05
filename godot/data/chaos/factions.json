@@ -1,0 +1,100 @@
+{
+  "id": "rival_hustlers",
+  "description": "Original fictional arcade factions. Their comedy hustles and reputation rules are non-instructional game abstractions.",
+  "rules": {
+    "hostile_threshold": -20,
+    "allied_threshold": 20,
+    "neutral_stake": 2,
+    "neutral_reputation_gain": 6,
+    "allied_tip": 5,
+    "allied_reputation_gain": 2,
+    "rival_reputation_loss": 2,
+    "territory_pressure_damage": 4,
+    "territory_pressure_cooldown_seconds": 8.0,
+    "patrol_speed": 24.0
+  },
+  "factions": [
+    {
+      "id": "cedar_collective",
+      "name": "Cedar Collective",
+      "short_name": "CEDAR",
+      "reputation_id": "faction_cedar_collective",
+      "color": "#28d6dc",
+      "accent": "#f5e84a",
+      "marker": "diamond",
+      "rival_id": "velvet_circuit",
+      "hustle": "mystery raffle tickets and aggressively sincere sidewalk poetry",
+      "territory": {
+        "id": "cedar_crossing",
+        "name": "Cedar Crossing",
+        "rect": [320, 320, 180, 80]
+      },
+      "rivals": [
+        {
+          "id": "cedar_june",
+          "name": "JUNE",
+          "archetype": "raffle raconteur",
+          "position": [400, 360],
+          "patrol": [[380, 360], [460, 360]],
+          "style": "cap",
+          "neutral_lines": [
+            "Two dollars enters you in Cedar's mystery raffle. The mystery is whether there is a prize.",
+            "You get neighborhood credibility. I get two dollars. Nobody gets a receipt."
+          ],
+          "allied_lines": [
+            "Cedar says you have been solid. Here is your five-dollar community dividend.",
+            "The dividend is imaginary accounting, but the cash is real game money."
+          ],
+          "hostile_lines": [
+            "Your Cedar reputation is in the basement. The raffle is suddenly extremely sold out.",
+            "Patch things up before expecting a warm welcome on this corner."
+          ],
+          "resolved_lines": [
+            "Our business is complete. The mystery raffle remains committed to mystery."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "velvet_circuit",
+      "name": "Velvet Circuit",
+      "short_name": "VELVET",
+      "reputation_id": "faction_velvet_circuit",
+      "color": "#e927a9",
+      "accent": "#ff941f",
+      "marker": "bars",
+      "rival_id": "cedar_collective",
+      "hustle": "imaginary nightclub guest lists and dramatically labeled bootleg mixtapes",
+      "territory": {
+        "id": "velvet_broadway",
+        "name": "Velvet Broadway",
+        "rect": [880, 760, 240, 80]
+      },
+      "rivals": [
+        {
+          "id": "velvet_rex",
+          "name": "REX",
+          "archetype": "mixtape impresario",
+          "position": [960, 800],
+          "patrol": [[920, 800], [1020, 800]],
+          "style": "visor",
+          "neutral_lines": [
+            "Two dollars gets you a Velvet mixtape with no tape and an excellent cover story.",
+            "What you actually get is my respect. Cedar will hate the whole transaction."
+          ],
+          "allied_lines": [
+            "Velvet insiders get the deluxe treatment: five dollars and no mixtape at all.",
+            "Do not spend it on Cedar's suspiciously geometric raffle tickets."
+          ],
+          "hostile_lines": [
+            "Velvet remembers your choices. Your name is under the guest list, not on it.",
+            "Earn back some reputation before asking this corner for favors."
+          ],
+          "resolved_lines": [
+            "The invisible mixtape has already been delivered. Reviews call it alarmingly quiet."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "hidden_progress",
+  "version": 1,
+  "ordinary_mission_list": false,
+  "favors": [
+    {
+      "id": "mira_neighborhood_favor",
+      "npc_id": "mira",
+      "relationship_delta": 2,
+      "flag": "hidden.favor.mira_neighborhood_favor",
+      "weight": 1
+    }
+  ],
+  "dialogue_gates": [
+    {
+      "id": "mira_neighborhood_followup",
+      "npc_id": "mira",
+      "priority": 20,
+      "once": true,
+      "set_flag": "hidden.dialogue.mira_neighborhood_followup",
+      "requires": {
+        "favors": ["mira_neighborhood_favor"],
+        "flags": ["hidden.favor.mira_neighborhood_favor"],
+        "relationships": {"mira": 2}
+      },
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "You came back and followed through. Around here, that is practically a luxury import."
+        }
+      ]
+    },
+    {
+      "id": "mira_neighborhood_callback",
+      "npc_id": "mira",
+      "priority": 10,
+      "once": false,
+      "set_flag": "hidden.dialogue.mira_neighborhood_callback",
+      "requires": {
+        "flags": ["hidden.dialogue.mira_neighborhood_followup"],
+        "relationships": {"mira": 2}
+      },
+      "lines": [
+        {
+          "speaker": "mira",
+          "text": "No premium membership for being decent. You still have to pay for the snack."
+        }
+      ]
+    }
+  ]
+}

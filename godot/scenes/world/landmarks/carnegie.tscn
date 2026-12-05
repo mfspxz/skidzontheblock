@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/landmark.gd" id="1_landmark"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_entry"]
+radius = 24.0
+
+[node name="carnegie" type="Area2D"]
+script = ExtResource("1_landmark")
+landmark_id = "carnegie"
+display_name = "CARNEGIE COMMUNITY HALL"
+kind = "community"
+interaction_verb = "Visit"
+dialogue_lines = Array[String](["This fictional community hall keeps its doors open for meetings, warm drinks, and extremely detailed bulletin-board debates.", "A hand-lettered sign welcomes neighbors of every income and asks everyone to return the borrowed chairs."])
+primary_color = Color(0.443137, 0.384314, 0.321569, 1)
+accent_color = Color(0.156863, 0.839216, 0.862745, 1)
+
+[node name="EntryShape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_entry")

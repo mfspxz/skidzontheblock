@@ -1,0 +1,51 @@
+{
+  "id": "east_van_bootstrap",
+  "name": "East Vancouver",
+  "size": [1920, 1280],
+  "spawn": [560, 360],
+  "roads": [
+    {"id": "venables", "name": "Venables Street", "rect": [0, 80, 1920, 64]},
+    {"id": "hastings", "name": "Hastings Street", "rect": [0, 320, 1920, 80]},
+    {"id": "broadway", "name": "East Broadway", "rect": [0, 760, 1920, 80]},
+    {"id": "first", "name": "East 1st Avenue", "rect": [0, 1080, 1920, 64]},
+    {"id": "clark", "name": "Clark Drive", "rect": [240, 0, 64, 1280]},
+    {"id": "commercial", "name": "Commercial Drive", "rect": [720, 0, 80, 1280]}
+  ],
+  "buildings": [
+    {"id": "nw_01", "rect": [0, 0, 240, 80], "color": "#68554d"},
+    {"id": "nw_02", "rect": [304, 0, 416, 80], "color": "#596168"},
+    {"id": "ne_01", "rect": [800, 0, 1120, 80], "color": "#716252"},
+    {"id": "nw_03", "rect": [0, 144, 240, 176], "color": "#4f5d5b"},
+    {"id": "nw_04", "rect": [304, 144, 416, 176], "color": "#675766"},
+    {"id": "ne_02", "rect": [800, 144, 1120, 176], "color": "#596773"},
+    {"id": "mid_01", "rect": [0, 400, 240, 360], "color": "#596168"},
+    {"id": "mid_02", "rect": [304, 400, 416, 360], "color": "#68554d"},
+    {"id": "mid_03", "rect": [800, 400, 1120, 360], "color": "#4f5d5b"},
+    {"id": "south_01", "rect": [0, 840, 240, 240], "color": "#716252"},
+    {"id": "south_02", "rect": [304, 840, 416, 240], "color": "#596773"},
+    {"id": "south_03", "rect": [800, 840, 1120, 240], "color": "#675766"},
+    {"id": "end_01", "rect": [0, 1144, 240, 136], "color": "#4f5d5b"},
+    {"id": "end_02", "rect": [304, 1144, 416, 136], "color": "#68554d"},
+    {"id": "end_03", "rect": [800, 1144, 1120, 136], "color": "#596168"}
+  ],
+  "landmarks": [
+    {"id": "bodega", "name": "Mira's Bodega", "position": [600, 320]},
+    {"id": "night_depot", "name": "Venables Lost Property Office", "position": [920, 80]}
+  ],
+  "npcs": [
+    {
+      "id": "mira",
+      "name": "MIRA",
+      "position": [680, 360],
+      "color": "#e927a9",
+      "lines": [
+        "You look like somebody owes you forty dollars.",
+        "No, I cannot extend credit. Your cousin already used your face."
+      ]
+    }
+  ],
+  "shops": [
+    {"id": "bodega_counter", "name": "MIRA'S BODEGA", "position": [600, 360], "mode": "buy", "item_id": "corner_snack", "price": 3},
+    {"id": "resale_crate", "name": "REALLY LEGIT RESALE", "position": [520, 420], "mode": "sell", "item_id": "corner_snack", "price": 2}
+  ]
+}

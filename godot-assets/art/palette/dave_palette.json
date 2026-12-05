@@ -1,0 +1,23 @@
+{
+  "name": "Dave — East Van daylight",
+  "version": 1,
+  "description": "Original 16-colour palette for the Dave 32x48 sprite set.",
+  "colors": {
+    "ink": "#171826",
+    "outline": "#242037",
+    "hair": "#302638",
+    "skin_shadow": "#B86B4B",
+    "skin": "#E3A06F",
+    "skin_light": "#F4C095",
+    "toque_dark": "#7A2847",
+    "toque": "#C43C52",
+    "toque_light": "#ED6461",
+    "jacket_dark": "#17545B",
+    "jacket": "#237D78",
+    "jacket_light": "#48B6A3",
+    "denim": "#263B5B",
+    "denim_light": "#3E6080",
+    "sole": "#D7D4BF",
+    "eye_white": "#F7E9D0"
+  }
+}

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/chaos/enforcement.gd" id="1_enforcement"]
+[ext_resource type="Script" path="res://scripts/chaos/wanted.gd" id="2_wanted"]
+
+[node name="Enforcement" type="Node2D"]
+script = ExtResource("1_enforcement")
+
+[node name="Wanted" type="Node" parent="."]
+script = ExtResource("2_wanted")

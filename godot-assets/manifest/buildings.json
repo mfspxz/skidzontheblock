@@ -1,0 +1,18 @@
+{
+  "id": "a11_buildings",
+  "version": 1,
+  "tile_size": 32,
+  "format": "svg",
+  "shape_rendering": "crispEdges",
+  "seamless": false,
+  "tiles": {
+    "apartment_flat": "assets/art/buildings/apartment_flat.svg",
+    "corner_store": "assets/art/buildings/corner_store.svg",
+    "craftsman_house": "assets/art/buildings/craftsman_house.svg",
+    "rowhouses": "assets/art/buildings/rowhouses.svg",
+    "warehouse": "assets/art/buildings/warehouse.svg",
+    "diner": "assets/art/buildings/diner.svg",
+    "greenhouse": "assets/art/buildings/greenhouse.svg",
+    "auto_shop": "assets/art/buildings/auto_shop.svg"
+  }
+}

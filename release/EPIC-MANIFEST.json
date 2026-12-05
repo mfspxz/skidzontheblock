@@ -1,0 +1,42 @@
+{
+  "epic": "skidz-release-closure",
+  "baseline_branch": "release-v16",
+  "baseline_commit": "75f2175484851339326b4591d8b42133eb6c5033",
+  "deployed_base_commit": "746085b80958178409f283bfaf00919bde3587f9",
+  "bundle_build_id": "skidz-bundle-v16-0de2d93a99a6",
+  "bundle_inventory_sha256": "0de2d93a99a6d4b21e946af00bac0cef182d82477b3d1acf93380c14ccd72f1e",
+  "prompt_sha256": "582afa105d6d46770343d583b876a1696515bb8020d93ff1dad7d20f3ab90923",
+  "links_old_epic_ids": [
+    "job_nim-fallback-586a2a2d (kimi epic, NO-ARTIFACT)",
+    "job_nim-fallback-b3d18fad (mistral epic, NO-ARTIFACT)",
+    "queue-20 wrappers 21-epic-forward / 22-epic-MISTRAL / 22-kimi-epic (held, do not fire)"
+  ],
+  "evidence_files": {
+    "client/js/jobs.js": "0a12c560d5ef6907616ddd40995a88ae300c8da2b4a532132880ced461eb7581",
+    "client/js/main.js": "2feefdbae162c9b9c9d3de9c3a38d3d274bf388e9041f59b0cbd02254e1f80df",
+    "client/js/compat.js": "c6a275d0803897b986565a89194894cf57e824869821b75d0c714d36af00e939",
+    "client/index.html": "9e578c9452c08ab351b96d0222de52fb4636395dcce652d3a8fd4049eaa980f7",
+    "tools/jobs_test.mjs": "0f2a967364d7a9aea11398e136aaabe30bccecfbe19fff7ae33d8c784af34bba",
+    "tools/chromium83_boot_test.mjs": "8a599cd1272cc34ae5169cf2a6ed82548edce736495b3299addd17a57e491dbb"
+  },
+  "verified_on_baseline": [
+    "boot_test BOOT OK",
+    "chromium83_boot_test CHROMIUM83 BOOT OK (control unpatched: BOOT FAIL v1-entities.js:1295)",
+    "sw_guard_test 934/934",
+    "sw_cache_test PASS",
+    "bundle_test 63/63 on assembled v16 dist",
+    "jobs_test 47 PASS",
+    "jobs2_test 26 PASS",
+    "dialogue_test 76 PASS",
+    "dialogue_loop 25 PASS",
+    "dialogue_box_loop 24 PASS",
+    "dialogue_ui OK",
+    "save_schema 30 PASS",
+    "wo011_save 9/9"
+  ],
+  "known_gaps_for_epic": [
+    "end-to-end mission completion loop polish in jobs.js (unit suites pass; embodied playthrough pending)",
+    "dialogue/audio model outputs (Queue-20 jobs 15/16) not yet validated - fallback behavior must hold without them",
+    "Job 09 mission design doc (a70678ce) is design reference only: coordinate/storage model incompatible with jobs.js; do not port wholesale"
+  ]
+}

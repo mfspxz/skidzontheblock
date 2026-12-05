@@ -110,6 +110,34 @@ import ROUTINE_DATA from '../data/npc-routines.json' with { type: 'json' };
 import STREET_DATA from '../data/street-life.json' with { type: 'json' };
 import MERCH_DATA from '../data/merch-block.json' with { type: 'json' };
 import STREET_DIALOGUE from '../data/dialogue-street.json' with { type: 'json' };
+// Percyphon live wiring: every dealt body gets a resident (outfit,
+// voice pack, street lines) and every day gets a scene bag — all
+// presentation, never behaviour (RFC-004 addendum). The engine
+// (charactergen.js) is reused verbatim through the wire helper.
+import { presentBody, sceneEventsFor, getOutfitCanvas, getGeneratedOutfitCanvas, dealOutfitArtBag, dealZoneBillboards } from './systems/percyphon-wire.js';
+// Draw hooks for the render host (v1-entities.js draws people; its
+// owner wires these): getGeneratedOutfitCanvas(body) → the dealt
+// PART2 generated-art sheet (cached, null = fall back to
+// getOutfitCanvas's layer sheet, else procedural); dealZoneBillboards
+// (zone, daySeed) → generated people/pig scenery near the centroid;
+// dealOutfitArtBag(daySeed) → the day's finite outfit-art bag.
+export { getOutfitCanvas, getGeneratedOutfitCanvas, dealOutfitArtBag, dealZoneBillboards };
+
+// CROWD_MULT — the street reads denser than GTA2: applied at the
+// spawner's target counts (rowCount) and the per-zone cap. A dial
+// of the spawner only; a direct dealCast call without it deals
+// exactly the shipped cast.
+export const CROWD_MULT = 1.6;
+
+// The day seed for the Percyphon bags: the loop's own day number
+// when supplied, else the calendar date the sync already carries
+// (v1-entities passes date: new Date()), else the standing day 1.
+// Data, never a roll.
+function percyDaySeed(input = {}) {
+  if (input.day !== undefined) return `day-${input.day}`;
+  if (input.date instanceof Date && !Number.isNaN(input.date.getTime())) return `date-${input.date.toISOString().slice(0, 10)}`;
+  return 'day-1';
+}
 
 // ---------------------------------------------------------------- dials
 
@@ -284,6 +312,13 @@ function rowCount(row, ctx) {
   if (Number.isFinite(ctx.memberCount) && Number.isFinite(dials.densityFactor)) {
     const scaled = Math.floor(count * dials.densityFactor);
     because.push(`population density: ${dials.densityNote || 'sourced model'} → ×${dials.densityFactor} → ${count} dealt as ${scaled}`);
+    count = scaled;
+  }
+  // CROWD_MULT (spawner only): the denser-than-GTA2 street. Every
+  // row scales — derived and set-piece alike — and the deal says so.
+  if (Number.isFinite(dials.crowdMult) && dials.crowdMult !== 1) {
+    const scaled = Math.floor(count * dials.crowdMult);
+    because.push(`CROWD_MULT ×${dials.crowdMult}: the street reads denser than GTA2 → ${count} dealt as ${scaled}`);
     count = scaled;
   }
   if (meters) {
@@ -1543,6 +1578,12 @@ export function dealStreetCorners(input = {}, data = STREET_DATA) {
   };
   for (const rec of data.streetCorners || []) dealRecord(rec, 'street-corner');
   for (const rec of data.streetCrews || []) dealRecord(rec, 'street-crew');
+  // Percyphon: the corner people are street people too — same
+  // presentation deal as the cast (cached per daySeed|body.id, so
+  // the per-frame re-deal costs one Map hit, never a re-hash).
+  const daySeed = percyDaySeed(input);
+  const hour = Math.floor(minute / 60) % 24;
+  for (const b of bodies) presentBody(b, { daySeed, hour, zoneId: b.place || null });
   return bodies;
 }
 
@@ -1620,6 +1661,9 @@ export function dealServiceDoors(input = {}, data = STREET_DATA) {
       });
     }
   }
+  const doorDaySeed = percyDaySeed(input);
+  const doorHour = Math.floor(minute / 60) % 24;
+  for (const b of bodies) presentBody(b, { daySeed: doorDaySeed, hour: doorHour, zoneId: b.place || null });
   return bodies;
 }
 
@@ -1694,6 +1738,9 @@ export function dealCongaLines(input = {}, data = STREET_DATA, dials = STREET_LI
       });
     }
   }
+  const congaDaySeed = percyDaySeed(input);
+  const congaHour = Math.floor(minute / 60) % 24;
+  for (const b of bodies) presentBody(b, { daySeed: congaDaySeed, hour: congaHour, zoneId: b.place || null });
   return bodies;
 }
 
@@ -1739,6 +1786,7 @@ export function createZoneSpawner(options = {}) {
   const wDials = options.weatherDials || {};
   let activeList = [];
   let signature = null;
+  let lastScenes = null;
 
   // Bring the standing cast in line with the dealt cast for
   // (zone, hour). Zone may be a U-026 zone record, a zone id,
@@ -1773,9 +1821,16 @@ export function createZoneSpawner(options = {}) {
         nowMs: input.nowMs,
       })
       : null;
-    const castDials = density
-      ? { ...dials, densityFactor: density.factor, densityNote: density.note }
-      : dials;
+    const castDials = {
+      ...(density
+        ? { ...dials, densityFactor: density.factor, densityNote: density.note }
+        : dials),
+      // CROWD_MULT rides the spawner's deal only (a direct dealCast
+      // call is unchanged); the cap scales with it so the multiplier
+      // actually reaches the street.
+      crowdMult: CROWD_MULT,
+      maxPerZone: Math.ceil(dials.maxPerZone * CROWD_MULT),
+    };
     let specs = dealCast(zone, hour, governor, castDials);
     if (raining && zone) {
       specs = overrideCastSpecs(zone, specs, input.weather, wDials)
@@ -1826,15 +1881,41 @@ export function createZoneSpawner(options = {}) {
         x: pt.x, y: pt.y,
       });
     }
+    // Percyphon live wiring: every standing body — cast and
+    // identity alike — is dealt a resident (outfit files + cached
+    // sheet key), a voice pack from the day's finite WAV bag, and
+    // 1-3 authored street lines. Presentation only (RFC-004): the
+    // faction, type and mechanics above are untouched.
+    const daySeed = percyDaySeed(input);
+    const scenes = sceneEventsFor(daySeed);
+    for (const body of next) presentBody(body, { daySeed, hour, zoneId: zone.id });
+    // Scene barks — the simplest visible trigger for the dealt
+    // encounters: each scene's first authored line rides a standing
+    // body (bark + barkBecause) and joins its street lines, so the
+    // talk path speaks it. The wave consumer (main.js game.waves)
+    // reads the same deal via spawner.events() / sceneEventsFor().
+    // No new mechanics are invented.
+    scenes.events.forEach((ev, k) => {
+      if (!next.length || !ev.bark) return;
+      const body = next[k % next.length];
+      body.bark = ev.bark;
+      body.barkBecause = [...ev.because];
+      body.streetLines = [
+        { id: `${ev.id}:bark`, line: ev.bark, role: body.role || body.type, time: 'any', zone: zone.id },
+        ...body.streetLines,
+      ];
+    });
+    lastScenes = scenes;
     const sig = JSON.stringify({
       w: wx ? (wx.raining ? `rain:${wx.condition || ''}` : 'clear') : null,
+      d: daySeed,
       bodies: next.map((n) => [n.id, n.x, n.y, n.activity || null]),
     });
-    if (sig === signature) return { spawned: [], despawned: [], active: [...activeList] };
+    if (sig === signature) return { spawned: [], despawned: [], active: [...activeList], events: lastScenes };
     const despawned = activeList;
     activeList = next;
     signature = sig;
-    return { spawned: [...next], despawned: [...despawned], active: [...next] };
+    return { spawned: [...next], despawned: [...despawned], active: [...next], events: lastScenes };
   }
 
   return {
@@ -1843,5 +1924,8 @@ export function createZoneSpawner(options = {}) {
     sync,
     active: () => [...activeList],
     activeIn: (zoneId) => activeList.filter((n) => n.zoneId === zoneId),
+    // The day's dealt scene bag (encounters-waves.json), with
+    // because[] — the hook the existing wave system consumes.
+    events: () => lastScenes,
   };
 }

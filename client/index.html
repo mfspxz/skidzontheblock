@@ -52,22 +52,85 @@
     #start-screen {
       position: fixed; inset: 0; z-index: 50;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 10px; background: #07060b; cursor: pointer;
+      gap: 10px; cursor: pointer;
+      background: radial-gradient(ellipse at 50% 38%, #17102a 0%, #0b0716 55%, #07060b 100%);
       font-family: monospace; color: #e8e4da; text-align: center;
+      overflow: hidden;
     }
     #start-screen[hidden] { display: none; }
-    #start-screen img.start-art {
-      max-width: min(96vw, 560px); max-height: calc(100vh - 120px);
+    /* CUTECITY credit marquee — phosphor green, letterspaced,
+       a slow neon flicker like a tired arcade tube. */
+    #start-screen .start-credit {
+      font-family: "Courier New", ui-monospace, monospace;
+      font-size: 12px; font-weight: bold; letter-spacing: 0.5em;
+      text-indent: 0.5em; color: #46ff7d;
+      text-shadow: 0 0 8px rgba(70,255,125,0.8), 0 0 24px rgba(70,255,125,0.4);
+      animation: credit-flicker 3.4s infinite;
+    }
+    @keyframes credit-flicker {
+      0%, 100% { opacity: 1; }
+      92% { opacity: 1; }
+      93% { opacity: 0.55; }
+      94% { opacity: 1; }
+      97% { opacity: 0.75; }
+      98% { opacity: 1; }
+    }
+    /* The Ideogram concept art is the attract-screen hero:
+       contain-fit, whole, undistorted — framed in pink neon
+       with CRT scanlines laid over the glass, not the art. */
+    #start-screen .start-hero {
+      position: relative; line-height: 0;
+      border: 2px solid #ff2e9a;
+      box-shadow: 0 0 24px rgba(255,46,154,0.45), 0 0 72px rgba(255,46,154,0.18),
+                  inset 0 0 18px rgba(70,255,125,0.10);
+    }
+    #start-screen .start-hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(to bottom,
+        rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px,
+        transparent 1px, transparent 3px);
+    }
+    #start-screen img.concept-art {
+      max-width: min(92vw, 620px); max-height: calc(100vh - 200px);
       width: auto; height: auto; object-fit: contain; display: block;
+    }
+    /* The cabinet close-up stays mounted (start-screen.js owns
+       its src) as a tilted flyer pinned in the corner. */
+    #start-screen img.start-art {
+      position: absolute; left: 14px; bottom: 14px;
+      height: 96px; width: auto; max-width: none; max-height: none;
+      object-fit: contain; display: block;
+      border: 2px solid #ff2e9a; transform: rotate(-4deg);
+      box-shadow: 4px 4px 0 rgba(255,46,154,0.30);
+      opacity: 0.92;
     }
     #start-screen.art-missing img.start-art { display: none; }
     #start-screen .start-play {
       font-size: 17px; letter-spacing: 2px; color: #46ff7d; font-weight: bold;
+      text-shadow: 0 0 10px rgba(70,255,125,0.7);
+      animation: play-pulse 1.1s ease-in-out infinite;
+    }
+    @keyframes play-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.985); }
     }
     #start-screen .start-note { font-size: 11.5px; color: #9d97ad; letter-spacing: 1px; }
+    @media (max-width: 640px) {
+      #start-screen img.start-art { height: 64px; left: 8px; bottom: 8px; }
+      #start-screen .start-credit { font-size: 10px; letter-spacing: 0.35em; }
+    }
+    #odin-btn {
+      position: fixed; top: 8px; right: 8px; z-index: 30; pointer-events: auto;
+      background: #07060b; color: #f3ecd9; border: 2px solid #ff2e9a;
+      font-family: "Courier New", ui-monospace, monospace; font-weight: bold;
+      font-size: 13px; letter-spacing: 1px; padding: 6px 10px; text-decoration: none;
+      box-shadow: 4px 4px 0 rgba(255,46,154,0.30);
+    }
+    #odin-btn:hover { color: #ff2e9a; }
   </style>
 </head>
 <body>
+  <a id="odin-btn" href="odin.html">ODIN ⌖</a>
   <main id="game-shell">
     <canvas id="game" width="960" height="540" aria-label="SKIDZ ON THE BLOCK game canvas"></canvas>
     <section id="hud" aria-live="polite">
@@ -98,6 +161,11 @@
       </div>
     </section>
     <section id="start-screen" aria-label="Machine 001 — SkidZ on the Block start screen">
+      <div class="start-credit">CUTECITY.CC PRESENTZ</div>
+      <div class="start-hero">
+        <img class="concept-art" src="assets/machine-001/concept-title.png"
+             alt="SkidZ on the Block concept art — a rainbow-mohawk punk leans on a graffiti wall on a neon Vancouver market street at dusk" width="1024" height="1024">
+      </div>
       <img class="start-art" src="assets/machine-001/closeup-play-screen.jpg"
            alt="Machine 001 arcade cabinet — the SkidZ on the Block play screen under a Vancouver skyline" width="945" height="1659">
       <div class="start-play">PRESS ACTION — PLAY</div>

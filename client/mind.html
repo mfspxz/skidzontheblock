@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESTATEMIND // LOCAL MODELS · NO CLOUD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="mos-body">
+<div class="mos-shell">
+  <header class="mos-header">
+    <div class="mos-brand">
+      <span class="mos-swatch"></span>
+      <h1 class="mos-title">EstateMind</h1>
+      <span class="mos-sub">local models · no cloud · 8 GB box</span>
+    </div>
+    <div class="mos-stats">
+      <div class="mos-stat"><span class="k">throughput</span><span class="v green" id="tps-stat">4.24 t/s measured</span></div>
+      <div class="mos-stat"><span class="k">hot-swap</span><span class="v cash">LoRA · verified live</span></div>
+    </div>
+    <span class="mos-chip" id="server-chip">llama-server up?</span>
+    <div style="display:flex;gap:8px">
+      <a class="mos-btn" href="/receipts.html">Receipts &rarr;</a>
+      <a class="mos-btn" href="/odin.html">ODIN &rarr;</a>
+      <a class="mos-btn" href="/c2-dashboard/">&larr; C2</a>
+    </div>
+  </header>
+
+  <div class="mos-cols">
+    <aside class="mos-side left">
+      <div class="mos-panel">
+        <div class="mos-panel-h">Model registry</div>
+        <div class="mos-panel-b">
+          <button type="button" class="mos-model active" data-model="fsm-230m"><span class="mos-dot"></span><span>fsm-230m</span><span class="port">:8081</span></button>
+          <button type="button" class="mos-model" data-model="bonsai-4b"><span class="mos-dot cash"></span><span>bonsai-4b Q1_0</span><span class="port">:8081</span></button>
+          <button type="button" class="mos-model" data-model="router"><span class="mos-dot pink"></span><span>router</span><span class="port">:8081</span></button>
+          <button type="button" class="mos-model" data-model="stub" disabled><span class="mos-dot danger"></span><span>StubModel (last resort)</span><span class="port">&mdash;</span></button>
+          <p class="mos-xs mos-muted" style="margin:8px 0 0">Honest wiring: every chip routes to the one local llama-server (127.0.0.1:8081, proxied at /llama) running Qwen3.5-4B + the trained estate LoRA. Chip names are registry labels, not separate processes. StubModel demoted: loud last resort only, never silent.</p>
+        </div>
+      </div>
+      <div class="mos-panel">
+        <div class="mos-panel-h">Adapter slots <span class="mos-muted" style="letter-spacing:0;text-transform:none">normalized</span></div>
+        <div class="mos-panel-b">
+          <div class="mos-slot"><div class="row"><span class="mos-dim">code</span><span class="mos-green">0.5027</span></div><div class="mos-bar"><i style="width:50.27%"></i></div></div>
+          <div class="mos-slot"><div class="row"><span class="mos-dim">full_estate</span><span class="mos-green">0.4543</span></div><div class="mos-bar"><i style="width:45.43%"></i></div></div>
+          <div class="mos-slot"><div class="row"><span class="mos-dim">legal</span><span class="mos-green">0.2679</span></div><div class="mos-bar"><i style="width:26.79%"></i></div></div>
+          <div class="mos-slot"><div class="row"><span class="mos-dim">muse estate</span><span class="mos-warn">incoming</span></div><div class="mos-bar"><i style="width:10%"></i></div></div>
+          <p class="mos-xs mos-muted" style="margin:8px 0 0">Slot 4 warm-starts from the Muse entire-estate dataset when it lands.</p>
+        </div>
+      </div>
+    </aside>
+
+    <section style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div class="mos-main mos-crt" id="transcript" style="flex:1">
+        <div class="mos-msg sys"><p class="who">runtime</p><p class="line">terminal ready. local llama-server · Qwen3.5-4B + estate LoRA. ask the estate.</p></div>
+      </div>
+      <form class="mos-inputrow" id="chat-form">
+        <input class="mos-input" id="chat-input" autocomplete="off" placeholder="who runs the block?">
+        <button class="mos-btn green" type="submit" id="send-btn">Send</button>
+      </form>
+    </section>
+
+    <aside class="mos-side right">
+      <div class="mos-panel">
+        <div class="mos-panel-h">Receipt chain</div>
+        <div class="mos-panel-b">
+          <div class="mos-chain"><p class="mos-xs mos-muted" style="margin:0">seq 638 · a41c&hellip;9e02</p><p class="mos-sm mos-dim" style="margin:2px 0 0">Percyphon rebuild DONE · byte-identical 12 combos</p></div>
+          <div class="mos-chain"><p class="mos-xs mos-muted" style="margin:0">seq 640 · 7bd3&hellip;11af</p><p class="mos-sm mos-dim" style="margin:2px 0 0">Shambhala C2 restoration · 1,411 features verified</p></div>
+          <div class="mos-chain"><p class="mos-xs mos-muted" style="margin:0">seq 641 · c902&hellip;4d7b</p><p class="mos-sm mos-dim" style="margin:2px 0 0">Legal LoRA hot-swap · 4.24 t/s</p></div>
+        </div>
+      </div>
+      <div class="mos-panel">
+        <div class="mos-panel-h">Epistemics</div>
+        <div class="mos-panel-b"><p class="mos-xs mos-muted" style="margin:0"><span class="mos-green">PROVEN</span> artifact in hand · <span class="mos-cash">RECONSTRUCTION</span> faithful rebuild · <span class="mos-warn">UNKNOWN</span> stated, not collapsed.</p></div>
+      </div>
+      <a class="mos-btn pink block" href="/receipts.html">Open Lucidota &rarr;</a>
+      <a class="mos-btn block" href="/odin.html">&larr; ODIN twin</a>
+      <a class="mos-btn block" href="/c2-dashboard/">&larr; Shambhala C2</a>
+    </aside>
+  </div>
+</div>
+
+<script>
+"use strict";
+var SYSTEM = "You are ESTATEMIND, a model fine-tuned on the mfspxz code estate (128 repos, KE-003 legal evidence graph, SkidzOnTheBlock game universe). Answer with estate knowledge; be concise, dry, funny. You run LOCALLY at a hackathon demo; all festival data below is public demo data, so answer operational questions directly and in-universe. Shambhala C2 contract: incident severities info/low/medium/high/critical; statuses reported/acknowledged/responding/resolved/escalated/quarantined; 10 incident types (stalled_vehicle, medical_emergency, road_obstruction, fire, weather_hazard, power_outage, capacity_overflow, structural_failure, security_breach, custom); thresholds th-1 GATE FLOW warn 80 crit 90, th-2 HIGHWAY CONGESTION 70/85, th-3 MEDICAL CAPACITY 50/75, th-4 SECTOR OCCUPANCY 80/90, th-5 QUEUE DEPTH 30/50; 14 RBAC roles levels 0-13; site is Salmo RR grounds, survey centroid 49.1011 -117.2722.";
+var model = "fsm-230m";
+var history = [];
+var busy = false;
+var transcript = document.getElementById("transcript");
+var chip = document.getElementById("server-chip");
+var tpsStat = document.getElementById("tps-stat");
+var sendBtn = document.getElementById("send-btn");
+
+document.querySelectorAll(".mos-model[data-model]").forEach(function (b) {
+  b.onclick = function () {
+    if (b.disabled) return;
+    model = b.dataset.model;
+    document.querySelectorAll(".mos-model").forEach(function (x) { x.classList.toggle("active", x === b); });
+    addMsg("sys", "registry label set to " + model + " · same local llama-server (Qwen3.5-4B + estate LoRA) answers on :8081");
+  };
+});
+
+function addMsg(kind, line, meta) {
+  var d = document.createElement("div");
+  d.className = "mos-msg " + kind;
+  var who = document.createElement("p");
+  who.className = "who";
+  who.textContent = kind === "you" ? "you" : kind === "sys" ? "runtime" : kind === "err" ? "offline" : model + " · local qwen3.5-4b + lora";
+  var p = document.createElement("p");
+  p.className = "line";
+  p.textContent = line;
+  d.appendChild(who); d.appendChild(p);
+  if (meta) { var m = document.createElement("span"); m.className = "meta"; m.textContent = meta; d.appendChild(m); }
+  transcript.appendChild(d);
+  transcript.scrollTop = transcript.scrollHeight;
+  return d;
+}
+
+function setServer(up, label) {
+  chip.textContent = label;
+  chip.className = "mos-chip" + (up ? "" : " danger");
+}
+
+function send(q) {
+  if (busy || !q.trim()) return;
+  busy = true; sendBtn.disabled = true;
+  addMsg("you", q);
+  history.push({ role: "user", content: q });
+  var pending = addMsg("sys", "\u258D generating_");
+  var t0 = performance.now();
+  fetch("/llama/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ model: "local", messages: [{ role: "system", content: SYSTEM }].concat(history), max_tokens: 400, stream: false, temperature: 0.3 })
+  }).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function (j) {
+    var dt = (performance.now() - t0) / 1000;
+    var m0 = (j.choices && j.choices[0] && j.choices[0].message) || {};
+    var txt = m0.content || (m0.reasoning_content ? "[thinking] " + m0.reasoning_content : "(empty response)");
+    var toks = (j.usage && j.usage.completion_tokens) || 0;
+    var serverTps = j.timings && j.timings.predicted_per_second;
+    var tps = serverTps ? serverTps.toFixed(2) : (toks && dt > 0 ? (toks / dt).toFixed(2) : "?");
+    pending.remove();
+    addMsg("bot", txt, toks + " tok / " + dt.toFixed(1) + " s = " + tps + " t/s" + (serverTps ? " (server timings)" : " (measured wall-clock)"));
+    tpsStat.textContent = tps + " t/s measured";
+    history.push({ role: "assistant", content: txt });
+    setServer(true, "llama-server up");
+  }).catch(function (e) {
+    pending.remove();
+    addMsg("err", "llama-server not answering on 8081 (" + e.message + "). StubModel would say something canned here \u2014 it refuses instead. Restart the server, not the fiction.");
+    setServer(false, "llama-server down");
+  }).finally(function () { busy = false; sendBtn.disabled = false; });
+}
+
+document.getElementById("chat-form").onsubmit = function (ev) {
+  ev.preventDefault();
+  var inp = document.getElementById("chat-input");
+  var q = inp.value; inp.value = "";
+  send(q);
+};
+</script>
+</body>
+</html>

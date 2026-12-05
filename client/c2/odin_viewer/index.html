@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SHAMBHALA C2 — Salmo River Ranch</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+  html,body{margin:0;height:100%;font-family:'JetBrains Mono',monospace;background:#020617;overflow:hidden}
+  #map{height:100vh;width:100%;border:2px solid rgba(0,255,204,0.3);box-shadow:inset 0 0 60px rgba(0,255,204,0.05),0 0 30px rgba(0,255,204,0.1)}
+  .leaflet-container{background:#020617}
+  .leaflet-control-layers-overlays label{cursor:pointer;color:#94a3b8;font-family:'JetBrains Mono',monospace;font-size:10px}
+  .leaflet-control-layers{background:rgba(2,6,23,0.92)!important;border:1px solid rgba(0,255,204,0.3)!important;border-radius:6px!important;padding:6px 8px!important;color:#94a3b8!important}
+  .drone-legend{background:rgba(2,6,23,0.9);color:#94a3b8;padding:6px 10px;border-radius:4px;font-size:10px;line-height:1.5;border:1px solid rgba(0,255,204,0.3);font-family:'JetBrains Mono',monospace}
+  .drone-legend strong{color:#00FFCC}
+  .leaflet-control-zoom a{background:rgba(2,6,23,0.9)!important;color:#00FFCC!important;border:1px solid rgba(0,255,204,0.3)!important;border-radius:4px!important}
+  .leaflet-popup-content-wrapper{background:rgba(2,6,23,0.95)!important;color:#00FFCC!important;border:1px solid rgba(255,0,127,0.4)!important;border-radius:4px!important;font-family:'JetBrains Mono',monospace!important;font-size:10px!important;box-shadow:0 0 20px rgba(255,0,127,0.2)!important}
+  .leaflet-popup-tip{background:rgba(2,6,23,0.95)!important}
+  /* Scanning radar overlay */
+  #scan-overlay{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1000}
+  #scan-line{position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,rgba(0,255,204,0.6),transparent);animation:scanDown 4s linear infinite;box-shadow:0 0 20px rgba(0,255,204,0.4)}
+  #scan-ring{position:absolute;top:50%;left:50%;width:300px;height:300px;transform:translate(-50%,-50%);border:2px solid rgba(0,255,204,0.15);border-radius:50%;animation:pulseRing 3s ease-in-out infinite}
+  #scan-ring::after{content:'';position:absolute;top:-4px;left:-4px;right:-4px;bottom:-4px;border:1px solid rgba(0,255,204,0.08);border-radius:50%;animation:pulseRing 3s ease-in-out 0.5s infinite}
+  #corner-tl,#corner-tr,#corner-bl,#corner-br{position:fixed;width:30px;height:30px;pointer-events:none;z-index:1001}
+  #corner-tl{top:10px;left:10px;border-top:2px solid #00FFCC;border-left:2px solid #00FFCC}
+  #corner-tr{top:10px;right:10px;border-top:2px solid #FF007F;border-right:2px solid #FF007F}
+  #corner-bl{bottom:10px;left:10px;border-bottom:2px solid #B0FF00;border-left:2px solid #B0FF00}
+  #corner-br{bottom:10px;right:10px;border-bottom:2px solid #00FFCC;border-right:2px solid #00FFCC}
+  @keyframes scanDown{0%{top:0}100%{top:100%}}
+  @keyframes pulseRing{0%,100%{opacity:0.3;transform:translate(-50%,-50%) scale(1)}50%{opacity:0.7;transform:translate(-50%,-50%) scale(1.05)}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="scan-overlay">
+  <div id="scan-line"></div>
+  <div id="scan-ring"></div>
+  <div id="corner-tl"></div>
+  <div id="corner-tr"></div>
+  <div id="corner-bl"></div>
+  <div id="corner-br"></div>
+</div>
+<script>
+// =========================================================================
+// XSS-safe HTML sanitizer
+// =========================================================================
+function sanitize(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;');
+}
+
+// =========================================================================
+// Map initialisation — Salmo River Ranch
+// =========================================================================
+// SALMO = verified centroid of the 18 c2 scout-tour nodes served at
+// /odin.geojson (mean lat/lng of odin-viewer/c2.geojson: 49.179389,
+// -117.280139). The old survey-extent centre (49.1158, -117.2665) put
+// setView ~7km south of the tactical nodes, so markers appeared missing.
+// Bounds still cover the wider ranch + survey data (lat 49.08–49.21).
+const SALMO = [49.1794, -117.2801];
+const RANCH_BOUNDS = [[49.08, -117.32], [49.21, -117.24]];
+
+const m = L.map('map', {
+  preferCanvas: true,
+  maxBounds: RANCH_BOUNDS,
+  maxBoundsViscosity: 1.0,
+  minZoom: 13,
+  maxZoom: 19
+}).setView(SALMO, 15);
+
+// Stadia dark tiles
+L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png', {
+  maxZoom: 19,
+  attribution: '&copy; Stadia Maps'
+}).addTo(m);
+
+// Force center — never drift outside the real survey extent
+m.on('moveend', function() {
+  var c = m.getCenter();
+  if (c.lat < RANCH_BOUNDS[0][0] || c.lat > RANCH_BOUNDS[1][0] || c.lng < RANCH_BOUNDS[0][1] || c.lng > RANCH_BOUNDS[1][1]) {
+    m.setView(SALMO, 15, { animate: false });
+  }
+});
+
+// =========================================================================
+// Neon marker factory — SHAMBHALA palette
+// =========================================================================
+function markerOpts(layerType) {
+  switch (layerType) {
+    case 'c2':        return { radius: 7, color: '#FF007F', weight: 1.5, fillColor: '#FF007F', fillOpacity: 0.85 };
+    case 'zone':      return { radius: 9, color: '#00FFCC', weight: 1, fillColor: '#00FFCC', fillOpacity: 0.45 };
+    case 'incident':  return { radius: 8, color: '#FF1744', weight: 2, fillColor: '#FF1744', fillOpacity: 0.8 };
+    case 'reference': return { radius: 5, color: '#FFC400', weight: 1, fillColor: '#FFC400', fillOpacity: 0.55 };
+    default:          return { radius: 6, color: '#B0FF00', weight: 1, fillColor: '#B0FF00', fillOpacity: 0.7 };
+  }
+}
+
+// Reference layers carry polygons/lines as well as points — pointToLayer
+// only fires for Point geometry, this covers the rest.
+function referenceStyle() {
+  return { color: '#FFC400', weight: 1.5, opacity: 0.6, fillColor: '#FFC400', fillOpacity: 0.12 };
+}
+
+function popupHtml(props) {
+  if (props.label != null || props.icon != null) {
+    var label = sanitize(props.label || '?');
+    var icon  = sanitize(props.icon || '?');
+    var dl    = props.deadline ? '<br>deadline: ' + sanitize(props.deadline) : '';
+    var days  = props.days_until_deadline != null ? ' (' + sanitize(String(props.days_until_deadline)) + 'd)' : '';
+    var conf  = props.confidence != null ? sanitize(String(props.confidence)) : '?';
+    return '<b>' + label + '</b><br>type: ' + icon + dl + days + '<br>conf: ' + conf;
+  }
+  // Reference layers (real survey data) carry whatever properties the
+  // source GeoJSON has — show them generically rather than assume shape.
+  var name = sanitize(props.name || props.Name || props.NAME || props.title || '(reference feature)');
+  var rest = Object.keys(props)
+    .filter(function(k) { return !/^(name|Name|NAME|title)$/.test(k) && props[k] != null && String(props[k]).length < 80; })
+    .slice(0, 6)
+    .map(function(k) { return sanitize(k) + ': ' + sanitize(String(props[k])); })
+    .join('<br>');
+  return '<b>' + name + '</b>' + (rest ? '<br>' + rest : '');
+}
+
+function makeGeoJsonLayer(url, layerType, onLoaded) {
+  var layer = L.geoJSON(null, {
+    onEachFeature: function(f, ly) {
+      var p = f.properties || {};
+      ly.bindPopup(popupHtml(p));
+    },
+    pointToLayer: function(f, latlng) {
+      return L.circleMarker(latlng, markerOpts(layerType));
+    },
+    style: layerType === 'reference' ? referenceStyle : undefined
+  });
+  fetch(url)
+    .then(function(r) { return r.json(); })
+    .then(function(g) {
+      layer.addData(g);
+      if (onLoaded) onLoaded(layer, g);
+    })
+    .catch(function(e) {
+      console.warn(url + ' failed to load: ' + e);
+    });
+  return layer;
+}
+
+// Live operational layers (zones, incidents) are NOT served from this
+// binary — they're fetched straight from the real shambhala-api backend
+// so the map shows real state (zero incidents until one is actually
+// reported), not demo data. Polled every 10s so new reports show up
+// without a page reload.
+const SHAMBHALA_API = '';
+
+function makeLiveLayer(endpoint, layerType, toFeature) {
+  var layer = L.geoJSON(null, {
+    onEachFeature: function(f, ly) { ly.bindPopup(popupHtml(f.properties || {})); },
+    pointToLayer: function(f, latlng) { return L.circleMarker(latlng, markerOpts(layerType)); }
+  });
+  function refresh() {
+    fetch(SHAMBHALA_API + endpoint)
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var items = Array.isArray(data.items) ? data.items : [];
+        layer.clearLayers();
+        layer.addData({ type: 'FeatureCollection', features: items.map(toFeature).filter(Boolean) });
+      })
+      .catch(function(e) { console.warn(endpoint + ' failed to load: ' + e); });
+  }
+  refresh();
+  setInterval(refresh, 10000);
+  return layer;
+}
+
+function incidentToFeature(inc) {
+  if (!inc.location) return null;
+  return {
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [inc.location.lng, inc.location.lat] },
+    properties: { label: inc.description || inc.incident_type, icon: inc.severity || inc.incident_type, deadline: inc.reported_at }
+  };
+}
+
+function zoneToFeature(z) {
+  if (!z.location) return null;
+  return {
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [z.location.lng, z.location.lat] },
+    properties: { label: z.name, icon: z.zone_type, confidence: z.occupancy + '/' + z.capacity }
+  };
+}
+
+// =========================================================================
+// Tactical overlay layers
+// =========================================================================
+const c2Layer        = makeGeoJsonLayer('/odin.geojson', 'c2', function(layer) {
+  // Fit all 18 tactical nodes on screen once loaded (Salmo River Ranch).
+  var b = layer.getBounds();
+  if (b.isValid()) m.fitBounds(b, { maxZoom: 16, padding: [30, 30] });
+});
+const zonesLayer      = makeLiveLayer('/zones',     'zone',     zoneToFeature);
+const incidentsLayer  = makeLiveLayer('/incidents', 'incident', incidentToFeature);
+
+// C2 + live zones/incidents ON by default — same-origin /zones and
+// /incidents are served by the demo host, so real state shows at boot.
+c2Layer.addTo(m);
+zonesLayer.addTo(m);
+incidentsLayer.addTo(m);
+
+// =========================================================================
+// Reference layers — real survey/GIS data (roads, fences, installations,
+// crew stations, heli evac, utilities, lodging zones, etc). Off by default
+// — 13 layers, ~1400 features combined, would bury the tactical picture
+// if all shown at once; each is independently toggleable.
+// =========================================================================
+const REFERENCE_LAYER_DEFS = [{"slug": "roads", "label": "Roads"}, {"slug": "fences", "label": "Fences"}, {"slug": "crew_volunteer_stations", "label": "Crew + Volunteer Stations"}, {"slug": "heli_evac", "label": "Heli Evac"}, {"slug": "grid", "label": "Grid"}, {"slug": "staging_areas", "label": "Staging Areas"}, {"slug": "shambhalodging_zones", "label": "Shambhalodging Zones"}, {"slug": "sham_utilities_lines", "label": "Utilities Lines"}, {"slug": "smf_areas", "label": "SMF Areas"}, {"slug": "smf_points", "label": "SMF Points"}, {"slug": "drone_deploy_20260708", "label": "Drone Deploy 2026-07-08"}];
+const referenceLayers = {};
+REFERENCE_LAYER_DEFS.forEach(function(def) {
+  referenceLayers[def.label] = makeGeoJsonLayer('/layers/' + def.slug + '.geojson', 'reference');
+});
+
+// Map STAYS locked to Salmo ranch — no auto-fit that drifts to Rossland
+
+// =========================================================================
+// Drone tile integration
+// =========================================================================
+const setupDroneGroup = L.layerGroup();
+const liveDroneGroup  = L.layerGroup();
+
+fetch('/drone_tiles_manifest.json')
+  .then(function(r) { return r.json(); })
+  .then(function(manifest) {
+    var tiles = manifest.tiles || [];
+    tiles.forEach(function(t) {
+      var url = t.template_url
+        .replace(/\{level\}/g, '{z}')
+        .replace(/\{col\}/g,   '{x}')
+        .replace(/\{row\}/g,   '{y}');
+
+      var tileLayer = L.tileLayer(url, {
+        maxZoom: 21,
+        maxNativeZoom: 20,
+        tms: false,
+        attribution: sanitize(t.copyright || 'SMF'),
+        opacity: 0.85,
+        errorTileUrl: ''
+      });
+
+      var group = t.group || '';
+      if (/2026 drone imagery/i.test(group)) {
+        tileLayer.addTo(liveDroneGroup);
+      } else {
+        tileLayer.addTo(setupDroneGroup);
+      }
+    });
+  })
+  .catch(function(e) {
+    console.warn('drone_tiles_manifest.json failed: ' + e);
+  });
+
+// =========================================================================
+// Layer control
+// =========================================================================
+const overlays = {
+  '<span style="color:#FF007F;">&#9670;</span> C2 Tactical':    c2Layer,
+  '<span style="color:#00FFCC;">&#9670;</span> Zones (live)':   zonesLayer,
+  '<span style="color:#FF1744;">&#9670;</span> Incidents (live)': incidentsLayer,
+  '&#128747; Setup Drone':                                         setupDroneGroup,
+  '&#128747; Live Drone':                                          liveDroneGroup
+};
+Object.keys(referenceLayers).forEach(function(label) {
+  overlays['<span style="color:#FFC400;">&#9670;</span> ' + sanitize(label)] = referenceLayers[label];
+});
+
+L.control.layers(null, overlays, { collapsed: false }).addTo(m);
+
+// =========================================================================
+// Drone legend
+// =========================================================================
+var DroneLegend = L.Control.extend({
+  onAdd: function() {
+    var div = L.DomUtil.create('div', 'drone-legend');
+    div.innerHTML = '<strong>SHAMBHALA</strong><br>'
+      + 'Salmo River Ranch<br>'
+      + 'Drone: Setup + Live';
+    return div;
+  }
+});
+new DroneLegend({ position: 'bottomleft' }).addTo(m);
+</script>
+</body>
+</html>

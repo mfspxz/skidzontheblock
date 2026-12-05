@@ -572,7 +572,7 @@ function currentPrompt() {
   const touch = touchControlsLikely();
   if (!target) return touch
     ? 'Stick move · USE interact · ACT action · RUN sprint (hold) · JOBS board · PAUSE'
-    : 'WASD move · E interact · Space action · Shift sprint · J journal · Esc pause';
+    : 'WASD move · E interact · Space action · Shift sprint · J journal · Esc pause · +/− zoom';
   if (target.type === 'npc') {
     const extra = target.ref.id === 'mira' ? (touch ? ' · ACT buy soup/sell phone' : ' · Space buy soup/sell phone') : '';
     return `${touch ? 'USE' : 'E'} talk to ${target.ref.name}${extra}`;

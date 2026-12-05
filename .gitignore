@@ -5,3 +5,10 @@ dist/
 .DS_Store
 incoming/
 .edge-v1-*/
+client/__pycache__/
+client/_probe_tabs.json
+client/assets/drive/*.zip
+client/assets/drive/*.part-*
+client/assets/drive/extracted/SKIDZ-ALL-ORIGINAL-ART/
+client/assets/drive/extracted/SKIDZ-ALL-SCREENSHOTS/
+client/assets/drive/extracted/IDEOGRAM-CONCEPT-DEC5/

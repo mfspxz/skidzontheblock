@@ -27,10 +27,17 @@ const RIDE_SPECS = [
   ['dog-skate', 'Skate towed by dog', 100], ['rollerblades', 'Rollerblades', 76],
 ];
 const VEHICLE_TYPES = [
-  ['car', 28], ['taxi', 10], ['cybertruck', 6], ['ups', 7], ['fedex', 7],
-  ['pedicab', 8], ['amazon', 7], ['canada-post', 7], ['transport', 7],
-  ['creepy-van', 6], ['spray-box', 7],
+  ['car', 24], ['taxi', 10], ['cybertruck', 4], ['ups', 6], ['fedex', 6],
+  ['pedicab', 8], ['amazon', 6], ['canada-post', 6], ['transport', 5],
+  ['creepy-van', 5], ['spray-box', 6], ['bicycle', 12], ['ebike', 9],
+  ['moto', 5], ['bus', 4],
 ];
+// Two-wheelers and the bus crawl or roll at their own pace; the
+// band centre is a car speed, not a bicycle speed.
+const TYPE_SPEED_FACTOR = {
+  bicycle: 0.32, ebike: 0.55, pedicab: 0.42, moto: 0.8, bus: 0.62,
+};
+const BIKE_TYPES = ['bicycle', 'ebike', 'pedicab'];
 // Car traffic's hit tuning (Zack's ruling, 2026-11-23: cars run
 // you over too). A moving vehicle whose body reaches the
 // player's body connects at hitDamage through the damage funnel
@@ -101,9 +108,9 @@ function serviceSpeedPx(type) {
 // parked-crawl to freeway on the same street; real traffic on
 // one street varies by a few km/h, not by a multiple.
 export const TRAFFIC_SPEED_MPS = {
-  arterial: 13.9,
-  'downtown-core': 11.1,
-  residential: 8.3,
+  arterial: 6.2,
+  'downtown-core': 5.0,
+  residential: 3.6,
 };
 const TRAFFIC_PX_PER_M = 32; // the shipped frame (map.js)
 function trafficBandFor(road) {
@@ -130,8 +137,13 @@ let cyberWarningCooldown = 0;
 // Drawn size is hit size: one table for drawTraffic and the
 // collision rect, so what you see is what runs you over.
 function vehicleSize(type) {
+  if (type === 'bus') return { lengthPx: 84, widthPx: 26 };
+  if (type === 'bicycle') return { lengthPx: 24, widthPx: 8 };
+  if (type === 'ebike') return { lengthPx: 26, widthPx: 9 };
+  if (type === 'pedicab') return { lengthPx: 30, widthPx: 14 };
+  if (type === 'moto') return { lengthPx: 32, widthPx: 12 };
   const long = ['transport', 'amazon', 'canada-post', 'ups', 'fedex', 'spray-box'].includes(type);
-  return { lengthPx: long ? 52 : (type === 'cybertruck' ? 38 : 30), widthPx: long ? 22 : 18 };
+  return { lengthPx: long ? 68 : (type === 'cybertruck' ? 46 : 40), widthPx: long ? 26 : (type === 'cybertruck' ? 22 : 20) };
 }
 const PEOPLE_ROLES = ['neighbor', 'neighbor', 'neighbor', 'vendor', 'courier', 'punk', 'student', 'musician', 'sex-worker', 'pig-cop', 'shopkeeper', 'pharmacist'];
 const COLORS = ['#e927a9', '#28d6dc', '#ff941f', '#f5e84a', '#77717b', '#52634b', '#d9a066'];
@@ -150,6 +162,11 @@ let context = null;
 let rides = [];
 let serviceVehicles = [];
 let traffic = [];
+// Car-following buckets: one array per lane (road + direction),
+// rebuilt in place each frame from the LIVE traffic array (so a
+// hijacked/taken vehicle leaves its lane honestly). No per-frame
+// allocation beyond the sort.
+const laneBuckets = new globalThis.Map();
 let people = [];
 // WO-004 wiring: weather + the world clock come from weather.js —
 // the Open-Meteo client (mode labelled 'LIVE' / 'OFFLINE MODEL',
@@ -1196,21 +1213,54 @@ function init(entityContext) {
   // routes enter and leave at the dealt network's own edges,
   // not the world frame's. Cars now deal and wrap on their
   // own road's extent, 150px past its ends (the old margin).
-  traffic = Array.from({ length: 84 }, (_, index) => {
+  traffic = Array.from({ length: 240 }, (_, index) => {
     const horizontal = index % 4 !== 0;
     const road = horizontal ? Map.streets[index % Map.streets.length] : Map.crossStreets[index % Map.crossStreets.length];
     const type = weightedVehicle(index + 1);
+    const direction = index % 2 ? 1 : -1;
+    const half = (horizontal ? road.height : road.width) / 2;
+    const size = vehicleSize(type);
+    const bike = BIKE_TYPES.includes(type);
+    // Right-hand traffic: each direction keeps its own half of the
+    // carriageway (eastbound rides south of the centreline,
+    // southbound rides west). Two-wheelers ride the curb bike lane:
+    // its centreline is 0.75 m off the curb — the centre of the
+    // 1.5 m green band map.js paints, so the sim and the paint
+    // share one cross-section. The update loop LOCKS the lateral
+    // axis to this line every frame (no drift).
+    const lane = bike ? Math.max(12, half - 0.75 * TRAFFIC_PX_PER_M) : Math.max(12, half * 0.35);
+    const laneOffset = (horizontal ? direction : -direction) * lane;
+    // Never deal a body mid-intersection: a spawn inside a crossing
+    // box (plus half its own length and a 10 px stand-off) is pushed
+    // past the box's far edge. Bands are dealt in ascending order,
+    // so one pass clears every crossing on the road.
+    const pad = size.lengthPx / 2 + 10;
+    let x;
+    let y;
+    if (horizontal) {
+      x = road.x + random(index * 31 + 7) * road.width;
+      for (const cross of Map.crossStreets) {
+        if (x > cross.x - pad && x < cross.x + cross.width + pad) x = cross.x + cross.width + pad;
+      }
+      y = road.centerY + laneOffset;
+    } else {
+      y = road.y + random(index * 37 + 9) * road.height;
+      for (const avenue of Map.streets) {
+        if (y > avenue.y - pad && y < avenue.y + avenue.height + pad) y = avenue.y + avenue.height + pad;
+      }
+      x = road.centerX + laneOffset;
+    }
     return {
       id: `traffic-${index}`,
       type,
       road,
       horizontal,
-      laneOffset: index % 2 ? -(horizontal ? 18 : 15) : (horizontal ? 18 : 15),
-      x: horizontal ? road.x + random(index * 31 + 7) * road.width : road.centerX + (index % 2 ? -15 : 15),
-      y: horizontal ? road.centerY + (index % 2 ? -18 : 18) : road.y + random(index * 37 + 9) * road.height,
-      direction: index % 2 ? 1 : -1,
-      baseSpeed: trafficSpeedPx(road, index * 43 + 11),
-      ...vehicleSize(type),
+      laneOffset,
+      x,
+      y,
+      direction,
+      baseSpeed: trafficSpeedPx(road, index * 43 + 11) * (TYPE_SPEED_FACTOR[type] || 1),
+      ...size,
       active: true,
       state: 'cruise',
       timer: 0,
@@ -1220,7 +1270,7 @@ function init(entityContext) {
   });
   people = [];
   const hastingsY = hastings.centerY;
-  for (let index = 0; index < 96; index += 1) {
+  for (let index = 0; index < 260; index += 1) {
     const role = index % 9 === 0 ? 'vendor' : 'neighbor';
     // The band runs on Hastings' own extent — the F-02 shape.
     // The deal used to span the whole WORLD frame (Map.width),
@@ -1236,7 +1286,7 @@ function init(entityContext) {
     if (place.kind !== 'convenience') continue;
     for (let index = 0; index < 2; index += 1) addPerson(index === 0 ? 'neighbor' : 'vendor', place.x + index * 22 - 10, place.y + 18, personSequence + placeIndex * 7 + index);
   }
-  for (let index = 0; index < 52; index += 1) {
+  for (let index = 0; index < 160; index += 1) {
     const role = PEOPLE_ROLES[index % PEOPLE_ROLES.length];
     // The scatter batch gets the same treatment: dealt onto
     // the street network's own ground — avenues and cross
@@ -1324,12 +1374,21 @@ function update(dt, state) {
 
 function updateTraffic(dt, state) {
   cyberWarningCooldown = Math.max(0, cyberWarningCooldown - dt);
-  const activeCount = Math.min(traffic.length, Math.round((clock.rush ? 72 : (clock.hour < 6 || clock.hour > 22 ? 30 : 52)) * (1 + weather.rain * 0.25)));
+  const activeCount = Math.min(traffic.length, Math.round((clock.rush ? 210 : (clock.hour < 6 || clock.hour > 22 ? 90 : 160)) * (1 + weather.rain * 0.25)));
   const speedScale = (clock.rush ? 0.42 : 0.85) * (1 - weather.rain * 0.3);
   for (const [index, vehicle] of traffic.entries()) {
     vehicle.active = index < activeCount;
     if (!vehicle.active) continue;
     vehicle.cooldown = Math.max(0, vehicle.cooldown - dt);
+    // Lane lock: the lateral axis is pinned to the dealt lane
+    // centreline every frame — right-hand side of the direction of
+    // travel, bikes on the curb lane. Nothing drifts across lanes.
+    // (The cybertruck's deliberate swerve is the one exception; its
+    // cruise eases back onto its own lane line.)
+    if (vehicle.type !== 'cybertruck') {
+      if (vehicle.horizontal) vehicle.y = vehicle.road.centerY + vehicle.laneOffset;
+      else vehicle.x = vehicle.road.centerX + vehicle.laneOffset;
+    }
     if (vehicle.type === 'cybertruck') {
       updateCybertruck(vehicle, dt, state, speedScale);
       continue;
@@ -1363,6 +1422,36 @@ function updateTraffic(dt, state) {
         // vehicle on a collision line never clips, it connects.
         vehicle.cooldown = CAR_TUNING.hitCooldownS;
         context.damage(CAR_TUNING.clipDamage, `${vehicleName(vehicle.type)} clipped your personal space. Health -${CAR_TUNING.clipDamage}.`, 'traffic');
+      }
+    }
+  }
+  // Car-following, per lane: leader first, every follower keeps a
+  // speed-scaled headway (half both bodies + 24 px + 0.5 s of its
+  // own speed) behind the vehicle ahead — no overlap stacking, no
+  // rear-end teleport. A wrap-around neighbour sits a whole road
+  // away (gap >= 0 test), so the clamp never fires across the seam.
+  for (const arr of laneBuckets.values()) arr.length = 0;
+  for (const vehicle of traffic) {
+    if (!vehicle.active || vehicle.type === 'cybertruck') continue;
+    const key = `${vehicle.horizontal ? 'h' : 'v'}|${vehicle.road.name}|${vehicle.direction}`;
+    let arr = laneBuckets.get(key);
+    if (!arr) { arr = []; laneBuckets.set(key, arr); }
+    arr.push(vehicle);
+  }
+  for (const arr of laneBuckets.values()) {
+    if (arr.length < 2) continue;
+    const horizontal = arr[0].horizontal;
+    const direction = arr[0].direction;
+    arr.sort((a, b) => (horizontal ? b.x - a.x : b.y - a.y) * direction);
+    for (let i = 1; i < arr.length; i += 1) {
+      const leader = arr[i - 1];
+      const follower = arr[i];
+      const gap = direction * (horizontal ? leader.x - follower.x : leader.y - follower.y);
+      const minGap = (leader.lengthPx + follower.lengthPx) / 2 + 24 + follower.baseSpeed * speedScale * 0.5;
+      if (gap >= 0 && gap < minGap) {
+        const push = minGap - gap;
+        if (horizontal) follower.x -= direction * push;
+        else follower.y -= direction * push;
       }
     }
   }
@@ -1833,7 +1922,7 @@ function interactPlace(place) {
 }
 
 function vehicleName(type) {
-  return ({ cybertruck: 'Tesla Cybertruck', ups: 'UPS', fedex: 'FedEx', pedicab: 'MOTUS pedicab', amazon: 'Amazon truck', 'canada-post': 'Canada Post', transport: 'Transport truck', 'creepy-van': 'Creepy white van', 'spray-box': 'Spray-paint box truck', taxi: 'Yellow-orange-black cab' })[type] || 'Car';
+  return ({ cybertruck: 'Tesla Cybertruck', ups: 'UPS', fedex: 'FedEx', pedicab: 'MOTUS pedicab', amazon: 'Amazon truck', 'canada-post': 'Canada Post', transport: 'Transport truck', 'creepy-van': 'Creepy white van', 'spray-box': 'Spray-paint box truck', taxi: 'Yellow-orange-black cab', bicycle: 'City bicycle', ebike: 'Lime e-bike', moto: 'Moto Guzzi', bus: 'TransLink bus' })[type] || 'Car';
 }
 
 function draw(ctx, state) {
@@ -1854,9 +1943,16 @@ function draw(ctx, state) {
 // colliding, arresting, offering — invisibly
 // (receipts/PLAYTEST-NPC-DENSITY.md).
 function drawWorld(ctx) {
-  for (const vehicle of traffic) if (vehicle.active) drawTraffic(ctx, vehicle);
-  for (const vehicle of serviceVehicles) drawService(ctx, vehicle);
-  for (const person of people) drawPerson(ctx, person);
+  // Viewport culling: bodies outside the camera (plus a body-length
+  // margin) are never drawn — the whole 240-car deal simulates, only
+  // the on-screen share rasterizes.
+  const view = Map.camera;
+  const pad = 160;
+  const inView = (x, y) => x > view.x - pad && x < view.x + view.width + pad
+    && y > view.y - pad && y < view.y + view.height + pad;
+  for (const vehicle of traffic) if (vehicle.active && inView(vehicle.x, vehicle.y)) drawTraffic(ctx, vehicle);
+  for (const vehicle of serviceVehicles) if (inView(vehicle.x, vehicle.y)) drawService(ctx, vehicle);
+  for (const person of people) if (inView(person.x, person.y)) drawPerson(ctx, person);
 }
 
 function drawRide(ctx, ride) {
@@ -1890,36 +1986,85 @@ function drawTraffic(ctx, vehicle) {
   const x = vehicle.x;
   const y = vehicle.y;
   const type = vehicle.type;
-  const long = ['transport', 'amazon', 'canada-post', 'ups', 'fedex', 'spray-box'].includes(type);
+  const long = ['transport', 'amazon', 'canada-post', 'ups', 'fedex', 'spray-box', 'bus'].includes(type);
   const { lengthPx: width, widthPx: height } = vehicleSize(type);
-  const colors = { car: '#596773', taxi: '#ff941f', cybertruck: '#aeb6b3', ups: '#5c3a24', fedex: '#35145d', pedicab: '#f5e84a', amazon: '#23364a', 'canada-post': '#df3b35', transport: '#77717b', 'creepy-van': '#f1f0d8', 'spray-box': '#e927a9' };
+  const colors = { car: '#596773', taxi: '#ff941f', cybertruck: '#aeb6b3', ups: '#5c3a24', fedex: '#35145d', pedicab: '#f5e84a', amazon: '#23364a', 'canada-post': '#df3b35', transport: '#77717b', 'creepy-van': '#f1f0d8', 'spray-box': '#e927a9', bicycle: '#28d6dc', ebike: '#46ff7d', moto: '#3a3542', bus: '#f1f0d8' };
+  ctx.save();
+  ctx.translate(x, y);
+  if (!vehicle.horizontal) ctx.rotate(Math.PI / 2);
+  if (vehicle.direction < 0) ctx.rotate(Math.PI);
   ctx.fillStyle = colors[type] || '#596773';
-  if (type === 'cybertruck') {
+  if (type === 'bicycle' || type === 'ebike' || type === 'moto') {
+    ctx.fillRect(-width / 2, -height / 2 + 2, width, height - 4);
+    ctx.fillStyle = '#171426';
     ctx.beginPath();
-    ctx.moveTo(x - 20, y + 8);
-    ctx.lineTo(x - 14, y - 9);
-    ctx.lineTo(x + 8, y - 13);
-    ctx.lineTo(x + 20, y - 2);
-    ctx.lineTo(x + 17, y + 9);
+    ctx.arc(-width / 2 + 3, 0, 3, 0, Math.PI * 2);
+    ctx.arc(width / 2 - 3, 0, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#d9a066';
+    ctx.fillRect(-3, -4, 7, 8);
+    if (type === 'ebike') {
+      ctx.fillStyle = '#46ff7d';
+      ctx.fillRect(-width / 2 + 5, -2, 6, 4);
+    }
+  } else if (type === 'cybertruck') {
+    ctx.beginPath();
+    ctx.moveTo(-width / 2, height * 0.4);
+    ctx.lineTo(-width * 0.35, -height * 0.45);
+    ctx.lineTo(width * 0.2, -height * 0.65);
+    ctx.lineTo(width / 2, -height * 0.1);
+    ctx.lineTo(width * 0.42, height * 0.45);
     ctx.closePath();
     ctx.fill();
   } else {
-    ctx.fillRect(x - width / 2, y - height / 2, width, height);
+    ctx.fillRect(-width / 2, -height / 2, width, height);
+    // Panel shading: sunlit top edge, shadowed lower edge — the
+    // body reads as a pressed-metal volume, not a flat decal.
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    ctx.fillRect(-width / 2, -height / 2, width, 3);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.fillRect(-width / 2, height / 2 - 3, width, 3);
+    ctx.fillStyle = '#171426';
+    ctx.fillRect(width * 0.1, -height / 2 + 2, width * 0.28, height - 4);
+    // Windshield glint on the leading edge of the glass.
+    ctx.fillStyle = 'rgba(160,200,220,0.35)';
+    ctx.fillRect(width * 0.1, -height / 2 + 2, width * 0.06, height - 4);
+    ctx.fillStyle = 'rgba(243,236,217,0.25)';
+    ctx.fillRect(-width * 0.35, -height / 2 + 2, width * 0.22, height - 4);
+    // Roof panel: the cached ribbed-metal tile from map.js, laid
+    // between the glasses up close (LOD — flat roof far out).
+    if (Map.getZoom() >= 0.7) {
+      const roof = Map.textures.pattern('metal');
+      if (roof) {
+        ctx.save();
+        ctx.globalAlpha = 0.22;
+        ctx.fillStyle = roof;
+        ctx.fillRect(-width * 0.12, -height / 2 + 2, width * 0.22, height - 4);
+        ctx.restore();
+      }
+    }
+    if (type === 'bus') {
+      ctx.fillStyle = '#28d6dc';
+      for (let i = 0; i < 6; i += 1) ctx.fillRect(-width / 2 + 8 + i * 12, -height / 2 + 4, 8, 5);
+      ctx.fillStyle = '#ff941f';
+      ctx.fillRect(-width / 2, -height / 2, width, 3);
+    }
+    if (type === 'taxi') {
+      ctx.fillStyle = '#171426';
+      ctx.fillRect(-4, -3, 8, 6);
+    }
+    if (type === 'pedicab') {
+      ctx.fillStyle = '#f1f0d8';
+      ctx.fillRect(-width / 2 + 2, -height / 2 - 3, width * 0.6, 3);
+      ctx.strokeStyle = '#f5e84a';
+      ctx.beginPath();
+      ctx.arc(-width / 2 + 4, height / 2 + 2, 4, 0, Math.PI * 2);
+      ctx.arc(width / 2 - 4, height / 2 + 2, 4, 0, Math.PI * 2);
+      ctx.stroke();
+    }
   }
-  ctx.fillStyle = '#171426';
-  ctx.fillRect(x - width / 2 + 4, y - 3, width - 8, 5);
-  if (type === 'taxi' || type === 'pedicab') {
-    ctx.fillStyle = type === 'taxi' ? '#171426' : '#f1f0d8';
-    for (let index = -2; index <= 2; index += 1) ctx.fillRect(x + index * 7 - 2, y + 5, 4, 4);
-  }
-  if (type === 'pedicab') {
-    ctx.strokeStyle = '#f5e84a';
-    ctx.beginPath();
-    ctx.arc(x - 15, y + 12, 5, 0, Math.PI * 2);
-    ctx.arc(x + 15, y + 12, 5, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  if (long || type !== 'car') label(ctx, type === 'pedicab' ? 'MOTUS' : vehicleName(type).toUpperCase(), x, y - 17, vehicle.state === 'telegraph' ? '#f5e84a' : '#f1f0d8');
+  ctx.restore();
+  if (long || type !== 'car') label(ctx, type === 'pedicab' ? 'MOTUS' : vehicleName(type).toUpperCase(), x, y - height / 2 - 10, vehicle.state === 'telegraph' ? '#f5e84a' : '#f1f0d8');
 }
 
 function drawService(ctx, vehicle) {
@@ -1931,6 +2076,11 @@ function drawService(ctx, vehicle) {
   ctx.rotate(vehicle.angle || 0);
   ctx.fillStyle = color;
   ctx.fillRect(-27, -10, 54, 20);
+  // Panel shading, same rule as the traffic bodies.
+  ctx.fillStyle = 'rgba(255,255,255,0.14)';
+  ctx.fillRect(-27, -10, 54, 3);
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.fillRect(-27, 7, 54, 3);
   ctx.fillStyle = vehicle.type === 'ambulance' ? '#df3b35' : '#171426';
   ctx.fillRect(-19, -6, 20, 8);
   if (vehicle.type === 'police') {
@@ -1971,6 +2121,7 @@ function drawPerson(ctx, person) {
 }
 
 function label(ctx, text, x, y, color) {
+  if (Map.getZoom() < 0.45) return; // LOD: name paint unreadable far out
   ctx.font = 'bold 9px monospace';
   ctx.textAlign = 'center';
   ctx.fillStyle = color;
@@ -2012,6 +2163,11 @@ function getDebug() {
 export const Entities = {
   init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug,
   populationBodies, populationPrompt, encounterInteract, dialogueChoose, drawPopulation, drawWorld,
+  trafficList: () => traffic,
+  takeTraffic(id) {
+    const i = traffic.findIndex((v) => v.id === id);
+    return i >= 0 ? traffic.splice(i, 1)[0] : null;
+  },
   // WO-10: the ambient street's witness acts — the loop
   // feeds these to the same witness system as the
   // player's acts (main.js stepIntegration).

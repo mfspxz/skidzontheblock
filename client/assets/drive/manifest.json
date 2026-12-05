@@ -1,0 +1,278 @@
+{
+  "generated": "2026-12-05T13:10:00-08:00",
+  "game": "SKIDZONTHEBLOCK",
+  "drive_source_folder": "gdrive:SkidZ Art Package — Dec 5",
+  "notes": [
+    "All 13 unique files in the Drive art package downloaded; one duplicate SKIDZ-ALL-SCREENSHOTS.zip (88,092,560 B older copy) ignored by rclone: 'Duplicate object found in source - ignoring'. The newer 92,867,995 B copy was kept.",
+    "SKIDZ-ALL-ORIGINAL-ART.zip arrived as 3 split parts; reassembled via cat, MD5 verified ec054a4d3c4aebe507c942c741cd699e (exact match to PARTS-MANIFEST.txt), then extracted.",
+    "No quota/403 errors encountered. Only rclone NOTICE about shared client_id retirement during 2026.",
+    "Nothing in client/assets/layers or client/assets/audio was modified; all new material lives under client/assets/drive/.",
+    "gdrive:00-INBOX/MuseWorkspace contains ~300 skidz-*-scratch working dirs (art001-art199 etc.); the Dec 5 Art Package is the verified consolidation of that work, so scratch dirs were not re-downloaded.",
+    "No pre-existing local copies of the Drive art archives were found in northstar/data, skidz-on-the-block, Downloads, or LocalCoding."
+  ],
+  "downloaded_from_drive": [
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/SKIDZ-ALL-ORIGINAL-ART.zip.part-00",
+      "local": "SKIDZ-ALL-ORIGINAL-ART.zip.part-00",
+      "kind": "zip-part",
+      "size_bytes": 419430400,
+      "md5": "7c4e153ced84d852ef25c7276d1400eb"
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/SKIDZ-ALL-ORIGINAL-ART.zip.part-01",
+      "local": "SKIDZ-ALL-ORIGINAL-ART.zip.part-01",
+      "kind": "zip-part",
+      "size_bytes": 419430400,
+      "md5": "6e7a8bf8fc5bb67e78a27522b321987c"
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/SKIDZ-ALL-ORIGINAL-ART.zip.part-02",
+      "local": "SKIDZ-ALL-ORIGINAL-ART.zip.part-02",
+      "kind": "zip-part",
+      "size_bytes": 322969171,
+      "md5": "f092048c8da3c591398de0f914bd58c3"
+    },
+    {
+      "source": "reassembled from part-00..02",
+      "local": "SKIDZ-ALL-ORIGINAL-ART.zip",
+      "kind": "zip",
+      "size_bytes": 1161829971,
+      "md5_verified": "ec054a4d3c4aebe507c942c741cd699e"
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/SKIDZ-ALL-SCREENSHOTS.zip",
+      "local": "SKIDZ-ALL-SCREENSHOTS.zip",
+      "kind": "zip",
+      "size_bytes": 92867995
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/SKIDZ-GENERATED-ART-DEC5.zip",
+      "local": "_pkg_small/SKIDZ-GENERATED-ART-DEC5.zip",
+      "kind": "zip",
+      "size_bytes": 226402
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/figma-paste-assets.zip",
+      "local": "_pkg_small/figma-paste-assets.zip",
+      "kind": "zip",
+      "size_bytes": 1584
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/magic-patterns-kit.zip",
+      "local": "_pkg_small/magic-patterns-kit.zip",
+      "kind": "zip",
+      "size_bytes": 5546
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/odin-c2-kit.zip",
+      "local": "_pkg_small/odin-c2-kit.zip",
+      "kind": "zip",
+      "size_bytes": 8166
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/shambhala-c2.zip",
+      "local": "_pkg_small/shambhala-c2.zip",
+      "kind": "zip",
+      "size_bytes": 3396
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/MANIFEST.md",
+      "local": "_pkg_small/MANIFEST.md",
+      "kind": "manifest-doc",
+      "size_bytes": 50644
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/PARTS-MANIFEST.txt",
+      "local": "_pkg_small/PARTS-MANIFEST.txt",
+      "kind": "manifest-doc",
+      "size_bytes": 679
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/SKIDZ-DEFINITIVE-ART-SPEC.md",
+      "local": "_pkg_small/SKIDZ-DEFINITIVE-ART-SPEC.md",
+      "kind": "spec-doc",
+      "size_bytes": 30985
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/SKIDZ-DESIGN-SYSTEM.md",
+      "local": "_pkg_small/SKIDZ-DESIGN-SYSTEM.md",
+      "kind": "spec-doc",
+      "size_bytes": 23688
+    },
+    {
+      "source": "gdrive:SkidZ Art Package — Dec 5/SKIDZ-GENERATED-ART-DEC5-PART2.zip",
+      "local": "SKIDZ-GENERATED-ART-DEC5-PART2.zip",
+      "kind": "zip",
+      "size_bytes": 608722
+    }
+  ],
+  "extracted": [
+    {
+      "archive": "SKIDZ-ALL-ORIGINAL-ART.zip",
+      "local": "extracted/SKIDZ-ALL-ORIGINAL-ART/",
+      "kind": "original-art (skidz-release-v16 + skidzontheblock trees)",
+      "files": 1655,
+      "breakdown": {
+        "png": 1349,
+        "svg": 286,
+        "jpg": 19,
+        "txt": 1
+      },
+      "size": "1.1G"
+    },
+    {
+      "archive": "SKIDZ-ALL-SCREENSHOTS.zip",
+      "local": "extracted/SKIDZ-ALL-SCREENSHOTS/",
+      "kind": "screenshots/playtest-baselines/hud/npc/operator-media",
+      "files": 145,
+      "breakdown": {
+        "png": 130,
+        "jpg": 14,
+        "txt": 1
+      },
+      "size": "90M"
+    },
+    {
+      "archive": "_pkg_small/SKIDZ-GENERATED-ART-DEC5.zip",
+      "local": "extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/",
+      "kind": "Figma-generated Dec 5 art: 339 sliced PNGs (people/pigs/vehicles/items/shambhala-C2), 10 sprite sheets, MANIFEST.md, verification.json; 338/338 palette PASS",
+      "files": 351
+    },
+    {
+      "archive": "_pkg_small/figma-paste-assets.zip",
+      "local": "extracted/figma-paste-assets/",
+      "kind": "figma paste helper",
+      "files": 1
+    },
+    {
+      "archive": "_pkg_small/magic-patterns-kit.zip",
+      "local": "extracted/magic-patterns-kit/",
+      "kind": "design-kit",
+      "files": 4
+    },
+    {
+      "archive": "_pkg_small/odin-c2-kit.zip",
+      "local": "extracted/odin-c2-kit/",
+      "kind": "C2 starter kit",
+      "files": 6
+    },
+    {
+      "archive": "_pkg_small/shambhala-c2.zip",
+      "local": "extracted/shambhala-c2/",
+      "kind": "C2 starter kit",
+      "files": 1
+    },
+    {
+      "archive": "SKIDZ-GENERATED-ART-DEC5-PART2.zip",
+      "local": "extracted/SKIDZ-GENERATED-ART-DEC5-PART2/",
+      "kind": "Figma-generated Dec 5 art PART2: full directional sets — 21 outfit sets x player/std x 4 dirs x 2 frames, people/pig walk cycles, ride facings + mounted, vehicle variants",
+      "files": 1110,
+      "breakdown": {
+        "png": 1110
+      }
+    }
+  ],
+  "already_local_not_touched": {
+    "client_assets": {
+      "root": "C:/Users/user/northstar/data/estate-repos/skidzontheblock/client/assets",
+      "totals": {
+        "png": 699,
+        "svg": 20,
+        "wav": 83,
+        "zip": 5
+      },
+      "dirs": [
+        {
+          "dir": "art",
+          "files": 24,
+          "size": "104K"
+        },
+        {
+          "dir": "audio",
+          "files": 83,
+          "size": "38M",
+          "note": "includes 79 voice WAVs"
+        },
+        {
+          "dir": "benchmark",
+          "files": 16,
+          "size": "536K"
+        },
+        {
+          "dir": "buildings",
+          "files": 293,
+          "size": "289M"
+        },
+        {
+          "dir": "enemies",
+          "files": 3,
+          "size": "1.6M"
+        },
+        {
+          "dir": "furniture",
+          "files": 12,
+          "size": "22K"
+        },
+        {
+          "dir": "landmarks",
+          "files": 5,
+          "size": "109K"
+        },
+        {
+          "dir": "layers",
+          "files": 55,
+          "size": "95K",
+          "note": "43 character-layer PNGs + extras"
+        },
+        {
+          "dir": "machine-001",
+          "files": 2,
+          "size": "624K"
+        },
+        {
+          "dir": "mcp-proof",
+          "files": 4,
+          "size": "24K"
+        },
+        {
+          "dir": "parks",
+          "files": 24,
+          "size": "25M"
+        },
+        {
+          "dir": "sprites",
+          "files": 40,
+          "size": "172K"
+        },
+        {
+          "dir": "tiles",
+          "files": 8,
+          "size": "30K"
+        }
+      ]
+    },
+    "older_repo": {
+      "root": "C:/Users/user/skidz-on-the-block/assets",
+      "files": 113,
+      "breakdown": {
+        "svg": 82,
+        "json": 13,
+        "png": 9,
+        "jpg": 3,
+        "md": 2,
+        "gd": 2,
+        "gitkeep": 2
+      },
+      "note": "art/ (buildings, characters, palette, player, roads), sprites/, tiles/, references/, manifest.json"
+    }
+  },
+  "wiring": {
+    "catalog": "assets/drive/generated-art.json (1459 entries: 341 outfit, 300 person, 136 pig, 125 vehicle, 47 ride, 8 outfit-front, 10 sheet, 492 misc)",
+    "consumers": [
+      "js/assets.js (gen:/outfit:/ride:/vehicle: keys + GeneratedArt helper)",
+      "js/systems/spritegen.js (composeGeneratedSheet)",
+      "js/systems/percyphon-wire.js (dealOutfitArtBag, outfit.generated, getGeneratedOutfitCanvas, dealZoneBillboards)",
+      "js/npc.js (re-exported draw hooks)"
+    ]
+  }
+}

@@ -1,8 +1,13 @@
 // SkidZ service worker.
 //
-// Static shell cache: imported with the Kimi baseline (U-002b) and
-// kept behaviour-identical — precached shell, cache-first assets with
-// range support, network-first navigation with an offline page.
+// Static shell cache: imported with the Kimi baseline (U-002b).
+// DEPLOY-V16: NETWORK-FIRST for the shell (modules, html, css,
+// manifest) and for assets — a returning browser always gets the
+// NEW build; the cache is only an offline/failure fallback. The
+// old cache-first shell caused mixed-version module graphs and
+// black-screen boots (receipts/DEPLOY-V15.md). SW_REV bumps the
+// cache name independently of js/config.js so every old precache
+// is purged on activate even when SW_CACHE.version is unchanged.
 //
 // Weather cache (U-018): the cache version is stamped from
 // client/js/config.js (SW_CACHE) — bump it there to invalidate every
@@ -19,7 +24,8 @@
 // page's own throttled refresh only. Nothing here runs on a timer.
 import { SW_CACHE } from './js/config.js';
 
-const CACHE_NAME = `skidz-static-v${SW_CACHE.version}`;
+const SW_REV = 'nf1'; // DEPLOY-V16: network-first revision; bump to abandon old precaches.
+const CACHE_NAME = `skidz-static-v${SW_CACHE.version}-${SW_REV}`;
 const WEATHER_CACHE_NAME = `skidz-weather-v${SW_CACHE.version}`;
 const CACHE_PREFIX = 'skidz-';
 const CURRENT_CACHES = new Set([CACHE_NAME, WEATHER_CACHE_NAME]);
@@ -144,11 +150,29 @@ async function rangeResponse(request, response) {
   });
 }
 
+// Network-first: the fresh build always wins when the network
+// answers; the precache is only a fallback for outage/HTTP failure
+// (range requests against the fallback keep their old semantics).
 async function staticResponse(request, url, cache) {
-  const cached = await cache.match(url.href, { ignoreSearch: true });
-  if (cached) return request.headers.has('Range') ? rangeResponse(request, cached) : cached;
-  const response = await fetch(request);
-  if (!request.headers.has('Range') && response.status === 200 && isCacheableAsset(url) && hasExpectedType(url, response)) {
+  const cachedFallback = async () => {
+    const cached = await cache.match(url.href, { ignoreSearch: true });
+    if (!cached) return null;
+    return request.headers.has('Range') ? rangeResponse(request, cached) : cached;
+  };
+  let response;
+  try {
+    response = await fetch(request);
+  } catch (networkError) {
+    const cached = await cachedFallback();
+    if (cached) return cached;
+    throw networkError;
+  }
+  if (!response.ok) {
+    const cached = await cachedFallback();
+    return cached || response;
+  }
+  if (!request.headers.has('Range') && response.status === 200 &&
+      (SHELL_SET.has(url.href) || (isCacheableAsset(url) && hasExpectedType(url, response)))) {
     await cache.put(url.href, response.clone());
   }
   return response;

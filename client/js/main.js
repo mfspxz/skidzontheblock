@@ -11,6 +11,7 @@ import { refreshOwned, currentAppearance } from './systems/appearance.js';
 import { darknessAt } from './ui.js';
 import { AudioSFX } from './audio.js';
 import { V1 } from './v1.js';
+import { GTA2 } from './gta2-drive.js';
 import { Juice } from './juice.js';
 import { Rag } from './rag.js';
 import { createRecorder, createReplayStore, defaultStorage } from './replay.js';
@@ -1794,7 +1795,8 @@ function update(dt) {
   if (game.paused) return;
 
   V1.beforeUpdate(dt, game);
-  Player.update(dt);
+  GTA2.update(dt, game);
+  if (!GTA2.driving) Player.update(dt);
   const mapEvents = Map.update?.(dt, Player, game.hour) || [];
   // The bus names its own cause — by event, not by proxy.
   // stepTransit's hit event rides back on Map.update's
@@ -1870,6 +1872,7 @@ function draw() {
   // piles — under everything that walks.
   drawPortGround(ctx, camera, portState);
   V1.draw(ctx, camera);
+  GTA2.drawWorld(ctx, camera);
   // S6a: the dealing stall and its queue stand in the world
   // (the jam engine draws them; nobody called its draw).
   JamEconomy.draw(ctx, camera);
@@ -2039,6 +2042,7 @@ function draw() {
     setState('win');
   }
   V1.drawOverlay(ctx);
+  GTA2.drawOverlay(ctx);
 }
 
 // FRAME-HARDENING (the DEPLOY-V15 receipt's named remainder):
@@ -2095,8 +2099,17 @@ function boot() {
   canvas.width = 960;
   canvas.height = 540;
   ctx = canvas.getContext('2d');
+  canvas.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    Map.zoomBy(event.deltaY < 0 ? 1.18 : 1 / 1.18);
+  }, { passive: false });
+  window.addEventListener('keydown', (event) => {
+    if (event.code === 'Equal' || event.code === 'NumpadAdd') Map.zoomBy(1.18);
+    else if (event.code === 'Minus' || event.code === 'NumpadSubtract') Map.zoomBy(1 / 1.18);
+  });
 
   V1.init(game);
+  GTA2.init(game);
   Rag.init(game);
   // U-022: a saved player state resumes where it was left.
   const savedPlayer = loadPlayerState(storage);

@@ -1,0 +1,2807 @@
+{
+ "generated": "2026-12-05T21:30:05+00:00",
+ "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen",
+ "counts": {
+  "other": 250,
+  "people": 48,
+  "pigs": 11,
+  "vehicles": 30,
+  "sheets": 10
+ },
+ "sheets_sliced": 0,
+ "sheets_whole": 10,
+ "entries": [
+  {
+   "key": "building_arena",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_arena.png",
+   "w": 230,
+   "h": 130,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_arena.png"
+  },
+  {
+   "key": "building_astoria",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_astoria.png",
+   "w": 150,
+   "h": 130,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_astoria.png"
+  },
+  {
+   "key": "building_brickhouse",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_brickhouse.png",
+   "w": 160,
+   "h": 110,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_brickhouse.png"
+  },
+  {
+   "key": "building_dctrl_facade",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_dctrl_facade.png",
+   "w": 190,
+   "h": 150,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_dctrl_facade.png"
+  },
+  {
+   "key": "building_door_boarded",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_door_boarded.png",
+   "w": 32,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_door_boarded.png"
+  },
+  {
+   "key": "building_door_gate",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_door_gate.png",
+   "w": 32,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_door_gate.png"
+  },
+  {
+   "key": "building_door_residential",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_door_residential.png",
+   "w": 32,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_door_residential.png"
+  },
+  {
+   "key": "building_door_retail",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_door_retail.png",
+   "w": 32,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_door_retail.png"
+  },
+  {
+   "key": "building_door_sro",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_door_sro.png",
+   "w": 32,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_door_sro.png"
+  },
+  {
+   "key": "building_door_steel",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_door_steel.png",
+   "w": 32,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_door_steel.png"
+  },
+  {
+   "key": "building_ivanhoe",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_ivanhoe.png",
+   "w": 120,
+   "h": 190,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_ivanhoe.png"
+  },
+  {
+   "key": "building_office_tower_base",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_office_tower_base.png",
+   "w": 200,
+   "h": 110,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_office_tower_base.png"
+  },
+  {
+   "key": "building_rickshaw",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_rickshaw.png",
+   "w": 170,
+   "h": 120,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_rickshaw.png"
+  },
+  {
+   "key": "building_sro_facade",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_sro_facade.png",
+   "w": 140,
+   "h": 170,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_sro_facade.png"
+  },
+  {
+   "key": "building_steamworks",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_steamworks.png",
+   "w": 150,
+   "h": 140,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_steamworks.png"
+  },
+  {
+   "key": "building_storefront_bar",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_storefront_bar.png",
+   "w": 128,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_storefront_bar.png"
+  },
+  {
+   "key": "building_storefront_cafe",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_storefront_cafe.png",
+   "w": 128,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_storefront_cafe.png"
+  },
+  {
+   "key": "building_storefront_corner_store",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_storefront_corner_store.png",
+   "w": 128,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_storefront_corner_store.png"
+  },
+  {
+   "key": "building_storefront_pawn",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_storefront_pawn.png",
+   "w": 128,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_storefront_pawn.png"
+  },
+  {
+   "key": "building_storefront_pharmacy",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_storefront_pharmacy.png",
+   "w": 128,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_storefront_pharmacy.png"
+  },
+  {
+   "key": "building_storefront_vacant",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_storefront_vacant.png",
+   "w": 128,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_storefront_vacant.png"
+  },
+  {
+   "key": "building_warehouse",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/building_warehouse.png",
+   "w": 190,
+   "h": 100,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/building_warehouse.png"
+  },
+  {
+   "key": "cannabis_bong",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/cannabis_bong.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/cannabis_bong.png"
+  },
+  {
+   "key": "cannabis_bud_jar",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/cannabis_bud_jar.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/cannabis_bud_jar.png"
+  },
+  {
+   "key": "cannabis_gummies",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/cannabis_gummies.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/cannabis_gummies.png"
+  },
+  {
+   "key": "cannabis_joint",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/cannabis_joint.png",
+   "w": 64,
+   "h": 76,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/cannabis_joint.png"
+  },
+  {
+   "key": "cannabis_vape_pen",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/cannabis_vape_pen.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/cannabis_vape_pen.png"
+  },
+  {
+   "key": "cannabis_weed_bud",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/cannabis_weed_bud.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/cannabis_weed_bud.png"
+  },
+  {
+   "key": "cop_street_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/cop_street_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/cop_street_down_0.png"
+  },
+  {
+   "key": "critter_cat",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/critter_cat.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/critter_cat.png"
+  },
+  {
+   "key": "critter_crow",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/critter_crow.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/critter_crow.png"
+  },
+  {
+   "key": "critter_dog",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/critter_dog.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/critter_dog.png"
+  },
+  {
+   "key": "critter_pig_literal",
+   "kind": "pigs",
+   "url": "assets/sprites/generated/pigs/critter_pig_literal.png",
+   "w": 64,
+   "h": 48,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/critter_pig_literal.png"
+  },
+  {
+   "key": "critter_rat",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/critter_rat.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/critter_rat.png"
+  },
+  {
+   "key": "critter_seagull",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/critter_seagull.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/critter_seagull.png"
+  },
+  {
+   "key": "drug_acid_tab",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/drug_acid_tab.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/drug_acid_tab.png"
+  },
+  {
+   "key": "drug_baggie",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/drug_baggie.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/drug_baggie.png"
+  },
+  {
+   "key": "drug_energy_drink",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/drug_energy_drink.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/drug_energy_drink.png"
+  },
+  {
+   "key": "drug_pills_bottle",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/drug_pills_bottle.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/drug_pills_bottle.png"
+  },
+  {
+   "key": "drug_shrooms",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/drug_shrooms.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/drug_shrooms.png"
+  },
+  {
+   "key": "enemy_biipig_down_0",
+   "kind": "pigs",
+   "url": "assets/sprites/generated/pigs/enemy_biipig_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_biipig_down_0.png"
+  },
+  {
+   "key": "enemy_chauv_construction_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/enemy_chauv_construction_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_chauv_construction_down_0.png"
+  },
+  {
+   "key": "enemy_chauv_fan_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/enemy_chauv_fan_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_chauv_fan_down_0.png"
+  },
+  {
+   "key": "enemy_chauv_lizard_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/enemy_chauv_lizard_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_chauv_lizard_down_0.png"
+  },
+  {
+   "key": "enemy_chauv_oldman_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/enemy_chauv_oldman_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_chauv_oldman_down_0.png"
+  },
+  {
+   "key": "enemy_chauv_skid_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/enemy_chauv_skid_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_chauv_skid_down_0.png"
+  },
+  {
+   "key": "enemy_chauv_suit_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/enemy_chauv_suit_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_chauv_suit_down_0.png"
+  },
+  {
+   "key": "enemy_cop_street_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/enemy_cop_street_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_cop_street_down_0.png"
+  },
+  {
+   "key": "enemy_cop_street_down_1",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/enemy_cop_street_down_1.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_cop_street_down_1.png"
+  },
+  {
+   "key": "enemy_greenpig_down_0",
+   "kind": "pigs",
+   "url": "assets/sprites/generated/pigs/enemy_greenpig_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_greenpig_down_0.png"
+  },
+  {
+   "key": "enemy_inbro_suit_pig_down_0",
+   "kind": "pigs",
+   "url": "assets/sprites/generated/pigs/enemy_inbro_suit_pig_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_inbro_suit_pig_down_0.png"
+  },
+  {
+   "key": "enemy_mallpig_down_0",
+   "kind": "pigs",
+   "url": "assets/sprites/generated/pigs/enemy_mallpig_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_mallpig_down_0.png"
+  },
+  {
+   "key": "enemy_pigcop_legacy_down_0",
+   "kind": "pigs",
+   "url": "assets/sprites/generated/pigs/enemy_pigcop_legacy_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_pigcop_legacy_down_0.png"
+  },
+  {
+   "key": "enemy_rcmpig_down_0",
+   "kind": "pigs",
+   "url": "assets/sprites/generated/pigs/enemy_rcmpig_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_rcmpig_down_0.png"
+  },
+  {
+   "key": "enemy_skypig_down_0",
+   "kind": "pigs",
+   "url": "assets/sprites/generated/pigs/enemy_skypig_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_skypig_down_0.png"
+  },
+  {
+   "key": "enemy_swatpig_down_0",
+   "kind": "pigs",
+   "url": "assets/sprites/generated/pigs/enemy_swatpig_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_swatpig_down_0.png"
+  },
+  {
+   "key": "enemy_train_pig_down_0",
+   "kind": "pigs",
+   "url": "assets/sprites/generated/pigs/enemy_train_pig_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_train_pig_down_0.png"
+  },
+  {
+   "key": "enemy_undercover_pig_down_0",
+   "kind": "pigs",
+   "url": "assets/sprites/generated/pigs/enemy_undercover_pig_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/enemy_undercover_pig_down_0.png"
+  },
+  {
+   "key": "fx_alert_bang",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_alert_bang.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_alert_bang.png"
+  },
+  {
+   "key": "fx_alert_question",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_alert_question.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_alert_question.png"
+  },
+  {
+   "key": "fx_fog_sheet",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_fog_sheet.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_fog_sheet.png"
+  },
+  {
+   "key": "fx_heart_icon",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_heart_icon.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_heart_icon.png"
+  },
+  {
+   "key": "fx_hit_sparks",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_hit_sparks.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_hit_sparks.png"
+  },
+  {
+   "key": "fx_rain_streaks",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_rain_streaks.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_rain_streaks.png"
+  },
+  {
+   "key": "fx_sleep_zzz",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_sleep_zzz.png",
+   "w": 68,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_sleep_zzz.png"
+  },
+  {
+   "key": "fx_snow_tile",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_snow_tile.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_snow_tile.png"
+  },
+  {
+   "key": "fx_splash",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_splash.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_splash.png"
+  },
+  {
+   "key": "fx_splatter",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_splatter.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_splatter.png"
+  },
+  {
+   "key": "fx_spray_particles",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_spray_particles.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_spray_particles.png"
+  },
+  {
+   "key": "fx_steam_puff",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_steam_puff.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_steam_puff.png"
+  },
+  {
+   "key": "fx_witness_eye",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/fx_witness_eye.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/fx_witness_eye.png"
+  },
+  {
+   "key": "graffiti_mural_eye",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_mural_eye.png",
+   "w": 128,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_mural_eye.png"
+  },
+  {
+   "key": "graffiti_mural_heart",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_mural_heart.png",
+   "w": 128,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_mural_heart.png"
+  },
+  {
+   "key": "graffiti_mural_star",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_mural_star.png",
+   "w": 128,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_mural_star.png"
+  },
+  {
+   "key": "graffiti_mural_wave",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_mural_wave.png",
+   "w": 128,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_mural_wave.png"
+  },
+  {
+   "key": "graffiti_poster_ad",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_poster_ad.png",
+   "w": 48,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_poster_ad.png"
+  },
+  {
+   "key": "graffiti_poster_blank",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_poster_blank.png",
+   "w": 48,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_poster_blank.png"
+  },
+  {
+   "key": "graffiti_poster_gig",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_poster_gig.png",
+   "w": 48,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_poster_gig.png"
+  },
+  {
+   "key": "graffiti_poster_missing",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_poster_missing.png",
+   "w": 48,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_poster_missing.png"
+  },
+  {
+   "key": "graffiti_poster_protest",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_poster_protest.png",
+   "w": 48,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_poster_protest.png"
+  },
+  {
+   "key": "graffiti_poster_wanted",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_poster_wanted.png",
+   "w": 48,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_poster_wanted.png"
+  },
+  {
+   "key": "graffiti_sticker_arrow",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_sticker_arrow.png",
+   "w": 32,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_sticker_arrow.png"
+  },
+  {
+   "key": "graffiti_sticker_bolt",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_sticker_bolt.png",
+   "w": 32,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_sticker_bolt.png"
+  },
+  {
+   "key": "graffiti_sticker_can",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_sticker_can.png",
+   "w": 32,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_sticker_can.png"
+  },
+  {
+   "key": "graffiti_sticker_ev",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_sticker_ev.png",
+   "w": 32,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_sticker_ev.png"
+  },
+  {
+   "key": "graffiti_sticker_eye",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_sticker_eye.png",
+   "w": 32,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_sticker_eye.png"
+  },
+  {
+   "key": "graffiti_sticker_heart",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_sticker_heart.png",
+   "w": 32,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_sticker_heart.png"
+  },
+  {
+   "key": "graffiti_sticker_pignose",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_sticker_pignose.png",
+   "w": 32,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_sticker_pignose.png"
+  },
+  {
+   "key": "graffiti_sticker_shroom",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_sticker_shroom.png",
+   "w": 32,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_sticker_shroom.png"
+  },
+  {
+   "key": "graffiti_sticker_smiley",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_sticker_smiley.png",
+   "w": 32,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_sticker_smiley.png"
+  },
+  {
+   "key": "graffiti_sticker_star",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_sticker_star.png",
+   "w": 32,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_sticker_star.png"
+  },
+  {
+   "key": "graffiti_tag_1",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_tag_1.png",
+   "w": 96,
+   "h": 40,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_tag_1.png"
+  },
+  {
+   "key": "graffiti_tag_2",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_tag_2.png",
+   "w": 96,
+   "h": 40,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_tag_2.png"
+  },
+  {
+   "key": "graffiti_tag_3",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_tag_3.png",
+   "w": 96,
+   "h": 40,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_tag_3.png"
+  },
+  {
+   "key": "graffiti_tag_4",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_tag_4.png",
+   "w": 96,
+   "h": 40,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_tag_4.png"
+  },
+  {
+   "key": "graffiti_tag_5",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_tag_5.png",
+   "w": 96,
+   "h": 40,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_tag_5.png"
+  },
+  {
+   "key": "graffiti_tag_6",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_tag_6.png",
+   "w": 96,
+   "h": 40,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_tag_6.png"
+  },
+  {
+   "key": "graffiti_tag_7",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_tag_7.png",
+   "w": 96,
+   "h": 40,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_tag_7.png"
+  },
+  {
+   "key": "graffiti_tag_8",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/graffiti_tag_8.png",
+   "w": 96,
+   "h": 40,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/graffiti_tag_8.png"
+  },
+  {
+   "key": "interior_couch",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_couch.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_couch.png"
+  },
+  {
+   "key": "interior_desk_monitor",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_desk_monitor.png",
+   "w": 64,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_desk_monitor.png"
+  },
+  {
+   "key": "interior_fridge_stickers",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_fridge_stickers.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_fridge_stickers.png"
+  },
+  {
+   "key": "interior_laser_cutter",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_laser_cutter.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_laser_cutter.png"
+  },
+  {
+   "key": "interior_parts_bins",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_parts_bins.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_parts_bins.png"
+  },
+  {
+   "key": "interior_pegboard_tools",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_pegboard_tools.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_pegboard_tools.png"
+  },
+  {
+   "key": "interior_printer_3d",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_printer_3d.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_printer_3d.png"
+  },
+  {
+   "key": "interior_project_table",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_project_table.png",
+   "w": 64,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_project_table.png"
+  },
+  {
+   "key": "interior_server_rack",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_server_rack.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_server_rack.png"
+  },
+  {
+   "key": "interior_solder_station",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_solder_station.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_solder_station.png"
+  },
+  {
+   "key": "interior_sticker_wall",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_sticker_wall.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_sticker_wall.png"
+  },
+  {
+   "key": "interior_whiteboard",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_whiteboard.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_whiteboard.png"
+  },
+  {
+   "key": "interior_workbench",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/interior_workbench.png",
+   "w": 64,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/interior_workbench.png"
+  },
+  {
+   "key": "item_backpack_item",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_backpack_item.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_backpack_item.png"
+  },
+  {
+   "key": "item_bag",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_bag.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_bag.png"
+  },
+  {
+   "key": "item_cash_stack",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_cash_stack.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_cash_stack.png"
+  },
+  {
+   "key": "item_coffee_cup",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_coffee_cup.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_coffee_cup.png"
+  },
+  {
+   "key": "item_compass_card",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_compass_card.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_compass_card.png"
+  },
+  {
+   "key": "item_drink_can",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_drink_can.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_drink_can.png"
+  },
+  {
+   "key": "item_first_aid",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_first_aid.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_first_aid.png"
+  },
+  {
+   "key": "item_keys",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_keys.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_keys.png"
+  },
+  {
+   "key": "item_lighter",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_lighter.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_lighter.png"
+  },
+  {
+   "key": "item_merch_bundle",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_merch_bundle.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_merch_bundle.png"
+  },
+  {
+   "key": "item_mystery_box",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_mystery_box.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_mystery_box.png"
+  },
+  {
+   "key": "item_naloxone",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_naloxone.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_naloxone.png"
+  },
+  {
+   "key": "item_noodle_cup",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_noodle_cup.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_noodle_cup.png"
+  },
+  {
+   "key": "item_phone",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_phone.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_phone.png"
+  },
+  {
+   "key": "item_sandwich",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_sandwich.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_sandwich.png"
+  },
+  {
+   "key": "item_smokes",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_smokes.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_smokes.png"
+  },
+  {
+   "key": "item_spray_green",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_spray_green.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_spray_green.png"
+  },
+  {
+   "key": "item_spray_neon",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_spray_neon.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_spray_neon.png"
+  },
+  {
+   "key": "item_spray_orange",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_spray_orange.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_spray_orange.png"
+  },
+  {
+   "key": "item_spray_pink",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_spray_pink.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_spray_pink.png"
+  },
+  {
+   "key": "item_spray_yellow",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_spray_yellow.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_spray_yellow.png"
+  },
+  {
+   "key": "item_toolbox",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/item_toolbox.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/item_toolbox.png"
+  },
+  {
+   "key": "mask_cat",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/mask_cat.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/mask_cat.png"
+  },
+  {
+   "key": "mask_devil",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/mask_devil.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/mask_devil.png"
+  },
+  {
+   "key": "mask_pig",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/mask_pig.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/mask_pig.png"
+  },
+  {
+   "key": "mask_pigeon",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/mask_pigeon.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/mask_pigeon.png"
+  },
+  {
+   "key": "mask_rat",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/mask_rat.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/mask_rat.png"
+  },
+  {
+   "key": "mask_skull",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/mask_skull.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/mask_skull.png"
+  },
+  {
+   "key": "outfit_body_fleeing_set",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/outfit_body_fleeing_set.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/outfit_body_fleeing_set.png"
+  },
+  {
+   "key": "outfit_body_injured_set",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/outfit_body_injured_set.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/outfit_body_injured_set.png"
+  },
+  {
+   "key": "outfit_body_night_set",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/outfit_body_night_set.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/outfit_body_night_set.png"
+  },
+  {
+   "key": "outfit_body_wet_set",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/outfit_body_wet_set.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/outfit_body_wet_set.png"
+  },
+  {
+   "key": "outfit_body_winter_set",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/outfit_body_winter_set.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/outfit_body_winter_set.png"
+  },
+  {
+   "key": "people_bus_driver_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_bus_driver_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_bus_driver_down_0.png"
+  },
+  {
+   "key": "people_chef_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_chef_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_chef_down_0.png"
+  },
+  {
+   "key": "people_construction_civil_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_construction_civil_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_construction_civil_down_0.png"
+  },
+  {
+   "key": "people_courier_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_courier_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_courier_down_0.png"
+  },
+  {
+   "key": "people_dealer_colours_a",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_dealer_colours_a.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_dealer_colours_a.png"
+  },
+  {
+   "key": "people_dealer_colours_b",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_dealer_colours_b.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_dealer_colours_b.png"
+  },
+  {
+   "key": "people_dealer_colours_c",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_dealer_colours_c.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_dealer_colours_c.png"
+  },
+  {
+   "key": "people_dealer_court_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_dealer_court_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_dealer_court_down_0.png"
+  },
+  {
+   "key": "people_dealer_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_dealer_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_dealer_down_0.png"
+  },
+  {
+   "key": "people_dealer_down_1",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_dealer_down_1.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_dealer_down_1.png"
+  },
+  {
+   "key": "people_eileen_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_eileen_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_eileen_down_0.png"
+  },
+  {
+   "key": "people_eileen_down_1",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_eileen_down_1.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_eileen_down_1.png"
+  },
+  {
+   "key": "people_fent_fold",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_fent_fold.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_fent_fold.png"
+  },
+  {
+   "key": "people_grandma_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_grandma_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_grandma_down_0.png"
+  },
+  {
+   "key": "people_grandma_down_1",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_grandma_down_1.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_grandma_down_1.png"
+  },
+  {
+   "key": "people_janitor_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_janitor_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_janitor_down_0.png"
+  },
+  {
+   "key": "people_kid_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_kid_down_0.png",
+   "w": 48,
+   "h": 72,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_kid_down_0.png"
+  },
+  {
+   "key": "people_musician_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_musician_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_musician_down_0.png"
+  },
+  {
+   "key": "people_neighbour_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_neighbour_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_neighbour_down_0.png"
+  },
+  {
+   "key": "people_neighbour_down_1",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_neighbour_down_1.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_neighbour_down_1.png"
+  },
+  {
+   "key": "people_nodding_seated",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_nodding_seated.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_nodding_seated.png"
+  },
+  {
+   "key": "people_outreach_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_outreach_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_outreach_down_0.png"
+  },
+  {
+   "key": "people_outreach_down_1",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_outreach_down_1.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_outreach_down_1.png"
+  },
+  {
+   "key": "people_paramedic_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_paramedic_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_paramedic_down_0.png"
+  },
+  {
+   "key": "people_pedestrian_a_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_pedestrian_a_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_pedestrian_a_down_0.png"
+  },
+  {
+   "key": "people_pedestrian_b_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_pedestrian_b_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_pedestrian_b_down_0.png"
+  },
+  {
+   "key": "people_player_skid_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_player_skid_down_0.png",
+   "w": 96,
+   "h": 128,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_player_skid_down_0.png"
+  },
+  {
+   "key": "people_player_skid_down_1",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_player_skid_down_1.png",
+   "w": 96,
+   "h": 128,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_player_skid_down_1.png"
+  },
+  {
+   "key": "people_punk_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_punk_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_punk_down_0.png"
+  },
+  {
+   "key": "people_punk_down_1",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_punk_down_1.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_punk_down_1.png"
+  },
+  {
+   "key": "people_rival",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_rival.png",
+   "w": 96,
+   "h": 128,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_rival.png"
+  },
+  {
+   "key": "people_scully_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_scully_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_scully_down_0.png"
+  },
+  {
+   "key": "people_security_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_security_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_security_down_0.png"
+  },
+  {
+   "key": "people_shopper_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_shopper_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_shopper_down_0.png"
+  },
+  {
+   "key": "people_sleeper",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_sleeper.png",
+   "w": 56,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_sleeper.png"
+  },
+  {
+   "key": "people_sro_resident_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_sro_resident_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_sro_resident_down_0.png"
+  },
+  {
+   "key": "people_streetlife_blanket_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_streetlife_blanket_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_streetlife_blanket_down_0.png"
+  },
+  {
+   "key": "people_tourist_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_tourist_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_tourist_down_0.png"
+  },
+  {
+   "key": "people_vendor_stall_down_0",
+   "kind": "people",
+   "url": "assets/sprites/generated/people/people_vendor_stall_down_0.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/people_vendor_stall_down_0.png"
+  },
+  {
+   "key": "percyphon_acc_backpack_pink",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_acc_backpack_pink.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_acc_backpack_pink.png"
+  },
+  {
+   "key": "percyphon_acc_backpack_tan",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_acc_backpack_tan.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_acc_backpack_tan.png"
+  },
+  {
+   "key": "percyphon_acc_bag",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_acc_bag.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_acc_bag.png"
+  },
+  {
+   "key": "percyphon_acc_cane",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_acc_cane.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_acc_cane.png"
+  },
+  {
+   "key": "percyphon_acc_clipboard",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_acc_clipboard.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_acc_clipboard.png"
+  },
+  {
+   "key": "percyphon_acc_snout_mask",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_acc_snout_mask.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_acc_snout_mask.png"
+  },
+  {
+   "key": "percyphon_body_a",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_body_a.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_body_a.png"
+  },
+  {
+   "key": "percyphon_body_b",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_body_b.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_body_b.png"
+  },
+  {
+   "key": "percyphon_body_c",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_body_c.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_body_c.png"
+  },
+  {
+   "key": "percyphon_hair_cap_gold",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_hair_cap_gold.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_hair_cap_gold.png"
+  },
+  {
+   "key": "percyphon_hair_cap_pink",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_hair_cap_pink.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_hair_cap_pink.png"
+  },
+  {
+   "key": "percyphon_hair_hood",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_hair_hood.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_hair_hood.png"
+  },
+  {
+   "key": "percyphon_hair_long_red",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_hair_long_red.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_hair_long_red.png"
+  },
+  {
+   "key": "percyphon_hair_mohawk",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_hair_mohawk.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_hair_mohawk.png"
+  },
+  {
+   "key": "percyphon_hair_short_grey",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_hair_short_grey.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_hair_short_grey.png"
+  },
+  {
+   "key": "percyphon_head_a",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_head_a.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_head_a.png"
+  },
+  {
+   "key": "percyphon_head_b",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_head_b.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_head_b.png"
+  },
+  {
+   "key": "percyphon_outfit_apron",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_outfit_apron.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_outfit_apron.png"
+  },
+  {
+   "key": "percyphon_outfit_hivis",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_outfit_hivis.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_outfit_hivis.png"
+  },
+  {
+   "key": "percyphon_outfit_jersey",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_outfit_jersey.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_outfit_jersey.png"
+  },
+  {
+   "key": "percyphon_outfit_pig_uniform",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_outfit_pig_uniform.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_outfit_pig_uniform.png"
+  },
+  {
+   "key": "percyphon_outfit_rain_poncho",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_outfit_rain_poncho.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_outfit_rain_poncho.png"
+  },
+  {
+   "key": "percyphon_outfit_scrubs",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_outfit_scrubs.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_outfit_scrubs.png"
+  },
+  {
+   "key": "percyphon_outfit_street",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_outfit_street.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_outfit_street.png"
+  },
+  {
+   "key": "percyphon_outfit_suit",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/percyphon_outfit_suit.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/percyphon_outfit_suit.png"
+  },
+  {
+   "key": "portrait_eileen",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/portrait_eileen.png",
+   "w": 96,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/portrait_eileen.png"
+  },
+  {
+   "key": "portrait_grandma",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/portrait_grandma.png",
+   "w": 96,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/portrait_grandma.png"
+  },
+  {
+   "key": "portrait_greenpig",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/portrait_greenpig.png",
+   "w": 96,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/portrait_greenpig.png"
+  },
+  {
+   "key": "portrait_mission_fairy",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/portrait_mission_fairy.png",
+   "w": 96,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/portrait_mission_fairy.png"
+  },
+  {
+   "key": "portrait_rival",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/portrait_rival.png",
+   "w": 96,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/portrait_rival.png"
+  },
+  {
+   "key": "portrait_scully",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/portrait_scully.png",
+   "w": 96,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/portrait_scully.png"
+  },
+  {
+   "key": "portrait_skid",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/portrait_skid.png",
+   "w": 96,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/portrait_skid.png"
+  },
+  {
+   "key": "prop_bench",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_bench.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_bench.png"
+  },
+  {
+   "key": "prop_bike_rack",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_bike_rack.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_bike_rack.png"
+  },
+  {
+   "key": "prop_bus_stop",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_bus_stop.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_bus_stop.png"
+  },
+  {
+   "key": "prop_cardboard_box",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_cardboard_box.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_cardboard_box.png"
+  },
+  {
+   "key": "prop_construction_set",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_construction_set.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_construction_set.png"
+  },
+  {
+   "key": "prop_dumpster",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_dumpster.png",
+   "w": 64,
+   "h": 76,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_dumpster.png"
+  },
+  {
+   "key": "prop_hydrant",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_hydrant.png",
+   "w": 64,
+   "h": 76,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_hydrant.png"
+  },
+  {
+   "key": "prop_mailbox",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_mailbox.png",
+   "w": 64,
+   "h": 76,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_mailbox.png"
+  },
+  {
+   "key": "prop_manhole",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_manhole.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_manhole.png"
+  },
+  {
+   "key": "prop_mattress_pile",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_mattress_pile.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_mattress_pile.png"
+  },
+  {
+   "key": "prop_merch_stall",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_merch_stall.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_merch_stall.png"
+  },
+  {
+   "key": "prop_newspaper_boxes",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_newspaper_boxes.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_newspaper_boxes.png"
+  },
+  {
+   "key": "prop_phone_booth",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_phone_booth.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_phone_booth.png"
+  },
+  {
+   "key": "prop_puddle",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_puddle.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_puddle.png"
+  },
+  {
+   "key": "prop_streetlight_city",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_streetlight_city.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_streetlight_city.png"
+  },
+  {
+   "key": "prop_tarp_shelter",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_tarp_shelter.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_tarp_shelter.png"
+  },
+  {
+   "key": "prop_tent",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_tent.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_tent.png"
+  },
+  {
+   "key": "prop_traffic_light",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_traffic_light.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_traffic_light.png"
+  },
+  {
+   "key": "prop_trash_recycle",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_trash_recycle.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_trash_recycle.png"
+  },
+  {
+   "key": "prop_tree_park",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_tree_park.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_tree_park.png"
+  },
+  {
+   "key": "prop_tree_street",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/prop_tree_street.png",
+   "w": 64,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/prop_tree_street.png"
+  },
+  {
+   "key": "ride_bicycle_city",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/ride_bicycle_city.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ride_bicycle_city.png"
+  },
+  {
+   "key": "ride_bmx",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/ride_bmx.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ride_bmx.png"
+  },
+  {
+   "key": "ride_dolly",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/ride_dolly.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ride_dolly.png"
+  },
+  {
+   "key": "ride_mobility_scooter",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/ride_mobility_scooter.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ride_mobility_scooter.png"
+  },
+  {
+   "key": "ride_shopping_cart",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/ride_shopping_cart.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ride_shopping_cart.png"
+  },
+  {
+   "key": "ride_skateboard",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/ride_skateboard.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ride_skateboard.png"
+  },
+  {
+   "key": "ride_stroller",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/ride_stroller.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ride_stroller.png"
+  },
+  {
+   "key": "ride_trike",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/ride_trike.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ride_trike.png"
+  },
+  {
+   "key": "ride_vendor_bike",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/ride_vendor_bike.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ride_vendor_bike.png"
+  },
+  {
+   "key": "ride_wheelchair",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/ride_wheelchair.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ride_wheelchair.png"
+  },
+  {
+   "key": "shambhala_chrome_toggle_off",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_chrome_toggle_off.png",
+   "w": 96,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_chrome_toggle_off.png"
+  },
+  {
+   "key": "shambhala_chrome_toggle_on",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_chrome_toggle_on.png",
+   "w": 96,
+   "h": 32,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_chrome_toggle_on.png"
+  },
+  {
+   "key": "shambhala_icon_art",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_art.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_art.png"
+  },
+  {
+   "key": "shambhala_icon_fire",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_fire.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_fire.png"
+  },
+  {
+   "key": "shambhala_icon_food",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_food.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_food.png"
+  },
+  {
+   "key": "shambhala_icon_gate",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_gate.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_gate.png"
+  },
+  {
+   "key": "shambhala_icon_info",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_info.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_info.png"
+  },
+  {
+   "key": "shambhala_icon_medical",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_medical.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_medical.png"
+  },
+  {
+   "key": "shambhala_icon_parking",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_parking.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_parking.png"
+  },
+  {
+   "key": "shambhala_icon_power",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_power.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_power.png"
+  },
+  {
+   "key": "shambhala_icon_recycle",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_recycle.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_recycle.png"
+  },
+  {
+   "key": "shambhala_icon_river",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_river.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_river.png"
+  },
+  {
+   "key": "shambhala_icon_sanctuary",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_sanctuary.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_sanctuary.png"
+  },
+  {
+   "key": "shambhala_icon_security",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_security.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_security.png"
+  },
+  {
+   "key": "shambhala_icon_shuttle",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_shuttle.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_shuttle.png"
+  },
+  {
+   "key": "shambhala_icon_stage",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_stage.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_stage.png"
+  },
+  {
+   "key": "shambhala_icon_tent",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_tent.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_tent.png"
+  },
+  {
+   "key": "shambhala_icon_washroom",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_washroom.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_washroom.png"
+  },
+  {
+   "key": "shambhala_icon_water",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_icon_water.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_icon_water.png"
+  },
+  {
+   "key": "shambhala_marker_art",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_marker_art.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_marker_art.png"
+  },
+  {
+   "key": "shambhala_marker_camping",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_marker_camping.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_marker_camping.png"
+  },
+  {
+   "key": "shambhala_marker_gate",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_marker_gate.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_marker_gate.png"
+  },
+  {
+   "key": "shambhala_marker_medical",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_marker_medical.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_marker_medical.png"
+  },
+  {
+   "key": "shambhala_marker_parking",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_marker_parking.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_marker_parking.png"
+  },
+  {
+   "key": "shambhala_marker_services",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_marker_services.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_marker_services.png"
+  },
+  {
+   "key": "shambhala_marker_stage",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_marker_stage.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_marker_stage.png"
+  },
+  {
+   "key": "shambhala_marker_water",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/shambhala_marker_water.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/shambhala_marker_water.png"
+  },
+  {
+   "key": "thug_grind_rail",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/thug_grind_rail.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/thug_grind_rail.png"
+  },
+  {
+   "key": "thug_kicker",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/thug_kicker.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/thug_kicker.png"
+  },
+  {
+   "key": "thug_ledge",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/thug_ledge.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/thug_ledge.png"
+  },
+  {
+   "key": "thug_quarter_pipe",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/thug_quarter_pipe.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/thug_quarter_pipe.png"
+  },
+  {
+   "key": "thug_stairs_set",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/thug_stairs_set.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/thug_stairs_set.png"
+  },
+  {
+   "key": "ui_icon_cash",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_icon_cash.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_icon_cash.png"
+  },
+  {
+   "key": "ui_icon_clock",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_icon_clock.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_icon_clock.png"
+  },
+  {
+   "key": "ui_icon_food",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_icon_food.png",
+   "w": 64,
+   "h": 60,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_icon_food.png"
+  },
+  {
+   "key": "ui_icon_health",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_icon_health.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_icon_health.png"
+  },
+  {
+   "key": "ui_icon_rep",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_icon_rep.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_icon_rep.png"
+  },
+  {
+   "key": "ui_icon_wanted",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_icon_wanted.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_icon_wanted.png"
+  },
+  {
+   "key": "ui_marker_danger",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_marker_danger.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_marker_danger.png"
+  },
+  {
+   "key": "ui_marker_home",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_marker_home.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_marker_home.png"
+  },
+  {
+   "key": "ui_marker_mission",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_marker_mission.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_marker_mission.png"
+  },
+  {
+   "key": "ui_marker_phone",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_marker_phone.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_marker_phone.png"
+  },
+  {
+   "key": "ui_marker_stall",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_marker_stall.png",
+   "w": 48,
+   "h": 44,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_marker_stall.png"
+  },
+  {
+   "key": "ui_title_logo_skidz",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/ui_title_logo_skidz.png",
+   "w": 174,
+   "h": 42,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/ui_title_logo_skidz.png"
+  },
+  {
+   "key": "vehicle_ambulance",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_ambulance.png",
+   "w": 170,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_ambulance.png"
+  },
+  {
+   "key": "vehicle_bus_day",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_bus_day.png",
+   "w": 220,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_bus_day.png"
+  },
+  {
+   "key": "vehicle_bus_night",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_bus_night.png",
+   "w": 220,
+   "h": 96,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_bus_night.png"
+  },
+  {
+   "key": "vehicle_cop_car_vpd",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_cop_car_vpd.png",
+   "w": 150,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_cop_car_vpd.png"
+  },
+  {
+   "key": "vehicle_cps_van",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_cps_van.png",
+   "w": 160,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_cps_van.png"
+  },
+  {
+   "key": "vehicle_cybertruck",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_cybertruck.png",
+   "w": 150,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_cybertruck.png"
+  },
+  {
+   "key": "vehicle_delivery_van",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_delivery_van.png",
+   "w": 160,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_delivery_van.png"
+  },
+  {
+   "key": "vehicle_engineering_truck",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_engineering_truck.png",
+   "w": 150,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_engineering_truck.png"
+  },
+  {
+   "key": "vehicle_fire_truck",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_fire_truck.png",
+   "w": 180,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_fire_truck.png"
+  },
+  {
+   "key": "vehicle_food_truck",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_food_truck.png",
+   "w": 175,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_food_truck.png"
+  },
+  {
+   "key": "vehicle_garbage_truck",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_garbage_truck.png",
+   "w": 175,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_garbage_truck.png"
+  },
+  {
+   "key": "vehicle_moving_truck",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_moving_truck.png",
+   "w": 185,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_moving_truck.png"
+  },
+  {
+   "key": "vehicle_pickup_truck",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_pickup_truck.png",
+   "w": 150,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_pickup_truck.png"
+  },
+  {
+   "key": "vehicle_piggy_patrol",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_piggy_patrol.png",
+   "w": 150,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_piggy_patrol.png"
+  },
+  {
+   "key": "vehicle_rustbucket",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_rustbucket.png",
+   "w": 150,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_rustbucket.png"
+  },
+  {
+   "key": "vehicle_sedan",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_sedan.png",
+   "w": 150,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_sedan.png"
+  },
+  {
+   "key": "vehicle_skytrain_car",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_skytrain_car.png",
+   "w": 200,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_skytrain_car.png"
+  },
+  {
+   "key": "vehicle_street_sweeper",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_street_sweeper.png",
+   "w": 150,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_street_sweeper.png"
+  },
+  {
+   "key": "vehicle_taxi",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_taxi.png",
+   "w": 150,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_taxi.png"
+  },
+  {
+   "key": "vehicle_tow_truck",
+   "kind": "vehicles",
+   "url": "assets/sprites/generated/vehicles/vehicle_tow_truck.png",
+   "w": 165,
+   "h": 56,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/vehicle_tow_truck.png"
+  },
+  {
+   "key": "wall_brick_tile",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/wall_brick_tile.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/wall_brick_tile.png"
+  },
+  {
+   "key": "weapon_baton",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_baton.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_baton.png"
+  },
+  {
+   "key": "weapon_bottle",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_bottle.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_bottle.png"
+  },
+  {
+   "key": "weapon_bottle_broken",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_bottle_broken.png",
+   "w": 64,
+   "h": 76,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_bottle_broken.png"
+  },
+  {
+   "key": "weapon_brick",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_brick.png",
+   "w": 64,
+   "h": 76,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_brick.png"
+  },
+  {
+   "key": "weapon_chain",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_chain.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_chain.png"
+  },
+  {
+   "key": "weapon_cone",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_cone.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_cone.png"
+  },
+  {
+   "key": "weapon_crowbar",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_crowbar.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_crowbar.png"
+  },
+  {
+   "key": "weapon_crutch",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_crutch.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_crutch.png"
+  },
+  {
+   "key": "weapon_fire_extinguisher",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_fire_extinguisher.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_fire_extinguisher.png"
+  },
+  {
+   "key": "weapon_hammer",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_hammer.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_hammer.png"
+  },
+  {
+   "key": "weapon_handgun",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_handgun.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_handgun.png"
+  },
+  {
+   "key": "weapon_knife",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_knife.png",
+   "w": 64,
+   "h": 72,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_knife.png"
+  },
+  {
+   "key": "weapon_lead_pipe",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_lead_pipe.png",
+   "w": 64,
+   "h": 72,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_lead_pipe.png"
+  },
+  {
+   "key": "weapon_molotov",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_molotov.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_molotov.png"
+  },
+  {
+   "key": "weapon_pepper_spray",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_pepper_spray.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_pepper_spray.png"
+  },
+  {
+   "key": "weapon_shiv",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_shiv.png",
+   "w": 64,
+   "h": 72,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_shiv.png"
+  },
+  {
+   "key": "weapon_taser",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_taser.png",
+   "w": 64,
+   "h": 72,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_taser.png"
+  },
+  {
+   "key": "weapon_two_by_four",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_two_by_four.png",
+   "w": 64,
+   "h": 72,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_two_by_four.png"
+  },
+  {
+   "key": "weapon_ulock",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_ulock.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_ulock.png"
+  },
+  {
+   "key": "weapon_umbrella",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_umbrella.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_umbrella.png"
+  },
+  {
+   "key": "weapon_wrench",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/weapon_wrench.png",
+   "w": 64,
+   "h": 68,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/weapon_wrench.png"
+  },
+  {
+   "key": "xfiles_alien_light",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/xfiles_alien_light.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/xfiles_alien_light.png"
+  },
+  {
+   "key": "xfiles_evidence_marker",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/xfiles_evidence_marker.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/xfiles_evidence_marker.png"
+  },
+  {
+   "key": "xfiles_fbi_badge",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/xfiles_fbi_badge.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/xfiles_fbi_badge.png"
+  },
+  {
+   "key": "xfiles_flashlight",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/xfiles_flashlight.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/xfiles_flashlight.png"
+  },
+  {
+   "key": "xfiles_ufo",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/xfiles_ufo.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/xfiles_ufo.png"
+  },
+  {
+   "key": "xfiles_x_tape",
+   "kind": "other",
+   "url": "assets/sprites/generated/other/xfiles_x_tape.png",
+   "w": 64,
+   "h": 64,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/png/xfiles_x_tape.png"
+  },
+  {
+   "key": "dctrl_interior",
+   "kind": "sheets",
+   "url": "assets/sprites/generated/sheets/dctrl_interior.png",
+   "w": 306,
+   "h": 220,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/sheets/dctrl_interior.png"
+  },
+  {
+   "key": "graffiti_fx_ui",
+   "kind": "sheets",
+   "url": "assets/sprites/generated/sheets/graffiti_fx_ui.png",
+   "w": 1298,
+   "h": 790,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/sheets/graffiti_fx_ui.png"
+  },
+  {
+   "key": "people_enemies_proof",
+   "kind": "sheets",
+   "url": "assets/sprites/generated/sheets/people_enemies_proof.png",
+   "w": 760,
+   "h": 240,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/sheets/people_enemies_proof.png"
+  },
+  {
+   "key": "people_pigs_streetlife",
+   "kind": "sheets",
+   "url": "assets/sprites/generated/sheets/people_pigs_streetlife.png",
+   "w": 660,
+   "h": 852,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/sheets/people_pigs_streetlife.png"
+  },
+  {
+   "key": "people_round3",
+   "kind": "sheets",
+   "url": "assets/sprites/generated/sheets/people_round3.png",
+   "w": 660,
+   "h": 992,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/sheets/people_round3.png"
+  },
+  {
+   "key": "percyphon_parts",
+   "kind": "sheets",
+   "url": "assets/sprites/generated/sheets/percyphon_parts.png",
+   "w": 392,
+   "h": 552,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/sheets/percyphon_parts.png"
+  },
+  {
+   "key": "props",
+   "kind": "sheets",
+   "url": "assets/sprites/generated/sheets/props.png",
+   "w": 454,
+   "h": 434,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/sheets/props.png"
+  },
+  {
+   "key": "rides",
+   "kind": "sheets",
+   "url": "assets/sprites/generated/sheets/rides.png",
+   "w": 380,
+   "h": 166,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/sheets/rides.png"
+  },
+  {
+   "key": "shambhala_c2",
+   "kind": "sheets",
+   "url": "assets/sprites/generated/sheets/shambhala_c2.png",
+   "w": 646,
+   "h": 380,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/sheets/shambhala_c2.png"
+  },
+  {
+   "key": "weapons_items",
+   "kind": "sheets",
+   "url": "assets/sprites/generated/sheets/weapons_items.png",
+   "w": 602,
+   "h": 612,
+   "source": "assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5/skidz-art-gen/sheets/weapons_items.png"
+  }
+ ]
+}

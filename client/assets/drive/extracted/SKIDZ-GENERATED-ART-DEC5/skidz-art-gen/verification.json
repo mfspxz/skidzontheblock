@@ -1,0 +1,5410 @@
+[
+ {
+  "name": "people/player_skid_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_player_skid_down_0.png",
+  "w": 96,
+  "h": 128,
+  "figma": "1:3",
+  "source": "sheet sheet/people_enemies_proof",
+  "actual_size": [
+   96,
+   128
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/neighbour_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_neighbour_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "1:70",
+  "source": "sheet sheet/people_enemies_proof",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/dealer_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_dealer_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "1:121",
+  "source": "sheet sheet/people_enemies_proof",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/eileen_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_eileen_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "1:172",
+  "source": "sheet sheet/people_enemies_proof",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/punk_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_punk_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "1:223",
+  "source": "sheet sheet/people_enemies_proof",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/cop_street_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_cop_street_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "1:277",
+  "source": "sheet sheet/people_enemies_proof",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/outreach_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_outreach_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "1:338",
+  "source": "sheet sheet/people_enemies_proof",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/body_a",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_body_a.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:3",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/body_b",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_body_b.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:54",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/body_c",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_body_c.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:105",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/head_a",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_head_a.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:156",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/head_b",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_head_b.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:167",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/hair_short_grey",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_hair_short_grey.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:178",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/hair_cap_pink",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_hair_cap_pink.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:184",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/hair_cap_gold",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_hair_cap_gold.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:188",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/hair_mohawk",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_hair_mohawk.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:192",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/hair_hood",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_hair_hood.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:201",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/hair_long_red",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_hair_long_red.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:208",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/outfit_street",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_outfit_street.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:225",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/outfit_pig_uniform",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_outfit_pig_uniform.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:264",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/outfit_hivis",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_outfit_hivis.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:303",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/outfit_suit",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_outfit_suit.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:342",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/outfit_scrubs",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_outfit_scrubs.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:381",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/outfit_apron",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_outfit_apron.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:420",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/outfit_jersey",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_outfit_jersey.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:467",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/outfit_rain_poncho",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_outfit_rain_poncho.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:506",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/acc_backpack_pink",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_acc_backpack_pink.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:543",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/acc_backpack_tan",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_acc_backpack_tan.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:556",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/acc_clipboard",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_acc_clipboard.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:569",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/acc_cane",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_acc_cane.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:572",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/acc_snout_mask",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_acc_snout_mask.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:585",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "percyphon/acc_bag",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/percyphon_acc_bag.png",
+  "w": 64,
+  "h": 96,
+  "figma": "2:595",
+  "source": "sheet sheet/percyphon_parts",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/pigcop_legacy_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_pigcop_legacy_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:3",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/train_pig_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_train_pig_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:64",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/skypig_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_skypig_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:125",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/greenpig_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_greenpig_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:186",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/mallpig_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_mallpig_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:247",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/biipig_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_biipig_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:308",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/rcmpig_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_rcmpig_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:369",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/swatpig_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_swatpig_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:430",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/undercover_pig_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_undercover_pig_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:487",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/inbro_suit_pig_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_inbro_suit_pig_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:548",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "critter/pig_literal",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/critter_pig_literal.png",
+  "w": 64,
+  "h": 48,
+  "figma": "3:609",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   48
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/chauv_skid_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_chauv_skid_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:635",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/chauv_construction_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_chauv_construction_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:682",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/chauv_suit_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_chauv_suit_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:731",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/chauv_fan_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_chauv_fan_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:782",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/chauv_lizard_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_chauv_lizard_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:833",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/chauv_oldman_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_chauv_oldman_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:888",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/streetlife_blanket_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_streetlife_blanket_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:922",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/fent_fold",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_fent_fold.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:971",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/nodding_seated",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_nodding_seated.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:1008",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/sleeper",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_sleeper.png",
+  "w": 56,
+  "h": 32,
+  "figma": "3:1050",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   56,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/cardboard_box",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_cardboard_box.png",
+  "w": 64,
+  "h": 64,
+  "figma": "3:1061",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/scully_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_scully_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:1095",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/grandma_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_grandma_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:1152",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/vendor_stall_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_vendor_stall_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:1200",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/security_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_security_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:1259",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/courier_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_courier_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:1309",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/pedestrian_a_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_pedestrian_a_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:1360",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/pedestrian_b_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_pedestrian_b_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:1411",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/rival",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_rival.png",
+  "w": 96,
+  "h": 128,
+  "figma": "3:1462",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   96,
+   128
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/sro_resident_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_sro_resident_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:1529",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/dealer_court_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_dealer_court_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "3:1580",
+  "source": "sheet sheet/people_pigs_streetlife",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/crowbar",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_crowbar.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:3",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/lead_pipe",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_lead_pipe.png",
+  "w": 64,
+  "h": 72,
+  "figma": "4:26",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   72
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/bottle",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_bottle.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:52",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/bottle_broken",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_bottle_broken.png",
+  "w": 64,
+  "h": 76,
+  "figma": "4:72",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   76
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/brick",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_brick.png",
+  "w": 64,
+  "h": 76,
+  "figma": "4:90",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   76
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/two_by_four",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_two_by_four.png",
+  "w": 64,
+  "h": 72,
+  "figma": "4:116",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   72
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/knife",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_knife.png",
+  "w": 64,
+  "h": 72,
+  "figma": "4:147",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   72
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/shiv",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_shiv.png",
+  "w": 64,
+  "h": 72,
+  "figma": "4:174",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   72
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/hammer",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_hammer.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:192",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/wrench",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_wrench.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:212",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/ulock",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_ulock.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:245",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/chain",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_chain.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:267",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/umbrella",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_umbrella.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:286",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/baton",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_baton.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:304",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/taser",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_taser.png",
+  "w": 64,
+  "h": 72,
+  "figma": "4:331",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   72
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/pepper_spray",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_pepper_spray.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:368",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/molotov",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_molotov.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:396",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/handgun",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_handgun.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:417",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/fire_extinguisher",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_fire_extinguisher.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:443",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/cone",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_cone.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:475",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "weapon/crutch",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/weapon_crutch.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:496",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/spray_pink",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_spray_pink.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:513",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/spray_green",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_spray_green.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:541",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/spray_neon",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_spray_neon.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:569",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/spray_orange",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_spray_orange.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:597",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/spray_yellow",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_spray_yellow.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:625",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/bag",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_bag.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:653",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/phone",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_phone.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:681",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/cash_stack",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_cash_stack.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:720",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/noodle_cup",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_noodle_cup.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:746",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/sandwich",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_sandwich.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:771",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/drink_can",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_drink_can.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:792",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/coffee_cup",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_coffee_cup.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:818",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/keys",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_keys.png",
+  "w": 64,
+  "h": 68,
+  "figma": "4:840",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/compass_card",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_compass_card.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:863",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/smokes",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_smokes.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:883",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/lighter",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_lighter.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:909",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/first_aid",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_first_aid.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:931",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/naloxone",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_naloxone.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:955",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/backpack_item",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_backpack_item.png",
+  "w": 64,
+  "h": 60,
+  "figma": "4:974",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/toolbox",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_toolbox.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:1006",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/mystery_box",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_mystery_box.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:1026",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "item/merch_bundle",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/item_merch_bundle.png",
+  "w": 64,
+  "h": 60,
+  "figma": "4:1057",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "cannabis/weed_bud",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/cannabis_weed_bud.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:1083",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "cannabis/bud_jar",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/cannabis_bud_jar.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:1097",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "cannabis/joint",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/cannabis_joint.png",
+  "w": 64,
+  "h": 76,
+  "figma": "4:1119",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   76
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "cannabis/bong",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/cannabis_bong.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:1146",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "cannabis/gummies",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/cannabis_gummies.png",
+  "w": 64,
+  "h": 60,
+  "figma": "4:1172",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "cannabis/vape_pen",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/cannabis_vape_pen.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:1198",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "drug/acid_tab",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/drug_acid_tab.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:1208",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "drug/shrooms",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/drug_shrooms.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:1234",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "drug/pills_bottle",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/drug_pills_bottle.png",
+  "w": 64,
+  "h": 60,
+  "figma": "4:1264",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "drug/baggie",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/drug_baggie.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:1288",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "drug/energy_drink",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/drug_energy_drink.png",
+  "w": 64,
+  "h": 64,
+  "figma": "4:1306",
+  "source": "sheet sheet/weapons_items",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/rustbucket",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_rustbucket.png",
+  "w": 150,
+  "h": 56,
+  "figma": "5:2",
+  "source": "direct frame export",
+  "actual_size": [
+   150,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/sedan",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_sedan.png",
+  "w": 150,
+  "h": 56,
+  "figma": "5:16",
+  "source": "direct frame export",
+  "actual_size": [
+   150,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/taxi",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_taxi.png",
+  "w": 150,
+  "h": 56,
+  "figma": "5:29",
+  "source": "direct frame export",
+  "actual_size": [
+   150,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/cop_car_vpd",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_cop_car_vpd.png",
+  "w": 150,
+  "h": 56,
+  "figma": "5:43",
+  "source": "direct frame export",
+  "actual_size": [
+   150,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/piggy_patrol",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_piggy_patrol.png",
+  "w": 150,
+  "h": 56,
+  "figma": "5:59",
+  "source": "direct frame export",
+  "actual_size": [
+   150,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/ambulance",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_ambulance.png",
+  "w": 170,
+  "h": 56,
+  "figma": "5:79",
+  "source": "direct frame export",
+  "actual_size": [
+   170,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/fire_truck",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_fire_truck.png",
+  "w": 180,
+  "h": 56,
+  "figma": "5:94",
+  "source": "direct frame export",
+  "actual_size": [
+   180,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/garbage_truck",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_garbage_truck.png",
+  "w": 175,
+  "h": 56,
+  "figma": "5:112",
+  "source": "direct frame export",
+  "actual_size": [
+   175,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/engineering_truck",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_engineering_truck.png",
+  "w": 150,
+  "h": 56,
+  "figma": "5:127",
+  "source": "direct frame export",
+  "actual_size": [
+   150,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/street_sweeper",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_street_sweeper.png",
+  "w": 150,
+  "h": 56,
+  "figma": "5:142",
+  "source": "direct frame export",
+  "actual_size": [
+   150,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/cybertruck",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_cybertruck.png",
+  "w": 150,
+  "h": 56,
+  "figma": "5:156",
+  "source": "direct frame export",
+  "actual_size": [
+   150,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/pickup_truck",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_pickup_truck.png",
+  "w": 150,
+  "h": 56,
+  "figma": "5:169",
+  "source": "direct frame export",
+  "actual_size": [
+   150,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/delivery_van",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_delivery_van.png",
+  "w": 160,
+  "h": 56,
+  "figma": "5:183",
+  "source": "direct frame export",
+  "actual_size": [
+   160,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/cps_van",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_cps_van.png",
+  "w": 160,
+  "h": 56,
+  "figma": "5:196",
+  "source": "direct frame export",
+  "actual_size": [
+   160,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/tow_truck",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_tow_truck.png",
+  "w": 165,
+  "h": 56,
+  "figma": "5:210",
+  "source": "direct frame export",
+  "actual_size": [
+   165,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/food_truck",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_food_truck.png",
+  "w": 175,
+  "h": 56,
+  "figma": "5:224",
+  "source": "direct frame export",
+  "actual_size": [
+   175,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/moving_truck",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_moving_truck.png",
+  "w": 185,
+  "h": 56,
+  "figma": "5:239",
+  "source": "direct frame export",
+  "actual_size": [
+   185,
+   56
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/bus_day",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_bus_day.png",
+  "w": 220,
+  "h": 96,
+  "figma": "5:254",
+  "source": "direct frame export",
+  "actual_size": [
+   220,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/bus_night",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_bus_night.png",
+  "w": 220,
+  "h": 96,
+  "figma": "5:267",
+  "source": "direct frame export",
+  "actual_size": [
+   220,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "vehicle/skytrain_car",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/vehicle_skytrain_car.png",
+  "w": 200,
+  "h": 64,
+  "figma": "5:286",
+  "source": "direct frame export",
+  "actual_size": [
+   200,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ride/bmx",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ride_bmx.png",
+  "w": 64,
+  "h": 64,
+  "figma": "5:298",
+  "source": "sheet sheet/rides",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ride/bicycle_city",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ride_bicycle_city.png",
+  "w": 64,
+  "h": 64,
+  "figma": "5:324",
+  "source": "sheet sheet/rides",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ride/vendor_bike",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ride_vendor_bike.png",
+  "w": 64,
+  "h": 64,
+  "figma": "5:350",
+  "source": "sheet sheet/rides",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ride/skateboard",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ride_skateboard.png",
+  "w": 64,
+  "h": 64,
+  "figma": "5:373",
+  "source": "sheet sheet/rides",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ride/wheelchair",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ride_wheelchair.png",
+  "w": 64,
+  "h": 64,
+  "figma": "5:380",
+  "source": "sheet sheet/rides",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ride/mobility_scooter",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ride_mobility_scooter.png",
+  "w": 64,
+  "h": 64,
+  "figma": "5:399",
+  "source": "sheet sheet/rides",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ride/shopping_cart",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ride_shopping_cart.png",
+  "w": 64,
+  "h": 68,
+  "figma": "5:413",
+  "source": "sheet sheet/rides",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ride/trike",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ride_trike.png",
+  "w": 64,
+  "h": 64,
+  "figma": "5:439",
+  "source": "sheet sheet/rides",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ride/stroller",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ride_stroller.png",
+  "w": 64,
+  "h": 60,
+  "figma": "5:468",
+  "source": "sheet sheet/rides",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ride/dolly",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ride_dolly.png",
+  "w": 64,
+  "h": 60,
+  "figma": "5:487",
+  "source": "sheet sheet/rides",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/steamworks",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_steamworks.png",
+  "w": 150,
+  "h": 140,
+  "figma": "6:2",
+  "source": "direct frame export",
+  "actual_size": [
+   150,
+   140
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/arena",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_arena.png",
+  "w": 230,
+  "h": 130,
+  "figma": "6:18",
+  "source": "direct frame export",
+  "actual_size": [
+   230,
+   130
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/ivanhoe",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_ivanhoe.png",
+  "w": 120,
+  "h": 190,
+  "figma": "6:37",
+  "source": "direct frame export",
+  "actual_size": [
+   120,
+   190
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/brickhouse",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_brickhouse.png",
+  "w": 160,
+  "h": 110,
+  "figma": "6:62",
+  "source": "direct frame export",
+  "actual_size": [
+   160,
+   110
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/rickshaw",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_rickshaw.png",
+  "w": 170,
+  "h": 120,
+  "figma": "6:72",
+  "source": "direct frame export",
+  "actual_size": [
+   170,
+   120
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/astoria",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_astoria.png",
+  "w": 150,
+  "h": 130,
+  "figma": "6:98",
+  "source": "direct frame export",
+  "actual_size": [
+   150,
+   130
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/sro_facade",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_sro_facade.png",
+  "w": 140,
+  "h": 170,
+  "figma": "6:115",
+  "source": "direct frame export",
+  "actual_size": [
+   140,
+   170
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/office_tower_base",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_office_tower_base.png",
+  "w": 200,
+  "h": 110,
+  "figma": "6:138",
+  "source": "direct frame export",
+  "actual_size": [
+   200,
+   110
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/warehouse",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_warehouse.png",
+  "w": 190,
+  "h": 100,
+  "figma": "6:148",
+  "source": "direct frame export",
+  "actual_size": [
+   190,
+   100
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/storefront_corner_store",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_storefront_corner_store.png",
+  "w": 128,
+  "h": 96,
+  "figma": "6:158",
+  "source": "direct frame export",
+  "actual_size": [
+   128,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/storefront_cafe",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_storefront_cafe.png",
+  "w": 128,
+  "h": 96,
+  "figma": "6:165",
+  "source": "direct frame export",
+  "actual_size": [
+   128,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/storefront_pawn",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_storefront_pawn.png",
+  "w": 128,
+  "h": 96,
+  "figma": "6:172",
+  "source": "direct frame export",
+  "actual_size": [
+   128,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/storefront_pharmacy",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_storefront_pharmacy.png",
+  "w": 128,
+  "h": 96,
+  "figma": "6:179",
+  "source": "direct frame export",
+  "actual_size": [
+   128,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/storefront_bar",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_storefront_bar.png",
+  "w": 128,
+  "h": 96,
+  "figma": "6:186",
+  "source": "direct frame export",
+  "actual_size": [
+   128,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/storefront_vacant",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_storefront_vacant.png",
+  "w": 128,
+  "h": 96,
+  "figma": "6:193",
+  "source": "direct frame export",
+  "actual_size": [
+   128,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/door_sro",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_door_sro.png",
+  "w": 32,
+  "h": 68,
+  "figma": "6:203",
+  "source": "direct frame export",
+  "actual_size": [
+   32,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/door_retail",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_door_retail.png",
+  "w": 32,
+  "h": 68,
+  "figma": "6:207",
+  "source": "direct frame export",
+  "actual_size": [
+   32,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/door_residential",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_door_residential.png",
+  "w": 32,
+  "h": 68,
+  "figma": "6:211",
+  "source": "direct frame export",
+  "actual_size": [
+   32,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/door_steel",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_door_steel.png",
+  "w": 32,
+  "h": 68,
+  "figma": "6:215",
+  "source": "direct frame export",
+  "actual_size": [
+   32,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/door_gate",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_door_gate.png",
+  "w": 32,
+  "h": 68,
+  "figma": "6:219",
+  "source": "direct frame export",
+  "actual_size": [
+   32,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/door_boarded",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_door_boarded.png",
+  "w": 32,
+  "h": 68,
+  "figma": "6:223",
+  "source": "direct frame export",
+  "actual_size": [
+   32,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/streetlight_city",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_streetlight_city.png",
+  "w": 64,
+  "h": 96,
+  "figma": "6:228",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/traffic_light",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_traffic_light.png",
+  "w": 64,
+  "h": 96,
+  "figma": "6:251",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/bus_stop",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_bus_stop.png",
+  "w": 64,
+  "h": 96,
+  "figma": "6:286",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/phone_booth",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_phone_booth.png",
+  "w": 64,
+  "h": 96,
+  "figma": "6:321",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/mailbox",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_mailbox.png",
+  "w": 64,
+  "h": 76,
+  "figma": "6:373",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   76
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/hydrant",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_hydrant.png",
+  "w": 64,
+  "h": 76,
+  "figma": "6:397",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   76
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/dumpster",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_dumpster.png",
+  "w": 64,
+  "h": 76,
+  "figma": "6:425",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   76
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/trash_recycle",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_trash_recycle.png",
+  "w": 64,
+  "h": 64,
+  "figma": "6:451",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/bench",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_bench.png",
+  "w": 64,
+  "h": 64,
+  "figma": "6:486",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/bike_rack",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_bike_rack.png",
+  "w": 64,
+  "h": 64,
+  "figma": "6:496",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/tent",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_tent.png",
+  "w": 64,
+  "h": 60,
+  "figma": "6:514",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/tarp_shelter",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_tarp_shelter.png",
+  "w": 64,
+  "h": 64,
+  "figma": "6:545",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/mattress_pile",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_mattress_pile.png",
+  "w": 64,
+  "h": 64,
+  "figma": "6:562",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/merch_stall",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_merch_stall.png",
+  "w": 64,
+  "h": 96,
+  "figma": "6:582",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/tree_street",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_tree_street.png",
+  "w": 64,
+  "h": 96,
+  "figma": "6:610",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/tree_park",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_tree_park.png",
+  "w": 64,
+  "h": 96,
+  "figma": "6:626",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/construction_set",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_construction_set.png",
+  "w": 64,
+  "h": 64,
+  "figma": "6:639",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/puddle",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_puddle.png",
+  "w": 64,
+  "h": 64,
+  "figma": "6:673",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/manhole",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_manhole.png",
+  "w": 64,
+  "h": 68,
+  "figma": "6:679",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "prop/newspaper_boxes",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/prop_newspaper_boxes.png",
+  "w": 64,
+  "h": 60,
+  "figma": "6:705",
+  "source": "sheet sheet/props",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "wall/brick_tile",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/wall_brick_tile.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:3",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/tag_1",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_tag_1.png",
+  "w": 96,
+  "h": 40,
+  "figma": "7:74",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   96,
+   40
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/tag_2",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_tag_2.png",
+  "w": 96,
+  "h": 40,
+  "figma": "7:131",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   96,
+   40
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/tag_3",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_tag_3.png",
+  "w": 96,
+  "h": 40,
+  "figma": "7:172",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   96,
+   40
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/tag_4",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_tag_4.png",
+  "w": 96,
+  "h": 40,
+  "figma": "7:212",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   96,
+   40
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/tag_5",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_tag_5.png",
+  "w": 96,
+  "h": 40,
+  "figma": "7:262",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   96,
+   40
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/tag_6",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_tag_6.png",
+  "w": 96,
+  "h": 40,
+  "figma": "7:297",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   96,
+   40
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/tag_7",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_tag_7.png",
+  "w": 96,
+  "h": 40,
+  "figma": "7:354",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   96,
+   40
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/tag_8",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_tag_8.png",
+  "w": 96,
+  "h": 40,
+  "figma": "7:395",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   96,
+   40
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/mural_eye",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_mural_eye.png",
+  "w": 128,
+  "h": 64,
+  "figma": "7:445",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   128,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/mural_heart",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_mural_heart.png",
+  "w": 128,
+  "h": 64,
+  "figma": "7:520",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   128,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/mural_star",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_mural_star.png",
+  "w": 128,
+  "h": 64,
+  "figma": "7:571",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   128,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/mural_wave",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_mural_wave.png",
+  "w": 128,
+  "h": 64,
+  "figma": "7:588",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   128,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/poster_gig",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_poster_gig.png",
+  "w": 48,
+  "h": 64,
+  "figma": "7:602",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   48,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/poster_missing",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_poster_missing.png",
+  "w": 48,
+  "h": 64,
+  "figma": "7:630",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   48,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/poster_protest",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_poster_protest.png",
+  "w": 48,
+  "h": 64,
+  "figma": "7:658",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   48,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/poster_ad",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_poster_ad.png",
+  "w": 48,
+  "h": 64,
+  "figma": "7:686",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   48,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/poster_wanted",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_poster_wanted.png",
+  "w": 48,
+  "h": 64,
+  "figma": "7:714",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   48,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/poster_blank",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_poster_blank.png",
+  "w": 48,
+  "h": 64,
+  "figma": "7:742",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   48,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/sticker_star",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_sticker_star.png",
+  "w": 32,
+  "h": 32,
+  "figma": "7:756",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   32,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/sticker_heart",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_sticker_heart.png",
+  "w": 32,
+  "h": 32,
+  "figma": "7:766",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   32,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/sticker_eye",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_sticker_eye.png",
+  "w": 32,
+  "h": 32,
+  "figma": "7:775",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   32,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/sticker_bolt",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_sticker_bolt.png",
+  "w": 32,
+  "h": 32,
+  "figma": "7:791",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   32,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/sticker_smiley",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_sticker_smiley.png",
+  "w": 32,
+  "h": 32,
+  "figma": "7:800",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   32,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/sticker_arrow",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_sticker_arrow.png",
+  "w": 32,
+  "h": 32,
+  "figma": "7:828",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   32,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/sticker_shroom",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_sticker_shroom.png",
+  "w": 32,
+  "h": 32,
+  "figma": "7:835",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   32,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/sticker_can",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_sticker_can.png",
+  "w": 32,
+  "h": 32,
+  "figma": "7:847",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   32,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/sticker_pignose",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_sticker_pignose.png",
+  "w": 32,
+  "h": 32,
+  "figma": "7:865",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   32,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "graffiti/sticker_ev",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/graffiti_sticker_ev.png",
+  "w": 32,
+  "h": 32,
+  "figma": "7:875",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   32,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "critter/seagull",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/critter_seagull.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:889",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "critter/crow",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/critter_crow.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:904",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "critter/rat",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/critter_rat.png",
+  "w": 64,
+  "h": 60,
+  "figma": "7:916",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "critter/cat",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/critter_cat.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:928",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "critter/dog",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/critter_dog.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:951",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "xfiles/flashlight",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/xfiles_flashlight.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:964",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "xfiles/evidence_marker",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/xfiles_evidence_marker.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:984",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "xfiles/x_tape",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/xfiles_x_tape.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1004",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "xfiles/ufo",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/xfiles_ufo.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1024",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "xfiles/fbi_badge",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/xfiles_fbi_badge.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1045",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "xfiles/alien_light",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/xfiles_alien_light.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1077",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "thug/quarter_pipe",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/thug_quarter_pipe.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1094",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "thug/grind_rail",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/thug_grind_rail.png",
+  "w": 64,
+  "h": 60,
+  "figma": "7:1132",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "thug/ledge",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/thug_ledge.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1143",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "thug/stairs_set",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/thug_stairs_set.png",
+  "w": 64,
+  "h": 60,
+  "figma": "7:1155",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "thug/kicker",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/thug_kicker.png",
+  "w": 64,
+  "h": 68,
+  "figma": "7:1165",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/rain_streaks",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_rain_streaks.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1187",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/fog_sheet",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_fog_sheet.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1220",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/snow_tile",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_snow_tile.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1231",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/splash",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_splash.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1256",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/steam_puff",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_steam_puff.png",
+  "w": 64,
+  "h": 60,
+  "figma": "7:1269",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/hit_sparks",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_hit_sparks.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1279",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/spray_particles",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_spray_particles.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1305",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/witness_eye",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_witness_eye.png",
+  "w": 64,
+  "h": 60,
+  "figma": "7:1337",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/sleep_zzz",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_sleep_zzz.png",
+  "w": 68,
+  "h": 64,
+  "figma": "7:1369",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   68,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/alert_bang",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_alert_bang.png",
+  "w": 64,
+  "h": 68,
+  "figma": "7:1379",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/alert_question",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_alert_question.png",
+  "w": 64,
+  "h": 68,
+  "figma": "7:1388",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   68
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/heart_icon",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_heart_icon.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1397",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "fx/splatter",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/fx_splatter.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1410",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/icon_cash",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_icon_cash.png",
+  "w": 64,
+  "h": 60,
+  "figma": "7:1428",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/icon_food",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_icon_food.png",
+  "w": 64,
+  "h": 60,
+  "figma": "7:1454",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/icon_health",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_icon_health.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1484",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/icon_clock",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_icon_clock.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1495",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/icon_wanted",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_icon_wanted.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1525",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/icon_rep",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_icon_rep.png",
+  "w": 64,
+  "h": 64,
+  "figma": "7:1543",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/marker_stall",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_marker_stall.png",
+  "w": 48,
+  "h": 44,
+  "figma": "7:1557",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/marker_mission",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_marker_mission.png",
+  "w": 48,
+  "h": 44,
+  "figma": "7:1583",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/marker_phone",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_marker_phone.png",
+  "w": 48,
+  "h": 44,
+  "figma": "7:1609",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/marker_home",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_marker_home.png",
+  "w": 48,
+  "h": 44,
+  "figma": "7:1635",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/marker_danger",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_marker_danger.png",
+  "w": 48,
+  "h": 44,
+  "figma": "7:1661",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "ui/title_logo_skidz",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/ui_title_logo_skidz.png",
+  "w": 174,
+  "h": 42,
+  "figma": "7:1687",
+  "source": "sheet sheet/graffiti_fx_ui",
+  "actual_size": [
+   174,
+   42
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/player_skid_down_1",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_player_skid_down_1.png",
+  "w": 96,
+  "h": 128,
+  "figma": "8:3",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   96,
+   128
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/neighbour_down_1",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_neighbour_down_1.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:65",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/dealer_down_1",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_dealer_down_1.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:114",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/eileen_down_1",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_eileen_down_1.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:163",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/punk_down_1",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_punk_down_1.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:212",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "enemy/cop_street_down_1",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/enemy_cop_street_down_1.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:264",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/outreach_down_1",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_outreach_down_1.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:323",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/grandma_down_1",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_grandma_down_1.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:372",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/kid_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_kid_down_0.png",
+  "w": 48,
+  "h": 72,
+  "figma": "8:418",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   48,
+   72
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/bus_driver_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_bus_driver_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:469",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/musician_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_musician_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:518",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/paramedic_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_paramedic_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:570",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/construction_civil_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_construction_civil_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:617",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/chef_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_chef_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:666",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/janitor_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_janitor_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:724",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/tourist_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_tourist_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:775",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/shopper_down_0",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_shopper_down_0.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:824",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/dealer_colours_a",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_dealer_colours_a.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:875",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/dealer_colours_b",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_dealer_colours_b.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:926",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "people/dealer_colours_c",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/people_dealer_colours_c.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:977",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "outfit_body/wet_set",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/outfit_body_wet_set.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:1028",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "outfit_body/winter_set",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/outfit_body_winter_set.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:1079",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "outfit_body/night_set",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/outfit_body_night_set.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:1131",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "outfit_body/injured_set",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/outfit_body_injured_set.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:1182",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "outfit_body/fleeing_set",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/outfit_body_fleeing_set.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:1237",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "portrait/skid",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/portrait_skid.png",
+  "w": 96,
+  "h": 96,
+  "figma": "8:1288",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   96,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "portrait/eileen",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/portrait_eileen.png",
+  "w": 96,
+  "h": 96,
+  "figma": "8:1310",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   96,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "portrait/scully",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/portrait_scully.png",
+  "w": 96,
+  "h": 96,
+  "figma": "8:1332",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   96,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "portrait/rival",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/portrait_rival.png",
+  "w": 96,
+  "h": 96,
+  "figma": "8:1354",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   96,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "portrait/grandma",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/portrait_grandma.png",
+  "w": 96,
+  "h": 96,
+  "figma": "8:1376",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   96,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "portrait/mission_fairy",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/portrait_mission_fairy.png",
+  "w": 96,
+  "h": 96,
+  "figma": "8:1398",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   96,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "portrait/greenpig",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/portrait_greenpig.png",
+  "w": 96,
+  "h": 96,
+  "figma": "8:1420",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   96,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "mask/pig",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/mask_pig.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:1441",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "mask/pigeon",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/mask_pigeon.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:1457",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "mask/rat",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/mask_rat.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:1467",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "mask/skull",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/mask_skull.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:1480",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "mask/devil",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/mask_devil.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:1495",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "mask/cat",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/mask_cat.png",
+  "w": 64,
+  "h": 96,
+  "figma": "8:1510",
+  "source": "sheet sheet/people_round3",
+  "actual_size": [
+   64,
+   96
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_stage",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_stage.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1526",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_tent",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_tent.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1549",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_medical",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_medical.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1580",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_water",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_water.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1604",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_parking",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_parking.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1616",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_gate",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_gate.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1652",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_art",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_art.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1673",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_river",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_river.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1687",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_info",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_info.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1704",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_washroom",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_washroom.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1738",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_food",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_food.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1771",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_sanctuary",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_sanctuary.png",
+  "w": 64,
+  "h": 64,
+  "figma": "8:1796",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_security",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_security.png",
+  "w": 64,
+  "h": 64,
+  "figma": "8:1809",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_shuttle",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_shuttle.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1842",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_power",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_power.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1870",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_fire",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_fire.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1912",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/icon_recycle",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_icon_recycle.png",
+  "w": 64,
+  "h": 60,
+  "figma": "8:1936",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/marker_stage",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_marker_stage.png",
+  "w": 48,
+  "h": 44,
+  "figma": "8:1952",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/marker_camping",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_marker_camping.png",
+  "w": 48,
+  "h": 44,
+  "figma": "8:1978",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/marker_water",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_marker_water.png",
+  "w": 48,
+  "h": 44,
+  "figma": "8:2004",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/marker_services",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_marker_services.png",
+  "w": 48,
+  "h": 44,
+  "figma": "8:2030",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/marker_medical",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_marker_medical.png",
+  "w": 48,
+  "h": 44,
+  "figma": "8:2056",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/marker_art",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_marker_art.png",
+  "w": 48,
+  "h": 44,
+  "figma": "8:2082",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/marker_gate",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_marker_gate.png",
+  "w": 48,
+  "h": 44,
+  "figma": "8:2108",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/marker_parking",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_marker_parking.png",
+  "w": 48,
+  "h": 44,
+  "figma": "8:2134",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   48,
+   44
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/chrome_toggle_on",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_chrome_toggle_on.png",
+  "w": 96,
+  "h": 32,
+  "figma": "8:2160",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   96,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "shambhala/chrome_toggle_off",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/shambhala_chrome_toggle_off.png",
+  "w": 96,
+  "h": 32,
+  "figma": "8:2173",
+  "source": "sheet sheet/shambhala_c2",
+  "actual_size": [
+   96,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "building/dctrl_facade",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/building_dctrl_facade.png",
+  "w": 190,
+  "h": 150,
+  "figma": "9:2",
+  "source": "direct frame export",
+  "actual_size": [
+   190,
+   150
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/sticker_wall",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_sticker_wall.png",
+  "w": 64,
+  "h": 64,
+  "figma": "9:28",
+  "source": "direct frame export",
+  "actual_size": [
+   64,
+   64
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/workbench",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_workbench.png",
+  "w": 64,
+  "h": 32,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/printer_3d",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_printer_3d.png",
+  "w": 64,
+  "h": 60,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/solder_station",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_solder_station.png",
+  "w": 64,
+  "h": 60,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/parts_bins",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_parts_bins.png",
+  "w": 64,
+  "h": 60,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/couch",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_couch.png",
+  "w": 64,
+  "h": 60,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/whiteboard",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_whiteboard.png",
+  "w": 64,
+  "h": 60,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/server_rack",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_server_rack.png",
+  "w": 64,
+  "h": 60,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/desk_monitor",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_desk_monitor.png",
+  "w": 64,
+  "h": 32,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/pegboard_tools",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_pegboard_tools.png",
+  "w": 64,
+  "h": 60,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/fridge_stickers",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_fridge_stickers.png",
+  "w": 64,
+  "h": 60,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/project_table",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_project_table.png",
+  "w": 64,
+  "h": 32,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   32
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ },
+ {
+  "name": "interior/laser_cutter",
+  "file": "/home/hatch/workspace/skidz-art-gen/png/interior_laser_cutter.png",
+  "w": 64,
+  "h": 60,
+  "figma": "sheet-9:78-child",
+  "source": "sheet sheet/dctrl_interior",
+  "actual_size": [
+   64,
+   60
+  ],
+  "off_palette_px": 0,
+  "off_palette_colours": {},
+  "palette": "PASS",
+  "size_ok": true
+ }
+]

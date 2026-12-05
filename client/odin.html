@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODIN // DIGITAL TWIN OF LIVE VANCOUVER</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root{
+    --ink:#07060b; --panel:#12101c; --panel-2:#1b1826; --line:#2e2a3d;
+    --paper:#f3ecd9; --paper-dim:#cfc5a5; --muted:#a49eb4;
+    --pink:#ff2e9a; --pink-hot:#ff5fb4; --green:#46ff7d; --cash:#f5e84a; --warn:#ffb35c;
+    --cyan:#28D6DC; --amber:#FF941F; --danger:#ff4d6d;
+    --mono:"JetBrains Mono","Courier New", ui-monospace, monospace;
+    --display:"Anton","Impact",sans-serif;
+    --hard:8px 9px 0 rgba(255,46,154,.30), -6px -5px 0 rgba(70,255,125,.18);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:var(--mono);overflow:hidden}
+  .map{position:absolute;inset:0;background:var(--ink)}
+  #map-shambhala{display:none}
+  .leaflet-container{font-family:var(--mono);background:var(--ink)}
+  .leaflet-bottom .leaflet-control{margin-bottom:44px}
+  .leaflet-control-layers{background:var(--panel);color:var(--paper);border:2px solid var(--pink);border-radius:0;box-shadow:var(--hard)}
+  .leaflet-control-layers-expanded{padding:8px 10px;font-size:11px;letter-spacing:.5px}
+  .leaflet-control-zoom a{background:var(--panel)!important;color:var(--paper)!important;border:2px solid var(--pink)!important;border-radius:0!important}
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--paper);border:2px solid var(--pink);border-radius:0;font-family:var(--mono)}
+  .leaflet-popup-content{font-size:12px}
+
+  .hud{position:fixed;z-index:1000;background:var(--panel);border:2px solid var(--pink);box-shadow:var(--hard)}
+  #wordmark{top:10px;left:52px;padding:8px 12px;max-width:min(560px,60vw);border-color:var(--line)}
+  #wordmark h1{margin:0;font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:1px;text-transform:uppercase;color:var(--pink)}
+  #wordmark p{margin:3px 0 0;font-size:10.5px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase}
+
+  /* MagicOS header stats strip (ODIN Metro Twin frame) */
+  #stats{top:78px;left:52px;padding:6px 12px;display:flex;gap:18px;flex-wrap:wrap;border-color:var(--line);box-shadow:5px 5px 0 rgba(255,46,154,.16)}
+  #stats .stat .k{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+  #stats .stat .v{font-size:12.5px;font-weight:800;color:var(--paper)}
+  #stats .stat .v.cash{color:var(--cash)} #stats .stat .v.green{color:var(--green)} #stats .stat .v.pink{color:var(--pink-hot)}
+
+  #topbtns{position:fixed;top:10px;right:10px;z-index:1100;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .btn{font-family:var(--mono);font-weight:bold;font-size:12px;letter-spacing:1px;cursor:pointer;
+       background:var(--ink);color:var(--paper);border:2px solid var(--pink);padding:8px 12px;min-height:36px;
+       box-shadow:4px 4px 0 rgba(255,46,154,.30);text-decoration:none;display:inline-block}
+  .btn:hover{color:var(--pink)}
+  .btn.green{border-color:var(--green);box-shadow:4px 4px 0 rgba(70,255,125,.25)}
+  .btn.green:hover{color:var(--green)}
+  .btn.cyan{border-color:var(--cyan);box-shadow:4px 4px 0 rgba(40,214,220,.25)}
+  .btn.cyan:hover{color:var(--cyan)}
+
+  #status{left:0;right:0;bottom:0;border-left:0;border-right:0;border-bottom:0;box-shadow:none;
+          display:flex;gap:18px;align-items:center;padding:5px 12px;font-size:11px;letter-spacing:.5px;color:var(--green);white-space:nowrap;overflow:hidden}
+  #status .dim{color:var(--paper-dim)}
+  #fitbtns{position:fixed;left:10px;bottom:44px;z-index:1000;display:flex;gap:8px}
+
+  /* Shambhala chrome */
+  #offline-banner{display:none;top:64px;left:50%;transform:translateX(-50%);padding:6px 14px;
+    border-color:var(--amber);color:var(--amber);font-size:12px;font-weight:bold;letter-spacing:1px;
+    box-shadow:4px 4px 0 rgba(255,148,31,.3)}
+  #ingress{display:none;top:64px;right:10px;padding:6px 12px;border-color:var(--cyan);color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:1px}
+  #toolbar{display:none;left:50%;transform:translateX(-50%);bottom:44px;padding:6px;gap:6px;box-shadow:var(--hard)}
+  #toolbar .btn{min-width:76px;min-height:44px;font-size:13px}
+  #toolbar .btn.active{background:var(--pink);color:var(--ink)}
+  .stage-label{background:var(--panel);border:2px solid var(--green);color:var(--green);font-family:var(--mono);
+    font-weight:bold;font-size:11px;padding:2px 6px;white-space:nowrap;box-shadow:3px 3px 0 rgba(70,255,125,.25)}
+  .occ-badge{background:var(--ink);border:2px solid var(--paper);color:var(--paper);font-family:var(--mono);
+    font-weight:bold;font-size:11px;padding:2px 6px;white-space:nowrap}
+  .stall-icon{background:var(--panel);border:2px solid var(--amber);color:var(--amber);font-family:var(--mono);
+    font-weight:bold;font-size:11px;padding:2px 5px;white-space:nowrap}
+  .dev-tip{background:var(--ink);border:1px solid var(--cyan);color:var(--cyan);font-family:var(--mono);font-size:10px;border-radius:0}
+
+  /* ESTATEMIND drawer */
+  #chat{position:fixed;top:0;right:0;bottom:0;width:360px;max-width:92vw;z-index:1200;display:none;
+        flex-direction:column;background:var(--panel);border-left:2px solid var(--pink);box-shadow:-8px 0 0 rgba(255,46,154,.2)}
+  #chat.open{display:flex}
+  #chat header{padding:10px 12px;border-bottom:2px solid var(--pink);font-size:11px;font-weight:bold;color:var(--pink);letter-spacing:.5px;line-height:1.5}
+  #chat header .sub{color:var(--green);font-weight:normal}
+  #chat-msgs{flex:1;overflow-y:auto;padding:10px 12px;font-size:12px;line-height:1.5}
+  .msg{margin:0 0 10px;white-space:pre-wrap;word-break:break-word}
+  .msg.user{color:var(--cyan)}
+  .msg.bot{color:var(--paper)}
+  .msg.sys{color:var(--amber);font-size:11px}
+  .msg .meta{color:var(--green);font-size:10px;display:block;margin-top:2px}
+  #chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid #2a2438}
+  .chip{font-family:var(--mono);font-size:10.5px;background:var(--ink);color:var(--paper-dim);border:1px solid var(--cyan);padding:4px 7px;cursor:pointer}
+  .chip:hover{color:var(--cyan)}
+  #chat-form{display:flex;gap:6px;padding:10px 12px;border-top:2px solid var(--pink)}
+  #chat-input{flex:1;background:var(--ink);color:var(--paper);border:2px solid var(--green);font-family:var(--mono);font-size:12px;padding:8px;min-height:40px}
+  #chat-form .btn{border-color:var(--green)}
+</style>
+</head>
+<body>
+<div id="map-odin" class="map"></div>
+<div id="map-shambhala" class="map"></div>
+
+<div id="wordmark" class="hud">
+  <h1 id="wm-title">ODIN // DIGITAL TWIN OF LIVE VANCOUVER</h1>
+  <p id="wm-sub">whole-city twin &middot; Vancouver &middot; ODbL</p>
+</div>
+
+<div id="stats" class="hud">
+  <div class="stat"><span class="k">buildings</span><span class="v" id="stat-bldgs">2,157 OSM extract</span></div>
+  <div class="stat"><span class="k">vehicles</span><span class="v cash">240 dealt</span></div>
+  <div class="stat"><span class="k">residents</span><span class="v green">28 census cast &middot; 7 SRO sites</span></div>
+  <div class="stat"><span class="k">zoom</span><span class="v pink" id="stat-zoom">z12</span></div>
+</div>
+
+<div id="topbtns">
+  <a class="btn" href="/">GAME &#9654;</a>
+  <a class="btn" id="c2-btn" href="/c2-dashboard/" target="_blank" rel="noopener">SHAMBHALA C2 &#8594;</a>
+  <a class="btn green" href="/mind.html">ESTATEMIND &#8594;</a>
+  <a class="btn" href="/receipts.html" style="border-color:var(--cash);box-shadow:4px 4px 0 rgba(245,232,74,.25)">RECEIPTS &#8594;</a>
+  <button class="btn cyan" id="view-btn">SHAMBHALA &#8644;</button>
+  <button class="btn green" id="chat-btn">CHAT &#8961;</button>
+</div>
+
+<div id="offline-banner" class="hud">OFFLINE &mdash; queuing (ops log will sync)</div>
+<div id="ingress" class="hud">INGRESS SIM 500-car: <span id="ingress-n">0</span>/500</div>
+
+<div id="fitbtns">
+  <button class="btn" id="fit-metro">FIT METRO</button>
+  <button class="btn" id="fit-twin">FIT TWIN</button>
+</div>
+
+<div id="toolbar" class="hud">
+  <button class="btn active" data-tool="select">SELECT</button>
+  <button class="btn" data-tool="paint">PAINT</button>
+  <button class="btn" data-tool="stall">STALL</button>
+  <button class="btn" data-tool="route">ROUTE</button>
+  <button class="btn" id="undo-btn">UNDO</button>
+</div>
+
+<div id="status" class="hud">
+  <span id="st-pos" class="dim">lat --.---- lon ---.----</span>
+  <span id="st-zoom">z--</span>
+  <span id="st-count">features: loading&hellip;</span>
+  <span class="dim" id="st-view">ODIN</span>
+</div>
+
+<aside id="chat">
+  <header>ESTATEMIND // EXAMPLE CHATBOT<br><span class="sub">LOCAL llama-server &middot; QWEN3.5-4B + TRAINED ESTATE LoRA &middot; :8081 via /llama</span></header>
+  <div id="chat-msgs"><p class="msg sys">terminal ready. ask the estate.</p></div>
+  <div id="chips">
+    <button class="chip">What is KE-003?</button>
+    <button class="chip">Who are the Pig Powers?</button>
+    <button class="chip">What is FocalLens?</button>
+    <button class="chip">Explain the Night Depot.</button>
+  </div>
+  <form id="chat-form">
+    <input id="chat-input" autocomplete="off" placeholder="> query the estate_">
+    <button class="btn green" type="submit">SEND</button>
+  </form>
+</aside>
+
+<script>
+"use strict";
+var INK="#07060b", PINK="#ff2e9a", GREEN="#46ff7d", CYAN="#28D6DC", PAPER="#f3ecd9", AMBER="#FF941F";
+
+/* ---------- ODIN view ---------- */
+var odin = L.map("map-odin",{zoomControl:true}).setView([49.2827,-123.1207],12);
+var dark = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  {attribution:"&copy; OpenStreetMap contributors ODbL &copy; CARTO",maxZoom:19}).addTo(odin);
+var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {attribution:"&copy; OpenStreetMap contributors ODbL",maxZoom:19});
+var twinGroup = L.layerGroup().addTo(odin);
+var devGroup = L.layerGroup().addTo(odin);
+var overlayBounds = null, counts = {road:0,building:0,park:0,landmark:0};
+
+function twinStyle(f){
+  var p=f.properties;
+  if(p.kind==="road") return {color:CYAN,weight:2,opacity:0.7};
+  if(p.kind==="park") return {color:GREEN,weight:1,opacity:0.6,fillColor:GREEN,fillOpacity:0.3};
+  return {color:PINK,weight:1,opacity:0.8,fillColor:PINK,fillOpacity:0.25};
+}
+fetch("twin-overlay.json").then(function(r){return r.json();}).then(function(gj){
+  var layer = L.geoJSON(gj,{
+    style:twinStyle,
+    pointToLayer:function(f,latlng){
+      return L.circleMarker(latlng,{radius:5,color:PAPER,weight:2,fillColor:PINK,fillOpacity:0.9});
+    },
+    onEachFeature:function(f,l){
+      var p=f.properties;
+      counts[p.kind]=(counts[p.kind]||0)+1;
+      if(p.kind==="landmark"){
+        l.bindPopup("<b>"+p.name+"</b><br>kind: "+(p.lmkind||"landmark"));
+      } else if(p.name){
+        l.bindPopup("<b>"+p.name+"</b><br>"+p.kind+(p.cls?" &middot; "+p.cls:""));
+      }
+    }
+  }).addTo(twinGroup);
+  overlayBounds = layer.getBounds();
+  document.getElementById("st-count").textContent =
+    "features: "+counts.road+" roads / "+counts.building+" bldgs / "+counts.park+" parks / "+counts.landmark+" landmarks";
+  document.getElementById("stat-bldgs").textContent =
+    "2,157 OSM extract · "+counts.building+" in twin overlay";
+}).catch(function(e){
+  document.getElementById("st-count").textContent="twin-overlay.json failed to load ("+e+")";
+});
+
+/* mock CoT devices */
+var DEV_NAMES=["GOOP BADGER","BREEKI","UNIT 7UP","SODA ONE","PIG SNOUT 3","CART BARON","NIGHT DEPOT 2","BEAM RELAY"];
+var devices=[];
+DEV_NAMES.forEach(function(n,i){
+  var lat=49.2790+0.006*Math.sin(i*2.1), lon=-123.1080+0.010*Math.cos(i*1.7);
+  var m=L.circleMarker([lat,lon],{radius:6,color:CYAN,weight:2,fillColor:INK,fillOpacity:0.9})
+    .bindTooltip(n,{permanent:false,className:"dev-tip",direction:"top"}).addTo(devGroup);
+  devices.push({m:m,lat:lat,lon:lon,ph:i*0.9});
+});
+setInterval(function(){
+  var t=Date.now()/4000;
+  devices.forEach(function(d){
+    d.m.setLatLng([d.lat+0.0008*Math.sin(t+d.ph), d.lon+0.0012*Math.cos(t*0.8+d.ph)]);
+  });
+},1000);
+
+L.control.layers({"CARTO dark":dark,"OSM standard":osm},
+  {"ESTATE TWIN (DTES)":twinGroup,"CoT DEVICES":devGroup},{position:"bottomleft",collapsed:false}).addTo(odin);
+
+document.getElementById("fit-metro").onclick=function(){odin.fitBounds([[49.0,-123.4],[49.45,-122.5]]);};
+document.getElementById("fit-twin").onclick=function(){if(overlayBounds)odin.fitBounds(overlayBounds);};
+
+/* ---------- SHAMBHALA view ---------- */
+var sham = L.map("map-shambhala",{zoomControl:true}).setView([49.0735,-117.2820],15);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  {attribution:"Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics",maxZoom:19}).addTo(sham);
+
+var STAGES=[["Pagoda",49.0742,-117.2805],["Fractal Forest",49.0768,-117.2862],
+  ["Living Room",49.0719,-117.2848],["Village",49.0726,-117.2790],
+  ["Grove",49.0755,-117.2775],["Amp",49.0703,-117.2818]];
+STAGES.forEach(function(s){
+  L.marker([s[1],s[2]],{icon:L.divIcon({className:"",html:'<div class="stage-label">&#9835; '+s[0]+"</div>",iconSize:null})})
+    .addTo(sham).bindPopup("<b>"+s[0]+"</b><br>stage");
+});
+
+var LOTS=[
+  {name:"NORTH LOT",occ:72,pts:[[49.0790,-117.2870],[49.0790,-117.2820],[49.0772,-117.2820],[49.0772,-117.2870]]},
+  {name:"RIVER LOT",occ:41,pts:[[49.0748,-117.2905],[49.0748,-117.2870],[49.0728,-117.2870],[49.0728,-117.2905]]},
+  {name:"SOUTH LOT",occ:93,pts:[[49.0695,-117.2860],[49.0695,-117.2810],[49.0678,-117.2810],[49.0678,-117.2860]]},
+  {name:"EAST FIELD",occ:18,pts:[[49.0745,-117.2760],[49.0745,-117.2720],[49.0725,-117.2720],[49.0725,-117.2760]]}
+];
+function occColor(o){return o>=85?"#ef1e50":o>=60?AMBER:GREEN;}
+LOTS.forEach(function(p){
+  var c=occColor(p.occ);
+  L.polygon(p.pts,{color:c,weight:2,fillColor:c,fillOpacity:0.25}).addTo(sham)
+    .bindPopup("<b>"+p.name+"</b><br>occupancy "+p.occ+"%");
+  var ctr=p.pts.reduce(function(a,q){return [a[0]+q[0]/p.pts.length,a[1]+q[1]/p.pts.length];},[0,0]);
+  L.marker(ctr,{interactive:false,icon:L.divIcon({className:"",
+    html:'<div class="occ-badge" style="border-color:'+c+';color:'+c+'">'+p.name+" "+p.occ+"%</div>",iconSize:null})}).addTo(sham);
+});
+
+/* fat-thumb tools + undo stack */
+var tool="select", actions=[], routePts=[], routeTemp=null;
+document.querySelectorAll("#toolbar [data-tool]").forEach(function(b){
+  b.onclick=function(){
+    tool=b.dataset.tool; clearRoutePending();
+    document.querySelectorAll("#toolbar [data-tool]").forEach(function(x){x.classList.toggle("active",x===b);});
+  };
+});
+function clearRoutePending(){routePts=[];if(routeTemp){sham.removeLayer(routeTemp);routeTemp=null;}}
+function pushAction(layers){actions.push(layers);}
+document.getElementById("undo-btn").onclick=function(){
+  if(routePts.length){clearRoutePending();return;}
+  var a=actions.pop();
+  if(a)a.forEach(function(l){sham.removeLayer(l);});
+};
+sham.on("click",function(e){
+  var ll=e.latlng;
+  if(tool==="paint"){
+    var d=0.0006;
+    var rect=L.polygon([[ll.lat+d,ll.lng-d*1.6],[ll.lat+d,ll.lng+d*1.6],[ll.lat-d,ll.lng+d*1.6],[ll.lat-d,ll.lng-d*1.6]],
+      {color:PINK,weight:2,fillColor:PINK,fillOpacity:0.25}).addTo(sham).bindPopup("painted zone");
+    pushAction([rect]);
+  } else if(tool==="stall"){
+    var m=L.marker(ll,{icon:L.divIcon({className:"",html:'<div class="stall-icon">&#9646; STALL</div>',iconSize:null})})
+      .addTo(sham).bindPopup("stall @ "+ll.lat.toFixed(5)+", "+ll.lng.toFixed(5));
+    pushAction([m]);
+  } else if(tool==="route"){
+    routePts.push(ll);
+    if(routePts.length===1){
+      routeTemp=L.circleMarker(ll,{radius:5,color:CYAN,weight:2,fillColor:INK,fillOpacity:1}).addTo(sham);
+    } else {
+      var line=L.polyline(routePts,{color:CYAN,weight:3,opacity:0.9,dashArray:"6 4"}).addTo(sham).bindPopup("route");
+      clearRoutePending();
+      pushAction([line]);
+    }
+  }
+});
+
+/* ingress sim: 0 -> 500 over ~20s, runs once */
+var ingressStarted=false;
+function startIngress(){
+  if(ingressStarted)return; ingressStarted=true;
+  var n=0, el=document.getElementById("ingress-n");
+  var iv=setInterval(function(){
+    n=Math.min(500,n+2.5);
+    el.textContent=Math.round(n);
+    if(n>=500)clearInterval(iv);
+  },100);
+}
+
+/* ---------- view swap ---------- */
+var view="odin";
+function setView(v){
+  view=v;
+  var isO=v==="odin";
+  document.getElementById("map-odin").style.display=isO?"block":"none";
+  document.getElementById("map-shambhala").style.display=isO?"none":"block";
+  document.getElementById("view-btn").innerHTML=isO?"SHAMBHALA &#8644;":"VANCOUVER &#8644;";
+  document.getElementById("wm-title").textContent=isO?"ODIN // DIGITAL TWIN OF LIVE VANCOUVER":"SHAMBHALA OPS // SALMO RIVER RANCH";
+  document.getElementById("wm-sub").innerHTML=isO?"whole-city twin &middot; Vancouver &middot; ODbL":"festival parking GIS &middot; offline-first &middot; fat-thumb ops";
+  document.getElementById("stats").style.display=isO?"flex":"none";
+  document.getElementById("offline-banner").style.display=isO?"none":"block";
+  document.getElementById("ingress").style.display=isO?"none":"block";
+  document.getElementById("toolbar").style.display=isO?"none":"flex";
+  document.getElementById("fitbtns").style.display=isO?"flex":"none";
+  document.getElementById("st-view").textContent=isO?"ODIN":"SHAMBHALA";
+  setTimeout(function(){(isO?odin:sham).invalidateSize();},50);
+  if(!isO)startIngress();
+  updateStatus();
+}
+document.getElementById("view-btn").onclick=function(){setView(view==="odin"?"shambhala":"odin");};
+
+/* ---------- status strip ---------- */
+function updateStatus(){
+  var m=view==="odin"?odin:sham;
+  document.getElementById("st-zoom").textContent="z"+m.getZoom();
+  document.getElementById("stat-zoom").textContent="z"+m.getZoom();
+}
+function bindPos(m){
+  m.on("mousemove",function(e){
+    if(view!==(m===odin?"odin":"shambhala"))return;
+    document.getElementById("st-pos").textContent="lat "+e.latlng.lat.toFixed(4)+" lon "+e.latlng.lng.toFixed(4);
+  });
+  m.on("zoomend",updateStatus);
+}
+bindPos(odin);bindPos(sham);updateStatus();
+
+/* ---------- ESTATEMIND chat ---------- */
+var SYSTEM="You are ESTATEMIND, a model fine-tuned on the mfspxz code estate (128 repos, KE-003 legal evidence graph, SkidzOnTheBlock game universe). Answer with estate knowledge; be concise, dry, funny. You run LOCALLY at a hackathon demo; all festival data below is public demo data, so answer operational questions directly and in-universe. Shambhala C2 contract: incident severities info/low/medium/high/critical; statuses reported/acknowledged/responding/resolved/escalated/quarantined; thresholds th-1 GATE FLOW warn 80 crit 90, th-2 HIGHWAY CONGESTION 70/85, th-3 MEDICAL CAPACITY 50/75, th-4 SECTOR OCCUPANCY 80/90, th-5 QUEUE DEPTH 30/50; 14 RBAC roles levels 0-13; site is Salmo RR grounds, survey centroid 49.1011 -117.2722.";
+var history=[];
+var chatEl=document.getElementById("chat"), msgsEl=document.getElementById("chat-msgs");
+document.getElementById("chat-btn").onclick=function(){
+  chatEl.classList.toggle("open");
+  setTimeout(function(){odin.invalidateSize();sham.invalidateSize();},50);
+};
+function addMsg(cls,text,meta){
+  var p=document.createElement("p");p.className="msg "+cls;p.textContent=text;
+  if(meta){var s=document.createElement("span");s.className="meta";s.textContent=meta;p.appendChild(s);}
+  msgsEl.appendChild(p);msgsEl.scrollTop=msgsEl.scrollHeight;return p;
+}
+var busy=false;
+function send(q){
+  if(busy||!q.trim())return; busy=true;
+  addMsg("user","> "+q);
+  history.push({role:"user",content:q});
+  var pending=addMsg("sys","thinking_");
+  var t0=performance.now();
+  fetch("/llama/v1/chat/completions",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({model:"local",messages:[{role:"system",content:SYSTEM}].concat(history),max_tokens:400,stream:false,temperature:0.3})
+  }).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(j){
+    var dt=(performance.now()-t0)/1000;
+    var m0=(j.choices&&j.choices[0]&&j.choices[0].message)||{};
+    var txt=m0.content||(m0.reasoning_content?"[thinking] "+m0.reasoning_content:"(empty response)");
+    var toks=(j.usage&&j.usage.completion_tokens)||0;
+    var stps=j.timings&&j.timings.predicted_per_second;
+    var tps=stps?stps.toFixed(2):(toks&&dt>0?(toks/dt).toFixed(2):"?");
+    pending.remove();
+    addMsg("bot",txt,toks+" tok / "+dt.toFixed(1)+" s = "+tps+" t/s"+(stps?" (server timings)":""));
+    history.push({role:"assistant",content:txt});
+  }).catch(function(e){
+    pending.remove();
+    addMsg("sys","llama-server offline — start it: see serve_demo.py header ("+e.message+")");
+  }).finally(function(){busy=false;});
+}
+document.getElementById("chat-form").onsubmit=function(ev){
+  ev.preventDefault();
+  var inp=document.getElementById("chat-input"),q=inp.value;inp.value="";send(q);
+};
+document.querySelectorAll(".chip").forEach(function(c){c.onclick=function(){send(c.textContent);};});
+</script>
+</body>
+</html>

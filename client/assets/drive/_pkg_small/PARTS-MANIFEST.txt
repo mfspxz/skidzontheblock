@@ -1,0 +1,9 @@
+SKIDZ — ALL ORIGINAL ART — SPLIT PARTS MANIFEST
+The single-file Drive upload of the 1,161,829,971 B zip failed on the connector
+(HTTP2 stream error), so the verified zip was split per the estate method.
+Whole zip: SKIDZ-ALL-ORIGINAL-ART.zip | 1161829971 bytes | MD5 ec054a4d3c4aebe507c942c741cd699e
+Reassemble: cat SKIDZ-ALL-ORIGINAL-ART.zip.part-* > SKIDZ-ALL-ORIGINAL-ART.zip, then verify the MD5 above and unzip.
+
+SKIDZ-ALL-ORIGINAL-ART.zip.part-00 | 419430400 | md5 7c4e153ced84d852ef25c7276d1400eb
+SKIDZ-ALL-ORIGINAL-ART.zip.part-01 | 419430400 | md5 6e7a8bf8fc5bb67e78a27522b321987c
+SKIDZ-ALL-ORIGINAL-ART.zip.part-02 | 322969171 | md5 f092048c8da3c591398de0f914bd58c3

@@ -9473,4 +9473,5 @@ export function buildingArtRect(building) {
 export const STOREFRONT_CARDS = [
   { key: 'funky-winker-beans', name: 'FUNKY WINKER BEANS', x: 148329, y: 135692, width: 672, height: 480 },
   { key: 'the-44', name: 'THE 44', x: 141774, y: 136396, width: 672, height: 480 },
+  { key: 'dctrl-328-w-hastings', name: 'DCTRL · 328 W HASTINGS', x: 132482, y: 136100, width: 672, height: 480 },
 ];

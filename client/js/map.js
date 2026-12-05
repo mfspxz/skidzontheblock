@@ -28,6 +28,7 @@ import {
 } from './minigames-extra.js';
 import { PORT_GEO } from './systems/port.js';
 import { buildingArtKey, buildingArtRect, STOREFRONT_CARDS } from './building-art.js';
+import { westBuildingSources, WEST_CROSS_SPECS } from './map-west.js';
 import { drawGateBase } from './landmarks.js';
 import { Topo } from './topo.js'; // TOPOGRAPHY (2026-11-23): relief pass
 import { heightAt as topoHeightAt, sightBonusM } from './elevation.js'; // TOPOGRAPHY: sight lines
@@ -80,7 +81,7 @@ const WORLD_HEIGHT = Math.ceil(projectLat(49.269));
 // whole real geography (Stanley Park included); the west-side
 // street/building extract is WO-2 compiler work, not dealt
 // ground yet (docs/WORLD-SCALE.md §5).
-const SLICE_WEST = projectLon(-123.112);
+const SLICE_WEST = projectLon(-123.120);
 const SLICE_NORTH = projectLat(49.2845);
 // Street cross-sections are real metres (LIFE-SIZE): 8 m of
 // asphalt on the avenues and cross streets, 10 m on the
@@ -95,6 +96,7 @@ const AVENUE_SPECS = [
   { name: 'Prior Street / Terminal Avenue', lat: 49.27300, heightM: 10 },
 ];
 const CROSS_SPECS = [
+  ...WEST_CROSS_SPECS,
   ['Cambie Street', -123.10984],
   ['Abbott Street', -123.10780],
   ['Carrall Street', -123.10415],
@@ -164,6 +166,144 @@ function hashId(value) {
 }
 
 const ROOF_COLORS = ['#68554d', '#596168', '#716252', '#4f5d5b', '#675766', '#596773', '#765f54', '#4d5b66'];
+
+// --- PROCEDURAL TEXTURES (texture lane) ----------------------------
+// Small offscreen tiles painted ONCE at first use, cached as
+// CanvasPatterns — never a per-frame canvas. Tiles are world-px
+// (32 px/m): asphalt/sidewalk/grass repeat every 2 m, brick every
+// 2 m x 1 m. LOD: every caller gates its pattern fill on zoomLevel
+// (getZoom) — at 0.05 the city reads as flat masses, no fine detail.
+// Map.textures.pattern(name) is the shared seam: the prop lanes
+// (dumpsters/benches/stalls) can fill with 'metal'/'wood' from here.
+function tileRng(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+function speckle(c, w, h, n, seed, colors, size) {
+  const rnd = tileRng(seed);
+  for (let i = 0; i < n; i += 1) {
+    c.fillStyle = colors[(rnd() * colors.length) | 0];
+    c.fillRect(rnd() * w, rnd() * h, size, size);
+  }
+}
+const TEXTURE_SPECS = {
+  asphalt: { w: 64, h: 64, paint(c, w, h) {
+    c.fillStyle = '#20272c'; c.fillRect(0, 0, w, h);
+    speckle(c, w, h, 110, 101, ['rgba(150,160,165,0.10)', 'rgba(0,0,0,0.22)', 'rgba(90,100,105,0.14)'], 2);
+    speckle(c, w, h, 30, 202, ['rgba(180,185,190,0.08)'], 1);
+  } },
+  sidewalk: { w: 64, h: 64, paint(c, w, h) {
+    c.fillStyle = '#5a6062'; c.fillRect(0, 0, w, h);
+    speckle(c, w, h, 70, 303, ['rgba(200,205,200,0.07)', 'rgba(0,0,0,0.12)'], 2);
+    // Expansion joints on the 2 m slab grid.
+    c.fillStyle = 'rgba(20,24,26,0.45)';
+    c.fillRect(0, 0, w, 2); c.fillRect(0, 0, 2, h);
+    c.fillStyle = 'rgba(230,230,225,0.08)';
+    c.fillRect(0, 2, w, 1); c.fillRect(2, 0, 1, h);
+  } },
+  grass: { w: 64, h: 64, paint(c, w, h) {
+    c.fillStyle = '#2e4a2f'; c.fillRect(0, 0, w, h);
+    const rnd = tileRng(404);
+    for (let i = 0; i < 160; i += 1) {
+      c.fillStyle = rnd() < 0.5 ? 'rgba(120,190,90,0.12)' : 'rgba(10,30,12,0.18)';
+      c.fillRect(rnd() * w, rnd() * h, 1, 2 + rnd() * 2);
+    }
+  } },
+  water: { w: 64, h: 64, paint(c, w, h) {
+    // Transparent tile: ripple strokes laid OVER the relief pass.
+    c.strokeStyle = 'rgba(185,220,230,0.14)';
+    c.lineWidth = 1;
+    const rnd = tileRng(505);
+    for (let i = 0; i < 9; i += 1) {
+      const y = rnd() * h;
+      const x = rnd() * w;
+      c.beginPath();
+      c.arc(x, y, 4 + rnd() * 7, Math.PI * 0.15, Math.PI * 0.85);
+      c.stroke();
+    }
+  } },
+  brick: { w: 64, h: 32, paint(c, w, h) {
+    c.fillStyle = 'rgba(0,0,0,0.16)';
+    for (let y = 0; y < h; y += 8) c.fillRect(0, y, w, 1);
+    for (let row = 0; row < 4; row += 1) {
+      const off = (row % 2) * 8;
+      for (let x = off; x < w; x += 16) c.fillRect(x, row * 8, 1, 8);
+    }
+    speckle(c, w, h, 26, 606, ['rgba(255,220,190,0.06)', 'rgba(0,0,0,0.12)'], 2);
+  } },
+  siding: { w: 64, h: 16, paint(c, w, h) {
+    c.fillStyle = 'rgba(0,0,0,0.18)'; c.fillRect(0, 7, w, 1); c.fillRect(0, 15, w, 1);
+    c.fillStyle = 'rgba(255,250,235,0.07)'; c.fillRect(0, 0, w, 1); c.fillRect(0, 8, w, 1);
+    speckle(c, w, h, 12, 707, ['rgba(0,0,0,0.10)'], 1);
+  } },
+  concrete: { w: 64, h: 64, paint(c, w, h) {
+    speckle(c, w, h, 80, 808, ['rgba(0,0,0,0.12)', 'rgba(235,235,230,0.06)'], 2);
+    c.fillStyle = 'rgba(0,0,0,0.14)';
+    c.fillRect(0, 31, w, 1); c.fillRect(31, 0, 1, h);
+    // Form-tie dots.
+    c.fillStyle = 'rgba(0,0,0,0.22)';
+    c.fillRect(15, 15, 2, 2); c.fillRect(47, 47, 2, 2);
+  } },
+  roofTar: { w: 64, h: 64, paint(c, w, h) {
+    speckle(c, w, h, 90, 909, ['rgba(240,235,210,0.07)', 'rgba(0,0,0,0.18)'], 2);
+    c.fillStyle = 'rgba(0,0,0,0.12)';
+    for (let y = 0; y < h; y += 16) c.fillRect(0, y, w, 1);
+  } },
+  metal: { w: 32, h: 32, paint(c, w, h) {
+    // Ribbed panel — vehicle roofs, dumpsters, place markers.
+    for (let x = 0; x < w; x += 6) {
+      c.fillStyle = 'rgba(255,255,255,0.10)'; c.fillRect(x, 0, 1, h);
+      c.fillStyle = 'rgba(0,0,0,0.18)'; c.fillRect(x + 3, 0, 1, h);
+    }
+    speckle(c, w, h, 14, 1010, ['rgba(0,0,0,0.14)'], 1);
+  } },
+  wood: { w: 32, h: 32, paint(c, w, h) {
+    const rnd = tileRng(1111);
+    for (let i = 0; i < 12; i += 1) {
+      c.fillStyle = i % 2 ? 'rgba(60,35,12,0.25)' : 'rgba(255,220,170,0.10)';
+      c.fillRect(0, rnd() * h, w, 1);
+    }
+    c.fillStyle = 'rgba(0,0,0,0.25)';
+    c.fillRect(0, 0, w, 1); c.fillRect(0, 15, w, 1);
+  } },
+};
+const textureTiles = new globalThis.Map();
+const texturePatterns = new globalThis.Map();
+function texturePattern(name) {
+  if (texturePatterns.has(name)) return texturePatterns.get(name);
+  let pattern = null;
+  const spec = TEXTURE_SPECS[name];
+  if (spec && typeof document !== 'undefined') {
+    let tile = textureTiles.get(name);
+    if (!tile) {
+      tile = document.createElement('canvas');
+      tile.width = spec.w; tile.height = spec.h;
+      spec.paint(tile.getContext('2d'), spec.w, spec.h);
+      textureTiles.set(name, tile);
+    }
+    pattern = tile.getContext('2d').createPattern(tile, 'repeat');
+  }
+  texturePatterns.set(name, pattern);
+  return pattern;
+}
+// Tiles are dealt at load, once — never mid-frame (and never inside
+// a recorded draw stream). Headless (no document) stays a no-op.
+if (typeof document !== 'undefined') {
+  for (const name of Object.keys(TEXTURE_SPECS)) texturePattern(name);
+}
+// Fill a rect with a cached pattern when zoomed in enough for it
+// to read; returns false when the caller should keep its flat fill.
+function patternFill(ctx, name, x, y, w, h, minZoom) {
+  if (zoomLevel < minZoom) return false;
+  const pattern = texturePattern(name);
+  if (!pattern) return false;
+  ctx.fillStyle = pattern;
+  ctx.fillRect(x, y, w, h);
+  return true;
+}
 
 // --- RENDERER (RFC-004 priority lane, docs/RENDERER-SPEC.md) -------
 // Buildings are 2.5D masses, not roof decals: a deterministic
@@ -282,7 +422,8 @@ function facadeDetails(points, bounds, heightPx, hash) {
 }
 
 const buildings = [];
-for (const source of DTES_BUILDINGS) {
+const WEST_SOURCES = westBuildingSources(projectLon, projectLat, streets, crossStreets);
+for (const source of [...DTES_BUILDINGS, ...WEST_SOURCES]) {
   const points = source.points;
   let minX = Infinity;
   let minY = Infinity;
@@ -795,10 +936,23 @@ function clamp(value, minimum, maximum) {
   return Math.max(minimum, Math.min(maximum, value));
 }
 
+// Zoom dial: the view frame shrinks/grows around its base size;
+// 0.05 puts ~600 m of dealt city on screen at once.
+let zoomLevel = 1;
+function applyZoom() {
+  camera.width = MAP_RENDER_DIALS.viewWidthPx / zoomLevel;
+  camera.height = MAP_RENDER_DIALS.viewHeightPx / zoomLevel;
+}
+function zoomBy(factor) {
+  zoomLevel = clamp(zoomLevel * factor, 0.05, 2.6);
+  applyZoom();
+  return zoomLevel;
+}
+
 function updateCamera(dt, target) {
   if (!target || !Number.isFinite(target.x) || !Number.isFinite(target.y)) return;
-  const desiredX = clamp(target.x - camera.width / 2, 0, Math.max(0, WORLD_WIDTH - camera.width));
-  const desiredY = clamp(target.y - camera.height / 2, 0, Math.max(0, WORLD_HEIGHT - camera.height));
+  const desiredX = camera.width >= WORLD_WIDTH ? (WORLD_WIDTH - camera.width) / 2 : clamp(target.x - camera.width / 2, 0, Math.max(0, WORLD_WIDTH - camera.width));
+  const desiredY = camera.height >= WORLD_HEIGHT ? (WORLD_HEIGHT - camera.height) / 2 : clamp(target.y - camera.height / 2, 0, Math.max(0, WORLD_HEIGHT - camera.height));
   if (!cameraReady) {
     camera.x = desiredX;
     camera.y = desiredY;
@@ -851,14 +1005,28 @@ function drawRoad(ctx, road, view) {
   // never a style set without a surviving rect under it.
   // The sidewalk band is 1.5 m a side (LIFE-SIZE).
   const band = 1.5 * PIXELS_PER_METER;
+  // The curb bike lane: 1.5 m of green paint a side (LIFE-SIZE).
+  // v1-entities locks bikes/pedicabs to its centreline (0.75 m off
+  // the curb) — the paint and the sim share the same cross-section.
+  const bikeBand = 1.5 * PIXELS_PER_METER;
   if (road.orientation === 'horizontal') {
     if (!rectDisjointFromView(road.x, road.y - band, road.width, road.height + 2 * band, viewL, viewT, viewR, viewB)) {
       ctx.fillStyle = '#5a6062';
       ctx.fillRect(road.x, road.y - band, road.width, road.height + 2 * band);
+      patternFill(ctx, 'sidewalk', road.x, road.y - band, road.width, road.height + 2 * band, 0.35);
     }
     if (!rectDisjointFromView(road.x, road.y, road.width, road.height, viewL, viewT, viewR, viewB)) {
       ctx.fillStyle = '#20272c';
       ctx.fillRect(road.x, road.y, road.width, road.height);
+      patternFill(ctx, 'asphalt', road.x, road.y, road.width, road.height, 0.35);
+      if (zoomLevel >= 0.45) {
+        ctx.fillStyle = 'rgba(70,160,90,0.16)';
+        ctx.fillRect(road.x, road.y, road.width, bikeBand);
+        ctx.fillRect(road.x, road.y + road.height - bikeBand, road.width, bikeBand);
+        ctx.fillStyle = 'rgba(230,230,220,0.35)';
+        ctx.fillRect(road.x, road.y + bikeBand, road.width, 2);
+        ctx.fillRect(road.x, road.y + road.height - bikeBand - 2, road.width, 2);
+      }
     }
     // Centre dashes sit on the 8 m world grid from x = road.x
     // (4 m dash, 4 m gap — the shipped paint, in metres);
@@ -879,10 +1047,20 @@ function drawRoad(ctx, road, view) {
     if (!rectDisjointFromView(road.x - band, road.y, road.width + 2 * band, road.height, viewL, viewT, viewR, viewB)) {
       ctx.fillStyle = '#5a6062';
       ctx.fillRect(road.x - band, road.y, road.width + 2 * band, road.height);
+      patternFill(ctx, 'sidewalk', road.x - band, road.y, road.width + 2 * band, road.height, 0.35);
     }
     if (!rectDisjointFromView(road.x, road.y, road.width, road.height, viewL, viewT, viewR, viewB)) {
       ctx.fillStyle = '#20272c';
       ctx.fillRect(road.x, road.y, road.width, road.height);
+      patternFill(ctx, 'asphalt', road.x, road.y, road.width, road.height, 0.35);
+      if (zoomLevel >= 0.45) {
+        ctx.fillStyle = 'rgba(70,160,90,0.16)';
+        ctx.fillRect(road.x, road.y, bikeBand, road.height);
+        ctx.fillRect(road.x + road.width - bikeBand, road.y, bikeBand, road.height);
+        ctx.fillStyle = 'rgba(230,230,220,0.35)';
+        ctx.fillRect(road.x + bikeBand, road.y, 2, road.height);
+        ctx.fillRect(road.x + road.width - bikeBand - 2, road.y, 2, road.height);
+      }
     }
     const cycle = 8 * PIXELS_PER_METER;
     const dashLen = 4 * PIXELS_PER_METER;
@@ -892,6 +1070,42 @@ function drawRoad(ctx, road, view) {
       if (firstY < road.y + road.height && firstY <= viewB) {
         ctx.fillStyle = 'rgba(224,205,139,0.48)';
         for (let y = firstY; y < road.y + road.height && y <= viewB; y += cycle) ctx.fillRect(dashX, y, 2, dashLen);
+      }
+    }
+  }
+}
+
+// Crosswalk zebra at every dealt intersection: a 2.5 m band on each
+// approach, stripes 0.45 m wide on a 0.9 m pitch (LIFE-SIZE). Culled
+// per intersection; skipped entirely below zoom 0.4 (LOD — at 0.05
+// a stripe is a sub-pixel). The north bands of the shore crossing
+// stay off the water: the inlet owns its ground.
+const CROSSWALK_WATER_SOUTH = PORT_GEO.water.y + PORT_GEO.water.height;
+function drawCrosswalks(ctx, view) {
+  if (zoomLevel < 0.4) return;
+  const M = PIXELS_PER_METER;
+  const cw = 2.5 * M; // band depth along the road axis
+  const gap = 0.2 * M; // stand-off from the intersection box
+  const stripe = 0.45 * M;
+  const pitch = 0.9 * M;
+  const reach = cw + gap + 4;
+  ctx.fillStyle = 'rgba(235,230,210,0.45)';
+  for (const avenue of streets) {
+    if (avenue.y + avenue.height < view.y - reach || avenue.y > view.y + view.height + reach) continue;
+    for (const cross of crossStreets) {
+      if (cross.x + cross.width < view.x - reach || cross.x > view.x + view.width + reach) continue;
+      // Zebra across the avenue, west and east of the crossing.
+      for (const bx of [cross.x - gap - cw, cross.x + cross.width + gap]) {
+        for (let y = avenue.y + 4; y + stripe <= avenue.y + avenue.height - 2; y += pitch) {
+          ctx.fillRect(bx, y, cw, stripe);
+        }
+      }
+      // Zebra across the cross street, north and south of the crossing.
+      for (const by of [avenue.y - gap - cw, avenue.y + avenue.height + gap]) {
+        if (by < CROSSWALK_WATER_SOUTH) continue;
+        for (let x = cross.x + 4; x + stripe <= cross.x + cross.width - 2; x += pitch) {
+          ctx.fillRect(x, by, stripe, cw);
+        }
       }
     }
   }
@@ -956,6 +1170,19 @@ function drawBuilding(ctx, building) {
   tracePolygon(ctx, building.points);
   ctx.fillStyle = building.facade?.wall || building.wallColor;
   ctx.fill();
+  // Façade texture: brick courses, clapboard siding or board-formed
+  // concrete by footprint hash — cached pattern tiles, clipped to
+  // the lot so no course leaks onto the street. LOD: flat wall
+  // below zoom 0.5 (the old per-building stroke loops are gone).
+  const b = building.bounds;
+  ctx.save();
+  tracePolygon(ctx, building.points);
+  ctx.clip();
+  const wallTexture = ['brick', 'siding', 'concrete'][building.hash % 3];
+  patternFill(ctx, wallTexture, b.x, b.y, b.width, b.height, 0.5);
+  ctx.fillStyle = 'rgba(10,12,14,0.18)';
+  ctx.fillRect(b.x, b.y + b.height - 6, b.width, 6);
+  ctx.restore();
   // Windows: precomputed inside the south wall strip, at their
   // dealt real size (1.2 x 1.5 m — facadeDetails).
   for (const win of building.windows) {
@@ -986,6 +1213,14 @@ function drawBuilding(ctx, building) {
   ctx.strokeStyle = 'rgba(240,235,210,0.28)';
   ctx.lineWidth = 1;
   ctx.stroke();
+  // Roof membrane: tar seams + gravel speckle from the cached tile,
+  // clipped to the lot. LOD: flat roof colour below zoom 0.5; the
+  // HVAC furniture below stays at every zoom (it reads as mass).
+  ctx.save();
+  tracePolygon(ctx, building.points);
+  ctx.clip();
+  patternFill(ctx, 'roofTar', b.x, b.y, b.width, b.height, 0.5);
+  ctx.restore();
   const center = building.center;
   if (pointInPolygon(center, building.points)) {
     ctx.fillStyle = 'rgba(20,24,27,0.38)';
@@ -1200,6 +1435,7 @@ function drawParkArt(ctx, view) {
     } else {
       ctx.fillStyle = '#2e4a2f';
       ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+      patternFill(ctx, 'grass', rect.x, rect.y, rect.width, rect.height, 0.35);
       ctx.strokeStyle = 'rgba(167,255,79,0.35)';
       ctx.lineWidth = 2;
       ctx.strokeRect(rect.x + 1, rect.y + 1, rect.width - 2, rect.height - 2);
@@ -1243,6 +1479,7 @@ function drawParkArt(ctx, view) {
     } else {
       ctx.fillStyle = '#3a4145';
       ctx.fillRect(-alley.length / 2, -alley.width / 2, alley.length, alley.width);
+      patternFill(ctx, 'asphalt', -alley.length / 2, -alley.width / 2, alley.length, alley.width, 0.35);
     }
     ctx.restore();
   }
@@ -1341,6 +1578,11 @@ function drawPlaces(ctx, view) {
     if (!isVisible({ x: place.x - 10 * PIXELS_PER_METER, y: place.y - 3.75 * PIXELS_PER_METER, width: 20 * PIXELS_PER_METER, height: 7.5 * PIXELS_PER_METER }, view)) continue;
     ctx.fillStyle = place.kind === 'pharmacy' ? '#28d6dc' : (place.kind === 'convenience' ? '#ff941f' : '#e927a9');
     ctx.fillRect(place.x - 7, place.y - 7, 14, 14);
+    // The marker is a little metal sign plate up close.
+    if (zoomLevel >= 0.8) {
+      const plate = texturePattern('metal');
+      if (plate) { ctx.fillStyle = plate; ctx.fillRect(place.x - 7, place.y - 7, 14, 14); }
+    }
     ctx.fillStyle = '#171426';
     ctx.font = 'bold 9px monospace';
     ctx.textAlign = 'center';
@@ -1361,6 +1603,7 @@ function drawPlaces(ctx, view) {
 }
 
 function drawRoadLabels(ctx, view) {
+  if (zoomLevel < 0.25) return; // LOD: street paint unreadable far out
   ctx.fillStyle = 'rgba(237,232,213,0.82)';
   ctx.font = 'bold 12px monospace';
   ctx.textAlign = 'left';
@@ -1409,6 +1652,7 @@ function draw(ctx, view = camera) {
   drawNamedAlleyArt(ctx, activeView);
   for (const road of streets) drawRoad(ctx, road, activeView);
   for (const road of crossStreets) drawRoad(ctx, road, activeView);
+  drawCrosswalks(ctx, activeView);
   drawParkArt(ctx, activeView);
   for (const building of buildings) if (isVisible(buildingSilhouette(building), activeView)) drawBuilding(ctx, building);
   drawStorefrontCards(ctx, activeView);
@@ -1421,6 +1665,21 @@ function draw(ctx, view = camera) {
   // plane, last in the ground pass so the inlet and the bench
   // read over the flat base fill. No-op until the grid loads.
   Topo.drawRelief(ctx, activeView);
+  // Water ripple: the cached transparent tile laid over the inlet
+  // the relief pass paints (clipped to the slice's west edge, the
+  // same flood rule as the collision carve). LOD: gone below 0.3.
+  {
+    const w = PORT_GEO.water;
+    const wx = Math.max(w.x, SLICE_WEST);
+    const ww = w.x + w.width - wx;
+    if (ww > 0 && isVisible({ x: wx, y: w.y, width: ww, height: w.height }, activeView) && zoomLevel >= 0.3) {
+      const ripple = texturePattern('water');
+      if (ripple) {
+        ctx.fillStyle = ripple;
+        ctx.fillRect(wx, w.y, ww, w.height);
+      }
+    }
+  }
   ctx.restore();
 }
 
@@ -1601,6 +1860,8 @@ const Map = {
   // systems/economy.js reads this, never the spawn points.
   stallAnchor: { x: carrall.centerX + PIGEON_PARK_BASE.dx, y: hastings.centerY + PIGEON_PARK_BASE.dy },
   camera,
+  zoomBy,
+  getZoom: () => zoomLevel,
   labelAlpha,
   LABEL_DIALS,
   isSolid,
@@ -1672,6 +1933,9 @@ const Map = {
   addDepthCap,
   depthCapPolygon,
   buildingSilhouette,
+  // Shared texture seam for the prop lanes (furniture/stalls/
+  // dumpsters): cached CanvasPatterns, null headless or unknown.
+  textures: { pattern: texturePattern, names: Object.keys(TEXTURE_SPECS) },
 };
 
 export { Map };

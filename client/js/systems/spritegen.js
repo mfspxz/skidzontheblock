@@ -327,3 +327,45 @@ export function composeSheet(citizen, loadImage, { detail = false } = {}) {
     },
   };
 }
+
+// ------------------------------------------------- generated-art sheets
+// The Dec 5 Drive art (PART2) ships full outfit sets as sliced
+// 64x96 PNGs — one per direction — which is EXACTLY this module's
+// cell. composeGeneratedSheet lays four such RGBA images into the
+// same 64x384 sheet geometry composeSheet produces, so a dealt
+// generated outfit and a composed layer outfit are interchangeable
+// at the draw hook. Shape mismatch throws (the caller catches and
+// falls back to the 43-layer compose / procedural draw — never a
+// torn sheet). No skin swap: the generated art is already canon
+// palette (verification.json PASS), and it carries its own tones.
+export function composeGeneratedSheet(imagesByDir, set) {
+  const width = CELL.w, height = CELL.h * SHEET_DIRS.length;
+  const data = new Uint8Array(width * height * 4);
+  SHEET_DIRS.forEach((dir, row) => {
+    const img = imagesByDir[dir];
+    if (!img) throw new Error(`composeGeneratedSheet: no image for ${dir}`);
+    if (img.width !== CELL.w || img.height !== CELL.h) {
+      throw new Error(`composeGeneratedSheet: ${set} ${dir} is ${img.width}x${img.height}, cell is ${CELL.w}x${CELL.h}`);
+    }
+    for (let y = 0; y < CELL.h; y++) {
+      for (let x = 0; x < CELL.w; x++) {
+        const s = (y * CELL.w + x) * 4;
+        if (img.data[s + 3] === 0) continue;
+        const d = ((row * CELL.h + y) * width + x) * 4;
+        data[d] = img.data[s]; data[d + 1] = img.data[s + 1];
+        data[d + 2] = img.data[s + 2]; data[d + 3] = img.data[s + 3];
+      }
+    }
+  });
+  const hashBytes = sha256Bytes(data);
+  const sha256 = [...hashBytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return {
+    width, height, data,
+    manifest: {
+      generated: true, set,
+      cell: { w: CELL.w, h: CELL.h }, dirs: [...SHEET_DIRS],
+      drawWidth: 1.0,
+      sha256,
+    },
+  };
+}

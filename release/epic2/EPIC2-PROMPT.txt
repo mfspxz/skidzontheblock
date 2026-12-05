@@ -1,0 +1,31 @@
+TASK: One improvement pass on SkidZ On The Block (live at play.cutecity.cc), baseline branch release-v16. The operator playtested on a Samsung Galaxy A52 phone and issued the feedback below. Fix ALL of it in one unified diff. Keep the jank — the lo-fi aesthetic is loved. Add flair, do not sterilize.
+
+OPERATOR FEEDBACK (verbatim, governing requirements):
+"Enemies and people dont move. Not enough people. Some people are tiny. All vehicles in traffic not present or invisible. Lights down middle of roads? Get the key from city of Vancouver set up please for the translink. Have translink via bridge to not hit endless apis in ea game instance. On screen cell controls obtrusive. Zoom in zoom out will be critical on cell. As you can see menus and stuff stack and unreadable. All people spawning near spawn fucking setup dumb. Where are weapons stealable vehicles. Graffiti system not working far as I can tell on cellphone. Definitely connect to figma get some more fucking sick graphics made up. Keep the jank I do love it but add some extra bits of flair. Make spraypaintable walls better define walls better. Many areas of the 2d 3d rooftops are bit... way too much rooftop cover. Have a certain amount of like roof disappears away and a certain amount of you are hidden under it..."
+
+OBJECTIVES (one per complaint):
+1. NPC MOVEMENT: pedestrians and enemies actually move — waypoint/wander steering on sidewalks and streets, idle/walk states, no frozen crowds.
+2. CROWD DENSITY: substantially more people alive in the world at once, spawned and despawned by distance from the player so performance holds on a phone.
+3. SPRITE SCALE: normalize person sprite scale — no randomly tiny people; scale varies only by deliberate type (e.g. kid vs adult), never by bug.
+4. TRAFFIC: vehicles exist and are VISIBLE — cars/buses spawn on road lanes, move along them, brake for the player, despawn off-screen. If sprites are missing, draw them procedurally (canvas shapes in the game's palette) rather than shipping invisible traffic.
+5. STREETLIGHTS: lights belong on sidewalk edges/corners, never down the middle of roads. Fix placement data/logic.
+6. TRANSIT BRIDGE: the game must NEVER call the TransLink API directly per instance. Client fetches a same-origin cached bridge feed (GET /transit/feed.json, refreshed server-side; a bridge is being built in parallel) and degrades gracefully to the existing simulated transit when the feed is absent. No per-frame or per-instance API polling; one fetch per load plus a slow refresh interval (>=60s).
+7. TOUCH CONTROLS: the on-screen circular buttons (JOBS/MUTE/PAUSE/SPRAY/COLOR/DONE/USE/RUN/ACT + joystick) are obtrusive — shrink them, reduce opacity, move them to screen edges, and auto-fade them when idle. They must not cover the centre play area.
+8. ZOOM: pinch-to-zoom plus on-screen +/- control, clamped (e.g. 0.6x–2.5x), smooth, persisted across sessions, applied to the world camera only (HUD stays fixed).
+9. MENUS: pause/settings/menus must not stack over the HUD and world text into an unreadable pile — opening a menu hides or dims the HUD panels behind it, menu gets a solid backdrop panel, one menu at a time, readable contrast at phone size.
+10. SPAWNING: NPC spawn points distributed across the whole map (corners, blocks, venues), weighted by area — never clustered at the player spawn.
+11. WEAPONS + STEALABLE VEHICLES: weapon pickups exist in the world at defined spots (visible, walk-over or ACT to take); parked vehicles can be entered with ACT and driven (stealable), with simple driving physics matching the game's movement model; police/enemy reaction optional but do not break existing systems.
+12. GRAFFITI ON TOUCH: the spray system must work end-to-end with touch only — near a sprayable wall, SPRAY enters spray mode, press/hold paints the tag, COLOR cycles colours, DONE exits and the tag persists in the save. Sprayable walls are clearly defined: a visible outline/marker when the player is in range, and a defined set of wall surfaces in the world data.
+13. ROOFS: in the 2.5D areas, roofs stop swallowing the street — when the player is under or behind a roof, that roof fades to low opacity (you are hidden under it, still visible enough to play); a share of roofs are open/absent entirely (courtyards, setbacks). Roofs the player is not under stay solid.
+14. FLAIR: small extra bits of juice that fit the aesthetic — e.g. pigeon flocks that scatter, puddle splashes, neon flicker — cheap, procedural, no new asset files required. (New Figma art is being produced in parallel; do not depend on it.)
+
+HARD CONSTRAINTS:
+- Vanilla JS, no build step, no new dependencies, no framework. Files ship as-is to a static host.
+- CHROMIUM 83 COMPATIBLE (Samsung Internet 13 / Galaxy A52): NO String.prototype.replaceAll, NO Object.hasOwn, NO Array.prototype.at/findLast, NO structuredClone, NO top-level await in classic scripts, NO logical assignment in hot paths if avoidable. This is a shipped, gated requirement — a boot test rejects violations.
+- Do not break the existing gates: boot test, jobs/jobs2 tests, dialogue tests, save schema (saves from v16 must still load — extend the schema additively only), sw_guard, bundle test.
+- Service worker cache version in js/config.js must bump by 1 (currently 6 -> 7) so phones pick up the new build.
+- Keep every existing feature working: jobs, dialogue, economy, corners, sleep, merch, secrets.
+
+OUTPUT CONTRACT: Return ONE unified diff (git apply -p1, paths relative to repo root, e.g. client/js/npc.js) covering every file you change, preceded by a short plain-text summary of what changed per objective. No prose after the diff. The diff must apply cleanly to the baseline tree whose files follow below.
+
+BASELINE FILES FOLLOW.

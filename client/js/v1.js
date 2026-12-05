@@ -41,6 +41,45 @@ function pointOffset(point, x, y) {
   return { x: point.x + x, y: point.y + y };
 }
 
+// The player's own body-fit rule (map.js's SPAWN_SIDEWALK
+// halves over TILE, Map.isSolid) — the same test map.js's
+// spawn searches run before they seat anything.
+function bodyFitsAt(x, y) {
+  const TILE = Map.tileSize;
+  const left = Math.floor((x - 6) / TILE), right = Math.floor((x + 6 - 0.0001) / TILE);
+  const top = Math.floor((y - 8) / TILE), bottom = Math.floor((y + 8 - 0.0001) / TILE);
+  for (let ty = top; ty <= bottom; ty += 1) for (let tx = left; tx <= right; tx += 1) {
+    if (Map.isSolid(tx, ty)) return false;
+  }
+  return true;
+}
+
+// EILEEN'S SEAT (RUN-2026-002, v18): a mission NPC's seat is
+// fit-tested at placement, never a bare offset. The v17 seat
+// offset the 'Hastings at Main' spawn point (-60,-4) — but
+// that point is itself a band-search fallback 252px south of
+// the Hastings road, so she stood against a building face in
+// the block interior where no directed path (road, sidewalks)
+// ever came within the 78px interact range: reachable, and
+// unfindable (blind repeat, Dec 5). The seat now targets the
+// corner pocket's Main Street edge — inside prompt range of
+// the Main roadway and its west sidewalk, on the same pocket
+// ground — and resolves through the ring search map.js's own
+// spawns use, so if the geometry moves again she re-seats on
+// real ground instead of silently embedding.
+function eileenSeat(hastings) {
+  const target = pointOffset(hastings, 40, -14);
+  if (bodyFitsAt(target.x, target.y)) return target;
+  for (let ring = 1; ring <= 12; ring += 1) {
+    for (let a = 0; a < 8; a += 1) {
+      const x = target.x + Math.round(Math.cos(a * Math.PI / 4) * ring * 4);
+      const y = target.y + Math.round(Math.sin(a * Math.PI / 4) * ring * 4);
+      if (bodyFitsAt(x, y)) return { x, y };
+    }
+  }
+  return target;
+}
+
 function distance(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }
@@ -87,7 +126,7 @@ function init(game) {
     { id: 'mira', name: 'MIRA', ...pointOffset(spawn, 100, -28), color: '#e927a9', image: 'passenger', voice: 'voice/the_twenty_dollar_emergency_011.wav', pitch: 0.95, lines: ['Your tab is a personality disorder with a balance.', 'No credit until you stop financing ditches.'] },
     { id: 'marty', name: 'MARTY', ...pointOffset(spawn, 180, -28), color: '#ff941f', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_001.wav', pitch: 1.18, lines: ['Five bucks makes you a cofounder. The ditch is basically a franchise.'] },
     { id: 'roland', name: 'ROLAND', ...pointOffset(spawn, 260, -28), color: '#52634b', image: 'courier', voice: 'voice/the_twenty_dollar_emergency_004.wav', pitch: 0.78, lines: ['The pigeons have jurisdiction. The orange ball is outside their charter.'] },
-    { id: 'eileen', name: 'EILEEN', ...pointOffset(hastings, -60, -4), color: '#f5e84a', image: 'commercial', voice: 'voice/the_twenty_dollar_emergency_016.wav', pitch: 1.08, lines: ['Bring soup, not excuses, dear.'] },
+    { id: 'eileen', name: 'EILEEN', ...eileenSeat(hastings), color: '#f5e84a', image: 'commercial', voice: 'voice/the_twenty_dollar_emergency_016.wav', pitch: 1.08, lines: ['Bring soup, not excuses, dear.'] },
     { id: 'rita', name: 'RITA', ...pointOffset(hastings, 40, -28), color: '#e927a9', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_010.wav', pitch: 0.86, lines: ['You look like a poorly supervised decision, kid.'] },
     { id: 'devon', name: 'DEVON', ...pointOffset(hastings, 140, -28), color: '#28d6dc', image: 'commercial', voice: 'voice/the_twenty_dollar_emergency_005.wav', pitch: 1.22, lines: ['The cameras know your sandwich. Your sandwich is compromised.'] },
     { id: 'breeki', name: 'BREEKI', ...pointOffset(hastings, 240, -28), color: '#ff941f', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_000.wav', pitch: 1.12, lines: ['GOOP BADGER! Breeki goop badger! 6up! You see the goof? The goof is the economy.'] },

@@ -1523,9 +1523,17 @@ function updateMedical(vehicle, dt, state) {
     if (vehicle.timer <= 0) {
       Player.stats.health = Math.max(Player.stats.health, 70);
       state.downed = false;
-      context.changeCash(-Math.min(5, context.getState().cash));
+      // The fee names itself (RUN-2026-002): this charge used
+      // to land silently — no notice, no journal line — so a
+      // hurt player idling in the ambulance's care watched $5
+      // steps walk out of the purse unexplained (blind repeat,
+      // Dec 5). The Piggy Patrol's $15 fee is journaled in this
+      // same file; the ambulance's $5 gets the same treatment.
+      const fee = Math.min(5, context.getState().cash);
+      context.changeCash(-fee);
       vehicle.state = 'return';
-      context.notify(`${vehicle.name}: medical complete. Back into traffic.`);
+      context.gameJournal(`${vehicle.name}: fictional roadside assistance. $${fee} fee.`);
+      context.notify(`${vehicle.name}: medical complete. $${fee} fee. Back into traffic.`);
     }
     return;
   }

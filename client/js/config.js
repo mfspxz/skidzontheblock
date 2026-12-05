@@ -1,5 +1,16 @@
 // Defines every shared game tuning contract and constant.
 
+// The build's own name, inside a served asset (RUN-2026-002,
+// v18): through v17 the Build-Id lived only in
+// BUNDLE-MANIFEST.txt, so a tester grepping the served JS
+// could not confirm which build they were playing (blind
+// repeat, Dec 5). The freeze stamps dist's copy of this file
+// with the real Build-Id; the inventory derivation normalizes
+// this value back to the placeholder before hashing (the
+// rule is written in BUNDLE-MANIFEST.txt), so the stamped
+// string's suffix still equals the Inventory-Sha256 prefix.
+export const BUILD_ID = 'skidz-bundle-v18-0000000000';
+
 export const CONFIG = {
   TILE: 32,
   WORLD: {
@@ -70,7 +81,12 @@ export const SW_CACHE = {
   // the one returning players actually get. (EPIC2's packet
   // also planned a 6->7 bump; whichever ships second rebases
   // to 8 — recorded in receipts/DEPLOY-V17.md.)
-  version: 7,
+  // Version 8 (2026-12-05, RUN-2026-002): the rebase DEPLOY-V17
+  // predicted — Eileen re-seated at the corner pocket's Main
+  // Street edge under a runtime fit test, the player state
+  // saved on a cadence, the ambulance fee naming itself, and
+  // BUILD_ID riding in this file. Retires every v7 cache.
+  version: 8,
   weatherKey: 'last-known-weather',
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',

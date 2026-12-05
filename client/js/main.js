@@ -280,6 +280,23 @@ function savePlayerNow() {
   }));
 }
 
+// RUN-2026-002 (v18): the player state used to be written
+// only at dawn settlement (above) and at death, so an
+// unplanned browser exit reverted a living player to the
+// last dawn/death snapshot — or to spawn defaults when
+// neither had happened yet — while the jam slice, written
+// on change, survived (blind repeat Beat 4: position and
+// survival stats reset, cash and quest intact). The same
+// envelope, same key, same schema — now also written on a
+// cadence during play and when the page is hidden or
+// closed, so a crash keeps roughly the last five seconds.
+let lastPlayerSaveAt = 0;
+function savePlayerOnCadence(nowMs) {
+  if (nowMs - lastPlayerSaveAt < 5000) return;
+  lastPlayerSaveAt = nowMs;
+  savePlayerNow();
+}
+
 // The night the loop is currently living, folded at dawn:
 // stains laid and dig reports since the last settlement.
 let tonight = { stains: [], digReports: [] };
@@ -1798,6 +1815,7 @@ function update(dt) {
   }
   UI.update(dt, game);
   if (game.paused) return;
+  savePlayerOnCadence(Date.now());
 
   V1.beforeUpdate(dt, game);
   Player.update(dt);
@@ -2107,6 +2125,10 @@ function boot() {
   // U-022: a saved player state resumes where it was left.
   const savedPlayer = loadPlayerState(storage);
   if (savedPlayer) applyPlayerState(savedPlayer.state, Player);
+  // RUN-2026-002: an unplanned exit keeps the cadence save —
+  // and a deliberate one keeps the exact final state.
+  document.addEventListener('visibilitychange', () => { if (document.hidden) savePlayerNow(); });
+  window.addEventListener('pagehide', () => savePlayerNow());
   // U-018: register the service worker — the offline shell is
   // inert without this call. Guarded: no SW surface, no call.
   if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {

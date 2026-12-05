@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LISTEN MY ESTATE — the systems</title>
+<style>
+  :root { --ink:#07060b; --panel:#12101c; --panel2:#1b1826; --line:#2e2a3d;
+          --paper:#f3ecd9; --dim:#cfc5a5; --muted:#a49eb4; --pink:#ff2e9a;
+          --green:#46ff7d; --cash:#f5e84a; --warn:#ffb35c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--ink); color:var(--paper);
+         font-family:"JetBrains Mono","Courier New",ui-monospace,monospace; }
+  header { padding:26px 20px 14px; border-bottom:2px solid var(--pink); }
+  h1 { margin:0; font-size:30px; letter-spacing:2px; color:var(--pink); }
+  header p { margin:8px 0 0; color:var(--muted); font-size:12.5px; line-height:1.5; }
+  .credit { color:var(--green); letter-spacing:2px; font-size:11px; }
+  main { max-width:1060px; margin:0 auto; padding:18px 16px 60px; }
+  h2 { font-size:14px; letter-spacing:2px; color:var(--cash); margin:26px 0 10px;
+       border-left:4px solid var(--pink); padding-left:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  a.card, details.card { display:block; background:var(--panel); border:2px solid var(--line);
+       padding:12px 14px; text-decoration:none; color:var(--paper);
+       box-shadow:5px 5px 0 rgba(255,46,154,.22); }
+  a.card:hover { border-color:var(--pink); box-shadow:5px 5px 0 rgba(70,255,125,.30); }
+  .card b { display:block; font-size:14px; letter-spacing:1px; color:var(--green); margin-bottom:5px; }
+  .card span { font-size:12px; line-height:1.5; color:var(--dim); }
+  .card .go { display:inline-block; margin-top:7px; font-size:11px; color:var(--pink); letter-spacing:1px; }
+  details.card summary { cursor:pointer; list-style:none; }
+  details.card summary::-webkit-details-marker { display:none; }
+  details.card[open] { border-color:var(--green); }
+  details.card p { margin:8px 0 0; font-size:12px; line-height:1.55; color:var(--dim); }
+  .tag { float:right; font-size:10px; color:var(--muted); border:1px solid var(--line); padding:1px 6px; }
+  nav { margin-top:34px; display:flex; gap:10px; flex-wrap:wrap; }
+  nav a { border:2px solid var(--pink); color:var(--paper); background:var(--panel2);
+          padding:8px 14px; text-decoration:none; font-size:12.5px; letter-spacing:1px; }
+  nav a:hover { color:var(--pink); }
+  footer { margin-top:26px; color:var(--muted); font-size:11px; line-height:1.6; }
+</style>
+</head>
+<body>
+<header>
+  <div class="credit">CUTECITY.CC PRESENTZ</div>
+  <h1>LISTEN MY ESTATE</h1>
+  <p>Every main system in the mfspxz estate and the northstar* demo stack — what it does, and where it runs.
+     Green cards are LIVE on this machine right now. Click them. The rest open for the full story.</p>
+</header>
+<main>
+  <h2>LIVE ON THIS PC — CLICK TO ENTER</h2>
+  <div class="grid">
+    <a class="card" href="/"><b>SKIDZ ON THE BLOCK</b><span>GTA2-spirit top-down game. True digital twin of the DTES: 2,240 buildings, 240 lane-locked vehicles incl. bikes &amp; pedicabs, Percyphon street cast, zoom 1→0.05, west limit at DCTRL.</span><span class="go">PLAY →</span></a>
+    <a class="card" href="/odin.html"><b>ODIN — WHOLE VANCOUVER</b><span>One-click tactical flip from the game to the whole-city map page: live twin stats, layers, and the ESTATEMIND chat drawer.</span><span class="go">OPEN →</span></a>
+    <a class="card" href="/odin-viewer/"><b>ODIN TACTICAL VIEWER</b><span>Leaflet command map: 18 scout-tour nodes re-anchored to the Salmo survey centroid (49.1011, −117.2722), 23 lodging zones, live incidents, 13 GIS layers / 1,411 features.</span><span class="go">OPEN →</span></a>
+    <a class="card" href="/c2-dashboard/"><b>SHAMBHALA C2</b><span>Restored festival command &amp; control: 14 RBAC roles (levels 0–13), 10 incident types / 5 severities / 6 statuses, 5 thresholds, hash-chained receipts, live WebSocket, MAP tab on the real survey ground.</span><span class="go">OPEN →</span></a>
+    <a class="card" href="/c2-dashboard/"><b>BONSAI AI</b><span>The C2's logistics assistant panel — wired to the locally trained model. Proven: gate flow 84% → correct WARN state + dispatch advice.</span><span class="go">OPEN C2 →</span></a>
+    <a class="card" href="/mind.html"><b>ESTATEMIND</b><span>Estate-knowledge chat running 100% local: Qwen3.5-4B Q4 + the Adaption-trained full-estate LoRA on llama-server, same-origin via /llama. No cloud calls.</span><span class="go">TALK →</span></a>
+    <a class="card" href="/receipts.html"><b>LUCIDOTA RECEIPTS</b><span>The TED-talk ledger: hash-chained receipts, PROVEN vs RECONSTRUCTION chips, because[] on every claim, trinary honesty (Pass / Skipped / Fail).</span><span class="go">READ →</span></a>
+    <a class="card" href="/llama/v1/models"><b>LOCAL MODEL SERVER</b><span>llama-server 127.0.0.1:8081 — base GGUF + full_estate_lora.gguf (84.9 MB), thinking disabled, ~1.1–2.3 t/s on the i3. Raw JSON endpoint.</span><span class="go">JSON →</span></a>
+  </div>
+
+  <h2>THE ESTATE — CLICK A CARD FOR THE STORY</h2>
+  <div class="grid">
+    <details class="card"><summary><b>MFPXZ ESTATE <span class="tag">128 repos</span></b><span>The whole code estate: 128 repositories under github.com/mfspxz — games, tools, evidence systems, art pipelines.</span></summary><p>Source of truth for everything below. The SkidZ client you just played is one of them, pushed public today: <a href="https://github.com/mfspxz/skidzontheblock" style="color:var(--pink)">github.com/mfspxz/skidzontheblock</a>. Browse all: <a href="https://github.com/mfspxz?tab=repositories" style="color:var(--pink)">mfspxz repositories</a>.</p></details>
+    <details class="card"><summary><b>KE-003 <span class="tag">legal</span></b><span>Legal evidence graph — the estate's court-ready knowledge backbone.</span></summary><p>Structured evidence graph used by the legal training run (Adaption legal adapter, normalized score 0.2679). Feeds ESTATEMIND's estate knowledge and the receipts discipline: every claim carries because[] provenance.</p></details>
+    <details class="card"><summary><b>ATLAS <span class="tag">estate core</span></b><span>Estate mapping / indexing system — the cross-repo atlas of what exists where.</span></summary><p>Companion to KE-003 in the estate's evidence-and-index layer; referenced by the estate training corpus (full_estate run, score 0.4543).</p></details>
+    <details class="card"><summary><b>MUSE <span class="tag">data</span></b><span>Map/data pipeline pushing updated perfect maps; Drive-backed workspace backup.</span></summary><p>Round-1 Python client live-verified 2026-12-01; streams the workspace to Google Drive (00-INBOX/MuseWorkspace) via rclone with per-folder walk journals. The Muse dataset is the planned 4th Adaption training slot.</p></details>
+    <details class="card"><summary><b>DECIDE <span class="tag">integration</span></b><span>Decision-integration service with a stdlib client + CLI.</span></summary><p>Client built and live-probed 2026-12-01; server-side jobs were failing at probe time (honest gap, recorded in receipts). Key lives only in the project .env.</p></details>
+    <details class="card"><summary><b>WEAVE <span class="tag">design</span></b><span>Figma-side design weave — remote MCP consent pending.</span></summary><p>Design-art bridge for the estate; awaiting remote MCP consent before it can pull. The generated art packs (1,459 entries) arrived via Drive instead and are wired into the game today.</p></details>
+    <details class="card"><summary><b>PERCYPHON <span class="tag">in-game</span></b><span>The street-cast engine: personas, outfits, voice packs, dialogue, random events.</span></summary><p>Live in SkidZ: finite daySeed bags deal each NPC a persona, a generated outfit set (21 complete Part-2 sets), one of 79 voice WAVs, and street lines — with because[] provenance on every body. RFC-004: identity informs presentation ONLY, never hostility or worth. Crowd ×1.6.</p></details>
+    <details class="card"><summary><b>ADAPTION TRAINING <span class="tag">3/3 runs</span></b><span>Fine-tuning platform — three LoRA runs trained on the estate, all downloaded local.</span></summary><p>Qwen3.5-4B, LoRA r16/alpha32. Scores: code 0.5027, full_estate 0.4543, legal 0.2679. Downloads arrived as ZSTD mislabeled .tgz — decompressed, converted to GGUF, and the full-estate adapter is the one answering in BONSAI and ESTATEMIND right now.</p></details>
+    <details class="card"><summary><b>LUCIDOTA <span class="tag">receipts</span></b><span>The receipts discipline itself — proof over narration.</span></summary><p>Hash-chained receipt ledger (638/640/641 chain in the demo), trinary validation states, daySeed finite bags, chance as INPUT never OUTPUT. The receipts page is its public face.</p></details>
+    <details class="card"><summary><b>MAGICOS DESIGN <span class="tag">UI</span></b><span>Magic Patterns OS project — the pro console redesign of Shambhala C2.</span></summary><p>Redesign thread done: threshold strip, 13-layer map toggles, incident pipeline, 14-role ladder. Ported locally into the C2 dashboard and the mind/receipts/odin pages. Project: <a href="https://www.magicpatterns.com/os/vW9WGMWc7EtHZHtz3cF2dC" style="color:var(--pink)">magicpatterns.com/os/vW9WGMWc7EtHZHtz3cF2dC</a>.</p></details>
+    <details class="card"><summary><b>NORTHSTAR* <span class="tag">hackathon</span></b><span>Vancouver hackathon, 2026-12-05 — DCTRL, 328 W Hastings.</span></summary><p>One ThinkPad E14 (i3, 8 GB), $1,250 Adaption credits, a swarm of agents, and one rule: everything runs locally. This page is the last beat of the demo.</p></details>
+  </div>
+
+  <nav>
+    <a href="/">← GAME</a><a href="/odin.html">ODIN</a><a href="/c2-dashboard/">C2</a><a href="/mind.html">ESTATEMIND</a><a href="/receipts.html">RECEIPTS</a>
+  </nav>
+  <footer>
+    All local systems served from ONE origin: http://127.0.0.1:8095 — game, C2, map, AI, receipts, this page.<br>
+    Estate-wide source: github.com/mfspxz · SkidZ public repo: github.com/mfspxz/skidzontheblock · CUTECITY.CC PRESENTZ.
+  </footer>
+</main>
+</body>
+</html>

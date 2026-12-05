@@ -24,6 +24,20 @@ This gate looks at the game.
 7. zone frames — one per new zone population the epic adds
 8. spray-wall — sprayable wall in range; marker/outline visible
 
+## Movement proof (reviewer refinement, adopted Dec 4, 2026)
+Two screenshots alone cannot distinguish real movement from respawning or
+camera drift. The t+2/t+7 pair is therefore judged on TRACKED IDENTITY:
+in oracle mode the build must expose a machine-readable dump of every
+live NPC — stable id + world coordinates (not screen coordinates) —
+readable by the harness at each capture instant (e.g. window.__oracle.npcs()).
+- REAL MOVEMENT: the same ids present in both dumps, world positions changed.
+- RESPAWNING: ids turn over between dumps — FAIL (that is churn, not life).
+- CAMERA DRIFT: ids stable, positions identical in world space while the
+  screen moved — the movement verdict follows the world coordinates only.
+Pass criteria live in THIS file. The model's summary is its prediction;
+the runner records what actually happened; where they differ, the runner
+is the record.
+
 ## Verdicts
 - Each capture is compared against the epic's expected-frame descriptions
   (supplied in the model's own summary per the output contract) and against

@@ -1,0 +1,63 @@
+{
+  "id": "a08_musician",
+  "version": 1,
+  "archetype": "student_musician",
+  "authorship": "A08 / original hand-authored pixel-grid vector art",
+  "format": "svg",
+  "frame_size": [32, 48],
+  "projection": "orthogonal_top_down",
+  "shape_rendering": "crispEdges",
+  "texture_filter": "nearest",
+  "transparent_background": true,
+  "direction_aliases": {
+    "up": "north",
+    "down": "south",
+    "left": "west",
+    "right": "east"
+  },
+  "animations": {
+    "walk": {
+      "frames_per_direction": 2,
+      "recommended_fps": 6,
+      "loop": true,
+      "directions": {
+        "north": [
+          "assets/art/characters/musician/musician_north_0.svg",
+          "assets/art/characters/musician/musician_north_1.svg"
+        ],
+        "south": [
+          "assets/art/characters/musician/musician_south_0.svg",
+          "assets/art/characters/musician/musician_south_1.svg"
+        ],
+        "east": [
+          "assets/art/characters/musician/musician_east_0.svg",
+          "assets/art/characters/musician/musician_east_1.svg"
+        ],
+        "west": [
+          "assets/art/characters/musician/musician_west_0.svg",
+          "assets/art/characters/musician/musician_west_1.svg"
+        ]
+      }
+    }
+  },
+  "idle_frame": 0,
+  "visual_markers": [
+    "magenta_beanie_and_headphones",
+    "student_backpack",
+    "cyan_notebook",
+    "guitar_case_with_orange_neck"
+  ],
+  "palette": {
+    "ink": "#171426",
+    "night_violet": "#35145D",
+    "electric_magenta": "#E927A9",
+    "neon_cyan": "#28D6DC",
+    "arcade_orange": "#FF941F",
+    "skin_shadow": "#C9825B",
+    "skin_light": "#F0B27E",
+    "denim": "#263B5B",
+    "sole": "#D7D4BF"
+  },
+  "dependencies": [],
+  "integration": "Optional Sprite2D textures; retain existing NPC drawing and behavior when an SVG import is unavailable."
+}

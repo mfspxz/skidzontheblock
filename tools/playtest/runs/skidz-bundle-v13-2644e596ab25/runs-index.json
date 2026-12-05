@@ -1,0 +1,167 @@
+{
+ "build": "skidz-bundle-v13-2644e596ab25",
+ "generatedAt": "2026-11-24T08:52:42.550Z",
+ "summaries": [
+  {
+   "session": "S1-first-fifteen",
+   "persona": "stranger",
+   "seed": 1,
+   "clock": "REAL",
+   "verdict": "FAIL",
+   "stepsOk": 2,
+   "stepsTotal": 4,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13-2644e596ab25/S1-first-fifteen/stranger/seed-1",
+   "perf": {
+    "frames": 9417,
+    "p50": 49.9,
+    "p95": 100,
+    "max": 683.3,
+    "over100": 403
+   },
+   "metrics": {
+    "bootState": "play",
+    "bootHour": 7,
+    "startScreenSeen": true,
+    "characterCreationSeen": false,
+    "tFirstVerbSec": 4,
+    "tFirstFoodSec": 483,
+    "friction": {
+     "failedInteracts": 31,
+     "stuckRecoveries": 5,
+     "misclicks": 1,
+     "idleGaps": []
+    }
+   }
+  },
+  {
+   "session": "S1-first-fifteen",
+   "persona": "stranger",
+   "seed": 2,
+   "clock": "REAL",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 4,
+   "oracleHits": [],
+   "deaths": [
+    {
+     "t": "2026-11-24T08:26:58.016Z",
+     "cause": "starved",
+     "x": 142553,
+     "y": 136887,
+     "hour": 17,
+     "day": 1,
+     "secsSinceSpawn": 950.105
+    },
+    {
+     "t": "2026-11-24T08:26:58.295Z",
+     "cause": "starved",
+     "x": 142553,
+     "y": 136887,
+     "hour": 17,
+     "day": 1,
+     "secsSinceSpawn": 950.384
+    },
+    {
+     "t": "2026-11-24T08:26:58.511Z",
+     "cause": "starved",
+     "x": 142553,
+     "y": 136887,
+     "hour": 17,
+     "day": 1,
+     "secsSinceSpawn": 950.6
+    },
+    {
+     "t": "2026-11-24T08:26:59.326Z",
+     "cause": "starved",
+     "x": 142553,
+     "y": 136887,
+     "hour": 17,
+     "day": 1,
+     "secsSinceSpawn": 951.415
+    },
+    {
+     "t": "2026-11-24T08:26:59.332Z",
+     "cause": "starved",
+     "x": 142553,
+     "y": 136887,
+     "hour": 17,
+     "day": 1,
+     "secsSinceSpawn": 951.421
+    }
+   ],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13-2644e596ab25/S1-first-fifteen/stranger/seed-2",
+   "perf": {
+    "frames": 10721,
+    "p50": 83.3,
+    "p95": 200,
+    "max": 1299.9,
+    "over100": 2664
+   },
+   "metrics": {
+    "bootState": "play",
+    "bootHour": 7,
+    "startScreenSeen": true,
+    "characterCreationSeen": false,
+    "tFirstVerbSec": 4,
+    "friction": {
+     "failedInteracts": 4,
+     "stuckRecoveries": 169,
+     "misclicks": 0,
+     "idleGaps": []
+    }
+   }
+  },
+  {
+   "session": "S11-v13-systems",
+   "persona": "hustler",
+   "seed": 1,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 6,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13-2644e596ab25/S11-v13-systems/hustler/seed-1",
+   "perf": null,
+   "metrics": {
+    "startScreen": {
+     "seen": true,
+     "dismissed": true,
+     "hiddenAfter": true,
+     "stillHidden": true,
+     "afterPause": true,
+     "state": "play"
+    }
+   }
+  },
+  {
+   "session": "S9-recovery",
+   "persona": "stranger",
+   "seed": 1,
+   "clock": "REAL",
+   "verdict": "PASS",
+   "stepsOk": 3,
+   "stepsTotal": 3,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13-2644e596ab25/S9-recovery/stranger/seed-1",
+   "perf": null,
+   "metrics": {
+    "identityBefore": {
+     "accountId": "acct-0b83fea73574f179"
+    },
+    "codeShape": {
+     "prefix": "SKIDZ-KEY-1:",
+     "length": 614
+    },
+    "identityAfterWipe": {
+     "accountId": "acct-a976fd67fd9ed47b"
+    },
+    "restoreStatus": "",
+    "sameAccount": true
+   }
+  }
+ ]
+}

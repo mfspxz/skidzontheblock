@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "missions": [
+    {
+      "id": "church_basement",
+      "title": "CHURCH BASEMENT",
+      "briefing": "The basement supper is short on hands. Pitch in, listen, and leave the place warmer than you found it.",
+      "completion_text": "The chairs are stacked and everybody got fed. Community looks good on you.",
+      "after_text": "The coffee is still on. The basement crew remembers your help.",
+      "objectives": [
+        {
+          "id": "meet_neighbors",
+          "prompt": "Join the basement introductions",
+          "complete_text": "Names are exchanged. So is some extremely confident gossip.",
+          "effects": {
+            "relationships": {
+              "church_community": 1
+            }
+          }
+        },
+        {
+          "id": "help_supper",
+          "prompt": "Help serve the community supper",
+          "complete_text": "Supper served. The fictional kitchen line runs on patience and spare chairs.",
+          "effects": {
+            "favor": "church_basement_supper",
+            "relationships": {
+              "church_community": 2
+            }
+          }
+        },
+        {
+          "id": "closing_circle",
+          "prompt": "Stay for the closing circle",
+          "complete_text": "You listen to the conflicting history and the genuine care underneath it."
+        }
+      ],
+      "reward": {
+        "cash": 30,
+        "relationships": {
+          "church_community": 2
+        }
+      }
+    },
+    {
+      "id": "five_phones_and_a_dream",
+      "title": "FIVE PHONES AND A DREAM",
+      "briefing": "Five battered abstract phones. One improbable dream. Collect the set, make the calls, and bring the bundle back.",
+      "completion_text": "Five phones, one answered dream, and a surprisingly legitimate payout.",
+      "after_text": "The dream line is quiet now. All five abstract phones found their way home.",
+      "objectives": [
+        {
+          "id": "collect_phones",
+          "prompt": "Bundle the five abstract phones",
+          "complete_text": "Five phones collected. None of them is a real-world device or worth explaining.",
+          "requires_item": {
+            "id": "abstract_phone",
+            "quantity": 5
+          }
+        },
+        {
+          "id": "make_calls",
+          "prompt": "Make the five dream calls",
+          "complete_text": "The calls escalate from wrong number to unlikely possibility. The dream is awake."
+        },
+        {
+          "id": "deliver_phones",
+          "prompt": "Return the phone bundle",
+          "complete_text": "The abstract bundle is ready to change hands."
+        }
+      ],
+      "turn_in": {
+        "id": "abstract_phone",
+        "quantity": 5
+      },
+      "reward": {
+        "cash": 75
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "abstract_phone",
+      "name": "Abstract Phone",
+      "kind": "mission",
+      "base_price": 0,
+      "stack_max": 5,
+      "description": "A fictional mission token shaped like an old telephone. It has no real-world functionality."
+    }
+  ]
+}

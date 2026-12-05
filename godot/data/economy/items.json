@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "id": "corner_snack",
+      "name": "Corner Snack",
+      "kind": "food",
+      "base_price": 3,
+      "stack_max": 12,
+      "description": "A salty fictional snack from Mira's counter."
+    },
+    {
+      "id": "bodega_coffee",
+      "name": "Bodega Coffee",
+      "kind": "drink",
+      "base_price": 4,
+      "stack_max": 6,
+      "description": "A hot drink in a very small paper cup."
+    },
+    {
+      "id": "rainy_day_zine",
+      "name": "Rainy Day Zine",
+      "kind": "collectible",
+      "base_price": 7,
+      "stack_max": 3,
+      "description": "An original neighborhood zine with a deliberately cryptic crossword."
+    },
+    {
+      "id": "reusable_tote",
+      "name": "Reusable Tote",
+      "kind": "equipment",
+      "base_price": 10,
+      "stack_max": 1,
+      "description": "A sturdy canvas bag decorated with a pixel raccoon."
+    }
+  ]
+}

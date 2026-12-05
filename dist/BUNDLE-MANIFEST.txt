@@ -1,0 +1,9 @@
+SkidZ on the Block — WO-011 offline bundle (v16, release closure: passes 140-146 + A52/Chromium 83 boot fix)
+Build-Id: skidz-bundle-v16-0de2d93a99a6
+Inventory-Sha256: 0de2d93a99a6d4b21e946af00bac0cef182d82477b3d1acf93380c14ccd72f1e
+Assembled: 2026-12-04 by the release-closure lane, from branch release-v16 at commit 75f2175 (base: deployed v15 source 746085b; merged main passes through 28bbf03; A52 fix commit 75f2175; clean worktree, no working-tree dirt rides in)
+Assembly: rm -rf dist && cp -a client/. dist/ && find dist -name '*.sig' -delete && rm -rf dist/.edge-v1-* (full rebuild, under the v5 exclusion rule below)
+Assembly hygiene: inventory verified by construction — 624 content files. Derivation proven against v15: sorted "<path> <sha256>" lines + trailing newline, sha256 of the joined lines reproduces de6b534b1306 on the v15 dist exactly.
+EXCLUSION RULE (v5, carried verbatim): the bundle EXCLUDES (a) *.sig sidecars (the standing rule) and (b) every .edge-v1-* directory (full Microsoft Edge BROWSER PROFILES).
+Gate: boot_test BOOT OK; tools/chromium83_boot_test.mjs CHROMIUM83 BOOT OK (unpatched control BOOT FAIL at v1-entities.js:1295); sw_guard_test 934/934; sw_cache_test PASS; bundle_test on this dist.
+Working-tree provenance: assembled in the dedicated release-v16 worktree; the main checkout's uncommitted ART-199 work was excluded by construction.

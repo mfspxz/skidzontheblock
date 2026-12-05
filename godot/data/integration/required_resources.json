@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "required": [
+    {
+      "path": "res://project.godot",
+      "action": "Restore the Godot project configuration before launching."
+    },
+    {
+      "path": "res://scenes/main.tscn",
+      "action": "Restore the main scene and its matching scripts/main.gd file."
+    },
+    {
+      "path": "res://scripts/main.gd",
+      "action": "Restore the main controller from the core game package."
+    },
+    {
+      "path": "res://scripts/events.gd",
+      "action": "Restore the Events autoload referenced by project.godot."
+    },
+    {
+      "path": "res://scripts/game_state.gd",
+      "action": "Restore the GameState autoload referenced by project.godot."
+    },
+    {
+      "path": "res://scripts/input_contract.gd",
+      "action": "Restore the shared input setup used by the main controller."
+    },
+    {
+      "path": "res://scripts/world/world_builder.gd",
+      "action": "Restore the world builder and data/world/core.json."
+    },
+    {
+      "path": "res://data/world/core.json",
+      "action": "Restore valid core world JSON from the core game package."
+    },
+    {
+      "path": "res://scripts/player/player.gd",
+      "action": "Restore the player controller without changing its public API."
+    },
+    {
+      "path": "res://scripts/npc/npc.gd",
+      "action": "Restore the shared NPC controller."
+    },
+    {
+      "path": "res://scripts/economy/shop.gd",
+      "action": "Restore the shared shop controller."
+    },
+    {
+      "path": "res://scripts/ui/hud.gd",
+      "action": "Restore the HUD script attached by scenes/main.tscn."
+    }
+  ],
+  "optional": [
+    {
+      "path": "res://data/audio/voice_manifest.json",
+      "module": "Voice playback",
+      "action": "Restore the voice manifest and its 79 original WAV clips to re-enable voices."
+    },
+    {
+      "path": "res://data/economy/jobs.json",
+      "module": "Courier jobs",
+      "action": "Restore the jobs JSON to re-enable courier work; other systems remain available."
+    },
+    {
+      "path": "res://data/economy/collectibles.json",
+      "module": "Collectibles",
+      "action": "Restore the collectibles JSON to re-enable street pickups."
+    },
+    {
+      "path": "res://data/missions/framework.json",
+      "module": "Mission framework",
+      "action": "Restore mission framework JSON to re-enable mission content."
+    },
+    {
+      "path": "res://data/chaos/wanted.json",
+      "module": "Wanted system",
+      "action": "Restore wanted JSON to re-enable heat configuration."
+    },
+    {
+      "path": "res://data/dialogue/voice_cast.json",
+      "module": "Voice casting",
+      "action": "Restore voice casting JSON; dialogue text can still be used."
+    }
+  ]
+}

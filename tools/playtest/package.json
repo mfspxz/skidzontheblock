@@ -1,0 +1,9 @@
+{
+  "name": "skidz-playtest",
+  "private": true,
+  "type": "module",
+  "description": "WO-P embodied playtest pipeline: persona bots driving the real dist/ bundle through real inputs (docs/SOTA-AGENT-PLAYTESTING.md).",
+  "dependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

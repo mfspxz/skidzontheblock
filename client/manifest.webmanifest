@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "SKIDZ ON THE BLOCK",
+  "short_name": "SKIDZ",
+  "description": "A fictional, offline-first top-down adventure on the block.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0f0f1d",
+  "theme_color": "#1a1a2e",
+  "categories": ["games"],
+  "icons": [
+    {
+      "src": "assets/benchmark/player.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/benchmark/player.png",
+      "sizes": "256x320",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="384" viewBox="0 0 640 384">
+  <defs>
+    <radialGradient id="smoke"><stop stop-color="#8a779f" stop-opacity=".85"/><stop offset="1" stop-color="#35145D" stop-opacity=".15"/></radialGradient>
+    <radialGradient id="blast"><stop stop-color="#F5E84A"/><stop offset=".45" stop-color="#FF941F"/><stop offset="1" stop-color="#E927A9" stop-opacity=".1"/></radialGradient>
+    <linearGradient id="boost" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#28D6DC" stop-opacity="0"/><stop offset=".5" stop-color="#28D6DC"/><stop offset="1" stop-color="#E927A9"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g font-family="monospace" font-size="11" font-weight="bold" fill="#77717B" text-anchor="middle">
+    <text x="85" y="176">SMOKE</text><text x="256" y="176">SPARKS</text><text x="427" y="176">IMPACT</text>
+    <text x="85" y="366">DUST</text><text x="256" y="366">WATER</text><text x="427" y="366">BOOST</text><text x="570" y="366">EXPLOSION</text>
+  </g>
+  <g stroke="#171426" stroke-width="4" stroke-linejoin="round">
+    <path d="M33 130Q7 106 34 87Q17 56 51 55Q53 23 82 40Q104 12 121 44Q156 43 145 73Q168 97 140 112Q135 148 103 134Q75 158 58 132Z" fill="url(#smoke)"/>
+    <path d="M52 111Q39 90 62 82Q56 61 82 65Q100 48 113 70Q134 83 116 99Q108 124 86 111Q69 129 52 111Z" fill="#77717B" opacity=".45"/>
+    <path d="M256 32L266 80 301 48 279 94 324 92 278 111 307 150 265 121 247 163 248 119 198 143 232 106 190 82 239 90Z" fill="#F5E84A" filter="url(#glow)"/>
+    <path d="M256 62L262 96 285 80 270 105 294 117 263 114 256 143 248 114 222 119 241 101 225 78 250 91Z" fill="#FF941F"/>
+    <path d="M426 24L443 67 477 41 463 82 497 91 460 108 482 145 441 125 427 166 412 126 372 148 393 108 356 89 398 79 380 39 416 62Z" fill="#E927A9"/>
+    <path d="M427 51L439 82 467 72 450 96 471 116 440 112 426 143 416 112 387 119 404 96 386 72 415 82Z" fill="url(#blast)"/>
+    <path d="M25 303Q14 278 45 277Q38 249 70 259Q88 231 107 257Q140 249 143 280Q164 300 136 315Q101 339 46 323Z" fill="#8b745e"/>
+    <path d="M43 305Q71 288 122 302M55 318L115 315" fill="none" stroke="#c19a6c" stroke-width="5"/>
+    <path d="M196 317Q229 302 211 278Q242 287 249 239Q265 278 278 259Q275 294 310 305Q284 311 295 337Q264 323 252 348Q240 322 209 338Q223 318 196 317Z" fill="#28D6DC" opacity=".85"/>
+    <path d="M225 314Q251 298 247 271Q266 301 282 310Q257 312 253 330Q246 313 225 314Z" fill="#c8ffff" opacity=".7"/>
+    <path d="M350 320L454 235 397 310 490 271 405 335 471 326 385 352Z" fill="url(#boost)" filter="url(#glow)"/>
+    <path d="M363 289L405 249M413 346L482 304M353 344L381 325" fill="none" stroke="#F5E84A" stroke-width="4"/>
+  </g>
+  <g stroke="#171426" stroke-width="4" stroke-linejoin="round">
+    <path d="M570 235L583 270 613 251 600 284 630 295 598 307 614 339 583 323 570 353 557 323 526 340 541 308 512 295 542 282 528 251 558 270Z" fill="url(#blast)" filter="url(#glow)"/>
+    <circle cx="570" cy="296" r="25" fill="#FF941F"/>
+    <circle cx="570" cy="296" r="12" fill="#F5E84A"/>
+  </g>
+  <g fill="none" stroke="#f6e9db" stroke-width="3" opacity=".55"><path d="M43 68Q57 48 72 51M229 102L242 96M402 89L415 73M222 319L236 313M373 322L403 295M548 278L558 267"/></g>
+</svg>

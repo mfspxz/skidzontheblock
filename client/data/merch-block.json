@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "title": "Merch Block",
+  "source": {
+    "geometry": "Modeled sidewalk placements anchored to the OpenStreetMap-derived street grid; not surveyed encampment locations.",
+    "commerce": "Fictional, deterministic local simulation. Inventory, prices, vendors, and sales records are invented; no live sales or personal data.",
+    "offline": true
+  },
+  "layouts": {
+    "hastings-south": {
+      "avenue": "Hastings Street",
+      "from": "Main Street",
+      "to": "Gore Avenue",
+      "side": "south",
+      "maximumAlong": 0.5
+    },
+    "main-east": {
+      "crossStreet": "Main Street",
+      "from": "Hastings Street",
+      "to": "Pender Street",
+      "side": "east",
+      "maximumAlong": 1
+    }
+  },
+  "stalls": [
+    {
+      "id": "blanket-main-01",
+      "name": "Mira's Dry Blankets",
+      "vendor": "MIRA",
+      "kind": "blanket",
+      "layout": "hastings-south",
+      "along": 0.08,
+      "color": "#e927a9",
+      "greeting": "Dry layers, fair prices, no lectures.",
+      "inventory": [
+        {
+          "itemId": "blanket",
+          "label": "woven blanket",
+          "stock": 6,
+          "buyPrice": 8,
+          "sellPrice": 4
+        },
+        {
+          "itemId": "wool_socks",
+          "label": "wool socks",
+          "stock": 8,
+          "buyPrice": 3,
+          "sellPrice": 1
+        },
+        {
+          "itemId": "soup",
+          "label": "emergency soup",
+          "stock": 3,
+          "buyPrice": 4,
+          "sellPrice": 2
+        }
+      ]
+    },
+    {
+      "id": "cardboard-main-02",
+      "name": "Roland's Flat-Pack Fortunes",
+      "vendor": "ROLAND",
+      "kind": "cardboard",
+      "layout": "hastings-south",
+      "along": 0.2,
+      "color": "#ff941f",
+      "greeting": "Every box has already moved out twice.",
+      "inventory": [
+        {
+          "itemId": "cardboard",
+          "label": "dry cardboard",
+          "stock": 10,
+          "buyPrice": 2,
+          "sellPrice": 1
+        },
+        {
+          "itemId": "collectible",
+          "label": "municipal bottle cap",
+          "stock": 4,
+          "buyPrice": 9,
+          "sellPrice": 5
+        }
+      ]
+    },
+    {
+      "id": "bag-main-03",
+      "name": "Jo's Bag Exchange",
+      "vendor": "JO",
+      "kind": "bag",
+      "layout": "hastings-south",
+      "along": 0.32,
+      "color": "#28d6dc",
+      "greeting": "Bags, phones, and absolutely no provenance paperwork.",
+      "inventory": [
+        {
+          "itemId": "bag",
+          "label": "reusable street bag",
+          "stock": 7,
+          "buyPrice": 5,
+          "sellPrice": 2
+        },
+        {
+          "itemId": "phone",
+          "label": "fictional used phone",
+          "stock": 3,
+          "buyPrice": 14,
+          "sellPrice": 8
+        },
+        {
+          "itemId": "soup",
+          "label": "emergency soup",
+          "stock": 4,
+          "buyPrice": 4,
+          "sellPrice": 2
+        },
+        {
+          "itemId": "green_label",
+          "label": "Green Label",
+          "stock": 6,
+          "buyPrice": 5,
+          "sellPrice": 7
+        },
+        {
+          "itemId": "weed",
+          "label": "Weed",
+          "stock": 3,
+          "buyPrice": 10,
+          "sellPrice": 6
+        }
+      ]
+    },
+    {
+      "id": "blanket-half-gore-04",
+      "name": "Eileen's Comfort Counter",
+      "vendor": "EILEEN",
+      "kind": "blanket",
+      "layout": "hastings-south",
+      "along": 0.42,
+      "color": "#f5e84a",
+      "greeting": "Warmth first. Accounting eventually, dear.",
+      "inventory": [
+        {
+          "itemId": "blanket",
+          "label": "patchwork blanket",
+          "stock": 5,
+          "buyPrice": 9,
+          "sellPrice": 4
+        },
+        {
+          "itemId": "wool_socks",
+          "label": "wool socks",
+          "stock": 6,
+          "buyPrice": 3,
+          "sellPrice": 1
+        }
+      ]
+    },
+    {
+      "id": "cardboard-half-gore-05",
+      "name": "Breeki's Cardboard Cabaret",
+      "vendor": "BREEKI",
+      "kind": "cardboard",
+      "layout": "hastings-south",
+      "along": 0.49,
+      "color": "#e927a9",
+      "greeting": "GOOP BADGER! Premium corrugated real estate!",
+      "inventory": [
+        {
+          "itemId": "cardboard",
+          "label": "extra-wide cardboard",
+          "stock": 8,
+          "buyPrice": 3,
+          "sellPrice": 1
+        },
+        {
+          "itemId": "bag",
+          "label": "collapsible supply bag",
+          "stock": 4,
+          "buyPrice": 6,
+          "sellPrice": 3
+        },
+        {
+          "itemId": "collectible",
+          "label": "rare municipal bottle cap",
+          "stock": 2,
+          "buyPrice": 11,
+          "sellPrice": 6
+        }
+      ]
+    },
+    {
+      "id": "bag-main-pender-06",
+      "name": "Devon's Carry-All Cooperative",
+      "vendor": "DEVON",
+      "kind": "bag",
+      "layout": "main-east",
+      "along": 0.18,
+      "color": "#28d6dc",
+      "greeting": "Your sandwich needs a bag. Its cameras need a lawyer.",
+      "inventory": [
+        {
+          "itemId": "bag",
+          "label": "reinforced tote bag",
+          "stock": 6,
+          "buyPrice": 6,
+          "sellPrice": 3
+        },
+        {
+          "itemId": "phone",
+          "label": "fictional used phone",
+          "stock": 2,
+          "buyPrice": 15,
+          "sellPrice": 8
+        }
+      ]
+    },
+    {
+      "id": "blanket-main-pender-07",
+      "name": "Rita's Rain Check",
+      "vendor": "RITA",
+      "kind": "blanket",
+      "layout": "main-east",
+      "along": 0.4,
+      "color": "#ff941f",
+      "greeting": "The rain checks are wet. The blankets are not.",
+      "inventory": [
+        {
+          "itemId": "blanket",
+          "label": "rain-lined blanket",
+          "stock": 5,
+          "buyPrice": 10,
+          "sellPrice": 5
+        },
+        {
+          "itemId": "soup",
+          "label": "emergency soup",
+          "stock": 5,
+          "buyPrice": 4,
+          "sellPrice": 2
+        }
+      ]
+    },
+    {
+      "id": "cardboard-main-pender-08",
+      "name": "Marty's Corrugated Exchange",
+      "vendor": "MARTY",
+      "kind": "cardboard",
+      "layout": "main-east",
+      "along": 0.63,
+      "color": "#e0f780",
+      "greeting": "Cardboard is just a ditch with better posture.",
+      "inventory": [
+        {
+          "itemId": "cardboard",
+          "label": "investment-grade cardboard",
+          "stock": 9,
+          "buyPrice": 3,
+          "sellPrice": 1
+        },
+        {
+          "itemId": "ditch_share",
+          "label": "framed ditch share",
+          "stock": 2,
+          "buyPrice": 7,
+          "sellPrice": 2
+        },
+        {
+          "itemId": "collectible",
+          "label": "municipal bottle cap",
+          "stock": 3,
+          "buyPrice": 9,
+          "sellPrice": 5
+        }
+      ]
+    },
+    {
+      "id": "bag-main-pender-09",
+      "name": "Uncle Len's Corrected Opinions",
+      "vendor": "UNCLE LEN",
+      "kind": "bag",
+      "layout": "main-east",
+      "along": 0.84,
+      "color": "#f5e84a",
+      "greeting": "Mira checked my math. The bags are cheaper now.",
+      "inventory": [
+        {
+          "itemId": "bag",
+          "label": "patched shopping bag",
+          "stock": 5,
+          "buyPrice": 4,
+          "sellPrice": 2
+        },
+        {
+          "itemId": "wool_socks",
+          "label": "wool socks",
+          "stock": 7,
+          "buyPrice": 3,
+          "sellPrice": 1
+        },
+        {
+          "itemId": "blanket",
+          "label": "small woven blanket",
+          "stock": 3,
+          "buyPrice": 8,
+          "sellPrice": 4
+        },
+        {
+          "itemId": "green_label",
+          "label": "Green Label",
+          "stock": 4,
+          "buyPrice": 5,
+          "sellPrice": 7
+        },
+        {
+          "itemId": "black_market",
+          "label": "Black Market",
+          "stock": 3,
+          "buyPrice": 12,
+          "sellPrice": 8
+        }
+      ]
+    }
+  ],
+  "registry": {
+    "source": "U-036 merch registry: the data home for the block's commerce terms. Every itemId traded on the block — stall inventory, vendor lines, the package's named economy goods — carries exactly one line here. A line either resolves to the v1-economy.js catalog (resolvesTo 'catalog': the good lives in the player's economy, priced by the catalog, sealed in the economy's history) or is named 'registry-only' (a stall or vendor good the player economy does not carry; its trades seal in the merch book, and vendor stock stays in the vendor's own ledger per the U-034 ruling). Prices are data and state, never rolls (chance doctrine).",
+    "benchmarkGood": "black_market",
+    "blanketTerms": {
+      "goods": [
+        "black_market"
+      ],
+      "zoneKinds": [
+        "merch-blanket"
+      ],
+      "buyDiscount": 0.25,
+      "note": "The blanket discount (production package U-038): on merch-blanket ground (the corners record's merch-blanket zones — the package's 'merch_blanket' flag), the benchmark good prices at catalog x (1 - 0.25): Black Market $12 -> $9. Off blanket ground the same good prices at catalog. One pricing core (v1-economy.js blanketPriceFor) serves the merch zone check and the dealer ask in npc.js."
+    },
+    "streetTax": {
+      "byZone": {
+        "merch_block_south": 0.1
+      },
+      "applied": true,
+      "appliedBy": "U-039",
+      "note": "Zone street-tax rates as DATA (production package U-036: the 10% rate stored in merch-block.json zone tax rates). U-036 stored the rate and applied nothing. U-039 applies it (systems/trust.js, the package's file list): a sale settled through the economy on taxed ground accrues tax owed at the zone's rate, sealed into the sale's ledger entry; past $15 owed the City white trucks come in 10 minutes; the next sale under the trucks is confiscated at the package's 20% — that cut to the City, the remainder to the dealer, none to the player — and a tax notice entry lands in the economy ledger. The byZone rate is the accrual rate; the trigger, delay, and confiscation split are the package's U-039 figures, held in trust.js."
+    },
+    "lines": [
+      {
+        "itemId": "blanket",
+        "resolvesTo": "registry-only",
+        "label": "blankets",
+        "note": "Stall good (Mira, Eileen, Rita, Uncle Len). Not a player-catalog item; stall trades seal in the merch book."
+      },
+      {
+        "itemId": "wool_socks",
+        "resolvesTo": "registry-only",
+        "label": "wool socks",
+        "note": "Stall good. Registry-only, as above."
+      },
+      {
+        "itemId": "cardboard",
+        "resolvesTo": "registry-only",
+        "label": "cardboard",
+        "note": "Stall good (Roland, Breeki, Marty). Registry-only, as above."
+      },
+      {
+        "itemId": "bag",
+        "resolvesTo": "registry-only",
+        "label": "bags",
+        "note": "Stall good (Jo, Devon, Uncle Len). Registry-only, as above."
+      },
+      {
+        "itemId": "soup",
+        "resolvesTo": "catalog",
+        "label": "emergency soup",
+        "note": "Catalog item (v1-economy.js 'soup'). Stall prices are stall data and may differ from the catalog's; the item is one item in both books."
+      },
+      {
+        "itemId": "phone",
+        "resolvesTo": "catalog",
+        "label": "fictional used phone",
+        "note": "Catalog item ('phone'). As above."
+      },
+      {
+        "itemId": "collectible",
+        "resolvesTo": "catalog",
+        "label": "municipal bottle cap",
+        "note": "Catalog item ('collectible'). As above."
+      },
+      {
+        "itemId": "ditch_share",
+        "resolvesTo": "catalog",
+        "label": "ditch share",
+        "note": "Catalog item ('ditch_share'). As above."
+      },
+      {
+        "itemId": "green_label",
+        "resolvesTo": "catalog",
+        "label": "Green Label",
+        "note": "The package's named economy good (U-036 test): a $5 bag bought from a vendor, resold to a dealer at $7 — catalog buyPrice 5 / sellPrice 7 in v1-economy.js, hash-sealed in the economy's history."
+      },
+      {
+        "itemId": "black_market",
+        "resolvesTo": "catalog",
+        "label": "Black Market",
+        "note": "The registry's benchmark good: catalog buyPrice $12 (the U-037 fixed price), priced at $9 on merch-blanket ground under blanketTerms. Catalog sellPrice $8 is the standing dealer buyback under the $12 ask."
+      },
+      {
+        "itemId": "weed",
+        "resolvesTo": "catalog",
+        "label": "Weed",
+        "note": "The block's luxury (dialogue dlg-116: the tribes do not move luxuries — luxuries move themselves). A catalog item (v1-economy.js 'weed', buyPrice $10 / sellPrice $6) stocked on the blanket at Jo's Bag Exchange (bag-main-03) at exactly the catalog prices, finite ×3: the blanket is where everything on the block sells, and the luxury is no exception. Dealing converts a held unit to a dealt weed bag (DEALING_DIALS.catalogProducts weed → weed); the sale side is the dealing price (CONFIG weedPrice $100 — the landlord-blush margin dlg-116 names). No tribe, dealer ask, or vendor book carries it."
+      },
+      {
+        "itemId": "syringes",
+        "resolvesTo": "registry-only",
+        "label": "syringes",
+        "note": "Tina's vendor line (U-034). NOT admitted to the player catalog (coordinator ruling (c)): her stock is tracked in her vendor ledger, in the economy's history shape, and Economy.addItem('syringes') keeps refusing 'unknown-item'."
+      },
+      {
+        "itemId": "snacks",
+        "resolvesTo": "registry-only",
+        "label": "Snacks",
+        "note": "Eli's bench-vendor line (U-037): the $3 half of the train-fed slot (5x Black Market at the $12 catalog ask + 3x Snacks at $3, both in his vendorCycles record). Registry-only under the same ruling (c) as syringes: his stock is tracked in his vendor ledger, never in the player catalog."
+      }
+    ]
+  },
+  "vendorCycles": [
+    {
+      "identityId": "tina_2010",
+      "merch": "syringes",
+      "parStock": 5,
+      "soldPerStop": 1,
+      "alleySupply": 20,
+      "laneY": 137540,
+      "homeAlongInZone": 0.62,
+      "source": "U-034 vendor cycle data for the tina_2010 identity (client/data/npc-routines.json). laneY is the centre of the east-west lane crossing the merch block, measured from DTES_ALLEYS bounds (y 2737.85-2801.7) in the playable frame. Stock numbers are dealt data, not rolls: she holds out her crate at the selling stop, sells soldPerStop over the stop, walks the rest back to the lane at the restocking stop, and refills to parStock from the alley supply. Fictional simulation bookkeeping only."
+    },
+    {
+      "identityId": "eli_2018",
+      "feed": "train",
+      "merch": "black_market",
+      "stationStop": "Main Street-Science World",
+      "goods": [
+        {
+          "itemId": "black_market",
+          "parStock": 5,
+          "price": 12
+        },
+        {
+          "itemId": "snacks",
+          "parStock": 3,
+          "price": 3
+        }
+      ],
+      "soldPerStop": 1,
+      "homeAlongInZone": 0.5,
+      "source": "U-037 train-fed vendor data for the eli_2018 identity (client/data/npc-routines.json): the bench vendor on benches_south whose slot the SkyTrain fills. The package's slot, verbatim: 5x 'Black Market' (fixed price $12 — the catalog ask, U-036) and 3x 'Snacks' ($3). Stock numbers are dealt data, not rolls: he starts the day empty, an arrival at his station while he is short fills the slot to par, and he sells soldPerStop off the top good at each selling stop. His need state is read off the books (empty = hungry, stocked = supplied) — the package's 30%/80% state rolls are superseded by the chance doctrine. Fictional simulation bookkeeping only."
+    }
+  ]
+}

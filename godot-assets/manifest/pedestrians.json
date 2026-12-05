@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "a02_pedestrians",
+  "authorship": "A02 / original hand-authored pixel-grid vector art",
+  "generation_source": "Original integer-aligned SVG geometry; no downloaded, commercial, game, or film assets",
+  "format": "svg",
+  "projection": "orthogonal_top_down",
+  "shape_rendering": "crispEdges",
+  "texture_filter": "nearest",
+  "transparent_background": true,
+  "frame": {
+    "width": 32,
+    "height": 48,
+    "origin": "top_left",
+    "foot_anchor": [16, 44]
+  },
+  "direction": "south",
+  "idle_only": true,
+  "dependencies": [],
+  "variants": [
+    {
+      "id": "rain_commuter",
+      "display_name": "Rain Commuter",
+      "file": "assets/art/characters/pedestrians/rain_commuter.svg",
+      "markers": ["acid_yellow_hood", "reflective_cyan_zip", "green_tote"],
+      "accent": "#F5E84A"
+    },
+    {
+      "id": "market_shopper",
+      "display_name": "Market Shopper",
+      "file": "assets/art/characters/pedestrians/market_shopper.svg",
+      "markers": ["hair_bun", "orange_scarf", "produce_bags"],
+      "accent": "#52634B"
+    },
+    {
+      "id": "skater",
+      "display_name": "Skater",
+      "file": "assets/art/characters/pedestrians/skater.svg",
+      "markers": ["backward_cyan_cap", "magenta_tee", "carried_orange_deck"],
+      "accent": "#E927A9"
+    },
+    {
+      "id": "punk",
+      "display_name": "Punk",
+      "file": "assets/art/characters/pedestrians/punk.svg",
+      "markers": ["magenta_mohawk", "studded_violet_jacket", "ripped_denim"],
+      "accent": "#E927A9"
+    },
+    {
+      "id": "helmet_cyclist",
+      "display_name": "Helmeted Cyclist",
+      "file": "assets/art/characters/pedestrians/helmet_cyclist.svg",
+      "markers": ["vented_cyan_helmet", "orange_visibility_vest", "reflective_stripes"],
+      "accent": "#28D6DC"
+    },
+    {
+      "id": "night_worker",
+      "display_name": "Night Worker",
+      "file": "assets/art/characters/pedestrians/night_worker.svg",
+      "markers": ["orange_cap", "reflective_blue_workwear", "silver_thermos"],
+      "accent": "#FF941F"
+    }
+  ],
+  "integration": "Optional south-facing Sprite2D skins; preserve existing NPC drawing and behavior when an SVG import is unavailable."
+}

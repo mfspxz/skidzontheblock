@@ -1,0 +1,19 @@
+{
+ "baseline_branch": "release-v16",
+ "files": {
+  "client/js/main.js": "2feefdbae162c9b9c9d3de9c3a38d3d274bf388e9041f59b0cbd02254e1f80df",
+  "client/js/npc.js": "60169be043512182d1a17ffa55acc1ce932d53da09aaae08408da75826434b07",
+  "client/js/v1-entities.js": "444ff438fadb49dfb33e47564eb85c797fbcbf545e530e67876121e92bd01c5f",
+  "client/js/ui.js": "a939320e97bd89f80d07af7862ea5b6c40d8a17e44886de30297f425f387cfeb",
+  "client/js/transit.js": "c0a524e6be365bcda838648514f66457b2675ab056950fa4bf1c8d01b886bbb3",
+  "client/js/jobs.js": "0a12c560d5ef6907616ddd40995a88ae300c8da2b4a532132880ced461eb7581",
+  "client/js/player.js": "292ce2a0ebbdab50dfd4ef1eadb3ffcdf49c1aa1ec5f357337b0c80a27b573f9",
+  "client/js/v1.js": "435eaee04e05d9393b8c07fc4352a41a698582b8888c2f78a40aab3ff5735c89",
+  "client/js/map.js": "e8f141bdf8e311b2c53d5ab8e44737238211f930900a34120fb7a7a795f48c86",
+  "client/index.html": "9e578c9452c08ab351b96d0222de52fb4636395dcce652d3a8fd4049eaa980f7",
+  "client/js/config.js": "61cb3dd06109c1809a5a160f1466b95499800c2d2fa3396762fe3479b92fe084"
+ },
+ "prompt_sha256": "6df3c5f18344cd3d1843f117682f708d68c5f80eb518aa51f35f8729c05f6f9e",
+ "packet_sha256": "3d2294abbf904260ad3cff422b29a16e9178f1ead05291fe8ec48c6fce0dc7c0",
+ "packet_chars": 610231
+}

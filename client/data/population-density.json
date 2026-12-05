@@ -1,0 +1,2082 @@
+{
+  "model": "skidz-population-density",
+  "version": 1,
+  "generated": "2026-11-23",
+  "retrievalDate": "2026-11-23",
+  "units": "people present (instantaneous) in the zone during that hour - a range [low, high], not a flow and not a daily total",
+  "purpose": "Street-population model for SkidZ: how many people are plausibly present in each zone, hour by hour, weekday vs weekend, so streets ebb, flow and fill with real plausible numbers. Evidence base: docs/DENSITY-SOURCES.md. Derivation: receipts/DENSITY.md.",
+  "method": "people_present(hour) = floor + (peak - floor) x shape(hour), computed independently for the low and high ends and rounded to the nearest 5. peak/floor per zone are anchored to the cited counts (residents, SRO stock, homeless counts, service visit volumes, pedestrian counts, station boardings); shape is the zone's normalized daily rhythm. Figures labelled DERIVED in zone notes are modelled from those anchors - no hourly people-present count exists for any DTES zone (see coverage statement in receipts/DENSITY.md). Conflicting sources are reported side by side in docs/DENSITY-SOURCES.md and never averaged; where anchors conflict, the range widens instead.",
+  "modifiers": {
+    "chequeDay": {
+      "appliesTo": [
+        "main-hastings-crossroads",
+        "hastings-corridor",
+        "dtes-core",
+        "oppenheimer"
+      ],
+      "when": "BC income assistance payment day (the last Wednesday of each month) and the two following days",
+      "paymentDayMultiplier": [
+        1.25,
+        1.4
+      ],
+      "followingDaysMultiplier": [
+        1.15,
+        1.25
+      ],
+      "basis": "DERIVED from the cheque-effect literature: fatal overdoses +40% in the days after payment (S30); a DTES service saw visits +55% on cheque day and +25% on surrounding days (S31, small-n). These measure harm/service use, not presence directly - the multiplier is a modelled pulse, stated as a range, and is the model's most uncertain modifier.",
+      "sources": [
+        "S30",
+        "S31"
+      ]
+    },
+    "summer": {
+      "appliesTo": [
+        "gastown"
+      ],
+      "when": "July-August",
+      "multiplier": [
+        1.2,
+        1.35
+      ],
+      "basis": "The Water St counts behind the Gastown curves were collected in July-August 2024/2025 (S20-S22) and the curves are discounted to annual-typical; this modifier recovers counted summer levels.",
+      "sources": [
+        "S20",
+        "S21",
+        "S22"
+      ]
+    },
+    "events": {
+      "appliesTo": [
+        "chinatown",
+        "gastown"
+      ],
+      "when": "Major BC Place / Rogers Arena event days and evenings",
+      "note": "Stadium-Chinatown Station boardings grew +29% in 2024 on events and +116% over the Taylor Swift period (S26). No defensible zone-presence multiplier can be derived from station boardings alone, so none is given - event spikes are flagged, not faked.",
+      "sources": [
+        "S26",
+        "S23"
+      ]
+    },
+    "festivals": {
+      "appliesTo": [
+        "chinatown",
+        "gastown"
+      ],
+      "when": "Festival days (Chinatown Festival, Light Up Chinatown, Gastown Grand Prix, car-free Sundays)",
+      "note": "Festival attendance (S38: 50,000-60,000 over 2 days; S39: 5,000-20,000 over 2 days; S40: 20,000-40,000 single evening; S22: ~26,700 counted per pedestrian Sunday) replaces the baseline curve for the affected blocks - it is an order of magnitude above baseline and is NOT folded into these curves.",
+      "sources": [
+        "S38",
+        "S39",
+        "S40",
+        "S22"
+      ]
+    }
+  },
+  "wastewaterNote": "Zack asked for wastewater: it cannot size these zones. Statistics Canada's Canadian Wastewater Survey reports drug loads per 1,000 people using census population as an INPUT, at Metro Vancouver sewershed scale (norfentanyl 4-5x other cities, 2022-23, S32). No DTES catchment exists and none can be derived from the published data - stated plainly rather than worked around.",
+  "mobilityNote": "Evo (>2,300 vehicles in Vancouver, ~250,000 BC members), Mobi (>1,000,000 trips/yr, 2023-2025) and Lime (863,357 rides in 2025 per City snapshot; launched on the east side incl. Strathcona in Sep 2024) publish system-wide figures only - no DTES/Gastown/Chinatown cut exists in any source found (S33-S35). They corroborate a busy street-presence background; they are not zone inputs.",
+  "sources": [
+    {
+      "id": "S01",
+      "name": "Downtown Eastside Local Area Profile 2013 / DTES Plan sub-area populations (2011 Census)",
+      "publisher": "City of Vancouver",
+      "url": "https://vancouver.ca/files/cov/profile-dtes-local-area-2013.pdf",
+      "credibility": "Official municipal profile, Statistics Canada custom tabulation. Sub-area split (Oppenheimer 6,108; Strathcona 5,760; Victory Square 2,103; Chinatown 1,277; Industrial 552; Thornton Park 220; total 18,477) cross-checked via DTES Plan open-house boards and The Donum Group's summary of the Plan (https://www.thedonumgroup.ca/neighbourhoods/downtown-eastside). Gastown sub-area figure 2,457 seen only in chart OCR - flagged UNVERIFIED."
+    },
+    {
+      "id": "S02",
+      "name": "Downtown Eastside (DTES) Plan Implementation Progress, memorandum Oct 20 2020 (18,500 in 2011 to 19,950 in 2016, Stats Canada)",
+      "publisher": "City of Vancouver",
+      "url": "https://Vancouver.ca/files/cov/2020-10-06-dtes-plan-implementation-progress.pdf",
+      "credibility": "Official municipal report, census-attributed."
+    },
+    {
+      "id": "S03",
+      "name": "BC Community Health Service Area Profile 3221 Downtown Eastside (19,960 people, 2016 Census, 4 km2 incl. Gastown+DTES+Strathcona)",
+      "publisher": "PHSA / BC Ministry of Health",
+      "url": "http://communityhealth.phsa.ca/CHSAHealthProfiles/PdfGenerator/Downtown Eastside",
+      "credibility": "Official provincial health profile republishing Statistics Canada 2016. Geography differs from the City plan area - the 19,960 vs 19,950 gap is boundary, not error."
+    },
+    {
+      "id": "S04",
+      "name": "Downtown - Social Indicators and Trends Profile, 2025 Edition (Downtown local area 69,705 people 2021; density 188/ha)",
+      "publisher": "City of Vancouver",
+      "url": "https://Vancouver.Ca/files/cov/social-indicators-profile-downtown.pdf",
+      "credibility": "Official municipal, Statistics Canada via Community Data Program. Downtown local area includes CBD/Yaletown - context only, not a DTES figure."
+    },
+    {
+      "id": "S05",
+      "name": "Strathcona - Social Indicators and Trends Profile, 2025 Edition (13,235 people 2021; density 34/ha)",
+      "publisher": "City of Vancouver",
+      "url": "https://Vancouver.Ca/files/cov/social-indicators-profile-strathcona.pdf",
+      "credibility": "Official municipal, Statistics Canada via Community Data Program."
+    },
+    {
+      "id": "S06",
+      "name": "Chinatown Transformation: CHAMP Strategic Framework, Council Report Jun 8 2022 (Chinatown 1,821 residents 2016; density 108/ha)",
+      "publisher": "City of Vancouver",
+      "url": "https://council.vancouver.ca/20220608ag/documents/cfsc1_000.pdf",
+      "credibility": "Official municipal, 2016 Census appendix. Study area = HA-1/HA-1A historic zones."
+    },
+    {
+      "id": "S07",
+      "name": "VancouverCensus.com census-tract aggregations (Gastown tract 0059.17: ~5,200 people 2021, 9,182/km2; Chinatown tract 0059.18: 2,943 people 2021, 13,701/km2)",
+      "publisher": "VancouverCensus.com (secondary aggregator of Statistics Canada tract data)",
+      "url": "https://vancouvercensus.com/community/gastown.html",
+      "credibility": "Secondary aggregator, NOT an official StatCan/City page. Tract boundaries differ from City study areas - conflicts with S01/S06 are geographic. Use with the caveat attached."
+    },
+    {
+      "id": "S08",
+      "name": "Housing Needs Report Consideration for DTES Policy Amendments, May 2022 (6,681 SRO units, 7,000+ tenants, Low Income Housing Survey 2019)",
+      "publisher": "City of Vancouver",
+      "url": "https://vancouver.ca/files/cov/2022-05-11-housing-needs-report-consideration-for-downtown-eastside.pdf",
+      "credibility": "Official municipal."
+    },
+    {
+      "id": "S09",
+      "name": "BC Government news release 2024HOUS0078 (88 privately owned SRO hotels in DTES with ~3,600 beds; 6,500+ SRO spaces citywide, 2024)",
+      "publisher": "Government of British Columbia",
+      "url": "https://news.gov.bc.ca/releases/2024HOUS0078-000740",
+      "credibility": "Official provincial."
+    },
+    {
+      "id": "S10",
+      "name": "DTES Directions and Initiatives: Progress Updates, Council Presentation Nov 4 2025 (169 SRO buildings, ~7,400 rooms designated under SRA By-Law)",
+      "publisher": "City of Vancouver",
+      "url": "https://council.vancouver.ca/20251104/documents/r2presentation.pdf",
+      "credibility": "Official municipal, newest SRO count; denominator is designated rooms, not occupied units - differs from S08 by definition."
+    },
+    {
+      "id": "S11",
+      "name": "2023 Homeless Count: Vancouver (2,420 people; 605 unsheltered; 1,815 sheltered; PiT Mar 8-9 2023)",
+      "publisher": "Metro Vancouver Homeless Count / Lu'ma Native Housing Society / HSABC for City of Vancouver",
+      "url": "https://council.vancouver.ca/20231031/documents/regu20231031p1_2023_Homeless_Count.pdf",
+      "credibility": "Official point-in-time count; the report itself notes PiT undercounts. Citywide - no DTES neighbourhood breakdown published."
+    },
+    {
+      "id": "S12",
+      "name": "2025 Homeless Count - Vancouver, Council Report Apr 14 2026 (2,715 people; 763 unsheltered; +12% vs 2023; report estimates up to 20% undercount)",
+      "publisher": "City of Vancouver / Lu'ma / HSABC",
+      "url": "https://council.vancouver.ca/20260414/documents/r1.pdf",
+      "credibility": "Official point-in-time count, same methodology as S11."
+    },
+    {
+      "id": "S13",
+      "name": "Homelessness in Vancouver: Numbers, Trends, Analysis for 2024 (alternative estimate 4,094 unhoused, from 3,500 income-assistance No Fixed Address + 17%)",
+      "publisher": "The Mainlander, citing Mapping the Carceral Housing Assemblage (SSHRC-funded)",
+      "url": "http://themainlander.com/2024/08/23/homelessness-in-vancouver-numbers-trends-analysis-for-2024/",
+      "credibility": "Academic/advocacy-adjusted estimate, NOT the official PiT - shows why S11/S12 are floors."
+    },
+    {
+      "id": "S14",
+      "name": "Downtown Eastside (DTES) Jobs and Economy Snapshot (21,105 people employed in DTES Plan area, 2016; 104 jobs/ha vs 33/ha citywide)",
+      "publisher": "City of Vancouver",
+      "url": "https://vancouver.ca/files/cov/jobs-and-economy-snapshot-dtes.pdf",
+      "credibility": "Official municipal, Statistics Canada 2018 special tabulation of Census 2016."
+    },
+    {
+      "id": "S15",
+      "name": "Vancouver's INSITE Service and Other Supervised Injection Sites: Final Report of the Expert Advisory Committee (average >600 visits/day, near capacity; 8,000+ unique visitors)",
+      "publisher": "Health Canada, Mar 2008 (Vancouver Coastal Health data)",
+      "url": "https://www.canada.ca/en/health-canada/corporate/about-health-canada/reports-publications/vancouver-insite-service-other-supervised-injection-sites-what-been-learned-research.html",
+      "credibility": "Official federal expert report."
+    },
+    {
+      "id": "S16",
+      "name": "Insite utilization 2012 (average 1,028 visits/day), Vancouver Coastal Health statistics via CMA submission on Bill C-2 (2015)",
+      "publisher": "Canadian Medical Association / Vancouver Coastal Health",
+      "url": "https://policybase.cma.ca/media/BriefPDF/BR2015-11.pdf?width=180&404=no-img.jpg",
+      "credibility": "Health-authority statistics via a national medical body - high; conflicts with S15/S17 by year and counting method, reported not averaged."
+    },
+    {
+      "id": "S17",
+      "name": "Insite 2017 (175,464 visits in the year, ~480 injection-room visits/day, 7,301 unique users), VCH figures via Wikipedia; VCH news release Jul 2017 reports 214,898 visits in the previous year",
+      "publisher": "Vancouver Coastal Health",
+      "url": "https://en.wikipedia.org/wiki/Insite",
+      "credibility": "Health-authority figures via secondary pages - medium-high. The 2016-17 totals (175,464 vs 214,898) conflict, likely visits vs injection-room visits; both reported."
+    },
+    {
+      "id": "S18",
+      "name": "East Hastings encampment counts (peak 180 structures Jul 2022; ~117 people sheltering outdoors Apr 2023; 90+ accepted housing)",
+      "publisher": "City of Vancouver news release Apr 5 2023 / BC Housing release 2023",
+      "url": "http://vancouver.ca/news-calendar/city-of-vancouver-to-bring-east-hastings-encampment-to-a-close.aspx",
+      "credibility": "Official municipal/provincial. Counts structures and people sheltering - a floor for street presence, not a total."
+    },
+    {
+      "id": "S19",
+      "name": "Encampment scale reporting (~200 people/day at the E Hastings encampment, UBC Wiki summary of Daily Hive coverage; ~400 unhoused community members and ~70 CRAB Park residents, MP Jenny Kwan open letter Aug 3 2022)",
+      "publisher": "UBC Wiki / Office of Jenny Kwan MP",
+      "url": "https://www.jennykwanndp.ca/open_letter_urgent_housing_crisis",
+      "credibility": "Mixed: academic wiki summary and an MP's advocacy letter - medium-low; conflicts with S18 are shown, not averaged."
+    },
+    {
+      "id": "S20",
+      "name": "Gastown Water Street Pedestrian Zone Pilot Update, Council Presentation Oct 23 2024 (Water St average daily pedestrians by block: 12,600 / 15,900 / 25,300 pre-pilot; 19,200 / 21,500 / 31,700 during pilot, Jul-Aug 2024, COV Traffic Counts; +35% overall, +56% weekdays, +15% weekends; visitor mix ~60% Metro locals, 37% tourists; Robson St comparator 34,000/day)",
+      "publisher": "City of Vancouver",
+      "url": "https://council.vancouver.ca/20241023/documents/pspc2_PDF.pdf?utm_source=www.vancitylookout.com&utm_medium=referral&utm_campaign=council-walked-back-the-water-street-pedestrianization-pilot-but-their-own-survey-data-shows-a-majority-supports-the-project",
+      "credibility": "Official municipal traffic counts - the strongest footfall series found for any zone in this model."
+    },
+    {
+      "id": "S21",
+      "name": "Memo - Updates on the Water St Pedestrian Zone Pilot, Aug 2 2024 (Saturday peak hour: 2,734 pedestrians Steam Clock block; 1,972 Carrall-Abbott block)",
+      "publisher": "City of Vancouver",
+      "url": "https://Vancouver.Ca/files/cov/2024-08-02-memo-updates-on-the-water-st-pedestrian-zone-pilot.pdf",
+      "credibility": "Official municipal memo, preliminary counts. Peak hour / daily total on the busiest block = 2,734 / 31,700 ~ 8.6% - the conversion used for instantaneous presence."
+    },
+    {
+      "id": "S22",
+      "name": "Gastown Pilot Findings, Summer 2025 (160,000+ people walking counted across 6 Sunday Pedestrian Zone Days, 10am-6pm)",
+      "publisher": "City of Vancouver, Gastown Public Spaces Plan",
+      "url": "http://syc.vancouver.ca/projects/gastown-public-spaces-plan/gastown-2025-pilot-findings-summary.pdf",
+      "credibility": "Official municipal monitoring. ~26,700 per Sunday is DERIVED (160,000 / 6), not stated in the source. Event Sundays, not a normal-Sunday baseline."
+    },
+    {
+      "id": "S23",
+      "name": "The top 10 busiest SkyTrain stations in 2024 (Waterfront 10,471,000 boardings; Stadium-Chinatown 4,929,000)",
+      "publisher": "TransLink (The Buzzer)",
+      "url": "https://buzzer.translink.ca/2025/05/the-top-10-busiest-skytrain-stations-in-2024/",
+      "credibility": "Primary transit authority. Boardings include transfers; annual/365 is not a unique-person count."
+    },
+    {
+      "id": "S24",
+      "name": "The top 10 busiest SkyTrain stations and bus routes of 2025 (Waterfront 10,684,000; Stadium-Chinatown 4,803,000); Main Street-Science World 3,620,000 (2025) via Wikipedia station list citing TransLink TSPR",
+      "publisher": "TransLink (The Buzzer) / Wikipedia",
+      "url": "https://buzzer.translink.ca/2026/06/the-top-10-busiest-skytrain-stations-and-bus-routes-of-2025/",
+      "credibility": "Primary for Waterfront/Stadium-Chinatown; Main Street figure is a secondary table reproducing TransLink data (below the Buzzer top-10 cutoff) - medium."
+    },
+    {
+      "id": "S25",
+      "name": "10 most-used SkyTrain stations and bus routes (2017 Transit Network Performance Review): average weekday boardings - Waterfront 37,500; Stadium-Chinatown 16,200; Main Street-Science World 14,300",
+      "publisher": "TransLink (The Buzzer)",
+      "url": "https://buzzer.translink.ca/?p=52664",
+      "credibility": "Primary transit authority, weekday grain - do not mix with annual figures."
+    },
+    {
+      "id": "S26",
+      "name": "Transit growth outpaces driving growth in Metro Vancouver, May 2025 (Stadium-Chinatown +29% ridership in 2024 on BC Place/Rogers Arena events; +116% over the Taylor Swift concert period)",
+      "publisher": "TransLink news release",
+      "url": "https://www.translink.ca/news/2025/may/transit%20growth%20outpaces%20driving%20growth%20in%20metro%20vancouver",
+      "credibility": "Primary transit authority. Establishes that Stadium-Chinatown flow is event-spiky, not steady-state."
+    },
+    {
+      "id": "S27",
+      "name": "SkyTrain hourly profile (Expo Line entries/exits by hour, 2011: midday ~40% of peak) and day-of-week scalars (Millennium Line counts 2005: Saturday boardings 65% of weekday, Sunday 48%), TransLink data reproduced in BART Station Access Policy Update",
+      "publisher": "BART / TransLink data",
+      "url": "https://analytics.bart.gov/sites/default/files/docs/BART%20Access%20Policy%20Update%20-%20Policy%20Context%20and%20Best%20Practices%20Review.pdf",
+      "credibility": "Secondary reproduction of TransLink counts - medium-high; the only hourly-shape evidence found for Vancouver transit. Dated (2005/2011) - used for shape, not volume."
+    },
+    {
+      "id": "S28",
+      "name": "State of Downtown 2024 (130,000 people working in the 90-block BIA district; 134,813 people living on the downtown peninsula; 300,000+ daily transit boardings claimed)",
+      "publisher": "Downtown Van (Downtown Vancouver BIA)",
+      "url": "https://www.dtvan.ca/wp-content/uploads/2024/04/State-of-Downtown-2024-Pages.pdf",
+      "credibility": "BIA report sourcing Environics Analytics / Statistics Canada - medium-high for its district; geography is the CBD west of the DTES, context only. Its Granville St visitor figure conflicts internally (44M headline vs 'over 40 million' body) - noted, not used."
+    },
+    {
+      "id": "S29",
+      "name": "State of Downtown 2025 as reported by Business in Vancouver (~106 million visits in 2024, -8%; 2.2 million unique visitors; peninsula population slightly under 141,000)",
+      "publisher": "Downtown Van via Business in Vancouver",
+      "url": "https://worldbytenews.com/downtown-vancouver-sees-decline-in-visits-from-workers-shoppers",
+      "credibility": "Secondary reporting of a BIA report; Environics mobile-data 'visits' are not counted pedestrians. Context only."
+    },
+    {
+      "id": "S30",
+      "name": "Cheque effect: illicit drug overdose deaths 40% higher in the days following income assistance payments (Otterstatter et al., Int J Drug Policy 2016, BC Centre for Disease Control); BC income assistance is paid monthly on the last Wednesday ('Welfare Wednesday')",
+      "publisher": "BC Centre for Disease Control / UBC",
+      "url": "https://www.arts.ubc.ca/news/a-sociologist-responds-to-the-overdose-crisis/",
+      "credibility": "Peer-reviewed study via university reporting - high for the existence and rough size of a post-payment activity/harm pulse; it measures overdoses, not street presence directly."
+    },
+    {
+      "id": "S31",
+      "name": "SisterSpace June 2017 evaluation update (visits 55% higher on cheque day, Jun 21 2017; 25% higher on surrounding days; small numbers, authors flag attribution as unclear)",
+      "publisher": "Atira Women's Resource Society",
+      "url": "http://www.atira.bc.ca/sites/default/files/June%20SisterSpace%20Evaluation%20Update.pdf",
+      "credibility": "Program evaluation, small-n - medium-low alone; consistent with S30's direction."
+    },
+    {
+      "id": "S32",
+      "name": "Measures of fentanyl consumption in the wastewater of Canadian cities, Jan 2022-Nov 2023 (Metro Vancouver norfentanyl load 4-5x all other participating cities, per 1,000 people/day)",
+      "publisher": "Statistics Canada, The Daily, Sep 6 2024 (Canadian Wastewater Survey)",
+      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/240906/dq240906b-eng.htm",
+      "credibility": "Primary federal statistical release - high. CRITICAL LIMIT: in the CWS, population is an INPUT denominator (census population served by the plant), not an output - wastewater cannot size the DTES. No DTES-scale wastewater catchment exists; the Iona Island plant serves ~600,000 people including all of Vancouver."
+    },
+    {
+      "id": "S33",
+      "name": "2025 Transportation Snapshot (Evo: >2,300 vehicles in Vancouver; Lime: 863,357 rides taken, 159 stations, 810 devices in 2025; Mobi: >1,000,000 trips in 2025, third consecutive year)",
+      "publisher": "City of Vancouver",
+      "url": "https://vancouver.ca/files/cov/2025-transportation-snapshot.pdf",
+      "credibility": "Official municipal snapshot - high, system-wide only; no DTES/Gastown/Chinatown cut exists in any mobility source found."
+    },
+    {
+      "id": "S34",
+      "name": "2024 Transportation Snapshot (Mobi >1,000,000 trips in 2024; Lime >10,000 rides in its first ~3 months from Sep 12 2024, east-side launch area incl. Strathcona)",
+      "publisher": "City of Vancouver",
+      "url": "https://vancouver.ca/files/cov/2024-transportation-snapshot.pdf",
+      "credibility": "Official municipal snapshot - high, system-wide only."
+    },
+    {
+      "id": "S35",
+      "name": "Lime expansion releases (>33,000 trips by Apr 2025; >68,000 trips, >11,000 riders, 525 devices and 98 stations on downtown expansion, Jun 2025)",
+      "publisher": "City of Vancouver news releases",
+      "url": "https://vancouver.ca/news-calendar/lime-rolls-out-across-downtown-june-2025.aspx",
+      "credibility": "Official municipal reporting operator figures. Lime's own 'over 400,000 rides in year one' (Sep 2025, via VanCity Lookout) conflicts with S33's 863,357 - different end dates; both reported, not merged."
+    },
+    {
+      "id": "S36",
+      "name": "Redesign and Reconstruction of Main & Hastings Corner, Council Report Aug 2 2001 ('not uncommon for more than one hundred people to be present on the east side of the Carnegie Centre'; public washrooms at the corner 500-600 daily visitors)",
+      "publisher": "City of Vancouver",
+      "url": "https://council.vancouver.ca/previous_years/010802/pe9.htm",
+      "credibility": "Primary municipal - high for 2001; 25 years old, used as a historical floor for corner congregation, not a current count."
+    },
+    {
+      "id": "S37",
+      "name": "People who inject drugs in the DTES core - CONFLICT SET: 4,700 (Buxton 2005, VIDUS literature) / 5,000 (Strathdee et al. 1997) / 8,000-12,000 (2020 PMC review of older estimates)",
+      "publisher": "BC Centre for Excellence in HIV/AIDS cohort literature / PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC1769365/",
+      "credibility": "Peer-reviewed but 20-30 years old - historical range only; all three values reported, none used as a direct model input."
+    },
+    {
+      "id": "S38",
+      "name": "TD Vancouver Chinatown Festival (VCBIA: ~60,000 attendees at the 2011 festival; 'more than 50,000 visitors every year', 2022 listing)",
+      "publisher": "Vancouver Chinatown BIA via TD/CNW and Do604",
+      "url": "https://stories.td.com/ca/en/news/2012-07-25-celebrating-the-year-of-the-dragon-at-td-vancouver-chinatown",
+      "credibility": "Organizer claims, no counting method stated - medium-low. The BIA's own later materials say only 'tens of thousands'."
+    },
+    {
+      "id": "S39",
+      "name": "Light Up Chinatown! festival (5,000 visitors in 2021; ~10,000 in 2022; 'upwards of 20,000' expected 2025, over 2 days)",
+      "publisher": "Vancouver Chinatown Foundation via PacifiCan/CNW and Business Wire",
+      "url": "https://www.businesswire.com/news/home/20250715481723/en/Fifth-Annual-Light-Up-Chinatown-Festival-Wraps-up-the-Summer-in-Chinatown-Celebrating-Small-Businesses",
+      "credibility": "Organizer/funder figures - medium-low; 2025 is a pre-event expectation, not a count."
+    },
+    {
+      "id": "S40",
+      "name": "Gastown Grand Prix attendance - CONFLICT SET: 20,000 (City 2017 event counts memo, self-reported by organizers) / 'over 20,000' (Gastown BIA 2019) / 25,000 (Canadian Cyclist) / 28,000 in 2002 and 40,000 by 2006 (Wikipedia summary)",
+      "publisher": "City of Vancouver / Gastown BIA / press",
+      "url": "https://vancouver.ca/files/cov/2018-05-10-attendee-participant-counts-for-2017-events.PDF",
+      "credibility": "Organizer estimates throughout - medium-low. Event evenings only; excluded from Gastown baseline curves."
+    },
+    {
+      "id": "S41",
+      "name": "Tax Density in Vancouver, Mountain Doodles, May 31 2015 (DTES $26.4/m2 vs Downtown $127.1/m2) - Jens von Bergmann, MountainMath/CensusMapper",
+      "publisher": "Mountain Doodles (Jens von Bergmann)",
+      "url": "https://doodles.mountainmath.ca/posts/2015-05-31-density-in-vancouver/index.html",
+      "credibility": "Independent data scientist, published code/method - medium-high for method. NOT a population figure; included because Zack asked who locally has done the math: von Bergmann publishes no DTES population total, Andy Yan (SFU City Program) publishes no DTES day/night estimate (searched - negative result), and Uytae Lee (About Here) has no DTES number - do not attribute one to any of them."
+    },
+    {
+      "id": "S42",
+      "name": "East Hastings needs a redesign, Vision Zero Vancouver, Mar 2026 ('thousands of people are on the street each day' on E Hastings, Abbott to Jackson; 100+ ICBC pedestrian collisions in 5 years)",
+      "publisher": "Vision Zero Vancouver (advocacy)",
+      "url": "https://visionzerovancouver.ca/2026/03/17/hastings-needs-a-redesign/",
+      "credibility": "Advocacy, no count or method for 'thousands' - LOW. Used only as order-of-magnitude corroboration (>1,000/day on that stretch), never as a model input."
+    }
+  ],
+  "zones": [
+    {
+      "id": "main-hastings-crossroads",
+      "name": "Main & Hastings crossroads",
+      "geography": "The intersection and Carnegie Centre frontage (401 Main St), ~1 block each way. A congregation point, not a through-flow corridor: by counted pedestrians it is NOT the city's busiest corner (Robson St 34,000/day and Water St 31,700/day are higher, S20) - it is busiest by street congregation.",
+      "confidence": "medium - only hard instantaneous count is City of Vancouver 2001 (>100 people present, S36); modern range DERIVED from Insite visit volume one block east (S15-S17) and encampment-era corridor counts (S18, S19).",
+      "anchorSources": [
+        "S36",
+        "S15",
+        "S16",
+        "S17",
+        "S18"
+      ],
+      "notes": "Cheque-day modifier applies at full strength here (see modifiers.chequeDay). Washrooms at the corner drew 500-600 visitors/day in 2001 (S36) - a flow floor under the congregation estimate.",
+      "curves": {
+        "weekday": {
+          "peakRange": [
+            350,
+            650
+          ],
+          "floorRange": [
+            60,
+            140
+          ],
+          "floorHour": 3,
+          "shapeSource": "dtes_weekday",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 110,
+              "high": 230
+            },
+            {
+              "hour": 1,
+              "low": 90,
+              "high": 190
+            },
+            {
+              "hour": 2,
+              "low": 75,
+              "high": 165
+            },
+            {
+              "hour": 3,
+              "low": 65,
+              "high": 150
+            },
+            {
+              "hour": 4,
+              "low": 70,
+              "high": 155
+            },
+            {
+              "hour": 5,
+              "low": 85,
+              "high": 180
+            },
+            {
+              "hour": 6,
+              "low": 120,
+              "high": 240
+            },
+            {
+              "hour": 7,
+              "low": 170,
+              "high": 335
+            },
+            {
+              "hour": 8,
+              "low": 220,
+              "high": 420
+            },
+            {
+              "hour": 9,
+              "low": 280,
+              "high": 520
+            },
+            {
+              "hour": 10,
+              "low": 320,
+              "high": 600
+            },
+            {
+              "hour": 11,
+              "low": 340,
+              "high": 635
+            },
+            {
+              "hour": 12,
+              "low": 350,
+              "high": 650
+            },
+            {
+              "hour": 13,
+              "low": 345,
+              "high": 640
+            },
+            {
+              "hour": 14,
+              "low": 335,
+              "high": 625
+            },
+            {
+              "hour": 15,
+              "low": 325,
+              "high": 610
+            },
+            {
+              "hour": 16,
+              "low": 315,
+              "high": 590
+            },
+            {
+              "hour": 17,
+              "low": 300,
+              "high": 560
+            },
+            {
+              "hour": 18,
+              "low": 270,
+              "high": 505
+            },
+            {
+              "hour": 19,
+              "low": 235,
+              "high": 445
+            },
+            {
+              "hour": 20,
+              "low": 200,
+              "high": 385
+            },
+            {
+              "hour": 21,
+              "low": 170,
+              "high": 335
+            },
+            {
+              "hour": 22,
+              "low": 145,
+              "high": 295
+            },
+            {
+              "hour": 23,
+              "low": 130,
+              "high": 260
+            }
+          ]
+        },
+        "weekend": {
+          "peakRange": [
+            300,
+            600
+          ],
+          "floorRange": [
+            70,
+            150
+          ],
+          "floorHour": 3,
+          "shapeSource": "dtes_weekend",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 120,
+              "high": 250
+            },
+            {
+              "hour": 1,
+              "low": 100,
+              "high": 215
+            },
+            {
+              "hour": 2,
+              "low": 90,
+              "high": 185
+            },
+            {
+              "hour": 3,
+              "low": 80,
+              "high": 170
+            },
+            {
+              "hour": 4,
+              "low": 80,
+              "high": 170
+            },
+            {
+              "hour": 5,
+              "low": 95,
+              "high": 195
+            },
+            {
+              "hour": 6,
+              "low": 105,
+              "high": 220
+            },
+            {
+              "hour": 7,
+              "low": 135,
+              "high": 275
+            },
+            {
+              "hour": 8,
+              "low": 175,
+              "high": 350
+            },
+            {
+              "hour": 9,
+              "low": 220,
+              "high": 440
+            },
+            {
+              "hour": 10,
+              "low": 260,
+              "high": 520
+            },
+            {
+              "hour": 11,
+              "low": 280,
+              "high": 565
+            },
+            {
+              "hour": 12,
+              "low": 295,
+              "high": 590
+            },
+            {
+              "hour": 13,
+              "low": 300,
+              "high": 600
+            },
+            {
+              "hour": 14,
+              "low": 300,
+              "high": 600
+            },
+            {
+              "hour": 15,
+              "low": 295,
+              "high": 585
+            },
+            {
+              "hour": 16,
+              "low": 280,
+              "high": 565
+            },
+            {
+              "hour": 17,
+              "low": 265,
+              "high": 530
+            },
+            {
+              "hour": 18,
+              "low": 250,
+              "high": 500
+            },
+            {
+              "hour": 19,
+              "low": 225,
+              "high": 455
+            },
+            {
+              "hour": 20,
+              "low": 205,
+              "high": 410
+            },
+            {
+              "hour": 21,
+              "low": 180,
+              "high": 365
+            },
+            {
+              "hour": 22,
+              "low": 155,
+              "high": 320
+            },
+            {
+              "hour": 23,
+              "low": 135,
+              "high": 275
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hastings-corridor",
+      "name": "Hastings corridor",
+      "geography": "E Hastings St, Cambie St to Clark Dr (~10 blocks), both sidewalks incl. the street market and the 100-block encampment footprint.",
+      "confidence": "medium - encampment counts are official but count structures/people sheltering, not total presence (S18, S19); peak DERIVED with Insite flow (S15-S17) and SRO frontage (S08-S10).",
+      "anchorSources": [
+        "S18",
+        "S19",
+        "S15",
+        "S16",
+        "S08",
+        "S14"
+      ],
+      "notes": "Encampment-era counts conflict and are all reported in DENSITY-SOURCES.md: peak 180 structures (Jul 2022), ~117 people sheltering (Apr 2023, City/BC Housing), ~200 people/day (UBC summary), ~400 unhoused (MP letter, Aug 2022). These bound the floor, not the peak.",
+      "curves": {
+        "weekday": {
+          "peakRange": [
+            1200,
+            2200
+          ],
+          "floorRange": [
+            250,
+            450
+          ],
+          "floorHour": 3,
+          "shapeSource": "dtes_weekday",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 420,
+              "high": 765
+            },
+            {
+              "hour": 1,
+              "low": 345,
+              "high": 625
+            },
+            {
+              "hour": 2,
+              "low": 300,
+              "high": 540
+            },
+            {
+              "hour": 3,
+              "low": 270,
+              "high": 485
+            },
+            {
+              "hour": 4,
+              "low": 280,
+              "high": 500
+            },
+            {
+              "hour": 5,
+              "low": 325,
+              "high": 590
+            },
+            {
+              "hour": 6,
+              "low": 440,
+              "high": 800
+            },
+            {
+              "hour": 7,
+              "low": 610,
+              "high": 1115
+            },
+            {
+              "hour": 8,
+              "low": 770,
+              "high": 1410
+            },
+            {
+              "hour": 9,
+              "low": 960,
+              "high": 1760
+            },
+            {
+              "hour": 10,
+              "low": 1105,
+              "high": 2025
+            },
+            {
+              "hour": 11,
+              "low": 1170,
+              "high": 2150
+            },
+            {
+              "hour": 12,
+              "low": 1200,
+              "high": 2200
+            },
+            {
+              "hour": 13,
+              "low": 1180,
+              "high": 2165
+            },
+            {
+              "hour": 14,
+              "low": 1150,
+              "high": 2110
+            },
+            {
+              "hour": 15,
+              "low": 1125,
+              "high": 2060
+            },
+            {
+              "hour": 16,
+              "low": 1085,
+              "high": 1990
+            },
+            {
+              "hour": 17,
+              "low": 1030,
+              "high": 1885
+            },
+            {
+              "hour": 18,
+              "low": 935,
+              "high": 1710
+            },
+            {
+              "hour": 19,
+              "low": 820,
+              "high": 1500
+            },
+            {
+              "hour": 20,
+              "low": 705,
+              "high": 1290
+            },
+            {
+              "hour": 21,
+              "low": 610,
+              "high": 1115
+            },
+            {
+              "hour": 22,
+              "low": 535,
+              "high": 975
+            },
+            {
+              "hour": 23,
+              "low": 480,
+              "high": 870
+            }
+          ]
+        },
+        "weekend": {
+          "peakRange": [
+            1000,
+            1900
+          ],
+          "floorRange": [
+            280,
+            480
+          ],
+          "floorHour": 3,
+          "shapeSource": "dtes_weekend",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 440,
+              "high": 790
+            },
+            {
+              "hour": 1,
+              "low": 380,
+              "high": 680
+            },
+            {
+              "hour": 2,
+              "low": 340,
+              "high": 595
+            },
+            {
+              "hour": 3,
+              "low": 310,
+              "high": 535
+            },
+            {
+              "hour": 4,
+              "low": 315,
+              "high": 550
+            },
+            {
+              "hour": 5,
+              "low": 350,
+              "high": 620
+            },
+            {
+              "hour": 6,
+              "low": 395,
+              "high": 705
+            },
+            {
+              "hour": 7,
+              "low": 480,
+              "high": 880
+            },
+            {
+              "hour": 8,
+              "low": 605,
+              "high": 1120
+            },
+            {
+              "hour": 9,
+              "low": 750,
+              "high": 1405
+            },
+            {
+              "hour": 10,
+              "low": 870,
+              "high": 1645
+            },
+            {
+              "hour": 11,
+              "low": 940,
+              "high": 1785
+            },
+            {
+              "hour": 12,
+              "low": 985,
+              "high": 1870
+            },
+            {
+              "hour": 13,
+              "low": 1000,
+              "high": 1900
+            },
+            {
+              "hour": 14,
+              "low": 1000,
+              "high": 1900
+            },
+            {
+              "hour": 15,
+              "low": 980,
+              "high": 1855
+            },
+            {
+              "hour": 16,
+              "low": 940,
+              "high": 1785
+            },
+            {
+              "hour": 17,
+              "low": 890,
+              "high": 1685
+            },
+            {
+              "hour": 18,
+              "low": 840,
+              "high": 1590
+            },
+            {
+              "hour": 19,
+              "low": 770,
+              "high": 1445
+            },
+            {
+              "hour": 20,
+              "low": 700,
+              "high": 1305
+            },
+            {
+              "hour": 21,
+              "low": 625,
+              "high": 1160
+            },
+            {
+              "hour": 22,
+              "low": 555,
+              "high": 1020
+            },
+            {
+              "hour": 23,
+              "low": 480,
+              "high": 880
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dtes-core",
+      "name": "DTES core (Oppenheimer District blocks)",
+      "geography": "The residential core around the Oppenheimer District sub-area of the City's DTES Plan (6,108 residents, 2011, S01), incl. SRO frontages on Cordova/Powell/Pender.",
+      "confidence": "medium-high for the resident base (census, S01/S02); presence fractions DERIVED from jobs (S14), SRO stock (S08-S10) and homeless counts (S11-S13).",
+      "anchorSources": [
+        "S01",
+        "S02",
+        "S08",
+        "S10",
+        "S11",
+        "S12",
+        "S14",
+        "S37"
+      ],
+      "notes": "Night floor is 20-30% of peak - far higher than Gastown/Chinatown - because the street population does not clear: Insite ran to 04:00 with ~600-1,028 visits/day (S15, S16) and unsheltered counts (S11, S12) concentrate here. Wider plan-area residents: 18,477 (2011) to 19,950 (2016) (S01, S02); CHSA geography gives 19,960 (S03) - geography conflict, not averaged.",
+      "curves": {
+        "weekday": {
+          "peakRange": [
+            1800,
+            2800
+          ],
+          "floorRange": [
+            350,
+            650
+          ],
+          "floorHour": 3,
+          "shapeSource": "dtes_weekday",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 610,
+              "high": 1035
+            },
+            {
+              "hour": 1,
+              "low": 495,
+              "high": 865
+            },
+            {
+              "hour": 2,
+              "low": 420,
+              "high": 760
+            },
+            {
+              "hour": 3,
+              "low": 380,
+              "high": 695
+            },
+            {
+              "hour": 4,
+              "low": 395,
+              "high": 715
+            },
+            {
+              "hour": 5,
+              "low": 465,
+              "high": 820
+            },
+            {
+              "hour": 6,
+              "low": 640,
+              "high": 1080
+            },
+            {
+              "hour": 7,
+              "low": 900,
+              "high": 1465
+            },
+            {
+              "hour": 8,
+              "low": 1150,
+              "high": 1830
+            },
+            {
+              "hour": 9,
+              "low": 1440,
+              "high": 2260
+            },
+            {
+              "hour": 10,
+              "low": 1655,
+              "high": 2585
+            },
+            {
+              "hour": 11,
+              "low": 1755,
+              "high": 2735
+            },
+            {
+              "hour": 12,
+              "low": 1800,
+              "high": 2800
+            },
+            {
+              "hour": 13,
+              "low": 1770,
+              "high": 2755
+            },
+            {
+              "hour": 14,
+              "low": 1730,
+              "high": 2690
+            },
+            {
+              "hour": 15,
+              "low": 1685,
+              "high": 2630
+            },
+            {
+              "hour": 16,
+              "low": 1625,
+              "high": 2540
+            },
+            {
+              "hour": 17,
+              "low": 1540,
+              "high": 2415
+            },
+            {
+              "hour": 18,
+              "low": 1395,
+              "high": 2200
+            },
+            {
+              "hour": 19,
+              "low": 1220,
+              "high": 1940
+            },
+            {
+              "hour": 20,
+              "low": 1045,
+              "high": 1680
+            },
+            {
+              "hour": 21,
+              "low": 900,
+              "high": 1465
+            },
+            {
+              "hour": 22,
+              "low": 785,
+              "high": 1295
+            },
+            {
+              "hour": 23,
+              "low": 700,
+              "high": 1165
+            }
+          ]
+        },
+        "weekend": {
+          "peakRange": [
+            1600,
+            2500
+          ],
+          "floorRange": [
+            380,
+            680
+          ],
+          "floorHour": 3,
+          "shapeSource": "dtes_weekend",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 650,
+              "high": 1080
+            },
+            {
+              "hour": 1,
+              "low": 550,
+              "high": 935
+            },
+            {
+              "hour": 2,
+              "low": 480,
+              "high": 825
+            },
+            {
+              "hour": 3,
+              "low": 430,
+              "high": 755
+            },
+            {
+              "hour": 4,
+              "low": 440,
+              "high": 770
+            },
+            {
+              "hour": 5,
+              "low": 500,
+              "high": 860
+            },
+            {
+              "hour": 6,
+              "low": 575,
+              "high": 970
+            },
+            {
+              "hour": 7,
+              "low": 720,
+              "high": 1190
+            },
+            {
+              "hour": 8,
+              "low": 930,
+              "high": 1500
+            },
+            {
+              "hour": 9,
+              "low": 1175,
+              "high": 1865
+            },
+            {
+              "hour": 10,
+              "low": 1380,
+              "high": 2170
+            },
+            {
+              "hour": 11,
+              "low": 1500,
+              "high": 2355
+            },
+            {
+              "hour": 12,
+              "low": 1575,
+              "high": 2465
+            },
+            {
+              "hour": 13,
+              "low": 1600,
+              "high": 2500
+            },
+            {
+              "hour": 14,
+              "low": 1600,
+              "high": 2500
+            },
+            {
+              "hour": 15,
+              "low": 1565,
+              "high": 2445
+            },
+            {
+              "hour": 16,
+              "low": 1500,
+              "high": 2355
+            },
+            {
+              "hour": 17,
+              "low": 1415,
+              "high": 2225
+            },
+            {
+              "hour": 18,
+              "low": 1330,
+              "high": 2100
+            },
+            {
+              "hour": 19,
+              "low": 1210,
+              "high": 1920
+            },
+            {
+              "hour": 20,
+              "low": 1090,
+              "high": 1735
+            },
+            {
+              "hour": 21,
+              "low": 965,
+              "high": 1555
+            },
+            {
+              "hour": 22,
+              "low": 845,
+              "high": 1370
+            },
+            {
+              "hour": 23,
+              "low": 720,
+              "high": 1190
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gastown",
+      "name": "Gastown",
+      "geography": "Gastown: Water St and side streets, Cambie to Main. Residents 2,457 (2011 Plan sub-area, figure flagged in S01 extraction) / ~5,200 (2021 census tract 0059.17 via aggregator, S07) - CONFLICT, reported not averaged.",
+      "confidence": "high for footfall (City counts, S20-S22); resident base medium (S07 is a secondary aggregator). Presence DERIVED from Water St daily volumes and the counted Saturday peak hour (2,734 on the busiest block = ~8.6% of that block's daily total, S21).",
+      "anchorSources": [
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S07"
+      ],
+      "notes": "Counts behind this are July-August (peak season): Water St carried 12,600-25,300 pedestrians/day by block pre-pilot and 19,200-31,700 during the 2024 pilot (S20); 160,000+ people were counted over 6 pedestrian Sundays in summer 2025 (S22). Curves are annual-typical (summer figures discounted ~20%); apply modifiers.summer to recover counted summer levels. Visitor mix ~60% Metro Vancouver locals / 37% tourists (S20 intercepts). Waterfront Station at the zone's west edge: 10,471,000 boardings in 2024 (S23).",
+      "curves": {
+        "weekday": {
+          "peakRange": [
+            2200,
+            3800
+          ],
+          "floorRange": [
+            120,
+            300
+          ],
+          "floorHour": 3,
+          "shapeSource": "gastown_weekday",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 245,
+              "high": 510
+            },
+            {
+              "hour": 1,
+              "low": 180,
+              "high": 405
+            },
+            {
+              "hour": 2,
+              "low": 140,
+              "high": 335
+            },
+            {
+              "hour": 3,
+              "low": 130,
+              "high": 320
+            },
+            {
+              "hour": 4,
+              "low": 140,
+              "high": 335
+            },
+            {
+              "hour": 5,
+              "low": 205,
+              "high": 440
+            },
+            {
+              "hour": 6,
+              "low": 370,
+              "high": 720
+            },
+            {
+              "hour": 7,
+              "low": 745,
+              "high": 1350
+            },
+            {
+              "hour": 8,
+              "low": 1120,
+              "high": 1980
+            },
+            {
+              "hour": 9,
+              "low": 1410,
+              "high": 2470
+            },
+            {
+              "hour": 10,
+              "low": 1680,
+              "high": 2925
+            },
+            {
+              "hour": 11,
+              "low": 1950,
+              "high": 3380
+            },
+            {
+              "hour": 12,
+              "low": 2095,
+              "high": 3625
+            },
+            {
+              "hour": 13,
+              "low": 2035,
+              "high": 3520
+            },
+            {
+              "hour": 14,
+              "low": 1950,
+              "high": 3380
+            },
+            {
+              "hour": 15,
+              "low": 1890,
+              "high": 3275
+            },
+            {
+              "hour": 16,
+              "low": 1990,
+              "high": 3450
+            },
+            {
+              "hour": 17,
+              "low": 2200,
+              "high": 3800
+            },
+            {
+              "hour": 18,
+              "low": 2035,
+              "high": 3520
+            },
+            {
+              "hour": 19,
+              "low": 1785,
+              "high": 3100
+            },
+            {
+              "hour": 20,
+              "low": 1535,
+              "high": 2680
+            },
+            {
+              "hour": 21,
+              "low": 1265,
+              "high": 2225
+            },
+            {
+              "hour": 22,
+              "low": 850,
+              "high": 1525
+            },
+            {
+              "hour": 23,
+              "low": 430,
+              "high": 825
+            }
+          ]
+        },
+        "weekend": {
+          "peakRange": [
+            2800,
+            4600
+          ],
+          "floorRange": [
+            150,
+            350
+          ],
+          "floorHour": 3,
+          "shapeSource": "gastown_weekend",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 550,
+              "high": 990
+            },
+            {
+              "hour": 1,
+              "low": 360,
+              "high": 690
+            },
+            {
+              "hour": 2,
+              "low": 230,
+              "high": 480
+            },
+            {
+              "hour": 3,
+              "low": 175,
+              "high": 390
+            },
+            {
+              "hour": 4,
+              "low": 175,
+              "high": 390
+            },
+            {
+              "hour": 5,
+              "low": 230,
+              "high": 480
+            },
+            {
+              "hour": 6,
+              "low": 310,
+              "high": 605
+            },
+            {
+              "hour": 7,
+              "low": 470,
+              "high": 860
+            },
+            {
+              "hour": 8,
+              "low": 810,
+              "high": 1410
+            },
+            {
+              "hour": 9,
+              "low": 1340,
+              "high": 2260
+            },
+            {
+              "hour": 10,
+              "low": 1870,
+              "high": 3110
+            },
+            {
+              "hour": 11,
+              "low": 2325,
+              "high": 3835
+            },
+            {
+              "hour": 12,
+              "low": 2670,
+              "high": 4390
+            },
+            {
+              "hour": 13,
+              "low": 2800,
+              "high": 4600
+            },
+            {
+              "hour": 14,
+              "low": 2800,
+              "high": 4600
+            },
+            {
+              "hour": 15,
+              "low": 2720,
+              "high": 4470
+            },
+            {
+              "hour": 16,
+              "low": 2590,
+              "high": 4260
+            },
+            {
+              "hour": 17,
+              "low": 2480,
+              "high": 4090
+            },
+            {
+              "hour": 18,
+              "low": 2400,
+              "high": 3960
+            },
+            {
+              "hour": 19,
+              "low": 2325,
+              "high": 3835
+            },
+            {
+              "hour": 20,
+              "low": 2215,
+              "high": 3665
+            },
+            {
+              "hour": 21,
+              "low": 2005,
+              "high": 3325
+            },
+            {
+              "hour": 22,
+              "low": 1475,
+              "high": 2475
+            },
+            {
+              "hour": 23,
+              "low": 890,
+              "high": 1540
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "chinatown",
+      "name": "Chinatown",
+      "geography": "Chinatown: Pender/Keefer/Main/Columbia core. Residents 1,821 (2016, City HA-1/HA-1A study area, S06) / 2,943 (2021, census tract 0059.18 via aggregator, S07) - CONFLICT = different boundaries, reported not averaged.",
+      "confidence": "medium - resident base is official (S06) but NO daily pedestrian footfall series exists for Chinatown (searched; see receipt). Presence DERIVED from resident base + retail-day pattern; festival figures are events, excluded from baseline (S38, S39).",
+      "anchorSources": [
+        "S06",
+        "S07",
+        "S01",
+        "S38",
+        "S39"
+      ],
+      "notes": "A daytime economy: stores and services concentrate 10:00-18:00 and the street empties after ~19:00 - the evening cliff is the zone's signature. Weekend midday exceeds weekday (family shopping / dim sum). Event days break the baseline entirely: Chinatown Festival claims 50,000-60,000 attendees over 2 days (organizer figures, S38); Light Up Chinatown drew 5,000 (2021) to an expected 20,000 (2025) over 2 days (S39). Stadium-Chinatown Station (4,929,000 boardings 2024, S23) spikes +116% on major stadium event periods (S26) - see modifiers.events.",
+      "curves": {
+        "weekday": {
+          "peakRange": [
+            800,
+            1400
+          ],
+          "floorRange": [
+            40,
+            100
+          ],
+          "floorHour": 3,
+          "shapeSource": "chinatown_weekday",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 55,
+              "high": 125
+            },
+            {
+              "hour": 1,
+              "low": 50,
+              "high": 115
+            },
+            {
+              "hour": 2,
+              "low": 45,
+              "high": 105
+            },
+            {
+              "hour": 3,
+              "low": 40,
+              "high": 100
+            },
+            {
+              "hour": 4,
+              "low": 45,
+              "high": 105
+            },
+            {
+              "hour": 5,
+              "low": 55,
+              "high": 125
+            },
+            {
+              "hour": 6,
+              "low": 100,
+              "high": 205
+            },
+            {
+              "hour": 7,
+              "low": 230,
+              "high": 425
+            },
+            {
+              "hour": 8,
+              "low": 460,
+              "high": 815
+            },
+            {
+              "hour": 9,
+              "low": 685,
+              "high": 1205
+            },
+            {
+              "hour": 10,
+              "low": 775,
+              "high": 1360
+            },
+            {
+              "hour": 11,
+              "low": 800,
+              "high": 1400
+            },
+            {
+              "hour": 12,
+              "low": 800,
+              "high": 1400
+            },
+            {
+              "hour": 13,
+              "low": 760,
+              "high": 1335
+            },
+            {
+              "hour": 14,
+              "low": 725,
+              "high": 1270
+            },
+            {
+              "hour": 15,
+              "low": 665,
+              "high": 1165
+            },
+            {
+              "hour": 16,
+              "low": 570,
+              "high": 1010
+            },
+            {
+              "hour": 17,
+              "low": 380,
+              "high": 685
+            },
+            {
+              "hour": 18,
+              "low": 175,
+              "high": 335
+            },
+            {
+              "hour": 19,
+              "low": 85,
+              "high": 180
+            },
+            {
+              "hour": 20,
+              "low": 65,
+              "high": 140
+            },
+            {
+              "hour": 21,
+              "low": 55,
+              "high": 125
+            },
+            {
+              "hour": 22,
+              "low": 50,
+              "high": 120
+            },
+            {
+              "hour": 23,
+              "low": 55,
+              "high": 125
+            }
+          ]
+        },
+        "weekend": {
+          "peakRange": [
+            1100,
+            1900
+          ],
+          "floorRange": [
+            45,
+            110
+          ],
+          "floorHour": 3,
+          "shapeSource": "chinatown_weekend",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 65,
+              "high": 145
+            },
+            {
+              "hour": 1,
+              "low": 55,
+              "high": 130
+            },
+            {
+              "hour": 2,
+              "low": 50,
+              "high": 120
+            },
+            {
+              "hour": 3,
+              "low": 45,
+              "high": 110
+            },
+            {
+              "hour": 4,
+              "low": 50,
+              "high": 120
+            },
+            {
+              "hour": 5,
+              "low": 65,
+              "high": 145
+            },
+            {
+              "hour": 6,
+              "low": 110,
+              "high": 215
+            },
+            {
+              "hour": 7,
+              "low": 255,
+              "high": 470
+            },
+            {
+              "hour": 8,
+              "low": 570,
+              "high": 1005
+            },
+            {
+              "hour": 9,
+              "low": 940,
+              "high": 1630
+            },
+            {
+              "hour": 10,
+              "low": 1100,
+              "high": 1900
+            },
+            {
+              "hour": 11,
+              "low": 1100,
+              "high": 1900
+            },
+            {
+              "hour": 12,
+              "low": 1080,
+              "high": 1865
+            },
+            {
+              "hour": 13,
+              "low": 1045,
+              "high": 1810
+            },
+            {
+              "hour": 14,
+              "low": 995,
+              "high": 1720
+            },
+            {
+              "hour": 15,
+              "low": 930,
+              "high": 1615
+            },
+            {
+              "hour": 16,
+              "low": 805,
+              "high": 1400
+            },
+            {
+              "hour": 17,
+              "low": 550,
+              "high": 970
+            },
+            {
+              "hour": 18,
+              "low": 255,
+              "high": 470
+            },
+            {
+              "hour": 19,
+              "low": 120,
+              "high": 235
+            },
+            {
+              "hour": 20,
+              "low": 75,
+              "high": 165
+            },
+            {
+              "hour": 21,
+              "low": 65,
+              "high": 145
+            },
+            {
+              "hour": 22,
+              "low": 60,
+              "high": 135
+            },
+            {
+              "hour": 23,
+              "low": 65,
+              "high": 145
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "oppenheimer",
+      "name": "Oppenheimer Park",
+      "geography": "Oppenheimer Park itself (400 block Powell St, ~1 ha), inside the dtes-core zone - the park's own gathering population, not the surrounding blocks.",
+      "confidence": "LOW - no direct count of the park's daily population was found in any source searched (see receipt coverage statement). Range DERIVED from encampment-era reporting for DTES parks (CRAB Park ~70 residents, Aug 2022, S19) and the corridor counts (S18). Treat as the model's weakest zone.",
+      "anchorSources": [
+        "S19",
+        "S18"
+      ],
+      "notes": "Daytime gathering place; night presence is the people who stay in the park. The 2019-20 Oppenheimer encampment was larger than these ranges; the model reflects the post-encampment park, anchored to the CRAB Park comparator (S19).",
+      "curves": {
+        "weekday": {
+          "peakRange": [
+            120,
+            300
+          ],
+          "floorRange": [
+            25,
+            70
+          ],
+          "floorHour": 3,
+          "shapeSource": "park_weekday",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 35,
+              "high": 95
+            },
+            {
+              "hour": 1,
+              "low": 30,
+              "high": 85
+            },
+            {
+              "hour": 2,
+              "low": 30,
+              "high": 75
+            },
+            {
+              "hour": 3,
+              "low": 25,
+              "high": 75
+            },
+            {
+              "hour": 4,
+              "low": 25,
+              "high": 75
+            },
+            {
+              "hour": 5,
+              "low": 30,
+              "high": 80
+            },
+            {
+              "hour": 6,
+              "low": 35,
+              "high": 100
+            },
+            {
+              "hour": 7,
+              "low": 55,
+              "high": 140
+            },
+            {
+              "hour": 8,
+              "low": 75,
+              "high": 195
+            },
+            {
+              "hour": 9,
+              "low": 100,
+              "high": 255
+            },
+            {
+              "hour": 10,
+              "low": 115,
+              "high": 290
+            },
+            {
+              "hour": 11,
+              "low": 120,
+              "high": 300
+            },
+            {
+              "hour": 12,
+              "low": 120,
+              "high": 300
+            },
+            {
+              "hour": 13,
+              "low": 120,
+              "high": 295
+            },
+            {
+              "hour": 14,
+              "low": 115,
+              "high": 290
+            },
+            {
+              "hour": 15,
+              "low": 110,
+              "high": 275
+            },
+            {
+              "hour": 16,
+              "low": 105,
+              "high": 260
+            },
+            {
+              "hour": 17,
+              "low": 90,
+              "high": 230
+            },
+            {
+              "hour": 18,
+              "low": 75,
+              "high": 195
+            },
+            {
+              "hour": 19,
+              "low": 65,
+              "high": 160
+            },
+            {
+              "hour": 20,
+              "low": 50,
+              "high": 135
+            },
+            {
+              "hour": 21,
+              "low": 45,
+              "high": 115
+            },
+            {
+              "hour": 22,
+              "low": 40,
+              "high": 105
+            },
+            {
+              "hour": 23,
+              "low": 35,
+              "high": 100
+            }
+          ]
+        },
+        "weekend": {
+          "peakRange": [
+            140,
+            330
+          ],
+          "floorRange": [
+            28,
+            75
+          ],
+          "floorHour": 3,
+          "shapeSource": "park_weekend",
+          "hourly": [
+            {
+              "hour": 0,
+              "low": 40,
+              "high": 105
+            },
+            {
+              "hour": 1,
+              "low": 35,
+              "high": 95
+            },
+            {
+              "hour": 2,
+              "low": 30,
+              "high": 85
+            },
+            {
+              "hour": 3,
+              "low": 30,
+              "high": 80
+            },
+            {
+              "hour": 4,
+              "low": 30,
+              "high": 80
+            },
+            {
+              "hour": 5,
+              "low": 35,
+              "high": 90
+            },
+            {
+              "hour": 6,
+              "low": 40,
+              "high": 100
+            },
+            {
+              "hour": 7,
+              "low": 55,
+              "high": 135
+            },
+            {
+              "hour": 8,
+              "low": 80,
+              "high": 195
+            },
+            {
+              "hour": 9,
+              "low": 110,
+              "high": 260
+            },
+            {
+              "hour": 10,
+              "low": 130,
+              "high": 305
+            },
+            {
+              "hour": 11,
+              "low": 140,
+              "high": 330
+            },
+            {
+              "hour": 12,
+              "low": 140,
+              "high": 330
+            },
+            {
+              "hour": 13,
+              "low": 140,
+              "high": 330
+            },
+            {
+              "hour": 14,
+              "low": 135,
+              "high": 320
+            },
+            {
+              "hour": 15,
+              "low": 130,
+              "high": 310
+            },
+            {
+              "hour": 16,
+              "low": 125,
+              "high": 290
+            },
+            {
+              "hour": 17,
+              "low": 110,
+              "high": 260
+            },
+            {
+              "hour": 18,
+              "low": 95,
+              "high": 225
+            },
+            {
+              "hour": 19,
+              "low": 75,
+              "high": 180
+            },
+            {
+              "hour": 20,
+              "low": 60,
+              "high": 150
+            },
+            {
+              "hour": 21,
+              "low": 55,
+              "high": 130
+            },
+            {
+              "hour": 22,
+              "low": 45,
+              "high": 120
+            },
+            {
+              "hour": 23,
+              "low": 45,
+              "high": 110
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

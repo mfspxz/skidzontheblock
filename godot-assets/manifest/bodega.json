@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "character": "Mira",
+  "role": "Bodega owner and neighborhood ledger keeper",
+  "asset_type": "top_down_sprite_frames",
+  "original_artwork": true,
+  "format": "svg",
+  "size": { "width": 32, "height": 48 },
+  "shape_rendering": "crispEdges",
+  "pixel_grid": 1,
+  "projection": "orthogonal_top_down",
+  "transparent_background": true,
+  "anchor_pixels": { "x": 16, "y": 44 },
+  "palette": "assets/art/characters/bodega/mira_palette.json",
+  "identity_markers": ["dark_bob", "orange_headband", "gold_hoops", "teal_apron", "cigarette_blue_ledger"],
+  "animations": {
+    "south": {
+      "frames": ["assets/art/characters/bodega/mira_south_0.svg", "assets/art/characters/bodega/mira_south_1.svg"],
+      "frame_duration_seconds": 0.16,
+      "loop": true
+    },
+    "north": {
+      "frames": ["assets/art/characters/bodega/mira_north_0.svg", "assets/art/characters/bodega/mira_north_1.svg"],
+      "frame_duration_seconds": 0.16,
+      "loop": true
+    },
+    "east": {
+      "frames": ["assets/art/characters/bodega/mira_east_0.svg", "assets/art/characters/bodega/mira_east_1.svg"],
+      "frame_duration_seconds": 0.16,
+      "loop": true
+    },
+    "west": {
+      "frames": ["assets/art/characters/bodega/mira_west_0.svg", "assets/art/characters/bodega/mira_west_1.svg"],
+      "frame_duration_seconds": 0.16,
+      "loop": true
+    }
+  },
+  "direction_aliases": {
+    "down": "south",
+    "up": "north",
+    "right": "east",
+    "left": "west"
+  },
+  "import": {
+    "filter": false,
+    "mipmaps": false,
+    "recommended_scale": 3
+  }
+}

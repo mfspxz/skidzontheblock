@@ -1,0 +1,43 @@
+{
+  "id": "east_van_lost_and_found",
+  "discoveries": [
+    {
+      "id": "mossy_mixtape",
+      "name": "SOFT DIRT",
+      "position": [420, 360],
+      "item_id": "mossy_mixtape",
+      "item_name": "Mossy Mixtape",
+      "story": "The label says DO NOT ERASE. Side B is rain and somebody laughing."
+    },
+    {
+      "id": "pigeon_library_card",
+      "name": "SUSPICIOUS MOUND",
+      "position": [852, 112],
+      "item_id": "pigeon_library_card",
+      "item_name": "Pigeon Library Card",
+      "story": "Eighteen feathers overdue. The librarian has stopped asking questions."
+    },
+    {
+      "id": "moon_bus_transfer",
+      "name": "FRESH EARTH",
+      "position": [758, 930],
+      "item_id": "moon_bus_transfer",
+      "item_name": "Moon Bus Transfer",
+      "story": "Valid until lunar dawn. Unfortunately, the night bus is always fictional."
+    },
+    {
+      "id": "ceramic_raccoon",
+      "name": "MYSTERY DIRT",
+      "position": [278, 1106],
+      "item_id": "ceramic_raccoon",
+      "item_name": "Tiny Ceramic Raccoon",
+      "story": "Its little painted face says it knows where the spare keys went."
+    }
+  ],
+  "puddles": [
+    {"id": "hastings_splash", "position": [620, 440], "radius": 23, "damage": 8},
+    {"id": "commercial_puddle", "position": [770, 550], "radius": 26, "damage": 8},
+    {"id": "broadway_puddle", "position": [380, 800], "radius": 25, "damage": 10},
+    {"id": "clark_puddle", "position": [268, 1000], "radius": 21, "damage": 6}
+  ]
+}

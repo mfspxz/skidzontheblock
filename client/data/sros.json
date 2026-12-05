@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "title": "Fictional SRO neighbor rotations",
+  "fictionNotice": "Every resident name, line, schedule, and interaction is fictional. These characters do not depict real residents, guests, or staff.",
+  "sourceNotice": "Building identity and footprint locations are checked against the bundled OpenStreetMap-derived dtes-buildings.json (ODbL). Current supportive-housing operation is separately verified only where an operator source is listed. This is not a live availability, intake, or service directory.",
+  "schedule": {
+    "secondsPerGameHour": 45,
+    "defaultStartHour": 7,
+    "rotations": [
+      { "id": "morning", "label": "MORNING STOOP", "startHour": 6, "endHour": 14 },
+      { "id": "evening", "label": "EVENING STOOP", "startHour": 14, "endHour": 22 },
+      { "id": "night", "label": "NIGHT STOOP", "startHour": 22, "endHour": 6 }
+    ]
+  },
+  "sites": [
+    {
+      "id": "portland-hotel",
+      "name": "Portland Hotel",
+      "address": "20 West Hastings Street",
+      "lat": 49.2814171,
+      "lon": -123.1055042,
+      "locationVerification": { "verified": true, "source": "Bundled OpenStreetMap footprint", "sourceFile": "dtes-buildings.json", "osmType": "way", "osmId": 224056913 },
+      "operationVerification": { "verified": true, "status": "Supportive housing listed by PHS", "source": "https://www.phs.ca/locations/portland-hotel/" },
+      "unverified": [],
+      "cast": [
+        { "id": "portland-nox", "name": "NOX", "color": "#28d6dc", "shifts": ["morning", "night"], "lines": ["The pigeons have reserved the dry ledge. I respect their facilities committee.", "My telescope only finds satellites with questionable fashion sense."] },
+        { "id": "portland-bea", "name": "BEA", "color": "#f5e84a", "shifts": ["morning", "evening"], "lines": ["I traded three mystery buttons for one extremely confident sock.", "The crossword answer is probably 'municipal'. It usually is."] },
+        { "id": "portland-cleo", "name": "CLEO", "color": "#e927a9", "shifts": ["evening", "night"], "lines": ["Piggy Patrol's runway turn blocked traffic and won my reluctant applause.", "I am composing a opera about a bus transfer with self-esteem."] },
+        { "id": "portland-dara", "name": "DARA", "color": "#ff941f", "shifts": ["morning", "evening"], "lines": ["Soup night has one rule: the crouton gets due process.", "I fixed my umbrella with a zip tie and unchecked optimism."] }
+      ]
+    },
+    {
+      "id": "regent-hotel",
+      "name": "Regent Hotel",
+      "address": "160 East Hastings Street",
+      "lat": 49.2810732,
+      "lon": -123.1007594,
+      "locationVerification": { "verified": true, "source": "Bundled OpenStreetMap footprint", "sourceFile": "dtes-buildings.json", "osmType": "way", "osmId": 298465051 },
+      "operationVerification": { "verified": false, "status": "Current SRO/supportive-housing operation not verified for this package", "source": null },
+      "unverified": ["Current SRO/supportive-housing operation"],
+      "cast": [
+        { "id": "regent-eli", "name": "ELI", "color": "#28d6dc", "shifts": ["morning", "night"], "lines": ["I taught the vending machine a lesson. It now hums in a lower register.", "My fern has a name, a portfolio, and no tolerance for meetings."] },
+        { "id": "regent-faye", "name": "FAYE", "color": "#e927a9", "shifts": ["morning", "evening"], "lines": ["The weather app says rain. My left elbow says dramatic rain.", "I make tiny hats for lemons. Business remains understandably niche."] },
+        { "id": "regent-gus", "name": "GUS", "color": "#ff941f", "shifts": ["evening", "night"], "lines": ["A glamorous pig in fishnets just ticketed a parking meter for loitering.", "My sandwich has more structural integrity than City Hall's agenda."] },
+        { "id": "regent-hal", "name": "HAL", "color": "#f5e84a", "shifts": ["morning", "evening"], "lines": ["I found a coupon for one free ominous fog. Expired, obviously.", "The hallway radio only plays songs that sound like unfinished errands."] }
+      ]
+    },
+    {
+      "id": "maple-hotel",
+      "name": "Maple Hotel",
+      "address": "177 East Hastings Street",
+      "lat": 49.2816609,
+      "lon": -123.1004930,
+      "locationVerification": { "verified": true, "source": "Bundled OpenStreetMap footprint", "sourceFile": "dtes-buildings.json", "osmType": "way", "osmId": 299338913 },
+      "operationVerification": { "verified": true, "status": "Supportive housing listed by PHS", "source": "https://www.phs.ca/locations/maple-hotel/" },
+      "unverified": [],
+      "cast": [
+        { "id": "maple-ida", "name": "IDA", "color": "#f5e84a", "shifts": ["morning", "night"], "lines": ["My basil is thriving on rainwater and unsubstantiated compliments.", "I labeled the label maker. Now it cannot escape bureaucracy."] },
+        { "id": "maple-jules", "name": "JULES", "color": "#28d6dc", "shifts": ["morning", "evening"], "lines": ["I have a band. The band is one kazoo and tremendous administrative support.", "Today I beat the elevator at chess. The elevator took the stairs."] },
+        { "id": "maple-kit", "name": "KIT", "color": "#e927a9", "shifts": ["evening", "night"], "lines": ["Piggy Patrol said my boots were a traffic hazard. Correct. They stop traffic.", "The moon looks like a soup lid nobody claimed."] },
+        { "id": "maple-lou", "name": "LOU", "color": "#ff941f", "shifts": ["morning", "evening"], "lines": ["I repaired a toaster and somehow acquired a radio.", "The best investment portfolio is a pocket full of reliable pencils."] }
+      ]
+    },
+    {
+      "id": "afton-hotel",
+      "name": "Afton Hotel",
+      "address": "249 East Hastings Street",
+      "lat": 49.2816256,
+      "lon": -123.0983748,
+      "locationVerification": { "verified": true, "source": "Bundled OpenStreetMap footprint", "sourceFile": "dtes-buildings.json", "osmType": "way", "osmId": 297417371 },
+      "operationVerification": { "verified": false, "status": "Current SRO/supportive-housing operation not verified for this package", "source": null },
+      "unverified": ["Current SRO/supportive-housing operation"],
+      "cast": [
+        { "id": "afton-mina", "name": "MINA", "color": "#e927a9", "shifts": ["morning", "night"], "lines": ["My houseplant demands a window seat and a small clothing allowance.", "I write reviews of puddles. This one has excellent comic timing."] },
+        { "id": "afton-ned", "name": "NED", "color": "#28d6dc", "shifts": ["morning", "evening"], "lines": ["The lost-and-found found me. I am still processing the paperwork.", "I carry spare twine because adulthood never explained the details."] },
+        { "id": "afton-ova", "name": "OVA", "color": "#f5e84a", "shifts": ["evening", "night"], "lines": ["That pig cop's eyeliner could direct aircraft. Ten out of ten.", "I won an argument with a automatic door. It opened first."] },
+        { "id": "afton-pax", "name": "PAX", "color": "#ff941f", "shifts": ["morning", "evening"], "lines": ["My new recipe is toast with a strong narrative arc.", "I collect bottle caps with realistic career goals."] }
+      ]
+    },
+    {
+      "id": "hazelwood-hotel",
+      "name": "Hazelwood Hotel",
+      "address": "342 East Hastings Street",
+      "lat": 49.2809823,
+      "lon": -123.0963513,
+      "locationVerification": { "verified": true, "source": "Bundled OpenStreetMap footprint", "sourceFile": "dtes-buildings.json", "osmType": "way", "osmId": 297426488 },
+      "operationVerification": { "verified": true, "status": "Supportive housing listed by PHS", "source": "https://www.phs.ca/locations/hazelwood-hotel/" },
+      "unverified": [],
+      "cast": [
+        { "id": "hazelwood-quinn", "name": "QUINN", "color": "#28d6dc", "shifts": ["morning", "night"], "lines": ["My scooter has two speeds: brave and committee review.", "The crow on the corner owes me exactly one shiny button."] },
+        { "id": "hazelwood-rin", "name": "RIN", "color": "#e927a9", "shifts": ["morning", "evening"], "lines": ["I painted my mug so nobody can steal it without becoming an art thief.", "Rain is just the sky doing an overly ambitious soup."] },
+        { "id": "hazelwood-sol", "name": "SOL", "color": "#f5e84a", "shifts": ["evening", "night"], "lines": ["Piggy Patrol vogued at the crosswalk and the crosswalk applauded.", "My flashlight attracts moths with complicated opinions."] },
+        { "id": "hazelwood-tess", "name": "TESS", "color": "#ff941f", "shifts": ["morning", "evening"], "lines": ["I have a system for coupons. The system has asked for a manager.", "Never challenge a pigeon whose briefcase looks that official."] }
+      ]
+    },
+    {
+      "id": "orwell-hotel",
+      "name": "The Orwell Hotel",
+      "address": "456 East Hastings Street",
+      "lat": 49.2809373,
+      "lon": -123.0941704,
+      "locationVerification": { "verified": true, "source": "Bundled OpenStreetMap footprint", "sourceFile": "dtes-buildings.json", "osmType": "way", "osmId": 297428368 },
+      "operationVerification": { "verified": false, "status": "Bundled OSM marks assisted living; current SRO operation not independently verified for this package", "source": null },
+      "unverified": ["Current SRO operation beyond the bundled OSM assisted-living tags"],
+      "cast": [
+        { "id": "orwell-uma", "name": "UMA", "color": "#e927a9", "shifts": ["morning", "night"], "lines": ["I made a scarf for the draft under my door. It looks ridiculous and warm.", "My lucky penny has retired from financial services."] },
+        { "id": "orwell-val", "name": "VAL", "color": "#28d6dc", "shifts": ["morning", "evening"], "lines": ["The elevator and I have agreed to see other floors.", "I am saving the good mug for a Tuesday worth remembering."] },
+        { "id": "orwell-wren", "name": "WREN", "color": "#f5e84a", "shifts": ["evening", "night"], "lines": ["A fabulous pig cop just rhinestoned the meaning of reasonable force.", "My karaoke range runs from cautious to legally actionable."] },
+        { "id": "orwell-yves", "name": "YVES", "color": "#ff941f", "shifts": ["morning", "evening"], "lines": ["I alphabetized my spare buttons. Chaos has left the drawer.", "This bench has excellent acoustics for avoiding responsibilities."] }
+      ]
+    },
+    {
+      "id": "astoria-hotel",
+      "name": "Astoria Hotel",
+      "address": "769 East Hastings Street",
+      "lat": 49.2814332,
+      "lon": -123.0879463,
+      "locationVerification": { "verified": true, "source": "Bundled OpenStreetMap footprint", "sourceFile": "dtes-buildings.json", "osmType": "way", "osmId": 297638010 },
+      "operationVerification": { "verified": false, "status": "Current SRO/supportive-housing operation not verified for this package", "source": null },
+      "unverified": ["Current SRO/supportive-housing operation"],
+      "cast": [
+        { "id": "astoria-zee", "name": "ZEE", "color": "#28d6dc", "shifts": ["morning", "night"], "lines": ["My bicycle bell only rings in sarcasm.", "I saw a cloud shaped like a refundable deposit. A rare miracle."] },
+        { "id": "astoria-ash", "name": "ASH", "color": "#e927a9", "shifts": ["morning", "evening"], "lines": ["I have mastered one card trick and lost every actual card.", "The neighborhood raccoon has a five-year plan and no distractions."] },
+        { "id": "astoria-bri", "name": "BRI", "color": "#f5e84a", "shifts": ["evening", "night"], "lines": ["Piggy Patrol's fishnets have more structural planning than the bike lanes.", "My midnight snack is a cracker with delusions of catering."] },
+        { "id": "astoria-cy", "name": "CY", "color": "#ff941f", "shifts": ["morning", "evening"], "lines": ["I repaired my headphones. Now they only play the truth in mono.", "A seagull rejected my chip. I have lost a discerning customer."] }
+      ]
+    }
+  ]
+}

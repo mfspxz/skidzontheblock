@@ -1,0 +1,13 @@
+{
+  "id": "f07_hustle",
+  "parcel_item": "hustle_parcel",
+  "upgrade_item": "hustle_satchel",
+  "delivery_reward": 12,
+  "upgrade_bonus": 8,
+  "upgrade_price": 18,
+  "stops": {
+    "pickup": {"position": [384, 352], "label": "DISPATCH"},
+    "delivery": {"position": [920, 352], "label": "DROP-OFF"},
+    "upgrade": {"position": [400, 416], "label": "SATCHEL $18"}
+  }
+}

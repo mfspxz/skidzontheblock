@@ -1,0 +1,28 @@
+name = "skidz-governor"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+
+# Rate-limit bounds are config (WO-101): retune here, never
+# in code. Defaults mirror core.js rateConfig() fallbacks.
+[vars]
+RATE_LIMIT_MAX = "120"
+RATE_LIMIT_WINDOW_S = "60"
+# WO-201 payment swap point: no provider is wired. Until
+# the principal names one, every purchase attempt is
+# refused 'payment-not-configured' and grants nothing.
+STORE_PAYMENT_PROVIDER = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "skidz-governor-db"
+database_id = "39e813dd-93e4-4540-a382-3b8d959645cc"
+
+# WO-301: one Durable Object per zone (spec 6.6 — zone
+# state in DO SQLite, Hibernation API mandatory).
+[[durable_objects.bindings]]
+name = "ZONE"
+class_name = "ZoneRoom"
+
+[[migrations]]
+tag = "v1-zones"
+new_sqlite_classes = ["ZoneRoom"]

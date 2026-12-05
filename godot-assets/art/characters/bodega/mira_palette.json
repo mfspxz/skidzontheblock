@@ -1,0 +1,27 @@
+{
+  "name": "Mira — Bodega daylight",
+  "version": 1,
+  "description": "Original palette for Mira's 32x48 orthogonal top-down sprite set.",
+  "colors": {
+    "ink": "#171426",
+    "outline": "#242037",
+    "hair": "#302638",
+    "hair_light": "#5A3546",
+    "skin_shadow": "#8F4F3D",
+    "skin": "#C77B56",
+    "skin_light": "#E2A176",
+    "headband": "#E88B3A",
+    "headband_light": "#FFB24A",
+    "headband_shadow": "#B65D2E",
+    "gold": "#F5B942",
+    "apron_dark": "#17545B",
+    "apron": "#237D78",
+    "apron_light": "#48B6A3",
+    "trousers": "#3B3048",
+    "trousers_light": "#66536E",
+    "ledger": "#5B8FA3",
+    "ledger_light": "#9CC7CF",
+    "ledger_paper": "#E8DFC0",
+    "sole": "#D7D4BF"
+  }
+}

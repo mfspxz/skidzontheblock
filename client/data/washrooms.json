@@ -1,0 +1,583 @@
+{
+ "schemaVersion": 1,
+ "title": "WO-15 — washrooms of the frame",
+ "frame": {
+  "pixelsPerMeter": 32,
+  "originLat": 49.32,
+  "originLon": -123.17
+ },
+ "provenance": "Every anchor coordinate is copied from a named in-repo source (RFC-004 canon, client/js/parks.js bounds, client/js/dtes-places.js OpenStreetMap extract, client/data/sros.json). Each dealt point is the nearest open ground to its anchor on the shipped collision grid (tools: generator spiral walk, 2 m steps) — no point stands in a building footprint or in the water. The estate holds no City of Vancouver public-washrooms dataset file; where the city dataset would be the authority, the anchor source above is the grounding on record.",
+ "accessTypes": {
+  "public": "Anyone, any time the facility is in service.",
+  "attendant": "Open to anyone; a staff attendant is on site (community facilities, the garden gate).",
+  "customers": "Patrons of the business only (person.patronOf carries the site id).",
+  "key": "Residents of the building and key holders (person.residentOf === site id, or the id is in person.keys)."
+ },
+ "washrooms": [
+  {
+   "id": "underground-main-hastings",
+   "name": "Main & Hastings underground washroom",
+   "kind": "underground",
+   "access": {
+    "type": "public",
+    "note": "Stairs down at the crossing — the famous one. Orange-vest cleaners base out of it."
+   },
+   "fixtures": 6,
+   "anchor": {
+    "lat": 49.28151,
+    "lon": -123.09998,
+    "source": "RFC-004 canon (underground washroom at Main & Hastings); crossing coordinate as used in tools/density_test.mjs"
+   },
+   "point": {
+    "lat": 49.2813842,
+    "lon": -123.09998,
+    "x": 162586,
+    "y": 137559,
+    "offsetM": 14
+   }
+  },
+  {
+   "id": "underground-victory-square",
+   "name": "Victory Square underground washroom",
+   "kind": "underground",
+   "access": {
+    "type": "public",
+    "note": "Under the cenotaph triangle at Cambie & Hastings."
+   },
+   "parkId": "victory-square",
+   "fixtures": 6,
+   "anchor": {
+    "lat": 49.28116,
+    "lon": -123.110225,
+    "source": "RFC-004 canon (underground washroom at Victory Square); Victory Square bounds centre, client/js/parks.js"
+   },
+   "point": {
+    "lat": 49.28116,
+    "lon": -123.110225,
+    "x": 138797,
+    "y": 138357,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "oppenheimer-park-fieldhouse",
+   "name": "Oppenheimer Park fieldhouse washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "The field house at the tent city's edge."
+   },
+   "parkId": "oppenheimer",
+   "fixtures": 4,
+   "anchor": {
+    "lat": 49.282765,
+    "lon": -123.09495,
+    "source": "Oppenheimer Park bounds centre, client/js/parks.js"
+   },
+   "point": {
+    "lat": 49.2827111,
+    "lon": -123.09495,
+    "x": 174265,
+    "y": 132832,
+    "offsetM": 6
+   }
+  },
+  {
+   "id": "pigeon-park",
+   "name": "Pigeon Park washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "Serves the triangle at Carrall & Hastings."
+   },
+   "parkId": "pigeon",
+   "fixtures": 2,
+   "anchor": {
+    "lat": 49.28123,
+    "lon": -123.103715,
+    "source": "Pigeon Park bounds centre, client/js/parks.js"
+   },
+   "point": {
+    "lat": 49.28123,
+    "lon": -123.103715,
+    "x": 153913,
+    "y": 138108,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "crab-park",
+   "name": "Crab Park washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "Seasonal hours; the beach crowd's only option."
+   },
+   "parkId": "crab",
+   "fixtures": 2,
+   "anchor": {
+    "lat": 49.284245,
+    "lon": -123.10145,
+    "source": "Crab Park bounds centre, client/js/parks.js"
+   },
+   "point": {
+    "lat": 49.284245,
+    "lon": -123.10145,
+    "x": 159172,
+    "y": 127368,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "thornton-park",
+   "name": "Thornton Park washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "Across from Pacific Central Station."
+   },
+   "parkId": "thornton",
+   "fixtures": 2,
+   "anchor": {
+    "lat": 49.27343,
+    "lon": -123.09955,
+    "source": "Thornton Park bounds centre, client/js/parks.js"
+   },
+   "point": {
+    "lat": 49.27343,
+    "lon": -123.09955,
+    "x": 163584,
+    "y": 165894,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "andy-livingstone-park",
+   "name": "Andy Livingstone Park washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "By the playground and the fields."
+   },
+   "parkId": "andy-livingstone",
+   "fixtures": 4,
+   "anchor": {
+    "lat": 49.2776,
+    "lon": -123.1028,
+    "source": "Andy Livingstone Park bounds centre, client/js/parks.js"
+   },
+   "point": {
+    "lat": 49.2776,
+    "lon": -123.1028,
+    "x": 156038,
+    "y": 151039,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "maclean-park-fieldhouse",
+   "name": "MacLean Park fieldhouse washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "The Strathcona field house."
+   },
+   "parkId": "maclean",
+   "fixtures": 2,
+   "anchor": {
+    "lat": 49.27889,
+    "lon": -123.0922,
+    "source": "MacLean Park bounds centre, client/js/parks.js"
+   },
+   "point": {
+    "lat": 49.27889,
+    "lon": -123.0922,
+    "x": 180651,
+    "y": 146444,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "strathcona-park",
+   "name": "Strathcona Park washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "By the oval track on Prior."
+   },
+   "parkId": "strathcona",
+   "fixtures": 4,
+   "anchor": {
+    "lat": 49.27243,
+    "lon": -123.0893,
+    "source": "Strathcona Park bounds centre, client/js/parks.js"
+   },
+   "point": {
+    "lat": 49.27243,
+    "lon": -123.0893,
+    "x": 187384,
+    "y": 169456,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "sun-yat-sen-garden",
+   "name": "Sun Yat-Sen Garden washroom",
+   "kind": "park",
+   "access": {
+    "type": "attendant",
+    "note": "Inside the walled garden on Abbott — staff at the gate."
+   },
+   "parkId": "sun-yat-sen",
+   "fixtures": 2,
+   "anchor": {
+    "lat": 49.279395,
+    "lon": -123.10824,
+    "source": "Sun Yat-Sen Garden bounds centre, client/js/parks.js (Zack's Abbott placement)"
+   },
+   "point": {
+    "lat": 49.279395,
+    "lon": -123.10824,
+    "x": 143406,
+    "y": 144645,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "stanley-park-lumbermens-arch",
+   "name": "Stanley Park washroom (Lumbermen's Arch)",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "Concession-side washrooms on the seawall loop."
+   },
+   "parkId": "stanley-park",
+   "fixtures": 6,
+   "anchor": {
+    "lat": 49.3025,
+    "lon": -123.1335,
+    "source": "Stanley Park bounds, client/js/parks.js; Lumbermen's Arch grounds"
+   },
+   "point": {
+    "lat": 49.3025,
+    "lon": -123.1335,
+    "x": 84753,
+    "y": 62339,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "trillium-north-park",
+   "name": "Trillium North Park washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "Serves the pitches by the yards."
+   },
+   "parkId": "trillium-north",
+   "fixtures": 2,
+   "anchor": {
+    "lat": 49.27235,
+    "lon": -123.0887,
+    "source": "Trillium North Park bounds centre, client/js/parks.js"
+   },
+   "point": {
+    "lat": 49.27235,
+    "lon": -123.0887,
+    "x": 188778,
+    "y": 169741,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "harbour-green-park",
+   "name": "Harbour Green Park washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "In Harbour Green Park on the Coal Harbour waterfront."
+   },
+   "parkId": "harbour-green",
+   "fixtures": 2,
+   "anchor": {
+    "lat": 49.289337,
+    "lon": -123.121779,
+    "precision": "park-level",
+    "source": "Public washroom within Harbour Green Park — typed feature in ~/workspace/gis/cute-city-geospatial/city/cute-city-geo.json (its source: harbour-green-geo.json); PARK-LEVEL precision — the anchor is the park's graph point, not a surveyed fixture location"
+   },
+   "point": {
+    "lat": 49.289337,
+    "lon": -123.121779,
+    "x": 111969,
+    "y": 109229,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "carnegie-centre",
+   "name": "Carnegie Community Centre washrooms",
+   "kind": "community",
+   "access": {
+    "type": "attendant",
+    "note": "Staffed, at Main & Hastings — the block's living room, toilets included."
+   },
+   "fixtures": 6,
+   "anchor": {
+    "lat": 49.2811232,
+    "lon": -123.1000524,
+    "source": "Carnegie Community Centre, client/js/dtes-places.js (OpenStreetMap)"
+   },
+   "point": {
+    "lat": 49.2811232,
+    "lon": -123.0999697,
+    "x": 162609,
+    "y": 138488,
+    "offsetM": 6
+   }
+  },
+  {
+   "id": "evelyne-saller-centre",
+   "name": "Evelyne Saller Centre washrooms",
+   "kind": "community",
+   "access": {
+    "type": "attendant",
+    "note": "Staffed drop-in washrooms on Alexander."
+   },
+   "fixtures": 4,
+   "anchor": {
+    "lat": 49.2838452,
+    "lon": -123.0948183,
+    "source": "Evelyne Saller Centre, client/js/dtes-places.js (OpenStreetMap)"
+   },
+   "point": {
+    "lat": 49.2839448,
+    "lon": -123.0948816,
+    "x": 174424,
+    "y": 128437,
+    "offsetM": 12
+   }
+  },
+  {
+   "id": "strathcona-community-centre",
+   "name": "Strathcona Community Centre washrooms",
+   "kind": "community",
+   "access": {
+    "type": "public",
+    "note": "Open while the centre is open."
+   },
+   "fixtures": 4,
+   "anchor": {
+    "lat": 49.2796442,
+    "lon": -123.0917129,
+    "source": "Strathcona Community Centre, client/js/dtes-places.js (OpenStreetMap)"
+   },
+   "point": {
+    "lat": 49.2796442,
+    "lon": -123.0917129,
+    "x": 181782,
+    "y": 143757,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "creekside-community-centre",
+   "name": "Creekside Community Centre washrooms",
+   "kind": "community",
+   "access": {
+    "type": "public",
+    "note": "Olympic Village side of the creek."
+   },
+   "fixtures": 4,
+   "anchor": {
+    "lat": 49.2717852,
+    "lon": -123.1054375,
+    "source": "Creekside Community Recreation Centre, client/js/dtes-places.js (OpenStreetMap)"
+   },
+   "point": {
+    "lat": 49.2717852,
+    "lon": -123.1054375,
+    "x": 149913,
+    "y": 171753,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "belzberg-library",
+   "name": "Belzberg Library washrooms (VPL)",
+   "kind": "community",
+   "access": {
+    "type": "public",
+    "note": "Library hours; expect a line at opening."
+   },
+   "fixtures": 4,
+   "anchor": {
+    "lat": 49.284238,
+    "lon": -123.111908,
+    "source": "Samuel and Frances Belzberg Library, client/js/dtes-places.js (OpenStreetMap)"
+   },
+   "point": {
+    "lat": 49.284238,
+    "lon": -123.111908,
+    "x": 134889,
+    "y": 127393,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "portland-hotel",
+   "name": "Portland Hotel washrooms (shared floor)",
+   "kind": "sro",
+   "access": {
+    "type": "key",
+    "note": "Residents and signed-in guests; desk holds the key."
+   },
+   "fixtures": 3,
+   "anchor": {
+    "lat": 49.2814171,
+    "lon": -123.1055042,
+    "source": "Portland Hotel site, client/data/sros.json"
+   },
+   "point": {
+    "lat": 49.2814171,
+    "lon": -123.1055042,
+    "x": 149758,
+    "y": 137442,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "regent-hotel",
+   "name": "Regent Hotel washrooms (shared floor)",
+   "kind": "sro",
+   "access": {
+    "type": "key",
+    "note": "Residents only; key from the front desk."
+   },
+   "fixtures": 3,
+   "anchor": {
+    "lat": 49.2810732,
+    "lon": -123.1007594,
+    "source": "Regent Hotel site, client/data/sros.json"
+   },
+   "point": {
+    "lat": 49.2810732,
+    "lon": -123.1007043,
+    "x": 160904,
+    "y": 138667,
+    "offsetM": 4
+   }
+  },
+  {
+   "id": "astoria-hotel",
+   "name": "Astoria Hotel washrooms (shared floor)",
+   "kind": "sro",
+   "access": {
+    "type": "key",
+    "note": "Residents and room guests; key at the bar."
+   },
+   "fixtures": 3,
+   "anchor": {
+    "lat": 49.2814332,
+    "lon": -123.0879463,
+    "source": "Astoria Hotel site, client/data/sros.json"
+   },
+   "point": {
+    "lat": 49.2814332,
+    "lon": -123.087836,
+    "x": 190784,
+    "y": 137384,
+    "offsetM": 8
+   }
+  },
+  {
+   "id": "funky-winker-beans",
+   "name": "Funky Winker Beans washroom",
+   "kind": "business",
+   "access": {
+    "type": "customers",
+    "note": "Customers only — buy a coffee, keep the receipt."
+   },
+   "fixtures": 1,
+   "anchor": {
+    "lat": 49.2819011,
+    "lon": -123.1058933,
+    "source": "Funky Winker Beans, client/js/dtes-places.js (OpenStreetMap)"
+   },
+   "point": {
+    "lat": 49.2819011,
+    "lon": -123.1058933,
+    "x": 148855,
+    "y": 135717,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "new-amsterdam-cafe",
+   "name": "New Amsterdam Cafe washroom",
+   "kind": "business",
+   "access": {
+    "type": "customers",
+    "note": "Customers only."
+   },
+   "fixtures": 1,
+   "anchor": {
+    "lat": 49.2829831,
+    "lon": -123.1098733,
+    "source": "New Amsterdam Cafe, client/js/dtes-places.js (OpenStreetMap)"
+   },
+   "point": {
+    "lat": 49.2829831,
+    "lon": -123.1098733,
+    "x": 139613,
+    "y": 131863,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "ivanhoe-pub",
+   "name": "Ivanhoe Pub washroom",
+   "kind": "business",
+   "access": {
+    "type": "customers",
+    "note": "Customers only, down the back hall."
+   },
+   "fixtures": 2,
+   "anchor": {
+    "lat": 49.2750807,
+    "lon": -123.0996162,
+    "source": "The Ivanhoe Pub, client/js/dtes-places.js (OpenStreetMap)"
+   },
+   "point": {
+    "lat": 49.2750807,
+    "lon": -123.0996162,
+    "x": 163430,
+    "y": 160013,
+    "offsetM": 0
+   }
+  },
+  {
+   "id": "coal-harbour-park",
+   "name": "Coal Harbour Park washroom",
+   "kind": "park",
+   "access": {
+    "type": "public",
+    "note": "In Coal Harbour Park on the Coal Harbour waterfront."
+   },
+   "parkId": "coal-harbour",
+   "fixtures": 2,
+   "anchor": {
+    "lat": 49.289966,
+    "lon": -123.125019,
+    "precision": "park-level",
+    "source": "Coal Harbour Park — client/data/parks-gap.json, feature coal_harbour_park in ~/workspace/coal-harbour-cute-city/harbour-green-geo.json (mirrored in ~/workspace/gis/cute-city-geospatial/city/cute-city-geo.json; the feature's own stated precision is 'published place result'); PARK-LEVEL precision — the anchor is the park's graph point, not a surveyed fixture location"
+   },
+   "point": {
+    "lat": 49.289966,
+    "lon": -123.125019,
+    "x": 104445,
+    "y": 106988,
+    "offsetM": 0
+   }
+  }
+ ]
+}

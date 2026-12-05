@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "missions": [
+    {
+      "id": "fairy_phone",
+      "title": "FAIRY PHONE",
+      "auto_complete": false,
+      "speaker_id": "fairy_phone",
+      "briefing": "A tiny phone rings beside the curb. It has no buttons, three voices, and one last call to make.",
+      "completion_text": "The fairy phone finally reaches its owner. The ringing stops; the neighborhood somehow gets louder.",
+      "after_text": "The tiny phone is quiet. It left a sparkle-shaped smudge and excellent voicemail manners.",
+      "objectives": [
+        {
+          "id": "answer_fairy_phone",
+          "prompt": "Answer the tiny ringing phone",
+          "complete_text": "Call one answered. The caller knows your cousin. Obviously.",
+          "dialogue": [
+            "PHONE: Ding-a-ling! You found the fairy phone. Please do not ask where the buttons are.",
+            "DAVE: I was going to ask why it is wearing a thimble.",
+            "PHONE: That is formalwear. Take a message: the Waldorf situation has become a whole situation."
+          ]
+        },
+        {
+          "id": "return_the_call",
+          "prompt": "Return the fairy phone's call",
+          "complete_text": "Call two escalates from a wrong number to an extremely small conference call.",
+          "dialogue": [
+            "PHONE: Conference call! Your cousin, the Waldorf desk, and a pigeon with hiring authority are now connected.",
+            "COUSIN ON PHONE: Tell Dave the glitter is a deposit, not evidence.",
+            "DAVE: Put the pigeon on. It is the only one making sense."
+          ]
+        },
+        {
+          "id": "deliver_the_message",
+          "prompt": "Deliver the message to the right tiny caller",
+          "complete_text": "Call three reaches its owner. The fairy phone has achieved closure and a full battery.",
+          "dialogue": [
+            "PHONE: FINAL CALL. Message received. You are officially not the worst human who answered me today.",
+            "DAVE: That is the nicest thing a telephone has ever said to me.",
+            "PHONE: Tell the Waldorf I sent you. And hang up gently. I have feelings and no warranty."
+          ]
+        }
+      ],
+      "reward": {
+        "cash": 25,
+        "relationships": {
+          "mira": 1
+        }
+      }
+    },
+    {
+      "id": "waldorf_situation",
+      "title": "WALDORF SITUATION",
+      "auto_complete": false,
+      "speaker_id": "waldorf_desk",
+      "landmark_id": "waldorf",
+      "briefing": "At the Waldorf, three reservations claim the same table and every name on the list is Dave.",
+      "completion_text": "The Waldorf has one table, three settled reservations, and no remaining Daves in the lobby.",
+      "after_text": "The Waldorf marquee reads: SITUATION RESOLVED. DAVE, PLEASE STOP CHECKING.",
+      "objectives": [
+        {
+          "id": "check_the_guest_list",
+          "prompt": "Check the Waldorf guest list",
+          "landmark_id": "waldorf",
+          "complete_text": "The guest list is three Daves, one definitely-not-Dave, and a soup reservation.",
+          "dialogue": [
+            "DESK CLERK: Reservation for Dave? You will need to be more specific.",
+            "DAVE: Dry wit, one shoe, no idea what is happening.",
+            "DESK CLERK: Still four of you. I will narrow it down."
+          ]
+        },
+        {
+          "id": "untangle_reservations",
+          "prompt": "Untangle the reservations",
+          "landmark_id": "waldorf",
+          "complete_text": "The Daves agree to share. The soup gets its own chair.",
+          "dialogue": [
+            "DESK CLERK: Update: two Daves are the same Dave wearing a different jacket.",
+            "DAVE: Can the rest of us just split the table?",
+            "DESK CLERK: Cooperation. Radical. The kitchen will bring extra forks."
+          ]
+        },
+        {
+          "id": "settle_the_situation",
+          "prompt": "Announce the Waldorf solution",
+          "landmark_id": "waldorf",
+          "complete_text": "Everybody sits. The marquee changes from SITUATION to SOUP.",
+          "dialogue": [
+            "DESK CLERK: Attention, lobby. The situation is now a supper.",
+            "DAVE: Does that mean I can leave?",
+            "DESK CLERK: Yes. Your reward is at the desk. Your namesakes have already eaten the bread."
+          ]
+        }
+      ],
+      "reward": {
+        "cash": 45,
+        "relationships": {
+          "rita": 1
+        }
+      }
+    }
+  ]
+}

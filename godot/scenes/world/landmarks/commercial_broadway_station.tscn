@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/landmark.gd" id="1_landmark"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_entry"]
+radius = 24.0
+
+[node name="commercial_broadway" type="Area2D"]
+script = ExtResource("1_landmark")
+landmark_id = "commercial_broadway"
+display_name = "COMMERCIAL-BROADWAY STATION"
+kind = "transit"
+interaction_verb = "Check departures"
+dialogue_lines = Array[String](["Commercial-Broadway is running in offline mode. The printed map is reliable; departure times are not invented."])
+primary_color = Color(0.34902, 0.403922, 0.45098, 1)
+accent_color = Color(0.156863, 0.839216, 0.862745, 1)
+body_rect = Rect2(-64, -88, 128, 56)
+
+[node name="EntryShape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_entry")

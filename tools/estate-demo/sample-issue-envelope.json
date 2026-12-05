@@ -1,0 +1,24 @@
+{
+  "envelope": "noter-federation/1",
+  "kind": "newspaper-issue",
+  "content_hash_alg": "sha256",
+  "content_hash": "1ac4b1ac5b6a8fe8eeffed00466b790234a6f6d35c9a41004276e0c2cfe31869",
+  "author_key_id": "d452a6b7bdefd1ac",
+  "author": "lucidota/skidzontheblock",
+  "version_vector": {
+    "lucidota": 1,
+    "skidzontheblock-press": 1
+  },
+  "timestamp": "2026-11-23T03:13:43Z",
+  "content": {
+    "paper": "THE CUTE CITY RAG",
+    "issue": 1,
+    "headline": "OWL DRUGS STILL 26 METRES FROM THE CORNER, STILL JUDGING YOU",
+    "stories": [
+      "Merch block blankets restocked; alley east of Main reports record foot traffic.",
+      "Cop pigs seen patrolling in full glam. Nobody is fooled. Everybody is impressed.",
+      "Local man trades three bikes for one bike. Economists baffled, block approves."
+    ],
+    "publisher": "skidZontheblock"
+  }
+}

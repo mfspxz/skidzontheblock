@@ -1,0 +1,16 @@
+{
+  "id": "wanted",
+  "description": "Fictional arcade suspicion. Higher values make game NPCs more reactive; values never represent real procedures.",
+  "minimum_suspicion": 0,
+  "maximum_suspicion": 100,
+  "decay_per_second": 5.0,
+  "decay_delay_seconds": 2.0,
+  "thresholds": [
+    {"level": 0, "minimum": 0, "reaction": "unconcerned"},
+    {"level": 1, "minimum": 20, "reaction": "watchful"},
+    {"level": 2, "minimum": 40, "reaction": "suspicious"},
+    {"level": 3, "minimum": 60, "reaction": "hostile"},
+    {"level": 4, "minimum": 80, "reaction": "pursuing"},
+    {"level": 5, "minimum": 100, "reaction": "lockdown"}
+  ]
+}

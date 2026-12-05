@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "hustler",
+  "type": "character_sprite_set",
+  "authorship": "A03 / original hand-authored vector pixel art",
+  "generation_source": "Original geometric SVG rectangles; no downloaded, traced, commercial, game, or film assets",
+  "projection": "orthogonal_top_down",
+  "frame_size": [32, 48],
+  "pixel_grid": 1,
+  "transparent_background": true,
+  "shape_rendering": "crispEdges",
+  "texture_filter": "nearest",
+  "direction_convention": {
+    "up": "north / negative screen Y",
+    "down": "south / positive screen Y",
+    "left": "west / negative screen X",
+    "right": "east / positive screen X"
+  },
+  "animation": {
+    "name": "walk",
+    "frames": [0, 1],
+    "fps": 6,
+    "loop": true,
+    "notes": "Alternate both frames while moving; hold frame 0 when idle."
+  },
+  "anchor": {"x": 16, "y": 44},
+  "collision_hint": {"shape": "rectangle", "x": 9, "y": 29, "width": 14, "height": 16},
+  "palette": {
+    "deep_ink": "#171426",
+    "night_violet": "#35145D",
+    "electric_magenta": "#E927A9",
+    "magenta_shadow": "#A91878",
+    "arcade_orange": "#FF941F",
+    "orange_shadow": "#D86819",
+    "neon_cyan": "#28D6DC",
+    "acid_yellow": "#F5E84A",
+    "skin": "#D78E62",
+    "skin_shadow": "#B5684F",
+    "hair": "#6D4034"
+  },
+  "frames": [
+    {"direction": "down", "frame": 0, "path": "res://assets/art/characters/hustler/hustler_down_0.svg"},
+    {"direction": "down", "frame": 1, "path": "res://assets/art/characters/hustler/hustler_down_1.svg"},
+    {"direction": "up", "frame": 0, "path": "res://assets/art/characters/hustler/hustler_up_0.svg"},
+    {"direction": "up", "frame": 1, "path": "res://assets/art/characters/hustler/hustler_up_1.svg"},
+    {"direction": "left", "frame": 0, "path": "res://assets/art/characters/hustler/hustler_left_0.svg"},
+    {"direction": "left", "frame": 1, "path": "res://assets/art/characters/hustler/hustler_left_1.svg"},
+    {"direction": "right", "frame": 0, "path": "res://assets/art/characters/hustler/hustler_right_0.svg"},
+    {"direction": "right", "frame": 1, "path": "res://assets/art/characters/hustler/hustler_right_1.svg"}
+  ]
+}

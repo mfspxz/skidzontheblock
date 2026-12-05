@@ -1148,6 +1148,24 @@ function drawZonePlate(ctx, state, width, top) {
   return plateHeight;
 }
 
+// DEFECT-FIX (2026-12-05, operator on v18: "minimap of the
+// DTES doesn't track"): the old minimap fitted the WHOLE world
+// frame (220,672 x 181,664 world px — Stanley Park to Clark
+// Drive) into the panel, scale 0.000683. The DTES slice the
+// game is played in occupied ~59x38 px of it, the 12px player
+// dot spanned ~550 m of world, and a 100 m walk moved the dot
+// ~2.2 px — under its own radius (measured:
+// tools/minimap_scale_test.mjs, pre-fix). The minimap now
+// shows a window of the DTES slice that FOLLOWS the player:
+// 18,200 x 9,200 world px (569 x 288 m at the shipped
+// 32 px/m — about five blocks across), same world transform
+// the game renders with (world px in, one linear projection),
+// clamped to the slice the dealt streets span. Off-slice, the
+// window pins to the slice edge and the dot rides the panel
+// edge, so the player is never lost off the map.
+const MINIMAP_VIEW_WIDTH = 18200;
+const MINIMAP_VIEW_HEIGHT = 9200;
+
 function drawMinimap(ctx, state, width, hudHeight = lastHudHeight) {
   if (!cityMap) return;
   const player = playerFrom(state);
@@ -1160,18 +1178,52 @@ function drawMinimap(ctx, state, width, hudHeight = lastHudHeight) {
   const innerY = y + 24;
   const innerWidth = MINIMAP_WIDTH - 18;
   const innerHeight = MINIMAP_HEIGHT - 48;
-  const scale = Math.min(innerWidth / mapWidth, innerHeight / mapHeight);
-  const offsetX = innerX + (innerWidth - mapWidth * scale) / 2;
-  const offsetY = innerY + (innerHeight - mapHeight * scale) / 2;
+
+  // The DTES slice: the dealt avenues run from the slice's
+  // west edge to the world frame's east edge, the cross
+  // streets from its north edge to the south edge (map.js) —
+  // so the slice is recoverable from the map's own data.
+  let sliceX = 0;
+  let sliceY = 0;
+  for (const street of cityMap.streets || []) sliceX = Math.min(sliceX || street.x, street.x);
+  for (const street of cityMap.crossStreets || []) sliceY = Math.min(sliceY || street.y, street.y);
+  const sliceWidth = Math.max(1, mapWidth - sliceX);
+  const sliceHeight = Math.max(1, mapHeight - sliceY);
+  const viewWidth = Math.min(MINIMAP_VIEW_WIDTH, sliceWidth);
+  const viewHeight = Math.min(MINIMAP_VIEW_HEIGHT, sliceHeight);
+  const focusX = Number.isFinite(player.x) ? player.x : sliceX + sliceWidth / 2;
+  const focusY = Number.isFinite(player.y) ? player.y : sliceY + sliceHeight / 2;
+  const winX = clamp(focusX - viewWidth / 2, sliceX, sliceX + sliceWidth - viewWidth);
+  const winY = clamp(focusY - viewHeight / 2, sliceY, sliceY + sliceHeight - viewHeight);
+  const scale = Math.min(innerWidth / viewWidth, innerHeight / viewHeight);
+  const groundX = innerX + (innerWidth - viewWidth * scale) / 2;
+  const groundY = innerY + (innerHeight - viewHeight * scale) / 2;
+  const groundWidth = viewWidth * scale;
+  const groundHeight = viewHeight * scale;
+  const offsetX = groundX - winX * scale;
+  const offsetY = groundY - winY * scale;
 
   ctx.fillStyle = COLORS.shade;
   ctx.fillRect(x, y, MINIMAP_WIDTH, MINIMAP_HEIGHT);
   ctx.strokeStyle = COLORS.panelEdge;
   ctx.strokeRect(x + 0.5, y + 0.5, MINIMAP_WIDTH - 1, MINIMAP_HEIGHT - 1);
-  ctx.fillStyle = COLORS.block;
-  ctx.fillRect(offsetX, offsetY, mapWidth * scale, mapHeight * scale);
   ctx.font = font(10, true);
   drawText(ctx, 'MAP', x + 9, y + 16, COLORS.muted);
+
+  // Map content clips to the ground rect: the window shows a
+  // slice of a larger world, and unclipped streets would paint
+  // across the panel and the HUD beyond it.
+  ctx.save();
+  ctx.fillStyle = COLORS.block;
+  ctx.fillRect(groundX, groundY, groundWidth, groundHeight);
+  // Guarded the way wrapText guards measureText: every real
+  // canvas has clip(), the headless layout stubs do not, and
+  // a stub has no raster for the clip to protect anyway.
+  if (typeof ctx.clip === 'function') {
+    ctx.beginPath();
+    ctx.rect(groundX, groundY, groundWidth, groundHeight);
+    ctx.clip();
+  }
 
   // Streets draw at a 2px floor (was 1px): at phone size a
   // 1px line is a rumour (phone playtest pass).
@@ -1203,16 +1255,21 @@ function drawMinimap(ctx, state, width, hudHeight = lastHudHeight) {
   }
   if (Number.isFinite(player.x) && Number.isFinite(player.y)) {
     // The player dot grew and wears a paper ring: at the old
-    // 3px it vanished into the street grid on a phone.
+    // 3px it vanished into the street grid on a phone. The dot
+    // clamps to the ground rect's edge when the player stands
+    // outside the window (off-slice), so it always shows.
+    const dotX = clamp(offsetX + player.x * scale, groundX + 6, groundX + groundWidth - 6);
+    const dotY = clamp(offsetY + player.y * scale, groundY + 6, groundY + groundHeight - 6);
     ctx.fillStyle = COLORS.text;
     ctx.beginPath();
-    ctx.arc(offsetX + player.x * scale, offsetY + player.y * scale, 6, 0, Math.PI * 2);
+    ctx.arc(dotX, dotY, 6, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = COLORS.player;
     ctx.beginPath();
-    ctx.arc(offsetX + player.x * scale, offsetY + player.y * scale, 4.5, 0, Math.PI * 2);
+    ctx.arc(dotX, dotY, 4.5, 0, Math.PI * 2);
     ctx.fill();
   }
+  ctx.restore();
 
   let zone = UNKNOWN_ZONE;
   if (typeof cityMap.getZone === 'function' && Number.isFinite(player.x) && Number.isFinite(player.y)) {

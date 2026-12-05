@@ -9,7 +9,7 @@
 // this value back to the placeholder before hashing (the
 // rule is written in BUNDLE-MANIFEST.txt), so the stamped
 // string's suffix still equals the Inventory-Sha256 prefix.
-export const BUILD_ID = 'skidz-bundle-v18-0000000000';
+export const BUILD_ID = 'skidz-bundle-v19-0000000000';
 
 export const CONFIG = {
   TILE: 32,
@@ -86,7 +86,14 @@ export const SW_CACHE = {
   // Street edge under a runtime fit test, the player state
   // saved on a cadence, the ambulance fee naming itself, and
   // BUILD_ID riding in this file. Retires every v7 cache.
-  version: 8,
+  // Version 9 (2026-12-05, DEFECT-FIX v19): the minimap tracks
+  // (a player-following window over the DTES slice, not the
+  // whole world frame) and the entities layer's legacy people
+  // and service vehicles draw at the LIFE-SIZE frame (48 px
+  // standard body, 150 px service cars). Retires every v8
+  // cache. NOTE: DEPLOY-V18 recorded EPIC2 taking 9 when it
+  // ships — v19 shipped first, so EPIC2's rebase takes 10.
+  version: 9,
   weatherKey: 'last-known-weather',
   weatherHost: 'api.open-meteo.com',
   weatherPath: '/v1/forecast',

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="48" viewBox="0 0 32 48" shape-rendering="crispEdges">
+  <title>Commercial Drive transit passenger</title>
+  <desc>Original top-down pixel-grid passenger in a plum coat with a mustard backpack and transit card.</desc>
+  <g id="ground-shadow" fill="#14121c" opacity="0.32">
+    <rect x="7" y="40" width="19" height="4"/><rect x="10" y="44" width="13" height="1"/>
+  </g>
+  <g id="boots-and-trousers">
+    <rect x="10" y="33" width="5" height="9" fill="#293b4b"/><rect x="18" y="33" width="5" height="9" fill="#293b4b"/>
+    <rect x="8" y="41" width="7" height="4" fill="#372c35"/><rect x="18" y="41" width="7" height="4" fill="#372c35"/>
+    <rect x="8" y="43" width="7" height="2" fill="#191820"/><rect x="18" y="43" width="7" height="2" fill="#191820"/>
+  </g>
+  <g id="coat">
+    <rect x="7" y="20" width="19" height="16" fill="#633e68"/><rect x="5" y="22" width="5" height="13" fill="#80507d"/>
+    <rect x="23" y="22" width="5" height="13" fill="#80507d"/><rect x="9" y="21" width="3" height="15" fill="#9b678e"/>
+    <rect x="22" y="21" width="3" height="15" fill="#4d3159"/><rect x="5" y="34" width="5" height="3" fill="#c98d6b"/>
+  </g>
+  <g id="backpack">
+    <rect x="11" y="19" width="12" height="15" fill="#8f642b"/><rect x="12" y="18" width="10" height="14" fill="#d4a33c"/>
+    <rect x="13" y="20" width="8" height="4" fill="#edc95c"/><rect x="13" y="26" width="8" height="5" fill="#b77b30"/>
+    <rect x="15" y="27" width="4" height="2" fill="#f5dfa0"/><rect x="10" y="21" width="2" height="9" fill="#edc95c"/>
+    <rect x="22" y="21" width="2" height="9" fill="#edc95c"/>
+  </g>
+  <g id="transit-card">
+    <rect x="24" y="32" width="5" height="4" fill="#e9f2df"/><rect x="25" y="33" width="4" height="2" fill="#4fa6b8"/>
+    <rect x="24" y="35" width="4" height="2" fill="#c98d6b"/>
+  </g>
+  <g id="head-and-hair">
+    <rect x="9" y="6" width="15" height="14" fill="#392d35"/><rect x="11" y="8" width="11" height="12" fill="#c98d6b"/>
+    <rect x="8" y="9" width="4" height="10" fill="#553c3b"/><rect x="10" y="5" width="12" height="5" fill="#553c3b"/>
+    <rect x="12" y="4" width="8" height="2" fill="#6e4b43"/><rect x="20" y="8" width="4" height="9" fill="#392d35"/>
+    <rect x="12" y="18" width="9" height="3" fill="#9f6254"/>
+  </g>
+</svg>

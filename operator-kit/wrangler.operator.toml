@@ -1,0 +1,51 @@
+# WO-401 operator kit — wrangler-shaped config for a
+# block. Copy, rename, fill in YOUR values. The protocol
+# ships no presets (spec 8.1): every value below is the
+# operator's own choice. (The estate deploys with
+# deploy-oneoff.py instead; this file serves operators
+# who run wrangler, and documents the same surface.)
+name = "skidz-block-REPLACE"
+main = "../backend/src/worker.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+# Your block's identity (served at GET /v1/block).
+BLOCK_ID = "REPLACE-block-id"
+BLOCK_NAME = "REPLACE — your block's name"
+# Your operator public key (from operator_keygen.mjs).
+OPERATOR_KEY_ID = "REPLACE"
+OPERATOR_PUBLIC_KEY = "REPLACE"
+# Federation peers: a JSON array of
+#   { "blockId", "name", "baseUrl", "operatorKeyId",
+#     "operatorPublicKey", "trustWeight": 0..1,
+#     "enabled": true, "carry": false }
+# trustWeight is YOUR dial for how much of a peer's
+# attested rep stands on your block. carry:true enables
+# paper syndication FROM that block (WO-403).
+FEDERATION_PEERS = "[]"
+# Rate-limit bounds are config (WO-101).
+RATE_LIMIT_MAX = "120"
+RATE_LIMIT_WINDOW_S = "60"
+# The payment swap point: no provider ships. Until you
+# wire one, purchases refuse 'payment-not-configured'.
+STORE_PAYMENT_PROVIDER = "none"
+# Your box zones (the zones whose newspaper boxes stock
+# every paper, spec 5.3) — your flagship zones.
+PRESS_FLAGSHIP_ZONES = "REPLACE-your-main-zone"
+
+# Secrets (set with wrangler secret / set-secret.py,
+# never in this file):
+#   OPERATOR_PRIVATE_KEY_JWK — your operator private key.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "REPLACE"
+database_id = "REPLACE"
+
+[[durable_objects.bindings]]
+name = "ZONE"
+class_name = "ZoneRoom"
+
+[[migrations]]
+tag = "v1-zones"
+new_sqlite_classes = ["ZoneRoom"]

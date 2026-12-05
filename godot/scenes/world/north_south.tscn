@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[node name="NorthSouth" type="Node2D"]
+metadata/data_path = "res://data/world/north_south.json"
+metadata/world_size = Vector2(1920, 1280)
+metadata/spawn = Vector2(256, 352)
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1280.0
+mouse_filter = 2
+color = Color(0.12, 0.15, 0.16, 1)
+
+[node name="VenablesNorthFrontage" type="ColorRect" parent="."]
+offset_left = 736.0
+offset_top = 480.0
+offset_right = 1040.0
+offset_bottom = 552.0
+mouse_filter = 2
+color = Color(0.47, 0.38, 0.32, 1)
+
+[node name="VenablesSouthFrontage" type="ColorRect" parent="."]
+offset_left = 736.0
+offset_top = 680.0
+offset_right = 1040.0
+offset_bottom = 760.0
+mouse_filter = 2
+color = Color(0.32, 0.42, 0.42, 1)
+
+[node name="Main" type="ColorRect" parent="."]
+offset_left = 224.0
+offset_right = 288.0
+offset_bottom = 1280.0
+mouse_filter = 2
+color = Color(0.12, 0.16, 0.19, 1)
+metadata/route_id = "main"
+
+[node name="Label" type="Label" parent="Main"]
+offset_left = 50.0
+offset_top = 1240.0
+offset_right = 190.0
+offset_bottom = 1266.0
+rotation = -1.570796
+theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
+theme_override_font_sizes/font_size = 18
+text = "MAIN STREET"
+
+[node name="Clark" type="ColorRect" parent="."]
+offset_left = 608.0
+offset_right = 688.0
+offset_bottom = 1280.0
+mouse_filter = 2
+color = Color(0.12, 0.16, 0.19, 1)
+metadata/route_id = "clark"
+
+[node name="Label" type="Label" parent="Clark"]
+offset_left = 64.0
+offset_top = 1240.0
+offset_right = 204.0
+offset_bottom = 1266.0
+rotation = -1.570796
+theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
+theme_override_font_sizes/font_size = 18
+text = "CLARK DRIVE"
+
+[node name="Victoria" type="ColorRect" parent="."]
+offset_left = 1088.0
+offset_right = 1152.0
+offset_bottom = 1280.0
+mouse_filter = 2
+color = Color(0.12, 0.16, 0.19, 1)
+metadata/route_id = "victoria"
+
+[node name="Label" type="Label" parent="Victoria"]
+offset_left = 50.0
+offset_top = 1240.0
+offset_right = 224.0
+offset_bottom = 1266.0
+rotation = -1.570796
+theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
+theme_override_font_sizes/font_size = 18
+text = "VICTORIA DRIVE"
+
+[node name="Nanaimo" type="ColorRect" parent="."]
+offset_left = 1568.0
+offset_right = 1648.0
+offset_bottom = 1280.0
+mouse_filter = 2
+color = Color(0.12, 0.16, 0.19, 1)
+metadata/route_id = "nanaimo"
+
+[node name="Label" type="Label" parent="Nanaimo"]
+offset_left = 64.0
+offset_top = 1240.0
+offset_right = 232.0
+offset_bottom = 1266.0
+rotation = -1.570796
+theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
+theme_override_font_sizes/font_size = 18
+text = "NANAIMO STREET"
+
+[node name="Cordova" type="ColorRect" parent="."]
+offset_top = 96.0
+offset_right = 1920.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0.15, 0.18, 0.21, 1)
+metadata/route_id = "cordova"
+
+[node name="Label" type="Label" parent="Cordova"]
+offset_left = 16.0
+offset_top = 18.0
+offset_right = 206.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
+theme_override_font_sizes/font_size = 18
+text = "CORDOVA STREET"
+
+[node name="Powell" type="ColorRect" parent="."]
+offset_top = 320.0
+offset_right = 1920.0
+offset_bottom = 384.0
+mouse_filter = 2
+color = Color(0.15, 0.18, 0.21, 1)
+metadata/route_id = "powell"
+
+[node name="Label" type="Label" parent="Powell"]
+offset_left = 16.0
+offset_top = 18.0
+offset_right = 190.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
+theme_override_font_sizes/font_size = 18
+text = "POWELL STREET"
+
+[node name="Venables" type="ColorRect" parent="."]
+offset_top = 576.0
+offset_right = 1920.0
+offset_bottom = 656.0
+mouse_filter = 2
+color = Color(0.19, 0.18, 0.22, 1)
+metadata/route_id = "venables"
+
+[node name="Label" type="Label" parent="Venables"]
+offset_left = 16.0
+offset_top = 26.0
+offset_right = 214.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
+theme_override_font_sizes/font_size = 18
+text = "VENABLES STREET"
+
+[node name="NorthFrontageLabel" type="Label" parent="."]
+offset_left = 752.0
+offset_top = 504.0
+offset_right = 1024.0
+offset_bottom = 528.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+text = "VENABLES NORTH FRONTAGE"
+
+[node name="SouthFrontageLabel" type="Label" parent="."]
+offset_left = 752.0
+offset_top = 708.0
+offset_right = 1024.0
+offset_bottom = 732.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+text = "VENABLES SOUTH FRONTAGE"

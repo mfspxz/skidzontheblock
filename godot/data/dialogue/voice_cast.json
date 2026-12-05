@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "collection": "EAST_VAN_WINNEBAGO_ENSEMBLE",
+  "audio_status": "scripts_ready_no_voice_audio_generated",
+  "performance_policy": "Original fictional voices only. No real-person cloning, ethnic impersonations, or unlicensed voice actors. Rhythm, breath, pitch, and emotional turns create identity.",
+  "characters": [
+    {
+      "id": "dave",
+      "name": "Dave",
+      "role": "Protagonist and reluctant neighborhood errand ecosystem",
+      "vocal_identity": {
+        "register": "Dry mid-low voice with a permanently tired edge",
+        "pace": "Measured until panic makes the ends of sentences sprint",
+        "breath": "Nose exhale before every bad decision; audible short inhale when caught lying",
+        "rhythm": "Deadpan setup, rising explanation, deflated final three words",
+        "laugh": "One disbelieving huh, never a full laugh at his own jokes",
+        "habit": "Answers neutral questions as though he has already been blamed",
+        "dynamic_range": "Flat resignation to breathless indignation to tiny sincere warmth"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Use an original tired urban everyman voice, not an impression. Keep the first half dry and restrained, then let breath and pitch escape as confidence collapses. Land sincere lines quietly without changing into a narrator."
+      },
+      "delusion": "Believes one competent morning would cancel out twelve years of questionable shortcuts.",
+      "human_core": "Notices when other people are having a worse day and shows up despite himself.",
+      "callbacks": ["A puddle has temporary custody of his shoe", "Everybody apparently knows his cousin", "He keeps saying he is only here for one thing"],
+      "showcase": {
+        "target_seconds": 20,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Deadpan legal defense", "Breathless escalation", "Quiet humiliation"],
+        "text": "I did not lose my shoe. A puddle has temporary custody. Big difference. I came out for milk, returned a phone, joined a race, and became the defendant in a meeting about a vending machine. I am not a criminal mastermind. My bus transfer has better references than I do. And before anybody asks, no, I do not know which cousin this time."
+      }
+    },
+    {
+      "id": "roland",
+      "name": "Roland, the Hastings Street Apocalypse Prophet",
+      "role": "Sleep-deprived municipal doomsayer",
+      "vocal_identity": {
+        "register": "Gravelly bass with frayed high edges on the word infrastructure",
+        "pace": "Slow ominous warnings punctured by explosive full-volume accusations",
+        "breath": "Long ragged inhale before prophecy; exhausted exhale after each apparent conclusion",
+        "rhythm": "Three escalating claims, a terrible pause, then one unrelated absolute rule",
+        "laugh": "A two-note cough that might technically be amusement",
+        "habit": "Points at invisible evidence and calls the nearest person Dave",
+        "dynamic_range": "Whispered certainty to apocalyptic shouting to sudden intimate seriousness"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Create an original gravel-heavy older voice without regional mimicry. Let exhaustion roughen every phrase. Whisper the municipal insight, detonate on the evidence, and make the final shopping-cart rule sound like painfully earned wisdom."
+      },
+      "delusion": "Believes municipal services are a sentient hierarchy and he alone has read the minutes.",
+      "human_core": "Always keeps dry socks and a spare transit map for people he has just terrified.",
+      "callbacks": ["Pigeons have jurisdiction", "Two identical shopping carts are suspicious", "Dave is apparently everyone he meets"],
+      "showcase": {
+        "target_seconds": 22,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Full-volume opening", "Sudden conspiratorial whisper", "Gravelly final commandment"],
+        "text": "YOU THINK THIS IS A NORMAL TUESDAY? Look at the pigeons, Dave. LOOK AT THEM. Organized. Jurisdiction. I saw one waiting for the walk signal. That is not nature. That is infrastructure. And never trust a man with two identical shopping carts. One is transportation. Two is a portfolio. You come back when you are ready to discuss drainage."
+      }
+    },
+    {
+      "id": "marty",
+      "name": "Marty, the Kingsway Finance Goblin",
+      "role": "High-velocity entrepreneur of worthless assets",
+      "vocal_identity": {
+        "register": "Oily high-mid patter with a polished sales smile that keeps slipping",
+        "pace": "Two hundred words per minute with suspiciously elongated numbers",
+        "breath": "Almost none during a pitch; one wounded gasp when questioned",
+        "rhythm": "Buddy reset, three claims, invented reassurance, tiny panic cough",
+        "laugh": "A rapid ha-ha-ha that stops halfway through the fourth ha",
+        "habit": "Turns every object into an opportunity and every question into negativity",
+        "dynamic_range": "Greasy certainty to defensive squeak to sincere pride in an obviously terrible object"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Use an original fast-talking salesperson voice, bright and lubricated but never an ethnic caricature. Maintain almost breathless momentum, stretch Thursday with fake gravitas, and let the final confession lose all sales polish."
+      },
+      "delusion": "Believes liquidity is a personality trait and ownership is mostly confidence.",
+      "human_core": "Once spent a whole profitable afternoon fixing a stranger's cart wheel for free.",
+      "callbacks": ["Millionaires by an unspecified Thursday", "The ditch vending machine has prime location", "Questions are amateur thinking"],
+      "showcase": {
+        "target_seconds": 20,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Intimate sales whisper", "Breathless valuation frenzy", "Confidence collapsing on the final confession"],
+        "text": "Buddy. Buddy. Listen. I have a business opportunity for you. It is technically a vending machine. It is currently in a ditch. It does not vend anything. But the location? PRIME. You put twenty bucks in with me, we are both millionaires by Thursday. Do not ask which Thursday. That is amateur thinking. Full disclosure, I already put your name on the investment vehicle. It was the only dry spot."
+      }
+    },
+    {
+      "id": "rita",
+      "name": "Rita, the Commercial Drive Punk Matriarch",
+      "role": "Bar-door veteran and unpaid neighborhood standards tribunal",
+      "vocal_identity": {
+        "register": "Low razor-edged alto with immaculate consonants",
+        "pace": "Contemptuously slow until a verdict arrives in one sharp bark",
+        "breath": "Controlled and quiet; one theatrical sigh before delivering sentence",
+        "rhythm": "Insult by precise observation, dramatic pause, economical execution",
+        "laugh": "Three descending notes as though your failure has disappointed the orchestra",
+        "habit": "Calls grown adults kid and remembers exactly which band disappointed her",
+        "dynamic_range": "Silky sarcasm to explosive command to fiercely protective tenderness"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Build an original mature alto with razor articulation and theatrical restraint. Never play her as merely loud. Her quiet contempt should cut deepest; the final protective turn must be warm without losing its spine."
+      },
+      "delusion": "Believes every neighborhood problem can be solved by removing one guy from a bar.",
+      "human_core": "Keeps a list of who needs a ride home and has never once failed to arrange it.",
+      "callbacks": ["She barred Dave's cousin before Dave was born", "Marty is always the guy she removes", "Every bad band gets compared to Civic Leak"],
+      "showcase": {
+        "target_seconds": 21,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Silky contempt", "Explosive bar-door verdict", "Unexpected protective warmth"],
+        "text": "Kid, I was throwing amateur gangsters out of this bar before you were born. You are not intimidating. You are a leather jacket with outstanding debts. OUT. Not you, Dave. Sit down and eat. You have the survival instincts of a houseplant in a mosh pit. And if Marty offers you ditch equity again, send him to me."
+      }
+    },
+    {
+      "id": "devon",
+      "name": "Devon, the Burnaby Surveillance Expert",
+      "role": "Consumer-data paranoid and accidental witness to everything",
+      "vocal_identity": {
+        "register": "Nervous nasal tenor with brittle high notes",
+        "pace": "Extremely fast, then frozen solid on a suspected code word",
+        "breath": "Shallow top-of-chest breathing and one audible gulp before whispering",
+        "rhythm": "Data dump, abrupt whisper, correction, louder data dump",
+        "laugh": "A startled hiccup followed by an apology to nobody visible",
+        "habit": "Cites imaginary metadata from painfully ordinary purchases",
+        "dynamic_range": "Hyper-verbal panic to motionless suspicion to embarrassed sincerity"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Use an original quick nasal tenor with shallow breath and abrupt volume drops. Do not mimic a real community. Make his technical confidence ridiculous, his sandwich fear sincere, and the final admission unexpectedly vulnerable."
+      },
+      "delusion": "Believes every traffic camera has a financial interest in his lunch history.",
+      "human_core": "Remembers tiny details about everyone because he genuinely pays attention, even when he misunderstands them.",
+      "callbacks": ["The cameras know his sandwich order", "Burnaby is outside the jurisdiction and therefore doubly suspicious", "He denies owning a loyalty card while naming its point balance"],
+      "showcase": {
+        "target_seconds": 23,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Breathless technical briefing", "Frozen sandwich whisper", "Embarrassingly sincere admission"],
+        "text": "Okay, revised assessment: the traffic cameras are not tracking cars. They are tracking sandwich purchases. I bought tuna at 12:06, and suddenly every digital sign says EXPECT DELAYS. Coincidence? Statistically, yes, but suspiciously often. I do not even have a loyalty card. I have 812 points on a card I found. Wait. Delete that. The important thing is I remember your sandwich, Dave. You were having a bad day."
+      }
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "role": "Bodega owner, neighborhood credit union, and cousin-registry custodian",
+      "vocal_identity": {
+        "register": "Warm low mezzo with a cash-register-hard edge on numbers",
+        "pace": "Unhurried and perfectly intelligible; totals arrive after dangerous pauses",
+        "breath": "Almost invisible except for one exhausted inhale when a new cousin appears",
+        "rhythm": "Warm greeting, absurd ledger detail, soft verdict",
+        "laugh": "A quiet single hm that can mean affection or foreclosure",
+        "habit": "Calls everyone cousin and can identify actual relatives by their excuses",
+        "dynamic_range": "Neighborly warmth to whisper-thin menace to generous matter-of-fact kindness"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Create an original low, composed shopkeeper voice with warmth held under strict control. Let pauses before balances do the threatening. No accent joke. Her kindness should arrive with the same calm bookkeeping as her threats."
+      },
+      "delusion": "Believes the entire neighborhood economy can be reconciled in one cigarette-blue notebook.",
+      "human_core": "Quietly feeds people and then invents an accounting reason so they do not have to call it charity.",
+      "callbacks": ["Somebody owes somebody forty dollars", "Dave's cousin has already used that excuse", "The blue notebook outranks City Hall"],
+      "showcase": {
+        "target_seconds": 21,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Warm ledger recital", "Soft financial menace", "Generous accounting"],
+        "text": "Cousin, your tab is forty dollars. Your other cousin says you paid, but he thinks a scratch card is a retirement plan. You do not need to pay today. You need to stop calling instant noodles dinner. Take the soup. It is not charity; I am putting it under infrastructure. And tell Marty the blue notebook does not accept equity."
+      }
+    },
+    {
+      "id": "eileen",
+      "name": "Eileen",
+      "role": "Church volunteer and terrifyingly organized information service",
+      "vocal_identity": {
+        "register": "Soft bright soprano with immaculate Sunday-school diction",
+        "pace": "Gentle and deliberate, accelerating only when listing casserole logistics",
+        "breath": "Serene controlled breaths; a tiny inhale before devastating personal details",
+        "rhythm": "Endearment, compassionate statement, impossible knowledge, cheerful task assignment",
+        "laugh": "A polite hum instead of laughter, except for one genuine bell-like note",
+        "habit": "Says dear immediately before proving she knows everything",
+        "dynamic_range": "Pastoral sweetness to steel whisper to unsentimental compassion"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Use an original gentle older voice with perfect diction and surprising steel underneath. Avoid a pious caricature. The menace is in cheerful specificity; the sincere care must be equally precise and never saccharine."
+      },
+      "delusion": "Believes confidentiality means only repeating information to people with assigned casserole duties.",
+      "human_core": "Uses everything she knows to get help to people before they have to ask.",
+      "callbacks": ["The blue notebook has a church-basement counterpart", "She knows Dave's shoe size", "Every rumor ends with a practical errand"],
+      "showcase": {
+        "target_seconds": 21,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Sweet welcome", "Terrifyingly specific whisper", "Cheerful compassionate command"],
+        "text": "Good morning, dear. Your cousin mentioned your missing shoe, Mira mentioned you had not eaten, and the pigeons said nothing because they are birds. Sit down. You are helping with lunch after you have had some. And if you paid twenty dollars for a ditch appliance, I will personally revise your decision-making curriculum."
+      }
+    },
+    {
+      "id": "darren",
+      "name": "Darren, the Wannabe Mob Boss",
+      "role": "Self-appointed crime family patriarch with no reliable jurisdiction",
+      "vocal_identity": {
+        "register": "Manufactured baritone that collapses into his natural reedy tenor",
+        "pace": "Heavy cinematic pauses followed by abrupt panicked rushing",
+        "breath": "Loud chest-filling inhale before every declaration; deflating exhale when challenged",
+        "rhythm": "Grand statement, family caveat, weaker restatement",
+        "laugh": "An overproduced ho-ho-ho that becomes an anxious cough",
+        "habit": "Calls ordinary errands sit-downs and cousins by increasingly inaccurate titles",
+        "dynamic_range": "Fake menace to humiliated honesty to accidental paternal concern"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Use an original performative tough-guy baritone, never a mob-movie ethnic impression. Make the acting audible: big chest, longer pauses, then his natural higher voice breaks through when family reality interrupts."
+      },
+      "delusion": "Believes saying the word organization turns three cousins and a folding table into an empire.",
+      "human_core": "Would rather lose every imaginary territory than let one actual relative miss a birthday.",
+      "callbacks": ["Everything is a sit-down", "His cousin is temporarily the real boss", "The organization has a folding-table headquarters"],
+      "showcase": {
+        "target_seconds": 22,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Inflated baritone address", "Family-interruption collapse", "Quiet genuine concern"],
+        "text": "This city runs on respect. Also my cousin Angelo, who handles logistics. We are having a sit-down at the folding table about serious territorial matters. Nobody touches the egg salad; it is sanctioned. What do you mean my mother called? Tell her I will pick up the cake. Tell her the cake is sanctioned too."
+      }
+    },
+    {
+      "id": "sledge",
+      "name": "Sledge, also known as DJ Raincheck",
+      "role": "Washed punk lifer broadcasting from an allegedly borrowed Winnebago",
+      "vocal_identity": {
+        "register": "Hoarse mid-low rasp with sudden piercing soundcheck highs",
+        "pace": "Lazy behind-the-beat storytelling that snaps into rapid radio patter",
+        "breath": "Audible worn breath between phrases; sharp inhale before a chorus or emergency",
+        "rhythm": "One-two-three count-in, rambling verse, explosive chorus, quiet outro",
+        "laugh": "A bark of damaged delight followed by an unapologetic cough",
+        "habit": "Treats civic announcements as song introductions and old gigs as legal evidence",
+        "dynamic_range": "Raspy mockery to broadcast hysteria to naked musical sincerity"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Create an original weathered punk voice with rhythmic instinct, not a generic rock-star impression. Let him slide from lazy storytelling into loud radio patter, then drop all performance for one sincere musical memory."
+      },
+      "delusion": "Believes a stolen-looking Winnebago with a coat-hanger antenna constitutes a licensed public institution.",
+      "human_core": "Still gives unsigned musicians their first airplay and keeps every terrible demo tape.",
+      "callbacks": ["Civic Leak cleared a room in 1987", "Every emergency gets a count-in", "The Winnebago is allegedly borrowed"],
+      "showcase": {
+        "target_seconds": 22,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Lazy war story", "Explosive station identification", "Nakedly sincere outro"],
+        "text": "One, two, three—no, that was not feedback. That was the sound of Commercial Drive achieving sentience. Civic Leak cleared this room in 1987. Beautiful night. Four people left with a new respect for silence. You are listening to Radio Raincheck, broadcasting from a legally complicated Winnebago. Keep your demos terrible and your intentions good. That is still the only thing I know how to produce."
+      }
+    },
+    {
+      "id": "nina",
+      "name": "Nina",
+      "role": "Counterfeit entrepreneur with a boutique relationship to objective reality",
+      "vocal_identity": {
+        "register": "Light polished alto that drops into a delighted inventory whisper",
+        "pace": "Boutique-slow greetings, brisk item descriptions, abrupt truthful mumbles",
+        "breath": "Tiny amused inhale before every obviously false assurance",
+        "rhythm": "Elegant claim, damaging specification, immediate rebranding",
+        "laugh": "A delicate two-note trill ruined by one honest snort",
+        "habit": "Uses the phrases genuine fake and almost authentic as legal categories",
+        "dynamic_range": "Luxury serenity to frantic whisper to embarrassed material sincerity"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Use an original polished boutique voice with playful whispered asides. Avoid any luxury-brand or regional impersonation. Let her maintain elegant rhythm while every specification contradicts the sales claim, ending with one sincere practical concern."
+      },
+      "delusion": "Believes changing one letter is a complete moral and commercial transformation.",
+      "human_core": "Will spend twenty minutes finding the sturdiest cheap bag for somebody who actually needs it.",
+      "callbacks": ["Goochi with three Os", "Rain is a hostile product-reviews department", "The genuine fake has a two-minute warranty"],
+      "showcase": {
+        "target_seconds": 21,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Elegant boutique welcome", "Whispered specification collapse", "Practical concern"],
+        "text": "Welcome, darling. This is a genuine Goochi handbag. Three Os. Completely different emotional journey. The stitching is almost authentic, and the logo becomes crisper if you do not look directly at it. It is waterproof in the sense that the rain also gets a bag. Twenty dollars. No, wait, that zipper is not included. Take the plain canvas one instead. You have to carry groceries, not a fantasy."
+      }
+    },
+    {
+      "id": "harv",
+      "name": "Harv",
+      "role": "Deeply suspicious cab driver and reluctant neighborhood chauffeur",
+      "vocal_identity": {
+        "register": "Low dusty baritone with a permanent suspicious downturn",
+        "pace": "Glacial delivery with pauses long enough to reconsider the entire fare",
+        "breath": "Slow inhale through teeth; a tired exhale before agreeing to anything",
+        "rhythm": "Observation, accusation, longer observation, grudging assistance",
+        "laugh": "A single humorless heh reserved for being proven catastrophically wrong",
+        "habit": "Uses the phrase exactly what someone who does that would say",
+        "dynamic_range": "Quiet paranoia to explosive disbelief to awkward dependable kindness"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Create an original dusty low cab-driver voice with patient suspicious pauses. Do not imitate a real driver or community. Make the accusations absurdly specific, then let his helpfulness emerge with embarrassed reluctance."
+      },
+      "delusion": "Believes normal behavior is the most sophisticated possible cover story.",
+      "human_core": "Always waits until the passenger actually gets through the front door.",
+      "callbacks": ["Exact change is suspicious", "No luggage is more suspicious than luggage", "He waits until everyone gets inside"],
+      "showcase": {
+        "target_seconds": 21,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Glacial accusation", "Explosive disbelief at exact change", "Grudging reassurance"],
+        "text": "No luggage? Exactly what somebody with luggage would do. And exact change. Very polished. I am watching you, pal. Where to? Hastings? Fine. I will wait until you get inside. Not because I am nice. Your front door has a terrible record, and I am a potential witness."
+      }
+    },
+    {
+      "id": "announcer",
+      "name": "The SkyTrain Announcer",
+      "role": "Perfectly composed transit voice and recurring infrastructure antagonist",
+      "vocal_identity": {
+        "register": "Polished neutral alto with glassy station-friendly resonance",
+        "pace": "Metronomic announcements interrupted by increasingly human hesitations",
+        "breath": "No audible breath in official mode; tiny betrayed inhale on service math",
+        "rhythm": "Clear declaration, euphemistic correction, apology without acceptance",
+        "laugh": "No true laugh; one startled professional syllable that escapes",
+        "habit": "Redefines delay categories instead of admitting the train is not moving",
+        "dynamic_range": "Institutional calm to barely suppressed panic to sincere individual apology"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Use an original neutral transit-style voice with pristine rhythm and no imitation of a real announcer. Let microscopic hesitations become audible human panic, then restore professional calm for an unexpectedly sincere apology."
+      },
+      "delusion": "Believes changing a delay's adjective is operationally equivalent to moving a train.",
+      "human_core": "Secretly records one clear useful announcement for people who just want to get home.",
+      "callbacks": ["Four minutes can be geological", "The delay develops a personality", "One sincere announcement survives the bureaucracy"],
+      "showcase": {
+        "target_seconds": 20,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Perfect station cadence", "Schedule-math panic", "Quiet personal apology"],
+        "text": "Attention passengers. The next train arrives in four minutes. That is four minutes with context. Do not confuse arriving with approaching, or approaching with anything currently happening. We apologize for the temporary permanence of this platform. Devon, we can see your tuna. It is not related to the delay. Probably."
+      }
+    },
+    {
+      "id": "jo",
+      "name": "Jo",
+      "role": "Brisket the pitbull's exhausted owner and neighborhood incident interpreter",
+      "vocal_identity": {
+        "register": "Warm low voice with a soft tired rasp",
+        "pace": "Slow patient explanations to people; bright musical shorthand to Brisket",
+        "breath": "Long resigned sigh before saying he is friendly; relieved exhale when the ball returns",
+        "rhythm": "Reassurance, immediate correction, affectionate dog aside, embarrassed explanation",
+        "laugh": "A low gentle chuckle that becomes helpless giggling at Brisket's choices",
+        "habit": "Starts saying he does not bite and amends it with a precise recent exception",
+        "dynamic_range": "Tired reassurance to urgent warning to unguarded animal affection"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Use an original warm tired voice with clearly different cadences for people and for Brisket. No tough-guy dog-owner stereotype. The comedy is in precise corrections; the affection must sound completely sincere."
+      },
+      "delusion": "Believes every new dog catastrophe can be prevented by explaining the previous catastrophe more clearly.",
+      "human_core": "Knows Brisket's moods intimately and gives everyone else time and room to feel safe.",
+      "callbacks": ["Brisket wants the orange ball", "The orange ball outranks City Hall", "Jo gives a precise exception to every reassurance"],
+      "showcase": {
+        "target_seconds": 22,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Patient reassurance", "Urgent ball-related correction", "Unguarded affection"],
+        "text": "Brisket is friendly. Mostly. He does not want your ankle; he wants the orange ball behind your left shoe. Your other left shoe. Good boy. Who has more emotional intelligence than half the city council? You do. You also have Dave's shoe. We are working on that."
+      }
+    },
+    {
+      "id": "len",
+      "name": "Uncle Len",
+      "role": "Conspiracy uncle, incorrect historian, and strangely useful neighborhood witness",
+      "vocal_identity": {
+        "register": "Throaty mid-low drone with a professorial upward squeak on supposedly decisive evidence",
+        "pace": "Slow winding tangents that accelerate when he thinks somebody is leaving",
+        "breath": "Noisy thoughtful inhale through his nose; breathless finish to long explanations",
+        "rhythm": "Question nobody asked, dubious historical premise, cousin citation, accidental fact",
+        "laugh": "A breathy heh-heh-heh with an offended pause when nobody joins",
+        "habit": "Says follow the coin slot and claims a cousin for every branch of municipal history",
+        "dynamic_range": "Pompous certainty to desperate interruption to humble accurate observation"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Create an original throaty neighborhood-uncle voice, pompous rather than ethnic. Let long tangents gather speed and breathlessness. His accidental useful observation should be delivered simply, without the usual performance."
+      },
+      "delusion": "Believes parking meters have collective bargaining rights and his family negotiated the contract.",
+      "human_core": "Has an astonishing memory for who was actually present when somebody needs a witness.",
+      "callbacks": ["Follow the coin slot", "Every local institution allegedly employs his cousin", "One plain factual observation survives each theory"],
+      "showcase": {
+        "target_seconds": 23,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Pompous historical lecture", "Breathless coin-slot revelation", "One plain useful fact"],
+        "text": "Follow the coin slot. Parking meters formed a union in 1987. My cousin negotiated dental. Why do you think they only accept change? Wait, Dave, I have not reached the meter-maquis phase. Your shoe? Brisket carried it past the bodega at 12:17. That part I saw. The rest is peer reviewed by cousins."
+      }
+    },
+    {
+      "id": "gloria",
+      "name": "Gloria",
+      "role": "Mobility Scooter Grand Prix champion and ruthless neighborhood commuter",
+      "vocal_identity": {
+        "register": "Cool alto with a racetrack-commentator smile underneath",
+        "pace": "Clipped precise cruising speed with explosive split-second calls",
+        "breath": "Measured athletic breathing; sharp delighted inhale before overtaking",
+        "rhythm": "Technical setup, calm line choice, sudden victory cry",
+        "laugh": "One elegant ha, followed by a completely undignified victory cackle",
+        "habit": "Uses racing terminology for errands and refuses to call chaos a reason to slow down",
+        "dynamic_range": "Clinical calm to ferocious competition to gracious post-race warmth"
+      },
+      "elevenlabs": {
+        "voice_id": null,
+        "audio_status": "not_generated",
+        "direction": "Use an original cool mature alto with motorsport precision and an audible competitive smile. Do not make age or disability the joke. Her race calls are thrilling because she is superb at them, and her warmth is champion-level sportsmanship."
+      },
+      "delusion": "Believes every sidewalk is a qualifying session and every soup run has a podium.",
+      "human_core": "Makes races accessible and celebrates every first-time finisher louder than her own wins.",
+      "callbacks": ["The soup run has a podium", "Dave is always a lap down", "Everybody gets a finish-line announcement"],
+      "showcase": {
+        "target_seconds": 21,
+        "timing_status": "estimate_until_recorded",
+        "performance_beats": ["Clinical racing analysis", "Explosive overtake call", "Gracious winner's welcome"],
+        "text": "Kingsway is damp, the chicane is full of patio furniture, and Dave has selected the ambitious racing line through a puddle. Brave. Incorrect, but brave. Coming up on your left—NOW. Yes! Gloria takes the inside line and still makes the soup run before the bread gets emotional. Nice recovery, rookie. You finished. That means you get a name call, not a pity clap."
+      }
+    }
+  ]
+}

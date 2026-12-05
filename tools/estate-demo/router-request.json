@@ -1,0 +1,11 @@
+{
+  "model": "nim/google/gemma-4-31b-it",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Write ONE line of dialogue (max 15 words) for a street-market barker NPC in a pixel-art game set at Main & Hastings, Vancouver: loud, funny, rude-but-charming, trying to sell a questionable bike. Reply with only the line."
+    }
+  ],
+  "max_tokens": 120,
+  "temperature": 0.9
+}

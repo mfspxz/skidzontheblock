@@ -1,0 +1,2525 @@
+{
+ "build": "skidz-bundle-v13.1-bdc2e00476f9",
+ "generatedAt": "2026-11-24T15:23:01.238Z",
+ "summaries": [
+  {
+   "session": "S1-first-fifteen",
+   "persona": "stranger",
+   "seed": 1,
+   "clock": "REAL",
+   "verdict": "FAIL",
+   "stepsOk": 2,
+   "stepsTotal": 4,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S1-first-fifteen/stranger/seed-1",
+   "perf": {
+    "frames": 4963,
+    "p50": 83.3,
+    "p95": 349.9,
+    "max": 4999.7,
+    "over100": 1391
+   },
+   "metrics": {
+    "bootState": "play",
+    "bootHour": 7,
+    "startScreenSeen": true,
+    "characterCreationSeen": false,
+    "tFirstVerbSec": 25,
+    "tFirstFoodSec": 552,
+    "friction": {
+     "failedInteracts": 0,
+     "stuckRecoveries": 65,
+     "misclicks": 0,
+     "idleGaps": []
+    }
+   }
+  },
+  {
+   "session": "S1-first-fifteen",
+   "persona": "stranger",
+   "seed": 2,
+   "clock": "REAL",
+   "verdict": "FAIL",
+   "stepsOk": 2,
+   "stepsTotal": 4,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S1-first-fifteen/stranger/seed-2",
+   "perf": {
+    "frames": 2631,
+    "p50": 100,
+    "p95": 816.7,
+    "max": 8316.3,
+    "over100": 1292
+   },
+   "metrics": {
+    "bootState": "play",
+    "bootHour": 7,
+    "startScreenSeen": true,
+    "characterCreationSeen": false,
+    "tFirstVerbSec": 36,
+    "tFirstFoodSec": 605,
+    "friction": {
+     "failedInteracts": 0,
+     "stuckRecoveries": 55,
+     "misclicks": 0,
+     "idleGaps": []
+    }
+   }
+  },
+  {
+   "session": "S1-first-fifteen",
+   "persona": "stranger",
+   "seed": 3,
+   "clock": "REAL",
+   "verdict": "FAIL",
+   "stepsOk": 0,
+   "stepsTotal": 4,
+   "oracleHits": [
+    {
+     "oracle": "stuck",
+     "detail": "no state change for 36s while inputs continue",
+     "t": "2026-11-24T13:11:08.036Z"
+    }
+   ],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S1-first-fifteen/stranger/seed-3",
+   "perf": null,
+   "metrics": {
+    "bootState": "play",
+    "bootHour": 7,
+    "startScreenSeen": true,
+    "characterCreationSeen": false,
+    "tFirstVerbSec": 38,
+    "friction": {
+     "failedInteracts": 0,
+     "stuckRecoveries": 16,
+     "misclicks": 0,
+     "idleGaps": []
+    }
+   }
+  },
+  {
+   "session": "S10-soak",
+   "persona": "monkey",
+   "seed": 1,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 3,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S10-soak/monkey/seed-1",
+   "perf": null,
+   "metrics": {
+    "heap": {
+     "start": 81464238,
+     "end": 83791668
+    }
+   }
+  },
+  {
+   "session": "S10-soak",
+   "persona": "monkey",
+   "seed": 2,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 2,
+   "stepsTotal": 3,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S10-soak/monkey/seed-2",
+   "perf": null,
+   "metrics": {
+    "monkeyInputs": 802,
+    "heap": {
+     "start": 87541533,
+     "end": 111597507
+    }
+   }
+  },
+  {
+   "session": "S10-soak",
+   "persona": "monkey",
+   "seed": 3,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 2,
+   "stepsTotal": 3,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S10-soak/monkey/seed-3",
+   "perf": null,
+   "metrics": {
+    "monkeyInputs": 1292,
+    "heap": {
+     "start": 82027201,
+     "end": 117035855
+    }
+   }
+  },
+  {
+   "session": "S11-v13-systems",
+   "persona": "hustler",
+   "seed": 1,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 6,
+   "oracleHits": [],
+   "deaths": [
+    {
+     "t": "2026-11-24T15:07:39.455Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2449.392
+    },
+    {
+     "t": "2026-11-24T15:07:40.050Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2449.987
+    },
+    {
+     "t": "2026-11-24T15:07:40.060Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2449.997
+    },
+    {
+     "t": "2026-11-24T15:07:40.062Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2449.999
+    },
+    {
+     "t": "2026-11-24T15:07:40.665Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2450.602
+    },
+    {
+     "t": "2026-11-24T15:07:40.675Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2450.612
+    },
+    {
+     "t": "2026-11-24T15:07:40.966Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2450.903
+    },
+    {
+     "t": "2026-11-24T15:07:41.937Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2451.874
+    },
+    {
+     "t": "2026-11-24T15:07:42.339Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2452.276
+    },
+    {
+     "t": "2026-11-24T15:07:42.355Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2452.292
+    },
+    {
+     "t": "2026-11-24T15:07:43.065Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2453.002
+    },
+    {
+     "t": "2026-11-24T15:07:43.267Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2453.204
+    },
+    {
+     "t": "2026-11-24T15:07:43.539Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2453.476
+    },
+    {
+     "t": "2026-11-24T15:07:43.961Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2453.898
+    },
+    {
+     "t": "2026-11-24T15:07:43.992Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2453.929
+    },
+    {
+     "t": "2026-11-24T15:07:44.259Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2454.196
+    },
+    {
+     "t": "2026-11-24T15:07:44.289Z",
+     "cause": "starved",
+     "x": 144738,
+     "y": 136342,
+     "hour": 20,
+     "day": 1,
+     "secsSinceSpawn": 2454.226
+    }
+   ],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S11-v13-systems/hustler/seed-1",
+   "perf": null,
+   "metrics": {
+    "startScreen": {
+     "seen": true,
+     "dismissed": true,
+     "hiddenAfter": true,
+     "stillHidden": true,
+     "afterPause": true,
+     "state": "play"
+    },
+    "travel_census-dtes-midday": {
+     "attempts": 8,
+     "stucks": 120,
+     "ms": 721703,
+     "budgetExhausted": true
+    },
+    "censusMiddayDTES": {
+     "gastown": 6,
+     "hastings-corridor": 10,
+     "main-hastings-crossroads": 17,
+     "chinatown": 3,
+     "dtes-core": 1
+    },
+    "censusMiddayDTESHour": 16,
+    "travel_census-gastown-midday": {
+     "attempts": 7,
+     "stucks": 105,
+     "ms": 848240,
+     "budgetExhausted": true
+    },
+    "censusMiddayGastown": {
+     "hastings-corridor": 34,
+     "gastown": 11,
+     "main-hastings-crossroads": 17,
+     "chinatown": 5,
+     "dtes-core": 1
+    },
+    "censusMiddayGastownHour": 19,
+    "travel_labels-park": {
+     "attempts": 1,
+     "stucks": 1,
+     "died": true
+    },
+    "travel_labels-far": {
+     "attempts": 1,
+     "stucks": 0,
+     "died": true
+    },
+    "labelCheck": {
+     "atPark": false,
+     "farPos": {
+      "x": 144738,
+      "y": 136342
+     },
+     "viewWorldM": "30x17 (960x540 @32px/m)",
+     "gateM": "full <=37.5m, gone >=67.5m from view centre (LABEL_DIALS)"
+    },
+    "travel_bluff": {
+     "attempts": 1,
+     "stucks": 0,
+     "died": true
+    }
+   }
+  },
+  {
+   "session": "S2-full-life",
+   "persona": "hustler",
+   "seed": 1,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 0,
+   "stepsTotal": 2,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S2-full-life/hustler/seed-1",
+   "perf": {
+    "frames": 1282,
+    "p50": 516.7,
+    "p95": 1116.7,
+    "max": 2350,
+    "over100": 1253
+   },
+   "metrics": {
+    "tierStart": "T0",
+    "tierAfterJob1": "T0",
+    "tierAfterJob2": "T0",
+    "jobsDone": 0,
+    "kinds": {
+     "errand": 0
+    },
+    "tierEnd": "T0",
+    "cashHandled": 0,
+    "rep": 0,
+    "settlementsSeen": 0
+   }
+  },
+  {
+   "session": "S2-full-life",
+   "persona": "hustler",
+   "seed": 2,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 0,
+   "stepsTotal": 2,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S2-full-life/hustler/seed-2",
+   "perf": {
+    "frames": 1302,
+    "p50": 500.1,
+    "p95": 1183.3,
+    "max": 5683.1,
+    "over100": 1227
+   },
+   "metrics": {
+    "tierStart": "T0",
+    "tierAfterJob1": "T0",
+    "tierAfterJob2": "T0",
+    "jobsDone": 0,
+    "kinds": {
+     "errand": 0
+    },
+    "tierEnd": "T0",
+    "cashHandled": 0,
+    "rep": 0,
+    "settlementsSeen": 0
+   }
+  },
+  {
+   "session": "S2-full-life",
+   "persona": "hustler",
+   "seed": 3,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 0,
+   "stepsTotal": 2,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S2-full-life/hustler/seed-3",
+   "perf": {
+    "frames": 2923,
+    "p50": 183.4,
+    "p95": 700,
+    "max": 6566.4,
+    "over100": 1945
+   },
+   "metrics": {
+    "tierStart": "T0",
+    "tierAfterJob1": "T0",
+    "tierAfterJob2": "T0",
+    "jobsDone": 0,
+    "kinds": {
+     "errand": 0
+    },
+    "tierEnd": "T0",
+    "cashHandled": 0,
+    "rep": 0,
+    "settlementsSeen": 0
+   }
+  },
+  {
+   "session": "S3-the-deal",
+   "persona": "dealer",
+   "seed": 1,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 4,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S3-the-deal/dealer/seed-1",
+   "perf": {
+    "frames": 1953,
+    "p50": 100,
+    "p95": 699.9,
+    "max": 4999.8,
+    "over100": 960
+   },
+   "metrics": {
+    "bodiesSeen": [
+     "vendor-1:vendor",
+     "vendor-2:vendor",
+     "vendor-3:vendor",
+     "vendor-4:vendor",
+     "vendor-5:vendor",
+     "vendor-6:vendor",
+     "vendor-7:vendor",
+     "vendor-8:vendor",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "regular-5:regular",
+     "regular-6:regular",
+     "regular-7:regular",
+     "regular-8:regular",
+     "regular-9:regular",
+     "regular-10:regular",
+     "regular-11:regular",
+     "regular-12:regular",
+     "Sergeant Park:law",
+     "law-2:law",
+     "vendor-1:vendor",
+     "vendor-2:vendor",
+     "vendor-3:vendor",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "regular-5:regular",
+     "Sergeant Park:law",
+     "law-2:law",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "Sergeant Park:law",
+     "law-2:law",
+     "Sergeant Park:law",
+     "law-2:law",
+     "vendor-1:vendor",
+     "vendor-2:vendor",
+     "vendor-3:vendor",
+     "vendor-4:vendor",
+     "vendor-5:vendor",
+     "vendor-6:vendor",
+     "vendor-7:vendor",
+     "vendor-8:vendor",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "regular-5:regular",
+     "regular-6:regular",
+     "regular-7:regular",
+     "regular-8:regular",
+     "regular-9:regular",
+     "regular-10:regular",
+     "regular-11:regular",
+     "regular-12:regular",
+     "Sergeant Park:law",
+     "law-2:law",
+     "Vic:dealer",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "Sergeant Park:law",
+     "law-2:law",
+     "vendor-1:vendor",
+     "vendor-2:vendor",
+     "vendor-3:vendor",
+     "vendor-4:vendor",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "regular-5:regular",
+     "regular-6:regular",
+     "Sergeant Park:law",
+     "law-2:law",
+     "grandmother-1:grandmother",
+     "Auntie Rose:smokes-seller",
+     "Derek:smokes-seller",
+     "Old Man Ferris:smokes-seller",
+     "Linh:smokes-seller",
+     "Rae:hustler",
+     "Bao:hustler",
+     "Keegan:hustler",
+     "Winona:hustler",
+     "Elder Sam:hustler",
+     "Petit:hustler",
+     "June:hustler",
+     "Holly:hustler",
+     "Dmitri:hustler",
+     "Fresh:hustler",
+     "Nurse Dee:staff",
+     "Waiting Will:client",
+     "Tasha:client",
+     "Marco:staff",
+     "Sadie:client",
+     "Uncle Vern:client",
+     "Yusuf:user",
+     "Ingrid:responder",
+     "the law:law",
+     "Vera:arrested"
+    ],
+    "queueSeen": [
+     {
+      "state": "waiting",
+      "product": "rock"
+     },
+     {
+      "state": "waiting",
+      "product": "rock"
+     },
+     {
+      "state": "waiting",
+      "product": "down"
+     },
+     {
+      "state": "waiting",
+      "product": "weed"
+     },
+     {
+      "state": "waiting",
+      "product": "down"
+     }
+    ]
+   }
+  },
+  {
+   "session": "S3-the-deal",
+   "persona": "dealer",
+   "seed": 2,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 4,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S3-the-deal/dealer/seed-2",
+   "perf": {
+    "frames": 1648,
+    "p50": 200.1,
+    "p95": 783.3,
+    "max": 5966.4,
+    "over100": 1047
+   },
+   "metrics": {
+    "bodiesSeen": [
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "Sergeant Park:law",
+     "law-2:law",
+     "Sergeant Park:law",
+     "law-2:law",
+     "vendor-1:vendor",
+     "vendor-2:vendor",
+     "vendor-3:vendor",
+     "vendor-4:vendor",
+     "vendor-5:vendor",
+     "vendor-6:vendor",
+     "vendor-7:vendor",
+     "vendor-8:vendor",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "regular-5:regular",
+     "regular-6:regular",
+     "regular-7:regular",
+     "regular-8:regular",
+     "regular-9:regular",
+     "regular-10:regular",
+     "regular-11:regular",
+     "regular-12:regular",
+     "Sergeant Park:law",
+     "law-2:law",
+     "vendor-1:vendor",
+     "vendor-2:vendor",
+     "vendor-3:vendor",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "regular-5:regular",
+     "Sergeant Park:law",
+     "law-2:law",
+     "Sergeant Park:law",
+     "law-2:law",
+     "Vic:dealer",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "Sergeant Park:law",
+     "law-2:law",
+     "grandmother-1:grandmother",
+     "Auntie Rose:smokes-seller",
+     "Derek:smokes-seller",
+     "Old Man Ferris:smokes-seller",
+     "Linh:smokes-seller",
+     "Rae:hustler",
+     "Bao:hustler",
+     "Keegan:hustler",
+     "Winona:hustler",
+     "Elder Sam:hustler",
+     "Petit:hustler",
+     "June:hustler",
+     "Holly:hustler",
+     "Dmitri:hustler",
+     "Fresh:hustler",
+     "Nurse Dee:staff",
+     "Waiting Will:client",
+     "Tasha:client",
+     "Marco:staff",
+     "Sadie:client",
+     "Uncle Vern:client",
+     "Ingrid:hustler",
+     "Odette:buyer",
+     "Solly:fighter",
+     "Bev:fighter",
+     "Odette:hustler",
+     "Carla:buyer",
+     "the law:law",
+     "Odette:arrested"
+    ],
+    "queueSeen": [
+     {
+      "state": "waiting",
+      "product": "rock"
+     },
+     {
+      "state": "waiting",
+      "product": "rock"
+     },
+     {
+      "state": "waiting",
+      "product": "down"
+     },
+     {
+      "state": "waiting",
+      "product": "weed"
+     }
+    ]
+   }
+  },
+  {
+   "session": "S3-the-deal",
+   "persona": "dealer",
+   "seed": 3,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 4,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S3-the-deal/dealer/seed-3",
+   "perf": null,
+   "metrics": {
+    "bodiesSeen": [
+     "vendor-1:vendor",
+     "vendor-2:vendor",
+     "vendor-3:vendor",
+     "vendor-4:vendor",
+     "vendor-5:vendor",
+     "vendor-6:vendor",
+     "vendor-7:vendor",
+     "vendor-8:vendor",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "regular-5:regular",
+     "regular-6:regular",
+     "regular-7:regular",
+     "regular-8:regular",
+     "regular-9:regular",
+     "regular-10:regular",
+     "regular-11:regular",
+     "regular-12:regular",
+     "vendor-1:vendor",
+     "vendor-2:vendor",
+     "vendor-3:vendor",
+     "vendor-4:vendor",
+     "vendor-5:vendor",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "regular-5:regular",
+     "regular-6:regular",
+     "regular-7:regular",
+     "Vic:dealer",
+     "dealer-2:dealer",
+     "dealer-3:dealer",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "regular-5:regular",
+     "vendor-1:vendor",
+     "vendor-2:vendor",
+     "vendor-3:vendor",
+     "vendor-4:vendor",
+     "vendor-5:vendor",
+     "vendor-6:vendor",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "regular-5:regular",
+     "regular-6:regular",
+     "regular-7:regular",
+     "regular-8:regular",
+     "regular-9:regular",
+     "Vic:dealer",
+     "dealer-2:dealer",
+     "dealer-3:dealer",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "vendor-1:vendor",
+     "vendor-2:vendor",
+     "vendor-3:vendor",
+     "vendor-4:vendor",
+     "regular-1:regular",
+     "regular-2:regular",
+     "regular-3:regular",
+     "regular-4:regular",
+     "regular-5:regular",
+     "regular-6:regular",
+     "grandmother-1:grandmother",
+     "Auntie Rose:smokes-seller",
+     "Derek:smokes-seller",
+     "Old Man Ferris:smokes-seller",
+     "Linh:smokes-seller",
+     "Rae:hustler",
+     "Bao:hustler",
+     "Keegan:hustler",
+     "Winona:hustler",
+     "Elder Sam:hustler",
+     "Petit:hustler",
+     "June:hustler",
+     "Holly:hustler",
+     "Dmitri:hustler",
+     "Fresh:hustler",
+     "Nurse Dee:staff",
+     "Waiting Will:client",
+     "Tasha:client",
+     "Marco:staff",
+     "Sadie:client",
+     "Uncle Vern:client",
+     "Moon:hustler",
+     "Bev:buyer",
+     "Randy:user",
+     "Vera:responder",
+     "Bev:hustler",
+     "Prudence:buyer",
+     "Prudence:user",
+     "Randy:responder"
+    ],
+    "queueSeen": [
+     {
+      "state": "waiting",
+      "product": "rock"
+     },
+     {
+      "state": "waiting",
+      "product": "side"
+     },
+     {
+      "state": "waiting",
+      "product": "rock"
+     },
+     {
+      "state": "waiting",
+      "product": "weed"
+     },
+     {
+      "state": "waiting",
+      "product": "side"
+     }
+    ]
+   }
+  },
+  {
+   "session": "S4-eat-or-die",
+   "persona": "survivor",
+   "seed": 1,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 3,
+   "stepsTotal": 4,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S4-eat-or-die/survivor/seed-1",
+   "perf": {
+    "frames": 350,
+    "p50": 100,
+    "p95": 699.9,
+    "max": 1333.3,
+    "over100": 161
+   },
+   "metrics": {
+    "sources": [
+     "Mira (soup, $3)",
+     "Mira (soup, $3)",
+     "Mira (soup, $3)"
+    ],
+    "minHungerSeen": 97
+   }
+  },
+  {
+   "session": "S4-eat-or-die",
+   "persona": "survivor",
+   "seed": 2,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 3,
+   "stepsTotal": 4,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S4-eat-or-die/survivor/seed-2",
+   "perf": {
+    "frames": 547,
+    "p50": 83.3,
+    "p95": 500.1,
+    "max": 1183.2,
+    "over100": 174
+   },
+   "metrics": {
+    "sources": [
+     "Mira (soup, $3)",
+     "Mira (soup, $3)",
+     "Mira (soup, $3)"
+    ],
+    "minHungerSeen": 94
+   }
+  },
+  {
+   "session": "S4-eat-or-die",
+   "persona": "survivor",
+   "seed": 3,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 3,
+   "stepsTotal": 4,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S4-eat-or-die/survivor/seed-3",
+   "perf": {
+    "frames": 382,
+    "p50": 150,
+    "p95": 666.6,
+    "max": 1416.5,
+    "over100": 230
+   },
+   "metrics": {
+    "sources": [
+     "Mira (soup, $3)",
+     "Mira (soup, $3)",
+     "Mira (soup, $3)"
+    ],
+    "minHungerSeen": 95
+   }
+  },
+  {
+   "session": "S5-the-night",
+   "persona": "survivor",
+   "seed": 1,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 3,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S5-the-night/survivor/seed-1",
+   "perf": null,
+   "metrics": {
+    "hourTrail": [
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 18011
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 21675
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 26407
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 29180
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 46297
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 48509
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 51115
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 53304
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 55913
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 58896
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 62178
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 65303
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 67808
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 70282
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 73676
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 78119
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 81827
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 84494
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 87625
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 90484
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 93222
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 95415
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 97791
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 100580
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 102700
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 106099
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 108488
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 110775
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 113578
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 116405
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 118715
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 121884
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 124726
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 128300
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 131712
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 134694
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 137521
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 140206
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 142617
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 145305
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 148612
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 151220
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 154885
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 159094
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 161704
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 164906
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 168703
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 173874
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 177074
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 180574
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 182813
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 185302
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 188680
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 192327
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 197479
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 200639
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 203982
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 207194
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 210614
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 213303
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 215906
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 221776
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 224591
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 227406
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 230223
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 235103
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 238084
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 240708
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 245124
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 249216
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 253224
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 255814
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 259211
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 262274
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 264733
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 267296
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 269898
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 288178
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 290474
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 292794
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 295097
+     }
+    ]
+   }
+  },
+  {
+   "session": "S5-the-night",
+   "persona": "survivor",
+   "seed": 2,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 3,
+   "oracleHits": [
+    {
+     "oracle": "stuck",
+     "detail": "no state change for 79s while inputs continue",
+     "t": "2026-11-24T13:26:06.825Z"
+    }
+   ],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S5-the-night/survivor/seed-2",
+   "perf": null,
+   "metrics": {
+    "hourTrail": [
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 16366
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 19594
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 23386
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 26275
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 28648
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 31090
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 33555
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 35795
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 39061
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 41757
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 44155
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 51751
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 53883
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 56057
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 58585
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 60860
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 63260
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 65459
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 67752
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 71049
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 73970
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 79087
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 88574
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 91280
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 93871
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 96691
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 98886
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 102276
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 105064
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 114812
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 117063
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 119354
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 121657
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 124576
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 128185
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 130956
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 133667
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 136253
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 138550
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 140871
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 143574
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 147951
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 154013
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 157904
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 160890
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 165177
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 173272
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 178858
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 181773
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 183990
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 187371
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 190964
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 196290
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 200555
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 205248
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 208262
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 213165
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 220059
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 226574
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 229065
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 231990
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 235391
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 240653
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 266495
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 269268
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 271588
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 273989
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 277991
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 281096
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 287267
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 289775
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 292089
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 294563
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 296891
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 299280
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 302583
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 305753
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 308748
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 313378
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 317854
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 321165
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 323752
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 336485
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 339183
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 342072
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 344748
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 347271
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 350081
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 353956
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 357492
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 360078
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 362673
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 365553
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 367978
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 370779
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 374700
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 378062
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 380651
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 384079
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 387298
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 394598
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 400561
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 403573
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 406471
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 416651
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 419991
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 424763
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 427292
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 431158
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 434358
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 437180
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 439678
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 442257
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 447062
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 450474
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 453408
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 456569
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 459192
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 463463
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 466266
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 470676
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 475154
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 482949
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 486066
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 490148
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 505854
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 517935
+     },
+     {
+      "hour": 8,
+      "day": 1,
+      "wallMs": 522057
+     }
+    ]
+   }
+  },
+  {
+   "session": "S5-the-night",
+   "persona": "survivor",
+   "seed": 3,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 3,
+   "oracleHits": [
+    {
+     "oracle": "stuck",
+     "detail": "no state change for 116s while inputs continue",
+     "t": "2026-11-24T13:32:21.155Z"
+    }
+   ],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S5-the-night/survivor/seed-3",
+   "perf": null,
+   "metrics": {
+    "hourTrail": [
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 27259
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 31494
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 35874
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 38876
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 43975
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 47912
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 50080
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 52293
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 54970
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 57487
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 60058
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 64279
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 66984
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 70283
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 72973
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 76261
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 79195
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 81781
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 84879
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 88076
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 91171
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 94459
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 97289
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 100760
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 103806
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 113953
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 116203
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 118388
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 120679
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 122959
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 125299
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 127797
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 130451
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 132760
+     },
+     {
+      "hour": 7,
+      "day": 1,
+      "wallMs": 136263
+     }
+    ]
+   }
+  },
+  {
+   "session": "S6-death-and-after",
+   "persona": "survivor",
+   "seed": 1,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 0,
+   "stepsTotal": 2,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S6-death-and-after/survivor/seed-1",
+   "perf": {
+    "frames": 5287,
+    "p50": 100,
+    "p95": 400,
+    "max": 1083.3,
+    "over100": 2362
+   },
+   "metrics": {
+    "roadY": 137111,
+    "deathCause": null,
+    "deaths": [],
+    "minHealthInRoad": 100
+   }
+  },
+  {
+   "session": "S6-death-and-after",
+   "persona": "survivor",
+   "seed": 2,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 0,
+   "stepsTotal": 2,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S6-death-and-after/survivor/seed-2",
+   "perf": {
+    "frames": 3526,
+    "p50": 183.3,
+    "p95": 466.7,
+    "max": 6849.7,
+    "over100": 2792
+   },
+   "metrics": {
+    "roadY": 137111,
+    "deathCause": null,
+    "deaths": [],
+    "minHealthInRoad": 100
+   }
+  },
+  {
+   "session": "S6-death-and-after",
+   "persona": "survivor",
+   "seed": 3,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 0,
+   "stepsTotal": 2,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S6-death-and-after/survivor/seed-3",
+   "perf": null,
+   "metrics": {
+    "roadY": 137111
+   }
+  },
+  {
+   "session": "S7-the-courts",
+   "persona": "completionist",
+   "seed": 1,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 5,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S7-the-courts/completionist/seed-1",
+   "perf": {
+    "frames": 3878,
+    "p50": 216.6,
+    "p95": 600.1,
+    "max": 1783.2,
+    "over100": 3279
+   },
+   "metrics": {
+    "purseAfterJob": 0,
+    "stopSnapPx": 0,
+    "rideEnd": {
+     "ride": null,
+     "purse": 0,
+     "hour": 10
+    },
+    "summonsAfter": {
+     "pending": false,
+     "burn": false,
+     "deathNight": false,
+     "benchSight": false
+    }
+   }
+  },
+  {
+   "session": "S7-the-courts",
+   "persona": "completionist",
+   "seed": 2,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 1,
+   "stepsTotal": 5,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S7-the-courts/completionist/seed-2",
+   "perf": {
+    "frames": 2887,
+    "p50": 300,
+    "p95": 733.3,
+    "max": 3483.1,
+    "over100": 2626
+   },
+   "metrics": {
+    "purseAfterJob": 0,
+    "stopSnapPx": 10,
+    "rideEnd": {
+     "ride": null,
+     "purse": 0,
+     "hour": 9
+    },
+    "summonsAfter": {
+     "pending": false,
+     "burn": false,
+     "deathNight": false,
+     "benchSight": false
+    }
+   }
+  },
+  {
+   "session": "S7-the-courts",
+   "persona": "completionist",
+   "seed": 3,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 0,
+   "stepsTotal": 5,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S7-the-courts/completionist/seed-3",
+   "perf": {
+    "frames": 2829,
+    "p50": 283.3,
+    "p95": 966.7,
+    "max": 6066.4,
+    "over100": 2016
+   },
+   "metrics": {
+    "purseAfterJob": 0,
+    "stopSnapPx": 10,
+    "rideEnd": {
+     "ride": null,
+     "purse": 0,
+     "hour": 9
+    },
+    "summonsAfter": {
+     "pending": false,
+     "burn": false,
+     "deathNight": false,
+     "benchSight": false
+    }
+   }
+  },
+  {
+   "session": "S8-offline",
+   "persona": "stranger",
+   "seed": 1,
+   "clock": "REAL",
+   "verdict": "FAIL",
+   "stepsOk": 0,
+   "stepsTotal": 2,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S8-offline/stranger/seed-1",
+   "perf": {
+    "frames": 1240,
+    "p50": 183.3,
+    "p95": 916.7,
+    "max": 7316.3,
+    "over100": 759
+   },
+   "metrics": {
+    "externalAttempts": [
+     "https://api.open-meteo.com/v1/forecast?latitude=49.2815&longitude=-123.1&current=temperature_2m,precipitation,rain,weather_code,wind_speed_1",
+     "https://skidz-governor.cutecity.workers.dev/v1/register",
+     "https://api.open-meteo.com/v1/forecast?latitude=49.2815&longitude=-123.1&current=temperature_2m,precipitation,rain,weather_code,wind_speed_1",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://skidz-governor.cutecity.workers.dev/v1/stains?zone=core",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles",
+     "https://translink-repeater.cutecity.workers.dev/v1/vehicles"
+    ],
+    "netFailures": 31
+   }
+  },
+  {
+   "session": "S9-recovery",
+   "persona": "stranger",
+   "seed": 1,
+   "clock": "REAL",
+   "verdict": "FAIL",
+   "stepsOk": 0,
+   "stepsTotal": 3,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/S9-recovery/stranger/seed-1",
+   "perf": {
+    "frames": 176,
+    "p50": 116.6,
+    "p95": 583.3,
+    "max": 1183.3,
+    "over100": 95
+   },
+   "metrics": {
+    "identityBefore": {
+     "accountId": "acct-1763e4c855786a72"
+    },
+    "codeShape": null
+   }
+  },
+  {
+   "session": "X1-explorer-coverage",
+   "persona": "explorer",
+   "seed": 1,
+   "clock": "SIM",
+   "verdict": "FAIL",
+   "stepsOk": 0,
+   "stepsTotal": 0,
+   "oracleHits": [],
+   "deaths": [],
+   "dir": "/home/hatch/workspace/skidz-playtest-scratch/runs/skidz-bundle-v13.1-bdc2e00476f9/X1-explorer-coverage/explorer/seed-1",
+   "perf": {
+    "frames": 4923,
+    "p50": 99.9,
+    "p95": 483.3,
+    "max": 12299.6,
+    "over100": 2068
+   },
+   "metrics": {
+    "waypointsTotal": 811,
+    "waypointsVisited": 0,
+    "visited": [],
+    "coverageRatio": 0
+   }
+  }
+ ]
+}

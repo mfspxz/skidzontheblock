@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "kind": "fictional",
+    "description": "Hand-authored game economy values. Prices and effects are fictional tuning data, not observed market prices or live city data."
+  },
+  "currency": "fictional dollars",
+  "items": [
+    {
+      "id": "soup",
+      "name": "Emergency Soup",
+      "description": "A hot fictional handoff. Do not eat the merchandise.",
+      "category": "handoff",
+      "buyPrice": 3,
+      "sellPrice": 1,
+      "maxStack": 99
+    },
+    {
+      "id": "phone",
+      "name": "Phone With Twelve Cousins",
+      "description": "A fictional used phone with no warranty and an extended family.",
+      "category": "resale",
+      "buyPrice": 6,
+      "sellPrice": 10,
+      "maxStack": 99
+    },
+    {
+      "id": "ditch_share",
+      "name": "Ditch Share",
+      "description": "One extremely hypothetical stake in Marty’s damp convenience sector.",
+      "category": "investment",
+      "buyPrice": 5,
+      "sellPrice": null,
+      "maxStack": 1
+    },
+    {
+      "id": "bicycle",
+      "name": "Theoretical Bicycle",
+      "description": "A fictional ride token; entity creation remains the caller’s responsibility.",
+      "category": "ride",
+      "buyPrice": 20,
+      "sellPrice": 10,
+      "maxStack": 99
+    },
+    {
+      "id": "vendor_bike",
+      "name": "Vendor Bicycle Receipt",
+      "description": "Proof that a vendor bicycle entered the fictional economy.",
+      "category": "ride",
+      "buyPrice": 20,
+      "sellPrice": 10,
+      "maxStack": 99
+    },
+    {
+      "id": "collectible",
+      "name": "Municipal Bottle Cap",
+      "description": "A rare municipal artifact of entirely invented value.",
+      "category": "collectible",
+      "buyPrice": 9,
+      "sellPrice": 5,
+      "maxStack": 99
+    },
+    {
+      "id": "spray_can",
+      "name": "Spray Can",
+      "description": "A fictional art supply for the game’s canvas, with no real-world instructions.",
+      "category": "art",
+      "buyPrice": 8,
+      "sellPrice": 4,
+      "maxStack": 99
+    },
+    {
+      "id": "coffee",
+      "name": "Rainy-Day Coffee",
+      "description": "A fictional warm drink with no simulated health claims.",
+      "category": "consumable",
+      "buyPrice": 4,
+      "sellPrice": 2,
+      "maxStack": 99
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "comfy_shoes",
+      "name": "Comfy Shoes",
+      "description": "Fictional movement-speed tuning for the top-down game.",
+      "costs": [15, 30, 60],
+      "modifiers": { "speedMultiplier": 0.08 }
+    },
+    {
+      "id": "big_pockets",
+      "name": "Big Pockets",
+      "description": "Raises the per-item inventory cap without changing existing item IDs.",
+      "costs": [20, 45],
+      "modifiers": { "inventoryCapBonus": 20 }
+    },
+    {
+      "id": "lucky_ball",
+      "name": "Lucky Orange Ball",
+      "description": "Adds a fictional cash bonus when Brisket returns the ball.",
+      "costs": [25, 50],
+      "modifiers": { "dogReturnCashBonus": 1 }
+    }
+  ]
+}

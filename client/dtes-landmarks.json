@@ -1,0 +1,4132 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-23T01:48:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 286316995,
+  "lat": 49.2831924,
+  "lon": -123.1090490,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "300",
+    "addr:province": "BC",
+    "addr:street": "Cambie Street",
+    "amenity": "pub",
+    "name": "The Cambie",
+    "toilets:wheelchair": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 428214458,
+  "lat": 49.2805037,
+  "lon": -123.1068723,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "88",
+    "addr:province": "BC",
+    "addr:street": "West Pender Street",
+    "alt_name": "Tinseltown",
+    "amenity": "theatre",
+    "level": "2",
+    "name": "Cineplex Odeon International Village Cinemas",
+    "phone": "+1-604-806-0799",
+    "website": "https://www.cineplex.com/theatre/cineplex-odeon-international-village-cinemas"
+  }
+},
+{
+  "type": "node",
+  "id": 505751513,
+  "lat": 49.2848692,
+  "lon": -123.1109870,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "375",
+    "addr:postcode": "V6B 1B8",
+    "addr:province": "BC",
+    "addr:street": "Water Street",
+    "amenity": "pub",
+    "diet:vegan": "yes",
+    "email": "info@steamworks.com",
+    "indoor_seating": "yes",
+    "microbrewery": "yes",
+    "name": "Steamworks",
+    "opening_hours": "Su-Th 11:30-00:00; Fr-Sa 11:30-01:00",
+    "outdoor_seating": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1-604-689-2739",
+    "shop": "alcohol",
+    "smoking": "no",
+    "website": "https://steamworks.com/brew-pub",
+    "wheelchair": "no",
+    "wikidata": "Q17038527"
+  }
+},
+{
+  "type": "node",
+  "id": 563321283,
+  "lat": 49.2842198,
+  "lon": -123.1002189,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "157",
+    "addr:province": "BC",
+    "addr:street": "Alexander Street",
+    "amenity": "pub",
+    "diet:vegan": "yes",
+    "name": "Alibi Room",
+    "opening_hours": "Mo-Th 17:00-23:30; Fr 17:00-00:30; Sa 10:00-14:45,17:00-00:30; Su 10:00-14:45,17:00-23:30",
+    "smoking": "no",
+    "website": "https://alibi.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 582802138,
+  "lat": 49.2750807,
+  "lon": -123.0996162,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1038",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "name": "The Ivanhoe Pub",
+    "opening_hours": "Mo-Su 13:00-23:00",
+    "outdoor_seating": "no",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1373339577,
+  "lat": 49.2784402,
+  "lon": -123.0995110,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "700",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "pub",
+    "check_date": "2024-09-18",
+    "indoor_seating": "yes",
+    "name": "London Pub",
+    "opening_hours": "Su-Th 11:00-01:00, Fr,Sa 11:00-14:00",
+    "outdoor_seating": "no",
+    "smoking": "no",
+    "website": "https://www.londonpubvan.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1502585720,
+  "lat": 49.2811232,
+  "lon": -123.1000524,
+  "tags": {
+    "addr:housenumber": "401",
+    "addr:street": "Main Street",
+    "amenity": "community_centre",
+    "name": "Carnegie Community Centre",
+    "opening_hours": "Mo-Su 09:00-23:00",
+    "website": "https://vancouver.ca/parks-recreation-culture/carnegie-community-centre.aspx",
+    "wikidata": "Q5043884"
+  }
+},
+{
+  "type": "node",
+  "id": 1793709914,
+  "lat": 49.2812723,
+  "lon": -123.1077230,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "455",
+    "addr:province": "BC",
+    "addr:street": "Abbott Street",
+    "amenity": "pub",
+    "check_date": "2026-11-02",
+    "name": "The Pint",
+    "opening_hours": "Mo-Su 11:00-02:00",
+    "website": "http://www.thepint.ca/vancouver/"
+  }
+},
+{
+  "type": "node",
+  "id": 1938712075,
+  "lat": 49.2846074,
+  "lon": -123.1085113,
+  "tags": {
+    "addr:housenumber": "108",
+    "addr:street": "Cambie Street",
+    "amenity": "pub",
+    "diet:vegan": "no",
+    "name": "Black Frog Eatery",
+    "opening_hours": "Mo-Th 11:00-24:00; Fr 11:00-26:00; Sa 10:00-26:00; Su 10:00-24:00",
+    "phone": "+1-604-602-0527",
+    "website": "https://www.theblackfrog.ca"
+  }
+},
+{
+  "type": "node",
+  "id": 2138612021,
+  "lat": 49.2836569,
+  "lon": -123.1041219,
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:postcode": "V6A 1B2",
+    "addr:street": "Alexander Street",
+    "amenity": "pub",
+    "diet:vegan": "limited",
+    "name": "Guilt & Co",
+    "opening_hours": "Mo-Su 19:00-02:00",
+    "website": "https://www.guiltandcompany.com/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2996426273,
+  "lat": 49.2811013,
+  "lon": -123.0983690,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "254",
+    "addr:postcode": "V6A 1P1",
+    "addr:province": "BC",
+    "addr:street": "East Hastings Street",
+    "amenity": "theatre",
+    "check_date": "2026-07-04",
+    "name": "The Rickshaw",
+    "phone": "+1-604-681-8915",
+    "website": "https://rickshawtheatre.com/",
+    "wikidata": "Q38378234"
+  }
+},
+{
+  "type": "node",
+  "id": 3128863797,
+  "lat": 49.2705733,
+  "lon": -123.1063824,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "85",
+    "addr:postcode": "V6B 0J2",
+    "addr:province": "BC",
+    "addr:street": "West 1st Avenue",
+    "amenity": "pub",
+    "check_date": "2025-10-12",
+    "diet:vegan": "limited",
+    "internet_access": "wlan",
+    "name": "CRAFT Beer Market (Olympic Village / False Creek)",
+    "opening_hours": "Mo-Th 11:00-00:00; Fr 11:00-01:00; Sa 10:30-01:00; Su 10:30-00:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1-604-709-2337",
+    "website": "https://www.craftbeermarket.ca/locations/vancouver-false-creek/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3238927234,
+  "lat": 49.2683292,
+  "lon": -123.1003760,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1898",
+    "addr:postcode": "V5T 3B9",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "pub",
+    "diet:vegan": "no",
+    "name": "The Narrow Lounge",
+    "opening_hours": "Su-Th 17:00-01:00, Fr-Sa 17:00-02:00",
+    "phone": "+1-778-737-5206",
+    "smoking": "no",
+    "website": "http://www.narrowlounge.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3646941329,
+  "lat": 49.2802664,
+  "lon": -123.1097480,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "562",
+    "addr:postcode": "V6B 2L3",
+    "addr:province": "BC",
+    "addr:street": "Beatty Street",
+    "amenity": "bar",
+    "cuisine": "barbecue",
+    "name": "Devil's Elbow Ale and Smoke House",
+    "opening_hours": "Mo-Th 11:30-00:00; Fr-Sa 11:30-01:00; Su 15:00-00:00",
+    "phone": "+1-604-559-0611",
+    "website": "https://www.devilselbowalehouse.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3725343232,
+  "lat": 49.2830825,
+  "lon": -123.1102501,
+  "tags": {
+    "bench": "no",
+    "bin": "yes",
+    "bus": "yes",
+    "covered": "no",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "West Hastings St (WB) at Hamilton St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "50188",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3725403841,
+  "lat": 49.2822636,
+  "lon": -123.1081571,
+  "tags": {
+    "bench": "no",
+    "bus": "yes",
+    "covered": "no",
+    "highway": "bus_stop",
+    "name": "West Hastings St (WB) FS Abbott St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "50187",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "trolleybus": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3728575595,
+  "lat": 49.2824055,
+  "lon": -123.1111441,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "309",
+    "addr:province": "BC",
+    "addr:street": "West Pender Street",
+    "amenity": "pub",
+    "diet:vegan": "limited",
+    "email": "info@themagnet.ca",
+    "indoor_seating": "yes",
+    "name": "The Magnet",
+    "opening_hours": "Mo-Th 16:00-23:30; Fr-Su 15:00-23:30",
+    "outdoor_seating": "no",
+    "smoking": "no",
+    "website": "https://themagnet.ca/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3771328557,
+  "lat": 49.2763102,
+  "lon": -123.0995594,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "926",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "bar",
+    "name": "The American",
+    "opening_hours": "Su 12:00-24:00; Mo-We 15:00-24:00; Th 15:00-25:00; Fr-Sa 12:00-26:00",
+    "phone": "+1-778-945-6751",
+    "website": "https://www.theamerican.bar/"
+  }
+},
+{
+  "type": "node",
+  "id": 3898779304,
+  "lat": 49.2828092,
+  "lon": -123.1092640,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "340",
+    "addr:province": "BC",
+    "addr:street": "Cambie Street",
+    "amenity": "bar",
+    "name": "Pub 340"
+  }
+},
+{
+  "type": "node",
+  "id": 3933398898,
+  "lat": 49.2796198,
+  "lon": -123.1013260,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "133",
+    "addr:postcode": "V6A 1X3",
+    "addr:province": "BC",
+    "addr:street": "Keefer Street",
+    "amenity": "bar",
+    "name": "The Keefer Bar",
+    "opening_hours": "Su-Th 16:00-25:00; Fr-Sa 16:00-26:00",
+    "phone": "+1-604-688-1961",
+    "website": "https://thekeeferbar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3940619794,
+  "lat": 49.2825107,
+  "lon": -123.1068062,
+  "tags": {
+    "addr:housenumber": "320",
+    "addr:street": "Abbott Street",
+    "amenity": "pub",
+    "name": "The Metropole Community Pub",
+    "phone": "+1-604-408-5822",
+    "website": "https://www.themetpub.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 3940929720,
+  "lat": 49.2817739,
+  "lon": -123.1067809,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "78",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "amenity": "pub",
+    "name": "Vancouver's Favorite Country Music Pub",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3945297416,
+  "lat": 49.2838916,
+  "lon": -123.1114197,
+  "tags": {
+    "addr:housenumber": "437",
+    "addr:street": "West Hastings Street",
+    "branch": "Gastown",
+    "leisure": "fitness_centre",
+    "name": "Lagree West",
+    "phone": "+1-604-620-9378",
+    "sport": "pilates",
+    "website": "https://www.lagreewest.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3949415929,
+  "lat": 49.2842279,
+  "lon": -123.1113795,
+  "tags": {
+    "addr:housenumber": "398",
+    "addr:street": "Richards Street",
+    "amenity": "nightclub",
+    "name": "Red Room",
+    "phone": "+1-604-687-5007",
+    "smoking": "no",
+    "website": "https://redroomvancouver.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4166739460,
+  "lat": 49.2807099,
+  "lon": -123.1077459,
+  "tags": {
+    "bench": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Abbott St (SB) at West Pender St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "58235",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4230812766,
+  "lat": 49.2827292,
+  "lon": -123.1060892,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "West Cordova St (EB) at Abbott St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "58125",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "trolleybus": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4230854326,
+  "lat": 49.2836607,
+  "lon": -123.1095141,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "check_date": "2025-12-08",
+    "departures_board": "no",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "West Cordova St (EB) at Homer St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "50036",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4269894834,
+  "lat": 49.2824943,
+  "lon": -123.1113504,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "check_date": "2026-04-28",
+    "check_date:lit": "2026-04-28",
+    "departures_board": "no",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "West Pender St (WB) at Hamilton St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "50094",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "trolleybus": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4314691889,
+  "lat": 49.2830690,
+  "lon": -123.1106111,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "check_date:shelter": "2024-05-18",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "West Hastings St (EB) at Homer St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "50931",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4349329290,
+  "lat": 49.2833773,
+  "lon": -123.0757617,
+  "tags": {
+    "addr:housenumber": "1357",
+    "addr:postcode": "V5L 1G8",
+    "addr:street": "Powell Street",
+    "amenity": "bar",
+    "email": "tim@powellbeer.com",
+    "name": "Powell Brewery Tasting Room",
+    "opening_hours": "Mo-Th 14:00-21:00; Fr-Sa 12:00-22:00; Su 12:00-20:00",
+    "shop": "alcohol",
+    "website": "https://www.powellbeer.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4356771490,
+  "lat": 49.2686594,
+  "lon": -123.1044900,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1830",
+    "addr:postcode": "V5T 2W6",
+    "addr:street": "Ontario Street",
+    "amenity": "pub",
+    "brewery": "yes",
+    "check_date": "2025-05-30",
+    "craft": "brewery",
+    "diet:vegan": "limited",
+    "email": "hola@facultybrewing.com",
+    "microbrewery": "yes",
+    "name": "Faculty Brewing",
+    "opening_hours": "Mo-Fr 14:00-23:00; Sa-Su 11:00-23:00",
+    "outdoor_seating": "no",
+    "phone": "+1-778-819-6794",
+    "product": "beer",
+    "shop": "alcohol",
+    "website": "https://www.facultybrewing.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4368138405,
+  "lat": 49.2822794,
+  "lon": -123.1092617,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "West Hastings St (EB) at Cambie St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "52712",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "trolleybus": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4368226189,
+  "lat": 49.2817482,
+  "lon": -123.1053181,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "West Hastings Street (WB) at Carrall Street",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "50186",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "trolleybus": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4390232892,
+  "lat": 49.2841314,
+  "lon": -123.1083829,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "162",
+    "addr:postcode": "V6B 1B2",
+    "addr:province": "BC",
+    "addr:street": "Water Street",
+    "amenity": "pub",
+    "diet:vegan": "no",
+    "diet:vegetarian": "yes",
+    "internet_access": "wlan",
+    "name": "Pourhouse",
+    "opening_hours": "Mo-Th,Su 17:00-00:00; Fr,Sa 17:00-01:00",
+    "phone": "+1-604-568-7022",
+    "website": "https://www.pourhousevancouver.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4402102252,
+  "lat": 49.2777606,
+  "lon": -123.0760415,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1351",
+    "addr:postcode": "V5L 2C4",
+    "addr:province": "BC",
+    "addr:street": "Adanac Street",
+    "amenity": "bar",
+    "brewery": "yes",
+    "check_date": "2026-05-26",
+    "email": "trigger@offtherailbrewing.com",
+    "name": "Off The Rail Tasting Room",
+    "opening_hours": "Su-Th 12:00-20:00; Fr-Sa 12:00-22:00",
+    "phone": "+1-604-563-5767",
+    "shop": "alcohol",
+    "website": "https://offtherailbrewing.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4404884147,
+  "lat": 49.2754066,
+  "lon": -123.1096310,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "750",
+    "addr:postcode": "V6Z2X7",
+    "addr:province": "BC",
+    "addr:street": "Plaza of Nations",
+    "amenity": "nightclub",
+    "name": "ensō Event Centre",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4417343398,
+  "lat": 49.2820244,
+  "lon": -123.1068582,
+  "tags": {
+    "bench": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "West Hastings St (WB) NS Abbott St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "53392",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4439974192,
+  "lat": 49.2807342,
+  "lon": -123.1050778,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "check_date": "2025-12-08",
+    "departures_board": "no",
+    "highway": "bus_stop",
+    "name": "West Pender Street (WB) at Carrall Street",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "50091",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4439974589,
+  "lat": 49.2813103,
+  "lon": -123.1082160,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "check_date": "2025-12-08",
+    "departures_board": "no",
+    "highway": "bus_stop",
+    "name": "West Pender St (WB) at Abbott St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "50093",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4461291589,
+  "lat": 49.2798545,
+  "lon": -123.0999950,
+  "tags": {
+    "addr:housenumber": "535",
+    "addr:street": "Main Street",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Low Cost Western Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4497495259,
+  "lat": 49.2835624,
+  "lon": -123.1038811,
+  "tags": {
+    "addr:housenumber": "7",
+    "addr:postcode": "V6A 1E9",
+    "addr:street": "Alexander Street",
+    "amenity": "pub",
+    "diet:vegan": "no",
+    "name": "The Portside Pub",
+    "opening_hours": "Mo-Fr 11:00-24:00+, Sa,Su 10:00-24:00+",
+    "phone": "+1-604-559-6333",
+    "website": "https://theportsidepub.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4531501352,
+  "lat": 49.2701092,
+  "lon": -123.1081218,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "162",
+    "addr:street": "West 1st Avenue",
+    "alt_name": "Goldcorp Stage at the BMO Theatre Centre",
+    "amenity": "theatre",
+    "check_date": "2026-10-01",
+    "name": "BMO Theatre Centre",
+    "website": "https://artsclub.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4631108810,
+  "lat": 49.2694368,
+  "lon": -123.1035250,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "97",
+    "addr:postcode": "V5T 1B3",
+    "addr:street": "East 2nd Avenue",
+    "amenity": "pub",
+    "check_date": "2026-04-12",
+    "check_date:opening_hours": "2026-04-12",
+    "diet:vegan": "no",
+    "name": "Brewhall",
+    "opening_hours": "11:00+",
+    "phone": "+1-604-709-8623",
+    "smoking": "no",
+    "website": "https://brewhall.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4638868843,
+  "lat": 49.2717552,
+  "lon": -123.1060660,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1",
+    "addr:postcode": "V5Y 0B1",
+    "addr:street": "Athletes Way",
+    "amenity": "pub",
+    "diet:vegan": "yes",
+    "email": "village@tapandbarrel.com",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "Tap & Barrel",
+    "opening_hours": "Su,Mo 10:00-24:00, Sa 10:00-01:00, Tu-Th 11:00-24:00, Fr 11:00-01:00",
+    "outdoor_seating": "yes",
+    "phone": "+1-604-685-2223",
+    "smoking": "no",
+    "website": "https://tapandbarrel.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4689872192,
+  "lat": 49.2714864,
+  "lon": -123.1006944,
+  "tags": {
+    "addr:housenumber": "1601",
+    "addr:postcode": "V6A 2W5",
+    "addr:street": "Main Street",
+    "amenity": "pub",
+    "brand": "Fionn MacCool's",
+    "diet:vegan": "no",
+    "name": "Fionn MacCool's",
+    "opening_hours": "Su-Th 11:00-24:00, Fr,Sa 11:00-01:00",
+    "phone": "+1-604-336-3768",
+    "theme": "irish",
+    "website": "http://fionnmaccools.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4731543604,
+  "lat": 49.2804086,
+  "lon": -123.1072150,
+  "tags": {
+    "leisure": "fitness_centre",
+    "name": "West Coast Shiatau Clinic",
+    "name:en": "West Coast Shiatau Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 4731544039,
+  "lat": 49.2802068,
+  "lon": -123.1068483,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "88",
+    "addr:street": "West Pender Street",
+    "amenity": "bar",
+    "name": "Shiny Tea",
+    "name:en": "Shiny Tea"
+  }
+},
+{
+  "type": "node",
+  "id": 4731553452,
+  "lat": 49.2807660,
+  "lon": -123.1068858,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:province": "BC",
+    "amenity": "community_centre",
+    "name": "Piranha"
+  }
+},
+{
+  "type": "node",
+  "id": 4731553453,
+  "lat": 49.2807019,
+  "lon": -123.1068550,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:province": "BC",
+    "amenity": "community_centre",
+    "name": "Game Center",
+    "name:en": "Game Center"
+  }
+},
+{
+  "type": "node",
+  "id": 4816231222,
+  "lat": 49.2829915,
+  "lon": -123.1114408,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "check_date": "2025-12-08",
+    "departures_board": "no",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Homer St (NB) at West Pender St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "50407",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4842227323,
+  "lat": 49.2817477,
+  "lon": -123.1105728,
+  "tags": {
+    "bench": "yes",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "West Pender St (EB) at Hamilton St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "50080",
+    "shelter": "yes",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4859979322,
+  "lat": 49.2833658,
+  "lon": -123.1044261,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "203",
+    "addr:postcode": "V6B 2J2",
+    "addr:street": "Carrall Street",
+    "amenity": "pub",
+    "diet:vegan": "no",
+    "email": "info@sixacres.ca",
+    "name": "Six Acres",
+    "opening_hours": "Su-Th 11:30-23:30; Fr-Sa 11:30-00:30",
+    "phone": "+1-604-488-0110",
+    "website": "https://www.sixacres.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 4993915652,
+  "lat": 49.2813473,
+  "lon": -123.0917942,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "573",
+    "addr:street": "East Hastings Street",
+    "amenity": "community_centre",
+    "check_date": "2024-01-29",
+    "name": "Downtown Eastside Neighbourhood House",
+    "phone": "+1-604-215-2030",
+    "website": "https://www.dtesnhouse.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 5050046730,
+  "lat": 49.2688201,
+  "lon": -123.0967506,
+  "tags": {
+    "amenity": "pub",
+    "diet:vegan": "no",
+    "email": "info@redtruckbeer.com",
+    "name": "Truck Stop Diner",
+    "phone": "+1-604-682-4733",
+    "website": "https://www.redtruckbeer.com/truck-stop/"
+  }
+},
+{
+  "type": "node",
+  "id": 5113511622,
+  "lat": 49.2822283,
+  "lon": -123.1098163,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Cambie St (SB) at West Hastings St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "50410",
+    "shelter": "no",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5120582599,
+  "lat": 49.2837445,
+  "lon": -123.1062465,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "92",
+    "addr:postcode": "V6B 1A4",
+    "addr:street": "Water Street",
+    "amenity": "pub",
+    "name": "The Lamplighter Public House",
+    "opening_hours": "We 16:00-24:00; Th 16:00-25:00; Fr 16:00-17:00; Sa 12:00-27:00; Su 12:00-24:00",
+    "operator": "Donnelly Group",
+    "phone": "+1-604-687-4424",
+    "website": "https://www.freehouse.co/locations/lamplighter"
+  }
+},
+{
+  "type": "node",
+  "id": 5215194032,
+  "lat": 49.2737650,
+  "lon": -123.0752492,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1422",
+    "addr:postcode": "V5L 2P7",
+    "addr:street": "William Street",
+    "amenity": "theatre",
+    "email": "info@electriccompanytheatre.com",
+    "name": "Electric Company Theatre",
+    "website": "https://www.electriccompanytheatre.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 5229810828,
+  "lat": 49.2694059,
+  "lon": -123.1069916,
+  "tags": {
+    "bench": "no",
+    "bin": "yes",
+    "bus": "yes",
+    "description": "84 UBC",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "West 2nd Ave (WB) at Manitoba St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "61954",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5292847741,
+  "lat": 49.2809163,
+  "lon": -123.1070927,
+  "tags": {
+    "bench": "yes",
+    "bin": "no",
+    "bus": "yes",
+    "check_date:shelter": "2026-11-02",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "West Pender St (EB) at Abbott St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "58529",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "trolleybus": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5574370218,
+  "lat": 49.2811586,
+  "lon": -123.0767324,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1320",
+    "addr:postcode": "V5L 1S3",
+    "addr:street": "East Hastings Street",
+    "amenity": "community_centre",
+    "check_date": "2024-01-29",
+    "name": "Korean Community Centre",
+    "phone": "+1-604-255-3739"
+  }
+},
+{
+  "type": "node",
+  "id": 5581881762,
+  "lat": 49.2821955,
+  "lon": -123.1024011,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "303",
+    "addr:street": "Columbia Street",
+    "amenity": "bar",
+    "check_date": "2026-10-08",
+    "name": "Back and Forth Bar",
+    "note": "They have ping pong. Not sure about how to tag that"
+  }
+},
+{
+  "type": "node",
+  "id": 5734956911,
+  "lat": 49.2724695,
+  "lon": -123.0988747,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "description": "One departure a day only",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Terminal Avenue (EB) at Western Street",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "51275",
+    "route_ref": "22",
+    "shelter": "no",
+    "tactile_paving": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5740411412,
+  "lat": 49.2814329,
+  "lon": -123.0949663,
+  "tags": {
+    "alt_name": "Pat's Pub",
+    "amenity": "pub",
+    "microbrewery": "yes",
+    "name": "Hastings Mill Brewing",
+    "opening_hours": "closed",
+    "outdoor_seating": "no",
+    "product": "beer",
+    "website": "https://www.hastingsmillbrewing.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 5848006754,
+  "lat": 49.2810560,
+  "lon": -123.1000060,
+  "tags": {
+    "addr:housenumber": "401",
+    "addr:postcode": "V6A 2T7",
+    "addr:street": "Main Street",
+    "amenity": "library",
+    "email": "info@vpl.ca",
+    "internet_access": "wlan",
+    "name": "VPL: Carnegie Branch",
+    "opening_hours": "Mo-Th 09:30-20:00; Fr 09:30-18:00; Sa-Su 09:30-17:00",
+    "operator": "Vancouver Public Library",
+    "operator:short": "VPL",
+    "operator:type": "public",
+    "operator:wikidata": "Q1376408",
+    "operator:wikipedia": "en:Vancouver Public Library",
+    "phone": "+1-604-665-3010",
+    "website": "https://www.vpl.ca/location/carnegie-branch",
+    "wikidata": "Q85704532"
+  }
+},
+{
+  "type": "node",
+  "id": 5949604509,
+  "lat": 49.2791433,
+  "lon": -123.0973696,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "611",
+    "addr:street": "Gore Avenue",
+    "amenity": "bar",
+    "name": "Bleach@611 - Listening?? Room",
+    "website": "https://bleachstudios.xyz/pages/listening-room"
+  }
+},
+{
+  "type": "node",
+  "id": 6177388099,
+  "lat": 49.2805220,
+  "lon": -123.1009225,
+  "tags": {
+    "addr:housenumber": "139",
+    "addr:street": "East Pender Street",
+    "amenity": "community_centre",
+    "community_centre": "community_hall",
+    "name": "Mah Society of Canada",
+    "phone": "+1-604-251-3535"
+  }
+},
+{
+  "type": "node",
+  "id": 6188948329,
+  "lat": 49.2818375,
+  "lon": -123.1068417,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "West Hastings St (EB) at Abbott St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "59468",
+    "trolleybus": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6218083141,
+  "lat": 49.2811451,
+  "lon": -123.0998970,
+  "tags": {
+    "board_type": "history",
+    "name": "Carnegie Library",
+    "tourism": "information",
+    "website": "https://www.waymarking.com/waymarks/WM91VP_Carnegie_Library_Vancouver_BC"
+  }
+},
+{
+  "type": "node",
+  "id": 6222249986,
+  "lat": 49.2827946,
+  "lon": -123.1041480,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "216",
+    "addr:province": "BC",
+    "addr:street": "Carrall Street",
+    "amenity": "pub",
+    "name": "The Blarney Stone",
+    "opening_hours": "Su-Th 11:00-26:00; Fr-Sa 11:00-27:00",
+    "smoking": "no",
+    "website": "https://blarneystone.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 6374315526,
+  "lat": 49.2705463,
+  "lon": -123.1019130,
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "fee": "yes",
+    "layer": "-1",
+    "name": "WestPark Lot 145",
+    "operator": "WestPark",
+    "operator:type": "private",
+    "parking": "underground",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "node",
+  "id": 6437608536,
+  "lat": 49.2826091,
+  "lon": -123.1057990,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "50",
+    "addr:street": "West Cordova Street",
+    "amenity": "bar",
+    "name": "Greta YVR",
+    "opening_hours": "Fr, Sa 15:00-03:00; Mo-Th, Su 15:00-02:00",
+    "phone": "+1-604-423-3081",
+    "website": "https://www.gretabar.com/locations/vancouver"
+  }
+},
+{
+  "type": "node",
+  "id": 6459188516,
+  "lat": 49.2809933,
+  "lon": -123.0890396,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "720",
+    "addr:postcode": "V6A 1R5",
+    "addr:province": "BC",
+    "addr:street": "East Hastings Street",
+    "amenity": "community_centre",
+    "check_date": "2024-01-29",
+    "name": "YWCA Cause We Care House",
+    "phone": "+1-604-282-3113"
+  }
+},
+{
+  "type": "node",
+  "id": 6575367925,
+  "lat": 49.2690075,
+  "lon": -123.1097503,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "check_date:shelter": "2024-07-01",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "West 2nd Ave (WB) at Columbia St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "59758",
+    "shelter": "yes",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6575367926,
+  "lat": 49.2681916,
+  "lon": -123.1119554,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "West 2nd Ave (WB) at Crowe St",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "61985",
+    "shelter": "no",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7576061064,
+  "lat": 49.2820820,
+  "lon": -123.0992140,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "312",
+    "addr:postcode": "V6A 2T2",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "community_centre",
+    "name": "La Boussole Centre Communataire",
+    "name:en": "La Boussole Community Center",
+    "name:fr": "La Boussole Centre Communataire",
+    "office": "ngo",
+    "phone": "+1-604-683-7337"
+  }
+},
+{
+  "type": "node",
+  "id": 7836192639,
+  "lat": 49.2802100,
+  "lon": -123.0773440,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:postcode": "V5L 3H7",
+    "addr:province": "BC",
+    "addr:street": "Clark Drive",
+    "amenity": "bar",
+    "drive_through": "no",
+    "email": "info@superfluxbeer.com",
+    "name": "Superflux Beer Store",
+    "opening_hours": "Su-Tu 12:00-21:00, We-Th 12:00-22:00, Fr-Sa 12:00-23:00",
+    "shop": "alcohol",
+    "website": "https://www.superfluxbeer.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8402230723,
+  "lat": 49.2844520,
+  "lon": -123.1101023,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "350",
+    "addr:postcode": "V6B 1B6",
+    "addr:street": "Water Street",
+    "amenity": "nightclub",
+    "name": "Playhaus Nightclub",
+    "opening_hours": "Su-Th 18:00-26:00; Fr-Sa 22:00-27:00",
+    "website": "http://playhausnightclub.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8414158501,
+  "lat": 49.2802212,
+  "lon": -123.1096777,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "560",
+    "addr:postcode": "V6B 2L3",
+    "addr:province": "BC",
+    "addr:street": "Beatty Street",
+    "addr:unit": "L300",
+    "leisure": "fitness_centre",
+    "name": "West Coast Strength & Movement",
+    "website": "https://www.wcsmovement.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8703202707,
+  "lat": 49.2792002,
+  "lon": -123.0871385,
+  "tags": {
+    "amenity": "public_bookcase",
+    "check_date": "2023-10-30"
+  }
+},
+{
+  "type": "node",
+  "id": 8913557680,
+  "lat": 49.2784186,
+  "lon": -123.0980902,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "248",
+    "addr:province": "BC",
+    "addr:street": "East Georgia Street",
+    "amenity": "pub",
+    "check_date": "2026-05-02",
+    "diet:vegan": "limited",
+    "indoor_seating": "yes",
+    "name": "The Irish Heather Shebeen",
+    "name:en": "The Irish Heather Shebeen",
+    "name:zh": "爱尔兰希瑟",
+    "opening_hours": "We-Fr 12:00-18:00+; Sa,Su 11:00-18:00+",
+    "outdoor_seating": "no",
+    "phone": "+1-604-688-9779",
+    "smoking": "no",
+    "website": "https://www.irishheather.com/home"
+  }
+},
+{
+  "type": "node",
+  "id": 9032723545,
+  "lat": 49.2812351,
+  "lon": -123.1020834,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "100",
+    "addr:province": "BC",
+    "addr:street": "East Hastings Street",
+    "amenity": "fast_food",
+    "atm": "yes",
+    "indoor_seating": "yes",
+    "name": "New Brandiz Fast Food",
+    "opening_hours": "Mo-Fr 10:00-01:00",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9289334230,
+  "lat": 49.2718860,
+  "lon": -123.0902644,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "662",
+    "addr:postcode": "V6A 2K9",
+    "addr:province": "BC",
+    "addr:street": "Evans Avenue",
+    "name": "Pacific West Mechanical",
+    "office": "company",
+    "opening_hours": "Mo-Fr 08:00-16:30",
+    "phone": "+1 604-294-6800",
+    "website": "https://www.pacificwestmechanical.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9607684315,
+  "lat": 49.2800063,
+  "lon": -123.0994729,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "524",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "theatre",
+    "contact:facebook": "https://www.facebook.com/profile.php?id=100063476353658",
+    "name": "China Cloud"
+  }
+},
+{
+  "type": "node",
+  "id": 9809712048,
+  "lat": 49.2744259,
+  "lon": -123.0858712,
+  "tags": {
+    "amenity": "public_bookcase"
+  }
+},
+{
+  "type": "node",
+  "id": 10928025190,
+  "lat": 49.2777874,
+  "lon": -123.0983733,
+  "tags": {
+    "addr:housenumber": "237",
+    "addr:street": "Union Street",
+    "amenity": "bar",
+    "name": "Bar Gobo",
+    "opening_hours": "We-Su 17:00-23:00",
+    "phone": "+1-604-423-5400",
+    "website": "https://www.bargobo.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 11034887090,
+  "lat": 49.2747195,
+  "lon": -123.1105186,
+  "tags": {
+    "amenity": "pub",
+    "name": "Batch",
+    "opening_hours": "We-Fr 15:00-22:00; Sa-Su 12:00-22:00",
+    "website": "https://batchvancouver.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 11057664431,
+  "lat": 49.2803142,
+  "lon": -123.1017948,
+  "tags": {
+    "addr:housenumber": "116",
+    "addr:street": "East Pender Street",
+    "amenity": "community_centre",
+    "community_centre": "community_hall",
+    "name": "The Chinese Freemasons",
+    "phone": "+1-604-488-0258"
+  }
+},
+{
+  "type": "node",
+  "id": 11062762211,
+  "lat": 49.2805207,
+  "lon": -123.1007376,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "147",
+    "addr:province": "BC",
+    "addr:street": "East Pender Street",
+    "amenity": "nightclub",
+    "name": "Fortune Sound Club",
+    "opening_hours": "Fr-Sa,Mo 22:00-02:00; Su,Tu-Th off",
+    "phone": "+1-604-569-1758",
+    "website": "https://www.fortunesoundclub.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 11062762217,
+  "lat": 49.2805327,
+  "lon": -123.1014470,
+  "tags": {
+    "addr:housenumber": "123A",
+    "addr:street": "East Pender Street",
+    "amenity": "community_centre",
+    "community_centre": "community_hall",
+    "email": "wongsyvr@gmail.com",
+    "name": "Wongs' Benevolent Association",
+    "phone": "+1-604-681-5931",
+    "website": "https://www.facebook.com/Wongsyvr"
+  }
+},
+{
+  "type": "node",
+  "id": 11184470147,
+  "lat": 49.2731174,
+  "lon": -123.1002505,
+  "tags": {
+    "name": "Main Street - west side",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11514535412,
+  "lat": 49.2819011,
+  "lon": -123.1058933,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "37",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "amenity": "bar",
+    "check_date": "2026-01-28",
+    "name": "Funky Winker Beans",
+    "opening_hours": "Su-Th 18:00-26:00; Fr-Sa 18:00-27:00",
+    "website": "https://www.funkywinkerbeans.ca"
+  }
+},
+{
+  "type": "node",
+  "id": 11740473569,
+  "lat": 49.2779922,
+  "lon": -123.1096968,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "99",
+    "addr:postcode": "V6B 1Z3",
+    "addr:province": "BC",
+    "addr:street": "West Georgia Street",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "The Sportsbar LIVE! At Rogers Arena",
+    "opening_hours": "Tu, Th, Sa 16:00-23:30",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1 604-877-6787",
+    "smoking": "no",
+    "website": "https://thesportsbar.ca/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11740535669,
+  "lat": 49.2775276,
+  "lon": -123.1093314,
+  "tags": {
+    "addr:housenumber": "800",
+    "addr:postcode": "V6B 6G1",
+    "addr:street": "Griffiths Way",
+    "amenity": "bar",
+    "name": "Molson Hockey House"
+  }
+},
+{
+  "type": "node",
+  "id": 11965494983,
+  "lat": 49.2845495,
+  "lon": -123.1116430,
+  "tags": {
+    "addr:housenumber": "515",
+    "addr:street": "West Hastings Street",
+    "addr:unit": "1900",
+    "amenity": "theatre",
+    "capacity": "200",
+    "level": "1",
+    "name": "Fletcher Challenge Canada",
+    "name:etymology:wikidata": "Q5458768",
+    "operator:short": "SFU"
+  }
+},
+{
+  "type": "node",
+  "id": 12164513044,
+  "lat": 49.2765849,
+  "lon": -123.1001156,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "917",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "bar",
+    "indoor_seating": "yes",
+    "name": "The Boxcar",
+    "opening_hours": "Su-Th 16:00-25:00; Fr-Sa 16:00-26:00",
+    "outdoor_seating": "no",
+    "phone": "+1-604-239-7109",
+    "website": "https://www.boxcarvancouver.com"
+  }
+},
+{
+  "type": "node",
+  "id": 12532262697,
+  "lat": 49.2838452,
+  "lon": -123.0948183,
+  "tags": {
+    "addr:housenumber": "404",
+    "addr:street": "Alexander Street",
+    "amenity": "community_centre",
+    "name": "Evelyne Saller Centre",
+    "operator": "City of Vancouver",
+    "operator:type": "government",
+    "phone": "+1-604-665-3075",
+    "website": "https://vancouver.ca/parks-recreation-culture/evelyne-saller-centre.aspx"
+  }
+},
+{
+  "type": "node",
+  "id": 12557765860,
+  "lat": 49.2811085,
+  "lon": -123.0981950,
+  "tags": {
+    "addr:housenumber": "258",
+    "addr:street": "East Hastings Street",
+    "amenity": "pub",
+    "check_date": "2024-01-24",
+    "name": "Savoy Pub",
+    "opening_hours": "Mo-Th 09:00-24:00; Fr-Sa 09:00-25:00; Su 11:00-24:00",
+    "website": "https://savoypub.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 12557765865,
+  "lat": 49.2810084,
+  "lon": -123.0897385,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "696",
+    "addr:province": "BC",
+    "addr:street": "East Hastings Street",
+    "amenity": "pub",
+    "name": "The Heatley",
+    "opening_hours": "Su-We 16:00-24:00; Th-Sa 16:00-25:00",
+    "phone": "+1-604-336-3958",
+    "website": "https://heatley.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 12557765871,
+  "lat": 49.2813793,
+  "lon": -123.0930870,
+  "tags": {
+    "addr:housenumber": "509",
+    "addr:street": "East Hastings Street",
+    "amenity": "community_centre",
+    "community_centre": "seniors_centre",
+    "name": "Downtown Eastside Seniors Centre",
+    "opening_hours": "Mo-Fr 08:30-15:00",
+    "operator": "The Vancouver Second Mile Society",
+    "operator:type": "private_non_profit",
+    "phone": "+1-604-254-2194",
+    "website": "http://www.vsms.ca/test/dtes_seniors_centre"
+  }
+},
+{
+  "type": "node",
+  "id": 12641820076,
+  "lat": 49.2829200,
+  "lon": -123.1041226,
+  "tags": {
+    "addr:housenumber": "208",
+    "addr:street": "Carrall Street",
+    "amenity": "pub",
+    "name": "Smith's Irish Pub",
+    "website": "https://www.smithsofgastown.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 12749099242,
+  "lat": 49.2819542,
+  "lon": -123.1061774,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "45",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "amenity": "arts_centre",
+    "check_date": "2026-01-28",
+    "name": "45 West",
+    "website": "https://narrowgroup.ca/project/art-studios-2/"
+  }
+},
+{
+  "type": "node",
+  "id": 12765476601,
+  "lat": 49.2787081,
+  "lon": -123.0979765,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "251",
+    "addr:postcode": "V6A 1Z6",
+    "addr:province": "BC",
+    "addr:street": "East Georgia Street",
+    "alt_name": "Blnd Tger Dumplings;Laowal",
+    "amenity": "bar",
+    "contact:instagram": "whereislaowai",
+    "contact:yelp": "https://yelp.com/biz/laowai-vancouver",
+    "description": "Laowai is a 1930s Shanghai-inspired speakeasy hidden behind the unassuming BLND TGER dumpling shop in Chinatown, where the secret code \"7\" unlocks a world of theatrical cocktails and share plates.",
+    "description:en": "Laowai is a 1930s Shanghai-inspired speakeasy hidden behind the unassuming BLND TGER dumpling shop in Chinatown, where the secret code \"7\" unlocks a world of theatrical cocktails and share plates.",
+    "description:fr": "Laowai est un speakeasy inspiré des années 1930 à Shanghai, caché derrière le modeste magasin de dumplings BLND TGER dans le quartier chinois, où le code secret « 7 » ouvre les portes d’un univers de cocktails théâtraux et de plats à partager.",
+    "description:ja": "Laowaiは、チャイナタウンにあるひっそりとしたBLND TGER餃子店の奥に隠された、1930年代の上海をモチーフにしたシークレットバーです。秘密のコード「7」を入力すると、舞台のようなカクテルやシェアプレートの世界が広がります。レストランオーナーのLewis Hartとそのチームによって考案されたこの場所は、創意工夫に富んだドリンク、美食餃子、禁酒法時代の魅力への遊び心溢れるオマージュを融合させた没入型の体験を提供します。",
+    "description:ko": "Laowai는 차이나타운의 소박한 BLND TGER 만두 가게 뒤에 숨겨진 1930년대 상하이에서 영감을 받은 스피크이지입니다. 비밀 코드 \"7\"을 사용하면 극적인 칵테일과 공유 접시의 세계가 열립니다. 레스토랑 경영자 Lewis Hart와 그의 팀이 구상한 이 몰입감 있는 공간은 창의적인 음료, 고급 만두, 그리고 금주법 시대의 매력을 재치 있게 결합한 특별한 경험을 선사합니다.",
+    "description:zh": "Laowai 是一家受1930年代上海风情启发的秘密酒吧，隐藏在唐人街那家朴实无华的 BLND TGER 饺子店后面，只有输入神秘密码“7”才能开启充满戏剧性鸡尾酒和共享小盘的世界。由餐厅老板 Lewis Hart 及其团队构想，这个精心设计的小场所带来了一种沉浸式体验，将创意饮品、美味饺子与禁酒时代的魅力巧妙结合。",
+    "dog": "no",
+    "name": "Laowai",
+    "reservation": "no",
+    "website": "https://laowai.ca"
+  }
+},
+{
+  "type": "node",
+  "id": 12765481501,
+  "lat": 49.2800398,
+  "lon": -123.0994687,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "518",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "alt_name": "Happy Valley Turf Club",
+    "alt_name:zh": "跑馬地 投注店",
+    "amenity": "bar",
+    "cocktails": "yes",
+    "contact:instagram": "whereisbagheera",
+    "contact:yelp": "https://yelp.com/biz/bagheera-vancouver",
+    "description": "Bagheera is a hidden speakeasy cocktail bar in Vancouver's Chinatown, accessed through the fictional Happy Valley Turf Club. With Jungle Book-themed decor, it offers expertly crafted cocktails and small Indian dishes in a cozy atmosphere.",
+    "description:en": "Bagheera is a hidden speakeasy cocktail bar in Vancouver's Chinatown, accessed through the fictional Happy Valley Turf Club. With Jungle Book-themed decor, it offers expertly crafted cocktails and small Indian dishes in a cozy atmosphere.",
+    "description:fr": "Bagheera est un bar secret derrière le fictif Happy Valley Turf Club à Vancouver, avec une décoration inspirée du Livre de la jungle. Les clients savourent des cocktails raffinés et des plats indiens dans une atmosphère immersive, parfaite pour soirée.",
+    "description:ja": "バギーラは、バンクーバーのチャイナタウンにある架空のハッピーバレー競馬クラブの外観の裏に位置する隠れたスピークイージーのカクテルバーです。豪華なジャングルブックをテーマにした装飾と独特の入場プロセスを特徴としており、ゲストは居心地の良い没入型の雰囲気の中で、巧みに作られたカクテルや小さな風味豊かなインド料理を楽しむことができ、特別な夜のお出かけに最適なスポットです。",
+    "description:ko": "바기라는 밴쿠버 차이나타운의 허구의 해피 밸리 경마 클럽 외관 뒤에 위치한 숨겨진 스피크이지 칵테일 바입니다. 화려한 정글 북 테마 장식과 독특한 입장 프로세스를 특징으로 하며, 손님들은 아늑하고 몰입감 있는 분위기 속에서 정교하게 제작된 칵테일과 작은 인도 요리를 즐길 수 있어 특별한 밤 외출에 완벽한 장소입니다.",
+    "description:zh": "Bagheera 是一家隐藏的秘密酒吧，位于温哥华唐人街虚构的快乐谷赛马俱乐部的外表后面，拥有奢华的《丛林之书》主题装饰和独特的入场流程。客人可以在舒适、沉浸的氛围中享用精心调制的鸡尾酒和小份美味的印度菜肴，是一个完美的特别夜晚去处。",
+    "indoor_seating": "yes",
+    "name": "Bagheera",
+    "note:alt_name": "Happy Valley Turf Club is the fictional front company for the speakeasy bar, and is what is visible on the street.",
+    "opening_hours": "Mo-Th 17:00-25:00; Fr-Sa 17:00-26:00; Su 17:00-25:00",
+    "outdoor_seating": "no",
+    "website": "https://bagheera.bar",
+    "website:menu": "https://cdn.prod.website-files.com/62a62a6583e4a168675fa5cf/67239b139efc9954a8ff14b3_Drinks%20menu.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 12941827759,
+  "lat": 49.2830760,
+  "lon": -123.1071978,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "West Cordova Street (WB) at Abbott Street",
+    "network": "Translink",
+    "network:wikidata": "Q1142140",
+    "network:wikipedia": "en:TransLink (British Columbia)",
+    "operator": "Coast Mountain Bus Company",
+    "public_transport": "platform",
+    "ref": "62028",
+    "shelter": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12997424001,
+  "lat": 49.2832632,
+  "lon": -123.1055878,
+  "tags": {
+    "addr:housenumber": "45",
+    "addr:street": "Blood Alley Square",
+    "amenity": "bar",
+    "check_date": "2026-07-27",
+    "name": "Is That French?",
+    "phone": "+1-604-499-0680",
+    "website": "https://isthatfrench.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13050269601,
+  "lat": 49.2835792,
+  "lon": -123.1063512,
+  "tags": {
+    "addr:housenumber": "212",
+    "addr:street": "Abbott Street",
+    "amenity": "bar",
+    "check_date": "2026-04-04",
+    "name": "Clough Club",
+    "opening_hours": "We-Th 17:00-25:00; Fr-Sa 17:00-26:00; Su 17:00-25:00",
+    "phone": "+1-604-558-1581",
+    "website": "https://www.freehouse.co/locations/clough-club"
+  }
+},
+{
+  "type": "node",
+  "id": 13305188086,
+  "lat": 49.2808655,
+  "lon": -123.1042030,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "488",
+    "addr:province": "BC",
+    "addr:street": "Carrall Street",
+    "amenity": "pub",
+    "name": "The West Pub",
+    "phone": "+1-778-379-2606"
+  }
+},
+{
+  "type": "node",
+  "id": 13305188089,
+  "lat": 49.2802624,
+  "lon": -123.1041933,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "8",
+    "addr:province": "BC",
+    "addr:street": "East Pender Street",
+    "amenity": "community_centre",
+    "community_centre": "community_hall",
+    "name": "8EAST",
+    "website": "https://www.8east.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 13323676878,
+  "lat": 49.2804815,
+  "lon": -123.0984399,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "251",
+    "addr:province": "BC",
+    "addr:street": "East Pender Street",
+    "amenity": "community_centre",
+    "community_centre": "community_hall",
+    "name": "Kong Chow Benevolent Association of Canada"
+  }
+},
+{
+  "type": "node",
+  "id": 13323676893,
+  "lat": 49.2793090,
+  "lon": -123.0994170,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "240",
+    "addr:province": "BC",
+    "addr:street": "Keefer Street",
+    "amenity": "community_centre",
+    "community_centre": "community_hall",
+    "name": "Lung Jen Benevolent Society"
+  }
+},
+{
+  "type": "node",
+  "id": 13704586448,
+  "lat": 49.2747907,
+  "lon": -123.0765676,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1330",
+    "addr:postcode": "V5L 3K3",
+    "addr:province": "BC",
+    "addr:street": "Napier Street",
+    "amenity": "theatre",
+    "name": "Tighrope Improv Theatre",
+    "website": "https://www.tightropetheatre.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13704586449,
+  "lat": 49.2747512,
+  "lon": -123.0765646,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1330",
+    "addr:postcode": "V5L 3K3",
+    "addr:province": "BC",
+    "addr:street": "Napier Street",
+    "alt_name": "TES Theatre Program",
+    "amenity": "theatre",
+    "contact:facebook": "https://www.facebook.com/TEStheatre/",
+    "contact:instagram": "https://www.instagram.com/testheatrecompany/",
+    "email": "info@testheatrecompany.ca",
+    "image": "https://i0.wp.com/testheatrecompany.ca/wp-content/uploads/2025/11/TES-MammaMia-008.jpg",
+    "min_age": "5",
+    "name": "TES Theatre Company",
+    "official_name": "The Emerging Stage Theatre Company",
+    "phone": "+1-604-700-6083",
+    "website": "https://testheatrecompany.ca",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13704751213,
+  "lat": 49.2717934,
+  "lon": -123.1044803,
+  "tags": {
+    "amenity": "public_bookcase",
+    "books": "adults;children",
+    "capacity": "15",
+    "nobrand": "yes",
+    "noname": "yes",
+    "operator": "Creekside Community Garden Society",
+    "website": "https://creeksidecommunitygarden.com/projects/"
+  }
+},
+{
+  "type": "node",
+  "id": 13707238029,
+  "lat": 49.2828627,
+  "lon": -123.1041260,
+  "tags": {
+    "addr:housenumber": "212",
+    "addr:street": "Carrall Street",
+    "amenity": "bar",
+    "check_date": "2026-04-04",
+    "mobile": "+16045586259",
+    "name": "The Cordova Room",
+    "website": "https://thecordovaroom.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13828793438,
+  "lat": 49.2796442,
+  "lon": -123.0917129,
+  "tags": {
+    "addr:housenumber": "601",
+    "addr:postcode": "V6A 3V8",
+    "addr:street": "Keefer Street",
+    "amenity": "community_centre",
+    "name": "Strathcona Community Centre",
+    "opening_hours": "Mo-Fr 09:00-21:00; Sa 09:00-17:00; Su 10:00-14:00",
+    "phone": "+1-604-713-1838",
+    "website": "https://vancouver.ca/parks-recreation-culture/strathcona-community-centre.aspx"
+  }
+},
+{
+  "type": "node",
+  "id": 13891884280,
+  "lat": 49.2764955,
+  "lon": -123.1001072,
+  "tags": {
+    "addr:housenumber": "917",
+    "addr:street": "Main Street",
+    "amenity": "nightclub",
+    "name": "The Cobalt",
+    "website": "https://www.thecobalt.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 13983718773,
+  "lat": 49.2691896,
+  "lon": -123.1000795,
+  "tags": {
+    "access": "customers",
+    "addr:city": "Vancouver",
+    "addr:housenumber": "215",
+    "addr:postcode": "V5T 1B6",
+    "addr:province": "BC",
+    "addr:street": "East 2nd Avenue",
+    "door": "sliding",
+    "entrance": "main",
+    "name": "West Point Cycles"
+  }
+},
+{
+  "type": "node",
+  "id": 14061866056,
+  "lat": 49.2833522,
+  "lon": -123.1025335,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "99",
+    "addr:province": "BC",
+    "addr:street": "Powell Street",
+    "amenity": "bar",
+    "contact:instagram": "https://www.instagram.com/amber99powell/",
+    "name": "Amber",
+    "website": "https://www.amber99.com"
+  }
+},
+{
+  "type": "node",
+  "id": 14368148150,
+  "lat": 49.2833536,
+  "lon": -123.1026303,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "59",
+    "addr:province": "BC",
+    "addr:street": "Powell Street",
+    "amenity": "bar",
+    "name": "The Moon Martini Bar & Restaurant",
+    "opening_hours": "Th-Su 17:00-25:00",
+    "website": "https://themoonyvr.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 22871087,
+  "center": {
+    "lat": 49.2843650,
+    "lon": -123.1124204
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "cycleway:right:conditional": "share_busway @ (Mo-Fr 15:00-19:00)",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:bus:forward:conditional": "1 @ (Mo-Fr 15:00-19:00)",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West Hastings Street",
+    "old_ref": "7A",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "smoothness": "intermediate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 26378293,
+  "center": {
+    "lat": 49.2806803,
+    "lon": -123.1052707
+  },
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 35354408,
+  "center": {
+    "lat": 49.2858771,
+    "lon": -123.1067332
+  },
+  "tags": {
+    "bicycle": "designated",
+    "cycleway": "shared_lane",
+    "goods": "yes",
+    "hgv": "yes",
+    "highway": "unclassified",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West Waterfront Road",
+    "oneway": "no",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 36760152,
+  "center": {
+    "lat": 49.2681436,
+    "lon": -123.0794197
+  },
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "8 mph",
+    "name": "CN New Westminster Subdivision",
+    "operator": "Canadian National Railway",
+    "railway": "rail",
+    "reporting_marks": "CN",
+    "service": "yard",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 46866925,
+  "center": {
+    "lat": 49.2711637,
+    "lon": -123.0997656
+  },
+  "tags": {
+    "attribution": "GeoBase®",
+    "cycleway:both": "no",
+    "geobase:acquisitionTechnique": "GPS",
+    "highway": "unclassified",
+    "lanes": "2",
+    "maxspeed:type": "CA:urban",
+    "name": "Western Street",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source": "Geobase_Import_2009",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 48524465,
+  "center": {
+    "lat": 49.2692216,
+    "lon": -123.1050113
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "hgv": "designated",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West 2nd Avenue",
+    "oneway": "yes",
+    "parking:left": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 48524467,
+  "center": {
+    "lat": 49.2692703,
+    "lon": -123.1050292
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "hgv": "designated",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West 2nd Avenue",
+    "oneway": "yes",
+    "parking:left": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 48524468,
+  "center": {
+    "lat": 49.2683502,
+    "lon": -123.1077166
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "West 3rd Avenue",
+    "parking:both": "separate",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 50098004,
+  "center": {
+    "lat": 49.2690183,
+    "lon": -123.1123243
+  },
+  "tags": {
+    "bicycle": "designated",
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:left": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 70202020,
+  "center": {
+    "lat": 49.2826532,
+    "lon": -123.1097735
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "cycleway:right:conditional": "share_busway @ (Mo-Fr 15:00-19:00)",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:bus:forward:conditional": "1 @ (Mo-Fr 15:00-19:00)",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West Hastings Street",
+    "old_ref": "7A",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 74269431,
+  "center": {
+    "lat": 49.2837370,
+    "lon": -123.1114498
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "cycleway:right:conditional": "share_busway @ (Mo-Fr 15:00-19:00)",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:bus:forward:conditional": "1 @ (Mo-Fr 15:00-19:00)",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West Hastings Street",
+    "old_ref": "7A",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 74366410,
+  "center": {
+    "lat": 49.2844484,
+    "lon": -123.1105764
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "maxspeed": "50",
+    "name": "West Cordova Street",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 74366431,
+  "center": {
+    "lat": 49.2817026,
+    "lon": -123.1102769
+  },
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "share_busway",
+    "highway": "secondary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lanes:bus": "1",
+    "lit": "yes",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "CA-BC:urban",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 74366435,
+  "center": {
+    "lat": 49.2831001,
+    "lon": -123.1104658
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "cycleway:right:conditional": "share_busway @ (Mo-Fr 15:00-19:00)",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:bus:forward:conditional": "1 @ (Mo-Fr 15:00-19:00)",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West Hastings Street",
+    "old_ref": "7A",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "smoothness": "intermediate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 117158502,
+  "center": {
+    "lat": 49.2702815,
+    "lon": -123.1059361
+  },
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 121142933,
+  "center": {
+    "lat": 49.2717852,
+    "lon": -123.1054375
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1",
+    "addr:postcode": "V5Y 0B1",
+    "addr:street": "Athletes Way",
+    "alt_name": "Creekside Community Centre",
+    "amenity": "community_centre",
+    "building": "yes",
+    "building:levels": "3",
+    "check_date:opening_hours": "2026-02-27",
+    "email": "creekside@vancouver.ca",
+    "name": "Creekside Community Recreation Centre",
+    "opening_hours": "Mo-Th 06:30-22:00; Fr 06:30-20:30; Sa-Su 09:00-17:00",
+    "phone": "+1-604-257-3050",
+    "roof:shape": "flat",
+    "website": "https://vancouver.ca/parks-recreation-culture/creekside-community-recreation-centre.aspx"
+  }
+},
+{
+  "type": "way",
+  "id": 121647260,
+  "center": {
+    "lat": 49.2719257,
+    "lon": -123.1090545
+  },
+  "tags": {
+    "addr:housenumber": "181",
+    "addr:street": "Athletes Way",
+    "building": "apartments",
+    "building:levels": "12",
+    "name": "Canada House West"
+  }
+},
+{
+  "type": "way",
+  "id": 124047018,
+  "center": {
+    "lat": 49.2808598,
+    "lon": -123.1063114
+  },
+  "tags": {
+    "bicycle": "yes",
+    "cycleway": "lane",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "parking:both": "separate",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 139571559,
+  "center": {
+    "lat": 49.2829380,
+    "lon": -123.1081509
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "128",
+    "addr:province": "BC",
+    "addr:street": "West Cordova Street",
+    "building": "yes",
+    "name": "Woodwards West Tower",
+    "roof:colour": "#9e9791"
+  }
+},
+{
+  "type": "way",
+  "id": 155893490,
+  "center": {
+    "lat": 49.2823826,
+    "lon": -123.1090662
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "cycleway:right:conditional": "share_busway @ (Mo-Fr 15:00-19:00)",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:bus:forward:conditional": "1 @ (Mo-Fr 15:00-19:00)",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West Hastings Street",
+    "old_ref": "7A",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "smoothness": "intermediate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 159930794,
+  "center": {
+    "lat": 49.2692475,
+    "lon": -123.1000120
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "215",
+    "addr:postcode": "V5T 1B6",
+    "addr:province": "BC",
+    "addr:street": "East 2nd Avenue",
+    "building": "retail",
+    "check_date:opening_hours": "2025-11-12",
+    "name": "West Point Cycles",
+    "opening_hours": "Mo-Sa 10:00-18:00; Su 10:00-17:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "phone": "+1 604-559-9944",
+    "service:bicycle:clothing": "yes",
+    "service:bicycle:dealer": "yes",
+    "service:bicycle:ebike": "yes",
+    "service:bicycle:parts": "yes",
+    "service:bicycle:pump": "yes",
+    "service:bicycle:rental": "no",
+    "service:bicycle:repair": "yes",
+    "service:bicycle:retail": "yes",
+    "service:bicycle:second_hand": "no",
+    "service:bicycle:service": "yes",
+    "service:bicycle:showroom": "yes",
+    "service:bicycle:tools": "yes",
+    "shop": "bicycle",
+    "website": "https://www.westpointcycles.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 257380852,
+  "center": {
+    "lat": 49.2817361,
+    "lon": -123.1057751
+  },
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right:conditional": "share_busway @ (Mo-Fr 15:00-19:00)",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:bus:forward:conditional": "1 @ (Mo-Fr 15:00-19:00)",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "West Hastings Street",
+    "old_ref": "7A",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 276830738,
+  "center": {
+    "lat": 49.2830886,
+    "lon": -123.1124269
+  },
+  "tags": {
+    "cycleway": "share_busway",
+    "highway": "secondary",
+    "lanes": "4",
+    "lanes:bus": "2",
+    "lit": "yes",
+    "maxspeed:type": "CA-BC:urban",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 284743300,
+  "center": {
+    "lat": 49.2821451,
+    "lon": -123.0786732
+  },
+  "tags": {
+    "addr:housenumber": "1216",
+    "addr:street": "Franklin Street",
+    "amenity": "pub",
+    "building": "yes",
+    "building:levels": "2",
+    "email": "contact@cbrew.ca",
+    "name": "Container Brewing Lounge",
+    "opening_hours": "Mo-Th 14:00-21:00; Fr 14:00-22:00; Sa 12:00-22:00; Su 12:00-21:00",
+    "outdoor_seating": "no",
+    "phone": "+1-778-404-0657",
+    "website": "https://containerbrewing.ca/"
+  }
+},
+{
+  "type": "way",
+  "id": 295769099,
+  "center": {
+    "lat": 49.2780211,
+    "lon": -123.0993698
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "730",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "pub",
+    "building": "yes",
+    "name": "Brickhouse",
+    "smoking": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 295874910,
+  "center": {
+    "lat": 49.2811135,
+    "lon": -123.1001352
+  },
+  "tags": {
+    "addr:housenumber": "401",
+    "addr:street": "Main Street",
+    "architect": "George William Grant",
+    "building": "library",
+    "building:levels": "3",
+    "building:material": "masonry",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=2749",
+    "name": "Carnegie Library",
+    "start_date": "1903"
+  }
+},
+{
+  "type": "way",
+  "id": 298855110,
+  "center": {
+    "lat": 49.2801226,
+    "lon": -123.1036557
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "50",
+    "addr:province": "BC",
+    "addr:street": "East Pender Street",
+    "amenity": "community_centre",
+    "building": "yes",
+    "community_centre": "cultural_centre",
+    "name": "Chinese Cultural Centre",
+    "phone": "+1-604-658-8850",
+    "roof:colour": "#bbbbbb",
+    "website": "https://www.cccvan.com/",
+    "wikidata": "Q28224474",
+    "wikipedia": "en:Chinese Cultural Centre, Vancouver"
+  }
+},
+{
+  "type": "way",
+  "id": 299568574,
+  "center": {
+    "lat": 49.2808278,
+    "lon": -123.1040876
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "488",
+    "addr:province": "BC",
+    "addr:street": "Carrall Street",
+    "building": "yes",
+    "building:levels": "8",
+    "height": "29.8",
+    "heritage:website": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=2810",
+    "historic": "building",
+    "name": "West Hotel",
+    "roof:colour": "#64636B",
+    "start_date": "1915"
+  }
+},
+{
+  "type": "way",
+  "id": 299785712,
+  "center": {
+    "lat": 49.2789461,
+    "lon": -123.0846473
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "600",
+    "addr:postcode": "V6A 3K1",
+    "addr:street": "Campbell Avenue",
+    "amenity": "theatre",
+    "building": "yes",
+    "name": "The Russian Hall",
+    "name:en": "The Russian Hall",
+    "name:ru": "Русский Зал",
+    "phone": "+1-604-254-9932",
+    "website": "https://www.russianhall.ca/"
+  }
+},
+{
+  "type": "way",
+  "id": 300337705,
+  "center": {
+    "lat": 49.2804129,
+    "lon": -123.0869688
+  },
+  "tags": {
+    "addr:housenumber": "805",
+    "addr:street": "East Pender Street",
+    "amenity": "community_centre",
+    "building": "yes",
+    "building:levels": "2",
+    "community_centre": "cultural_centre",
+    "name": "Ukrainian Cultural Centre",
+    "operator": "Association of United Ukrainian Canadians - Vancouver",
+    "operator:short": "AUUC - Vancouver",
+    "phone": "+1-604-254-3436",
+    "website": "https://www.auucvancouver.ca/"
+  }
+},
+{
+  "type": "way",
+  "id": 401708837,
+  "center": {
+    "lat": 49.2778342,
+    "lon": -123.1098456
+  },
+  "tags": {
+    "addr:housenumber": "89,97",
+    "addr:street": "West Georgia Street",
+    "architect": "Busby Perkins + Will Architects Co.",
+    "building": "yes",
+    "building:levels": "25",
+    "building:levels:underground": "1",
+    "building:material": "glass",
+    "height": "101.5",
+    "name": "Aquilini Centre West",
+    "roof:colour": "#cbc8c3",
+    "roof:shape": "flat",
+    "start_date": "2015"
+  }
+},
+{
+  "type": "way",
+  "id": 405025286,
+  "center": {
+    "lat": 49.2831241,
+    "lon": -123.1078196
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "maxspeed": "50",
+    "name": "West Cordova Street",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 405025293,
+  "center": {
+    "lat": 49.2812251,
+    "lon": -123.1083538
+  },
+  "tags": {
+    "bicycle": "yes",
+    "check_date:cycleway": "2026-10-14",
+    "cycleway:both": "lane",
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "oneway": "no",
+    "parking:right": "no",
+    "sidewalk:both": "separate",
+    "source:maxspeed": "CA-BC:urban",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes:forward": "left|none|none"
+  }
+},
+{
+  "type": "way",
+  "id": 475768297,
+  "center": {
+    "lat": 49.2848249,
+    "lon": -123.1111499
+  },
+  "tags": {
+    "check_date:cycleway": "2026-10-08",
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "4",
+    "lanes:backward": "1",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed:type": "CA-BC:urban",
+    "name": "West Cordova Street",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 476572445,
+  "center": {
+    "lat": 49.2824530,
+    "lon": -123.1114385
+  },
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "share_busway",
+    "highway": "secondary",
+    "lanes": "4",
+    "lanes:bus:forward": "1",
+    "lit": "yes",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "sidewalk:both": "separate",
+    "source:maxspeed": "CA-BC:urban",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 476572446,
+  "center": {
+    "lat": 49.2819984,
+    "lon": -123.1107569
+  },
+  "tags": {
+    "cycleway:both": "share_busway",
+    "highway": "secondary",
+    "lane_markings": "yes",
+    "lanes": "4",
+    "lanes:bus:forward": "1",
+    "lit": "yes",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "parking:both": "no",
+    "sidewalk:both": "separate",
+    "source:maxspeed": "CA-BC:urban",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 492428758,
+  "center": {
+    "lat": 49.2829773,
+    "lon": -123.1070199
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "maxspeed": "50",
+    "name": "West Cordova Street",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 507948141,
+  "center": {
+    "lat": 49.2837921,
+    "lon": -123.1095547
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "service",
+    "lanes": "3",
+    "maxspeed": "50",
+    "name": "West Cordova Street",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 554808803,
+  "center": {
+    "lat": 49.2821580,
+    "lon": -123.1081139
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "cycleway:right:conditional": "share_busway @ (Mo-Fr 15:00-19:00)",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:bus:forward:conditional": "1 @ (Mo-Fr 15:00-19:00)",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West Hastings Street",
+    "old_ref": "7A",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "smoothness": "intermediate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 554808804,
+  "center": {
+    "lat": 49.2820324,
+    "lon": -123.1074344
+  },
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right:conditional": "share_busway @ (Mo-Fr 15:00-19:00)",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:bus:forward:conditional": "1 @ (Mo-Fr 15:00-19:00)",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West Hastings Street",
+    "old_ref": "7A",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "smoothness": "intermediate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 663578407,
+  "center": {
+    "lat": 49.2683750,
+    "lon": -123.1110244
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "name": "West 3rd Avenue",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 687268241,
+  "center": {
+    "lat": 49.2817026,
+    "lon": -123.1102769
+  },
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "share_busway",
+    "highway": "secondary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "CA-BC:urban",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 708576049,
+  "center": {
+    "lat": 49.2689744,
+    "lon": -123.0988519
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "252",
+    "addr:province": "BC",
+    "addr:street": "East 1st Avenue",
+    "amenity": "theatre",
+    "building": "yes",
+    "name": "Open Studios Event Space"
+  }
+},
+{
+  "type": "way",
+  "id": 714363655,
+  "center": {
+    "lat": 49.2685044,
+    "lon": -123.1110513
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "hgv": "designated",
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "maxspeed": "50",
+    "name": "West 2nd Avenue",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 732785915,
+  "center": {
+    "lat": 49.2764801,
+    "lon": -123.1082976
+  },
+  "tags": {
+    "access": "yes",
+    "addr:housenumber": "78",
+    "addr:street": "Expo Boulevard",
+    "amenity": "parking",
+    "brand": "Indigo",
+    "brand:wikidata": "Q3559970",
+    "capacity": "650",
+    "fee": "yes",
+    "name": "Rogers Arena West Lot",
+    "opening_hours": "Mo-Fr 06:00-18:00; Sa-Su 18:00-17:59",
+    "operator": "Indigo",
+    "operator:type": "private",
+    "operator:wikidata": "Q3559970",
+    "parking": "surface",
+    "ref": "039",
+    "surface": "asphalt",
+    "website": "https://indigoneo.ca/en/car-park/v039-rogers-arena-south-lot"
+  }
+},
+{
+  "type": "way",
+  "id": 764646050,
+  "center": {
+    "lat": 49.2845195,
+    "lon": -123.1006531
+  },
+  "tags": {
+    "bicycle": "designated",
+    "cycleway": "shared_lane",
+    "highway": "unclassified",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "West Waterfront Road",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 769520870,
+  "center": {
+    "lat": 49.2724860,
+    "lon": -123.0884120
+  },
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "CN New Westminster Subdivision",
+    "operator": "Canadian National Railway",
+    "railway": "rail",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 826604855,
+  "center": {
+    "lat": 49.2703296,
+    "lon": -123.1080401
+  },
+  "tags": {
+    "bicycle": "designated",
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 826604857,
+  "center": {
+    "lat": 49.2700926,
+    "lon": -123.1104094
+  },
+  "tags": {
+    "bicycle": "designated",
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 952217446,
+  "center": {
+    "lat": 49.2789449,
+    "lon": -123.0846383
+  },
+  "tags": {
+    "amenity": "community_centre"
+  }
+},
+{
+  "type": "way",
+  "id": 952219172,
+  "center": {
+    "lat": 49.2807641,
+    "lon": -123.0836325
+  },
+  "tags": {
+    "addr:housenumber": "920",
+    "addr:street": "East Hastings Street",
+    "amenity": "community_centre",
+    "name": "RayCam Co-operative Centre",
+    "opening_hours": "Mo-Fr 09:00-21:00; Sa 09:00-17:00",
+    "phone": "+1-604-257-6949",
+    "toilets": "yes",
+    "website": "https://vancouver.ca/parks-recreation-culture/ray-cam-co-operative-centre.aspx"
+  }
+},
+{
+  "type": "way",
+  "id": 1098685850,
+  "center": {
+    "lat": 49.2680454,
+    "lon": -123.1119934
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "hgv": "designated",
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West 2nd Avenue",
+    "oneway": "no",
+    "parking:right": "lane",
+    "parking:right:orientation": "parallel",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1184501477,
+  "center": {
+    "lat": 49.2692721,
+    "lon": -123.1062201
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "hgv": "designated",
+    "highway": "secondary",
+    "lanes": "6",
+    "lanes:backward": "3",
+    "lanes:forward": "3",
+    "maxspeed": "50",
+    "name": "West 2nd Avenue",
+    "oneway": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|none|none"
+  }
+},
+{
+  "type": "way",
+  "id": 1197239554,
+  "center": {
+    "lat": 49.2850980,
+    "lon": -123.1115266
+  },
+  "tags": {
+    "check_date:cycleway": "2026-10-08",
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed:type": "CA-BC:urban",
+    "name": "West Cordova Street",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "smoothness": "intermediate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1207914964,
+  "center": {
+    "lat": 49.2814518,
+    "lon": -123.1095430
+  },
+  "tags": {
+    "bicycle": "yes",
+    "check_date:cycleway": "2023-03-09",
+    "cycleway": "lane",
+    "highway": "secondary",
+    "lane_markings": "yes",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "oneway": "no",
+    "parking:both": "no",
+    "sidewalk:both": "separate",
+    "source:maxspeed": "CA-BC:urban",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes:forward": "left|none|none"
+  }
+},
+{
+  "type": "way",
+  "id": 1207914965,
+  "center": {
+    "lat": 49.2813030,
+    "lon": -123.1088050
+  },
+  "tags": {
+    "bicycle": "yes",
+    "check_date:cycleway": "2023-03-09",
+    "cycleway": "lane",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "oneway": "no",
+    "parking:both": "no",
+    "sidewalk:both": "separate",
+    "source:maxspeed": "CA-BC:urban",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1249184750,
+  "center": {
+    "lat": 49.2702232,
+    "lon": -123.1080293
+  },
+  "tags": {
+    "access": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1252706759,
+  "center": {
+    "lat": 49.2703165,
+    "lon": -123.1097483
+  },
+  "tags": {
+    "bicycle": "designated",
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1255591450,
+  "center": {
+    "lat": 49.2692569,
+    "lon": -123.1056153
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "hgv": "designated",
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "maxspeed": "50",
+    "name": "West 2nd Avenue",
+    "oneway": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1255591451,
+  "center": {
+    "lat": 49.2692872,
+    "lon": -123.1069421
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "hgv": "designated",
+    "highway": "secondary",
+    "lanes": "6",
+    "lanes:backward": "2",
+    "lanes:forward": "4",
+    "maxspeed": "50",
+    "name": "West 2nd Avenue",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left|none|none|none"
+  }
+},
+{
+  "type": "way",
+  "id": 1255908390,
+  "center": {
+    "lat": 49.2811282,
+    "lon": -123.1078089
+  },
+  "tags": {
+    "bicycle": "yes",
+    "check_date:cycleway": "2026-10-14",
+    "cycleway:both": "lane",
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "3",
+    "lanes:forward": "2",
+    "lit": "yes",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "oneway": "no",
+    "parking:right": "no",
+    "sidewalk:both": "separate",
+    "source:maxspeed": "CA-BC:urban",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes:backward": "left|none|none"
+  }
+},
+{
+  "type": "way",
+  "id": 1255908391,
+  "center": {
+    "lat": 49.2811823,
+    "lon": -123.1081127
+  },
+  "tags": {
+    "bicycle": "yes",
+    "check_date:cycleway": "2026-10-14",
+    "cycleway:both": "lane",
+    "highway": "secondary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "yes",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "oneway": "no",
+    "parking:right": "no",
+    "sidewalk:both": "separate",
+    "source:maxspeed": "CA-BC:urban",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1257727335,
+  "center": {
+    "lat": 49.2810348,
+    "lon": -123.1072941
+  },
+  "tags": {
+    "bicycle": "yes",
+    "cycleway": "lane",
+    "highway": "secondary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "parking:left": "no",
+    "parking:right": "separate",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes:forward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 1313601311,
+  "center": {
+    "lat": 49.2723706,
+    "lon": -123.0993606
+  },
+  "tags": {
+    "attribution": "GeoBase®",
+    "cycleway:both": "no",
+    "geobase:acquisitionTechnique": "GPS",
+    "highway": "unclassified",
+    "lanes": "2",
+    "maxspeed:type": "CA:urban",
+    "name": "Western Street",
+    "sidewalk:both": "separate",
+    "source": "Geobase_Import_2009",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1313601312,
+  "center": {
+    "lat": 49.2716286,
+    "lon": -123.0995204
+  },
+  "tags": {
+    "attribution": "GeoBase®",
+    "cycleway:both": "no",
+    "geobase:acquisitionTechnique": "GPS",
+    "highway": "unclassified",
+    "lanes": "2",
+    "maxspeed:type": "CA:urban",
+    "name": "Western Street",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source": "Geobase_Import_2009",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1314274895,
+  "center": {
+    "lat": 49.2827088,
+    "lon": -123.1055604
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "4",
+    "maxspeed": "50",
+    "name": "West Cordova Street",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1317498932,
+  "center": {
+    "lat": 49.2689735,
+    "lon": -123.1090541
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "hgv": "designated",
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "maxspeed": "50",
+    "name": "West 2nd Avenue",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1319796263,
+  "center": {
+    "lat": 49.2805548,
+    "lon": -123.1046617
+  },
+  "tags": {
+    "bicycle": "yes",
+    "cycleway:left": "lane",
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "parking:left": "separate",
+    "parking:right": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1332751865,
+  "center": {
+    "lat": 49.2683071,
+    "lon": -123.1114606
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "hgv": "designated",
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West 2nd Avenue",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1367156430,
+  "center": {
+    "lat": 49.2833736,
+    "lon": -123.1087799
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "maxspeed": "50",
+    "name": "West Cordova Street",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1367939865,
+  "center": {
+    "lat": 49.2768308,
+    "lon": -123.1098073
+  },
+  "tags": {
+    "access": "private",
+    "addr:housenumber": "777",
+    "addr:street": "Pacific Boulevard",
+    "amenity": "parking",
+    "brand": "Indigo",
+    "brand:wikidata": "Q3559970",
+    "capacity": "322",
+    "fee": "yes",
+    "name": "BC Place Stadium East/West",
+    "opening_hours": "24/7",
+    "operator": "Indigo",
+    "operator:type": "private",
+    "operator:wikidata": "Q3559970",
+    "parking": "surface",
+    "ref": "457",
+    "website": "https://indigoneo.ca/en/car-park/v457-bc-place-stadium-eastwest-lots"
+  }
+},
+{
+  "type": "way",
+  "id": 1382635652,
+  "center": {
+    "lat": 49.2700200,
+    "lon": -123.1100732
+  },
+  "tags": {
+    "bicycle": "designated",
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:left": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1382635654,
+  "center": {
+    "lat": 49.2690972,
+    "lon": -123.1124141
+  },
+  "tags": {
+    "bicycle": "designated",
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:left": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1382635655,
+  "center": {
+    "lat": 49.2698938,
+    "lon": -123.1107816
+  },
+  "tags": {
+    "bicycle": "designated",
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:left": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1413139899,
+  "center": {
+    "lat": 49.2785823,
+    "lon": -123.1120265
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "hgv": "designated",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "West Georgia Street",
+    "name:etymology:wikidata": "Q2258",
+    "old_ref": "1A;99A",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "smoothness": "intermediate",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|none",
+    "wikidata": "Q5547820"
+  }
+},
+{
+  "type": "way",
+  "id": 1423990484,
+  "center": {
+    "lat": 49.2719929,
+    "lon": -123.0993831
+  },
+  "tags": {
+    "attribution": "GeoBase®",
+    "cycleway:both": "no",
+    "geobase:acquisitionTechnique": "GPS",
+    "highway": "unclassified",
+    "lanes": "2",
+    "maxspeed:type": "CA:urban",
+    "name": "Western Street",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source": "Geobase_Import_2009",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1423990485,
+  "center": {
+    "lat": 49.2706941,
+    "lon": -123.0999602
+  },
+  "tags": {
+    "attribution": "GeoBase®",
+    "cycleway:both": "no",
+    "geobase:acquisitionTechnique": "GPS",
+    "highway": "unclassified",
+    "lanes": "2",
+    "maxspeed:type": "CA:urban",
+    "name": "Western Street",
+    "sidewalk:both": "no",
+    "source": "Geobase_Import_2009",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1458844104,
+  "center": {
+    "lat": 49.2806887,
+    "lon": -123.1052707
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "1",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1458844105,
+  "center": {
+    "lat": 49.2806255,
+    "lon": -123.1049737
+  },
+  "tags": {
+    "bicycle": "yes",
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "parking:both": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1458844108,
+  "center": {
+    "lat": 49.2807327,
+    "lon": -123.1055759
+  },
+  "tags": {
+    "bicycle": "yes",
+    "cycleway:left": "separate",
+    "cycleway:right": "lane",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "name": "West Pender Street",
+    "name:en": "West Pender Street",
+    "name:zh": "片打西街",
+    "parking:both": "separate",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1503421409,
+  "center": {
+    "lat": 49.2701826,
+    "lon": -123.1059270
+  },
+  "tags": {
+    "access": "no",
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1509893228,
+  "center": {
+    "lat": 49.2702050,
+    "lon": -123.1050974
+  },
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1509893229,
+  "center": {
+    "lat": 49.2702443,
+    "lon": -123.1050937
+  },
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "residential",
+    "lanes": "1",
+    "lcn": "yes",
+    "name": "West 1st Avenue",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1531528720,
+  "center": {
+    "lat": 49.2835841,
+    "lon": -123.0787859
+  },
+  "tags": {
+    "description": "Combined interceptor sewer main",
+    "diameter": "900",
+    "layer": "-1",
+    "location": "underground",
+    "man_made": "pipeline",
+    "name": "Harbour West Interceptor (Gravity Section)",
+    "operator": "Greater Vancouver Sewerage & Drainage District",
+    "ref": "HWI",
+    "start_date": "1974",
+    "substance": "sewage",
+    "usage": "transmission",
+    "utility": "sewerage"
+  }
+},
+{
+  "type": "way",
+  "id": 1563788598,
+  "center": {
+    "lat": 49.2841456,
+    "lon": -123.1100819
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "maxspeed": "50",
+    "name": "West Cordova Street",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 1861617,
+  "center": {
+    "lat": 49.2125417,
+    "lon": -122.7072774
+  },
+  "tags": {
+    "colour": "#77278b",
+    "duration": "01:15",
+    "fee": "yes",
+    "from": "Waterfront",
+    "name": "West Coast Express: Vancouver => Mission",
+    "network": "TransLink",
+    "network:short": "TL",
+    "network:wikidata": "Q1142140",
+    "opening_hours": "Mo-Fr 15:50-19:35",
+    "operator": "Alstom",
+    "operator:wikidata": "Q30338399",
+    "owner": "TransLink",
+    "owner:wikidata": "Q1142140",
+    "passenger": "suburban",
+    "public_transport:version": "2",
+    "ref": "WCE",
+    "roundtrip": "no",
+    "route": "train",
+    "to": "Mission City",
+    "type": "route",
+    "website": "https://www.translink.ca/schedules-and-maps/west-coast-express"
+  }
+},
+{
+  "type": "relation",
+  "id": 7887550,
+  "center": {
+    "lat": 49.2125659,
+    "lon": -122.7072774
+  },
+  "tags": {
+    "colour": "#77278b",
+    "duration": "01:15",
+    "fee": "yes",
+    "from": "Mission City",
+    "interval": "00:30",
+    "name": "West Coast Express: Mission => Vancouver",
+    "network": "TransLink",
+    "network:short": "TL",
+    "network:wikidata": "Q1142140",
+    "opening_hours": "Mo-Fr 05:25-08:40",
+    "operator": "Alstom",
+    "operator:wikidata": "Q30338399",
+    "owner": "TransLink",
+    "owner:wikidata": "Q1142140",
+    "passenger": "suburban",
+    "public_transport:version": "2",
+    "ref": "WCE",
+    "roundtrip": "no",
+    "route": "train",
+    "to": "Waterfront",
+    "type": "route",
+    "website": "https://www.translink.ca/schedules-and-maps/west-coast-express"
+  }
+},
+{
+  "type": "relation",
+  "id": 19430094,
+  "center": {
+    "lat": 49.2399285,
+    "lon": -122.9894322
+  },
+  "tags": {
+    "name": "CN New Westminster Subdivision",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "route": "railway",
+    "type": "route",
+    "wikidata": "Q111977502"
+  }
+}
+
+  ]
+}

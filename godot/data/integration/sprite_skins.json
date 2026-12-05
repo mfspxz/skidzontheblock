@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "package": "I02",
+  "title": "East Van original pixel cast",
+  "projection": "orthogonal_top_down",
+  "shape_rendering": "crispEdges",
+  "frame_size": [32, 48],
+  "pixel_grid": [16, 24],
+  "offset": [0, -4],
+  "player": "res://assets/integration/sprite_skins/player.svg",
+  "npc_default": "res://assets/integration/sprite_skins/neighbor.svg",
+  "npc_by_archetype": {
+    "neighbor": "res://assets/integration/sprite_skins/neighbor.svg",
+    "hustler": "res://assets/integration/sprite_skins/hustler.svg",
+    "church": "res://assets/integration/sprite_skins/church.svg",
+    "nightlife": "res://assets/integration/sprite_skins/nightlife.svg",
+    "bodega": "res://assets/integration/sprite_skins/bodega.svg",
+    "pedestrian": "res://assets/integration/sprite_skins/pedestrian.svg"
+  }
+}

@@ -1,0 +1,474 @@
+{
+ "model": "skidz-bathhouse",
+ "version": 1,
+ "generated": "2026-11-24",
+ "purpose": "WO-13b: the TEAMJERKS bathhouse on Pender \u2014 the venue itself, companion to the crew system (client/js/systems/teamjerks.js). The venue is invented parody (RFC-004 register); its real-world model is Steamworks Baths, 123 W Pender St, Vancouver (OpenStreetMap node 4404884612, check_date 2026-11-02: 'Private men's gym, sauna, and bathhouse', opening_hours 24/7). The all-genders windows are the real published Vancouver bathhouse all-genders schedule \u2014 F212 Steam's 'All Genders Welcome' windows (Tuesdays 16:00-08:00, Sundays 12:00-08:00) \u2014 adopted as this venue's all-genders day per WO-13's own lookup note ('lookup 212... Steamworks Pender... their schedule'); Steamworks itself publishes no all-genders day. Sources cited in doorPolicy.sources and the lane receipt.",
+ "venue": {
+  "id": "teamjerks-bathhouse",
+  "name": "TEAMJERKS",
+  "streetAddress": "123 W Pender St (real model)",
+  "lat": 49.2808,
+  "lon": -123.10937,
+  "anchor": {
+   "x": 140780,
+   "y": 139192
+  },
+  "doorSeed": {
+   "x": 140780,
+   "y": 139560
+  },
+  "frontageM": 18,
+  "provenance": "lon derived on the estate grid: the 100-block W Pender runs Cambie (-123.10984) to Abbott (-123.10780) in map.js CROSS_SPECS; 123 W sits ~23% along the block. lat is the Pender Street avenue spec (map.js, 49.28080). anchor = building point 14 m north of the Pender centreline; doorSeed = street frontage 2.5 m north of centreline, settled against the ground by the module."
+ },
+ "hours": {
+  "open": 0,
+  "close": 24,
+  "note": "24/7, like the real model (OSM opening_hours)."
+ },
+ "doorPolicy": {
+  "admittedPresentations": [
+   "man"
+  ],
+  "refusalLine": "Boys Only!",
+  "refusalActorRole": "doorman",
+  "unchosenLine": "Boys Only!",
+  "allGendersWindows": [
+   {
+    "day": 2,
+    "fromHour": 16,
+    "toHour": 8,
+    "label": "Tuesday all-genders (16:00-08:00)"
+   },
+   {
+    "day": 0,
+    "fromHour": 12,
+    "toHour": 8,
+    "label": "Sunday all-genders (12:00-08:00)"
+   }
+  ],
+  "weekdayConvention": "0 = Sunday ... 6 = Saturday (density.js weekdayOf, the estate convention). Windows wrap past midnight into the next weekday.",
+  "sources": [
+   "OpenStreetMap node 4404884612 (Steamworks Baths, 123 West Pender Street, check_date 2026-11-02): men's bathhouse, 24/7.",
+   "Pink Ticket Travel, 'Where gay and bi men can find fun' (Vancouver guide): F212 Steam \u2014 'All genders are welcome Tuesdays 4 p.m to 8 a.m. and Sundays 12 p.m. to 8 a.m.'",
+   "Active Vancouver, Pride Edition guide: F212 Steam hosts a dedicated 'All Genders Welcome' event every Tuesday night."
+  ]
+ },
+ "services": [
+  {
+   "id": "steam-locker",
+   "name": "Locker + steam",
+   "price": 20,
+   "minutes": 90,
+   "effects": {
+    "set": {
+     "health": 100,
+     "wet": 0,
+     "cold": 0
+    },
+    "add": {
+     "exhaustion": -20,
+     "sanity": 4
+    }
+   },
+   "note": "The standard visit (WO-13): time passes, out healed \u2014 the GTA paint-shop heal."
+  },
+  {
+   "id": "room-rest",
+   "name": "Private room + rest",
+   "price": 35,
+   "minutes": 240,
+   "effects": {
+    "set": {
+     "health": 100,
+     "exhaustion": 0,
+     "wet": 0,
+     "cold": 0
+    },
+    "add": {
+     "sanity": 10
+    }
+   },
+   "note": "The long soak: healed and actually rested."
+  },
+  {
+   "id": "odyssey",
+   "name": "The All-Genders Day Odyssey",
+   "price": 20,
+   "minutes": 300,
+   "audience": "woman",
+   "allGendersOnly": true,
+   "effects": {
+    "set": {
+     "health": 100,
+     "hunger": 100,
+     "exhaustion": 0,
+     "wet": 0,
+     "cold": 0
+    },
+    "add": {
+     "sanity": 15
+    },
+    "buff": "acid"
+   },
+   "note": "WO-13 verbatim: on the all-genders day a woman gets 'the acid, a full belly, max heal' and the second-person rundown (odysseyBeats)."
+  }
+ ],
+ "protest": {
+  "sizeMin": 4,
+  "sizeMax": 69,
+  "archetypes": [
+   "leather daddy",
+   "suit",
+   "well-dressed doggy leather dude",
+   "leather daddy",
+   "suit",
+   "chap with a megaphone",
+   "doggy leather dude, formal"
+  ],
+  "signs": [
+   "No Gurlz Bro",
+   "Mo Homo",
+   "Pender my Gender",
+   "VagWHY?na!"
+  ],
+  "note": "WO-13 verbatim: on the all-genders day a crowd of 4 to 69 protesting gay men with these signs pickets the door. Dealt by hash of the day \u2014 the crowd is the day's, not a roll."
+ },
+ "odysseyBeats": {
+  "arrival": [
+   "You push through the protest waving its signs and the doorman \u2014 the same man who has popped out at you all month \u2014 steps aside like you are weather he respects.",
+   "You walk in past a picket line of leather and good tailoring, and the front desk nods you through like you have always been on the list."
+  ],
+  "middle": [
+   "Somewhere between the steam room and the hot tub you lose track of which hour it is, and the house, kindly, loses track of you too.",
+   "A man in a towel shaped like a retired linebacker teaches you the house's entire sign language of nods. You pass the exam.",
+   "The eucalyptus steam gets into your ribs and rearranges the furniture in there. Something old and sore gets up and leaves."
+  ],
+  "turn": [
+   "Then the acid the attendant pressed into your palm 'for the day that's in it' comes on like the building is breathing in colour, and the tiles start keeping secrets with you.",
+   "The ceiling in the steam room turns out to have a whole sky in it. You lie back and read it for a while."
+  ],
+  "feast": [
+   "They feed you like a visiting saint: a full belly, no questions, seconds before you ask.",
+   "The kitchen sends out plate after plate and will not hear the word enough."
+  ],
+  "exit": [
+   "You come out hours later wrung out, steamed clean, healed to the corners \u2014 and the picket line, still going, applauds you like a ship launching.",
+   "Outside, the protest has thinned to the faithful. One suit raises his sign in salute as you pass, healed, fed, and faintly glowing."
+  ]
+ },
+ "staff": [
+  {
+   "id": "0xa16507ce3b08ccca",
+   "seed": "teamjerks-bathhouse",
+   "env": "bathhouse",
+   "index": 0,
+   "anchor": "knell",
+   "name": "Knell",
+   "persona": {
+    "vuuid": "0xa16507ce3b08ccca",
+    "anchor": "knell",
+    "trunkRole": "ghost",
+    "traits": [
+     "sentinel",
+     "ghost",
+     "forge"
+    ],
+    "temperament": "steady",
+    "valenceSum": 6
+   },
+   "appearance": {
+    "head": "toque_red",
+    "top": "hoodie_rust",
+    "bottom": "shorts_khaki",
+    "feet": "shoes_black",
+    "acc": "none"
+   },
+   "files": {
+    "down": [
+     "base_down.png",
+     "head_toque_red_down.png",
+     "top_hoodie_rust_down.png",
+     "bottom_shorts_khaki_down.png",
+     "feet_shoes_black_down.png"
+    ],
+    "up": [
+     "base_up.png",
+     "head_toque_red_up.png",
+     "top_hoodie_rust_up.png",
+     "bottom_shorts_khaki_up.png",
+     "feet_shoes_black_up.png"
+    ],
+    "left": [
+     "base_left.png"
+    ],
+    "right": [
+     "base_right.png"
+    ]
+   },
+   "role": "doorman",
+   "presentation": "man"
+  },
+  {
+   "id": "0xbe4d51851673f865",
+   "seed": "teamjerks-bathhouse",
+   "env": "bathhouse",
+   "index": 1,
+   "anchor": "fluxlight",
+   "name": "Fluxlight",
+   "persona": {
+    "vuuid": "0xbe4d51851673f865",
+    "anchor": "fluxlight",
+    "trunkRole": "sentinel",
+    "traits": [
+     "cipher",
+     "relay",
+     "sentinel"
+    ],
+    "temperament": "sunny",
+    "valenceSum": 10
+   },
+   "appearance": {
+    "head": "hair_long",
+    "top": "slicker_yellow",
+    "bottom": "pants_black",
+    "feet": "boots_brown",
+    "acc": "backpack_red"
+   },
+   "files": {
+    "down": [
+     "base_down.png",
+     "head_hair_long_down.png",
+     "top_slicker_yellow_down.png",
+     "bottom_pants_black_down.png",
+     "feet_boots_brown_down.png",
+     "acc_backpack_red_down.png"
+    ],
+    "up": [
+     "base_up.png",
+     "head_hair_long_up.png",
+     "top_slicker_yellow_up.png",
+     "bottom_pants_black_up.png",
+     "feet_boots_brown_up.png",
+     "acc_backpack_red_up.png"
+    ],
+    "left": [
+     "base_left.png"
+    ],
+    "right": [
+     "base_right.png"
+    ]
+   },
+   "role": "front-desk",
+   "presentation": "man"
+  },
+  {
+   "id": "0x8000e40fb8762648",
+   "seed": "teamjerks-bathhouse",
+   "env": "bathhouse",
+   "index": 2,
+   "anchor": "neoflux",
+   "name": "Neoflux",
+   "persona": {
+    "vuuid": "0x8000e40fb8762648",
+    "anchor": "neoflux",
+    "trunkRole": "forge",
+    "traits": [
+     "forge",
+     "mirror",
+     "drift"
+    ],
+    "temperament": "steady",
+    "valenceSum": 2
+   },
+   "appearance": {
+    "head": "toque_red",
+    "top": "tee_white",
+    "bottom": "pants_black",
+    "feet": "shoes_black",
+    "acc": "backpack_grey"
+   },
+   "files": {
+    "down": [
+     "base_down.png",
+     "head_toque_red_down.png",
+     "top_tee_white_down.png",
+     "bottom_pants_black_down.png",
+     "feet_shoes_black_down.png",
+     "acc_backpack_grey_down.png"
+    ],
+    "up": [
+     "base_up.png",
+     "head_toque_red_up.png",
+     "top_tee_white_up.png",
+     "bottom_pants_black_up.png",
+     "feet_shoes_black_up.png",
+     "acc_backpack_grey_up.png"
+    ],
+    "left": [
+     "base_left.png"
+    ],
+    "right": [
+     "base_right.png"
+    ]
+   },
+   "role": "attendant",
+   "presentation": "man"
+  },
+  {
+   "id": "0x23dd0ea272ea3d25",
+   "seed": "teamjerks-bathhouse",
+   "env": "bathhouse",
+   "index": 3,
+   "anchor": "miragex",
+   "name": "Miragex",
+   "persona": {
+    "vuuid": "0x23dd0ea272ea3d25",
+    "anchor": "miragex",
+    "trunkRole": "oracle",
+    "traits": [
+     "oracle",
+     "anchor",
+     "ledger"
+    ],
+    "temperament": "steady",
+    "valenceSum": 8
+   },
+   "appearance": {
+    "head": "cap_ev",
+    "top": "parka_green",
+    "bottom": "pants_black",
+    "feet": "boots_brown",
+    "acc": "backpack_red"
+   },
+   "files": {
+    "down": [
+     "base_down.png",
+     "head_cap_ev_down.png",
+     "top_parka_green_down.png",
+     "bottom_pants_black_down.png",
+     "feet_boots_brown_down.png",
+     "acc_backpack_red_down.png"
+    ],
+    "up": [
+     "base_up.png",
+     "head_cap_ev_up.png",
+     "top_parka_green_up.png",
+     "bottom_pants_black_up.png",
+     "feet_boots_brown_up.png",
+     "acc_backpack_red_up.png"
+    ],
+    "left": [
+     "base_left.png"
+    ],
+    "right": [
+     "base_right.png"
+    ]
+   },
+   "role": "attendant",
+   "presentation": "man"
+  },
+  {
+   "id": "0x31c4c6e706d0ef47",
+   "seed": "teamjerks-bathhouse",
+   "env": "bathhouse",
+   "index": 4,
+   "anchor": "jade_prime",
+   "name": "Jade_prime",
+   "persona": {
+    "vuuid": "0x31c4c6e706d0ef47",
+    "anchor": "jade_prime",
+    "trunkRole": "warden",
+    "traits": [
+     "warden",
+     "anchor",
+     "oracle"
+    ],
+    "temperament": "steady",
+    "valenceSum": -4
+   },
+   "appearance": {
+    "head": "cap_ev",
+    "top": "slicker_yellow",
+    "bottom": "pants_black",
+    "feet": "boots_brown",
+    "acc": "none"
+   },
+   "files": {
+    "down": [
+     "base_down.png",
+     "head_cap_ev_down.png",
+     "top_slicker_yellow_down.png",
+     "bottom_pants_black_down.png",
+     "feet_boots_brown_down.png"
+    ],
+    "up": [
+     "base_up.png",
+     "head_cap_ev_up.png",
+     "top_slicker_yellow_up.png",
+     "bottom_pants_black_up.png",
+     "feet_boots_brown_up.png"
+    ],
+    "left": [
+     "base_left.png"
+    ],
+    "right": [
+     "base_right.png"
+    ]
+   },
+   "role": "steam-tech",
+   "presentation": "man"
+  },
+  {
+   "id": "0xaf7938bfd6850479",
+   "seed": "teamjerks-bathhouse",
+   "env": "bathhouse",
+   "index": 5,
+   "anchor": "harborer",
+   "name": "Harborer",
+   "persona": {
+    "vuuid": "0xaf7938bfd6850479",
+    "anchor": "harborer",
+    "trunkRole": "ghost",
+    "traits": [
+     "ledger",
+     "anchor",
+     "ghost"
+    ],
+    "temperament": "steady",
+    "valenceSum": 9
+   },
+   "appearance": {
+    "head": "hair_bun_grey",
+    "top": "jacket_black",
+    "bottom": "shorts_khaki",
+    "feet": "shoes_black",
+    "acc": "bag_shoulder"
+   },
+   "files": {
+    "down": [
+     "base_down.png",
+     "head_hair_bun_grey_down.png",
+     "top_jacket_black_down.png",
+     "bottom_shorts_khaki_down.png",
+     "feet_shoes_black_down.png",
+     "acc_bag_shoulder_down.png"
+    ],
+    "up": [
+     "base_up.png",
+     "head_hair_bun_grey_up.png",
+     "top_jacket_black_up.png",
+     "bottom_shorts_khaki_up.png",
+     "feet_shoes_black_up.png"
+    ],
+    "left": [
+     "base_left.png"
+    ],
+    "right": [
+     "base_right.png"
+    ]
+   },
+   "role": "cleaner",
+   "presentation": "man"
+  }
+ ]
+}

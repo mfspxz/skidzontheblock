@@ -1,0 +1,1072 @@
+{
+  "congaLines": [
+    {
+      "endMinute": 1140,
+      "id": "ken-sim-conga",
+      "place": "Hastings Street, south sidewalk — Cambie to Heatley",
+      "route": {
+        "x1": 140271,
+        "x2": 177844,
+        "y": 137400
+      },
+      "source": "WO-10, Zack's words: the Ken Sim conga line (the GTA 2 Elvis-line bit, ours). A line of cardboard-sign guys walks the Hastings south sidewalk (y 2735, off the lanes: road band 2623-2703, sidewalk below it) from Cambie (x 1400) east to Heatley (x 10800) and wraps. The count is DEALT by the day from the finite range 13-25 (STREET_LIFE_DIALS.congaCount: 13 + daySeed mod 13) — never rolled at spawn. Every guy carries a cardboard sign on his back reading 'Ken Sim! Prz herp!' (body.signBack) and the line chants 'bro bro bro bro' (body.chant). Spacing and speed are dials. The line walks 10:00-19:00; outside the window the bros have gone home.",
+      "startMinute": 600,
+      "names": [
+        "Chad",
+        "Brad",
+        "Tanner",
+        "Kyle",
+        "Brock",
+        "Logan",
+        "Mason",
+        "Hunter",
+        "Cole",
+        "Reid",
+        "Brett",
+        "Dustin",
+        "Garrett",
+        "Travis",
+        "Wyatt",
+        "Colton",
+        "Derek",
+        "Jesse",
+        "Shane",
+        "Troy",
+        "Blake",
+        "Chase",
+        "Dalton",
+        "Ryder",
+        "Slade"
+      ],
+      "look": "backwards ball cap, sunglasses at any hour, cardboard sign on the back",
+      "peopleNote": "The line's guys (RFC-004 addendum): white jock bros, dealt first names from this roster — FICTIONALIZED satire with the same latitude the game gives every group (Zack's bit: cardboard-sign guys chanting for the mayor). The names carry no mechanics; the sign and the chant are the act."
+    }
+  ],
+  "id": "street-life-wo10",
+  "schemaVersion": 1,
+  "serviceDoors": [
+    {
+      "anchor": {
+        "x": 159633,
+        "y": 136820
+      },
+      "id": "insite-door",
+      "offsets": {
+        "queue": [
+          [
+            -104,
+            40
+          ],
+          [
+            -208,
+            56
+          ]
+        ],
+        "staff": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "place": "InSite — 139 E Hastings (north side)",
+      "service": "insite",
+      "source": "InSite, the supervised consumption site at 139 E Hastings, stands in DTES_DATA (lat 49.2815341, lon -123.1012517 → playable 6244,2641, snapped by map.js to the north sidewalk at y 2607). The door cast: one staff body (role: staff, OUTREACH) and a dealt queue of people waiting to use the site, at the door's own offsets. InSite's hours are long (the site runs day and night); the windows deal staff+queue 06:00-03:00. Function (v1-entities interactPlace): staff reverse an overdose on the spot — supervised, as it should be — and hand out naloxone.",
+      "windows": [
+        {
+          "endMinute": 1620,
+          "queue": 2,
+          "staff": 1,
+          "startMinute": 360
+        }
+      ],
+      "people": {
+        "staff": [
+          {
+            "name": "Nurse Dee",
+            "community": "Black, Hogan's Alley stock",
+            "languages": [
+              "English"
+            ],
+            "look": "scrubs, lanyard, unhurried",
+            "voice": "Inside's supervised, hon. No judgement past that door.",
+            "goal": "Everyone who comes through her door comes back up."
+          }
+        ],
+        "queue": [
+          {
+            "name": "Waiting Will",
+            "community": "white, SRO regular",
+            "languages": [
+              "English"
+            ],
+            "look": "hands in pockets, rocking slightly",
+            "voice": "Worth the wait. Beats the alley, every time.",
+            "goal": "Use inside, sleep after, in that order."
+          },
+          {
+            "name": "Tasha",
+            "community": "Cree",
+            "languages": [
+              "English",
+              "Nēhiyawēwin"
+            ],
+            "look": "friend's jacket, tired eyes",
+            "voice": "They know my name in there. That's not nothing.",
+            "goal": "Get through today; the name-known thing helps."
+          }
+        ]
+      },
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    },
+    {
+      "anchor": {
+        "x": 159917,
+        "y": 136820
+      },
+      "id": "ops-door",
+      "offsets": {
+        "queue": [
+          [
+            -80,
+            48
+          ],
+          [
+            208,
+            40
+          ]
+        ],
+        "staff": [
+          [
+            96,
+            0
+          ]
+        ]
+      },
+      "place": "Overdose Prevention Society (OPS) — E Hastings at Columbia",
+      "service": "ops",
+      "source": "The Overdose Prevention Society stands in DTES_DATA as a services place (lat 49.2815304, lon -123.1011293 → playable 6315,2645, snapped to the north sidewalk). Its function already ships (S6a: the OPS hands out naloxone free, in v1-entities interactPlace); WO-10 gives the door its people: one staff body and a queue, same shape as the InSite door, a block's width east of it — the two doors share the Hastings north sidewalk.",
+      "windows": [
+        {
+          "endMinute": 1560,
+          "queue": 2,
+          "staff": 1,
+          "startMinute": 420
+        }
+      ],
+      "people": {
+        "staff": [
+          {
+            "name": "Marco",
+            "community": "Latinx, peer worker — uses, works, both",
+            "languages": [
+              "Español",
+              "English"
+            ],
+            "look": "OPS vest, kit on the hip",
+            "voice": "Kit? Pipe? A minute to sit? All free, all here.",
+            "goal": "Nobody dies on his shift. That's the whole job description."
+          }
+        ],
+        "queue": [
+          {
+            "name": "Sadie",
+            "community": "white, alley regular",
+            "languages": [
+              "English"
+            ],
+            "look": "scarf in summer, scarf always",
+            "voice": "Marco's got the good kits. And he remembers.",
+            "goal": "A kit, a coffee, a plan for the night."
+          },
+          {
+            "name": "Uncle Vern",
+            "community": "Métis elder",
+            "languages": [
+              "English",
+              "Michif words"
+            ],
+            "look": "cap tipped to everyone passing",
+            "voice": "This place saved my nephew. I queue where they save people.",
+            "goal": "Be seen queuing — it tells the new ones it's safe."
+          }
+        ]
+      },
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    },
+    {
+      "anchor": {
+        "x": 175658,
+        "y": 136800
+      },
+      "id": "vandu-door",
+      "offsets": {
+        "queue": [],
+        "staff": [
+          [
+            0,
+            0
+          ],
+          [
+            120,
+            32
+          ]
+        ]
+      },
+      "place": "VANDU — 380 E Hastings",
+      "service": "vandu",
+      "source": "VANDU (Vancouver Area Network of Drug Users), the drug-user union, at 380 E Hastings (lat 49.28162, lon -123.09435 → playable 10253,2565, snapped by map.js to the north sidewalk at y 2607 — map.js carries the place record WO-10 adds, since the OSM extract had none). The door cast: two member bodies (role: vandu-member, OUTREACH faction — members staffing their own door) through the day and evening. Function (v1-entities interactPlace): harm-reduction supplies — naloxone, free, from the union itself.",
+      "windows": [
+        {
+          "endMinute": 1320,
+          "queue": 0,
+          "staff": 2,
+          "startMinute": 540
+        }
+      ],
+      "people": {
+        "staff": [
+          {
+            "name": "Jo",
+            "community": "white, member since the early days",
+            "languages": [
+              "English"
+            ],
+            "look": "VANDU button, meeting-minutes posture",
+            "voice": "Members built this. Members run it. You need something?",
+            "goal": "The union holds: supplies, meetings, funerals nobody else claims."
+          },
+          {
+            "name": "Big Sal",
+            "community": "Italian-Canadian, member and door presence",
+            "languages": [
+              "English",
+              "Italian"
+            ],
+            "look": "fills the doorway, gently",
+            "voice": "Nobody gets turned away from this door. Nobody.",
+            "goal": "Be the door's calm. It works — people queue quieter."
+          }
+        ],
+        "queue": []
+      },
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    }
+  ],
+  "source": "WO-10 THE STREET, ALIVE (docs/WORK-ORDER-WORLD-EXPANSION.md), under RFC-004 as corrected by its GOVERNING addendum 'portray the block specifically' (2026-11-23): the block is portrayed SPECIFICALLY — real corners, real communities, named varied people. Zack's firsthand corner directions are authored world-design input (user-directed provenance); service locations and alley research are verified; individual people are fictionalized. Street activity is dealt by PLACE and ROLE; identity informs self-presentation, community ties, language and context, and never mechanically determines behaviour — behaviour and event history drive mechanics. Coordinates are world pixels in map.js's playable frame (32 px/m, origin lat 49.320 / lon -123.170), computed from the real lat/lon or street centrelines named in each record's source. Converted from the original 8 px/m frame by the v13 integration lane (2026-11-24) with the exact affine of tools/rescale_world.mjs — anchors as points, offsets as distances; per-record source prose keeps its old-frame derivation figures as provenance.",
+  "streetCorners": [
+    {
+      "anchor": {
+        "x": 153142,
+        "y": 137400
+      },
+      "faction": null,
+      "goods": "cigarettes",
+      "id": "smokes-pigeon-nw",
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          136,
+          56
+        ],
+        [
+          280,
+          -24
+        ]
+      ],
+      "place": "Pigeon Park, NW corner (Carrall & Hastings)",
+      "role": "smokes-seller",
+      "source": "Zack's corner (WO-10): the smokes sellers work Pigeon Park's NW corner. Pigeon Park stands SE of Carrall & Hastings in the playable frame (the game's own spawn point 'Pigeon Park' at 4650,2748); its NW corner is the park ground nearest the intersection, anchored at (4620,2735) — Carrall centreline x 4560, Hastings centreline y 2663, road half-widths 32/40, so the anchor stands on the park's corner, off every lane. Two sellers, dealt offsets along the corner. Role: smokes-seller. Their goods are the catalog's cigarettes at the corner price in STREET_LIFE_DIALS (cheap — that is the corner's whole point).",
+      "type": "vendor",
+      "windows": [
+        {
+          "count": 2,
+          "endMinute": 1560,
+          "startMinute": 360
+        }
+      ],
+      "people": [
+        {
+          "name": "Auntie Rose",
+          "community": "Musqueam, Coast Salish — the corner's own people",
+          "languages": [
+            "English",
+            "hən̓q̓əmin̓əm̓"
+          ],
+          "look": "red cedar hat, smokes laid out on a folded blanket",
+          "voice": "Smokes, hon. Four bucks. Same corner, same price.",
+          "goal": "Hold the NW corner till her grandson takes the evening shift."
+        },
+        {
+          "name": "Derek",
+          "community": "Cree, down from the north",
+          "languages": [
+            "English",
+            "Nēhiyawēwin"
+          ],
+          "look": "work boots, packs in a grocery bag, singles in a coffee tin",
+          "voice": "Tānsi. Packs or singles — I got both.",
+          "goal": "Saving for a room above the Patricia before winter."
+        }
+      ],
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    },
+    {
+      "anchor": {
+        "x": 152662,
+        "y": 136700
+      },
+      "faction": null,
+      "goods": "cigarettes",
+      "id": "smokes-carrall-north",
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          24,
+          -760
+        ],
+        [
+          -16,
+          -1520
+        ]
+      ],
+      "place": "Carrall Street, north of Hastings (the street going north from Pigeon Park)",
+      "role": "smokes-seller",
+      "source": "Zack's corner (WO-10): the street going north from Pigeon Park is a selling street — smokes and hustles along Carrall's west sidewalk from Cordova (centreline y 2048) up to Hastings. Anchors run down the west sidewalk (Carrall centreline x 4560, half-width 32, sidewalk at x 4500). Roles dealt by place: smokes-sellers and hustlers alternating down the street, per the records' own offsets.",
+      "type": "vendor",
+      "windows": [
+        {
+          "count": 2,
+          "endMinute": 1500,
+          "startMinute": 420
+        }
+      ],
+      "people": [
+        {
+          "name": "Old Man Ferris",
+          "community": "white, third generation on Carrall",
+          "languages": [
+            "English"
+          ],
+          "look": "flat cap, the same coat since the Woodward's days",
+          "voice": "Been selling on this street since before the park had a name, kid.",
+          "goal": "Die on this sidewalk, probably. His words, cheerful."
+        },
+        {
+          "name": "Linh",
+          "community": "Vietnamese, Chinatown edge",
+          "languages": [
+            "Tiếng Việt",
+            "English"
+          ],
+          "look": "sun visor, cartons stacked like bricks",
+          "voice": "Cigarettes. Cheap. You want, you buy, everybody happy.",
+          "goal": "Rent for the room upstairs; sends the rest to her sister."
+        }
+      ],
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    },
+    {
+      "anchor": {
+        "x": 153122,
+        "y": 136380
+      },
+      "faction": "DEALERS",
+      "id": "hustle-carrall-north",
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          -460,
+          -480
+        ],
+        [
+          0,
+          -1040
+        ],
+        [
+          -460,
+          -1320
+        ],
+        [
+          0,
+          -1680
+        ]
+      ],
+      "place": "Carrall Street, north of Hastings — the hustle side",
+      "role": "hustler",
+      "source": "Zack's corner (WO-10): the same street north carries the hustle. Hustler bodies (role: hustler, DEALERS faction — they are working, and the reaction table reads working dealers as dealers) dealt along both sidewalks of Carrall between Cordova and Hastings, denser after dark. Their ambient dealing acts originate here (systems/streetlife.js anchor carall-north reads this record's ground).",
+      "type": "dealer",
+      "windows": [
+        {
+          "count": 4,
+          "endMinute": 360,
+          "startMinute": 0
+        },
+        {
+          "count": 3,
+          "endMinute": 1080,
+          "startMinute": 600
+        },
+        {
+          "count": 4,
+          "endMinute": 1440,
+          "startMinute": 1080
+        }
+      ],
+      "people": [
+        {
+          "name": "Jayden",
+          "community": "Anishinaabe",
+          "languages": [
+            "English",
+            "Anishinaabemowin"
+          ],
+          "look": "hood up, quick feet, phone always at 4 percent",
+          "voice": "Yo — over here. Quick ones, no drama.",
+          "goal": "Top of this street's ladder by spring, he says."
+        },
+        {
+          "name": "Marcus",
+          "community": "Métis",
+          "languages": [
+            "English",
+            "Michif words"
+          ],
+          "look": "sash over the shoulder, older than he plays",
+          "voice": "Watch the corner for me, there's a taste in it for you.",
+          "goal": "Runs the Carrall face like a family business — because it is one."
+        },
+        {
+          "name": "Sable",
+          "community": "Black, Hogan's Alley stock",
+          "languages": [
+            "English"
+          ],
+          "look": "leopard-print scarf, nails done, rain or not",
+          "voice": "I don't stand in the rain for free, baby.",
+          "goal": "Saving to get her little brother out of the SRO and into a real place."
+        },
+        {
+          "name": "Tommy Two-Shoes",
+          "community": "white, DTES born and raised",
+          "languages": [
+            "English"
+          ],
+          "look": "two different shoes, hence the name; a grin with gaps",
+          "voice": "Everyone on this block owes me. Nobody pays. Story of my life.",
+          "goal": "Mostly here because here's where he's always been."
+        }
+      ],
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    },
+    {
+      "anchor": {
+        "x": 163135,
+        "y": 136840
+      },
+      "faction": "DEALERS",
+      "id": "hustle-hastings-north-east",
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          1199,
+          24
+        ],
+        [
+          2478,
+          -16
+        ],
+        [
+          3757,
+          32
+        ],
+        [
+          4956,
+          0
+        ]
+      ],
+      "place": "Hastings Street, north side, going east from Main",
+      "role": "hustler",
+      "source": "Zack's corner (WO-10): Hastings north side going east is hustle ground. The north sidewalk (Hastings centreline y 2663, half-height 40, sidewalk at y 2595) from Main (centreline x 6983) east to Gore (x 8423): hustlers dealt along the face at the record's offsets. The InSite/OPS doors stand on this same face further west — the corner and the services share the sidewalk, as they do.",
+      "type": "dealer",
+      "windows": [
+        {
+          "count": 4,
+          "endMinute": 1440,
+          "startMinute": 480
+        },
+        {
+          "count": 3,
+          "endMinute": 300,
+          "startMinute": 0
+        }
+      ],
+      "people": [
+        {
+          "name": "Rae",
+          "community": "Two-Spirit, Cree",
+          "languages": [
+            "English",
+            "Nēhiyawēwin"
+          ],
+          "look": "braids, beadwork earrings, stance like a doorframe",
+          "voice": "I run this face. The face runs me back.",
+          "goal": "Keep the strip orderly — her strip, her rules, the services left alone."
+        },
+        {
+          "name": "Bao",
+          "community": "Chinese, Chinatown families",
+          "languages": [
+            "Cantonese",
+            "English"
+          ],
+          "look": "jade bracelet, umbrella up in any weather",
+          "voice": "朋友 — over here. Fast, quiet, no standing around.",
+          "goal": "The family storefront is two blocks west; this face is his own enterprise."
+        },
+        {
+          "name": "Keegan",
+          "community": "Irish-Scottish, East Van",
+          "languages": [
+            "English"
+          ],
+          "look": "ginger stubble, hockey jacket in July",
+          "voice": "What're you looking for? Everybody's looking for something.",
+          "goal": "Owes money on three corners; works this one to pay the other two."
+        },
+        {
+          "name": "Winona",
+          "community": "Dakota",
+          "languages": [
+            "English",
+            "Dakota"
+          ],
+          "look": "long coat, arms crossed, watches everything twice",
+          "voice": "Keep walking or keep talking. One of the two.",
+          "goal": "Waiting on a housing call she's stopped believing in; works anyway."
+        }
+      ],
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    },
+    {
+      "anchor": {
+        "x": 162335,
+        "y": 136700
+      },
+      "faction": "DEALERS",
+      "id": "hustle-main-north",
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          32,
+          -800
+        ],
+        [
+          -16,
+          -1560
+        ]
+      ],
+      "place": "Main Street, north of Hastings",
+      "role": "hustler",
+      "source": "Zack's corner (WO-10): Main north of Hastings is hustle ground. Main's west sidewalk (centreline x 6983, half-width 40, sidewalk at x 6920) from Hastings (y 2663) north to Cordova (y 2048): hustlers dealt down the face. The Carnegie stands at the south end of this strip; the hustle runs north from its corner.",
+      "type": "dealer",
+      "windows": [
+        {
+          "count": 3,
+          "endMinute": 1440,
+          "startMinute": 480
+        },
+        {
+          "count": 3,
+          "endMinute": 300,
+          "startMinute": 0
+        }
+      ],
+      "people": [
+        {
+          "name": "Elder Sam",
+          "community": "Squamish",
+          "languages": [
+            "English",
+            "Sḵwx̱wú7mesh sníchim"
+          ],
+          "look": "cedar-woven hat, sits more than he stands these days",
+          "voice": "My corner was a corner before this was a city, young one.",
+          "goal": "Be here. That's the whole goal. Being here is the job."
+        },
+        {
+          "name": "Petit",
+          "community": "French-Canadian, Maillardville",
+          "languages": [
+            "Français",
+            "English"
+          ],
+          "look": "small, fast, moustache like a punctuation mark",
+          "voice": "Vite, vite — the Carnegie clock's watching us both.",
+          "goal": "Send money home to Coquitlam; never miss a Sunday call."
+        },
+        {
+          "name": "June",
+          "community": "Filipina, Joyce-Collingwood",
+          "languages": [
+            "Tagalog",
+            "English"
+          ],
+          "look": "bright rain jacket, umbrella as pointer",
+          "voice": "Ate June sees everything on Main. Everything, ha.",
+          "goal": "Knows every door on the strip and which ones to knock twice."
+        }
+      ],
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    },
+    {
+      "anchor": {
+        "x": 168111,
+        "y": 136700
+      },
+      "faction": "DEALERS",
+      "id": "hustle-gore-north",
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          24,
+          -840
+        ],
+        [
+          -16,
+          -1600
+        ]
+      ],
+      "place": "Gore Avenue, north of Hastings",
+      "role": "hustler",
+      "source": "Zack's corner (WO-10): Gore north of Hastings is hustle ground. Gore's west sidewalk (centreline x 8423, half-width 32, sidewalk at x 8365) from Hastings north to Cordova: hustlers dealt down the face, the east end of the Hastings-north hustle strip.",
+      "type": "dealer",
+      "windows": [
+        {
+          "count": 3,
+          "endMinute": 1440,
+          "startMinute": 480
+        },
+        {
+          "count": 2,
+          "endMinute": 300,
+          "startMinute": 0
+        }
+      ],
+      "people": [
+        {
+          "name": "Holly",
+          "community": "Haida",
+          "languages": [
+            "English",
+            "X̱aad Kíl"
+          ],
+          "look": "formline-print hoodie, copper earring",
+          "voice": "You lost? Everybody on Gore is lost, or selling directions.",
+          "goal": "Saving for the ferry home to Haida Gwaii — and back. Both ways."
+        },
+        {
+          "name": "Dmitri",
+          "community": "Ukrainian, old Strathcona",
+          "languages": [
+            "English",
+            "Ukrainian"
+          ],
+          "look": "heavy coat, heavier eyebrows, stands very still",
+          "voice": "Gore is quiet. Quiet is a product too, friend.",
+          "goal": "The east end of the strip is his by seniority and stillness."
+        },
+        {
+          "name": "Fresh",
+          "community": "Somali, by way of Surrey",
+          "languages": [
+            "English",
+            "Somali"
+          ],
+          "look": "clean sneakers in the mud, notebook in the back pocket",
+          "voice": "New face. I catalogue new faces.",
+          "goal": "Newest on the strip; learning it corner by corner, writing it down."
+        }
+      ],
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    }
+  ],
+  "streetCrews": [
+    {
+      "anchor": {
+        "x": 161628,
+        "y": 137400
+      },
+      "faction": null,
+      "id": "crew-benches-night",
+      "offsets": [
+        [
+          -640,
+          0
+        ],
+        [
+          -240,
+          56
+        ],
+        [
+          120,
+          -32
+        ],
+        [
+          480,
+          40
+        ],
+        [
+          799,
+          -16
+        ]
+      ],
+      "place": "the benches (benches_south), after dark",
+      "role": "crew",
+      "source": "WO-10 density: gangs of various sorts stand on the block as dealt presences, by place and role (RFC-004). A crew holds the benches strip at night — bodies at the strip's own offsets (benches_south centroid 6743,2735), role: crew. They are street population with a flag's posture, not a behaviour class: the witness table reads them as the civilians they are (faction null).",
+      "type": "crew",
+      "windows": [
+        {
+          "count": 5,
+          "endMinute": 1740,
+          "startMinute": 1200
+        }
+      ],
+      "people": [
+        {
+          "name": "Pudge",
+          "community": "white, ex-rigger",
+          "languages": [
+            "English"
+          ],
+          "look": "big frame, benches creak",
+          "voice": "These benches are taken. The street's open.",
+          "goal": "Hold the benches; the benches hold him."
+        },
+        {
+          "name": "Alina",
+          "community": "Russian, Brighton Beach by way of everywhere",
+          "languages": [
+            "Russian",
+            "English"
+          ],
+          "look": "headscarf, cigarette choreography",
+          "voice": "Sit. Standing makes the cops nervous. Sitting is invisible.",
+          "goal": "A warm bench and no questions — a complete philosophy."
+        },
+        {
+          "name": "Ghost",
+          "community": "white, name earned",
+          "languages": [
+            "English"
+          ],
+          "look": "pale, quiet, appears mid-conversation",
+          "voice": "…you say something?",
+          "goal": "Be unmemorable. It's working."
+        },
+        {
+          "name": "Marisol",
+          "community": "Mexican, kitchen shifts",
+          "languages": [
+            "Español",
+            "English"
+          ],
+          "look": "apron still on from the shift",
+          "voice": "I feed half this block from the kitchen door. The rest feed themselves.",
+          "goal": "Off shift, on bench — the block's two rooms."
+        },
+        {
+          "name": "Kenji",
+          "community": "Japanese-Canadian, sansei, Powell Street stock",
+          "languages": [
+            "English",
+            "Japanese"
+          ],
+          "look": "cardigan, thermos, long memory",
+          "voice": "My grandfather fished off that dock. I sit. Same thing, slower.",
+          "goal": "Watch the street change and say so, once a night, to somebody."
+        }
+      ],
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    },
+    {
+      "anchor": {
+        "x": 144188,
+        "y": 138380
+      },
+      "faction": null,
+      "id": "crew-ashtrey-mouth",
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          -160,
+          64
+        ],
+        [
+          144,
+          80
+        ],
+        [
+          -32,
+          -88
+        ]
+      ],
+      "place": "the mouth of Ashtrey Alley (Cambie–Abbott lane, south of Hastings)",
+      "role": "crew",
+      "source": "WO-10 density: a crew stands at the Ashtrey Alley mouth through the day — artists and lookouts at the lane's east end (lane y ≈ 2980 between Cambie x 1255 and Abbott x 2440; the mouth at x 2380). Role: crew. The alley behind them carries the memorial art (map.js NAMED_ALLEYS).",
+      "type": "crew",
+      "windows": [
+        {
+          "count": 4,
+          "endMinute": 1260,
+          "startMinute": 540
+        }
+      ],
+      "people": [
+        {
+          "name": "Pace",
+          "community": "mixed, PACE Society volunteer",
+          "languages": [
+            "English"
+          ],
+          "look": "paint on every cuff",
+          "voice": "Wall's legal now. Took a fight. Paint like it matters.",
+          "goal": "Keep the wall fresh and the welcome sign readable."
+        },
+        {
+          "name": "Mural Mike",
+          "community": "white, ex-signpainter",
+          "languages": [
+            "English"
+          ],
+          "look": "brushes in a coffee can, lettering hand",
+          "voice": "Letters first. A wall that can't be read is just weather.",
+          "goal": "Repaint GROW UP before the rain takes it. Every time."
+        },
+        {
+          "name": "Ash",
+          "community": "Indigenous, name chosen at this wall",
+          "languages": [
+            "English"
+          ],
+          "look": "teal streak in the hair, clown pendant",
+          "voice": "Trey taught half of us to hold a can. We hold the corner now.",
+          "goal": "The memorial stays a memorial, not a backdrop."
+        },
+        {
+          "name": "Little Grow",
+          "community": "young, everybody's little brother",
+          "languages": [
+            "English"
+          ],
+          "look": "too-big hoodie, can in each pocket",
+          "voice": "Grow up, weirdo. That's the whole sermon.",
+          "goal": "Earn the big wall. Currently: sweeping."
+        }
+      ],
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    },
+    {
+      "anchor": {
+        "x": 186922,
+        "y": 132692
+      },
+      "faction": null,
+      "id": "mutants-oppenheimer",
+      "offsets": [
+        [
+          -360,
+          -120
+        ],
+        [
+          -120,
+          160
+        ],
+        [
+          160,
+          -200
+        ],
+        [
+          360,
+          120
+        ],
+        [
+          0,
+          360
+        ],
+        [
+          -480,
+          240
+        ]
+      ],
+      "place": "Oppenheimer Park",
+      "role": "mutant",
+      "source": "WO-10: MRSA mutants as a dealt street presence — the block's shambling swarm, role/type: mutant, at Oppenheimer Park (the park stands at playable 13071,1558, Powell & Jackson ground). Bodies at the park's offsets, all hours in thinning counts — fewer at midday, the full cluster at night. Appearance is the character tables' business; the mutant is a street role (the sick, the scarred, the still-standing), never an ethnicity (RFC-004).",
+      "type": "mutant",
+      "windows": [
+        {
+          "count": 3,
+          "endMinute": 1080,
+          "startMinute": 600
+        },
+        {
+          "count": 6,
+          "endMinute": 1800,
+          "startMinute": 1080
+        }
+      ],
+      "people": [
+        {
+          "name": "Bandage Bill",
+          "community": "white, ex-fisherman",
+          "languages": [
+            "English"
+          ],
+          "look": "forearm wrapped fresh, sleeve cut away",
+          "voice": "MRSA took the arm's looks, not the arm.",
+          "goal": "Keep the dressing clean; keep his spot by the field house."
+        },
+        {
+          "name": "Ruthie",
+          "community": "Métis",
+          "languages": [
+            "English"
+          ],
+          "look": "leg wrapped, cane painted green",
+          "voice": "I was sick before it had a street name, dear.",
+          "goal": "The park's memory — who owes whom, going back decades."
+        },
+        {
+          "name": "Old Spice",
+          "community": "Black, Hogan's Alley stock",
+          "languages": [
+            "English"
+          ],
+          "look": "smells of aftershave over everything",
+          "voice": "Still the best-dressed man in this park. Check the record.",
+          "goal": "Dignity as a daily practice, loudly."
+        },
+        {
+          "name": "Preacher",
+          "community": "Samoan",
+          "languages": [
+            "English",
+            "Samoan"
+          ],
+          "look": "big hands, soft voice, bandaged knuckles",
+          "voice": "The park is a parish if you squint, brother.",
+          "goal": "Pray over the sick; be counted among them; both."
+        },
+        {
+          "name": "Moth",
+          "community": "white, night creature",
+          "languages": [
+            "English"
+          ],
+          "look": "drawn to the field-house light",
+          "voice": "Daylight's a rumour I don't subscribe to.",
+          "goal": "Sleep days, hold the park nights."
+        },
+        {
+          "name": "Danny Drips",
+          "community": "Irish, Newfoundland outport",
+          "languages": [
+            "English"
+          ],
+          "look": "dressing changed twice a day, jokes hourly",
+          "voice": "The wound weeps, I don't. Division of labour.",
+          "goal": "Get to the clinic van on Thursdays; hold the corner till then."
+        }
+      ],
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    },
+    {
+      "anchor": {
+        "x": 162255,
+        "y": 137540
+      },
+      "faction": null,
+      "id": "mutants-piss-alley",
+      "offsets": [
+        [
+          -280,
+          0
+        ],
+        [
+          40,
+          32
+        ],
+        [
+          320,
+          -16
+        ]
+      ],
+      "place": "Piss Alley (the merch-block lane), at night",
+      "role": "mutant",
+      "source": "WO-10: a second mutant cluster in Piss Alley after dark — the lane crossing the merch block south of Hastings (lane y ≈ 2770, the game's own DTES_ALLEYS bounds 2737.85-2801.7 for this stretch, per merch-block.json's vendor-cycle source). Three bodies at the lane's offsets, night window only.",
+      "type": "mutant",
+      "windows": [
+        {
+          "count": 3,
+          "endMinute": 1740,
+          "startMinute": 1260
+        }
+      ],
+      "people": [
+        {
+          "name": "Night Nurse",
+          "community": "Filipina, actual ex-nurse",
+          "languages": [
+            "Tagalog",
+            "English"
+          ],
+          "look": "carries gauze and opinions",
+          "voice": "Show me. I've dressed worse in this lane, believe me.",
+          "goal": "The lane's unofficial clinic, after dark."
+        },
+        {
+          "name": "Colonel",
+          "community": "white, rank self-awarded",
+          "languages": [
+            "English"
+          ],
+          "look": "stands inspection-straight, salutes the dumpsters",
+          "voice": "This lane is a posting. I hold it.",
+          "goal": "Hold the lane. Report to no one."
+        },
+        {
+          "name": "Puddles",
+          "community": "young, name earned in this lane",
+          "languages": [
+            "English"
+          ],
+          "look": "boots, always; the lane provides the rest",
+          "voice": "Mind the art. Mind the puddles. Same warning.",
+          "goal": "Be the lane's greeter, unofficially, forever."
+        }
+      ],
+      "peopleNote": "People (RFC-004 addendum, 'portray the block specifically'): named, varied, FICTIONALIZED individuals — invented names, looks, voices and goals — standing in USER-DIRECTED places and roles (Zack's firsthand corner directions, WO-10). The communities and languages are the block's real mix as Zack directed it — the Indigenous street economy of the north-side faces ('the native hustles'), the Chinatown edge, Hogan's Alley stock, the old Strathcona and Powell Street communities, and everyone else the DTES actually holds. Identity informs self-presentation, community ties, language and context ONLY: no mechanic reads these fields — windows, counts, prices, roles and reactions are dealt from the record's place/role data exactly as if the people were unnamed (proven in tools/wo10_street_test.mjs by dealing against people-stripped data)."
+    }
+  ]
+}

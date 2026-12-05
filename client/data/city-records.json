@@ -1,0 +1,1998 @@
+{
+ "format": "skidz-city-records/1",
+ "title": "RFC-004 §1 — City of Vancouver published records as world-compiler input",
+ "frame": {
+  "originLat": 49.32,
+  "originLon": -123.17,
+  "pixelsPerMeter": 32,
+  "lonE": -123.075,
+  "latS": 49.269,
+  "worldWidthPx": 220589,
+  "worldHeightPx": 181675,
+  "projection": "map.js projectLon/projectLat over DTES_DATA.meta (111320 m/deg, lon scaled by cos(originLat))"
+ },
+ "provenance": {
+  "source": "City of Vancouver Open Data Portal, opendata.vancouver.ca (explore API v2.1)",
+  "licence": "Open Government Licence — City of Vancouver",
+  "retrieved": "2026-11-24T11:09:02.124Z",
+  "datasets": {
+   "washrooms": "public-washrooms",
+   "bikeRacks": "bike-racks",
+   "drinkingFountains": "drinking-fountains"
+  },
+  "note": "City fields carried verbatim. Reconciliation is a report against the dealt data (washrooms.json, furniture.json), never an edit of it. Points are the City coordinates projected onto the world frame — NOT dealt to open ground the way WO-15 deals its sites; a City point can stand inside a footprint, and the dealt site remains the playable one."
+ },
+ "tolerances": {
+  "washroomMatchM": 150,
+  "amenityMatchM": 25
+ },
+ "washrooms": {
+  "cityTotal": 161,
+  "cityInFrame": 59,
+  "matched": 13,
+  "gaps": 46,
+  "dealtPublicTotal": 16,
+  "dealtPublicUnmatched": [
+   {
+    "id": "underground-main-hastings",
+    "name": "Main & Hastings underground washroom",
+    "kind": "underground",
+    "anchorSource": "RFC-004 canon (underground washroom at Main & Hastings); crossing coordinate as used in tools/density_test.mjs"
+   },
+   {
+    "id": "underground-victory-square",
+    "name": "Victory Square underground washroom",
+    "kind": "underground",
+    "anchorSource": "RFC-004 canon (underground washroom at Victory Square); Victory Square bounds centre, client/js/parks.js"
+   },
+   {
+    "id": "pigeon-park",
+    "name": "Pigeon Park washroom",
+    "kind": "park",
+    "anchorSource": "Pigeon Park bounds centre, client/js/parks.js"
+   },
+   {
+    "id": "maclean-park-fieldhouse",
+    "name": "MacLean Park fieldhouse washroom",
+    "kind": "park",
+    "anchorSource": "MacLean Park bounds centre, client/js/parks.js"
+   },
+   {
+    "id": "strathcona-park",
+    "name": "Strathcona Park washroom",
+    "kind": "park",
+    "anchorSource": "Strathcona Park bounds centre, client/js/parks.js"
+   },
+   {
+    "id": "trillium-north-park",
+    "name": "Trillium North Park washroom",
+    "kind": "park",
+    "anchorSource": "Trillium North Park bounds centre, client/js/parks.js"
+   },
+   {
+    "id": "belzberg-library",
+    "name": "Belzberg Library washrooms (VPL)",
+    "kind": "community",
+    "anchorSource": "Samuel and Frances Belzberg Library, client/js/dtes-places.js (OpenStreetMap)"
+   }
+  ],
+  "records": [
+   {
+    "location": "Prospect Point",
+    "parkName": "Stanley Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.312411041972126,
+    "lon": -123.1426488314594,
+    "point": {
+     "x": 63509,
+     "y": 27034
+    },
+    "match": null
+   },
+   {
+    "location": "Prospect Point Picnic, fieldhouse",
+    "parkName": "Stanley Park",
+    "type": "Park - Field House",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.31055002745345,
+    "lon": -123.14838804055674,
+    "point": {
+     "x": 50183,
+     "y": 33663
+    },
+    "match": null
+   },
+   {
+    "location": "3rd Beach, fieldhouse",
+    "parkName": "Stanley Park",
+    "type": "Park - Field House",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.303152991481056,
+    "lon": -123.15593104827661,
+    "point": {
+     "x": 32668,
+     "y": 60013
+    },
+    "match": null
+   },
+   {
+    "location": "Lumberman's Arch",
+    "parkName": "Stanley Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.30292598376159,
+    "lon": -123.13070797861168,
+    "point": {
+     "x": 91236,
+     "y": 60822
+    },
+    "match": null
+   },
+   {
+    "location": "Train, Picnic Shelter",
+    "parkName": "Stanley Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.30206900196531,
+    "lon": -123.1329230416995,
+    "point": {
+     "x": 86092,
+     "y": 63875
+    },
+    "match": {
+     "dealtId": "stanley-park-lumbermens-arch",
+     "distanceM": 63.7
+    }
+   },
+   {
+    "location": "Barnyard",
+    "parkName": "Stanley Park",
+    "type": "Staff",
+    "geoLocalArea": null,
+    "summerHours": null,
+    "winterHours": null,
+    "wheelchairAccess": null,
+    "note": null,
+    "lat": 49.30124969497565,
+    "lon": -123.13330114154901,
+    "point": {
+     "x": 85214,
+     "y": 66793
+    },
+    "match": {
+     "dealtId": "stanley-park-lumbermens-arch",
+     "distanceM": 139.9
+    }
+   },
+   {
+    "location": "Barnyard",
+    "parkName": "Stanley Park",
+    "type": "Park - Washroom - Events Only",
+    "geoLocalArea": null,
+    "summerHours": null,
+    "winterHours": null,
+    "wheelchairAccess": null,
+    "note": null,
+    "lat": 49.30111334708192,
+    "lon": -123.13364411088317,
+    "point": {
+     "x": 84418,
+     "y": 67279
+    },
+    "match": null
+   },
+   {
+    "location": "Urban Forestry Building",
+    "parkName": "Stanley Park",
+    "type": null,
+    "geoLocalArea": null,
+    "summerHours": null,
+    "winterHours": null,
+    "wheelchairAccess": null,
+    "note": null,
+    "lat": 49.30025742357691,
+    "lon": -123.13632859978473,
+    "point": {
+     "x": 78185,
+     "y": 70328
+    },
+    "match": null
+   },
+   {
+    "location": "Aquarium plaza",
+    "parkName": "Stanley Park",
+    "type": "Other Facilities",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": "Not Managed by PB",
+    "lat": 49.29986799505516,
+    "lon": -123.13070000527493,
+    "point": {
+     "x": 91254,
+     "y": 71715
+    },
+    "match": null
+   },
+   {
+    "location": "Stanley Park Service Yard Office",
+    "parkName": "Stanley Park",
+    "type": "Staff",
+    "geoLocalArea": null,
+    "summerHours": null,
+    "winterHours": null,
+    "wheelchairAccess": null,
+    "note": null,
+    "lat": 49.29986432818255,
+    "lon": -123.13661053915315,
+    "point": {
+     "x": 77530,
+     "y": 71728
+    },
+    "match": null
+   },
+   {
+    "location": "Rose Cottage",
+    "parkName": "Stanley Park",
+    "type": "Staff",
+    "geoLocalArea": null,
+    "summerHours": null,
+    "winterHours": null,
+    "wheelchairAccess": null,
+    "note": null,
+    "lat": 49.29983722468181,
+    "lon": -123.13603576961786,
+    "point": {
+     "x": 78865,
+     "y": 71825
+    },
+    "match": null
+   },
+   {
+    "location": "Brockton Oval",
+    "parkName": "Stanley Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.29962596371272,
+    "lon": -123.1260230030714,
+    "point": {
+     "x": 102114,
+     "y": 72577
+    },
+    "match": null
+   },
+   {
+    "location": "Pavilion",
+    "parkName": "Stanley Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.29954903031209,
+    "lon": -123.13405101599089,
+    "point": {
+     "x": 83473,
+     "y": 72851
+    },
+    "match": null
+   },
+   {
+    "location": "Totems",
+    "parkName": "Stanley Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.29944002244882,
+    "lon": -123.12127801954023,
+    "point": {
+     "x": 113132,
+     "y": 73240
+    },
+    "match": null
+   },
+   {
+    "location": "Info Booth",
+    "parkName": "Stanley Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.297753013370894,
+    "lon": -123.13143296597215,
+    "point": {
+     "x": 89552,
+     "y": 79249
+    },
+    "match": null
+   },
+   {
+    "location": "2nd Beach, fieldhouse",
+    "parkName": "Stanley Park",
+    "type": "Park - Field House",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.2955311006131,
+    "lon": -123.15058105411318,
+    "point": {
+     "x": 45091,
+     "y": 87164
+    },
+    "match": null
+   },
+   {
+    "location": "Chilco - Lost Lagoon",
+    "parkName": "Stanley Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.2939220370603,
+    "lon": -123.13859102966137,
+    "point": {
+     "x": 72931,
+     "y": 92896
+    },
+    "match": null
+   },
+   {
+    "location": "Ceperley Picnic Shelter",
+    "parkName": "Stanley Park",
+    "type": "Park - Field House",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.29359490461841,
+    "lon": -123.14868000781655,
+    "point": {
+     "x": 49505,
+     "y": 94061
+    },
+    "match": null
+   },
+   {
+    "location": "Pitch & Putt Golf Course",
+    "parkName": "Stanley Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.293035036480276,
+    "lon": -123.14659902498151,
+    "point": {
+     "x": 54337,
+     "y": 96056
+    },
+    "match": null
+   },
+   {
+    "location": "SP Brewing",
+    "parkName": "Stanley Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": null,
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.29229302081527,
+    "lon": -123.14658004093583,
+    "point": {
+     "x": 54381,
+     "y": 98699
+    },
+    "match": null
+   },
+   {
+    "location": "Park Board Main office",
+    "parkName": "Stanley Park",
+    "type": "Staff",
+    "geoLocalArea": null,
+    "summerHours": null,
+    "winterHours": null,
+    "wheelchairAccess": null,
+    "note": null,
+    "lat": 49.29092429222919,
+    "lon": -123.14533383160959,
+    "point": {
+     "x": 57275,
+     "y": 103575
+    },
+    "match": null
+   },
+   {
+    "location": "480 Broughton St",
+    "parkName": "Coal Harbour",
+    "type": "Community Center",
+    "geoLocalArea": "Downtown",
+    "summerHours": "as per CC operating hours",
+    "winterHours": "as per CC operating hours",
+    "wheelchairAccess": null,
+    "note": "Maintained by Rec Center",
+    "lat": 49.29029937888676,
+    "lon": -123.12505292931655,
+    "point": {
+     "x": 104367,
+     "y": 105801
+    },
+    "match": {
+     "dealtId": "coal-harbour-park",
+     "distanceM": 37.2
+    }
+   },
+   {
+    "location": "870 Denman St",
+    "parkName": "West End",
+    "type": "Community Center",
+    "geoLocalArea": "West End",
+    "summerHours": "as per CC operating hours",
+    "winterHours": "as per CC operating hours",
+    "wheelchairAccess": null,
+    "note": "Maintained by Rec Center",
+    "lat": 49.28991296095057,
+    "lon": -123.13607377734198,
+    "point": {
+     "x": 78776,
+     "y": 107177
+    },
+    "match": null
+   },
+   {
+    "location": "Central",
+    "parkName": "Harbour Green Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": "Downtown",
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.28980401354857,
+    "lon": -123.12146699909354,
+    "point": {
+     "x": 112693,
+     "y": 107565
+    },
+    "match": {
+     "dealtId": "harbour-green-park",
+     "distanceM": 56.7
+    }
+   },
+   {
+    "location": "Barclay Manor (WECC)",
+    "parkName": "Barclay Heritage Square",
+    "type": "Community Center",
+    "geoLocalArea": "West End",
+    "summerHours": "as per CC operating hours",
+    "winterHours": "as per CC operating hours",
+    "wheelchairAccess": "No",
+    "note": "Maintained by Rec Center",
+    "lat": 49.28721486906602,
+    "lon": -123.13256051081169,
+    "point": {
+     "x": 86934,
+     "y": 116789
+    },
+    "match": null
+   },
+   {
+    "location": "Bathhouse",
+    "parkName": "English Bay Beach Park",
+    "type": "Park - Field House",
+    "geoLocalArea": "West End",
+    "summerHours": "7:00 am - Dusk",
+    "winterHours": "10:00 am - Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.28615403907862,
+    "lon": -123.14280496653114,
+    "point": {
+     "x": 63147,
+     "y": 120567
+    },
+    "match": null
+   },
+   {
+    "location": "101 E Waterfront Rd",
+    "parkName": "CRAB Park at Portside",
+    "type": "Park - Portland Loo",
+    "geoLocalArea": "Downtown",
+    "summerHours": "24 hrs",
+    "winterHours": "24 hrs",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.28458764705696,
+    "lon": -123.10183295751148,
+    "point": {
+     "x": 158283,
+     "y": 126147
+    },
+    "match": {
+     "dealtId": "crab-park",
+     "distanceM": 47.2
+    }
+   },
+   {
+    "location": "Bute St, Nelson Park",
+    "parkName": null,
+    "type": "LargeAPT",
+    "geoLocalArea": "West End",
+    "summerHours": "24hrs - 24hrs",
+    "winterHours": "24hrs - 24hrs",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.28337239139535,
+    "lon": -123.13066155087947,
+    "point": {
+     "x": 91343,
+     "y": 130476
+    },
+    "match": null
+   },
+   {
+    "location": "Powell St and Main St",
+    "parkName": null,
+    "type": "SmallAPT",
+    "geoLocalArea": "Downtown",
+    "summerHours": "24hrs - 24hrs",
+    "winterHours": "24hrs - 24hrs",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.28327564457818,
+    "lon": -123.09985255600299,
+    "point": {
+     "x": 162882,
+     "y": 130821
+    },
+    "match": null
+   },
+   {
+    "location": "Vancouver Art Gallery",
+    "parkName": null,
+    "type": "LargeAPT",
+    "geoLocalArea": "Downtown",
+    "summerHours": "6am - 10pm",
+    "winterHours": "6am - 10pm",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.28295538959993,
+    "lon": -123.11984855327826,
+    "point": {
+     "x": 116451,
+     "y": 131962
+    },
+    "match": null
+   },
+   {
+    "location": "North east corner",
+    "parkName": "Oppenheimer Park",
+    "type": "Park - Field House",
+    "geoLocalArea": "Strathcona",
+    "summerHours": "Tue - Sat 9:00 am - 8:00 pm",
+    "winterHours": "Tue - Sat 9:00 am - 5:00 pm",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.282726316667315,
+    "lon": -123.09382210202949,
+    "point": {
+     "x": 176884,
+     "y": 132778
+    },
+    "match": {
+     "dealtId": "oppenheimer-park-fieldhouse",
+     "distanceM": 81.9
+    }
+   },
+   {
+    "location": "Victory Square",
+    "parkName": null,
+    "type": "ComfortStation",
+    "geoLocalArea": "Downtown",
+    "summerHours": "6:00am - Midnight",
+    "winterHours": "6:00am - Midnight",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.282584988709225,
+    "lon": -123.11011655435033,
+    "point": {
+     "x": 139049,
+     "y": 133281
+    },
+    "match": {
+     "dealtId": "new-amsterdam-cafe",
+     "distanceM": 47.7
+    }
+   },
+   {
+    "location": "Bute at Davie",
+    "parkName": null,
+    "type": "LargeAPT",
+    "geoLocalArea": "West End",
+    "summerHours": "24hrs - 24hrs",
+    "winterHours": "24hrs - 24hrs",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.282049830174515,
+    "lon": -123.13309096598624,
+    "point": {
+     "x": 85702,
+     "y": 135188
+    },
+    "match": null
+   },
+   {
+    "location": "Bute St and Davie St",
+    "parkName": null,
+    "type": "SmallAPT",
+    "geoLocalArea": "West End",
+    "summerHours": "24hrs - 24hrs",
+    "winterHours": "24hrs - 24hrs",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.28184849172984,
+    "lon": -123.1331255518689,
+    "point": {
+     "x": 85622,
+     "y": 135905
+    },
+    "match": null
+   },
+   {
+    "location": "W Hastings St and Carral St - Pigeon Park",
+    "parkName": null,
+    "type": "SmallAPT",
+    "geoLocalArea": "Downtown",
+    "summerHours": "9am - 9pm",
+    "winterHours": "9am - 9pm",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.2816327884418,
+    "lon": -123.104586555944,
+    "point": {
+     "x": 151889,
+     "y": 136673
+    },
+    "match": {
+     "dealtId": "portland-hotel",
+     "distanceM": 70.8
+    }
+   },
+   {
+    "location": "Robson St and Granville St",
+    "parkName": null,
+    "type": "LargeAPT",
+    "geoLocalArea": "Downtown",
+    "summerHours": "6am - 10pm",
+    "winterHours": "6am - 10pm",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.28162689042019,
+    "lon": -123.12006655436043,
+    "point": {
+     "x": 115945,
+     "y": 136694
+    },
+    "match": null
+   },
+   {
+    "location": "Main St and E Hastings St",
+    "parkName": null,
+    "type": "ComfortStation",
+    "geoLocalArea": "Downtown",
+    "summerHours": "8am (female) 6am (male) - Midnight",
+    "winterHours": "8am (female) 6am (male) - Midnight",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.281101387409784,
+    "lon": -123.09983455686556,
+    "point": {
+     "x": 162923,
+     "y": 138566
+    },
+    "match": {
+     "dealtId": "carnegie-centre",
+     "distanceM": 10.1
+    }
+   },
+   {
+    "location": "920 E Hastings St",
+    "parkName": "Ray-Cam Co-Operative Center",
+    "type": "Community Center",
+    "geoLocalArea": "Strathcona",
+    "summerHours": "as per CC operating hours",
+    "winterHours": "as per CC operating hours",
+    "wheelchairAccess": null,
+    "note": "Maintained by Rec Center",
+    "lat": 49.28073616037553,
+    "lon": -123.08408933364618,
+    "point": {
+     "x": 199484,
+     "y": 139867
+    },
+    "match": null
+   },
+   {
+    "location": "Robson St and Richards St",
+    "parkName": null,
+    "type": "SmallAPT",
+    "geoLocalArea": "Downtown",
+    "summerHours": "24hrs - 24hrs",
+    "winterHours": "24hrs - 24hrs",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.28031868986395,
+    "lon": -123.11803855424995,
+    "point": {
+     "x": 120654,
+     "y": 141354
+    },
+    "match": null
+   },
+   {
+    "location": "601 Keefer St",
+    "parkName": "Strathcona",
+    "type": "Community Center",
+    "geoLocalArea": "Strathcona",
+    "summerHours": "as per CC operating hours",
+    "winterHours": "as per CC operating hours",
+    "wheelchairAccess": null,
+    "note": "Maintained by Rec Center",
+    "lat": 49.27977979182844,
+    "lon": -123.09154620769537,
+    "point": {
+     "x": 182169,
+     "y": 143274
+    },
+    "match": {
+     "dealtId": "strathcona-community-centre",
+     "distanceM": 19.3
+    }
+   },
+   {
+    "location": "Nelson St and Howe St",
+    "parkName": null,
+    "type": "SmallAPT",
+    "geoLocalArea": "Downtown",
+    "summerHours": "24hrs - 24hrs",
+    "winterHours": "24hrs - 24hrs",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.27969079080763,
+    "lon": -123.12350055300314,
+    "point": {
+     "x": 107971,
+     "y": 143591
+    },
+    "match": null
+   },
+   {
+    "location": "North west corner, fieldhouse",
+    "parkName": "MacLean Park",
+    "type": "Park - Field House",
+    "geoLocalArea": "Strathcona",
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.27900702156459,
+    "lon": -123.08936604005851,
+    "point": {
+     "x": 187231,
+     "y": 146027
+    },
+    "match": null
+   },
+   {
+    "location": "872 Richards St",
+    "parkName": "s??q?lxen?m ts'exwts'a?xwi7 (Rainbow)",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": "Downtown",
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.27898586086035,
+    "lon": -123.11893195123973,
+    "point": {
+     "x": 118579,
+     "y": 146102
+    },
+    "match": null
+   },
+   {
+    "location": "Concession",
+    "parkName": "Sunset Beach Park",
+    "type": "Park - Field House",
+    "geoLocalArea": "West End",
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "7:00 am - Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.27883701378158,
+    "lon": -123.1379500438107,
+    "point": {
+     "x": 74420,
+     "y": 146632
+    },
+    "match": null
+   },
+   {
+    "location": "South side, fieldhouse",
+    "parkName": "Andy Livingstone Park",
+    "type": "Park - Field House",
+    "geoLocalArea": "Downtown",
+    "summerHours": "10:00 am - 11:00 pm",
+    "winterHours": "10:00 am - 11:00 pm",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.27782096548095,
+    "lon": -123.10359902275324,
+    "point": {
+     "x": 154182,
+     "y": 150252
+    },
+    "match": {
+     "dealtId": "andy-livingstone-park",
+     "distanceM": 63
+    }
+   },
+   {
+    "location": "West, caretaker house (actually in Kits)",
+    "parkName": "Hadden Park",
+    "type": "Park - Field House",
+    "geoLocalArea": "Kitsilano",
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.27746099218739,
+    "lon": -123.15030998197221,
+    "point": {
+     "x": 45720,
+     "y": 151534
+    },
+    "match": null
+   },
+   {
+    "location": "Richards St and Davie St, Emery Barnes Park",
+    "parkName": null,
+    "type": "SmallAPT",
+    "geoLocalArea": "Downtown",
+    "summerHours": "24hrs - 24hrs",
+    "winterHours": "24hrs - 24hrs",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.27604879058913,
+    "lon": -123.12409855430492,
+    "point": {
+     "x": 106583,
+     "y": 156565
+    },
+    "match": null
+   },
+   {
+    "location": "Burrard Civic Marina",
+    "parkName": "Vanier Park",
+    "type": "Park - Field House",
+    "geoLocalArea": "Kitsilano",
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.275196010470154,
+    "lon": -123.13985594322915,
+    "point": {
+     "x": 69994,
+     "y": 159603
+    },
+    "match": null
+   },
+   {
+    "location": "Fieldhouses North of Fields",
+    "parkName": "Trillium Park",
+    "type": "Park - Field House",
+    "geoLocalArea": "Strathcona",
+    "summerHours": "Dawn to 10:15 pm",
+    "winterHours": "Dawn to 10:15 pm",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.27490778897944,
+    "lon": -123.09279211961659,
+    "point": {
+     "x": 179276,
+     "y": 160629
+    },
+    "match": null
+   },
+   {
+    "location": "South side, fieldhouse",
+    "parkName": "Strathcona Park",
+    "type": "Park - Field House",
+    "geoLocalArea": "Strathcona",
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.274557005731424,
+    "lon": -123.08618899110523,
+    "point": {
+     "x": 194608,
+     "y": 161879
+    },
+    "match": null
+   },
+   {
+    "location": "Lifeguard station",
+    "parkName": "Kitsilano Beach Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": "Kitsilano",
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.27447199236721,
+    "lon": -123.15370297407691,
+    "point": {
+     "x": 37842,
+     "y": 162182
+    },
+    "match": null
+   },
+   {
+    "location": "181 Roundhouse Mews",
+    "parkName": "Roundhouse",
+    "type": "Community Center",
+    "geoLocalArea": "Downtown",
+    "summerHours": "as per CC operating hours",
+    "winterHours": "as per CC operating hours",
+    "wheelchairAccess": null,
+    "note": "Maintained by Rec Center",
+    "lat": 49.27331410684991,
+    "lon": -123.12187292336921,
+    "point": {
+     "x": 111751,
+     "y": 166306
+    },
+    "match": null
+   },
+   {
+    "location": "Main St and Terminal Ave",
+    "parkName": null,
+    "type": "LargeAPT",
+    "geoLocalArea": "Strathcona",
+    "summerHours": "6am - 10pm",
+    "winterHours": "6am - 10pm",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.273133087824995,
+    "lon": -123.09976255831502,
+    "point": {
+     "x": 163091,
+     "y": 166951
+    },
+    "match": {
+     "dealtId": "thornton-park",
+     "distanceM": 36.4
+    }
+   },
+   {
+    "location": "East side of baskeball court",
+    "parkName": "Coopers' Park",
+    "type": "Park - Portland Loo",
+    "geoLocalArea": "Downtown",
+    "summerHours": "24 hrs",
+    "winterHours": "24 hrs",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.27304228604446,
+    "lon": -123.11441858743608,
+    "point": {
+     "x": 129059,
+     "y": 167275
+    },
+    "match": null
+   },
+   {
+    "location": "Kitsilano Showboat concession",
+    "parkName": "Kitsilano Beach Park",
+    "type": "Park - Field House",
+    "geoLocalArea": "Kitsilano",
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "Yes",
+    "note": null,
+    "lat": 49.273014033021276,
+    "lon": -123.15754296825493,
+    "point": {
+     "x": 28925,
+     "y": 167375
+    },
+    "match": null
+   },
+   {
+    "location": "West side",
+    "parkName": "David Lam Park",
+    "type": "Park - Public Washroom",
+    "geoLocalArea": "Downtown",
+    "summerHours": "10:00 am - Dusk",
+    "winterHours": "10:00 am - Dusk",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.272383006623514,
+    "lon": -123.12541503573891,
+    "point": {
+     "x": 103526,
+     "y": 169623
+    },
+    "match": null
+   },
+   {
+    "location": "1 Athletes Way",
+    "parkName": "Creekside",
+    "type": "Community Center",
+    "geoLocalArea": "Mount Pleasant",
+    "summerHours": "as per CC operating hours",
+    "winterHours": "as per CC operating hours",
+    "wheelchairAccess": null,
+    "note": "Maintained by Rec Center",
+    "lat": 49.271786998950255,
+    "lon": -123.10558600026903,
+    "point": {
+     "x": 149569,
+     "y": 171746
+    },
+    "match": {
+     "dealtId": "creekside-community-centre",
+     "distanceM": 10.8
+    }
+   },
+   {
+    "location": "South, field house",
+    "parkName": "Tatlow Park",
+    "type": "Park - Field House",
+    "geoLocalArea": "Kitsilano",
+    "summerHours": "Dawn to Dusk",
+    "winterHours": "Dawn to Dusk",
+    "wheelchairAccess": "No",
+    "note": null,
+    "lat": 49.269476011035984,
+    "lon": -123.1695119500403,
+    "point": {
+     "x": 1133,
+     "y": 179979
+    },
+    "match": null
+   },
+   {
+    "location": "1318 Cartwright St",
+    "parkName": "False Creek",
+    "type": "Community Center",
+    "geoLocalArea": "Fairview",
+    "summerHours": "as per CC operating hours",
+    "winterHours": "as per CC operating hours",
+    "wheelchairAccess": null,
+    "note": "Maintained by Rec Center",
+    "lat": 49.26939706950529,
+    "lon": -123.13402027146624,
+    "point": {
+     "x": 83545,
+     "y": 180260
+    },
+    "match": null
+   }
+  ]
+ },
+ "amenities": {
+  "bikeRacks": {
+   "dataset": "bike-racks",
+   "furnitureType": "bike-rack",
+   "cityTotal": 1731,
+   "cityRecordsWithGeometry": 0,
+   "geometryState": "ABSENT — the City dataset publishes street number, street name and side only; no coordinates on any record. Not usable as a coordinate compiler input; recorded as an address-side inventory only.",
+   "furnitureAnchors": 177,
+   "points": []
+  },
+  "drinkingFountains": {
+   "dataset": "drinking-fountains",
+   "furnitureType": "drinking-fountain",
+   "cityTotal": 278,
+   "cityInFrame": 106,
+   "furnitureAnchors": 8,
+   "matchedWithin25M": {
+    "city": 6,
+    "furniture": 5
+   },
+   "cityOnlyCount": 100,
+   "furnitureOnlyCount": 3,
+   "points": [
+    {
+     "lat": 49.313489270665016,
+     "lon": -123.1424377015813,
+     "point": {
+      "x": 63999,
+      "y": 23193
+     }
+    },
+    {
+     "lat": 49.312494515728226,
+     "lon": -123.14271559277007,
+     "point": {
+      "x": 63354,
+      "y": 26736
+     }
+    },
+    {
+     "lat": 49.31072472615588,
+     "lon": -123.14818844616497,
+     "point": {
+      "x": 50646,
+      "y": 33041
+     }
+    },
+    {
+     "lat": 49.310653,
+     "lon": -123.148332,
+     "point": {
+      "x": 50313,
+      "y": 33296
+     }
+    },
+    {
+     "lat": 49.310653,
+     "lon": -123.148332,
+     "point": {
+      "x": 50313,
+      "y": 33296
+     }
+    },
+    {
+     "lat": 49.310653,
+     "lon": -123.148332,
+     "point": {
+      "x": 50313,
+      "y": 33296
+     }
+    },
+    {
+     "lat": 49.310653,
+     "lon": -123.148332,
+     "point": {
+      "x": 50313,
+      "y": 33296
+     }
+    },
+    {
+     "lat": 49.310653,
+     "lon": -123.148332,
+     "point": {
+      "x": 50313,
+      "y": 33296
+     }
+    },
+    {
+     "lat": 49.310653,
+     "lon": -123.148332,
+     "point": {
+      "x": 50313,
+      "y": 33296
+     }
+    },
+    {
+     "lat": 49.30326262273198,
+     "lon": -123.15632021825063,
+     "point": {
+      "x": 31764,
+      "y": 59623
+     }
+    },
+    {
+     "lat": 49.30310662903523,
+     "lon": -123.1306800546251,
+     "point": {
+      "x": 91300,
+      "y": 60178
+     }
+    },
+    {
+     "lat": 49.301668197766205,
+     "lon": -123.13451408205303,
+     "point": {
+      "x": 82398,
+      "y": 65302
+     }
+    },
+    {
+     "lat": 49.29975598431441,
+     "lon": -123.12613848786123,
+     "point": {
+      "x": 101846,
+      "y": 72114
+     }
+    },
+    {
+     "lat": 49.299634364378655,
+     "lon": -123.12128509247478,
+     "point": {
+      "x": 113115,
+      "y": 72547
+     }
+    },
+    {
+     "lat": 49.29960619520646,
+     "lon": -123.13379001924541,
+     "point": {
+      "x": 84079,
+      "y": 72648
+     }
+    },
+    {
+     "lat": 49.29913054667917,
+     "lon": -123.13414455639086,
+     "point": {
+      "x": 83256,
+      "y": 74342
+     }
+    },
+    {
+     "lat": 49.29905793154208,
+     "lon": -123.1206750891925,
+     "point": {
+      "x": 114532,
+      "y": 74601
+     }
+    },
+    {
+     "lat": 49.295573663121964,
+     "lon": -123.15104120435711,
+     "point": {
+      "x": 44022,
+      "y": 87012
+     }
+    },
+    {
+     "lat": 49.295091459181194,
+     "lon": -123.13598610995344,
+     "point": {
+      "x": 78980,
+      "y": 88730
+     }
+    },
+    {
+     "lat": 49.294985445746754,
+     "lon": -123.15001256396323,
+     "point": {
+      "x": 46411,
+      "y": 89108
+     }
+    },
+    {
+     "lat": 49.293751732669826,
+     "lon": -123.14870677517186,
+     "point": {
+      "x": 49443,
+      "y": 93503
+     }
+    },
+    {
+     "lat": 49.29345716,
+     "lon": -123.13827002,
+     "point": {
+      "x": 73677,
+      "y": 94552
+     }
+    },
+    {
+     "lat": 49.293113413609824,
+     "lon": -123.14647218147267,
+     "point": {
+      "x": 54631,
+      "y": 95776
+     }
+    },
+    {
+     "lat": 49.292345397302135,
+     "lon": -123.1469851874114,
+     "point": {
+      "x": 53440,
+      "y": 98512
+     }
+    },
+    {
+     "lat": 49.292326017929625,
+     "lon": -123.14599767463297,
+     "point": {
+      "x": 55733,
+      "y": 98581
+     }
+    },
+    {
+     "lat": 49.291825,
+     "lon": -123.138092,
+     "point": {
+      "x": 74090,
+      "y": 100366
+     }
+    },
+    {
+     "lat": 49.291334384434094,
+     "lon": -123.1232550375787,
+     "point": {
+      "x": 108541,
+      "y": 102114
+     }
+    },
+    {
+     "lat": 49.29067407,
+     "lon": -123.14264686,
+     "point": {
+      "x": 63514,
+      "y": 104466
+     }
+    },
+    {
+     "lat": 49.29064536983438,
+     "lon": -123.12316503926135,
+     "point": {
+      "x": 108750,
+      "y": 104568
+     }
+    },
+    {
+     "lat": 49.29049866,
+     "lon": -123.14022516,
+     "point": {
+      "x": 69137,
+      "y": 105091
+     }
+    },
+    {
+     "lat": 49.29010735949297,
+     "lon": -123.12167903062401,
+     "point": {
+      "x": 112201,
+      "y": 106485
+     }
+    },
+    {
+     "lat": 49.28997735565045,
+     "lon": -123.12537005471899,
+     "point": {
+      "x": 103630,
+      "y": 106948
+     }
+    },
+    {
+     "lat": 49.28977703,
+     "lon": -123.14128655,
+     "point": {
+      "x": 66672,
+      "y": 107661
+     }
+    },
+    {
+     "lat": 49.289447,
+     "lon": -123.132493,
+     "point": {
+      "x": 87091,
+      "y": 108837
+     }
+    },
+    {
+     "lat": 49.28922483,
+     "lon": -123.13854854,
+     "point": {
+      "x": 73030,
+      "y": 109629
+     }
+    },
+    {
+     "lat": 49.2887857,
+     "lon": -123.13969,
+     "point": {
+      "x": 70379,
+      "y": 111193
+     }
+    },
+    {
+     "lat": 49.287535297882734,
+     "lon": -123.14224916999193,
+     "point": {
+      "x": 64437,
+      "y": 115647
+     }
+    },
+    {
+     "lat": 49.28752529728865,
+     "lon": -123.14255817215084,
+     "point": {
+      "x": 63720,
+      "y": 115683
+     }
+    },
+    {
+     "lat": 49.2867384,
+     "lon": -123.136516,
+     "point": {
+      "x": 77749,
+      "y": 118486
+     }
+    },
+    {
+     "lat": 49.28613326803492,
+     "lon": -123.14302017755426,
+     "point": {
+      "x": 62647,
+      "y": 120641
+     }
+    },
+    {
+     "lat": 49.28602527394457,
+     "lon": -123.12092403672209,
+     "point": {
+      "x": 113954,
+      "y": 121026
+     }
+    },
+    {
+     "lat": 49.28571023,
+     "lon": -123.13333675,
+     "point": {
+      "x": 85132,
+      "y": 122148
+     }
+    },
+    {
+     "lat": 49.28566025871612,
+     "lon": -123.14237717569814,
+     "point": {
+      "x": 64140,
+      "y": 122326
+     }
+    },
+    {
+     "lat": 49.285296255875174,
+     "lon": -123.1280300840173,
+     "point": {
+      "x": 97454,
+      "y": 123623
+     }
+    },
+    {
+     "lat": 49.28475995490833,
+     "lon": -123.10180591766984,
+     "point": {
+      "x": 158346,
+      "y": 125533
+     }
+    },
+    {
+     "lat": 49.28451988,
+     "lon": -123.13955439,
+     "point": {
+      "x": 70694,
+      "y": 126389
+     }
+    },
+    {
+     "lat": 49.284006,
+     "lon": -123.097629,
+     "point": {
+      "x": 168045,
+      "y": 128219
+     }
+    },
+    {
+     "lat": 49.283301,
+     "lon": -123.102033,
+     "point": {
+      "x": 157819,
+      "y": 130731
+     }
+    },
+    {
+     "lat": 49.283263,
+     "lon": -123.097852,
+     "point": {
+      "x": 167527,
+      "y": 130866
+     }
+    },
+    {
+     "lat": 49.283174,
+     "lon": -123.093446,
+     "point": {
+      "x": 177757,
+      "y": 131183
+     }
+    },
+    {
+     "lat": 49.28300722094974,
+     "lon": -123.09404187251305,
+     "point": {
+      "x": 176374,
+      "y": 131777
+     }
+    },
+    {
+     "lat": 49.28294420590987,
+     "lon": -123.12996610354612,
+     "point": {
+      "x": 92958,
+      "y": 132002
+     }
+    },
+    {
+     "lat": 49.282808,
+     "lon": -123.093796,
+     "point": {
+      "x": 176945,
+      "y": 132487
+     }
+    },
+    {
+     "lat": 49.282385,
+     "lon": -123.140508,
+     "point": {
+      "x": 68480,
+      "y": 133994
+     }
+    },
+    {
+     "lat": 49.282337,
+     "lon": -123.095427,
+     "point": {
+      "x": 173158,
+      "y": 134165
+     }
+    },
+    {
+     "lat": 49.282333,
+     "lon": -123.118113,
+     "point": {
+      "x": 120481,
+      "y": 134179
+     }
+    },
+    {
+     "lat": 49.28209318599128,
+     "lon": -123.13603714371125,
+     "point": {
+      "x": 78861,
+      "y": 135033
+     }
+    },
+    {
+     "lat": 49.2819511927667,
+     "lon": -123.11005097846787,
+     "point": {
+      "x": 139201,
+      "y": 135539
+     }
+    },
+    {
+     "lat": 49.281931,
+     "lon": -123.129159,
+     "point": {
+      "x": 94832,
+      "y": 135611
+     }
+    },
+    {
+     "lat": 49.281882,
+     "lon": -123.133952,
+     "point": {
+      "x": 83703,
+      "y": 135785
+     }
+    },
+    {
+     "lat": 49.281769090820944,
+     "lon": -123.10448994330177,
+     "point": {
+      "x": 152114,
+      "y": 136188
+     }
+    },
+    {
+     "lat": 49.281754,
+     "lon": -123.097359,
+     "point": {
+      "x": 168672,
+      "y": 136241
+     }
+    },
+    {
+     "lat": 49.281547,
+     "lon": -123.102144,
+     "point": {
+      "x": 157561,
+      "y": 136979
+     }
+    },
+    {
+     "lat": 49.281542,
+     "lon": -123.119937,
+     "point": {
+      "x": 116246,
+      "y": 136997
+     }
+    },
+    {
+     "lat": 49.281473,
+     "lon": -123.104022,
+     "point": {
+      "x": 153200,
+      "y": 137242
+     }
+    },
+    {
+     "lat": 49.281446,
+     "lon": -123.091297,
+     "point": {
+      "x": 182747,
+      "y": 137339
+     }
+    },
+    {
+     "lat": 49.281431,
+     "lon": -123.099907,
+     "point": {
+      "x": 162755,
+      "y": 137392
+     }
+    },
+    {
+     "lat": 49.281386,
+     "lon": -123.097231,
+     "point": {
+      "x": 168969,
+      "y": 137552
+     }
+    },
+    {
+     "lat": 49.281264,
+     "lon": -123.089387,
+     "point": {
+      "x": 187182,
+      "y": 137987
+     }
+    },
+    {
+     "lat": 49.279672,
+     "lon": -123.123513,
+     "point": {
+      "x": 107942,
+      "y": 143658
+     }
+    },
+    {
+     "lat": 49.2792475453812,
+     "lon": -123.12923210062,
+     "point": {
+      "x": 94663,
+      "y": 145170
+     }
+    },
+    {
+     "lat": 49.279211,
+     "lon": -123.105654,
+     "point": {
+      "x": 149411,
+      "y": 145300
+     }
+    },
+    {
+     "lat": 49.27900682012942,
+     "lon": -123.13792016443693,
+     "point": {
+      "x": 74489,
+      "y": 146028
+     }
+    },
+    {
+     "lat": 49.27900212016302,
+     "lon": -123.1380051652894,
+     "point": {
+      "x": 74292,
+      "y": 146044
+     }
+    },
+    {
+     "lat": 49.27894833743796,
+     "lon": -123.08942685427833,
+     "point": {
+      "x": 187090,
+      "y": 146236
+     }
+    },
+    {
+     "lat": 49.278917130264055,
+     "lon": -123.10617896100499,
+     "point": {
+      "x": 148192,
+      "y": 146347
+     }
+    },
+    {
+     "lat": 49.27805711332229,
+     "lon": -123.10355994686793,
+     "point": {
+      "x": 154273,
+      "y": 149411
+     }
+    },
+    {
+     "lat": 49.277664,
+     "lon": -123.123678,
+     "point": {
+      "x": 107559,
+      "y": 150811
+     }
+    },
+    {
+     "lat": 49.2775724,
+     "lon": -123.087389,
+     "point": {
+      "x": 191822,
+      "y": 151137
+     }
+    },
+    {
+     "lat": 49.277097085980934,
+     "lon": -123.12378107952713,
+     "point": {
+      "x": 107320,
+      "y": 152830
+     }
+    },
+    {
+     "lat": 49.276845069596696,
+     "lon": -123.15172825900372,
+     "point": {
+      "x": 42427,
+      "y": 153728
+     }
+    },
+    {
+     "lat": 49.27664197562022,
+     "lon": -123.12426708261285,
+     "point": {
+      "x": 106191,
+      "y": 154452
+     }
+    },
+    {
+     "lat": 49.27601569903952,
+     "lon": -123.08556206292319,
+     "point": {
+      "x": 196064,
+      "y": 156683
+     }
+    },
+    {
+     "lat": 49.27521804024948,
+     "lon": -123.13975418570803,
+     "point": {
+      "x": 70230,
+      "y": 159524
+     }
+    },
+    {
+     "lat": 49.27506635498275,
+     "lon": -123.09310688779313,
+     "point": {
+      "x": 178545,
+      "y": 160064
+     }
+    },
+    {
+     "lat": 49.27493305453203,
+     "lon": -123.08667384655139,
+     "point": {
+      "x": 193482,
+      "y": 160539
+     }
+    },
+    {
+     "lat": 49.27478748031104,
+     "lon": -123.153186687643,
+     "point": {
+      "x": 39040,
+      "y": 161058
+     }
+    },
+    {
+     "lat": 49.27448261571296,
+     "lon": -123.15380496982891,
+     "point": {
+      "x": 37605,
+      "y": 162144
+     }
+    },
+    {
+     "lat": 49.27436956341148,
+     "lon": -123.10299407627441,
+     "point": {
+      "x": 155587,
+      "y": 162547
+     }
+    },
+    {
+     "lat": 49.27391462297168,
+     "lon": -123.11304201854614,
+     "point": {
+      "x": 132256,
+      "y": 164167
+     }
+    },
+    {
+     "lat": 49.273801,
+     "lon": -123.098856,
+     "point": {
+      "x": 165196,
+      "y": 164572
+     }
+    },
+    {
+     "lat": 49.2737142,
+     "lon": -123.1527806,
+     "point": {
+      "x": 39983,
+      "y": 164881
+     }
+    },
+    {
+     "lat": 49.2733345,
+     "lon": -123.131579,
+     "point": {
+      "x": 89213,
+      "y": 166234
+     }
+    },
+    {
+     "lat": 49.2730368,
+     "lon": -123.098886,
+     "point": {
+      "x": 165126,
+      "y": 167294
+     }
+    },
+    {
+     "lat": 49.2729040014691,
+     "lon": -123.11463403132457,
+     "point": {
+      "x": 128559,
+      "y": 167767
+     }
+    },
+    {
+     "lat": 49.27249998987751,
+     "lon": -123.12327408831909,
+     "point": {
+      "x": 108497,
+      "y": 169206
+     }
+    },
+    {
+     "lat": 49.27234240595487,
+     "lon": -123.10941362001645,
+     "point": {
+      "x": 140681,
+      "y": 169768
+     }
+    },
+    {
+     "lat": 49.27218289136859,
+     "lon": -123.10573882205857,
+     "point": {
+      "x": 149214,
+      "y": 170336
+     }
+    },
+    {
+     "lat": 49.271907974746064,
+     "lon": -123.12977813047853,
+     "point": {
+      "x": 93395,
+      "y": 171315
+     }
+    },
+    {
+     "lat": 49.2717379729765,
+     "lon": -123.12570510564845,
+     "point": {
+      "x": 102852,
+      "y": 171921
+     }
+    },
+    {
+     "lat": 49.271674,
+     "lon": -123.167863,
+     "point": {
+      "x": 4962,
+      "y": 172149
+     }
+    },
+    {
+     "lat": 49.271398,
+     "lon": -123.099444,
+     "point": {
+      "x": 163830,
+      "y": 173132
+     }
+    },
+    {
+     "lat": 49.27115666646443,
+     "lon": -123.11019100783243,
+     "point": {
+      "x": 138876,
+      "y": 173992
+     }
+    },
+    {
+     "lat": 49.27109595186446,
+     "lon": -123.14619023821574,
+     "point": {
+      "x": 55286,
+      "y": 174208
+     }
+    },
+    {
+     "lat": 49.269566,
+     "lon": -123.136177,
+     "point": {
+      "x": 78537,
+      "y": 179658
+     }
+    },
+    {
+     "lat": 49.26922691690112,
+     "lon": -123.13401616561772,
+     "point": {
+      "x": 83554,
+      "y": 180866
+     }
+    }
+   ]
+  }
+ }
+}

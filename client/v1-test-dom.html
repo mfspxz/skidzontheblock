@@ -1,0 +1,48 @@
+[16324:16196:1122/174618.226:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>V1 TESTS PASS 12</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-game-ready="true" data-v1-tests="pass">
+  <main id="game-shell">
+    <canvas id="game" width="960" height="540" aria-label="SKIDZ ON THE BLOCK game canvas"></canvas>
+    <section id="hud" aria-live="polite">
+      <div id="hud-bar">
+        <div id="hud-resources"></div>
+        <div id="hud-day"></div>
+        <div id="hud-rep"></div>
+      </div>
+      <div id="prompt"></div>
+    </section>
+    <section id="menu" class="hidden" aria-live="assertive"></section>
+    <section id="touch-controls" aria-label="Touch controls">
+      <div id="joystick-zone" aria-label="Movement joystick">
+        <div id="joystick"><div id="joystick-knob"></div></div>
+      </div>
+      <div id="touch-buttons">
+        <button id="action-journal" data-action="journal" type="button">J</button>
+        <button id="action-mute" data-action="mute" type="button">M</button>
+        <button id="action-interact" data-action="interact" type="button">E</button>
+        <button id="action-action" data-action="action" class="primary" type="button">ACT</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/main.js"></script>
+
+
+<pre id="v1-test-results" style="position: fixed; inset: 0px; z-index: 99999; background: rgb(16, 16, 24); color: rgb(224, 247, 128); padding: 24px; font: 16px monospace; white-space: pre-wrap; overflow: auto;">PASS game boots into playable V1 with recurring cast
+PASS keyboard movement updates the real player
+PASS Mira soup mission and Eileen reward
+PASS Marty investment pays once
+PASS bicycle mount, speed and safe dismount
+PASS Brisket ball pickup, chase and return
+PASS digging and phone resale form an economy loop
+PASS SkyTrain fast travel works
+PASS hazard damage and respawn consequences
+PASS pause and resume preserve play state
+PASS original music, SFX and voice files are deployable
+PASS original SVG art is deployable</pre></body></html>

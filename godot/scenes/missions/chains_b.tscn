@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/missions/chains_b.gd" id="1_chains_b"]
+
+[node name="ChainsB" type="Node2D"]
+
+[node name="SkytrainIsLateAgain" type="Node2D" parent="."]
+position = Vector2(760, 360)
+script = ExtResource("1_chains_b")
+mission_id = "skytrain_is_late_again"
+
+[node name="MobilityScooterGrandPrix" type="Node2D" parent="."]
+position = Vector2(560, 800)
+script = ExtResource("1_chains_b")
+mission_id = "mobility_scooter_grand_prix"

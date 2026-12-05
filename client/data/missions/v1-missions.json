@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "source": "Original fictional offline mission data",
+  "missions": [
+    {
+      "id": "fairy_phone",
+      "title": "FAIRY PHONE",
+      "auto_complete": false,
+      "speaker": "FAIRY PHONE",
+      "briefing": "A tiny phone rings beside the curb. It has no buttons, three voices, and one last call to make.",
+      "completion_text": "The fairy phone finally reaches its owner. The ringing stops; the neighborhood somehow gets louder.",
+      "after_text": "The tiny phone is quiet. It left a sparkle-shaped smudge and excellent voicemail manners.",
+      "objectives": [
+        {
+          "id": "answer_fairy_phone",
+          "prompt": "Answer the tiny ringing phone",
+          "complete_text": "Call one answered. The caller knows your cousin. Obviously.",
+          "dialogue": [
+            "PHONE: Ding-a-ling! You found the fairy phone. Please do not ask where the buttons are.",
+            "DAVE: I was going to ask why it is wearing a thimble.",
+            "PHONE: That is formalwear. Take a message: the Waldorf situation has become a whole situation."
+          ]
+        },
+        {
+          "id": "return_the_call",
+          "prompt": "Return the fairy phone's call",
+          "complete_text": "Call two escalates from a wrong number to an extremely small conference call.",
+          "dialogue": [
+            "PHONE: Conference call! Your cousin, the Waldorf desk, and a pigeon with hiring authority are now connected.",
+            "COUSIN ON PHONE: Tell Dave the glitter is a deposit, not evidence.",
+            "DAVE: Put the pigeon on. It is the only one making sense."
+          ]
+        },
+        {
+          "id": "deliver_the_message",
+          "prompt": "Deliver the message to the right tiny caller",
+          "complete_text": "Call three reaches its owner. The fairy phone has achieved closure and a full battery.",
+          "dialogue": [
+            "PHONE: FINAL CALL. Message received. You are officially not the worst human who answered me today.",
+            "DAVE: That is the nicest thing a telephone has ever said to me.",
+            "PHONE: Tell the Waldorf I sent you. And hang up gently. I have feelings and no warranty."
+          ]
+        }
+      ],
+      "reward": {
+        "cash": 25,
+        "relationships": { "mira": 1 }
+      }
+    },
+    {
+      "id": "soup_courier",
+      "title": "SOUP, NOT EXCUSES",
+      "auto_complete": true,
+      "speaker": "MIRA",
+      "briefing": "Mira has a hot soup for Eileen near Hastings and Main. She pays twenty. Do not eat the merchandise.",
+      "completion_text": "Hot soup and no excuses. Eileen pays $20 and upgrades you to neighborhood legend adjacent.",
+      "after_text": "Soup delivered. Eileen has the lunch and you have disturbing church-basement credibility.",
+      "objectives": [
+        {
+          "id": "collect_soup",
+          "prompt": "Collect Mira's soup",
+          "complete_text": "Soup acquired. Eileen is near Hastings and Main.",
+          "grant": { "items": { "soup": 1 } },
+          "dialogue": [
+            "MIRA: Take this soup to Eileen near Hastings and Main. She pays twenty. Do not eat the merchandise.",
+            "DAVE: A delivery with one ingredient and no doctrinal disagreement. Finally."
+          ]
+        },
+        {
+          "id": "deliver_soup",
+          "prompt": "Deliver the soup to Eileen",
+          "requires_context": { "recipient": "eileen" },
+          "consume": { "items": { "soup": 1 } },
+          "complete_text": "Eileen receives the soup while it is still emotionally and thermally warm.",
+          "dialogue": [
+            "EILEEN: Hot soup and no excuses. You are learning, dear. Twenty dollars.",
+            "MIRA: A completed errand. Try not to put it on your financial disclosure."
+          ]
+        }
+      ],
+      "reward": { "cash": 20 }
+    }
+  ]
+}

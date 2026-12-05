@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="48" viewBox="0 0 32 48" shape-rendering="crispEdges">
+  <title>Night worker — original top-down pedestrian pixel art</title>
+  <g fill="#171426" opacity="0.3"><rect x="5" y="43" width="22" height="3"/><rect x="3" y="45" width="26" height="1"/></g>
+  <g fill="#171426"><rect x="9" y="3" width="15" height="3"/><rect x="7" y="6" width="18" height="13"/><rect x="9" y="19" width="15" height="4"/><rect x="5" y="22" width="23" height="14"/><rect x="8" y="35" width="7" height="9"/><rect x="18" y="35" width="7" height="9"/><rect x="1" y="25" width="5" height="13"/></g>
+  <g fill="#FF941F"><rect x="9" y="4" width="14" height="4"/><rect x="7" y="7" width="5" height="4"/><rect x="6" y="5" width="5" height="2"/><rect x="20" y="6" width="4" height="3"/></g>
+  <g fill="#B85C27"><rect x="8" y="9" width="4" height="7"/><rect x="21" y="9" width="3" height="7"/><rect x="11" y="5" width="9" height="2"/></g>
+  <g fill="#704432"><rect x="11" y="10" width="11" height="9"/><rect x="5" y="32" width="4" height="3"/><rect x="24" y="32" width="4" height="3"/></g>
+  <g fill="#C9825B"><rect x="12" y="10" width="9" height="8"/><rect x="13" y="17" width="7" height="3"/><rect x="6" y="32" width="3" height="2"/><rect x="24" y="32" width="3" height="2"/></g>
+  <g fill="#F0B27E"><rect x="13" y="11" width="7" height="3"/><rect x="15" y="14" width="3" height="3"/></g>
+  <g fill="#171426"><rect x="13" y="14" width="2" height="1"/><rect x="19" y="14" width="2" height="1"/><rect x="15" y="18" width="4" height="1"/></g>
+  <g fill="#32485C"><rect x="8" y="22" width="17" height="13"/><rect x="5" y="24" width="4" height="9"/><rect x="24" y="23" width="4" height="10"/></g>
+  <g fill="#47708A"><rect x="9" y="23" width="4" height="10"/><rect x="6" y="24" width="2" height="7"/><rect x="21" y="23" width="3" height="10"/></g>
+  <g fill="#F5E84A"><rect x="8" y="26" width="17" height="2"/><rect x="6" y="27" width="2" height="2"/><rect x="25" y="27" width="2" height="2"/></g>
+  <g fill="#D7D4BF"><rect x="8" y="27" width="17" height="1"/><rect x="14" y="22" width="3" height="3"/></g>
+  <g fill="#171426"><rect x="16" y="24" width="1" height="10"/><rect x="11" y="30" width="3" height="3"/><rect x="20" y="30" width="3" height="3"/></g>
+  <g fill="#28D6DC"><rect x="12" y="30" width="1" height="1"/><rect x="21" y="30" width="1" height="1"/></g>
+  <g fill="#77717B"><rect x="2" y="27" width="3" height="9"/><rect x="1" y="29" width="5" height="5"/></g>
+  <g fill="#D7D4BF"><rect x="2" y="25" width="3" height="3"/><rect x="2" y="29" width="2" height="5"/></g>
+  <g fill="#E927A9"><rect x="2" y="26" width="3" height="1"/></g>
+  <g fill="#263B5B"><rect x="9" y="35" width="5" height="7"/><rect x="19" y="35" width="5" height="7"/></g>
+  <g fill="#242037"><rect x="7" y="41" width="8" height="3"/><rect x="18" y="41" width="8" height="3"/></g>
+  <g fill="#77717B"><rect x="8" y="41" width="6" height="1"/><rect x="19" y="41" width="6" height="1"/></g>
+</svg>

@@ -1,0 +1,944 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-23T01:47:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1452596620,
+  "lat": 49.2793751,
+  "lon": -123.1008554,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "178",
+    "addr:province": "BC",
+    "addr:street": "Keefer Street",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Pharmatrust Pharmacy",
+    "phone": "+1-604-694-0933"
+  }
+},
+{
+  "type": "node",
+  "id": 2562586377,
+  "lat": 49.2793756,
+  "lon": -123.0874480,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "799",
+    "addr:street": "Keefer Street",
+    "name": "Wilder Snail",
+    "note": "The Wilder Snail is a popular local grocery store and cafe in Strathcona, and the first grocery store in Canada to accept Bitcoin using the Co-op's POS system. The owner, Boyd Thomson, is passionate about environmental and other causes, and the Snail has",
+    "opening_hours": "Mo-Fr 08:00-18:00; Sa-Su 09:00-18:00",
+    "phone": "+1-604-216-0640",
+    "shop": "convenience",
+    "website": "https://www.wildersnail.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2970950796,
+  "lat": 49.2712237,
+  "lon": -123.1058535,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1622",
+    "addr:postcode": "V5Y 0E4",
+    "addr:province": "BC",
+    "addr:street": "Salt Street",
+    "amenity": "pharmacy",
+    "brand": "London Drugs",
+    "brand:wikidata": "Q3258955",
+    "brand:wikipedia": "en:London Drugs",
+    "check_date:opening_hours": "2026-02-27",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "gst_number": "R103378972",
+    "healthcare": "pharmacy",
+    "name": "London Drugs",
+    "note": "Pharmacy, Appliances, Electronics, Cameras, Computers, PhotoLab",
+    "opening_hours": "Mo-Sa 09:00-21:00; Su 10:00-20:00",
+    "operator": "London Drugs",
+    "payment:interac": "yes",
+    "phone": "+1-604-448-4882",
+    "store_name": "Olympic Village",
+    "website": "https://www.londondrugs.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3235442692,
+  "lat": 49.2809701,
+  "lon": -123.1078340,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "108",
+    "addr:province": "BC",
+    "addr:street": "West Pender Street",
+    "amenity": "cafe",
+    "brand": "Tim Hortons",
+    "brand:wikidata": "Q175106",
+    "brand:wikipedia": "en:Tim Hortons",
+    "check_date": "2026-11-05",
+    "cuisine": "coffee_shop",
+    "drive_through": "no",
+    "name": "Tim Hortons",
+    "opening_hours": "24/7",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3719407591,
+  "lat": 49.2822402,
+  "lon": -123.1092853,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "166",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "check_date": "2026-01-28",
+    "name": "Victory Smoke and Convenience",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 3719409504,
+  "lat": 49.2822169,
+  "lon": -123.1091514,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "162",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "check_date": "2026-01-28",
+    "name": "Krave Smoke - Vape & Convenience",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 3753957572,
+  "lat": 49.2837860,
+  "lon": -123.1118241,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "450",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "name": "My Convenience Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 3786978105,
+  "lat": 49.2794688,
+  "lon": -123.1078470,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "623",
+    "addr:postcode": "V6B 0J4",
+    "addr:province": "BC",
+    "addr:street": "Abbott Street",
+    "alt_name": "Your Local Convenience Store",
+    "name": "Neotown",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 3789321343,
+  "lat": 49.2815564,
+  "lon": -123.1024544,
+  "tags": {
+    "name": "Vancity Corner Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 3931566491,
+  "lat": 49.2802877,
+  "lon": -123.1074000,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:province": "BC",
+    "addr:street": "Abbott Street",
+    "addr:unit": "1075",
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "brand:wikipedia": "en:7-Eleven",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 3940617014,
+  "lat": 49.2828522,
+  "lon": -123.1070230,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "303",
+    "addr:province": "BC",
+    "addr:street": "Abbott Street",
+    "name": "Express News",
+    "opening_hours": "Mo-Th 08:00-00:00; Sa 09:00-02:00; Su 09:00-00:00; Fr 08:00-02:00",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 3940619793,
+  "lat": 49.2815809,
+  "lon": -123.1072230,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "420",
+    "addr:province": "BC",
+    "addr:street": "Abbott Street",
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Wellness Pharmacy",
+    "phone": "+1-604-681-2272",
+    "website": "https://www.wellpharmacy.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4461277198,
+  "lat": 49.2800324,
+  "lon": -123.0999895,
+  "tags": {
+    "addr:housenumber": "515",
+    "addr:street": "Main Street",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Corning Drugs",
+    "name:en": "Corning Drugs"
+  }
+},
+{
+  "type": "node",
+  "id": 4461291589,
+  "lat": 49.2798545,
+  "lon": -123.0999950,
+  "tags": {
+    "addr:housenumber": "535",
+    "addr:street": "Main Street",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Low Cost Western Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 4731543620,
+  "lat": 49.2801298,
+  "lon": -123.1066456,
+  "tags": {
+    "addr:unit": "1187",
+    "name": "Express News",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 4731545724,
+  "lat": 49.2803551,
+  "lon": -123.1063062,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "88",
+    "addr:street": "West Pender Street",
+    "level": "0",
+    "name": "Yoko Yaya",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 4993915651,
+  "lat": 49.2813527,
+  "lon": -123.0916951,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "577",
+    "addr:province": "BC",
+    "addr:street": "East Hastings Street",
+    "name": "Princess Market",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5581881778,
+  "lat": 49.2731129,
+  "lon": -123.1007099,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "195",
+    "addr:province": "BC",
+    "addr:street": "Terminal Avenue",
+    "amenity": "cafe",
+    "brand": "Tim Hortons",
+    "brand:wikidata": "Q175106",
+    "brand:wikipedia": "en:Tim Hortons",
+    "cuisine": "coffee_shop",
+    "drive_through": "no",
+    "indoor_seating": "yes",
+    "name": "Tim Hortons",
+    "opening_hours": "Mo-Su 05:00-23:00",
+    "outdoor_seating": "no",
+    "phone": "+1-604-806-5256",
+    "smoking": "no",
+    "takeaway": "yes",
+    "website": "https://locations.timhortons.ca/en/bc/vancouver/195-terminal-ave/"
+  }
+},
+{
+  "type": "node",
+  "id": 6374315523,
+  "lat": 49.2699809,
+  "lon": -123.1009644,
+  "tags": {
+    "amenity": "pharmacy",
+    "branch": "Olympic Village",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "yYoung Medicine Mart",
+    "opening_hours": "Mo-Fr 09:00-17:00; Sa,Su 09:00-16:00",
+    "phone": "+1-604-658-8881",
+    "website": "https://yyoungpharmacy.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7226598726,
+  "lat": 49.2811273,
+  "lon": -123.0988174,
+  "tags": {
+    "addr:housenumber": "232",
+    "addr:street": "East Hastings Street",
+    "amenity": "pharmacy",
+    "check_date": "2025-07-02",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Garlane Pharmacy",
+    "opening_hours": "Mo-Fr 09:30-18:00; Sa-Su 09:30-17:00",
+    "phone": "+1-604-684-6720",
+    "website": "https://oatrx.ca/pharmacy/garlane-pharmacy-ltd-vancouver"
+  }
+},
+{
+  "type": "node",
+  "id": 8487554545,
+  "lat": 49.2825678,
+  "lon": -123.1041250,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1",
+    "addr:postcode": "V6A 4H3",
+    "addr:province": "BC",
+    "addr:street": "East Cordova Street",
+    "addr:unit": "130",
+    "amenity": "pharmacy",
+    "check_date": "2026-10-08",
+    "check_date:opening_hours": "2023-10-22",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Omnicare Pharmacy Ltd",
+    "opening_hours": "06:30-17:00",
+    "phone": "+1-604-633-1289",
+    "website": "https://www.omnicarepharmacy.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8487554546,
+  "lat": 49.2822673,
+  "lon": -123.1041310,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "302",
+    "addr:postcode": "V6A 4G8",
+    "addr:province": "BC",
+    "addr:street": "Carrall Street",
+    "check_date": "2026-11-09",
+    "name": "Carrall Supermarket",
+    "phone": "+1-604-632-0366",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 8913557682,
+  "lat": 49.2793463,
+  "lon": -123.0993372,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "206",
+    "addr:province": "BC",
+    "addr:street": "Keefer Street",
+    "amenity": "cafe",
+    "brand": "Tim Hortons",
+    "brand:wikidata": "Q175106",
+    "brand:wikipedia": "en:Tim Hortons",
+    "cuisine": "coffee_shop",
+    "drive_through": "no",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "name": "Tim Hortons",
+    "opening_hours": "Mo-Fr 05:30-22:00; Sa 05:00-20:00; Su 06:00-22:00",
+    "outdoor_seating": "no",
+    "phone": "+1-604-631-3955",
+    "takeaway": "yes",
+    "website": "https://locations.timhortons.ca/en/bc/vancouver/206-keefer-street/"
+  }
+},
+{
+  "type": "node",
+  "id": 8942482418,
+  "lat": 49.2815220,
+  "lon": -123.0986155,
+  "tags": {
+    "addr:housenumber": "239",
+    "addr:street": "East Hastings Street",
+    "name": "KGS Convenience",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 9032721610,
+  "lat": 49.2811117,
+  "lon": -123.0956140,
+  "tags": {
+    "addr:housenumber": "398",
+    "addr:street": "East Hastings Street",
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Eastside Pharmacy Ltd.",
+    "opening_hours": "Mo-Fr 09:00-17:00; Sa-Su 09:00-13:00; PH 09:00-13:00",
+    "phone": "+1-604-255-1714",
+    "website": "https://eastside-pharmacy.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9032723545,
+  "lat": 49.2812351,
+  "lon": -123.1020834,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "100",
+    "addr:province": "BC",
+    "addr:street": "East Hastings Street",
+    "amenity": "fast_food",
+    "atm": "yes",
+    "indoor_seating": "yes",
+    "name": "New Brandiz Fast Food",
+    "opening_hours": "Mo-Fr 10:00-01:00",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9032748247,
+  "lat": 49.2809461,
+  "lon": -123.0874690,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "CareRx"
+  }
+},
+{
+  "type": "node",
+  "id": 10314988415,
+  "lat": 49.2824255,
+  "lon": -123.0998807,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "249",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "name": "Main Mini Mart",
+    "opening_hours": "Mo-Su 06:00-02:00",
+    "phone": "+1-604-620-4999",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10925690442,
+  "lat": 49.2815137,
+  "lon": -123.0998989,
+  "tags": {
+    "addr:housenumber": "199",
+    "addr:street": "East Hastings Street",
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Owl Drugs",
+    "opening_hours": "Mo-Fr 07:00-17:00; Sa-Su 07:00-14:00",
+    "phone": "+1-604-681-3024"
+  }
+},
+{
+  "type": "node",
+  "id": 11057576996,
+  "lat": 49.2802229,
+  "lon": -123.0975422,
+  "tags": {
+    "addr:housenumber": "296",
+    "addr:street": "East Pender Street",
+    "name": "Jong Wah Company",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 11062762228,
+  "lat": 49.2815112,
+  "lon": -123.1005079,
+  "tags": {
+    "addr:housenumber": "179",
+    "addr:street": "East Hastings Street",
+    "name": "Washington Community Market",
+    "opening_hours": "Mo-Fr 09:00-18:00; Sa 10:00-17:00",
+    "phone": "+1-604-428-9605",
+    "shop": "convenience",
+    "website": "https://washingtoncommunitymarket.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 11062762230,
+  "lat": 49.2807922,
+  "lon": -123.0999781,
+  "tags": {
+    "addr:housenumber": "465",
+    "addr:street": "Main Street",
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Sam's Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 11124348948,
+  "lat": 49.2799718,
+  "lon": -123.0999620,
+  "tags": {
+    "addr:housenumber": "523",
+    "addr:street": "Main Street",
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Stepping Stone Pharmacy",
+    "opening_hours": "Mo-Fr 07:30-16:30; Sa-Su 07:30-14:00",
+    "phone": "+1-604-282-3973",
+    "website": "https://www.bcintegrativerehab.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11506478042,
+  "lat": 49.2807839,
+  "lon": -123.0993865,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "418",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "name": "Super Convenience",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 11514535413,
+  "lat": 49.2818942,
+  "lon": -123.1057750,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "33",
+    "addr:province": "BC",
+    "addr:street": "West Hastings Street",
+    "check_date": "2026-01-28",
+    "name": "Bazaar Smoke & Convenience",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 11566622552,
+  "lat": 49.2744437,
+  "lon": -123.1003331,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1149",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "pharmacy",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "IIDA Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 11568477921,
+  "lat": 49.2796913,
+  "lon": -123.1098414,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Tim Hortons",
+    "brand:wikidata": "Q175106",
+    "cuisine": "coffee_shop",
+    "drive_through": "no",
+    "indoor_seating": "no",
+    "name": "Tim Hortons",
+    "opening_hours": "Mo-Fr 06:00-23:00; Sa 07:00-23:00; Su 08:00-23:00",
+    "outdoor_seating": "no",
+    "takeaway": "only"
+  }
+},
+{
+  "type": "node",
+  "id": 11762237833,
+  "lat": 49.2732926,
+  "lon": -123.1003446,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1275",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "name": "Main Food Store",
+    "opening_hours": "24/7",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1-604-688-7260",
+    "shop": "convenience",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11943216510,
+  "lat": 49.2784328,
+  "lon": -123.0984770,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "236",
+    "addr:province": "BC",
+    "addr:street": "East Georgia Street",
+    "addr:unit": "102",
+    "amenity": "pharmacy",
+    "check_date": "2026-05-02",
+    "check_date:opening_hours": "2026-03-14",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Corning Drugs",
+    "opening_hours": "Mo-Fr 10:00-18:00; Sa 09:30-14:30",
+    "phone": "+1-604-685-7609"
+  }
+},
+{
+  "type": "node",
+  "id": 12215549759,
+  "lat": 49.2809742,
+  "lon": -123.0784540,
+  "tags": {
+    "brand": "On the Run",
+    "brand:wikidata": "Q16931259",
+    "name": "On the Run",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 12718053076,
+  "lat": 49.2787393,
+  "lon": -123.1094904,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Costco",
+    "brand:wikidata": "Q715583",
+    "healthcare": "pharmacy",
+    "name": "Costco Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 12794090565,
+  "lat": 49.2822000,
+  "lon": -123.1005206,
+  "tags": {
+    "addr:housenumber": "160",
+    "addr:street": "East Cordova Street",
+    "name": "Fresh Mart",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 12895911447,
+  "lat": 49.2759223,
+  "lon": -123.1001958,
+  "tags": {
+    "addr:housenumber": "1001",
+    "addr:street": "Main Street",
+    "name": "Vibe & Bite",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13305188086,
+  "lat": 49.2808655,
+  "lon": -123.1042030,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "488",
+    "addr:province": "BC",
+    "addr:street": "Carrall Street",
+    "amenity": "pub",
+    "name": "The West Pub",
+    "phone": "+1-778-379-2606"
+  }
+},
+{
+  "type": "node",
+  "id": 13305188096,
+  "lat": 49.2799207,
+  "lon": -123.0999885,
+  "tags": {
+    "addr:housenumber": "533",
+    "addr:street": "Main Street",
+    "name": "Mr Jones Convenience Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13323676875,
+  "lat": 49.2827835,
+  "lon": -123.0998458,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "223",
+    "addr:province": "BC",
+    "addr:street": "Main Street",
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "SRx Pharmacy",
+    "phone": "+1-604-891-1480",
+    "website": "http://pierhealth.ca/"
+  }
+},
+{
+  "type": "node",
+  "id": 13323676886,
+  "lat": 49.2795647,
+  "lon": -123.0985457,
+  "tags": {
+    "name": "Xiang Wang Enterprise Inc",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13336561244,
+  "lat": 49.2809839,
+  "lon": -123.0893152,
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "702",
+    "addr:province": "BC",
+    "addr:street": "East Hastings Street",
+    "name": "Khwaja Convenience Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13828482781,
+  "lat": 49.2811366,
+  "lon": -123.0985017,
+  "tags": {
+    "addr:housenumber": "242",
+    "addr:street": "East Hastings Street",
+    "check_date": "2024-01-24",
+    "name": "Avella Foods",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "way",
+  "id": 136571595,
+  "center": {
+    "lat": 49.2719049,
+    "lon": -123.1007208
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "1527",
+    "addr:postcode": "V6A 2W5",
+    "addr:street": "Main Street",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "brand:wikipedia": "en:McDonald's",
+    "building": "retail",
+    "cuisine": "burger",
+    "diet:vegan": "no",
+    "diet:vegetarian": "yes",
+    "drive_through": "yes",
+    "indoor_seating": "yes",
+    "name": "McDonald's",
+    "opening_hours": "24/7",
+    "outdoor_seating": "no",
+    "phone": "+1-604-718-1075",
+    "smoking": "no",
+    "takeaway": "yes",
+    "website": "https://www.mcdonalds.com/ca/en-ca/location/vancouver/terminal/1527-main-st/2143.html"
+  }
+},
+{
+  "type": "way",
+  "id": 144308977,
+  "center": {
+    "lat": 49.2721453,
+    "lon": -123.0976969
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "306",
+    "addr:province": "BC",
+    "addr:street": "Terminal Avenue",
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "brand": "Tim Hortons",
+    "brand:wikidata": "Q175106",
+    "brand:wikipedia": "en:Tim Hortons",
+    "building": "retail",
+    "check_date": "2026-06-07",
+    "cuisine": "coffee_shop",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "name": "Tim Hortons",
+    "opening_hours": "Mo-Su 12:00-12:00",
+    "outdoor_seating": "no",
+    "smoking": "no",
+    "takeaway": "yes",
+    "website": "https://locations.timhortons.ca/en/bc/vancouver/306-terminal-ave/"
+  }
+},
+{
+  "type": "way",
+  "id": 455676508,
+  "center": {
+    "lat": 49.2833285,
+    "lon": -123.0938948
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "461",
+    "addr:street": "Powell Street",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Gah Lok Dim Sum",
+    "opening_hours": "Mo-Sa 09:30-21:30; Su 10:00-18:00",
+    "phone": "+1-604-873-2233",
+    "shop": "convenience",
+    "website": "http://www.gahlokdimsum.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1524393453,
+  "center": {
+    "lat": 49.2694175,
+    "lon": -123.1014741
+  },
+  "tags": {
+    "building": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "way",
+  "id": 1534328581,
+  "center": {
+    "lat": 49.2798387,
+    "lon": -123.1068143
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "88",
+    "addr:postcode": "V6B 6N9",
+    "addr:province": "BC",
+    "addr:street": "West Pender Street",
+    "addr:unit": "1173;1175",
+    "amenity": "pharmacy",
+    "brand": "Rexall",
+    "brand:wikidata": "Q39045377",
+    "brand:wikipedia": "en:Rexall",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "indoor": "room",
+    "level": "0",
+    "name": "Rexall",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "phone": "+1-604-683-4244",
+    "post_office": "post_partner",
+    "post_office:website": "https://www.canadapost-postescanada.ca/cpc/en/tools/find-a-post-office.page?outletId=106837&detail=true",
+    "website": "https://www.rexall.ca/storelocator/store/7182"
+  }
+},
+{
+  "type": "way",
+  "id": 1535117524,
+  "center": {
+    "lat": 49.2808013,
+    "lon": -123.1072032
+  },
+  "tags": {
+    "addr:city": "Vancouver",
+    "addr:housenumber": "88",
+    "addr:street": "West Pender Street",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "brand:wikipedia": "en:McDonald's",
+    "check_date": "2026-04-04",
+    "cuisine": "burger",
+    "drive_through": "no",
+    "indoor": "room",
+    "level": "0",
+    "name": "McDonald's",
+    "name:en": "McDonald's",
+    "opening_hours": "Su-Th 06:00-23:00; Fr-Sa 00:00-24:00",
+    "takeaway": "yes"
+  }
+}
+
+  ]
+}

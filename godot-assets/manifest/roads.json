@@ -1,0 +1,13 @@
+{
+  "id": "a12_roads",
+  "version": 1,
+  "tile_size": 32,
+  "format": "svg",
+  "shape_rendering": "crispEdges",
+  "seamless": true,
+  "tiles": {
+    "road": "assets/art/roads/road.svg",
+    "sidewalk": "assets/art/roads/sidewalk.svg",
+    "crossing": "assets/art/roads/crossing.svg"
+  }
+}

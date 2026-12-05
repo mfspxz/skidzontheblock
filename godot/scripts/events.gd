@@ -1,0 +1,23 @@
+extends Node
+
+signal run_reset
+signal cash_changed(balance: int, delta: int, reason: String)
+signal inventory_changed(item_id: String, quantity: int)
+signal health_changed(current: int, maximum: int)
+signal player_died(source: String)
+signal player_respawned(position: Vector2)
+signal relationship_changed(npc_id: String, value: int, delta: int)
+signal flag_changed(flag_id: String, value: bool)
+signal clue_discovered(clue_id: String)
+signal favor_completed(favor_id: String)
+signal notification_requested(text: String, tone: String)
+signal dialogue_requested(npc_id: String, lines: Array)
+signal dialogue_finished(npc_id: String)
+signal interaction_requested(actor: Node)
+signal mission_started(mission_id: String)
+signal mission_advanced(mission_id: String, objective_id: String)
+signal mission_completed(mission_id: String, reward: Dictionary)
+signal music_requested(cue_id: String)
+signal audio_requested(cue_id: String)
+signal pause_changed(paused: bool)
+signal transit_status_changed(mode: String, detail: String)

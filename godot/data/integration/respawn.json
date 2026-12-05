@@ -1,0 +1,10 @@
+{
+  "death_seconds": 0.85,
+  "respawn_seconds": 2.4,
+  "colors": {
+    "ink": "#171329",
+    "paper": "#fff3cc",
+    "death": "#ff477e",
+    "respawn": "#28d6dc"
+  }
+}

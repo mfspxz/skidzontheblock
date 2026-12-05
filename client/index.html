@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>SkidZ on the Block</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* The account panel (Closure Lane F, Unit 1): a DOM
+       surface because a recovery code has to be copyable —
+       canvas pixels are not. Styled here, not in style.css:
+       this panel is the shell's, and it carries its own
+       rules. Identity discipline matches the frame: ink
+       ground, pink rule, paper text, phosphor accents. */
+    #account-panel {
+      position: fixed; inset: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(7, 6, 11, 0.82);
+      font-family: monospace; color: #e8e4da;
+    }
+    #account-panel[hidden] { display: none; }
+    #account-card {
+      width: min(620px, calc(100vw - 32px));
+      max-height: calc(100vh - 32px); overflow: auto;
+      background: #14101f; border: 2px solid #ff2e9a;
+      box-shadow: 8px 9px 0 rgba(255, 46, 154, 0.30), -6px -5px 0 rgba(70, 255, 125, 0.18);
+      padding: 18px 20px;
+    }
+    #account-card h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: 1px; }
+    #account-card p { margin: 6px 0; font-size: 12.5px; line-height: 1.5; }
+    #account-card .warn { color: #ffb35c; }
+    #account-card label { display: block; margin: 12px 0 4px; font-size: 11px; letter-spacing: 1px; color: #9d97ad; }
+    #account-card textarea {
+      width: 100%; box-sizing: border-box; resize: vertical;
+      background: #0d0b14; color: #e8e4da; border: 1px solid #46ff7d;
+      font-family: monospace; font-size: 11px; line-height: 1.45;
+      padding: 8px; word-break: break-all;
+    }
+    #account-card .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    #account-card button {
+      background: #1b1826; color: #e8e4da; border: 1px solid #ff2e9a;
+      font-family: monospace; font-size: 12.5px; padding: 8px 14px; cursor: pointer;
+    }
+    #account-card button.primary { background: #ff2e9a; color: #14101f; font-weight: bold; }
+    #account-status { min-height: 18px; color: #46ff7d; }
+    /* WO-START: the Machine 001 start screen — a shell surface
+       like the account panel. The cabinet close-up art is shown
+       AS ITSELF (whole, contain-fit, no filter, no restyle);
+       these rules only frame the page around it. */
+    #start-screen {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; background: #07060b; cursor: pointer;
+      font-family: monospace; color: #e8e4da; text-align: center;
+    }
+    #start-screen[hidden] { display: none; }
+    #start-screen img.start-art {
+      max-width: min(96vw, 560px); max-height: calc(100vh - 120px);
+      width: auto; height: auto; object-fit: contain; display: block;
+    }
+    #start-screen.art-missing img.start-art { display: none; }
+    #start-screen .start-play {
+      font-size: 17px; letter-spacing: 2px; color: #46ff7d; font-weight: bold;
+    }
+    #start-screen .start-note { font-size: 11.5px; color: #9d97ad; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" width="960" height="540" aria-label="SKIDZ ON THE BLOCK game canvas"></canvas>
+    <section id="hud" aria-live="polite">
+    </section>
+    <section id="menu" class="hidden" aria-live="assertive"></section>
+    <section id="account-panel" hidden aria-label="Account and recovery code">
+      <div id="account-card">
+        <h2>YOUR ACCOUNT ON THE BLOCK</h2>
+        <p id="account-id"></p>
+        <p>Your standing — rep, tier, the locker, every life in the book — hangs off one key,
+           and the key lives in this browser. This code <em>is</em> that key, written out.
+           Copy it somewhere the rain can't get to it.</p>
+        <p class="warn">Whoever holds this code holds the account. And if the browser forgets
+           and the code is gone, the book keeps a name nobody can ever claim again.</p>
+        <label for="account-code">RECOVERY CODE</label>
+        <textarea id="account-code" rows="4" readonly spellcheck="false"></textarea>
+        <div class="row">
+          <button id="account-copy" type="button" class="primary">COPY THE CODE</button>
+          <button id="account-close" type="button">BACK TO THE BLOCK</button>
+        </div>
+        <label for="account-restore">HAVE A CODE FROM ANOTHER LIFE? PASTE IT</label>
+        <textarea id="account-restore" rows="3" spellcheck="false"
+          placeholder="SKIDZ-KEY-1:…"></textarea>
+        <div class="row">
+          <button id="account-restore-btn" type="button">RESTORE MY ACCOUNT</button>
+        </div>
+        <p id="account-status" role="status"></p>
+      </div>
+    </section>
+    <section id="start-screen" aria-label="Machine 001 — SkidZ on the Block start screen">
+      <img class="start-art" src="assets/machine-001/closeup-play-screen.jpg"
+           alt="Machine 001 arcade cabinet — the SkidZ on the Block play screen under a Vancouver skyline" width="945" height="1659">
+      <div class="start-play">PRESS ACTION — PLAY</div>
+      <div class="start-note">MACHINE 001 · FRONT KNUCKLE OF A DEAD THEORY ARCADE STADIUM DOWNS</div>
+    </section>
+    <section id="touch-controls" aria-label="Touch controls">
+      <div id="joystick-zone" aria-label="Movement joystick">
+        <div id="joystick"><div id="joystick-knob"></div></div>
+      </div>
+      <div id="touch-buttons">
+        <button id="action-journal" data-action="journal" type="button" aria-label="Jobs board">JOBS</button>
+        <button id="action-mute" data-action="mute" type="button" aria-label="Sound on or off">MUTE</button>
+        <button id="action-pause" data-action="pause" type="button" aria-label="Pause">PAUSE</button>
+        <button id="action-spray" data-action="spray" type="button" aria-label="Spray paint: start or finish a piece">SPRAY</button>
+        <button id="action-color" data-action="color" type="button" aria-label="Spray paint: change colour">COLOR</button>
+        <button id="action-finish" data-action="finish" type="button" aria-label="Finish the spray piece">DONE</button>
+        <button id="action-interact" data-action="interact" type="button" aria-label="Interact: talk, buy, use">USE</button>
+        <button id="action-sprint" data-action="sprint" type="button" aria-label="Sprint (hold)">RUN</button>
+        <button id="action-action" data-action="action" class="primary" type="button" aria-label="Action">ACT</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    // Boot watchdog (DEPLOY-V15, black-screen fix). A classic
+    // script on purpose: it must run even when the game's ES
+    // module graph fails to link — the exact failure it guards.
+    // That failure (receipts/DEPLOY-V15.md): after a deploy, a
+    // returning browser's OLD service worker serves its precached
+    // shell cache-first while the modules outside the shell come
+    // fresh from the network; the mixed-version graph dies on its
+    // first cross-version import, boot() never runs, and the
+    // player gets live touch controls over a black canvas,
+    // forever — the new worker only waits, because nothing ever
+    // told it to take over. The healthy boot sets
+    // body[data-game-ready="true"] (main.js); if that flag is
+    // missing seconds after load on a service-worker-CONTROLLED
+    // page (only a controlled page can be running a stale shell),
+    // heal once per session: unregister every worker and delete
+    // every cache, then reload — the next load has no controller,
+    // so the whole bundle arrives from the network as one
+    // consistent build and the game re-registers its worker
+    // during boot. A second failure in the same session shows an
+    // honest message instead of looping or sitting black.
+    (function () {
+      var HEAL_KEY = 'skidz.bootHeal.v1';
+      function healed() {
+        try { return sessionStorage.getItem(HEAL_KEY) === '1'; } catch (e) { return false; }
+      }
+      function markHealed() {
+        try { sessionStorage.setItem(HEAL_KEY, '1'); } catch (e) { /* private mode: the reload still happens once */ }
+      }
+      function showFailure() {
+        var el = document.createElement('div');
+        el.id = 'boot-failure';
+        el.setAttribute('role', 'alert');
+        el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:96px;z-index:60;background:#14101f;border:2px solid #ff2e9a;color:#e8e4da;font-family:monospace;font-size:13px;line-height:1.5;padding:12px 14px;';
+        el.textContent = 'SKIDZ FAILED TO START — the game code did not load cleanly. Close the game completely and reopen it. If this note is still here, try again in a few minutes.';
+        document.body.appendChild(el);
+      }
+      function heal() {
+        var jobs = [];
+        if ('serviceWorker' in navigator) {
+          jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+            return Promise.all(regs.map(function (r) { return r.unregister().catch(function () { return false; }); }));
+          }).catch(function () { /* reload regardless */ }));
+        }
+        if (window.caches && caches.keys) {
+          jobs.push(caches.keys().then(function (names) {
+            return Promise.all(names.map(function (n) { return caches.delete(n).catch(function () { return false; }); }));
+          }).catch(function () { /* reload regardless */ }));
+        }
+        Promise.all(jobs).then(function () { location.reload(); }, function () { location.reload(); });
+      }
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          if (document.body && document.body.dataset && document.body.dataset.gameReady === 'true') {
+            try { sessionStorage.removeItem(HEAL_KEY); } catch (e) { /* flag hygiene only */ }
+            return;
+          }
+          if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
+          if (healed()) { showFailure(); return; }
+          markHealed();
+          heal();
+        }, 7000);
+      });
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/start-screen.js"></script>
+</body>
+</html>

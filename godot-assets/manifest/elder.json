@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "a07_elder",
+  "authorship": "A07 / original hand-authored SVG artwork",
+  "generation_source": "Original integer-aligned vector geometry; no downloaded, commercial, game, or film assets",
+  "character": "elder",
+  "role": "elderly_regular",
+  "display_name": "Elder Regular",
+  "projection": "orthogonal_top_down",
+  "format": "svg",
+  "shape_rendering": "crispEdges",
+  "texture_filter": "nearest",
+  "frame": {
+    "width": 32,
+    "height": 48,
+    "origin": "top_left",
+    "foot_anchor": [16, 44]
+  },
+  "palette": {
+    "outline": "#242037",
+    "hair_shadow": "#77717B",
+    "hair": "#AAA5B5",
+    "hair_highlight": "#D7D4BF",
+    "skin_shadow": "#B86B4B",
+    "skin": "#E3A06F",
+    "cardigan": "#633E68",
+    "cardigan_highlight": "#8B68A0",
+    "trousers": "#52634B",
+    "cane": "#6F4935"
+  },
+  "features": ["silver_hair", "back_hair_bun", "rectangular_glasses", "plum_cardigan", "walking_cane"],
+  "timing": {
+    "frames_per_second": 6,
+    "loop": true
+  },
+  "animations": {
+    "south": [
+      "assets/art/characters/elder/elder_south_0.svg",
+      "assets/art/characters/elder/elder_south_1.svg"
+    ],
+    "north": [
+      "assets/art/characters/elder/elder_north_0.svg",
+      "assets/art/characters/elder/elder_north_1.svg"
+    ],
+    "east": [
+      "assets/art/characters/elder/elder_east_0.svg",
+      "assets/art/characters/elder/elder_east_1.svg"
+    ],
+    "west": [
+      "assets/art/characters/elder/elder_west_0.svg",
+      "assets/art/characters/elder/elder_west_1.svg"
+    ]
+  }
+}

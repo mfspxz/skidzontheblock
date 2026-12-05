@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "archetypes": [
+    {
+      "id": "hustler",
+      "display_name": "DIME",
+      "accent": "#f5e84a",
+      "skin": "#8c5a3c",
+      "lines": [
+        "Everything is for sale except my grandmother's playlist.",
+        "Relax. This invoice is mostly drawings of invoices."
+      ],
+      "movement": {"speed": 0, "radius": 0, "dwell": 0.8}
+    },
+    {
+      "id": "church",
+      "display_name": "REV. JUNE",
+      "accent": "#e8dfca",
+      "skin": "#6f4534",
+      "lines": [
+        "The soup is hot, the chairs are free, and nobody here checks your shoes.",
+        "You can sit quietly. Community does not always need a speech."
+      ],
+      "movement": {"speed": 0, "radius": 0, "dwell": 1.2}
+    },
+    {
+      "id": "nightlife",
+      "display_name": "VELVET",
+      "accent": "#e927a9",
+      "skin": "#c98b68",
+      "lines": [
+        "The band starts whenever the drummer finds the good extension cord.",
+        "Tonight's dress code is: wearing something. We believe in you."
+      ],
+      "movement": {"speed": 0, "radius": 0, "dwell": 0.5}
+    },
+    {
+      "id": "bodega",
+      "display_name": "MIRA",
+      "accent": "#28d6dc",
+      "skin": "#d9a066",
+      "lines": [
+        "Snacks are on the counter. Life advice is by the register.",
+        "Yes, the loyalty card is a napkin. No, you cannot have another napkin."
+      ],
+      "movement": {"speed": 0, "radius": 0, "dwell": 1.0}
+    },
+    {
+      "id": "pedestrian",
+      "display_name": "NEIGHBOR",
+      "accent": "#7bc950",
+      "skin": "#b97850",
+      "lines": [
+        "Lovely weather for questionable decisions.",
+        "The bus is early, which somehow makes me later."
+      ],
+      "movement": {"speed": 22, "radius": 24, "dwell": 0.7}
+    }
+  ]
+}

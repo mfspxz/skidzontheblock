@@ -1,0 +1,163 @@
+{
+ "meta": {
+  "alley_east_edge_px": 164002,
+  "blanket_row_east_edge_px": 165465,
+  "frame": "playable",
+  "intersection_px": [
+   162586,
+   137111
+  ],
+  "scale_px_per_m": 32
+ },
+ "zones": [
+  {
+   "poly": [
+    [
+     162586,
+     137272
+    ],
+    [
+     165465,
+     137272
+    ],
+    [
+     165465,
+     137784
+    ],
+    [
+     162586,
+     137784
+    ]
+   ],
+   "rules": [
+    "vendors lay out cardboard/bag/blanket merch setups, purchasable",
+    "dense hanging-out population at all hours"
+   ],
+   "zone": "merch_block_south"
+  },
+  {
+   "poly": [
+    [
+     162747,
+     137784
+    ],
+    [
+     163259,
+     137784
+    ],
+    [
+     163259,
+     139640
+    ],
+    [
+     162747,
+     139640
+    ]
+   ],
+   "rules": [
+    "merch setups continue down the east side of Main to Pender"
+   ],
+   "zone": "merch_block_main_east"
+  },
+  {
+   "poly": [
+    [
+     162586,
+     136440
+    ],
+    [
+     164002,
+     136440
+    ],
+    [
+     164002,
+     136952
+    ],
+    [
+     162586,
+     136952
+    ]
+   ],
+   "rules": [
+    "Indigenous smoke vendors",
+    "no generic hangout crowd"
+   ],
+   "zone": "native_block"
+  },
+  {
+   "poly": [
+    [
+     160666,
+     137272
+    ],
+    [
+     162586,
+     137272
+    ],
+    [
+     162586,
+     137528
+    ],
+    [
+     160666,
+     137528
+    ]
+   ],
+   "rules": [
+    "benches, very busy always",
+    "dealer concentration"
+   ],
+   "zone": "benches_south"
+  },
+  {
+   "poly": [
+    [
+     159547,
+     137272
+    ],
+    [
+     162427,
+     137272
+    ],
+    [
+     162427,
+     139640
+    ],
+    [
+     159547,
+     139640
+    ]
+   ],
+   "rules": [
+    "Carnegie Community Centre quadrant",
+    "steady community population"
+   ],
+   "zone": "carnegie_sw"
+  },
+  {
+   "poly": [
+    [
+     159547,
+     136440
+    ],
+    [
+     162427,
+     136440
+    ],
+    [
+     162427,
+     136952
+    ],
+    [
+     159547,
+     136952
+    ]
+   ],
+   "rules": [
+    "no hanging-out crowd",
+    "smoke vendors + the big pharmacy"
+   ],
+   "zone": "nw_corner"
+  }
+ ]
+}

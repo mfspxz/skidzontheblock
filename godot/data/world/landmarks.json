@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "world_size": [1920, 1280],
+  "landmarks": [
+    {
+      "id": "waldorf",
+      "name": "The Waldorf",
+      "kind": "venue",
+      "fictionalized": true,
+      "rect": [840, 176, 160, 128],
+      "position": [920, 320],
+      "scene": "res://scenes/world/landmarks/waldorf.tscn",
+      "collision": {"rect": [840, 176, 160, 128], "layer": 1},
+      "entry": {"position": [920, 320], "range": 72, "layer": 5},
+      "verb": "Enter",
+      "dialogue": [
+        "The Waldorf's fictional house band has replaced every chorus with feedback about rent.",
+        "Tonight's marquee promises tropical calm and three comedians arguing over one microphone."
+      ],
+      "colors": {"primary": "#68554d", "accent": "#f5e84a"},
+      "links": ["hastings", "commercial", "astoria"]
+    },
+    {
+      "id": "astoria",
+      "name": "Astoria Arts Hall",
+      "kind": "venue",
+      "fictionalized": true,
+      "rect": [1040, 176, 160, 128],
+      "position": [1120, 320],
+      "scene": "res://scenes/world/landmarks/astoria.tscn",
+      "collision": {"rect": [1040, 176, 160, 128], "layer": 1},
+      "entry": {"position": [1120, 320], "range": 72, "layer": 5},
+      "verb": "Enter",
+      "dialogue": [
+        "Astoria Arts Hall is fictional, but the marquee's commitment to twelve overlapping events feels real.",
+        "A volunteer hands you a schedule. Every act is listed as 'headliner' and every door time is 'eventually.'"
+      ],
+      "colors": {"primary": "#675766", "accent": "#e927a9"},
+      "links": ["hastings", "waldorf", "rickshaw"]
+    },
+    {
+      "id": "rickshaw",
+      "name": "Rickshaw Live",
+      "kind": "venue",
+      "fictionalized": true,
+      "rect": [1240, 176, 160, 128],
+      "position": [1320, 320],
+      "scene": "res://scenes/world/landmarks/rickshaw.tscn",
+      "collision": {"rect": [1240, 176, 160, 128], "layer": 1},
+      "entry": {"position": [1320, 320], "range": 72, "layer": 5},
+      "verb": "Enter",
+      "dialogue": [
+        "Rickshaw Live's fictional soundcheck rattles the ticket booth in exact four-four time.",
+        "The stage manager whispers that the quiet band brought the loudest amplifier. Nobody is surprised."
+      ],
+      "colors": {"primary": "#4f5d5b", "accent": "#e927a9"},
+      "links": ["hastings", "astoria", "carnegie"]
+    },
+    {
+      "id": "carnegie",
+      "name": "Carnegie Community Hall",
+      "kind": "community",
+      "fictionalized": true,
+      "rect": [1440, 176, 160, 128],
+      "position": [1520, 320],
+      "scene": "res://scenes/world/landmarks/carnegie.tscn",
+      "collision": {"rect": [1440, 176, 160, 128], "layer": 1},
+      "entry": {"position": [1520, 320], "range": 72, "layer": 5},
+      "verb": "Enter",
+      "dialogue": [
+        "This fictional community hall keeps its doors open for meetings, warm drinks, and extremely detailed bulletin-board debates.",
+        "A hand-lettered sign welcomes neighbors of every income and asks everyone to return the borrowed chairs."
+      ],
+      "colors": {"primary": "#716252", "accent": "#28d6dc"},
+      "links": ["hastings", "rickshaw"]
+    },
+    {
+      "id": "commercial_broadway",
+      "name": "Commercial-Broadway Station",
+      "kind": "transit",
+      "fictionalized": true,
+      "aliases": ["commercial_broadway_station"],
+      "rect": [664, 616, 352, 176],
+      "position": [840, 792],
+      "scene": "res://scenes/world/landmarks/commercial_broadway_station.tscn",
+      "collision": {"rect": [776, 704, 128, 56], "layer": 1},
+      "entry": {"position": [840, 792], "range": 72, "layer": 5},
+      "verb": "Check departures",
+      "transit": {"stop_id": "commercial_broadway", "mode": "OFFLINE", "platforms": 2},
+      "dialogue": [
+        "Commercial-Broadway is running in offline mode. The printed map is reliable; departure times are not invented."
+      ],
+      "colors": {"primary": "#596773", "accent": "#28d6dc"},
+      "links": ["commercial", "broadway"]
+    }
+  ]
+}

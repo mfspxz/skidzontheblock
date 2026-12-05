@@ -1,0 +1,26 @@
+{
+  "id": "ordered_mission_framework",
+  "version": 1,
+  "defaults": {
+    "auto_complete": true
+  },
+  "states": {
+    "mission": ["ready", "active", "completed"],
+    "objective": ["pending", "active", "completed"]
+  },
+  "objective_schema": {
+    "required": ["id"],
+    "optional": ["title", "requires_context"],
+    "progress": "Only the current objective can advance; completion uses stable GameState flags."
+  },
+  "reward_schema": {
+    "cash": "Non-negative integer; positive values use GameState.earn once.",
+    "items": "Object mapping item IDs to positive quantities, or an array of {id, quantity} objects.",
+    "relationships": "Object mapping NPC IDs to integer deltas.",
+    "relationship": "Optional single {npc_id, delta} object.",
+    "flags": "Object mapping flag IDs to booleans, or an array of flag IDs to set true.",
+    "clues": "Array of clue IDs, or an object mapping clue IDs to booleans.",
+    "favors": "Array of favor IDs, or an object mapping favor IDs to booleans."
+  },
+  "missions": []
+}

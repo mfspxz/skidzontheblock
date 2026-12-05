@@ -1,0 +1,30 @@
+{
+  "collection": "SKIDZ-FOUNDATION-01",
+  "approvalStatus": "approved-for-style-reference-only",
+  "assets": [
+    {
+      "id": "REF-WORLD-01",
+      "file": "assets/references/world.jpg",
+      "format": "image/jpeg",
+      "dimensions": [1920, 1080],
+      "sha256": "420a1909822844e344057aa97b9a50ec0a6e7d4c5aaf77a03ed7b1fd358249ee",
+      "contribution": "Rain, neon, street density, cinematic lighting"
+    },
+    {
+      "id": "REF-CHARACTER-01",
+      "file": "assets/references/characters.jpg",
+      "format": "image/jpeg",
+      "dimensions": [680, 512],
+      "sha256": "5d99a03bb34586e0e51cdbd9a4cf7762d77ea0f1d36dc6c2afbbb33c37f0bce9",
+      "contribution": "Ink, expressive characters, saturated accents"
+    },
+    {
+      "id": "REF-GAMEPLAY-01",
+      "file": "assets/references/gameplay.jpg",
+      "format": "image/jpeg",
+      "dimensions": [1000, 900],
+      "sha256": "459453bb70f8e9a4a1319a3703758fe84df1a98bfce37062ec090c089216f8c9",
+      "contribution": "Diorama geometry, props, readable construction"
+    }
+  ]
+}

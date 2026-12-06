@@ -1,9 +1,23 @@
-SkidZ on the Block — WO-011 offline bundle (v19, DEFECT-FIX: the minimap tracks; pigs and people at LIFE-SIZE scale)
-Build-Id: skidz-bundle-v19-01fcb86907
-Inventory-Sha256: 01fcb8690763d2ca15ae69302421415935c60d464405d76bcde6db0abd04e0ca
-Assembled: 2026-12-05 by the DEFECT-FIX lane, from branch defect-fix-minimap-scale at fix commit 0e9a9902 (on 3dbf7144, the v18 freeze; base live build v18 skidz-bundle-v18-b49626235d)
-Assembly: rm -rf dist && cp -a client/. dist/ && find dist -name '*.sig' -delete && rm -rf dist/.edge-v1-* (full rebuild, under the v5 exclusion rule below)
-Assembly hygiene: inventory verified by construction — 624 content files. Derivation: sorted "<path> <sha256>" lines (this manifest excluded) + trailing newline, sha256 of the joined lines. ONE normalization (carried from v18, the BUILD_ID rule): js/config.js is hashed with its BUILD_ID value normalized to skidz-bundle-v19-0000000000, because the freeze stamps dist's copy with the real Build-Id after hashing — a verifier normalizes the stamped value back to the placeholder and reproduces the inventory exactly. The stamped string's suffix equals the Inventory-Sha256 prefix, and /js/config.js as served carries the Build-Id for any tester to grep.
+SkidZ on the Block — RC v20 (Art Desk + DEPLOY-V20 offline bundle integrity)
+Build-Id: skidz-bundle-v20-d54b7f42fd
+Inventory-Sha256: undefined
+Assembled: 2026-12-06 by tools/freeze.mjs
+Assembly: node tools/freeze.mjs --version 20 (full rebuild from client/, under the v5 exclusion rule below; the hand recipe it replaces is "rm -rf dist && cp -a client/. dist/ && find dist -name '*.sig' -delete && rm -rf dist/.edge-v1-*")
+Assembly hygiene: inventory verified by construction — 875 content files, 381.2 MB. Derivation: sorted "<path> <sha256>" lines (this manifest excluded) + trailing newline, sha256 of the joined lines. ONE normalization (carried from v18, the BUILD_ID rule): js/config.js is hashed with its BUILD_ID value normalized to skidz-bundle-v20-0000000000, because the freeze stamps dist's copy with the real Build-Id after hashing — a verifier normalizes the stamped value back to the placeholder and reproduces the inventory exactly. The stamped string's suffix equals the Inventory-Sha256 prefix, and /js/config.js as served carries the Build-Id for any tester to grep.
 EXCLUSION RULE (v5, carried verbatim): the bundle EXCLUDES (a) *.sig sidecars (the standing rule) and (b) every .edge-v1-* directory (full Microsoft Edge BROWSER PROFILES).
-Gate: minimap_scale_test 16/16 (NEW — the acceptance gate for this fix: minimap tracking asserted numerically over a scripted walk, sprite-scale audit against the canon; 7 of its checks fail on the v18 source); hud_layout_test 1269/1269; boot_test BOOT OK; tools/chromium83_boot_test.mjs CHROMIUM83 BOOT OK; sw_guard_test 937/937; sw_cache_test PASS; save_schema 30/30; npc_routines 260/260; corners 45/45; dialogue 76/76; eileen_run_test PASS; eileen_findability_test PASS; world_scale_test OK; map_render_test 18/18; renderer_depth_test 18/18; live_defects_test 16/16; population_test 34/34; npc_spawn_test ALL PASS; bundle_test on this dist (see receipts/DEPLOY-V19.md).
-Working-tree provenance: assembled in the dedicated skidz-release-v16 worktree; the main checkout's uncommitted ART-199 work was excluded by construction.
+Gate: 2026-12-06 sweep: 335 suites, 326 exit 0, >=10,974 checks (receipts/GATE-SWEEP-2026-12-06.md). Re-verified green after repair: sw_guard 1046, zone_derivation 42 (Rust determinism leg runs natively, F-12 closed), transit_live 16 x2, furniture 46, integration_closure 21, live_defects 16, port 52, spawn_traffic 52, last_remainders 39, wave4_cast 28, wave3_cast_stock 40, wave4_census_determinism 6, promotion_loop 8, art_desk 30, journal_open 15, bundle_test 63/63, tooling_status 13 probed / 0 required gaps (F-14). STILL RED, not fixed: rickshaw_robbery 35/51 — the cab-return walk leg stops 136.45 px short of Eileen and is tolerance-independent (F-07).
+Tooling at assembly (host=win32, node=v26.13.1): tooling_status: 13 probed, 0 required gap(s), 0 probe error(s) — ALL PRESENT. Re-derive with "node tools/tooling_status.mjs". A leg listed GAP here did not run on this host, whatever the Gate line above quotes for it.
+  - present organelles-workspace — satisfied by mfspxz/lucidota-organelles.git — Cargo.toml wants the directory name "organelles", and mfspxz/organelles itself is an empty placeholder
+  - present build-corners-binary — 406 KiB
+  - present rust-toolchain — C:\Users\user\.cargo\bin\cargo.exe
+  - present node — v26.13.1
+  - present tmp-dir — writable storage stub target
+  - present rclone — rclone v1.76.0, 83641 KiB; remote config present (1 KiB)
+  - present graphify — graphify 0.9.127; graph present (10490 KiB, 0.0 d since the last update)
+  - present playwright-chromium — browser cache: .links, chromium-1255, chromium_headless_shell-1255, ffmpeg-1013, winldd-1007
+  - optional-absent linux-guest — wsl.exe present, no distro installed (Default Version 2; the adapter was cancelled mid-install 2026-12)
+  - optional-absent chromium-83 — no pinned old Chromium on this host
+  - present shell-modules-fresh — no drift: 98 modules precached
+  - present bundle-frozen — skidz-bundle-v20-d54b7f42fd served, source unstamped at skidz-bundle-v20-0000000000
+  - present tooling-status-selftest — bundle-frozen anchors on real BUILD_ID declarations in client and dist (row parsed)
+Working-tree provenance: branch rc/qwen4-release, worktree C:/Users/user/skidz-rc-scratch/skidz-rc, rollback base c1bb68daeeea7f117fc0f110d26901326f079178 (v19 freeze)

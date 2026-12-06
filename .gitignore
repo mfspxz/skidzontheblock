@@ -1,3 +1,7 @@
+# PROVENANCE SIGNATURES ARE NOT IGNORE-MATERIAL. This rule predates the
+# signing chain and every one of the 336 tracked `*.sig` files was added
+# with -f, so `git status` will not show you a NEW signature. Stage new
+# ones with `git add -f <file>.sig` or the chain ships incomplete.
 *.sig
 node_modules/
 dist/
@@ -5,8 +9,10 @@ dist/
 .DS_Store
 incoming/
 .edge-v1-*/
-client/__pycache__/
+__pycache__/
+*.pyc
 client/_probe_tabs.json
+_tmp_c2.geojson
 client/assets/drive/*.zip
 client/assets/drive/*.part-*
 client/assets/drive/extracted/SKIDZ-ALL-ORIGINAL-ART/

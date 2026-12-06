@@ -192,16 +192,29 @@ dynamic-import specifier (Node reads the drive letter as a URL scheme).
 `tools/chromium83_boot_test.mjs` needed the same lesson for `--import`,
 which takes a specifier, not a Windows path.
 
-## F-12 — the Rust determinism leg is a named GAP here — OPEN
+## F-12 — the Rust determinism leg — CLOSED (it was never a Linux problem)
 
 `tools/rust/Cargo.toml:94` declares
-`ref-https-transport = { path = "../../../organelles/crates/ref-https-transport" }`,
-and that sibling workspace does not exist on this machine, so
-`cargo build --release` cannot produce `build-corners` and the
-byte-identity claim cannot be checked here.
-`tools/zone_derivation_test.mjs` now exits **2** with the blocker named
-instead of FAILing or passing: 2 means "this leg did not run", and no
-manifest may quote a suite at 2 as green. Its other 40 checks pass.
+`ref-https-transport = { path = "../../../organelles/crates/ref-https-transport" }`.
+It read as "needs a Linux box" because the vendor harness ran on one.
+It needed a clone. Two facts settled it, both probed rather than
+recalled: `mfspxz/organelles` exists but is an **empty placeholder**,
+and the crate lives in **`mfspxz/lucidota-organelles`** (`crates/ref-https-transport`
+among 45 organelles). Cloning that repo to the directory name Cargo
+expects satisfied the path dependency, and cargo 1.100.1 (MSVC) built it
+natively in seconds:
+
+- `tools/rust/target/release/build-corners.exe` — 415,744 bytes,
+  SHA-256 `409151ad94c5b1d4…`
+- `node tools/zone_derivation_test.mjs` → **42 checks, ALL PASS**,
+  including "recompiling reproduces the shipped record byte for byte".
+
+So the byte-identity claim in the manifest is now proven on this host,
+not assumed. The exit-2 convention introduced for this gap stays: it is
+how a suite says "this leg did not run", and the next real dependency
+will need it. Nothing here required WSL, an LXC, or a hypervisor —
+which is worth recording, because the alternative was provisioned and
+ranked before it was declined (F-14).
 
 ## F-13 — `transit_live_test` is nondeterministic — OPEN
 
@@ -212,3 +225,86 @@ reads `Date.now()` at boot (`createAccount(Date.now())`, and
 in-world hour — and with it traffic density — depends on wall time.
 A headless acceptance gate that changes with the hour cannot be quoted
 in a manifest. Not yet root-caused or pinned.
+
+## F-14 — tooling gaps are now declared, probed, and carried in the manifest — FIXED (DEPLOY-V20)
+
+The failure mode this repo actually hit was not a missing feature; it
+was a **silent** missing dependency. Nine gates read a Linux path that
+only existed on the box that wrote them (F-10), the Rust leg needed a
+sibling clone (F-12), and the browser lanes point at caches that were
+never installed — and each of those arrived as a FAIL line or a missing
+row in a manifest. A gap that is not named is indistinguishable from a
+defect in both directions, so both get fixed in the same place.
+
+`node tools/tooling_status.mjs` is now the single ledger of every
+dependency outside this repo: it probes each one live (`where.exe` for
+PATH tools, `existsSync` + a real `--version`/`version` call for the
+rest — nothing is trusted from a note, including notes this session
+wrote), and prints for each the lane that degrades without it, the
+consequence, the repair, and the exact path probed. 13 rows:
+organelles-workspace, build-corners-binary, rust-toolchain, node,
+tmp-dir, rclone, graphify, playwright-chromium, linux-guest,
+chromium-83, shell-modules-fresh, bundle-frozen, and
+tooling-status-selftest — the last one exists because a probe whose
+expression can never go false is worse than no probe: it greps
+`client/js/config.js` and `dist/js/config.js` for the BUILD_ID
+declarations that `bundle-frozen` depends on.
+
+**Wired in, not documented.** `tools/freeze.mjs` runs the ledger at
+assembly and writes its output into `dist/BUNDLE-MANIFEST.txt` under
+`Tooling at assembly`, beside the `Gate:` line that quotes the suites.
+A manifest copied off this machine therefore carries which legs were
+real on the host that froze it. Two-pass write because the ledger reads
+`dist/`: probing mid-rebuild reported "GAP bundle-frozen — nothing is
+frozen" about the freeze currently running. The inventory excludes the
+manifest, so the Build-Id cannot move between passes — re-verified:
+`skidz-bundle-v20-d54b7f42fd` before and after.
+
+### Closed by this unit
+
+- **rclone** — v1.76.0, installed at `skidz-rc-scratch/bin/rclone.exe`
+  (83,641 KiB, SHA-256 `8b4fd2737ade4e70c057ef4a49deb7cffe94b0fb9d75
+  87c189d149823f21a1dc`, MD5 `875449ffc0262489d82f0af308f4b213` checked
+  against downloads.rclone.org/MD5SUMS). The existing
+  `%APPDATA%/rclone/rclone.conf` (655 B) carries the remotes, so the
+  Drive corpus is reachable now; nothing was substituted for it while it
+  was not.
+- **Playwright Chromium** — `chromium-1255`, `chromium_headless_shell-1255`,
+  `ffmpeg-1013`, `winldd-1007` in the ms-playwright cache. This is the
+  embodied lane (`tools/playtest/`, `transition.mjs`) and the lane that
+  produces screenshots from actual play, which the brief requires and
+  the headless layer cannot stand in for.
+
+### Linux guests: considered, ranked, declined — for now
+
+The ask was WSL, or h9, or LXC. Measured on this host: `wsl.exe` is
+present at Default Version 2 with **no distro installed** (the install
+was cancelled mid-flight); `docker`, `podman`, `zig`, `qemu`, and `h9`
+are all absent; no `ms-playwright` cache existed then and no pinned
+Chromium 83 exists now.
+
+- **h9** is the right instrument for sandboxing a single static ELF
+  tool or a Plan 9 pipeline, and the wrong one for hosting a compiler:
+  its Windows engine (WHP) is draft, so `--engine auto` lands on
+  `hcpu`, h9's own emulator — documented as "fine for tools, painful
+  for compilers" — and it needs Zig 0.17 plus `zig build mkroot`
+  (~250 MB, via qemu) before there is a `cargo` to run. Building h9 to
+  build Rust would be slower than the thing it replaces.
+- **LXC** is not an install: it wants a Linux kernel, so on this machine
+  it means a VM first, and a VM to host a toolchain that already runs
+  natively is ceremony, not capability.
+- **WSL2** is the cheapest real option if a genuinely Linux-only lane
+  appears (platform already at v2; `wsl --install -d Debian`), and the
+  lanes that looked Linux-shaped turned out not to be: F-10 was baked
+  strings in gates, F-12 was a missing clone.
+
+`linux-guest` stays in the ledger as an optional row, so the next
+candidate is decided against a probe instead of a preference.
+
+### Still open after this unit
+
+- `chromium-83` — no pinned oldest-supported Chromium, so that replay
+  leg of the brief is GAP (row exists; set `SKIDZ_CHROMIUM_83`).
+- `transit_live` nondeterminism (F-13) and the rickshaw ride leg (F-07):
+  both are game defects, not tooling, and neither is masked by this
+  ledger — they still show as red.

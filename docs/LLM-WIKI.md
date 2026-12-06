@@ -57,17 +57,25 @@ Last verified: 2026-12-06, HEAD `c1bb68d` + the dirty tree in
 
 - Percyphon / GraphApp wiring in this bundle: **UNKNOWN** — not
   located in `client/js/` this session; the brief requires them.
-- Art sheets shipped vs held: 126 unique inventoried
-  (`art-audit/art-inventory.json`), **0 wired** as of this stamp.
+- Art sheets: 126 unique inventoried, **123 shipped and wired** into the
+  in-game Art Desk (`client/js/art-boards.js` +
+  `client/js/systems/art-desk.js`, gate `art_desk_test` 30/30), 3 held
+  with reasons in the registry. Masters stay in the estate.
 - Both Odin maps (City of Vancouver, Shambhala): **UNKNOWN** whether
   present; no evidence found in the tree this session.
 - Deploy to play.cutecity.cc: the token blocker was **wrong** — the
   site is the `skidz-play` Worker with Static Assets and the account
   has zero Pages projects, so the path exists. What is outstanding is
   the operator's go-ahead plus a Build-Id read-back. See provenance.
-- Rust corner compiler byte-identity on this host: **GAP** —
-  `tools/rust` needs the absent sibling `organelles` workspace;
-  `zone_derivation_test` exits 2 and must not be quoted as green.
+- Rust corner compiler byte-identity: **proven on this host** —
+  `zone_derivation_test` 42/42 with `build-corners.exe` built natively.
+  The "needs Linux" reading was wrong; the crate lives in
+  `mfspxz/lucidota-organelles`, and `mfspxz/organelles` is an empty
+  placeholder (findings F-12).
+- Oldest-supported browser replay (Chromium 83): **GAP** — no pinned
+  build on this host; the modern-profile wrapper is what ran.
+- Every other external dependency: listed, probed, and carried into the
+  bundle manifest by `node tools/tooling_status.mjs` (findings F-14).
 - `transit_live_test` and the rickshaw ride leg: **OPEN** defects
   (findings F-13, F-07).
 - "Live" is only ever claimed after reading the deployed Build-Id

@@ -127,6 +127,29 @@ a non-zero gate exit blocks it. Design:
   run a leg it claims**. Only 0s belong in a manifest `Gate:` line; a
   2 is reported as a named GAP.
 
+## Tooling status — run this before believing any red
+
+`node tools/tooling_status.mjs` probes every dependency outside this
+repo and prints, per row, the lane that degrades without it, the
+consequence, the repair, and the path it actually checked. Exit **0**
+= every required row present, **2** = a required row is a named GAP,
+**1** = a probe itself broke (a bug in that file).
+
+`tools/freeze.mjs` runs it at assembly and writes the result into
+`dist/BUNDLE-MANIFEST.txt` under `Tooling at assembly`, so a manifest
+always says which legs were real on the host that froze it — the
+`suite failed` / `dependency absent` confusion that produced findings
+F-10 and F-12 is the reason this exists. Rules for new rows:
+
+- Probe live. `where.exe` for PATH names (it **refuses** an absolute
+  path — check those with `existsSync` and run them directly), plus a
+  real `--version` so a stale install is not counted as a fix.
+- Record where a repair actually put the tool (`skidz-rc-scratch/bin`),
+  or the ledger reports a gap that the last ten minutes closed.
+- A row whose expression can never go false is a lie with a checkmark;
+  `tooling-status-selftest` exists to catch exactly that.
+- Never print a secret value. Presence + byte size only.
+
 ## Gate sweep of 2026-12-06
 
 Full headless sweep against the frozen tree — program-recorded, not

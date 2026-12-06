@@ -19,6 +19,7 @@
 // Writes dist/ (gitignored) and prints a one-line JSON summary.
 
 import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, statSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -88,16 +89,51 @@ if (!stamped.includes(buildId)) {
   process.exit(2);
 }
 const bytes = files.reduce((n, rel) => n + statSync(path.join(DIST, rel)).size, 0);
+
+// The manifest carries which legs could run on THIS host. A suite that
+// exits 2 because a dependency was absent is not a pass, and the only
+// honest place to say so is beside the Build-Id that quotes the suites:
+// otherwise a copied manifest reads green on a machine where half the
+// gates never ran. Probed live at assembly by tools/tooling_status.mjs.
+function toolingLedger() {
+  let out = '';
+  let code = 0;
+  try {
+    out = execFileSync(process.execPath, [path.join(ROOT, 'tools', 'tooling_status.mjs')],
+      { encoding: 'utf8', stdio: 'pipe', timeout: 600000 });
+  } catch (err) {
+    out = String(err.stdout || '');
+    code = typeof err.status === 'number' ? err.status : 1;
+  }
+  // The ledger pads its tag ("ok  id:", "GAP id:") — one space would
+  // silently drop every passing row and print a manifest of gaps.
+  const rows = [...out.matchAll(/^ {2}(ok|GAP|opt)\s+(\S+):\s+(.*)$/gm)]
+    .map((m) => `${m[1] === 'ok' ? 'present' : m[1] === 'GAP' ? 'GAP' : 'optional-absent'} ${m[2]} — ${m[3]}`);
+  const summary = (out.match(/tooling_status: .*$/m) || ['probe produced no summary line'])[0];
+  return { rows, code, summary };
+}
+let tooling = { rows: [], code: 0, summary: 'not probed' };
+const fields = {
+  version, buildId, inventory, count: files.length, bytes,
+  title: arg('title', `SkidZ on the Block — WO-011 offline bundle (v${version})`),
+  gate: arg('gate', 'GAP — pass --gate "suite result; suite result" to record what this freeze was gated on.'),
+  assembled: arg('assembled', `${new Date().toISOString().slice(0, 10)} by tools/freeze.mjs`),
+  provenance: arg('provenance', 'GAP — pass --provenance to record the worktree/branch the bundle was assembled in.'),
+};
 if (!checkOnly) {
   writeFileSync(cfg, stamped, 'utf8');
   mkdirSync(DIST, { recursive: true });
-  writeFileSync(path.join(DIST, 'BUNDLE-MANIFEST.txt'), manifestText({
-    version, buildId, inventory, count: files.length, bytes,
-    title: arg('title', `SkidZ on the Block — WO-011 offline bundle (v${version})`),
-    gate: arg('gate', 'GAP — pass --gate "suite result; suite result" to record what this freeze was gated on.'),
-    assembled: arg('assembled', `${new Date().toISOString().slice(0, 10)} by tools/freeze.mjs`),
-    provenance: arg('provenance', 'GAP — pass --provenance to record the worktree/branch the bundle was assembled in.'),
-  }), 'utf8');
+  const manifestPath = path.join(DIST, 'BUNDLE-MANIFEST.txt');
+  // Two writes, one manifest. The ledger probes dist/js/config.js and
+  // dist/BUNDLE-MANIFEST.txt, so it can only run after dist exists —
+  // probing mid-rebuild reported "GAP bundle-frozen: nothing is frozen"
+  // about the freeze that was in progress. Pass one writes the manifest
+  // with a stub block, the probe runs against the finished dist, pass two
+  // rewrites it with the ledger. Deterministic either way: the inventory
+  // excludes the manifest, so the Build-Id cannot move between passes.
+  writeFileSync(manifestPath, manifestText({ ...fields, tooling }), 'utf8');
+  tooling = toolingLedger();
+  writeFileSync(manifestPath, manifestText({ ...fields, tooling }), 'utf8');
 }
 
 // Re-derive from the stamped copy so the manifest's claim is proven, not assumed.
@@ -126,6 +162,8 @@ Assembly: node tools/freeze.mjs --version ${v} (full rebuild from client/, under
 Assembly hygiene: inventory verified by construction — ${o.count} content files, ${(o.bytes / 1048576).toFixed(1)} MB. Derivation: sorted "<path> <sha256>" lines (this manifest excluded) + trailing newline, sha256 of the joined lines. ONE normalization (carried from v18, the BUILD_ID rule): js/config.js is hashed with its BUILD_ID value normalized to ${placeholder}, because the freeze stamps dist's copy with the real Build-Id after hashing — a verifier normalizes the stamped value back to the placeholder and reproduces the inventory exactly. The stamped string's suffix equals the Inventory-Sha256 prefix, and /js/config.js as served carries the Build-Id for any tester to grep.
 EXCLUSION RULE (v5, carried verbatim): ${EXCLUSION}
 Gate: ${o.gate}
+Tooling at assembly (host=${process.platform}, node=${process.version}): ${o.tooling.summary}. Re-derive with "node tools/tooling_status.mjs". A leg listed GAP here did not run on this host, whatever the Gate line above quotes for it.
+${o.tooling.rows.map((r) => `  - ${r}`).join('\n')}
 Working-tree provenance: ${o.provenance}
 `;
 }

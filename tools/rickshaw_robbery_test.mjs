@@ -696,7 +696,7 @@ check('the cab mounts from the roster (Player.mount, pedicab stats)',
 const breekiSeat = npc('breeki');
 check('the passenger is on the curb where the cab was', breekiSeat && dist(breekiSeat, cab) <= 60,
   `breeki ${Math.round(breekiSeat?.x)},${Math.round(breekiSeat?.y)} cab ${Math.round(cab.x)},${Math.round(cab.y)}`);
-const legRun = await routeTo(eileen.x, eileen.y, { tol: 40, label: "cab to the corner" });
+const legRun = await routeTo(eileen.x, eileen.y, { tol: WSTEP * 0.8, label: "cab to the corner" });
 check('pedalled the cab back to Eileen on the corner',
   legRun.arrived && S().rick === 'choice', `walk=${JSON.stringify(legRun)} rick=${S().rick}`);
 check('the fare pays in the world too: the slip is gone, the ride is not yet settled',

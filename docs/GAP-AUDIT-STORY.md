@@ -409,13 +409,20 @@ the volume did not.
 5. WORLD CONTENT
 ================================================================
 
-## 5.1 The 80 zones — what's doable in them
+## 5.1 The 79 zones — what's doable in them
 
 **WIRED as living geography; PARTIAL as content.**
-corners.json: 6 authored set pieces + 74 derived zones
-(bar-frontage 20, retail 17, anchored-retail 15, bench-ground
-9, service-ground 8, doorway-ground 5), 711/895 places covered,
-184 open streets zoneless. In the loop (via v1-corners +
+corners.json, recounted 2026-12-06: 6 authored set pieces +
+73 derived zones (bar-frontage 20, retail-frontage 17,
+anchored-retail 14, bench-ground 9, service-ground 8,
+doorway-ground 5), 711/895 places covered and 184 open streets
+zoneless — both reproduced from the shipped geometry by
+`tools/measure_zone_coverage.mjs` (exit 0), where the older line
+read "80 zones". The 74th derived zone was absorbed in the
+32 px/m frame conversion — one Pender-north face emitted two
+pieces at 8 px/m and one at 32 px/m, 8 members = 3+5, same
+classification (receipts/WORLD-SCALE.md); the dealing-band member
+counts (698) are unchanged by it. In the loop (via v1-corners +
 Stream 2 population): zone plate in the HUD, per-zone dealt
 casts, zone-status feed (faction presence derived, never
 rolled), encounters (buy/negotiate through the runner),
@@ -425,7 +432,7 @@ that, a zone holds nothing authored: no zone quests, secrets,
 unique interactions, or interiors; derived zones differ by
 cast table and price rules only. The four sleep spots the
 loop places sit at spawn points (main.js:373-376), not
-distributed across the 80 zones.
+distributed across the 79 zones.
 
 ## 5.2 Episodes (Gastown as content)
 
@@ -582,7 +589,7 @@ SUMMARY TABLE
 | Exchange cast (Vic/Ana/Doyle/Park) | WIRED (scripted) / cognition client BUILT-UNWIRED |
 | Spec §9.2 roster (seconds, shopkeepers, RAG desk…) | DESIGN-ONLY |
 | Dialogue content volume | PARTIAL — 43 lines, 1 tree |
-| 80 zones as living geography | WIRED |
+| 79 zones as living geography | WIRED |
 | Zone-authored content | ABSENT (casts + prices only) |
 | Episode: Gastown | BUILT-UNWIRED |
 | Federation travel (client) | BUILT-UNWIRED (service LIVE) |

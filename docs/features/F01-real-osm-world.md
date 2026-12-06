@@ -132,7 +132,7 @@ U-010** (WO-02).
    sampled from the 1 m grid, alleys walkable, buildings solid
    (U-003/U-004).
 4. Location entities resolve through `client/js/dtes-places.js`
-   (895 regenerated real places) so POIs, businesses, and zone
+   (907 regenerated real places, counted 2026-12-06) so POIs, businesses, and zone
    anchors share one coordinate authority.
 5. Offline: chunks + world data in the service-worker cache /
    IndexedDB path (U-005); the offline bundle is the print run.

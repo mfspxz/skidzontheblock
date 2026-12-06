@@ -9,6 +9,10 @@ A recoverable, playable migration scaffold exists in `godot/`. It includes an or
 Verified with Godot `4.7.2.stable.official.ed1daf0bf`:
 - Headless editor import succeeds.
 - 34/34 real-scene scaffold checks and 37/37 voice-data checks pass (71/71 combined).
+  That run is historical: no Godot binary is on PATH in the environment this
+doc was last touched in (2026-12-06), so the number has not been re-earned
+here. Re-run it with `godot --headless -s godot/tests/run_all.gd` before
+citing it as current.
 - The non-headless game launches and completes a scripted interaction playthrough.
 - Three rendered screenshots were captured and inspected in `artifacts/screenshots/`.
 

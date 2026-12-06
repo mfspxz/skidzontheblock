@@ -8,16 +8,35 @@ Python file is untouched and remains the reference implementation
 until the owner verifies parity and retires it. Neither the Python
 input nor the golden output was modified by this port.
 
-## Golden file
+## Golden file (SUPERSEDED — this section is port-era, 2026-11-23)
 
-- Input: `data/world.json` (read relative to CWD, same as Python).
-- Output: `data/corners.json` (written relative to CWD).
-- Golden: 1844 bytes, sha256
+- Input then: `data/world.json` (read relative to CWD, same as
+  Python). Output then: `data/corners.json` (written relative to
+  CWD). Golden then: 1844 bytes, sha256
   `3c192fd00b60563be7e3d3ef0ba8e1976f447eefd60348ee78eb33bf233c0dd8`.
-- Owner verification (not run here — cargo was off-limits for this
-  lane): build, run the Rust bin from the repo root, then
-  `cmp data/corners.json <golden copy>` / re-check the sha256
-  above, and diff stdout against a Python run.
+- **The binary no longer reads `data/world.json`.** Today it reads
+  `data/playable-anchors.json` and `data/derived-anchors.json` and
+  writes `data/corners.json` plus `client/data/corners.json`. The
+  1844-byte/`3c192fd0` pair describes the port-era shape only; do
+  not use it as a parity target for the current tool.
+- Current reproduction, measured 2026-12-06 (scratch build of
+  `tools/rust`, run from a copy of the tracked tree, nothing in
+  [PUBLIC] modified): stdout
+  `derived layer: 324 faces built, 74 classified, 73 zones emitted,
+  711/895 places covered` and
+  `client/data/corners.json: 6 set pieces + 73 derived zones + 184
+  open-street places`, EXIT=0. Both outputs compare **byte-identical
+  to the committed blobs** after normalizing line endings:
+  `git show HEAD:client/data/corners.json | tr -d '\r' | cmp - <rebuilt>`
+  passes (index blob 163,163 B, worktree 169,306 B), and the same
+  holds for `data/corners.json` (blob 2,008 B, worktree 2,170 B).
+  The size gap is `core.autocrlf=true` (index LF → worktree CRLF),
+  6,143 and 162 `\r` bytes respectively — not content drift. So the
+  shipped record is compiler-current and reproducible; no
+  hand-maintained pin is needed.
+- Owner verification of the port itself stays recorded in
+  `tools/python-legacy/RETIRED.md` (2026-11-23); parity was against
+  the port-era outputs, not these.
 
 ## Dependencies
 

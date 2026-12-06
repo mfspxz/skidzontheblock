@@ -3,7 +3,11 @@
 SupDox manual, v0.1, assembled 2026-11-23 by the factory owner
 from the validated feature dossiers (validator: PASS, 32/32).
 Publisher: Cute City (skidZontheblock). World: the Downtown
-Eastside at 8 px/m, 2,157 real buildings, real Vancouver time.
+Eastside at 32 px/m — 220,589 × 181,675 px, 6,893 × 5,677 m —
+with 2,157 real building footprints and real Vancouver time.
+(`docs/WORLD-SCALE.md` is the frame authority; the `8 px/m` in
+the v0.1 masthead and in the older feature dossiers is the
+superseded frozen-extract frame, re-stated here 2026-12-06.)
 Status key: shipped facts are stated plainly; anything the spec
 promises but the build has not proven is marked [PREVIEW].
 
@@ -4038,14 +4042,30 @@ generic cluster makes bench-ground. Every derived
 zone's rules text is the compiler's one sentence for
 the rule that fired, starting "derived:" — compiler
 sentences never masquerade as the principal's words.
-The result: 324 faces built, 74 classified —
-bar-frontage 20 zones / 180 members, retail-frontage
-17 / 258, anchored-retail 15 / 159, bench-ground 9 /
-58, service-ground 8 / 34, doorway-ground 5 / 9. 711
-of 895 places (79.4%) stand in a zone; the other 184
+The result: 324 faces built, 74 classified, 73
+emitted — bar-frontage 20 zones / 180 members,
+retail-frontage 17 / 258, anchored-retail 14 / 159,
+bench-ground 9 / 58, service-ground 8 / 34,
+doorway-ground 5 / 9. The member counts reproduce
+exactly against the shipped record; the face count
+does not, because the 32 px/m conversion merged one
+Pender-north face (two pieces of 3 and 5 members into
+one piece of 8, same classification — see
+receipts/WORLD-SCALE.md). 711 of 895 places (79.4%)
+stand in a zone, and that figure is now re-measured
+rather than quoted: 9 inside the authored set pieces
+plus 702 inside the derived rects, by
+`tools/measure_zone_coverage.mjs`, exit 0
+(`receipts/A3-ZONE-COVERAGE-2026-12-06.md`). Coverage is
+the compiler's own test — a place is covered when its
+point falls inside a rect — so it is not the sum of the
+`derived.members` lists, which count the dealing band
+(698 entries, 669 distinct names) and answer a different
+question. The other 184
 are listed in the record's openStreets, each with its
 reason — isolated 48, below-minimum 40, no-cluster
-60, dealt-but-outside 36. All 7 SROs stand in zones:
+60, dealt-but-outside 36 (these four reproduce, sum to
+184, and 711 + 184 = 895 exact). All 7 SROs stand in zones:
 Regent in carnegie_sw and Maple in nw_corner (set
 pieces); Portland, Afton, Hazelwood, Orwell and
 Astoria in derived zones. The six set pieces in the
@@ -4065,7 +4085,8 @@ kinds, each row read off its set-piece analogue.
 pieces encode the principal's judgment about what
 kind of ground deals what kind of crowd — the
 compiler's job is to apply that judgment to the real
-895 places instead of asking him to author seventy
+895 anchor places — 907 in the shipped game, counted
+2026-12-06 — instead of asking him to author seventy
 more corners from memory, and instead of inventing a
 new taxonomy. The honesty rules are the same as
 everywhere else in this book: membership is dealt,
@@ -4073,7 +4094,8 @@ never rolled; a place the data cannot support a zone
 for is named open street with its reason, not
 silently zoned; and the data's own limits are stated
 — DTES_DATA carries no park POIs (no Oppenheimer, no
-Pigeon Park among the 895), so bench ground derives
+Pigeon Park among the 895 anchors, nor among the 907
+places the game ships — checked by name 2026-12-06), so bench ground derives
 from generic-place clusters plus the one flagged
 place (Maple Tree Square), which is what the data
 supports. Set-piece supremacy means his hand-authored
@@ -6551,7 +6573,20 @@ above.)
   dial_sheet, the lag DIALS6 has since closed);
   and its "In fix now" line naming S4's two
   death-path defects, which §INTEGRATION
-  VERIFICATION carries. SESSION-ONE (Lane D, Wave
+  VERIFICATION carries. That paragraph is a snapshot
+  of the kit at 2b9f7a8 and is left as written. Read
+  2026-12-06, the same book says: `client/js` is
+  56,144 lines across 105 files (`wc -l`), `backend/src`
+  still 9,570; six authored + 73 derived = 79 zones,
+  covering 711 of the 895 anchor places — 711 reproduced
+  from the shipped geometry by `tools/measure_zone_coverage.mjs`,
+  exit 0 — in a world whose shipped place list has since
+  grown to 907; the bundle at v20 (875 content files,
+  381.2 MB, skidz-bundle-v20-d54b7f42fd), assembled in
+  the release-candidate tree, superseding the v4 line and
+  the awaited v5; and the gate at 335 suites, 326 exit 0,
+  at least 10,974 checks, its one red named (rickshaw_robbery
+  35/51, the cab-return leg stopping 136.45 px short). SESSION-ONE (Lane D, Wave
   20, Unit 2) drafted no G4 section — a docs
   deliverable of the SESSION-ZERO class; its
   documentation is its skip receipt: bundle v5

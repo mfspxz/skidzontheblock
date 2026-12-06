@@ -14,6 +14,10 @@ spec. Two reconciliations, recorded not relitigated:
     territory (spec §7.1), not V1.
   - RENDER SCALE = 8 px per metre (Kimi build). A 12 m bus is
     96 px. Streets long enough that crossing takes real time.
+    This is the imported baseline's frame, recorded as scope
+    history; the running client ships at 32 px/m — see
+    `docs/WORLD-SCALE.md`, and do not quote the 8 px/m line as
+    current.
 
 WHAT KIMI BUILT (on the Windows machine, NOT in this repo yet):
   - Browser build "east-van-web": V1 feature loop wired
@@ -29,6 +33,30 @@ WHAT KIMI BUILT (on the Windows machine, NOT in this repo yet):
     Pub, Carnegie, Rickshaw, Tim Hortons, McDonald's; The
     Dugout + The 44 marked fictional-legacy, addresses
     unverified).
+    **Corrected 2026-12-06:** the The-44 half of that
+    baseline label is false as a statement of existence. The
+    44 is the **Evelyne Saller Centre**, 404 Alexander Street
+    (live OSM node 12532262697, 49.2838452/−123.0948183,
+    amenity=community_centre, operator City of Vancouver), and
+    it serves a **$2 full-course meal daily, 10:00–12:00**
+    (operator-attested, corroborated live). The shipped tree
+    already carries it as a real civic place
+    (`client/js/dtes-places.js:86`,
+    `client/dtes-landmarks.json:1771`). What is legacy in this
+    scope is the in-game *card* and its position, not the
+    restaurant. The Dugout half of the claim is untouched by
+    this correction — no verified address of record was found
+    for it in the frozen extract (GAP).
+    **The Dugout is mislabelled too**, in
+    `data/SRO-NIGHTLIFE-REVIEW.md:24`. It is real: a drop-in
+    centre operated by the First United Church on the ground
+    floor of that church's building at 328 East Hastings (way
+    297426484, ART-111), on the site since about 1979-80
+    (heritage Register history and the Wikidata alias —
+    `receipts/RFC004-ART-052.md:44`). What does not exist is a
+    standalone OSM way named "The Dugout": it is a tenant of a
+    documented building, so a name-keyed place search returns
+    nothing and that is not evidence of fiction.
   - Entities layer (v1-entities.js, +664 lines): generated
     pedestrians/traffic, vendor approaches, service vehicles.
   - Spray system (v1-spray.js, +218 lines): G near a wall locks
@@ -37,7 +65,8 @@ WHAT KIMI BUILT (on the Windows machine, NOT in this repo yet):
   - Audio: 79 original SAPI voice clips (15 showcase, 24
     shared-scene, 40 finale), 8 representative streams decoded
     + verified non-silent; original music tracks.
-  - Godot scaffold: 71/71 checks passed earlier.
+  - Godot scaffold: 71/71 checks passed earlier (Godot 4.7.2, dated run; not
+    re-runnable without a Godot binary on PATH — 2026-12-06 has none).
   - NOT VERIFIED: post-expansion integration, SRO/nightlife
     import review, final packaging (Desktop ZIP invalid from
     the interrupted run), itch publication (never happened).

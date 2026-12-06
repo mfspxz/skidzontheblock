@@ -255,6 +255,19 @@ member places), and the store/Gastown behaviour from
 bundle modules alone. Re-run at this update
 (2026-11-23): **BUNDLE OK, 63/63**.
 
+> **Superseded detail, 2026-12-06.** The zone pin above ("74
+> derived") is the pre-recompile number. The WORLD-SCALE recompile
+> merged one pender-street pair, so the shipped record is 6 set
+> pieces + **73** derived + 184 open streets, and the harness pins
+> were refreshed to 73 / 14 anchored / 79 all-zones on 2026-11-24
+> (`tools/bundle_test.mjs:351-360`, receipt
+> `receipts/CORNERS-DRIFT.md`); the geometric re-measurement in
+> `receipts/A3-ZONE-COVERAGE-2026-12-06.md` reproduces 711 of 895
+> covered from the shipped record. The **63/63** line stays as the
+> dated record of that run: `bundle_test.mjs` boots the client from
+> `dist/`, so it is not re-runnable from a bare clone — build the
+> bundle first, then `node tools/bundle_test.mjs`.
+
 Two standing caveats. The bundle snapshots the tree as
 it stood at assembly (HEAD 12dddc2 plus the working
 tree's in-flight zone-net client and manual v2.4

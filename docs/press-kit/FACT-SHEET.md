@@ -23,21 +23,46 @@ night escalates to a pre-dawn peak).
 
 ## The build, in numbers
 
-- Vanilla JavaScript, no framework, no build step:
-  27,379 lines of client code, plus 9,570 lines of
-  backend service code behind it.
-- The twin: OpenStreetMap compiled offline — a
-  21,537 × 7,563 px world at 8 px per metre, 2,157
-  building footprints, 895 real places, six authored
-  corner zones at Main & Hastings plus 74 zones the
-  compiler derived from the real place data — 80 zones
-  covering 711 of the 895 places.
-- The offline bundle on disk: 1,528 files, 113,673,749
-  bytes (~114 MB, mostly audio and art), inventory-
-  verified byte-for-byte against the source tree.
-  Build id: skidz-bundle-v4-1df41524bbdc. The v5
-  bundle, assembled from the integrated tree, is in
-  production; this line updates when it lands.
+- Vanilla JavaScript for the game: `client/js` is 56,144 lines
+  across 105 files (`wc -l`, 2026-12-06), no framework and no
+  bundler step in the game path. Beside it, not inside it:
+  9,570 lines of backend service code (`backend/src`) and the
+  C2 deck's Next.js static export (`client/_next`), which is
+  built — the game is not.
+- The twin: OpenStreetMap compiled offline. The running frame
+  is 220,589 × 181,675 px at 32 px per metre (6,893 × 5,677 m),
+  computed from `client/js/map.js:60-77` over the datum in
+  `client/js/dtes-places.js`; over an extract of 2,157 building
+  footprints and 907 real places (counted 2026-12-06). The
+  shipped zone record `client/data/corners.json` carries six
+  authored corner zones at Main & Hastings plus 73 the compiler
+  derived from the real place data — 79 zones, not the 80 older
+  lines say; one derived face merged in the 32 px/m conversion
+  (receipts/WORLD-SCALE.md). Coverage re-derived from the shipped
+  geometry on 2026-12-06 by `tools/measure_zone_coverage.mjs`
+  (exit 0): **711 of the 895 places in its own anchor file stand
+  in a zone** — 9 inside the authored set pieces, 702 inside the
+  derived rects — with 184 named as open street, each with its
+  reason, and 711 + 184 = 895 exact. One honest seam remains:
+  895 is the anchor file the record was compiled from, and the
+  game now ships 907 places, so the record covers 711 of a
+  907-place world; the 12 extra are the places the frame
+  conversion added after the last corner compile.
+- The offline bundle: **875 content files, 381.2 MB**, build id
+  `skidz-bundle-v20-d54b7f42fd`, assembled 2026-12-06 by
+  `tools/freeze.mjs --version 20` and inventory-verified by
+  construction (the manifest derives its sha from the sorted
+  path+sha256 list of exactly those files). Measured in the
+  release-candidate tree, not this one: this repo commits no
+  `dist/`, so the figures above are quotable here but not
+  re-runnable from a clone of it. The earlier v4 line
+  (1,528 files / 113.7 MB) described a pre-integration bundle
+  and is superseded.
+- Test surface, same sweep: 335 suites, 326 exit 0, at least
+  10,974 checks (receipts/GATE-SWEEP-2026-12-06.md in the RC
+  tree). One suite is still red and says so: `rickshaw_robbery`
+  35/51 — the cab-return walk leg stops 136.45 px short of its
+  target and the failure is tolerance-independent.
 - Frame cost, measured headless (JavaScript-side, no
   raster): a composed play frame — population, transit,
   weather, survival, the zone plate, all live — runs

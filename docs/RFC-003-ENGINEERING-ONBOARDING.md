@@ -52,24 +52,24 @@ Global gates on every order (from the dev plan):
 
 ## 3. Architecture
 
-### 3.1 Client (`client/`, ~11,900 lines of JS)
+### 3.1 Client (`client/js`, 56,144 lines across 105 files — `find client/js -name '*.js` | xargs wc -l`, re-run 2026-12-06)
 
 Vanilla ES modules + Canvas 2D. `index.html` → `js/main.js` (bootstrap,
 frame loop) → the v1 module set, which carries the real weight:
 
 | File | Lines | Role |
 |---|---|---|
-| `js/dtes-places.js` | 5,384 | GENERATED place data (895 real places). Never hand-edit; regenerate (§3.3). |
-| `js/v1-entities.js` | 664 | NPC/entity layer |
-| `js/v1.js` | 639 | V1 game core |
-| `js/map.js` | 541 | World rendering, bus/SkyTrain drawing |
-| `js/minigames-extra.js` | 428 | Minigames |
-| `js/ui.js` | 400 | HUD/menus |
-| `js/v1-economy.js` | 376 | Economy |
+| `js/dtes-places.js` | 5,456 | GENERATED place data (907 real places, counted 2026-12-06). Never hand-edit; regenerate (§3.3). |
+| `js/v1-entities.js` | 2,698 | NPC/entity layer |
+| `js/v1.js` | 1,627 | V1 game core |
+| `js/map.js` | 1,952 | World rendering, bus/SkyTrain drawing |
+| `js/minigames-extra.js` | 436 | Minigames |
+| `js/ui.js` | 2,090 | HUD/menus |
+| `js/v1-economy.js` | 591 | Economy |
 | `js/v1-secret.js` | 452 | Secrets layer |
-| `js/juice.js` | 320 | Screen shake, hit flashes, particles, hitstop (wired into main.js) |
-| `js/v1-merch.js` / `v1-sros.js` / `v1-native-block.js` / `v1-spray.js` | 218–321 | Merch, SROs, Native Block, spray publishing |
-| `js/rag.js` | 96 | The Cute City RAG, issue #1, in-game (R reads/closes) |
+| `js/juice.js` | 348 | Screen shake, hit flashes, particles, hitstop (wired into main.js) |
+| `js/v1-merch.js` / `v1-sros.js` / `v1-native-block.js` / `v1-spray.js` | 218–691 | Merch, SROs, Native Block, spray publishing |
+| `js/rag.js` | 223 | The Cute City RAG, issue #1, in-game (R reads/closes) |
 | `js/systems/` | mostly stubs | dialogue.js (89) and economy.js (319) are real; day/stealth/trust are 1-line placeholders — the live systems are in the v1 modules. Do not be fooled by the directory name. |
 
 ### 3.2 World data (`data/`)

@@ -79,10 +79,17 @@ Note the split: encounter buys land in the v1-economy
 inventory; Mira/convenience buys land in the jam `state`
 inventory. Neither inventory has a consume path (§1.2).
 
-### 1.4 The 895 real places — PARTIAL (geography real, eating absent)
-`client/js/dtes-places.js` kinds, counted: food 201, pub 55,
-civic 36, services 33, convenience 27, pharmacy 18, generic
-place 525. Places are drawn, annotated with zone ids, and
+### 1.4 The 907 real places — PARTIAL (geography real, eating absent)
+`client/js/dtes-places.js` kinds, counted 2026-12-06: food 201,
+pub 57, civic 37, services 33, convenience 27, pharmacy 18,
+generic place 534. (When this audit was first written the file
+carried 895 places — 525 generic, 55 pub, 36 civic; the 32 px
+frame conversion added 12 street/way places just outside the old
+rect edges, 0 removed, 0 coordinate changes, proven by multiset
+diff in `receipts/WORLD-SCALE.md`. The 12 land as generic place
++9, pub +2, civic +1; food, services, convenience and pharmacy
+counts are unchanged, so the mechanics gap below is unaffected.)
+Places are drawn, annotated with zone ids, and
 carry real opening hours (`businessStatus` in
 `v1-entities.js`). But `interactPlace` implements mechanics
 for exactly two kinds:

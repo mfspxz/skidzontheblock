@@ -10,7 +10,9 @@ Package: WO-06 (U-026..U-030). Status: data DONE
 ## What it is
 
 Six hand-authored zones at Main & Hastings, defined as polygons in
-`data/corners.json` at 8 px/m over the compiled OSM world, each
+`data/corners.json` (authored at 8 px/m; the record in this tree
+carries `meta.scale_px_per_m = 32`, probed 2026-12-06 — see
+`docs/WORLD-SCALE.md`) over the compiled OSM world, each
 carrying behavioural rules — not skins:
 
 - `merch_block_south` — blanket/cardboard merch setups, purchasable,

@@ -1,8 +1,12 @@
 //! U-004 corner layouts: Main & Hastings as data overlays.
 //!
-//! Originally a port of `tools/build_corners.py` compiling
+//! Originally a port of `tools/build_corners.py` (retired to
+//! `tools/python-legacy/build_corners.py` on 2026-11-23; the
+//! retirement note is `tools/python-legacy/RETIRED.md`) compiling
 //! zones from `data/world.json` (see
-//! `tools/rust/PORT-NOTES-build-corners.md`). Wave 10
+//! `tools/rust/PORT-NOTES-build-corners.md`). That parity claim is
+//! the port's history, not this binary's contract: the tool no
+//! longer reads `data/world.json` at all. Wave 10
 //! (ZONE-FRAME, receipts/ZONE-FRAME-laneC.md) found that the
 //! compiled frame is not the frame the shipped client plays
 //! in: read as playable coordinates, the compiled blanket

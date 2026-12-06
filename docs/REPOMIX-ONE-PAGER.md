@@ -1,6 +1,23 @@
 # skidzontheblock — Repomix One-Pager
 
 Snapshot: 2026-11-23 04:58 PST · Repo: `~/workspace/skidzontheblock`
+
+> **Re-measured 2026-12-06** against this tree, because the table below
+> is a thirteen-day-old snapshot and the tree moved: `client/js` is
+> **56,144 lines across 105 files** (`wc -l`), not ~11,900 — v1-entities
+> 2,698, ui 2,090, map 1,952, v1 1,627, dtes-places 5,456, main.js 2,141,
+> v1-economy 591, v1-secret 452, minigames-extra 436, juice 348, rag 223.
+> `dtes-places.js` carries **907 places**, not 895 (the 895 is
+> `data/derived-anchors.json`, which the zone record was compiled from —
+> `tools/measure_zone_coverage.mjs`). `data/*.json` is 6 files / 5.33 MB.
+> `godot/` + `godot-assets/` together are 41.0 MB across 387 files, not
+> ~139 MB. `tools/` is not "100% Rust": the ten compilers named below are
+> Rust (`tools/rust/src/bin/*.rs`), and the 354 `.mjs` files beside them
+> are the test and measurement harness. `data/world.json` is unchanged and
+> still correct as written — 21,537×7,563 px at 8 px/m, 2,157 buildings,
+> 4,647 surfaces — but that is the frozen extract; the running render frame
+> is 32 px/m (`docs/WORLD-SCALE.md`). `docs/repomix-pack.md` still holds
+> the 2026-11-23 bytes and has not been regenerated.
 Full LLM pack: **`docs/repomix-pack.md`** (1,122,670 bytes, markdown
 style) — client JS + index/style + all top-level docs + factory queue
 + README, packed with Repomix. Feed that file to a model and it has

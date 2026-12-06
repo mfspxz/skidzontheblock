@@ -32,10 +32,13 @@
 //   DETERMINISM recompiling from the committed anchors
 //              reproduces client/data/corners.json byte for
 //              byte (the prebuilt compiler binary is run from
-//              the repo root; a missing binary fails loudly).
+//              the repo root). A binary that was never built is
+//              a missing dependency, not a defect: the suite
+//              says so and exits 2. A binary that is present and
+//              then fails is a real FAIL.
 //
 // Run: node tools/zone_derivation_test.mjs
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -178,16 +181,29 @@ console.log('determinism: two compiles byte-identical');
 const recordPath = path.join(repoRoot, 'client/data/corners.json');
 const before = createHash('sha256').update(readFileSync(recordPath)).digest('hex');
 let compiled = true;
-try {
-  execFileSync(path.join(repoRoot, 'tools/rust/target/release/build-corners'), [], { cwd: repoRoot, stdio: 'pipe' });
-} catch (e) {
+const compilerPath = path.join(repoRoot, 'tools/rust/target/release',
+  `build-corners${process.platform === 'win32' ? '.exe' : ''}`);
+if (!existsSync(compilerPath)) {
   compiled = false;
-  console.error('  compiler run failed:', e.message.split('\n')[0]);
+  // tools/rust is a cargo crate that resolves a sibling workspace two
+  // directories above the repo root, so a clone alone cannot produce this
+  // binary — the tooling ledger says so in its build-corners-binary row.
+  // Absent is a named gap, and the determinism leg is then UNTESTED here,
+  // not failed.
+  console.log(`  SKIP corner compiler: not built at ${compilerPath}`);
+  process.exitCode = 2;
+} else {
+  try {
+    execFileSync(compilerPath, [], { cwd: repoRoot, stdio: 'pipe' });
+  } catch (e) {
+    compiled = false;
+    console.error('  compiler run failed:', e.message.split('\n')[0]);
+  }
+  ok(compiled, 'the corner compiler runs from the committed anchors');
 }
-ok(compiled, 'the corner compiler runs from the committed anchors');
 if (compiled) {
   const after = createHash('sha256').update(readFileSync(recordPath)).digest('hex');
   ok(before === after, 'recompiling reproduces the shipped record byte for byte');
 }
 
-console.log(`\nzone_derivation_test: ${checks} checks, ${process.exitCode ? 'FAILURES' : 'ALL PASS'}`);
+console.log(`\nzone_derivation_test: ${checks} checks, ${process.exitCode === 2 ? 'ALL RUN CHECKS PASS (compiler not built — determinism leg skipped)' : process.exitCode ? 'FAILURES' : 'ALL PASS'}`);

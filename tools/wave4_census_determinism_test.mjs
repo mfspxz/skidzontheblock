@@ -50,13 +50,25 @@
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { dirname as __dirname_of } from 'node:path';
+import { sep as __sep, join as __join } from 'node:path';
+import { fileURLToPath as __f2u, pathToFileURL as __pathToFileURL } from 'node:url';
+const __dirname = __dirname_of(__f2u(import.meta.url));
+// Repo-relative client root. This gate named the factory machine's
+// checkout by hand, so it could not run anywhere else (2026-12-06).
+const CLIENT_ROOT = (() => {
+  const p = __join(__dirname, '..', 'client').split(__sep).join('/');
+  return p + '/';
+})();
+const __HERE_URL = __pathToFileURL(__dirname + '/').href;
+
 
 const historyArg = process.argv.find((a) => a.startsWith('--history='));
 
 if (historyArg) {
   // ------------------------------------------------ child
   const mode = historyArg.split('=')[1];
-  const B = '/home/hatch/workspace/skidzontheblock/client/js/';
+  const B = __pathToFileURL(CLIENT_ROOT + 'js/').href;
   const { vancouverNow } = await import(`${B}weather.js`);
   const listeners = new Map();
   function addListener(type, fn) { if (!listeners.has(type)) listeners.set(type, []); listeners.get(type).push(fn); }
@@ -84,8 +96,8 @@ if (historyArg) {
   globalThis.fetch = async (url) => {
     const path = String(url).split('?')[0];
     let file = null;
-    if (path.startsWith('file://')) file = path.slice(7);
-    else if (!path.startsWith('http')) file = `/home/hatch/workspace/skidzontheblock/client/${path.replace(/^\//, '')}`;
+    if (path.startsWith('file://')) file = decodeURIComponent(path.replace(/^file:\/\/(\/[A-Za-z]:)?/, '')); // file:///C:/x -> C:/x, file:///home/x -> /home/x
+    else if (!path.startsWith('http')) file = `${CLIENT_ROOT}${path.replace(/^\//, '')}`;
     if (file) { try { const text = await readFile(file, 'utf8'); return { ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text }; } catch { /* 404 */ } }
     return { ok: false, status: 404, json: async () => ({}), text: async () => '' };
   };
@@ -184,7 +196,7 @@ const EARSHOT = WITNESS_DIALS.noiseRadiusPx.loud;
 
 function runHistory(mode) {
   const out = execFileSync(process.execPath,
-    [new URL(import.meta.url).pathname, `--history=${mode}`],
+    [__f2u(import.meta.url), `--history=${mode}`],
     { encoding: 'utf8', timeout: 1800000, maxBuffer: 16 * 1024 * 1024 });
   const line = out.split('\n').find((l) => l.startsWith('CENSUS-JSON '));
   if (!line) throw new Error(`history ${mode}: no CENSUS-JSON line`);

@@ -1,0 +1,4176 @@
+{
+ "batch": "weave-2026-12",
+ "source": "C:\\Users\\user\\skidz-on-the-block\\assets\\art",
+ "definition": "Weave/Gemini (Nano Banana 2 Lite) export boards, 2026-12-06 drop, deduped by content hash",
+ "sheetsTotal": 126,
+ "sheetsShipped": 123,
+ "sheetsHeld": 3,
+ "shippedBytes": 18894942,
+ "masterBytes": 200880930,
+ "mastersShipped": false,
+ "derivativePolicy": "sheet 1280px wide webp q82, thumb 384px q72; masters stay in the estate at masterPath",
+ "sceneArt": "none: every board in this drop is an annotated reference/registry sheet, so no board is a shipped-scene asset",
+ "byWorkflow": {
+  "Cute City — Brand and 214-Task Game Art Queue": {
+   "sheets": 47,
+   "shipped": 47,
+   "held": 0,
+   "bytes": 5489212
+  },
+  "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery": {
+   "sheets": 12,
+   "shipped": 12,
+   "held": 0,
+   "bytes": 1919332
+  },
+  "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles": {
+   "sheets": 7,
+   "shipped": 7,
+   "held": 0,
+   "bytes": 1217328
+  },
+  "SkidZ DTES Expansion 03 — Alley Sets & Rats": {
+   "sheets": 20,
+   "shipped": 20,
+   "held": 0,
+   "bytes": 2313368
+  },
+  "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork": {
+   "sheets": 34,
+   "shipped": 31,
+   "held": 3,
+   "bytes": 6828112
+  },
+  "SkidZ DTES Expansion 05 — Harm Reduction, Street Props & Effects": {
+   "sheets": 2,
+   "shipped": 2,
+   "held": 0,
+   "bytes": 370242
+  },
+  "SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones": {
+   "sheets": 4,
+   "shipped": 4,
+   "held": 0,
+   "bytes": 757348
+  }
+ },
+ "errors": [],
+ "sheets": [
+  {
+   "id": "weave-2026-12-brand-1206053629-0001",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053629",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1304252,
+   "masterSha256": "41d8d8a9ffb2aafe13f8b93bebf8ac2854c3d8532abb6d1dbf88fb20e96b1ee0",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053629-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053629-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 80444,
+   "thumbBytes": 13802,
+   "sheetSha256": "60d65555fcc6d60a7a18e569f3658165c96682fab559aa5e7d4d6fe405747dc1",
+   "thumbSha256": "7e2a7b06041d3eaf38a4f564d6b3aafb73814c2a6331a5443ec6c349137d86b0",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053629-0002",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053629",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1378819,
+   "masterSha256": "ce9c974155f9e97b8da89ce8af61dce13d4410dce1eec98efb3566ab425af67c",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053629-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053629-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 90538,
+   "thumbBytes": 14888,
+   "sheetSha256": "ad38a82818b4a4f9e79854724728ce4c8452676e891c99560f2ef5e09f845ba3",
+   "thumbSha256": "e73c8f6bbec9c5f828a1602991ab51d210867335a653898522488060f67bb104",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053629-0003",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053629",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1533257,
+   "masterSha256": "921fe541ef4a18658fad231f1de929f322e54a33978c150dae70d35ca4988963",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053629-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053629-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 118050,
+   "thumbBytes": 17132,
+   "sheetSha256": "b818300562f641cd49a555d4154493ed58dadb0f8088544208c554f7fe2bffa4",
+   "thumbSha256": "2458719e4d2faaa8c1c9f5e5d835d7c0d5508d327ab1f61c919a7b72dfc47117",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053629-0004",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053629",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 1238316,
+   "masterSha256": "bafb427c0fedf832bb0e5e8cb65d5b6795e2ed05ff6ebcfa47e8dc6d4ab0efd7",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053629-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053629-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 57844,
+   "thumbBytes": 10354,
+   "sheetSha256": "2691eec2244e1e0323b8654de4de9f71ec5b2cb2701d53c22a1b195480da17fb",
+   "thumbSha256": "af8b0ff7ad65d0f5485d9283169780a9ab6a659aa61b9fe42c9336ada87d7034",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053629-0005",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053629",
+   "sheetIndex": 5,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip::Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterBytes": 1307823,
+   "masterSha256": "a49dfb30a9ed116411b762a696245c3e6cb1cc4365be147b77e3f1d5eae2d680",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053629-0005.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053629-0005.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 73200,
+   "thumbBytes": 12150,
+   "sheetSha256": "0a0ef15fab5653b29376fb8546d680df6165154dad93182f8af56310e33a98ea",
+   "thumbSha256": "648470686e02b4f234fd092e92ec8584498a02f8076e0f3a3cc580d5eb25e122",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053629-0006",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053629",
+   "sheetIndex": 6,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-36-29.zip::Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterBytes": 1402073,
+   "masterSha256": "6a184d52507045354def7238fcdf732806affff7d8b2015627d8dcb281a2d4dd",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053629-0006.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053629-0006.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 91964,
+   "thumbBytes": 14600,
+   "sheetSha256": "c054d2eb69a243c38c8420be48fd0073c4c321e341af537ff2704d5e955d3f77",
+   "thumbSha256": "af2bd8c8389d2be45ed2de9115e4afeb6019a493e58c9e2a03a73f2b14169e77",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0001",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1498362,
+   "masterSha256": "b4075182d4076fee2e7ed993f56073fd9f7ac53f94c910ddc2699ba0b6c71588",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 119696,
+   "thumbBytes": 15002,
+   "sheetSha256": "e53c0e20763f0e17cc0e5b43b6b6595072297c8884b32b7e4cf2ab04c8075541",
+   "thumbSha256": "77bc29df6396075112341b7f35922d2d090a54d77459854b8011a6c7febbd345",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0002",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1626005,
+   "masterSha256": "4576da9b4dc299b6ebcd5a6c0234d7c231216527847e70a9a6595b0a40fc67cf",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 155002,
+   "thumbBytes": 19716,
+   "sheetSha256": "605e3edadd564fad97a9a26010c4f949ee0ef0b0266bec8bc5933d6ba618cea3",
+   "thumbSha256": "478e872c10050b483900d5c800b10ab25e544b7e36a63e65ab635875b29add32",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0003",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1554952,
+   "masterSha256": "ac9ddbfeaaab35561b54c6ce4db9abc2ad27096392f09f0ae7ca9b971bc73558",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 139786,
+   "thumbBytes": 19348,
+   "sheetSha256": "3ce3e22ca23a4c2cdcac0dcd072e6b2fbce264f6e29bb89e9c44ce46cc4f768b",
+   "thumbSha256": "0b71225f3f25a21d14cac8bc80cf784e611ed310a1e415caff8cd25d43aba4eb",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0004",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 1515912,
+   "masterSha256": "b332228764e59de3e762aba90db3a58b4ef985d9fcb25d5d019832b58a787a12",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 131826,
+   "thumbBytes": 16522,
+   "sheetSha256": "7490c970c932ece698f497dbdf8c112ac443db63939b2cf6a8a4f465de3101b7",
+   "thumbSha256": "0c3f7c01fecd714c7bdec1e0a83503bed6475664a74dfc1131595e5e142dc1cc",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0005",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 5,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterBytes": 1563696,
+   "masterSha256": "d72f349075c712a2dbae5191d5790687bdfaf35a29efc573503dedfff62e1806",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0005.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0005.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 134470,
+   "thumbBytes": 18502,
+   "sheetSha256": "9fbd889aaef1e6a8bf245a0650df4bc97955627761b363bcce66a97f71047102",
+   "thumbSha256": "d9d1019bd96a2484fc203a8da23f15a2a8bf0021e14a06fdca907bb96db656c0",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0006",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 6,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterBytes": 1649239,
+   "masterSha256": "7299a5c1f3e85947b19a2ba52fb74f476a550712c6d42cbd11ffc37dde2ed070",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0006.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0006.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 146318,
+   "thumbBytes": 16170,
+   "sheetSha256": "80b83b027f0684c5b64f63cce44624c10cae087de6a4abc301537e5737532f36",
+   "thumbSha256": "3afa9c0dcea09debf4f5bc5531bb5502cca27871f6dea1ed81da09c61ec3db27",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0007",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 7,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0007.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0007.png",
+   "masterBytes": 1403706,
+   "masterSha256": "6029c2c7007893b445e794c3fb00ed0f61d145290945e6c1fa500de2ce274f2f",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0007.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0007.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 110176,
+   "thumbBytes": 16180,
+   "sheetSha256": "667a04165cf87eafc39e939e79aaabcb4ca089f17f4c47101de2313690b3e306",
+   "thumbSha256": "3c753d026c07c0730ab89bbc0112f724af3a261212883791f27a97a14b1b0d81",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0008",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 8,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0008.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0008.png",
+   "masterBytes": 1509538,
+   "masterSha256": "054acee00acd6d3d0398b6bc3c2f5fd63d7ea5bfc4e8a7a97808a12d52dbf980",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0008.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0008.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 129950,
+   "thumbBytes": 19036,
+   "sheetSha256": "a65265205b8b54e73549a6b2457ada875ad7206be026144db363fe9e12d01bbb",
+   "thumbSha256": "67259c233d302ff99fe0a670630c0de376fae809ec7e1406e2f60b9e1ebe528d",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0009",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 9,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0009.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0009.png",
+   "masterBytes": 1519349,
+   "masterSha256": "c3cf7a2bd101581cca79a0102e5517edf2b3c416eb77d6447b4f71a866aeac91",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0009.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0009.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 123478,
+   "thumbBytes": 15588,
+   "sheetSha256": "4c0833d9f47582ab5dcf474011324776b474284599b3556ee95fc0ae0fbdcc94",
+   "thumbSha256": "efd33902c6c036bb904ec42d7f84348b57dbc231e3869b16a58e1208e9df7afe",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0010",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 10,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0010.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0010.png",
+   "masterBytes": 1575994,
+   "masterSha256": "8ea543c0d240c758639deb02bef1bbe9d3eb7c3a837dc6d8cd4a979bba4ffdfa",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0010.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0010.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 133940,
+   "thumbBytes": 16904,
+   "sheetSha256": "c522144776674d1335b3cad094bcc1104244595f33c2b76bbaf91144b3eea544",
+   "thumbSha256": "2387b400770ddb7167d723ca6b88aca705ddd01977b5b254df043329922af831",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0011",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 11,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0011.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0011.png",
+   "masterBytes": 1416313,
+   "masterSha256": "f0122193bc63f4ff0deb9e02f89ccfebc4bee4ad85b6dc608c8dec8d18ebe381",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0011.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0011.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 96900,
+   "thumbBytes": 15544,
+   "sheetSha256": "b5ce7e1f0d2fdfce52de81e3c88b6d5c8185ff77473dd8b473acfa1d371e7286",
+   "thumbSha256": "d16fe5a375d12757e13c7ed706b4212b62408c9b1a6414ff74a80368a7e7919e",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0012",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 12,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0012.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0012.png",
+   "masterBytes": 1606175,
+   "masterSha256": "4afa45409f2f7f5cd7e99746614d5ec1433abdf6a822abaf10b47e509d89cdd7",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0012.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0012.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 128774,
+   "thumbBytes": 16368,
+   "sheetSha256": "682c247498b13a833bde52ee929724b6f9d72824de6ab91bed7dbb59c7a7779d",
+   "thumbSha256": "54155d258001ad8cacdb09a3c5269ee67bbb8db073756265d420356c589fe8aa",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053809-0013",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053809",
+   "sheetIndex": 13,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0013.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-09.zip::Gemini Image (Nano Banana 2 Lite)_0013.png",
+   "masterBytes": 1408203,
+   "masterSha256": "a423ddd188a0ff2284f43eb45fb50f8fb3106916af375e917ca445cd7eec2706",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053809-0013.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053809-0013.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 119590,
+   "thumbBytes": 18144,
+   "sheetSha256": "3466e936c868bc847a3a7273eab0ceb2650dd8f40a278a0b2cd2cd120f2f19ab",
+   "thumbSha256": "1f1a71f4075d26dcd5cb50f3509569ee1d4de26b1a09640c2b01856fa6e580fe",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053828-0001",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053828",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-28.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-28.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1219173,
+   "masterSha256": "12d8b129c3e3159f71b501988a98941da949aa6f6a373fa9ef75bdeb2cc84365",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053828-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053828-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 59752,
+   "thumbBytes": 10792,
+   "sheetSha256": "4d6990c986c23ed4260aa857d28bc06f76183535f75de340ca0cf2f57b368f02",
+   "thumbSha256": "63dbd7865ae15a356ef48a7a1dc4ee58a4ddbe61257708a99129d8670c1164e2",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053828-0002",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053828",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-28.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-28.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1295790,
+   "masterSha256": "cf8cf5ce2fde089f8d5ec6b3c75df121cd23d1e3cef937462786bd9d8b1ec129",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053828-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053828-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 66420,
+   "thumbBytes": 10350,
+   "sheetSha256": "a6bc21a5ededa72e4704d0f22ee5bb8da07b479033a1710815ff10f193aed17d",
+   "thumbSha256": "2eefacbc7a605889bd2087f908acf3c46c1d8fddececf9522cf69a54e110f8c8",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053828-0003",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053828",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-28.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-28.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1352329,
+   "masterSha256": "ecc10258e84661f0ec9cac410eae21cf55a5aa62b3eb18e092027213b2c1255f",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053828-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053828-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 89674,
+   "thumbBytes": 15520,
+   "sheetSha256": "f7ef8e4ae74ff3f64fe32d092fbc3465246754d619cc821d871c6debdf9b8066",
+   "thumbSha256": "d438dae1e283fd081a2065099a39e8699ad0f31a9ef40e84966cc4ca9c06058e",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053851-0001",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053851",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-51.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-51.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1112619,
+   "masterSha256": "6c2d7a66d567541087a76c9a3586c0e9f8f31ba4cfe6c31dec5f847813f5f58e",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053851-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053851-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 34156,
+   "thumbBytes": 6188,
+   "sheetSha256": "bf70c18c00d2a89c4ccd1aa22c9c7d3ccf442ba1ed52cc1773b50b3e621e5caf",
+   "thumbSha256": "7f5b632ea1f31de5de50ad0ec6b996d5a40da6b7e151d66d1d20a14e8ac9d20c",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053851-0002",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053851",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-51.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-51.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1296735,
+   "masterSha256": "03453c6fe148ebd5618f1af5652991d4ee20ba587da26753053bab891f1c955e",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053851-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053851-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 65758,
+   "thumbBytes": 12146,
+   "sheetSha256": "b64c92dcc73f045b00672ab2b2645a1c5b114991015168dbddae6ab2f949b79f",
+   "thumbSha256": "b5dd0ac6e93353aa725c8e59b8842183602cb729b31d72533bad95346e4ec2c4",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053851-0003",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053851",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-51.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-51.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1262364,
+   "masterSha256": "27e4bfe022969ea961e4de4a2065b3f953ab8d041cc8434e75fabe863c19ef0b",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053851-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053851-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 67082,
+   "thumbBytes": 11934,
+   "sheetSha256": "fb2d954f88b0624303b2a23bf242e47ad3260f6ba2503e7195fac81e7c4f5814",
+   "thumbSha256": "de82754a656da14ae626cff0f897a9b3af6bfac195773105316817e257c13081",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053851-0004",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053851",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-51.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-38-51.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 1327956,
+   "masterSha256": "843958946978f8c72d23e20b56c1502cd1f2d816a65ab00011bf50a92d525360",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053851-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053851-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 81218,
+   "thumbBytes": 14450,
+   "sheetSha256": "ab8cdd442373b76dafcd761c27ac01860ef31076ca045ed795e9633ef00c7c1a",
+   "thumbSha256": "700c6feee0f082d7b9cd83756412df00fffb13bf7ea6d74ea9a7a13a44039a69",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053900-0001",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053900",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-00.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-00.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1236360,
+   "masterSha256": "136bf54f5c65fa48d8144e5974ed1d9773329b239ae8ba31d650d317e6b18632",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053900-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053900-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 61116,
+   "thumbBytes": 11344,
+   "sheetSha256": "749fa89021943efea91d653511e1f3496479f06a49a4338ce2a058890401ff9d",
+   "thumbSha256": "298478b9ea0ed87f6b2707650200f5b143f442cc0e203e69071aaacfd8f3347d",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053900-0002",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053900",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-00.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-00.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1326802,
+   "masterSha256": "c03f5745adf601ef0bf846c26784712d2935b6e5b76e119e77448fdca477f9c6",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053900-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053900-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 73646,
+   "thumbBytes": 12522,
+   "sheetSha256": "d1d3ffeb9a557812ec5950ce4c0bfbab7eb3fa64269b74964fa2e593ef60bfae",
+   "thumbSha256": "163da5c160da7dccb2e15fed1162f1dcdaa30152bb625c7d0cb0ac7c465641ac",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053900-0003",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053900",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-00.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-00.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1259964,
+   "masterSha256": "e5fcff93aa28a4ec0ac8aa9f52ccef9686ca7d8c451c5d345e2eb6b22b5d37d7",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053900-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053900-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 66848,
+   "thumbBytes": 11022,
+   "sheetSha256": "946a1db751521908b15e776e2dc701f8dc7dfc88396734e02a9f34969229d530",
+   "thumbSha256": "20ed5c4e6572e17a06d43a52a1362bbe32f142667aad2bfaf39143e4d271e6ab",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053900-0004",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053900",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-00.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-00.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 1238807,
+   "masterSha256": "d4094a9e7dc0feb154a95f7c541db2942553a09741429f9c6c64d80012f7cbb1",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053900-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053900-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 65676,
+   "thumbBytes": 13172,
+   "sheetSha256": "bac5c716eb46f89527129613d98de1601e4063d1db2600526e0e6a561efc526f",
+   "thumbSha256": "e7e4fa2674f7a30d8781af28977a2c3b39f0999d7b0ba34aaf905f8c5dcc651a",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053900-0005",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053900",
+   "sheetIndex": 5,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-00.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-00.zip::Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterBytes": 1328844,
+   "masterSha256": "7260771ff91f5430b6584992cd356f2640605ec0789c8d2d6cfe2a0468b66774",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053900-0005.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053900-0005.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 91034,
+   "thumbBytes": 17212,
+   "sheetSha256": "570ea66300cfa737e20b0a44bb7587076f85cf10a4a1ca6f92077697ecff6947",
+   "thumbSha256": "36527fda4368a5a0170bdd33ab33ff95076233a5b38ee56983cc88c834c66860",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053908-0001",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053908",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-08.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-08.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1202370,
+   "masterSha256": "5b0f065d5001ac8e93a8e01baa01482bbc4ae73ed037fbbd238933c206b12e2f",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053908-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053908-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 75344,
+   "thumbBytes": 13306,
+   "sheetSha256": "bffa460d1e1733707507218242e8e1378897865b3a1f4fdf723cd4580d2b72b5",
+   "thumbSha256": "d0df97a54f9b69f24f66b529d83d48da5c30f787516334b7d4b1fcdfc8b41f0a",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053908-0002",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053908",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-08.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-08.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1444780,
+   "masterSha256": "985965a54db9e2f54bd7bd7a818a433c8bebfc8ae3f2d584818cbdae7262d981",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053908-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053908-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 105172,
+   "thumbBytes": 16326,
+   "sheetSha256": "eda028556656c0bda3f83c3cc49e81d4b94728c7d1c550074a9da27e8f95a55c",
+   "thumbSha256": "b4fc100e778c1bc01fed90eecbc70db82f2c62c78c83f793dcbe023dfa5ef6b8",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053908-0003",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053908",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-08.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-08.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1460107,
+   "masterSha256": "483793134f52b78990562334b842f66711d0babded944e6f1e32f74fb0543155",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053908-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053908-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 106082,
+   "thumbBytes": 14628,
+   "sheetSha256": "caaafbeeac405d3f3aad989cdff2bb762f210035f446b64c1f710c985cdc7ee3",
+   "thumbSha256": "28645f008d633367f34dd27d1e9de64a7860ab5f5428a1443b4447506144b2e3",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053908-0004",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053908",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-08.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-08.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 1387359,
+   "masterSha256": "2f3cdb9f8fc6fe19efe5454c08799b2d5dc4c917d94c7ac69bd8ca764832d90a",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053908-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053908-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 114840,
+   "thumbBytes": 17708,
+   "sheetSha256": "6409d85bf3386f3e4a15ebcb635a2d446aa408e30255ab11eea2357baf761ab5",
+   "thumbSha256": "062587e166f6ce80ec3f7f5ae7111db4301fb8869a47c8baaefb9047051d09fd",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053908-0005",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053908",
+   "sheetIndex": 5,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-08.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-08.zip::Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterBytes": 1454528,
+   "masterSha256": "613c4dd1e2e570695fc6eeaedd6b1ef977fac0540002d93e62d20aad085fc630",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053908-0005.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053908-0005.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 114524,
+   "thumbBytes": 16922,
+   "sheetSha256": "b76781fd3790c8b916e482d15d1cdf78d05661f4dcfed5eb36dd7b308b53953b",
+   "thumbSha256": "fb7b8eb0a4be498965725e93fd139cbd5e74c1bebc21f8eca915a49250268bf3",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053916-0001",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053916",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-16.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-16.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1323754,
+   "masterSha256": "72c7a210b36b2c16a577d1faa362af6f61fe29e1bebbf5bd622403116fcb2bfd",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053916-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053916-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 79204,
+   "thumbBytes": 12702,
+   "sheetSha256": "8d2658c560c1ff2e4e9ca4b172fb16d386d7b34072931027959951f3a213699c",
+   "thumbSha256": "cd1f577e6f9a17cbe6a79e56e748593710e32bd32d55aa1191dd5453ff7e2495",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053916-0002",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053916",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-16.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-16.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1552338,
+   "masterSha256": "6b4c88cb9eeb1e2acf1443e3b0e0d4b3313cce3351dd396b6df9c8dd8d4c5a1f",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053916-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053916-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 156068,
+   "thumbBytes": 24066,
+   "sheetSha256": "09561cee26614f7bf7a425ee26cf5bf29f56df360f4c6777010ce51336b2201c",
+   "thumbSha256": "df699a8edc15db2c9889f29b5fb4275436131c4e8c7829b8037cd1dd0071f8dc",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053916-0003",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053916",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-16.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-16.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1559227,
+   "masterSha256": "a00d5ee58b4a1bdca25d8f3ea32f34c7636a0b252f76c646269344c75b0844e6",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053916-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053916-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 129816,
+   "thumbBytes": 18322,
+   "sheetSha256": "81bf197835128d82dd4a4bfa17b80bfaabfc56664c9a041ae15c1b3a0406740a",
+   "thumbSha256": "7b458d321974b9cb46710c83e07db35cc47861e36cfc521a11b587ac433d4201",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053916-0004",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053916",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-16.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-16.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 1432580,
+   "masterSha256": "4451bdb9eee58c7e644d7e437833367b23c6fffef8e122816554539df10206fb",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053916-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053916-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 114118,
+   "thumbBytes": 16196,
+   "sheetSha256": "f49a22a0aee828d2dec60ba2fd0bf487e60143b32d5a35541b00bb9b45860820",
+   "thumbSha256": "6120981f1fbc886c06524f235ba7200dae35d75cee1af7949ed406b9709e0576",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053924-0001",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053924",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1394597,
+   "masterSha256": "d98193e3efe9522aad1c20d1ed8c2cbc96fca0c5afa4cd26de62bb244fe06f55",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053924-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053924-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 113218,
+   "thumbBytes": 16396,
+   "sheetSha256": "71c2e291f2cf1552a61beed086e84f23689b388fb868becaac31607fb9fe630a",
+   "thumbSha256": "c7b03838d96687435922b03c57c49d1d1763c493bdf53a1ae85e9b4fc66cbec5",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053924-0002",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053924",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1419458,
+   "masterSha256": "79459e25fae416ea8dd65dd000308a0708e6906da7a9dd63ea530063c14cfc52",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053924-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053924-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 107308,
+   "thumbBytes": 16968,
+   "sheetSha256": "84fe7ed73983f95c403780a0d61674011e295c2f829dd0d544f6a55141f74564",
+   "thumbSha256": "92e54a0be87a18f75c4c50be98883e1fb1138bb220b1dad6ae1d7ccd985b8ea8",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053924-0003",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053924",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1396140,
+   "masterSha256": "f1aae324fa63c2a63a456e8552887f2a7aa4601a80c281d0496a4c54dab1b241",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053924-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053924-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 116092,
+   "thumbBytes": 17468,
+   "sheetSha256": "8e55718e8aa419c90af24d80370ab037c8507c85a592ef5d4771bc37e9f5059a",
+   "thumbSha256": "e3f5d07e78be3b823621ef5ad862a8212591541be1152677cfa07bc0f703da0b",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053924-0004",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053924",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 1381178,
+   "masterSha256": "00ae4a94bf975a62274788759425ea9c3f7cd09e664590e771aac3e2fc1a60d3",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053924-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053924-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 96486,
+   "thumbBytes": 14600,
+   "sheetSha256": "9c635a51ac6a69f79573d792b29ad2fd0bc1d3922cc54eb66f13c966778419fd",
+   "thumbSha256": "6a0878d57124fa2de2dc9c2cb265d97f47c0f52bcf41b18a556a84c97abc8531",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053924-0005",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053924",
+   "sheetIndex": 5,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip::Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterBytes": 1486436,
+   "masterSha256": "8b90611425a493b9c6da94cd6f22aa971fc3142d234df1d6e248b1c3fc1520ff",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053924-0005.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053924-0005.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 133166,
+   "thumbBytes": 22008,
+   "sheetSha256": "3324b3bcfdfcfab9c50476ce1b1b004b69ac5ede92136e23282666e7089a8c66",
+   "thumbSha256": "d37d0ef87064718aa14ca724a0c149f67c2a999d56cfbd6d6fe9e36e3cd4bb5c",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053924-0006",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053924",
+   "sheetIndex": 6,
+   "sourceKind": "zip-member",
+   "sourceArchive": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-24.zip::Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterBytes": 1423594,
+   "masterSha256": "7129c67c4b7c04ae3977316117a1a77e9fd270d7552b107420f255e6c5888103",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053924-0006.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053924-0006.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 92856,
+   "thumbBytes": 13810,
+   "sheetSha256": "0a940b4d884d35e99c1a2b6c11207bbca3a4a8e07a9fdc64deaceb61b0c7d3f0",
+   "thumbSha256": "1576bcdae9762663a63a2b98978d909f089fddc7514407c4fa4e9f4240864a71",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-brand-1206053935-0000",
+   "workflow": "Cute City — Brand and 214-Task Game Art Queue",
+   "workflowSlug": "brand",
+   "zipStamp": "1206053935",
+   "sheetIndex": 0,
+   "sourceKind": "loose",
+   "sourceArchive": null,
+   "sourceMember": "Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-35.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\Cute City — Brand and 214-Task Game Art Queue_Gemini Image (Nano Banana 2 Lite)_2026-12-06_05-39-35.png",
+   "masterBytes": 1622206,
+   "masterSha256": "559e280656db09c421d64cd099a85831d42a99c447116812791c332446e7f902",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-brand-1206053935-0000.webp",
+   "thumbFile": "thumbs/weave-2026-12-brand-1206053935-0000.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 112420,
+   "thumbBytes": 14144,
+   "sheetSha256": "7de7a2c0fd7c0bb6dbf0483650eb5ded4678973123ffa3a6cfad6ffa2cee5fa4",
+   "thumbSha256": "5dd64cba71c796b21a26acf05e5af076d1776189da6b89963c403113e65ce15e",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061011-0001",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061011",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-11.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-11.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1809718,
+   "masterSha256": "8332701cffcf61177b3bb68d948c9783e72986e4783d8cbf8e197047eee2ebbf",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061011-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061011-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 147312,
+   "thumbBytes": 21426,
+   "sheetSha256": "106f2058ac01dcf8f2aee0ae494bd6217826f18888844402c2d50f8564df2167",
+   "thumbSha256": "d0330f69c96d64bdea1c03658aab0be0cdf630ceb23c37640f5a9f42640e3637",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061011-0002",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061011",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-11.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-11.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1400826,
+   "masterSha256": "18c7d8502eae3f0f3118b05722f751bddbd5474f4f9a03bcc55ce006864f74c5",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061011-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061011-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 113436,
+   "thumbBytes": 18674,
+   "sheetSha256": "00f43477a859d6dce16bdb8b4a146b921f9dd54ed6cb11436d05790905533ce8",
+   "thumbSha256": "d63c72bc0e5202e57198a18b29fc5dd65c4184ebea41fd0bbd162e870b903b57",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061011-0003",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061011",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-11.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-11.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1649459,
+   "masterSha256": "5f908983e25c3bd1798ce9b7e7511da954b02cc132064689b180d61ce14860f8",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061011-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061011-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 155932,
+   "thumbBytes": 17818,
+   "sheetSha256": "06affea0f45750a2784bcc97c411340a5599fe306ca54a30094b55b6e1fb2344",
+   "thumbSha256": "890021bd3bdb02bee5b31d26d7f8196aaba2f73a3439d8bf2224198819724b1c",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061019-0001",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061019",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-19.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-19.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1755701,
+   "masterSha256": "25b636cf63d203d1e5ad8bb5cc00a7d4f39358f0983c7dd533e95213bdcbc440",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061019-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061019-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 135094,
+   "thumbBytes": 19184,
+   "sheetSha256": "11cda618605be3fee7feffe6817d45a03b7380ef37cb4f13d00454b87ab8feae",
+   "thumbSha256": "f324673b9287b283ac7e67469a7388bf151befd6db2245e897cc7311b9185d8a",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061019-0002",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061019",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-19.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-19.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1773544,
+   "masterSha256": "39b3820143432faf4f4fe67a84e2fb1dbb2ecf75002d5ee0459040780e5a4c9a",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061019-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061019-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 157942,
+   "thumbBytes": 19668,
+   "sheetSha256": "71d93a6a9bbfd41670f66309660bee63d62bb781d1df566f639d16b528108d7b",
+   "thumbSha256": "194c6ea85d8282cd4a6f9c1b567566c9b0b4cfe8eb18f944bdefe4dcc8292a9d",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061019-0003",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061019",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-19.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-19.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1626133,
+   "masterSha256": "ecd1f8d2205dae6d965b38f1687957dd8e4dd26e2b0fc1c669b1b9ccff8062dc",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061019-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061019-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 147394,
+   "thumbBytes": 19788,
+   "sheetSha256": "3c55b4bd4e98897483d20926417b13c4fbbc969408876cd7ce5416ae42b59e7d",
+   "thumbSha256": "16f7dc483f93858fe21be7a145f881c3c0d72c20de362b72f3e0ad0cc1abc6fb",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061019-0004",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061019",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-19.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-19.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 1523276,
+   "masterSha256": "04b8b4803bacd78770fcfff7eba776a1538dfb6f41773967b5e63147ae1e7178",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061019-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061019-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 115604,
+   "thumbBytes": 15954,
+   "sheetSha256": "3c6bf81cc2ec07e441bdf1c44dd27c711991c843680ae225a8eb48ee9eaf0285",
+   "thumbSha256": "ed91ad4d673bca2fda4d36eb9aa575f4f09e942144bfc9219a3d8ec25b3dd6b7",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061028-0001",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061028",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-28.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-28.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1717229,
+   "masterSha256": "e249099269218f84f2a025191e537753fc262f06a8a905b3fbe174c4f132dad2",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061028-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061028-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 126656,
+   "thumbBytes": 16956,
+   "sheetSha256": "4f07101a1a5120ed679fcc74462ff303349e9159d60c18a90e225e56064074aa",
+   "thumbSha256": "30e2f3556e3d28d4dfe3befe93ed07bdfedeb1fb638064b1fb075d384fa358e9",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061028-0002",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061028",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-28.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-28.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1431393,
+   "masterSha256": "497430840627e74613c624f56b413676d131453e083795b2de90668ec7f3d856",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061028-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061028-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 99988,
+   "thumbBytes": 13508,
+   "sheetSha256": "10167c3f3f54b9f97fc9263e4205dd5ab0a6ff4b2714bd3387abb3595788a0a0",
+   "thumbSha256": "e041b2c75a2e27cfc7dccfbb32d463270cb87e73822617cef41b87a3f1cd7028",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061034-0001",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061034",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-34.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-34.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1905694,
+   "masterSha256": "9e8ce54e746eaf542a3634eb3f390ddfb2e465d942f33e02006be4c46e94b7cb",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061034-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061034-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 177614,
+   "thumbBytes": 21548,
+   "sheetSha256": "bd0c39fd4417b1190b8158a64066db7007a679de00a398589a739088132e9694",
+   "thumbSha256": "895bf9bfc95b9c9b4b5060e7da40bc08b404ac8f6c74b221ecc47ff4e33ab269",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061034-0002",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061034",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-34.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-34.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1599807,
+   "masterSha256": "9220e5bad7df76b8f8e572ed4cf0b174500a175fdb971a5e3cd779ca7ee434c1",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061034-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061034-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 145768,
+   "thumbBytes": 20934,
+   "sheetSha256": "6b0b7c01a90d1da0d991b84d691bd0156fccd76f4cd973aefad3528e8574c5e5",
+   "thumbSha256": "03e0f26c782feeecdab23f89d93fb6382dc463e29b4d8d8a5f14f8ed9f360205",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp01-1206061034-0003",
+   "workflow": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery",
+   "workflowSlug": "exp01",
+   "zipStamp": "1206061034",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-34.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 01 — Characters, Wardrobe & Recovery_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-10-34.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1900937,
+   "masterSha256": "7aa6edbcf217301fce4577b9a1d3fd1bf9c5723bf9c56b51caff1c8d5cf53414",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp01-1206061034-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp01-1206061034-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 168906,
+   "thumbBytes": 22228,
+   "sheetSha256": "b6986ee836e4c9ef6fd14c870fe65e1f91e0f3837d545489091f2264c45f2978",
+   "thumbSha256": "24968888002915a2975680082c9ce0a3420804a9035439cf71b6ffb756827c09",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp02-1206061114-0001",
+   "workflow": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles",
+   "workflowSlug": "exp02",
+   "zipStamp": "1206061114",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-14.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-14.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1657598,
+   "masterSha256": "901bdfbf0fcca1f05f984b9b21efd545acad67b489546daa77bb84bdd7655351",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp02-1206061114-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp02-1206061114-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 134338,
+   "thumbBytes": 17670,
+   "sheetSha256": "14efee6ae6bddfc3b054eecf902020250adc9502f647325ff08007611e8820a1",
+   "thumbSha256": "5cb7b5fff4ca4acbbfcb4a78bc9b7551230565be24c321853d77ab3113f9456d",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp02-1206061114-0002",
+   "workflow": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles",
+   "workflowSlug": "exp02",
+   "zipStamp": "1206061114",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-14.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-14.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1744150,
+   "masterSha256": "f7d3e311147b1750beac6b5524bfdc9b7e45187a62d8483a9f34443639800ce3",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp02-1206061114-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp02-1206061114-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 149822,
+   "thumbBytes": 17572,
+   "sheetSha256": "62a160f83f0c3df083f3fc58f98fbfb45c67406501e4b9ef9968a1cb25a1d5d9",
+   "thumbSha256": "977e8462a1d679e890f3a6e6fdded878f4199722e938c97e779efbe467ff5823",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp02-1206061114-0003",
+   "workflow": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles",
+   "workflowSlug": "exp02",
+   "zipStamp": "1206061114",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-14.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-14.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1854849,
+   "masterSha256": "197ffa69099328f914ab87a5e18f1c858f9907fc2b868106b3857dd01bb6a37e",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp02-1206061114-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp02-1206061114-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 167710,
+   "thumbBytes": 20646,
+   "sheetSha256": "eb276cfc426badd1c584ebb0d4a764acf5d596ebeccb165c587b570f89d575c8",
+   "thumbSha256": "c2b4bb550543e9f939ec17887ffad1e1d79d47dc5ffd328bdbe8cb1e9c611713",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp02-1206061114-0004",
+   "workflow": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles",
+   "workflowSlug": "exp02",
+   "zipStamp": "1206061114",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-14.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-14.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 2019246,
+   "masterSha256": "fba7c2187353c4124870069b00053e532d3b4b699891b08f1cde89080019d8bb",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp02-1206061114-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp02-1206061114-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 198712,
+   "thumbBytes": 21052,
+   "sheetSha256": "a7aa39d5729c66b6a06385e475b5a21c76c2e82668f18618bb0837d1da6cc1ec",
+   "thumbSha256": "dd8e765d5d64e5de2f0ff9e3170a98e8c63073743dc8f01e6b8d8b566f08ee7c",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp02-1206061114-0005",
+   "workflow": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles",
+   "workflowSlug": "exp02",
+   "zipStamp": "1206061114",
+   "sheetIndex": 5,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-14.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-14.zip::Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterBytes": 1672487,
+   "masterSha256": "ab340f8476c2c066890f1c68f9c14c51ab94badac4e971f246f263cfc00cda8d",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp02-1206061114-0005.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp02-1206061114-0005.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 140234,
+   "thumbBytes": 17670,
+   "sheetSha256": "0e09759176550fef17725d4dd375dddd6c5d1523292ed53a73cc85888984ca27",
+   "thumbSha256": "fbf7a4929dbf5d8cf3044730bac40d118201ff9ffed05fc85a121386fde055ac",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp02-1206061127-0001",
+   "workflow": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles",
+   "workflowSlug": "exp02",
+   "zipStamp": "1206061127",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-27.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-27.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1957367,
+   "masterSha256": "ceac205d433452016b1912ef090c817b0a1d7cd8362b7bb7eab9640b695ea18a",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp02-1206061127-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp02-1206061127-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 156766,
+   "thumbBytes": 16726,
+   "sheetSha256": "7cefdb0463afa5a05ffc9602224aa8bb033bd88312afd95ee0c18fbe782186f1",
+   "thumbSha256": "2f43c9f1e01291c65a4b732e03c660ecd8c45408050c21af8951d621930665b1",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp02-1206061135-0001",
+   "workflow": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles",
+   "workflowSlug": "exp02",
+   "zipStamp": "1206061135",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-35.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 02 — Storefronts, SROs & Vehicles_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-11-35.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1713916,
+   "masterSha256": "1b110ba92e7b897c9c69e781a949b634f6bed9c3cd616785c5925958c81843de",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp02-1206061135-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp02-1206061135-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 142722,
+   "thumbBytes": 15688,
+   "sheetSha256": "953054962ab9407a14485783e90fcc22bbf7938982f710f9ab7b61e0e592f997",
+   "thumbSha256": "9b916aa7924f9e5bee247297364cadd5e156b2ed87f25bcccb8af76f7d6fa23f",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0001",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1830505,
+   "masterSha256": "fba10f0dd936acaeab88d08185b51d86cd4c80ffcf4b7a482847b082041d8c73",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 140870,
+   "thumbBytes": 19570,
+   "sheetSha256": "085348a6298e95788debe5153a419ce5c309b6428eb9c7b020408a4908ff2504",
+   "thumbSha256": "eda0653151fce751f5f3e1520182e45e918c53a2f6447326e9c68735c2bb6e3d",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0002",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1586833,
+   "masterSha256": "edcfd812bf7bc13cd1878e2565bb30acbe1409f8a17a034011ff2cd4677948c9",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 101742,
+   "thumbBytes": 13804,
+   "sheetSha256": "60f61dd202d7b667ee4ca30b7ccd06175f6448926192dfb2cc98acaa969abd99",
+   "thumbSha256": "e6c7284f8f5bff8028b7195f180664ac50ff6a6bd6427aa6e11bc168255c1743",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0003",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1594691,
+   "masterSha256": "87fc3806f4351a2357456386cf03f554734382d24173ffa11283658530639c20",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 130218,
+   "thumbBytes": 18974,
+   "sheetSha256": "519fa2b3464f17583e6c6eb7914de959ab118c157d1651306308419f339da43d",
+   "thumbSha256": "f970d0f53059c199fa609a96f9727f6dd18b2121ad3fa6fd9247d86487a0c4fe",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0004",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 1811619,
+   "masterSha256": "477efc1413ccbb7b510d1997017fb2526c69e0b9dbd4cd4e785dab7f0ac7914f",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 181086,
+   "thumbBytes": 21902,
+   "sheetSha256": "f85d5335999965eb7e3e2311d8ff1b7e3db710ec06c788a56ab6d729ccc8bc15",
+   "thumbSha256": "62e990bda3341ba771935a7235391f045c808bca2eb75f2b03ea4ddfdad2652a",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0005",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 5,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterBytes": 1541338,
+   "masterSha256": "25ccc8bf70d5a5d73c85094e70c17ee957996d0bb01615a4d942d1bcbbd14c88",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0005.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0005.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 101688,
+   "thumbBytes": 14794,
+   "sheetSha256": "e654287399d647b2e85fe65df817e7b46ddc83ed6f56675bc133f922d9903c6a",
+   "thumbSha256": "9865cc411e8a9bdc20d9c755139962759a1db5a9a98d731b544e9675b6861053",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0006",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 6,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterBytes": 1724857,
+   "masterSha256": "c5afbea577b288fe3c41be053dcfbc014c8ab115584026858f6c139d9a070e9a",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0006.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0006.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 173472,
+   "thumbBytes": 20104,
+   "sheetSha256": "27d42046156d61b24a60837197fc4f56c6ff6d763971035f6056fe0f7ff919a2",
+   "thumbSha256": "8670130170e21c5f826967c53ec1ed151bc788750a3738168784401f16b68a01",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0007",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 7,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0007.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0007.png",
+   "masterBytes": 1412590,
+   "masterSha256": "cca3322ab374f61eeef2be7628cbf01b38681a57d17862e6234f33c1f92adcbd",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0007.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0007.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 89852,
+   "thumbBytes": 14110,
+   "sheetSha256": "8ce2045b65f91a6f3500ec231a3a04b042e7874215299cf7c8f07263f31a2851",
+   "thumbSha256": "8f182cdd50a8207197c1d2e1c16a4b2db2bf5fad6c946a4fc6e33ebad9a4c83e",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0008",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 8,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0008.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0008.png",
+   "masterBytes": 1537815,
+   "masterSha256": "218f66a7d6113bdd819dbf5704f8427f774eb439987c681b0b2ddb1bf2089192",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0008.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0008.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 97328,
+   "thumbBytes": 15752,
+   "sheetSha256": "3ad1d6e6986235acfb489abd68dfb1a286ae49d5e5eae44096b20f636e259ccf",
+   "thumbSha256": "44344a60b224615fa8e4ed1930eaf67cc1ebbcb213007afb520e5d21b38b5d8a",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0009",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 9,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0009.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0009.png",
+   "masterBytes": 1549002,
+   "masterSha256": "e7d26329db27923a983ecfb1fc58bc3a7d67fbfab23a2a586f56fb762f9c4ba2",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0009.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0009.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 102256,
+   "thumbBytes": 15896,
+   "sheetSha256": "290911b748796cd54f25a31f5ae60ef9c3471f797b814d7dc1a88bfeffeb5f43",
+   "thumbSha256": "00061735997188ef156f7e0bc86d24f7a903a7ae6ef6382cf52b96633974e5b1",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0010",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 10,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0010.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0010.png",
+   "masterBytes": 1216205,
+   "masterSha256": "4d642d273a3dbd36f2d8c651d864772fd55135987739ef35ea4e4028cb69d009",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0010.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0010.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 53512,
+   "thumbBytes": 8798,
+   "sheetSha256": "47843a5d700383038cb61198dddb4372cfb985826a3b06b24dba940318f3b5c9",
+   "thumbSha256": "789e7712de58fa40b0f4dda65edca5268b5963c70d2ea11caf58f8858b6533fc",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0011",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 11,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0011.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0011.png",
+   "masterBytes": 1308632,
+   "masterSha256": "e50fb339d9c9e5b345fcdab8551261f182804fb41e0ece007fcaf71025f8cd9f",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0011.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0011.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 88258,
+   "thumbBytes": 13770,
+   "sheetSha256": "449177cec9a2522d9db35a905e524168a03a0e1fef47a1957bec1372811f567e",
+   "thumbSha256": "109fedce7f84d3db4fbf5f6c4b2ebdd418e481583b9764a07402c3bf9d853a87",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061250-0012",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061250",
+   "sheetIndex": 12,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0012.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-50.zip::Gemini Image (Nano Banana 2 Lite)_0012.png",
+   "masterBytes": 1874179,
+   "masterSha256": "bad44cd3995266408b51454a8287b1dd4b295d817bc94ac37d3fa7146de079de",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061250-0012.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061250-0012.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 168314,
+   "thumbBytes": 19482,
+   "sheetSha256": "7a0c1ad0d9a93a43ff6e60515da1920c731f24bbc5c2497060ee9b32204d8bf8",
+   "thumbSha256": "d1bfe1ebc544588bbd122e856bf11245ec2a9273cb647c15a84d50c0fe624907",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061259-0001",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061259",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1279794,
+   "masterSha256": "1120d26084d331f30ad903b9c435c8ba7f7c2c3501fbcc17ec1b0f4138d940b3",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061259-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061259-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 69574,
+   "thumbBytes": 11166,
+   "sheetSha256": "5d10cb4751a902139f3919e40ca75a2f9f5aca3498b3b01b4a1f6143d8d4b313",
+   "thumbSha256": "2184d203bbb1f141f95f55890b35e382b1a4c9b7d26de89da2c2f5a3e091e1b6",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061259-0002",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061259",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1413575,
+   "masterSha256": "2ca21e13ffa4480217273d15a9bb6032a8017eec4a49f5dc2e3d22d7f8d28e5e",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061259-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061259-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 87260,
+   "thumbBytes": 11018,
+   "sheetSha256": "a7bdbe258104693f75021f2b0257f153447d9bbaeeee765f59384e56a921d733",
+   "thumbSha256": "36c49767d1a6bcc4d26964fd333247a5da4f59278fece2927adceecf5c7e7e9c",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061259-0003",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061259",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1409565,
+   "masterSha256": "b00e9b510ee7e29969a2140e8e5b8dd0583cd0f0e2d591e4b472030060142fba",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061259-0003.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061259-0003.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 102020,
+   "thumbBytes": 14256,
+   "sheetSha256": "7e3d55d7ba2b73597c488caf3f102ce3cac99f51c7445664ca88b4da0f2ca376",
+   "thumbSha256": "5f0b93b9129f03d6902f7c472e3bfa67667419b79e6fadad60d790b1bf936658",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061259-0004",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061259",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 1226370,
+   "masterSha256": "b366d8e2229e2b72a1d4e2f823f398fd3eb547b3d525a3ad88a4986af44b4afd",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061259-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061259-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 45748,
+   "thumbBytes": 6208,
+   "sheetSha256": "e11af12da997c434c5e29560ebb6c9536ecbe23ce6dd70f981e5df8f2a7dec42",
+   "thumbSha256": "1ae32bc012eca7a738e9e3904dfd38e1dff03aff23f0925b5da19f42cb2e75db",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061259-0005",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061259",
+   "sheetIndex": 5,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip::Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterBytes": 1469611,
+   "masterSha256": "2ff92c739c6a5a8c9111a0bace38ee8c812d08340950bb1154db21270fdbbb2b",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061259-0005.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061259-0005.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 89904,
+   "thumbBytes": 13646,
+   "sheetSha256": "37f447e3f1afec11fc634e96fee45a8957c541c6686bdfc9b8dbf8b312f87674",
+   "thumbSha256": "1cb2e9291fd5c6a9cd28c2677276ed345e862658d23a338d9005a83b309b6378",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061259-0006",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061259",
+   "sheetIndex": 6,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip::Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterBytes": 1222450,
+   "masterSha256": "d840b038218b920877619b0b936fbc921f3286aae0f879541e6014a25d78eae7",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061259-0006.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061259-0006.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 58784,
+   "thumbBytes": 8876,
+   "sheetSha256": "7fd10167d10d755804cd61f5ecbee309024f7488c218bf96588f597593ea3cc3",
+   "thumbSha256": "b9c691622624dfff3c5cf7a94ae1d5c00ea633048470e638aeb1d1ea22939e9a",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061259-0007",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061259",
+   "sheetIndex": 7,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0007.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip::Gemini Image (Nano Banana 2 Lite)_0007.png",
+   "masterBytes": 1342933,
+   "masterSha256": "bf3c9ac8087ffd92930e14f23c2eece3b3c84fe10e1dff752208110975a16560",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061259-0007.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061259-0007.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 76000,
+   "thumbBytes": 10910,
+   "sheetSha256": "dcbccfec2907c4bf3e60a153f8f184e254dbef901df3e602307b63eccd80858d",
+   "thumbSha256": "d3b47e727d47808c5060051ff60bffb331e774f3953b6d9c7c7b36fd22a3f786",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp03-1206061259-0008",
+   "workflow": "SkidZ DTES Expansion 03 — Alley Sets & Rats",
+   "workflowSlug": "exp03",
+   "zipStamp": "1206061259",
+   "sheetIndex": 8,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0008.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 03 — Alley Sets & Rats_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-12-59.zip::Gemini Image (Nano Banana 2 Lite)_0008.png",
+   "masterBytes": 1330590,
+   "masterSha256": "4e43ce2dba0320b0df7b2df3fa10442268d7df960742574fcc2a32dea2028bba",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp03-1206061259-0008.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp03-1206061259-0008.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 71184,
+   "thumbBytes": 11262,
+   "sheetSha256": "3bd37f07043eef2d5370c5b3a558330b5006123280dd4e1f715f145527db7054",
+   "thumbSha256": "663f0615051b6fa3fe12381bc6f27a1b08dc160832cbad52e29d7388ca2cfb08",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062804-0001",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062804",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-04.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-04.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 2353887,
+   "masterSha256": "1f3a7a7d161cda1b63db156b0f131150d0b3dfa440a54c95df0923e47c47328a",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062804-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062804-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 278628,
+   "thumbBytes": 26714,
+   "sheetSha256": "b8f67a6c9f0992a54a4882b523566836b807159f8dcd0c091a0dad61b8764bbd",
+   "thumbSha256": "d094b3241cf17190904a0dc531e362956bda14ab6188fec1490c5ca3f1fc0c43",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062804-0002",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062804",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-04.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-04.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1960968,
+   "masterSha256": "b822fd0b80a4865a890de4675dc30aa6724402934f5fa580eef444d080835f39",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062804-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062804-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 174034,
+   "thumbBytes": 22248,
+   "sheetSha256": "20d50fd724c10d3d4d1e2bf369d85b11b51749e094dcc5cdc2e1f5551427e906",
+   "thumbSha256": "7573a2f85f34ae04cf207c141e2e05ddc1ae058367f987f7523c89c26fe35bdb",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0001",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1895588,
+   "masterSha256": "ddfc3ce722ed4748766ff463687be55d048d29ef2a8e31a351646c8b58f7ebb5",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 203434,
+   "thumbBytes": 23174,
+   "sheetSha256": "0f64640afac0593e8556c9494d6e8e60c5af5162331d1fbe63aeb56575f8bbef",
+   "thumbSha256": "f2fcde039ec54de932989c9762c2956f2dedc1eebc71165e2a09023030b38fa8",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0002",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1821904,
+   "masterSha256": "d9aecc460cd1eda48d911521fc46733112aae579b8f009f6f5ea177f72b18da5",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 161900,
+   "thumbBytes": 18138,
+   "sheetSha256": "bf9af055373a8e47e797dbe6defd33b067dc65008a28337c46c556e87a72d9d9",
+   "thumbSha256": "edd1dc8ffc088f3a9f51cc2b9e37a954f3d25db2f85251cd3db1d8f111cb60da",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0003",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 3,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0003.png",
+   "masterBytes": 1940360,
+   "masterSha256": "3abaf2ad18a6a176c12e048a49de6713e9928ee8026a5e27cfa760d87143d3f2",
+   "ship": false,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "holdReason": "Expansion-04 plaque board bakes Trey life dates \"1981 - 2011\". Held: receipts/WO10-STREET.md s4 records a 2025 death and no in-tree source gives a birth year, so the dates are invented. Not installed, not hung."
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0004",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 4,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0004.png",
+   "masterBytes": 1907709,
+   "masterSha256": "94fae096454bb02cd1fd34a5765c503bf819d9514b9f0f9e14be3cbe5ea868dd",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0004.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0004.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 156696,
+   "thumbBytes": 17126,
+   "sheetSha256": "2648d820197b37950dcc7aa3e14b7ca2caa8a5728934827dcb1c8915e768efc4",
+   "thumbSha256": "30ef83c895634aa4132d67052d0720b6bbbda201cb9bd0a5fbd48c635fadf25c",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0005",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 5,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0005.png",
+   "masterBytes": 1838378,
+   "masterSha256": "a0ca873d3034c92824a6d1eb7d952e1cec13ca4bd430c7d6f68c100c81e47555",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0005.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0005.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 167192,
+   "thumbBytes": 18656,
+   "sheetSha256": "13f5a31d0ff271eb09cd6c9cf24bd0150c2cdb85996442e22ba96bbc0b1744aa",
+   "thumbSha256": "5c32160c5d61e4c3771f72d47562e10a24beb82d4c795ceb6b57d2597fbacae8",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0006",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 6,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0006.png",
+   "masterBytes": 1792574,
+   "masterSha256": "65fdb9e323d2fb010fbbed43e26d376dd259d5d37096af3045654464f863071b",
+   "ship": false,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "holdReason": "Expansion-04 attribution-block board repeats the invented dates \"1981 - 2011\" twice. Held: the same documentary conflict as the plaque sheet — receipts/WO10-STREET.md s4 records a 2025 death and no birth year. Not installed, not hung."
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0007",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 7,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0007.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0007.png",
+   "masterBytes": 2148447,
+   "masterSha256": "18246ae43724188a6c145bf2608df108b7d4953566f3116f05d8f990c2626e6e",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0007.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0007.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 246022,
+   "thumbBytes": 21860,
+   "sheetSha256": "ad30fcb96c5218cf880126a551157ad77b1a4ed70a52e99fce0e612b7738db55",
+   "thumbSha256": "4292888366a05661a48050ca64dc0f3f166e2ebd420dacedc1a6c39d87b623fd",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0008",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 8,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0008.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0008.png",
+   "masterBytes": 1977615,
+   "masterSha256": "6e180b888e44a1b95236995f4dd469d79c3895865b283df776cbf2783ef4723a",
+   "ship": false,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "holdReason": "Expansion-04 plaque board renders the same invented dates garbled as \"(981-201)\". Held: false against receipts/WO10-STREET.md s4, and illegible. Not installed, not hung."
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0009",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 9,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0009.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0009.png",
+   "masterBytes": 1749421,
+   "masterSha256": "707c6e5a791e81b764d7da3e44d93706e9cf784d2ba25ad6c4f94904dabc5b43",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0009.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0009.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 147670,
+   "thumbBytes": 19548,
+   "sheetSha256": "5c47959078467393475c0d2e62a5f70f9fa8ea68bbe2e7e7479470c42279ae77",
+   "thumbSha256": "5553c539edd0c8bfc8759da2493a037d324d4246e337739d32becf3e57dd7d41",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0010",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 10,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0010.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0010.png",
+   "masterBytes": 2051753,
+   "masterSha256": "a64ace04b05d3acdb8878e1021e6da6ce890e81f49d64b3251a426342c17ccbb",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0010.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0010.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 209278,
+   "thumbBytes": 21766,
+   "sheetSha256": "8afd33ec2e1501edc82d2ae57d021866ca570bdc94aa71c676b8f095dcdd152e",
+   "thumbSha256": "5d097ff5901ffdcfc1aa229a96cc4cb13b570d68262c13e69356a920cef6c794",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0011",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 11,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0011.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0011.png",
+   "masterBytes": 2109010,
+   "masterSha256": "e50001f48cecbdf4f1ff0403a40d923fa658eaabe67677ccfa87446432ef1d1e",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0011.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0011.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 220076,
+   "thumbBytes": 22600,
+   "sheetSha256": "5253a66f8c7f89e8c505b61b53b44256a1373773d21261ddcb8df8f882a47320",
+   "thumbSha256": "6f20ddc77e9f51ede14c91ea5ba5b150548b844abddddf05a478573ba47203ce",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0012",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 12,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0012.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0012.png",
+   "masterBytes": 1799635,
+   "masterSha256": "e4660e7ce870ceecaecf6afe810a74cd2fad5865da64e449636c03122dc38266",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0012.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0012.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 176344,
+   "thumbBytes": 22916,
+   "sheetSha256": "7d3d479c57f8fadfdecb6aa18791cbc589d1caab49e8b6a5d260c618abc00159",
+   "thumbSha256": "2c92f092309c7d6810d4455c7bd7d4b49fecb5ab90e4c071639e45553bf9050f",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0013",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 13,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0013.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0013.png",
+   "masterBytes": 2074403,
+   "masterSha256": "7bee4a780e7926875eaefb14568b69f8f4b018b83059d731a662d9adf220ff7e",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0013.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0013.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 240060,
+   "thumbBytes": 22216,
+   "sheetSha256": "d993cd298cc9e71eeffe69d703892087461bee75a9c73e013197618b3cfe6ef5",
+   "thumbSha256": "8af4c64f3482bcc493a6126cf3fb74bbf430744373e741ab549baf80d4fa6534",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0014",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 14,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0014.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0014.png",
+   "masterBytes": 1664853,
+   "masterSha256": "f82db444da7dca494735c7140716c999ef14c7d7e4f190c79fcba572314a083b",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0014.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0014.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 133946,
+   "thumbBytes": 18754,
+   "sheetSha256": "1e6605f823e0db6f3d6c085079984d48dee1da680fcf9487f70e01af63931f96",
+   "thumbSha256": "5f2d997802d177b95d2fc9241e35eddb961e544004d602b4436eaf79d2cae033",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0015",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 15,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0015.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0015.png",
+   "masterBytes": 1847319,
+   "masterSha256": "7da9ff754d50d9fae6defb93faa6801cc54ba11417ac3aca4f1fc63c393fef0f",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0015.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0015.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 179326,
+   "thumbBytes": 19928,
+   "sheetSha256": "33b3fda3f5d2e7d6920e0ce6f1c7a4ad2ade973a07bc0dfbf75517a19fef10d7",
+   "thumbSha256": "eac7ad089ac8a58c76df560b3a7919a1698a4c8acbb216484802de04ad8d0d0a",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0016",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 16,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0016.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0016.png",
+   "masterBytes": 2379709,
+   "masterSha256": "34a002afcc2ea8ff5bb5d8786c07d84cef383c26ffcd51e3bf5647d8e09a93a1",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0016.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0016.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 292456,
+   "thumbBytes": 22430,
+   "sheetSha256": "a0ed03f3c40f0a33a7891bae0420600b911a21ea5869202030d1445fc915ddf9",
+   "thumbSha256": "696e432793449f0a2e79c85d7b0221eabbb83d7fd42d8f7f940ada26b80c6465",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0017",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 17,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0017.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0017.png",
+   "masterBytes": 2096110,
+   "masterSha256": "a718e556e596f6aee4e323ef78a2c9dc6f3ab2d4cd3af212e17749877f5ea94e",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0017.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0017.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 241026,
+   "thumbBytes": 23362,
+   "sheetSha256": "9c35187db4d4b058384e1064300bda73dc62ddcfdc8b0a491ef95172b2a37dcb",
+   "thumbSha256": "b56eb31552a2e1a5ffd071d0919dce4f67b6135db4519011305848b2e8efefcc",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0018",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 18,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0018.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0018.png",
+   "masterBytes": 1802889,
+   "masterSha256": "bed731a41aadeb5c33ded1b8dc2893c307eefc6f4b59a1b2efe60bd4e82393fa",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0018.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0018.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 148204,
+   "thumbBytes": 21160,
+   "sheetSha256": "64dd1b47114b804b5e200568febe178cb52bafa19ef9f8a981a1d2c3e12c4ad2",
+   "thumbSha256": "dfc05d548a11d40dcac4adccc686533e1797a37854aa896693855248a3c4ce1d",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0019",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 19,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0019.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0019.png",
+   "masterBytes": 2194928,
+   "masterSha256": "a61f9c3e33f124e01647c43de150328c77b871a950e4363fdcceed56add19966",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0019.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0019.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 253310,
+   "thumbBytes": 22860,
+   "sheetSha256": "1566bff0b5d244986863412c3d38a638eae5998967be93e1942b6734475cad0a",
+   "thumbSha256": "d7dbdf9d4ebaa5158d08bf89de7509ec05d2504f0492b8b4b5ad05575c8de684",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0020",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 20,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0020.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0020.png",
+   "masterBytes": 2113842,
+   "masterSha256": "8f4970c5ae73bf7f19495ed0dc48b16427b48f6049ef6655a2800fa2b959607d",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0020.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0020.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 246226,
+   "thumbBytes": 24820,
+   "sheetSha256": "1cbe473ada08c425bb0d7ea968b52fdd956db1659205d4814d44de7fd95dfc35",
+   "thumbSha256": "9c7c978e1a98ef2f7d7e7dfa4f1700aacbfd565ae70fc265b3a0839095285f7d",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0021",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 21,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0021.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0021.png",
+   "masterBytes": 1644945,
+   "masterSha256": "e0e35d3af65227943ddf3ca50b1e30a95d5bd0da215f9971fa23b92bc280d550",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0021.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0021.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 126220,
+   "thumbBytes": 17020,
+   "sheetSha256": "c53962920f6c323308036f65f0243311be08d658582ebf72a6ec4e425f0998bd",
+   "thumbSha256": "7a5e38ec85c4a80cfd370ebbe0301a19949f94f9f70bc57feda2ee5bc675ca8f",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0022",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 22,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0022.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0022.png",
+   "masterBytes": 2113968,
+   "masterSha256": "32b4825a0dfdd23db558ba6654f9049f341b76faffac73f5bb8cf1196d8eff0c",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0022.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0022.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 229836,
+   "thumbBytes": 22918,
+   "sheetSha256": "e4c83aa610f2b481bc24ab514128b4d1ed429322459bb16bfe474fd999f2c73e",
+   "thumbSha256": "4b69fd805689394643d8d657e86276c4396e37d5180429f43d6622cdb353f75a",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0023",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 23,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0023.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0023.png",
+   "masterBytes": 2105990,
+   "masterSha256": "24a82e03d75bb488c4b11605cbd9a2c5beef00eeb7608eb5006ce4b1922fa55d",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0023.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0023.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 223260,
+   "thumbBytes": 21142,
+   "sheetSha256": "d16d05c9d0713355aad78a35e9c5c143f913bc81c5d9e34c6952c6faa71181cf",
+   "thumbSha256": "9740f535db16f03b468186066e4e852ca0763e7b248fdd2fffc320ab3de15733",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0024",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 24,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0024.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0024.png",
+   "masterBytes": 1874949,
+   "masterSha256": "256be226890146692fe00614cdaf5017caf4d768227f8c3f6d02014c5e290ef7",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0024.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0024.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 181930,
+   "thumbBytes": 18992,
+   "sheetSha256": "5fcde1628e9272797200347f565436f7d7c227164387d05bee41cb6d331caba5",
+   "thumbSha256": "6d860316129329074f7b1abb3fa5581443e29b92391b790bbc7998608e286f57",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0025",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 25,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0025.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0025.png",
+   "masterBytes": 2010037,
+   "masterSha256": "4f4918750188a8e7fe3939f22e62db3e4500a1a112c35fe68546dc44dad24406",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0025.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0025.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 208028,
+   "thumbBytes": 23686,
+   "sheetSha256": "bc489f37cd51729305b7ceb2b9f210a0cece68a45e7d7e4421192091a60dc86d",
+   "thumbSha256": "5aa2c3721ff300884624bcb086110584c0ef6bf1792c648f10846c38c420b92d",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0026",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 26,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0026.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0026.png",
+   "masterBytes": 1893959,
+   "masterSha256": "bb739c3d37b65ae25506a56b2e6400228d64ab9037af6c509464a0b81eddec12",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0026.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0026.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 174998,
+   "thumbBytes": 19712,
+   "sheetSha256": "2b58dd168c824943741f3f7bb9e92fa190a6bc1edc722fe7b7a4e217c385f8ba",
+   "thumbSha256": "0bf771c2b0e5f8e05504acc9146b9f614e30bd464a588547f5bb928c87a70ade",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0027",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 27,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0027.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0027.png",
+   "masterBytes": 1958655,
+   "masterSha256": "0ce1d0ee996ada74d9aed389aa3e0cb93093242d9e769cbfb53c658010669372",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0027.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0027.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 189484,
+   "thumbBytes": 20384,
+   "sheetSha256": "c416152711a020bf01a218da601a73c2d0d8b9561cc5032a786d1c6716e7be05",
+   "thumbSha256": "3e0e3065ca62affe27b9dd12d21a86e0e6616d46204a1a8f5780925f69c0128b",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0028",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 28,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0028.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0028.png",
+   "masterBytes": 1926037,
+   "masterSha256": "1e2b17a9afb7fcde82865b4e557a32b9c6130ec19056b4ee6f59e02195ee2354",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0028.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0028.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 197470,
+   "thumbBytes": 21992,
+   "sheetSha256": "374e7099c725a041a72cbb7d058d5a535efed848e821bf84149b2edaf8bb7f24",
+   "thumbSha256": "e24ab8a1364b1c74fe55f3b243cc29b64ac150a06026373e10870b9ead190c09",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0029",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 29,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0029.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0029.png",
+   "masterBytes": 1924066,
+   "masterSha256": "a7adf437db599d3b3f1921b22bde858b9e103f2f8ee9e235aa987f7cb71a7870",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0029.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0029.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 206514,
+   "thumbBytes": 22694,
+   "sheetSha256": "0266a80d93bf760a56448435ccce2dce54aa786c0c1a3e41ad9cb2ec528f994d",
+   "thumbSha256": "607aeff6170584d9a37e36ef724d93e03eb45881e3fff7d0dbd20be5ccacae04",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062856-0030",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062856",
+   "sheetIndex": 30,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0030.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-28-56.zip::Gemini Image (Nano Banana 2 Lite)_0030.png",
+   "masterBytes": 1890752,
+   "masterSha256": "b4d6ad7d7fe2020e02f78235a49c7768b9fd12a22bef3f51d63710ca48f18023",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062856-0030.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062856-0030.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 181400,
+   "thumbBytes": 20562,
+   "sheetSha256": "04b90d9a04de88ad1961ba906e3a03e0ada8050acf90bb38097f60b6af15671a",
+   "thumbSha256": "48754adf335f4a68334021728a743cf29f750621392bc60a259cbac7425d7693",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062925-0001",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062925",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-29-25.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-29-25.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1828084,
+   "masterSha256": "756f4fb907798113b05e3d5448013efe5759161bbf3ea91f2ea998387362903a",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062925-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062925-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 185526,
+   "thumbBytes": 22010,
+   "sheetSha256": "1f70ad32753dbd808192621ef71a30f0bf8a78a2bd869906b72c60cd3c30bc60",
+   "thumbSha256": "695683024468ffa2e4b45865a3452ddef242b1f1076c4342022401e73c9453ac",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp04-1206062925-0002",
+   "workflow": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork",
+   "workflowSlug": "exp04",
+   "zipStamp": "1206062925",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-29-25.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 04 — Ash Trey Graffiti & Public Artwork_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-29-25.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1968421,
+   "masterSha256": "083841bf390e7006435668332b81acc3428a48776fc543b24f027d7d43888142",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp04-1206062925-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp04-1206062925-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 187454,
+   "thumbBytes": 18776,
+   "sheetSha256": "f0810b91a685ea2aebfc2fca0fecf9ebf9294353e17827c97f6514e554da86f3",
+   "thumbSha256": "248170f2b7a81a76a0e6db079332b5f4b9ddd37e8084612e1f0bd8ed95675261",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp05-1206063007-0001",
+   "workflow": "SkidZ DTES Expansion 05 — Harm Reduction, Street Props & Effects",
+   "workflowSlug": "exp05",
+   "zipStamp": "1206063007",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 05 — Harm Reduction, Street Props & Effects_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-30-07.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 05 — Harm Reduction, Street Props & Effects_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-30-07.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1904946,
+   "masterSha256": "962d0aa72903dbde02e7f217e1aba319a1cdae69c940d2a425b7b874e0f96fcf",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp05-1206063007-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp05-1206063007-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 186248,
+   "thumbBytes": 22398,
+   "sheetSha256": "e91181053f696eeb17c9f4b1fd3ae3da43e299f43df831abaabf426622daa0c2",
+   "thumbSha256": "b88dcc9e4150ef3fbd9ff830ad28fc6c443f053296afb1a207dd473705277f15",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp05-1206063007-0002",
+   "workflow": "SkidZ DTES Expansion 05 — Harm Reduction, Street Props & Effects",
+   "workflowSlug": "exp05",
+   "zipStamp": "1206063007",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 05 — Harm Reduction, Street Props & Effects_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-30-07.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 05 — Harm Reduction, Street Props & Effects_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-30-07.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 1878541,
+   "masterSha256": "13b9648c816ab94934aa214f0f33675e311b01a568fb1f917f82475725c9792f",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp05-1206063007-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp05-1206063007-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 145858,
+   "thumbBytes": 15738,
+   "sheetSha256": "2c6f9d966c15d04237f2c3537ee3e7de5b596bc841ff8cdac8967cbc512a7218",
+   "thumbSha256": "5335387bc5ba70e5fc5e68a5f65a1f02b40017b07967f8351c29d07d7a1952fb",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp06-1206063130-0001",
+   "workflow": "SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones",
+   "workflowSlug": "exp06",
+   "zipStamp": "1206063130",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-31-30.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-31-30.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 2068180,
+   "masterSha256": "b4dae91f10c79feee1cf35690dcf68ad4f924cef47198452a8fa76c07411028c",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp06-1206063130-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp06-1206063130-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 191724,
+   "thumbBytes": 19166,
+   "sheetSha256": "df885da3a070c3ee5754426819f52e95f1923e01979ca43fa2e74de67d4873e9",
+   "thumbSha256": "e6a2eeeb6a4d5b898c887e53ff6dcc45ce86e6b1d3b958a7e5e32850986f8a65",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp06-1206063130-0002",
+   "workflow": "SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones",
+   "workflowSlug": "exp06",
+   "zipStamp": "1206063130",
+   "sheetIndex": 2,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-31-30.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-31-30.zip::Gemini Image (Nano Banana 2 Lite)_0002.png",
+   "masterBytes": 2014944,
+   "masterSha256": "a60cedbd01982e6d977be8fbe36e88870824edd1302c8e407986bf275e0cac7c",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp06-1206063130-0002.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp06-1206063130-0002.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 199406,
+   "thumbBytes": 19700,
+   "sheetSha256": "0be8a7517bf381cdf02d6ed4403c49cbddefcc6fc00488cc85a98165c49d2d19",
+   "thumbSha256": "cdb5f64f71ce43edde6dde264c7e76cefaf15ead1f2a726fc08ca8bc1cf1eaf0",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp06-1206063212-0001",
+   "workflow": "SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones",
+   "workflowSlug": "exp06",
+   "zipStamp": "1206063212",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-32-12.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-32-12.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1808393,
+   "masterSha256": "804566e8a257ed5c03f0f9ed4217690bcc7792e1397a04ed4145860d2c3e4e8f",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp06-1206063212-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp06-1206063212-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 162168,
+   "thumbBytes": 18414,
+   "sheetSha256": "7d0a82568cc4b14a4d4498787e3566e3e226c182669ca0e8b34ace4f4cc251d4",
+   "thumbSha256": "f204b81fc9a406b7eb3220a4233862c8a7d4a94bca8fc5a392416e2ba4b71235",
+   "disposition": "reference-wall"
+  },
+  {
+   "id": "weave-2026-12-exp06-1206063232-0001",
+   "workflow": "SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones",
+   "workflowSlug": "exp06",
+   "zipStamp": "1206063232",
+   "sheetIndex": 1,
+   "sourceKind": "zip-member",
+   "sourceArchive": "SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-32-32.zip",
+   "sourceMember": "Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterPath": "C:\\Users\\user\\skidz-on-the-block\\assets\\art\\SkidZ DTES Expansion 06 — Canifis, Comfort Stations & Drones_Gemini Image (Nano Banana 2 Lite)_2026-12-06_06-32-32.zip::Gemini Image (Nano Banana 2 Lite)_0001.png",
+   "masterBytes": 1648447,
+   "masterSha256": "cca264763dbe430c1329a614ff68a641cd73207af9cc777e881069759054c65c",
+   "ship": true,
+   "masterDims": [
+    1376,
+    768
+   ],
+   "sheetFile": "sheets/weave-2026-12-exp06-1206063232-0001.webp",
+   "thumbFile": "thumbs/weave-2026-12-exp06-1206063232-0001.webp",
+   "sheetDims": [
+    1280,
+    714
+   ],
+   "thumbDims": [
+    384,
+    214
+   ],
+   "sheetBytes": 128732,
+   "thumbBytes": 18038,
+   "sheetSha256": "9ba75156f8aa981c8c2dcdd5ba1d2909795a419d448e23d4d53f893d716dd158",
+   "thumbSha256": "0c9c6141bcb0087b5028712810b290c475f72adae05e329649d5c3d20fe8cd79",
+   "disposition": "reference-wall"
+  }
+ ]
+}

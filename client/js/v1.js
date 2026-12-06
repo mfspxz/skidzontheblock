@@ -29,6 +29,11 @@ let dog = null;
 let ball = null;
 let bike = null;
 let rides = [];
+// The MOTUS cab (rickshaw_robbery): one ride entity, placed
+// from the mission's own anchors, re-seated when the choice
+// lands, and restored the same way after a reload.
+let motusCab = null;
+let rickshaw = null;
 let serviceVehicles = [];
 let traffic = [];
 let rival = null;
@@ -54,6 +59,23 @@ function bodyFitsAt(x, y) {
   return true;
 }
 
+// Seat a point on ground the player's own body fits on,
+// searching outward in rings from the wanted spot. `step` and
+// `rings` bound how far the search may wander before the
+// anchor is taken as-is — a mission anchor that cannot be
+// reached is a defect the player pays for, not a detail.
+function fitSeat(target, step = 4, rings = 12) {
+  if (bodyFitsAt(target.x, target.y)) return { x: target.x, y: target.y };
+  for (let ring = 1; ring <= rings; ring += 1) {
+    for (let a = 0; a < 8; a += 1) {
+      const x = target.x + Math.round(Math.cos(a * Math.PI / 4) * ring * step);
+      const y = target.y + Math.round(Math.sin(a * Math.PI / 4) * ring * step);
+      if (bodyFitsAt(x, y)) return { x, y };
+    }
+  }
+  return { x: target.x, y: target.y };
+}
+
 // EILEEN'S SEAT (RUN-2026-002, v18): a mission NPC's seat is
 // fit-tested at placement, never a bare offset. The v17 seat
 // offset the 'Hastings at Main' spawn point (-60,-4) — but
@@ -68,16 +90,50 @@ function bodyFitsAt(x, y) {
 // spawns use, so if the geometry moves again she re-seats on
 // real ground instead of silently embedding.
 function eileenSeat(hastings) {
-  const target = pointOffset(hastings, 40, -14);
-  if (bodyFitsAt(target.x, target.y)) return target;
-  for (let ring = 1; ring <= 12; ring += 1) {
-    for (let a = 0; a < 8; a += 1) {
-      const x = target.x + Math.round(Math.cos(a * Math.PI / 4) * ring * 4);
-      const y = target.y + Math.round(Math.sin(a * Math.PI / 4) * ring * 4);
-      if (bodyFitsAt(x, y)) return { x, y };
-    }
+  return fitSeat(pointOffset(hastings, 40, -14));
+}
+
+// RICKSHAW ROBBERY anchors (the story lead). The Rickshaw and
+// Avella Foods are both real records in the dealt dataset
+// (dtes-places.js: 49.2811013/-123.098369 and
+// 49.2811366/-123.0985017) — the block of East Pender between
+// Main and Gore, about ten real metres apart.
+// Neither point is standing ground: the projection lands
+// inside the block's footprints, and a body fit is not
+// reachability (RUN-2026-002: a seat can be "reachable, and
+// unfindable"). So each anchor is dropped onto the frontage
+// band of the avenue the venue faces, and
+// tools/rickshaw_robbery_test.mjs fails the build unless a
+// walked route arrives at every one of them. Avella's own
+// projected longitude is ~310px west of the Rickshaw's, so the
+// cab stands a storefront west on the same frontage — the
+// dataset's distance, not an invented offset.
+const RICK_FRONTAGE_PX = 40;   // off the centreline onto the sidewalk band
+function frontagePoint(street, x, side = -1) {
+  return { x, y: street.centerY + side * RICK_FRONTAGE_PX };
+}
+function rickshawSeats(hastings) {
+  const pender = (Map.streets || []).find((s) => /pender/i.test(String(s?.name)));
+  const rick = (Map.places || []).find((place) => /rickshaw/i.test(String(place?.name)));
+  const avella = (Map.places || []).find((place) => /avella/i.test(String(place?.name)));
+  const row = pender || hastings;
+  const anchor = rick || avella || pointOffset(hastings, 240, 20);
+  const gate = fitSeat(frontagePoint(row, anchor.x), 8, 40);
+  const lip = fitSeat(frontagePoint(row, (avella || { x: anchor.x - 310 }).x), 8, 40);
+  return { gate, lip, marker: rick ? { x: rick.x, y: rick.y } : null };
+}
+
+// The cab's parked position after the choice: deterministic,
+// derived from the outcome, and visible on the street when the
+// save comes back — the returned cab is at the gate under
+// Wings, the kept one is working the Pender run at Main.
+function rickshawCabSeat(seats) {
+  if (state.rickChoice === 'kept') {
+    const pender = (Map.streets || []).find((s) => /pender/i.test(String(s.name)));
+    const main = (Map.crossStreets || []).find((s) => /^main street/i.test(String(s.name)));
+    if (pender && main) return fitSeat(frontagePoint(pender, main.centerX, 1), 6, 30);
   }
-  return target;
+  return state.rickChoice === 'returned' || state.rick === 'returned' ? seats.gate : seats.lip;
 }
 
 function distance(a, b) {
@@ -101,8 +157,17 @@ function init(game) {
     mission: 'start',
     ipoStatus: 'none',
     ipoPayout: 0,
-    inventory: { soup: 0, phone: 0, ditch_share: 0 },
+    inventory: { soup: 0, phone: 0, ditch_share: 0, fare_slip: 0 },
     ritaMessages: false,
+    // rickshaw_robbery: the story lead's own little state
+    // machine, kept OFF state.mission so the soup run's closed
+    // set (and every v19 save inside it) stays untouched.
+    // Phases: null (unoffered) · word · cab · fare · choice ·
+    // returned · kept. rickChoice is the one decision the
+    // brief asks to survive a reload.
+    rick: null,
+    rickChoice: null,
+    rickAboard: false,
     mounted: false,
     ride: null,
     rideEntity: null,
@@ -122,14 +187,25 @@ function init(game) {
   restoreJam();
   game.cash = state.cash;
   game.paused = false;
+  rickshaw = rickshawSeats(hastings);
+  rickQueue = [];
   npcs = [
     { id: 'mira', name: 'MIRA', ...pointOffset(spawn, 100, -28), color: '#e927a9', image: 'passenger', voice: 'voice/the_twenty_dollar_emergency_011.wav', pitch: 0.95, lines: ['Your tab is a personality disorder with a balance.', 'No credit until you stop financing ditches.'] },
     { id: 'marty', name: 'MARTY', ...pointOffset(spawn, 180, -28), color: '#ff941f', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_001.wav', pitch: 1.18, lines: ['Five bucks makes you a cofounder. The ditch is basically a franchise.'] },
     { id: 'roland', name: 'ROLAND', ...pointOffset(spawn, 260, -28), color: '#52634b', image: 'courier', voice: 'voice/the_twenty_dollar_emergency_004.wav', pitch: 0.78, lines: ['The pigeons have jurisdiction. The orange ball is outside their charter.'] },
     { id: 'eileen', name: 'EILEEN', ...eileenSeat(hastings), color: '#f5e84a', image: 'commercial', voice: 'voice/the_twenty_dollar_emergency_016.wav', pitch: 1.08, lines: ['Bring soup, not excuses, dear.'] },
-    { id: 'rita', name: 'RITA', ...pointOffset(hastings, 40, -28), color: '#e927a9', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_010.wav', pitch: 0.86, lines: ['You look like a poorly supervised decision, kid.'] },
+    // Rita stood 14px from Eileen: two bodies in one 12x16 box,
+    // so the corner's E almost always reached the wrong person and
+    // the soup delivery was stolen by a stranger's errand. She is
+    // seated a metre of sidewalk down the frontage from Eileen and
+    // clear of Devon, on ground the body fits.
+    { id: 'rita', name: 'RITA', ...fitSeat(pointOffset(hastings, 96, -30)), color: '#e927a9', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_010.wav', pitch: 0.86, lines: ['You look like a poorly supervised decision, kid.'] },
     { id: 'devon', name: 'DEVON', ...pointOffset(hastings, 140, -28), color: '#28d6dc', image: 'commercial', voice: 'voice/the_twenty_dollar_emergency_005.wav', pitch: 1.22, lines: ['The cameras know your sandwich. Your sandwich is compromised.'] },
     { id: 'breeki', name: 'BREEKI', ...pointOffset(hastings, 240, -28), color: '#ff941f', image: 'hustler', voice: 'voice/the_twenty_dollar_emergency_000.wav', pitch: 1.12, lines: ['GOOP BADGER! Breeki goop badger! 6up! You see the goof? The goof is the economy.'] },
+    // The cab's owner, standing on his own corner. Placed
+    // before the array closes because a mission anchor is a
+    // seat, not a coordinate: fit-tested like Eileen's.
+    { id: 'wings', name: 'WINGS', ...rickshaw.gate, color: '#f5e84a', image: 'commercial', voice: 'voice/the_twenty_dollar_emergency_007.wav', pitch: 0.72, lines: ['MOTUS Pedicabs. Two hundred dollars of Canadian steel and a chair you are not sitting in.', 'The block does not call things in. The block tells me. That is the same police, slower.'] },
     { id: 'pcgoof', name: 'PC GOOFRAT', ...pointOffset(hastings, 340, -28), color: '#e927a9', image: 'passenger', voice: 'voice/the_last_train_to_thursday_000.wav', pitch: 0.86, lines: ['7 UP! Check yo Sprite! SODA! SODA! Fishnets are regulation when chasing goofs.', 'Piggy patrol is femme, fabulous, and fundamentally opposed to nonsense.'] },
     { id: 'len', name: 'UNCLE LEN', ...pointOffset(hastings, 440, -28), color: '#77717b', image: 'courier', voice: 'voice/the_last_train_to_thursday_027.wav', pitch: 0.9, lines: ['Women are ruining the neighborhood—Mira, not you. Put away the terrifying notebook.', 'The gays control the weather. This explains why I am damp and why Piggy Patrol has better legs than mine.'] },
     { id: 'jo', name: 'JO', ...pointOffset(park, -35, 0), color: '#d9a066', image: 'rush', voice: 'voice/the_last_train_to_thursday_021.wav', pitch: 0.96, lines: ['Brisket wants the orange ball. He has municipal priorities.'] },
@@ -171,6 +247,21 @@ function init(game) {
   serviceVehicles = entities.serviceVehicles;
   traffic = entities.traffic;
   bike = rides.find(ride => ride.id === 'bicycle');
+  // The mission's cab joins the parked row as an ordinary
+  // ride entity: mount routes through rosterIdFor → the
+  // roster's pedicab, so it moves on the same physics table
+  // as everything else on wheels and no second speed model
+  // exists for it.
+  motusCab = { id: 'pedicab', name: 'MOTUS pedicab', speed: 147, color: '#f5e84a', missionCab: true, ...rickshawCabSeat(rickshaw) };
+  // The rides row is the entities module's own array and init
+  // can run twice in one process (the headless suites re-boot
+  // the loop); drop any cab this layer placed before adding
+  // this one, so the block never grows a second stolen cab.
+  for (let i = rides.length - 1; i >= 0; i -= 1) {
+    if (rides[i]?.missionCab) rides.splice(i, 1);
+  }
+  rides.push(motusCab);
+  seatRickshawCast();
   rival = { x: hastings.x + 120, y: hastings.y + 25, homeX: hastings.x + 120, homeY: hastings.y + 25 };
   digs = [
     { x: spawn.x + 160, y: spawn.y + 20, dug: false, reward: 'phone' },
@@ -318,6 +409,7 @@ function update(dt, game) {
     updatePuddles();
   }
   updateIpo();
+  stepRickshaw();
   expireNotice();
   if (state.dialogue && state.time >= state.dialogue.until) state.dialogue = null;
   // The same check, at the step's end: a body killed
@@ -614,7 +706,7 @@ function currentPrompt() {
   const touch = touchControlsLikely();
   if (!target) return touch
     ? 'Stick move · USE interact · ACT action · RUN sprint (hold) · JOBS board · PAUSE'
-    : 'WASD move · E interact · Space action · Shift sprint · J journal · Esc pause';
+    : 'WASD move · E interact · Space action · Shift sprint · J jobs · Esc pause · M sound';
   if (target.type === 'npc') {
     const extra = target.ref.id === 'mira' ? (touch ? ' · ACT buy soup/sell phone' : ' · Space buy soup/sell phone') : '';
     return `${touch ? 'USE' : 'E'} talk to ${target.ref.name}${extra}`;
@@ -669,7 +761,14 @@ function rosterIdFor(entity) {
 function nearestTarget() {
   if (!state) return null;
   if (sroInteriorHeld) return { type: 'sro-exit', ref: SROS.interiorState(), distance: 0 };
-  if (state.mounted) return { type: 'mount', ref: state.rideEntity, distance: 0 };
+  // The settle-the-cab beat is a conversation, not a ride.
+  // A mounted player would otherwise get a dismount from every
+  // E they aimed at a person (and the number keys they need
+  // for the choice do not exist on a phone), so while the block
+  // is deciding E reaches whoever is standing there and the
+  // mission cab is not a mount target at all.
+  const deciding = state.rick === 'choice';
+  if (state.mounted && !deciding) return { type: 'mount', ref: state.rideEntity, distance: 0 };
   const targets = [];
   for (const npc of npcs) targets.push({ type: 'npc', ref: npc, distance: distance(Player, npc) });
   // INTEGRATION (Stream 2, U-028/U-033): the dealt population
@@ -689,7 +788,10 @@ function nearestTarget() {
   // U-047: the whole parked roster is mountable, not just
   // the bicycle — every ambient ride entity is a target,
   // and mounting routes through Player.mount (the roster).
-  for (const ride of rides) targets.push({ type: 'mount', ref: ride, distance: distance(Player, ride) });
+  for (const ride of rides) {
+    if (deciding && ride === motusCab) continue;
+    targets.push({ type: 'mount', ref: ride, distance: distance(Player, ride) });
+  }
   targets.push({ type: 'rival', ref: rival, distance: distance(Player, rival) });
   for (const dig of digs) targets.push({ type: 'dig', ref: dig, distance: distance(Player, dig) });
   for (const station of Map.skyTrainStations || []) targets.push({ type: 'station', ref: station, distance: distance(Player, station) });
@@ -1007,6 +1109,192 @@ function missionLine(missionId, objectiveId, index, fallback) {
 // no talk is ever invented).
 const talkCounts = { mira: 0, devon: 0, eileen: 0, rita: 0 };
 
+// --- RICKSHAW ROBBERY (the story lead) --------------------
+// Division of labour, deliberately the same one the soup run
+// uses: this layer owns the world facts (who stands where, what
+// the player is riding, how far the corner is) and the mission
+// book owns the authored flow. The beats below hand the book a
+// named context and let its onReward pay through the governor,
+// so nothing here mints a dollar by hand the way the soup's
+// changeCash(20) does — every rickshaw number lands as a
+// receipt in a verified chain.
+const RICK_RANGE = 92;   // px: find/deliver radius, same order as the 78px interact range
+let rickQueue = [];      // authored lines still to be spoken (transient, never saved)
+
+function rickDef() {
+  const defs = lastGame?.missionData;
+  return Array.isArray(defs) ? defs.find((m) => m.id === 'rickshaw_robbery') : null;
+}
+
+// The box a beat's lines live in: an outcome branch's own box
+// when the beat was a choice, the objective otherwise. Mirrors
+// how quests.js resolves the same data.
+function rickBox(objectiveId, outcome) {
+  const objective = rickDef()?.objectives?.find((o) => o.id === objectiveId);
+  if (!objective) return null;
+  return outcome && objective.outcomes?.[outcome]
+    ? { ...objective, ...objective.outcomes[outcome] }
+    : objective;
+}
+
+// Beat lines, still carrying their "SPEAKER:" tag so the box
+// can name who is talking (missionLine strips it for the one
+// line the soup run speaks; a choice is worth the full script).
+function rickLines(objectiveId, outcome) {
+  return (rickBox(objectiveId, outcome)?.dialogue || []).slice();
+}
+
+function queueRickLines(objectiveId, outcome) {
+  const lines = rickLines(objectiveId, outcome);
+  rickQueue = lines.map((raw) => {
+    const split = String(raw).indexOf(':');
+    const speaker = split > 0 && /^[A-Z][A-Z '()]*$/.test(raw.slice(0, split))
+      ? raw.slice(0, split).trim()
+      : null;
+    const text = speaker ? raw.slice(split + 1).trim() : raw;
+    const npc = speaker ? npcs.find((n) => n.name === speaker) : null;
+    return { speaker: speaker || 'CITY', text, voice: npc?.voice || null, pitch: npc?.pitch || 1 };
+  });
+  speakRickNext();
+}
+
+function speakRickNext() {
+  const next = rickQueue.shift();
+  if (!next) return;
+  showDialogue(next.speaker, next.text, next.voice, next.pitch);
+}
+
+// A restored save and a live playthrough seat the same bodies
+// from the phase alone, so the choice is visible on the street
+// after a reload, not only true in a data field.
+function seatRickshawCast() {
+  if (!rickshaw) return;
+  const breeki = npcById('breeki');
+  const eileen = npcById('eileen');
+  if (!breeki) return;
+  const corner = eileen || { x: rickshaw.lip.x, y: rickshaw.lip.y };
+  if (state.rick === 'cab') {
+    breeki.x = rickshaw.lip.x + 16;
+    breeki.y = rickshaw.lip.y - 6;
+  } else if (state.rick === 'choice' || state.rickChoice === 'kept') {
+    breeki.x = corner.x + 30;
+    breeki.y = corner.y + 10;
+  } else if (state.rickChoice === 'returned') {
+    // The punishment is a job: Breeki works the gate now.
+    breeki.x = rickshaw.gate.x + 34;
+    breeki.y = rickshaw.gate.y + 10;
+  }
+}
+
+function npcById(id) {
+  return npcs.find((npc) => npc.id === id) || null;
+}
+
+// Hand a beat to the book and report a refusal instead of
+// swallowing it: a rejected beat is a wiring bug the player
+// would otherwise only feel as a mission that never ends. The
+// jam's real inventory rides along, so an authored grant or
+// consume moves the item the save slice stores — once, at the
+// beat that earns it (main.js's reload re-sync takes a scratch
+// inventory instead, so a restored save never re-grants).
+function rickBeat(objectiveId, ctx) {
+  const book = lastGame?.missions;
+  if (!book) return { ok: false, code: 'no-book' };
+  const result = book.advance('rickshaw_robbery', objectiveId, { inventory: state.inventory, ...(ctx || {}) }, {});
+  if (!result.ok) gameJournal(`Rickshaw beat refused: ${objectiveId} (${result.code}).`);
+  return result;
+}
+
+// The offer, taken at the gate: Wings' briefing becomes the
+// book's briefing event and the fare slip changes hands.
+function beginRickshaw() {
+  const book = lastGame?.missions;
+  if (!book) return false;
+  const started = book.start('rickshaw_robbery');
+  if (!started.ok && started.code !== 'already-active') return false;
+  state.rick = 'cab';
+  gameJournal(rickDef()?.briefing || 'Wings lost his cab and is hiring nobody to find it.');
+  queueRickLines('hear_the_word');
+  rickBeat('hear_the_word');
+  seatRickshawCast();
+  lastJamSignature = null;
+  persistJam();
+  return true;
+}
+
+function stepRickshaw() {
+  if (!state || !rickshaw || !motusCab) return;
+  // One authored line at a time, drained when the box's own
+  // timer runs out (the expiry update() already runs).
+  if (!state.dialogue && rickQueue.length) speakRickNext();
+  if (state.rick === 'cab' && distance(Player, motusCab) <= RICK_RANGE) {
+    state.rick = 'fare';
+    gameJournal(rickBox('find_the_cab')?.complete_text || 'Found the cab.');
+    queueRickLines('find_the_cab');
+    rickBeat('find_the_cab');
+    seatRickshawCast();
+    return;
+  }
+  if (state.rick === 'fare') {
+    const aboard = state.mounted && state.rideEntity === motusCab;
+    state.rickAboard = aboard;
+    if (aboard) {
+      const breeki = npcById('breeki');
+      if (breeki) {
+        // The passenger rides with the cab, which rides with
+        // the player: no second position model.
+        breeki.x = Player.x + 9;
+        breeki.y = Player.y - 4;
+      }
+      const eileen = npcById('eileen');
+      if (eileen && distance(Player, eileen) <= RICK_RANGE) {
+        state.rick = 'choice';
+        state.rickAboard = false;
+        gameJournal(rickBox('run_the_fare')?.complete_text || 'Fare run, corner reached.');
+        queueRickLines('run_the_fare');
+        rickBeat('run_the_fare', { ride: 'pedicab', recipient: 'eileen' });
+        seatRickshawCast();
+        AudioSFX.play('success');
+      }
+    }
+    return;
+  }
+  if (state.rick === 'choice') {
+    // Both doors, one decision: the numbered keys for a
+    // keyboard (the same choice1/choice2 the Night Depot
+    // scene uses) and talking to the two men for touch, where
+    // there are no number keys. Whichever door a player walks
+    // through, resolveRickshaw runs the identical beat.
+    if (Input.isPressed('choice1')) resolveRickshaw('returned');
+    else if (Input.isPressed('choice2')) resolveRickshaw('kept');
+    return;
+  }
+}
+
+// The one decision the mission exists for. Both branches are
+// paid, recorded and persisted; neither is a text effect.
+function resolveRickshaw(choice) {
+  if (state.rick !== 'choice' || state.rickChoice) return;
+  state.rickChoice = choice;
+  state.rick = choice;
+  const seat = rickshawCabSeat(rickshaw);
+  motusCab.x = seat.x;
+  motusCab.y = seat.y;
+  if (state.mounted && state.rideEntity === motusCab) {
+    Player.dismount();
+    state.mounted = false;
+    state.rideEntity = null;
+    state.ride = null;
+  }
+  gameJournal(rickBox('the_choice', choice)?.complete_text || `Rickshaw settled: ${choice}.`);
+  rickBeat('the_choice', { outcome: choice });
+  queueRickLines('the_choice', choice);
+  seatRickshawCast();
+  lastJamSignature = null;
+  persistJam();
+  AudioSFX.play(choice === 'returned' ? 'success' : 'cash');
+}
+
 function talk(npc) {
   if (npc.id === 'mira') {
     Secret.recordRelationship('mira', `talk:mira:${++talkCounts.mira}`);
@@ -1113,6 +1401,51 @@ function talk(npc) {
       showDialogue('JO', result?.text || npc.lines[0], npc.voice, npc.pitch);
     }
     return;
+  }
+  if (npc.id === 'wings') {
+    if (state.rick === 'choice') {
+      resolveRickshaw('returned');
+      return;
+    }
+    if (state.rickChoice === 'returned') {
+      showDialogue('WINGS', 'Board, chain, shift. Ask for a ride when the tier says you are a name and not a rumour.', npc.voice, npc.pitch);
+      return;
+    }
+    if (state.rickChoice === 'kept') {
+      showDialogue('WINGS', 'Every fare you work, I hear about it. The block has one subject and it is me.', npc.voice, npc.pitch);
+      return;
+    }
+    if (state.rick) {
+      showDialogue('WINGS', 'My cab. Two doors that way. If you have it, put it back; if you lost it, you are useless to me twice over.', npc.voice, npc.pitch);
+      return;
+    }
+    // The gate condition is the data's available_after, read
+    // from the mission file rather than hardcoded as a string:
+    // the soup run is the block's errand, and a man with a
+    // missing cab is not going to hire a stranger who has not
+    // even carried soup yet.
+    const after = rickDef()?.available_after;
+    const afterDone = !after || (after === 'soup_courier' && state.mission === 'soup_done');
+    if (!afterDone) {
+      showDialogue('WINGS', 'Bring the corner some soup first. Then we can talk about my bicycle.', npc.voice, npc.pitch);
+      return;
+    }
+    beginRickshaw();
+    return;
+  }
+  if (npc.id === 'breeki') {
+    if (state.rick === 'choice') {
+      resolveRickshaw('kept');
+      return;
+    }
+    if (state.rickChoice === 'kept') {
+      showDialogue('BREEKI', 'THE PENDER RUN. Dave, I am wearing a hat now. I have a hat and a route and no employer.', npc.voice, npc.pitch);
+      return;
+    }
+    if (state.rickChoice === 'returned') {
+      showDialogue('BREEKI', 'I am employed. I am EMPLOYED, Dave. This is a uniform. It smells like soup.', npc.voice, npc.pitch);
+      return;
+    }
   }
   const index = Math.floor(state.time / 5) % npc.lines.length;
   showDialogue(npc.name, npc.lines[index], npc.voice, npc.pitch);
@@ -1293,7 +1626,10 @@ function persistJam() {
         soup: state.inventory.soup,
         phone: state.inventory.phone,
         ditch_share: state.inventory.ditch_share,
+        fare_slip: state.inventory.fare_slip,
       },
+      rick: state.rick,
+      rickChoice: state.rickChoice,
       ritaMessages: state.ritaMessages === true,
     });
   } catch { /* storage unavailable: the session still plays */ }
@@ -1305,6 +1641,19 @@ function restoreJam() {
     if (!d || typeof d !== 'object') return;
     if (!['start', 'deliver_soup', 'soup_done'].includes(d.mission)) return;
     if (!Number.isFinite(d.cash) || d.cash < 0) return;
+    // The rickshaw slice is its own closed set, validated
+    // before anything is applied: an unknown phase or a torn
+    // record (a terminal phase whose choice does not match it)
+    // is rejected whole, exactly like an unknown mission value,
+    // so a corrupt save degrades to a fresh jam instead of
+    // stranding the player mid-ride. A v19 save simply has no
+    // rick fields and is untouched by this.
+    const phases = [null, 'cab', 'fare', 'choice', 'returned', 'kept'];
+    const choices = [null, 'returned', 'kept'];
+    if ('rick' in d && !phases.includes(d.rick)) return;
+    if ('rickChoice' in d && !choices.includes(d.rickChoice)) return;
+    if (['returned', 'kept'].includes(d.rick) && d.rickChoice !== d.rick) return;
+    if (d.rickChoice && !['returned', 'kept'].includes(d.rick)) return;
     const inv = d.inventory || {};
     const count = (n) => (Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0);
     state.mission = d.mission;
@@ -1315,6 +1664,9 @@ function restoreJam() {
     state.inventory.soup = count(inv.soup);
     state.inventory.phone = count(inv.phone);
     state.inventory.ditch_share = count(inv.ditch_share);
+    state.inventory.fare_slip = count(inv.fare_slip);
+    state.rick = 'rick' in d ? d.rick : null;
+    state.rickChoice = 'rickChoice' in d ? d.rickChoice : null;
     state.ritaMessages = d.ritaMessages === true;
   } catch { /* a bad jam save falls back to a fresh jam */ }
 }
@@ -1332,7 +1684,8 @@ let lastJamSignature = null;
 function persistJamIfChanged() {
   if (!state) return;
   const sig = [state.mission, state.cash, state.inventory.soup, state.inventory.phone,
-    state.inventory.ditch_share, state.ipoStatus, state.ritaMessages].join('|');
+    state.inventory.ditch_share, state.inventory.fare_slip, state.ipoStatus, state.ritaMessages,
+    state.rick, state.rickChoice].join('|');
   if (sig === lastJamSignature) return;
   lastJamSignature = sig;
   persistJam();
@@ -1569,7 +1922,27 @@ function drawRideGlyph(ctx, ride, x, y) {
     return;
   }
   ctx.strokeStyle = ride.color || '#aeb6b3';
-  if (ride.id.includes('wheelchair') || ride.id.includes('scooter')) {
+  if (ride.id === 'pedicab') {
+    // The MOTUS cab reads as the thing it is: chair and canopy
+    // in front, pedals and a moustache behind. Two wheels, a
+    // frame, a box, an arc — legible at native 960x540 size
+    // without a sprite sheet, matching the rest of the row.
+    ctx.beginPath();
+    ctx.arc(x + 12, y + 9, 5.5, 0, Math.PI * 2);
+    ctx.moveTo(x - 6.5, y + 9);
+    ctx.arc(x - 12, y + 9, 5.5, 0, Math.PI * 2);
+    ctx.moveTo(x - 12, y + 3.5);
+    ctx.lineTo(x + 4, y - 7);
+    ctx.lineTo(x + 12, y + 3.5);
+    ctx.moveTo(x - 21, y - 7);
+    ctx.lineTo(x - 21, y + 2);
+    ctx.lineTo(x - 9, y + 2);
+    ctx.lineTo(x - 9, y - 7);
+    ctx.closePath();
+    ctx.moveTo(x - 8, y - 7);
+    ctx.arc(x - 15, y - 7, 7, 0, Math.PI);
+    ctx.stroke();
+  } else if (ride.id.includes('wheelchair') || ride.id.includes('scooter')) {
     ctx.strokeRect(x - 12, y - 2, 24, 12);
     ctx.beginPath();
     ctx.arc(x - 8, y + 11, 5, 0, Math.PI * 2);
@@ -1695,8 +2068,19 @@ function drawOverlay(ctx) {
 }
 
 function missionText() {
+  // The rickshaw line reads its prompt from the mission file
+  // through the book's own current objective, so the HUD and
+  // the data cannot drift apart (a hand-copied HUD line is how
+  // an authored objective silently stops being the objective).
+  if (state.rick === 'cab' || state.rick === 'fare' || state.rick === 'choice') {
+    const current = lastGame?.missions?.current?.('rickshaw_robbery');
+    const line = current?.objective?.prompt;
+    if (line) return line;
+  }
+  if (state.rickChoice === 'returned') return 'Cab home · your name is on the MOTUS board';
+  if (state.rickChoice === 'kept') return 'Cab working the Pender run · the block has opinions';
   if (state.mission === 'deliver_soup') return 'Deliver soup to Eileen at Hastings/Main';
-  if (state.mission === 'soup_done') return 'Soup delivered · neighborhood legend adjacent';
+  if (state.mission === 'soup_done') return 'Soup delivered · talk to WINGS at the Rickshaw door on Pender';
   return 'Talk to Mira · find something to do';
 }
 
@@ -1736,7 +2120,11 @@ function demo(game, npcId = 'mira') {
 function getDebugState() {
   return {
     state, npcs, dog, ball, bike, rival, digs, puddles, trainRide,
+    rickshaw, motusCab,
     zoneStatus: zoneStatusCache, lastTravel,
+    // The instruction the player actually reads, through the
+    // same debug seam everything else is inspected through.
+    hud: missionText(),
     episodeVerdict: lastEpisodeVerdict ? { ...lastEpisodeVerdict } : (episodeVerdict ? { ...episodeVerdict } : null),
   };
 }

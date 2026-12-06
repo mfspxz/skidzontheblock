@@ -58,6 +58,16 @@ const RIDE_LIST = [
   ['mobility-scooter', 'Mobility scooter', 2.2, 0.8],
   ['scooter', 'Scooter', 3.0, 1.2],
   ['trick-scooter', 'Trick scooter', 3.5, 1.5],
+  // The MOTUS cycle-rickshaw (the story lead's ride): three
+  // wheels, a paying body in the chair, and a chain that has
+  // been stolen once. ~15 km/h loaded on flat ground, so it
+  // sits under a pushed skateboard and over a kick scooter —
+  // a pedicab loses a drag race to a determined pedestrian
+  // with a board, which is exactly the joke the block makes
+  // about MOTUS. Ambient traffic already drives this vehicle
+  // (v1-entities.js's RIDE_SPECS/vehicleName); this makes it
+  // the player's, on the same one roster.
+  ['pedicab', 'MOTUS pedicab', 4.6, 1.0],
   ['electric-scooter', 'Electric scooter', 7.0, 2.2],
   ['bmx', 'BMX', 10.5, 2.8],
   ['bicycle', 'Bicycle', 11.0, 2.0],

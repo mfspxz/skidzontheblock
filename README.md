@@ -11,6 +11,10 @@ vanity press for the Cute City / Lucidota estate.
 - `client/` — the game (Kimi's east-van-web imports here).
 - `data/` — frozen OSM extracts + provenance (ODbL).
 - `tools/` — world compiler and build tooling.
+- Session memory: start at `docs/LLM-WIKI.md`, then the page you
+  need under `docs/wiki/`. Claims carry evidence and a
+  last-verified stamp; where a page and the code disagree, the code
+  wins and the page is a defect to fix in the same commit.
 
 History: jam build Nov 21 2026 (skidzontheblock.itch.io);
 Kimi production sprint Nov 22 (credits exhausted mid-run);

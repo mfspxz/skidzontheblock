@@ -20,8 +20,9 @@ function ok(cond, label) {
 }
 
 // ------------------------------------------------ the data itself
-ok(Array.isArray(MISSION_DEFS) && MISSION_DEFS.length === 2,
-  'the mission data file is LOADED: both authored missions are in the book');
+ok(Array.isArray(MISSION_DEFS) && MISSION_DEFS.length === 3
+  && MISSION_DEFS.map((m) => m.id).join(',') === 'fairy_phone,soup_courier,rickshaw_robbery',
+  'the mission data file is LOADED: all three authored missions are in the book');
 ok(MISSION_DEFS.some((m) => m.id === 'soup_courier') && MISSION_DEFS.some((m) => m.id === 'fairy_phone'),
   'soup_courier + fairy_phone, by their authored ids');
 ok(validateMissionData({ missions: MISSION_DEFS }).ok, 'the shipped data passes the book\'s own validation');

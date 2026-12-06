@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source": "Original fictional offline mission data",
+  "source": "Original fictional offline mission data. AUTHORSHIP NOTE (rickshaw_robbery, 2026-12-06): the estate proves a real MOTUS pedicab operation on these streets and one private legal file whose name reads like this mission. Nothing from either is asserted as fact here. The theft, WINGS, the fare slip, Breeki's deal and both outcomes are authored fiction built on the shipped ride, street and ledger systems; no private case detail is published in the client.",
   "missions": [
     {
       "id": "fairy_phone",
@@ -79,6 +79,93 @@
         }
       ],
       "reward": { "cash": 20 }
+    },
+    {
+      "id": "rickshaw_robbery",
+      "title": "RICKSHAW ROBBERY",
+      "kind": "trike",
+      "available_after": "soup_courier",
+      "auto_complete": false,
+      "speaker": "WINGS",
+      "briefing": "A MOTUS pedicab is off its chain on the Pender frontage at the Rickshaw door and the block has collectively decided not to see that happen. The driver, Wings, has a fare slip, a bad mood, and no intention of involving anybody with a radio.",
+      "completion_text": "The cab has an owner again, or it has a crew. Either way, somebody paid.",
+      "after_text": "MOTUS cabs still work the gate. The block has a new rumour and it is mostly accurate.",
+      "objectives": [
+        {
+          "id": "hear_the_word",
+          "prompt": "Hear Wings out at the Rickshaw door on Pender, east of Main",
+          "complete_text": "Wings gives you the fare slip. The passenger's name on it is written like a weather report.",
+          "grant": { "items": { "fare_slip": 1 } },
+          "dialogue": [
+            "WINGS: My cab is off its chain. Call it what you like, I call it customer service, because nobody on this block saw a thing.",
+            "DAVE: Somebody stole your bicycle with a chair on it.",
+            "WINGS: Breeki stole it. Breeki cannot pedal. That is the entire crime, and my fare is still in the box, so take the slip and find him."
+          ]
+        },
+        {
+          "id": "find_the_cab",
+          "prompt": "Find the cab a storefront west, at the old Avella loading lip",
+          "complete_text": "The MOTUS cab stands chained at the Avella lip with Breeki asleep in the passenger seat, holding the handlebars like a wheel he owes money on.",
+          "dialogue": [
+            "BREEKI: Dave. Be normal. The cab and I have an agreement now.",
+            "DAVE: You stole Wings' cab and then fell asleep at the job.",
+            "BREEKI: I LIBERATED a business model. Sit down, you are the muscle, I am the vision, the fare is in my sock."
+          ]
+        },
+        {
+          "id": "run_the_fare",
+          "prompt": "Pedal the cab with Breeki aboard to Eileen on the corner at Hastings and Main",
+          "requires_context": { "ride": "pedicab", "recipient": "eileen" },
+          "consume": { "items": { "fare_slip": 1 } },
+          "complete_text": "Eileen takes the fare slip at her own corner, in the time it takes, and does not ask why the bicycle has a witness bolted to it.",
+          "dialogue": [
+            "EILEEN: Hot soup, no excuses, and now you have brought me a whole bicycle with a boy stapled to it.",
+            "BREEKI: Ma'am that is a MOTUS. Two hundred dollars of Canadian steel and I am using it illegally.",
+            "EILEEN: Keep the receipt, dear. Whoever owns that cab is about to notice the block has gone quiet, and I would rather it be you holding the paper."
+          ]
+        },
+        {
+          "id": "the_choice",
+          "prompt": "Settle the cab. 1 hand it back to Wings at the Rickshaw door on Pender. 2 pay Breeki and work the ride yourself.",
+          "complete_text": "The cab has an owner again, or it has a crew. Either way somebody paid.",
+          "outcomes": {
+            "returned": {
+              "completion_text": "The cab is back on its chain at the Pender door and Wings is writing your name on the board in grease pencil, which is the only handwriting he trusts.",
+              "after_text": "The MOTUS cab works the Pender door again. Two names are on Wings' board now, and one of them is yours.",
+              "complete_text": "The cab goes back on its chain at the Rickshaw door. Wings writes your name on the board in grease pencil and calls it an indictment of the age.",
+              "dialogue": [
+                "WINGS: You brought it back. I am going to be insufferable about how unsurprised I am.",
+                "DAVE: There was a fare in the box.",
+                "WINGS: There is always a fare in the box. That is the joke the box is in on me. Name on the board, and when you are worth a shift, ask.",
+                "BREEKI: This is employment? I get employment out of this?"
+              ]
+            },
+            "kept": {
+              "completion_text": "Twenty buys a week of deniability, a cab with an old chain on it, and a route nobody has checked yet.",
+              "after_text": "The Pender run is yours now. Wings still looks up when the pedals go past, and the pigs have started remembering the shape of the thing.",
+              "complete_text": "Twenty dollars buys Breeki a week of deniability and Dave a cab with an old chain on it. The Pender run is nobody's.",
+              "dialogue": [
+                "BREEKI: Twenty! Dave that is a down payment on a felony, I am crying in a chair.",
+                "DAVE: Say nothing to nobody and pedal like you are delivering soup.",
+                "WINGS: (in his own doorway, not looking up) Somebody's MOTUS has new paint and an old chain. Block's got opinions, and opinions collect."
+              ]
+            }
+          }
+        }
+      ],
+      "reward": { "cash": 45 },
+      "reward_by_choice": {
+        "returned": {
+          "cash": 45,
+          "rep": 3,
+          "factionAdjust": { "faction": "OUTREACH", "delta": 12, "source": "mission:rickshaw_robbery:returned" }
+        },
+        "kept": {
+          "cash": 90,
+          "rep": -4,
+          "factionAdjust": { "faction": "LAW", "delta": 18, "source": "mission:rickshaw_robbery:kept" }
+        }
+      }
     }
   ]
 }

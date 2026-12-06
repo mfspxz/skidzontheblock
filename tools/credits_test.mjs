@@ -3,8 +3,37 @@
 // verifies against the REAL proof-ledger manifest and the files
 // on disk; a dial change produces a new sealed posting within
 // one in-game hour. Run: node tools/credits_test.mjs
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// The proof-ledger is the estate's signing machinery, not shipped
+// code, so it lives outside this repo. The original gate hardcoded
+// one machine layout (a sibling checkout) and died with a bare ENOENT
+// everywhere else. Resolve it in a stated order instead, and print
+// which file was actually used, so a pass is attributable:
+//   1. $PROOF_LEDGER (explicit operator answer),
+//   2. the sibling layout the release base assumed,
+//   3. the factory-1to1 checkout on this machine.
+// No silent substitute: if no candidate has signatures/manifest.jsonl,
+// the gate names the blocker and fails.
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const REPO = path.join(HERE, '..');
+function locateLedgerManifest() {
+  const candidates = [];
+  if (process.env.PROOF_LEDGER) candidates.push(process.env.PROOF_LEDGER);
+  candidates.push(path.join(REPO, '..', 'proof-ledger'), path.join(REPO, '..', '..', 'factory-1to1', 'proof-ledger'));
+  const tried = [];
+  for (const root of candidates) {
+    const file = path.join(root, 'signatures', 'manifest.jsonl');
+    tried.push(file);
+    if (existsSync(file)) return { file, tried };
+  }
+  throw new Error(`BLOCKER: no proof-ledger manifest found — the credits wall cannot be verified. Tried: ${tried.join(' , ')}. Set PROOF_LEDGER=/path/to/proof-ledger.`);
+}
+const LEDGER = locateLedgerManifest();
+console.log(`proof-ledger manifest: ${LEDGER.file}`);
 
 // credits.js now aggregates EVERY client registry — including
 // ui.js / input.js, which touch the DOM at import time. Install
@@ -94,8 +123,7 @@ function ok(cond, label) {
 
 // ---------- the wall verifies against the proof-ledger ----------
 console.log('credits wall vs proof-ledger manifest');
-const manifestUrl = new URL('../../proof-ledger/signatures/manifest.jsonl', import.meta.url);
-const manifestEntries = readFileSync(manifestUrl, 'utf8')
+const manifestEntries = readFileSync(LEDGER.file, 'utf8')
   .split('\n').filter(Boolean).map((line) => JSON.parse(line));
 const verification = verifyCreditsWall(CREDITS_WALL, manifestEntries);
 ok(verification.ok, 'every organelle hash on the wall verifies against the manifest');

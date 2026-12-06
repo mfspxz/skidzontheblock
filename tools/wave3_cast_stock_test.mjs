@@ -30,6 +30,18 @@
 // Run: node tools/wave3_cast_stock_test.mjs
 
 import { readFile } from 'node:fs/promises';
+import { dirname as __dirname_of } from 'node:path';
+import { sep as __sep, join as __join } from 'node:path';
+import { fileURLToPath as __f2u, pathToFileURL as __pathToFileURL } from 'node:url';
+const __dirname = __dirname_of(__f2u(import.meta.url));
+// Repo-relative client root. This gate named the factory machine's
+// checkout by hand, so it could not run anywhere else (2026-12-06).
+const CLIENT_ROOT = (() => {
+  const p = __join(__dirname, '..', 'client').split(__sep).join('/');
+  return p + '/';
+})();
+const __HERE_URL = __pathToFileURL(__dirname + '/').href;
+
 
 // ---------- the dealt layers (no loop needed) ----------
 const { dealStallCrowds, dealGrandmothers } = await import('../client/js/npc.js');
@@ -243,8 +255,8 @@ Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'wave3-cast
 globalThis.fetch = async (url) => {
   const path = String(url).split('?')[0];
   let file = null;
-  if (path.startsWith('file://')) file = path.slice(7);
-  else if (!path.startsWith('http')) file = `/home/hatch/workspace/skidzontheblock/client/${path.replace(/^\//, '')}`;
+  if (path.startsWith('file://')) file = decodeURIComponent(path.replace(/^file:\/\/(\/[A-Za-z]:)?/, '')); // file:///C:/x -> C:/x, file:///home/x -> /home/x
+  else if (!path.startsWith('http')) file = `${CLIENT_ROOT}${path.replace(/^\//, '')}`;
   if (file) {
     try {
       const text = await readFile(file, 'utf8');

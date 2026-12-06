@@ -30,6 +30,11 @@
 // Run: node tools/journal_open_test.mjs
 
 import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const CLIENT = path.join(HERE, '..', 'client');
 
 const listeners = new Map();
 function addListener(type, fn) {
@@ -93,8 +98,8 @@ Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'journal-op
 globalThis.fetch = async (url) => {
   const path = String(url).split('?')[0];
   let file = null;
-  if (path.startsWith('file://')) file = path.slice(7);
-  else if (!path.startsWith('http')) file = `/home/hatch/workspace/skidzontheblock/client/${path.replace(/^\//, '')}`;
+  if (path.startsWith('file://')) file = decodeURIComponent(path.replace(/^file:\/\/(\/[A-Za-z]:)?/, '')); // file:///C:/x -> C:/x, file:///home/x -> /home/x
+  else if (!path.startsWith('http')) file = path.join(CLIENT, path.replace(/^\//, ''));
   if (file) {
     try {
       const text = await readFile(file, 'utf8');
@@ -122,9 +127,9 @@ function check(name, cond, detail = '') {
   if (!cond) failures += 1;
 }
 
-const root = '/home/hatch/workspace/skidzontheblock/client/js/';
-const { UI } = await import(`${root}ui.js`);
-await import(`${root}main.js`);
+const root = path.join(CLIENT, 'js') + path.sep;
+const { UI } = await import(pathToFileURL(`${root}ui.js`).href);
+await import(pathToFileURL(`${root}main.js`).href);
 const game = globalThis.__eastVanGame;
 
 let clock = 0;
@@ -166,7 +171,7 @@ game.journal.legit.push('PIN legit entry: carried the soup across the block.');
 game.journal.burns.push('PIN burn entry: the stall read the bag as fake.');
 
 // ---- the touch door -------------------------------------------
-const indexHtml = await readFile('/home/hatch/workspace/skidzontheblock/client/index.html', 'utf8');
+const indexHtml = await readFile(path.join(CLIENT, 'index.html'), 'utf8');
 const touchBlock = indexHtml.slice(indexHtml.indexOf('id="touch-buttons"'));
 check('the touch controls carry a pause button (the journal\u2019s door on a phone)',
   /<button[^>]*data-action="pause"/.test(touchBlock));
@@ -185,7 +190,21 @@ await press('Escape', 'Escape');
 check('pause press pauses the game and opens the pause surface',
   game.paused === true && UI.getMenu() === 'pause',
   `paused=${game.paused} menu=${JSON.stringify(UI.getMenu())}`);
-for (let i = 0; i < 7; i += 1) await tapDown('KeyS', 's');
+// Walk the pause cursor to a labelled row instead of counting
+// presses: the row list can grow, and the rows page at large text
+// scales, so a fixed press count is a pin on the menu's length
+// rather than on the player's route.
+async function walkTo(marker) {
+  for (let i = 0; i < 24; i += 1) {
+    drawnText.length = 0;
+    await pump(2);
+    if (drawnText.some((t) => t.startsWith('▶ ') && t.includes(marker))) return true;
+    await tapDown('KeyS', 's');
+  }
+  return false;
+}
+check('the STREET JOURNAL row is reachable from the pause cursor', await walkTo('STREET JOURNAL'),
+  `menu=${JSON.stringify(UI.getMenu())}`);
 drawnText.length = 0;
 await press('KeyE', 'e');
 await pump(4);

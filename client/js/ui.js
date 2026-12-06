@@ -7,6 +7,11 @@ import { PALETTE } from './juice.js';
 import { zoneAt, deriveStandingStatus } from './v1-corners.js';
 import { FACTION_IDS } from './systems/governor.js';
 import { DIALOGUE_ATTRIBUTION } from './systems/dialogue.js';
+// Lane C owns the death-cause vocabulary in stain.js. The death
+// screen below reads the LIVE cause (the stain is not written
+// until the respawn door), so it folds through the same
+// normalizer instead of keeping a second alias table here.
+import { normalizeCause } from './stain.js';
 // Closure Lane F (the front door): the shell's own wiring —
 // sound prefs, the creation screen's picks, the runner's
 // worn fold, the manuals shelf, and the account's recovery
@@ -16,6 +21,7 @@ import { AudioSFX } from './audio.js';
 import { getSelectionView } from './select.js';
 import { drawFigurePreview } from './systems/appearance.js';
 import { sections as manualSections, section as manualSection } from './systems/manuals.js';
+import { artDesk } from './systems/art-desk.js';
 import {
   loadIdentity, encodeRecoveryCode, decodeRecoveryCode, importIdentity,
 } from './systems/sync.js';
@@ -218,7 +224,7 @@ const ACCOUNT_NOTICE_2 = 'Its key page — the recovery code — waits in the pa
 // DIALOGUE: menu.restoreLine
 const RESTORE_LINE = '4 · HAVE A CODE? RESTORE YOUR ACCOUNT';
 // DIALOGUE: menu.pauseHint
-const PAUSE_HINT = 'Esc pauses: your account code, the field manuals, and the credits wall live there.';
+const PAUSE_HINT = 'Esc pauses: your account code, the field manuals, the credits wall, and the art desk live there.';
 // DIALOGUE: menu.deadTitle
 const DEAD_TITLE = 'YOU DIED';
 // DIALOGUE: menu.winTitle
@@ -657,6 +663,11 @@ let manualScroll = 0;
 let manualLinesCache = null;
 let creditsScroll = 0;
 let creditsEntries = [];
+// The Art Desk's place on the wall and the open board's scroll
+// (installed 2026-12 drop, client/js/systems/art-desk.js).
+let artCursor = 0;
+let artOpenId = null;
+let artScroll = 0;
 let shellHandlers = {};
 let menuPrevSignX = 0;
 let menuPrevSignY = 0;
@@ -1599,6 +1610,7 @@ function pauseRowText(row) {
     case 'account': return 'ACCOUNT + RECOVERY CODE';
     case 'manuals': return 'FIELD MANUALS';
     case 'credits': return 'CREDITS WALL';
+    case 'art': return `ART DESK — ${artDesk.status().installed} BOARDS`;
     case 'journal': return 'STREET JOURNAL';
     default: return row;
   }
@@ -1708,12 +1720,31 @@ function drawMenu(ctx, state, width, height) {
   if (activeMenu === 'pause') {
     const panel = drawPanel(ctx, width, height, 'PAUSED — EVEN THE PIGEONS ARE WAITING');
     const rowH = scaledFontPx(13) + 7;
-    PAUSE_ROWS.forEach((row, i) => {
-      const selected = i === pauseCursor;
+    const firstRowY = 84;
+    // The rows page instead of overflowing (phone playtest,
+    // 2026-12-06): the standing account line and the note own the
+    // bottom of the panel, and at display boost a 13px row measures
+    // 32px, so nine rows walked straight over the account line. The
+    // allowance is therefore measured in the same scaled pixels as
+    // the rows, and the page line reserves a row of its own.
+    const bottomBlock = scaledFontPx(11) + scaledFontPx(12) + 26;
+    const pageLineH = scaledFontPx(10) + 4;
+    let rowsFit = Math.max(1, Math.floor((panel.h - bottomBlock - firstRowY) / rowH));
+    if (PAUSE_ROWS.length > rowsFit) {
+      rowsFit = Math.max(1, Math.floor((panel.h - bottomBlock - pageLineH - firstRowY) / rowH));
+    }
+    const pageStart = Math.floor(pauseCursor / rowsFit) * rowsFit;
+    PAUSE_ROWS.slice(pageStart, pageStart + rowsFit).forEach((row, i) => {
+      const index = pageStart + i;
+      const selected = index === pauseCursor;
       const text = `${selected ? '▶ ' : '  '}${pauseRowText(row)}`;
-      drawMenuLine(ctx, `pause-row-${row}`, text, width / 2, panel.y + 84 + i * rowH, panel.w, 13,
+      drawMenuLine(ctx, `pause-row-${row}`, text, width / 2, panel.y + firstRowY + i * rowH, panel.w, 13,
         selected, selected ? COLORS.cash : COLORS.text);
     });
+    if (PAUSE_ROWS.length > rowsFit) {
+      drawMenuLine(ctx, 'pause-page', `page ${Math.floor(pauseCursor / rowsFit) + 1}/${Math.ceil(PAUSE_ROWS.length / rowsFit)} — ${PAUSE_ROWS.length} rows`,
+        width / 2, panel.y + firstRowY + rowsFit * rowH + 2, panel.w, 10, false, COLORS.muted);
+    }
     // The standing account line (Unit 1): the pause surface
     // always says whose life this is and where its key lives.
     const account = accountIdLine();
@@ -1729,7 +1760,16 @@ function drawMenu(ctx, state, width, height) {
     // what you lost, where the stain waits, how you come back.
     const panel = drawPanel(ctx, width, height, DEAD_TITLE);
     const stain = state.lastStain || null;
-    const causeLine = deathCauseLine(stain?.cause);
+    // THE CAUSE IS READ LIVE, NOT ONLY FROM THE STAIN. The stain
+    // is written at the respawn door (main.js handleDeath), so on
+    // the one screen where a player asks what killed them there is
+    // no stain yet — Lane C's epitaph table has been correct since
+    // the day it landed and unreachable on every death since. The
+    // killing damage applier names its cause (game.lastDeathCause)
+    // and survival's harm ledger keeps the dominant one; either
+    // answers before the ledger does.
+    const liveCause = state.lastDeathCause || state.survival?.lastHarmCause || null;
+    const causeLine = deathCauseLine(stain?.cause || normalizeCause(liveCause));
     let y = drawMenuLine(ctx, 'dead-cause', causeLine, width / 2, panel.y + 104, panel.w, 15, true, COLORS.warn);
     const status = state.status || {};
     y = drawMenuLine(ctx, 'dead-kept', `The book keeps your standing: REP ${finite(status.rep, 0)} · ${status.tier || 'T0'}. Rep is not buried with the body.`,
@@ -1738,8 +1778,16 @@ function drawMenu(ctx, state, width, height) {
     y = drawMenuLine(ctx, 'dead-locker', lockerCount
       ? `The locker keeps its ${lockerCount} item${lockerCount === 1 ? '' : 's'}. The hand comes back empty.`
       : 'The hand comes back empty. It left empty too.', width / 2, y + 8, panel.w, 13, false, COLORS.text);
-    if (stain && Number.isFinite(stain.x) && Number.isFinite(stain.y)) {
-      y = drawMenuLine(ctx, 'dead-stain', `Your stain waits at (${Math.round(stain.x)}, ${Math.round(stain.y)}) — go and meet yourself.`,
+    // Where you fell is the same number the stain is written at
+    // (handleDeath records Player.x/y at the respawn door), so the
+    // line is truthful before the ledger exists — and without it
+    // the screen silently drops the one coordinate that tells the
+    // player where to go meet themselves.
+    const fall = stain && Number.isFinite(stain.x) && Number.isFinite(stain.y)
+      ? stain
+      : (Number.isFinite(state.player?.x) && Number.isFinite(state.player?.y) ? state.player : null);
+    if (fall) {
+      y = drawMenuLine(ctx, 'dead-stain', `Your stain waits at (${Math.round(fall.x)}, ${Math.round(fall.y)}) — go and meet yourself.`,
         width / 2, y + 8, panel.w, 13, false, COLORS.muted);
     }
     void y;
@@ -1813,6 +1861,110 @@ function drawMenu(ctx, state, width, height) {
       });
     }
     drawMenuLine(ctx, 'credits-foot', '↑↓ scroll · E back', width / 2, panel.y + panel.h - 26, panel.w, 12, false, COLORS.muted);
+    return;
+  }
+  if (activeMenu === 'art') {
+    // The Art Desk (client/js/systems/art-desk.js): the installed
+    // Weave/Gemini boards, one row each, thumb hung at the left.
+    // The boards are the art lane's paperwork — locators, palettes,
+    // prop families — so the wall shows them as what they are instead
+    // of pretending a reference sheet is a tile.
+    const panel = drawPanel(ctx, width, height, 'ART DESK');
+    const st = artDesk.status();
+    const rows = artDesk.rows();
+    drawMenuLine(ctx, 'art-sub', `${st.installed} boards hung · ${st.held} held · ${Math.round(st.derivativeBytes / 1048576)} MB of derivatives, masters left in the estate`,
+      width / 2, panel.y + 74, panel.w, 10, false, COLORS.muted);
+    const rowH = scaledFontPx(12) + 8;
+    // The footer owns the bottom of the panel, and a plate is only
+    // hung as wide as its own row is tall — at display boost a fixed
+    // 96px thumb is taller than the row pitch and the boards smear
+    // into each other.
+    const firstRowY = 98;
+    const bottomBlock = scaledFontPx(12) + 34;
+    const pageSize = Math.max(1, Math.floor((panel.h - bottomBlock - firstRowY) / rowH));
+    const pageStart = Math.floor(artCursor / pageSize) * pageSize;
+    rows.slice(pageStart, pageStart + pageSize).forEach((entry, i) => {
+      const index = pageStart + i;
+      const selected = index === artCursor;
+      const y = panel.y + firstRowY + i * rowH;
+      const thumb = artDesk.image(entry.board, 'thumb');
+      if (thumb) {
+        const ratio = thumb.height / thumb.width;
+        const tw = Math.max(24, Math.min(96, Math.round((rowH - 6) / ratio)));
+        const th = Math.round(tw * ratio);
+        ctx.drawImage(thumb, panel.x + 18, y - th + 3, tw, th);
+      } else {
+        drawText(ctx, '▨', panel.x + 22, y, COLORS.muted);
+      }
+      drawMenuLine(ctx, `art-row-${entry.board.id}`,
+        `${selected ? '▶ ' : '  '}${entry.held ? '✗ HELD ' : ''}${artDesk.label(entry.board)} — ${artDesk.byWorkflow(entry.board)}`,
+        width / 2 + 40, y, panel.w - 120, 12, selected, selected ? COLORS.cash : COLORS.text);
+    });
+    if (!rows.length) {
+      drawMenuLine(ctx, 'art-empty', 'The crate is empty.', width / 2, panel.y + 120, panel.w, 13, false, COLORS.muted);
+    }
+    drawMenuLine(ctx, 'art-foot', '↑↓ choose · E open · Esc unpauses', width / 2, panel.y + panel.h - scaledFontPx(12) - 10, panel.w, 12, false, COLORS.muted);
+    return;
+  }
+  if (activeMenu === 'board') {
+    const row = artDesk.rows().find((entry) => entry.board.id === artOpenId);
+    const board = row ? row.board : null;
+    const panel = drawPanel(ctx, width, height, board ? artDesk.label(board) : 'ART DESK');
+    if (!board) {
+      drawMenuLine(ctx, 'board-gone', 'That board is not on the wall.', width / 2, panel.y + 120, panel.w, 13, false, COLORS.muted);
+    } else if (row.held) {
+      // GAP, said out loud: the held sheet's reason is the content,
+      // so it never truncates — the type shrinks until the whole
+      // reason sits above the master line.
+      const lineStart = panel.y + 100;
+      const idY = panel.y + panel.h - (scaledFontPx(10) + 34);
+      let px = 12;
+      let lines = wrapText(ctx, `HELD — ${board.holdReason}`, px, false, panel.w - 64, px).lines;
+      while (px > 8 && lines.length * (scaledFontPx(px) + 5) > idY - lineStart) {
+        px -= 1;
+        lines = wrapText(ctx, `HELD — ${board.holdReason}`, px, false, panel.w - 64, px).lines;
+      }
+      ctx.font = font(px);
+      lines.forEach((line, i) => {
+        drawText(ctx, line, panel.x + 32, lineStart + i * (scaledFontPx(px) + 5), COLORS.warn);
+      });
+      drawMenuLine(ctx, 'board-held-id', `${board.sourceMember} · master sha256 ${board.masterSha256.slice(0, 16)}`,
+        width / 2, idY, panel.w, 10, false, COLORS.muted);
+    } else {
+      const img = artDesk.image(board, 'sheet');
+      // The record block and the footer reserve their own scaled
+      // height, so the plate cannot land on top of either at display
+      // boost (the phone shot, 2026-12-06: three 10px meta lines
+      // measure 69px, and a fixed panel.h-62 start put the last one
+      // on the footer).
+      const metaH = scaledFontPx(10) + 3;
+      const footH = scaledFontPx(11) + 12;
+      const metaTop = panel.y + panel.h - footH - 3 * metaH - 8;
+      const topY = panel.y + 92;
+      const availW = panel.w - 56;
+      const availH = Math.max(28, metaTop - topY - 8);
+      if (img) {
+        const scale = Math.min(availW / img.width, availH / img.height);
+        const w = img.width * scale;
+        const h = img.height * scale;
+        const off = Math.min(artScroll, Math.max(0, h - availH));
+        ctx.drawImage(img, panel.x + (panel.w - w) / 2, topY + (availH - h) / 2 + off, w, h);
+      } else {
+        drawMenuLine(ctx, 'board-pending', 'The plate has not arrived — offline, or it never hung. The record below stands either way.',
+          width / 2, panel.y + 118, panel.w, 12, false, COLORS.muted);
+      }
+      ctx.font = font(10);
+      const meta = [
+        board.workflow,
+        `master ${board.sourceArchive || 'loose'} :: ${board.sourceMember} · ${board.masterBytes} B · sha256 ${board.masterSha256.slice(0, 16)}`,
+        `derivative ${board.sheetFile} · ${board.sheetBytes} B`,
+      ];
+      meta.forEach((line, i) => {
+        drawText(ctx, line, panel.x + 28, metaTop + i * metaH,
+          i === 0 ? COLORS.text : COLORS.muted);
+      });
+    }
+    drawMenuLine(ctx, 'board-foot', '↑↓ scroll · E back to the wall', width / 2, panel.y + panel.h - scaledFontPx(11) - 8, panel.w, 11, false, COLORS.muted);
     return;
   }
   if (activeMenu === 'journal') {
@@ -1906,8 +2058,12 @@ function setZoneFeed(feed) {
 // The pause surface's rows, in cursor order (Closure Lane F).
 // Activation and adjustment live below; the draw side renders
 // exactly this list, so the two can never drift.
+// The ART DESK row goes last, behind the STREET JOURNAL: the journal
+// is the player's own account of the block and keeps the cursor
+// distance it had before the art drop landed; the desk is the
+// paperwork about how the block was drawn.
 const PAUSE_ROWS = [
-  'resume', 'sound', 'volume', 'text', 'account', 'manuals', 'credits', 'journal',
+  'resume', 'sound', 'volume', 'text', 'account', 'manuals', 'credits', 'journal', 'art',
 ];
 
 function menuMoveEdges() {
@@ -1954,6 +2110,7 @@ function activatePauseRow(row) {
   if (row === 'account') { openAccountPanel(); return; }
   if (row === 'manuals') { manualCursor = 0; activeMenu = 'manuals'; return; }
   if (row === 'credits') { creditsScroll = 0; activeMenu = 'credits'; return; }
+  if (row === 'art') { artCursor = 0; artOpenId = null; artScroll = 0; activeMenu = 'art'; return; }
   if (row === 'journal') { activeMenu = 'journal'; }
 }
 
@@ -2017,6 +2174,26 @@ function update(dt, state = latestState) {
     const move = input?.getMoveVector?.() || { x: 0, y: 0 };
     creditsScroll = Math.max(0, creditsScroll + Math.sign(move.y || 0) * (dt || 0) * 14);
     if (input?.isPressed?.('interact')) activeMenu = backToPauseOrClose() || 'pause';
+    return activeMenu;
+  }
+  if (activeMenu === 'art') {
+    const edges = menuMoveEdges();
+    const count = artDesk.rows().length;
+    if (edges.y && count) artCursor = clamp(artCursor + edges.y, 0, count - 1);
+    if (input?.isPressed?.('interact') || input?.isPressed?.('action')) {
+      const entry = artDesk.rows()[artCursor];
+      if (entry) {
+        artOpenId = entry.board.id;
+        artScroll = 0;
+        activeMenu = 'board';
+      }
+    }
+    return activeMenu;
+  }
+  if (activeMenu === 'board') {
+    const move = input?.getMoveVector?.() || { x: 0, y: 0 };
+    artScroll = Math.max(0, artScroll + Math.sign(move.y || 0) * (dt || 0) * 14);
+    if (input?.isPressed?.('interact')) activeMenu = 'art';
     return activeMenu;
   }
   if (input?.isPressed?.('journal')

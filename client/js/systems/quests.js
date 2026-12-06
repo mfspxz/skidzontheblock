@@ -31,6 +31,10 @@
 // onReward — the engine passes the authored reward through
 // untouched so the data stays the data.
 
+// Faction ids are the governor's closed set: a reward that
+// moves a meter the ledger does not know about is a data
+// bug, and it is caught at load, not in a playthrough.
+import { FACTION_IDS } from './governor.js';
 import MISSION_DATA from '../../data/missions/v1-missions.json' with { type: 'json' };
 
 export const QUEST_DIALS = {
@@ -132,9 +136,34 @@ export function validateMissionData(data) {
     for (const objective of mission.objectives) {
       if (!objective.id || objSeen.has(objective.id)) errors.push(`${mission.id}: objective id missing or duplicated: ${objective.id}`);
       objSeen.add(objective.id);
+      if (objective.outcomes) {
+        const keys = Object.keys(objective.outcomes);
+        if (!keys.length) errors.push(`${mission.id}:${objective.id}: outcomes must name at least one branch`);
+        for (const key of keys) {
+          if (!Array.isArray(objective.outcomes[key]?.dialogue)) {
+            errors.push(`${mission.id}:${objective.id}: outcome ${key} must carry its own dialogue`);
+          }
+        }
+        if (mission.reward_by_choice) {
+          for (const key of keys) {
+            if (!mission.reward_by_choice[key]) {
+              errors.push(`${mission.id}:${objective.id}: outcome ${key} has no entry in reward_by_choice`);
+            }
+          }
+        }
+      }
     }
     if (mission.reward && mission.reward.cash !== undefined && !Number.isFinite(mission.reward.cash)) {
       errors.push(`${mission.id}: reward.cash must be numeric`);
+    }
+    for (const [key, reward] of Object.entries(mission.reward_by_choice || {})) {
+      if (!Number.isFinite(reward.cash)) errors.push(`${mission.id}: reward_by_choice.${key}.cash must be numeric`);
+      const adjust = reward.factionAdjust;
+      if (adjust) {
+        if (!FACTION_IDS.includes(adjust.faction)) errors.push(`${mission.id}: reward_by_choice.${key}.factionAdjust.faction unknown: ${adjust.faction}`);
+        if (!Number.isInteger(adjust.delta) || adjust.delta === 0) errors.push(`${mission.id}: reward_by_choice.${key}.factionAdjust.delta must be a non-zero integer`);
+      }
+      if (reward.rep !== undefined && !Number.isInteger(reward.rep)) errors.push(`${mission.id}: reward_by_choice.${key}.rep must be an integer`);
     }
   }
   return { ok: errors.length === 0, errors };
@@ -194,6 +223,23 @@ export function createMissionBook(options = {}) {
         if (ctx[key] !== want) return { ok: false, code: 'context-mismatch', key, want, got: ctx[key] ?? null };
       }
     }
+    // A branching objective is the authored choice point: the
+    // world says which way it went (ctx.outcome) and the data
+    // owns what each way says, records, and pays. A missing
+    // or unknown outcome returns instead of quietly taking the
+    // first branch — a choice that defaults is a choice the
+    // player never got.
+    const outcomes = objective.outcomes || null;
+    let outcome = null;
+    if (outcomes) {
+      const allowed = Object.keys(outcomes);
+      if (!ctx.outcome) return { ok: false, code: 'outcome-required', objectiveId, allowed };
+      if (!Object.prototype.hasOwnProperty.call(outcomes, ctx.outcome)) {
+        return { ok: false, code: 'unknown-outcome', objectiveId, got: ctx.outcome, allowed };
+      }
+      outcome = ctx.outcome;
+    }
+    const beat = outcome ? { ...objective, ...outcomes[outcome] } : objective;
     const inventory = ctx.inventory || null;
     if (objective.consume) {
       if (!inventory) return { ok: false, code: 'no-inventory' };
@@ -210,20 +256,21 @@ export function createMissionBook(options = {}) {
       }
     }
     const events = [];
-    for (const line of objective.dialogue || []) events.push({ type: 'dialogue', missionId: id, text: line });
-    events.push({ type: 'objective-complete', missionId: id, objectiveId, text: objective.complete_text || '' });
+    for (const line of beat.dialogue || []) events.push({ type: 'dialogue', missionId: id, text: line });
+    events.push({ type: 'objective-complete', missionId: id, objectiveId, outcome, text: beat.complete_text || '' });
     instance.objectiveIdx += 1;
     if (instance.objectiveIdx < mission.objectives.length) {
       return { ok: true, events, next: mission.objectives[instance.objectiveIdx] };
     }
     // The mission completes: the reward is the data's, the
-    // completion record is the book's.
+    // completion record is the book's. A branch pays what
+    // that branch was worth, not what the mission defaults to.
     instances.delete(id);
-    const reward = mission.reward || {};
+    const reward = (outcome && mission.reward_by_choice?.[outcome]) || mission.reward || {};
     const record = {
-      id, title: mission.title,
-      text: mission.completion_text || '',
-      afterText: mission.after_text || '',
+      id, title: mission.title, outcome,
+      text: beat.completion_text || mission.completion_text || '',
+      afterText: beat.after_text || mission.after_text || '',
       reward,
       paidBy: opts.observed ? 'observed-layer' : 'quest-engine',
     };

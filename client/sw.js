@@ -18,6 +18,7 @@
 // No polling loops (G2): caches update on fetch events and on the
 // page's own throttled refresh only. Nothing here runs on a timer.
 import { SW_CACHE } from './js/config.js';
+import { SHELL_MODULES } from './js/shell-modules.js';
 
 const CACHE_NAME = `skidz-static-v${SW_CACHE.version}`;
 const WEATHER_CACHE_NAME = `skidz-weather-v${SW_CACHE.version}`;
@@ -32,21 +33,15 @@ const SHELL = [
   './index.html',
   './manifest.webmanifest',
   './style.css',
-  './js/main.js',
-  './js/compat.js',
-  './js/config.js',
-  './js/input.js',
-  './js/map.js',
-  './js/player.js',
-  './js/ui.js',
-  './js/audio.js',
-  './js/v1.js',
-  './js/v1-entities.js',
-  './js/v1-spray.js',
-  './js/v1-test.js',
-  './js/minigames-extra.js',
-  './js/dtes-places.js',
-  './js/dtes-geometry.js',
+  // DEPLOY-V20: the module list is GENERATED, not typed. Until now it was
+  // a hand-kept run of 16 modules from the Kimi baseline while the graph
+  // grew to 98 — so 82 modules were uncached and a returning player who
+  // lost the network could not link the graph at all (the v14 black
+  // screen, receipts/DEPLOY-V15.md, was this exact mechanism; its
+  // named file, js/credits.js, was still uncached). Regenerate with
+  // `node tools/shell_manifest.mjs`; tools/sw_guard_test.mjs fails on
+  // drift so it cannot rot quietly again.
+  ...SHELL_MODULES,
   './assets/art/characters/hustler/hustler_down_0.svg',
   './assets/art/characters/delivery_transit/transit_passenger_rain.svg',
   './assets/art/characters/delivery_transit/transit_passenger_commercial.svg',
@@ -104,13 +99,20 @@ self.addEventListener('message', event => {
 });
 
 function isCacheableAsset(url) {
-  return url.href.startsWith(ASSET_ROOT) && /\.(?:png|svg|wav)$/i.test(url.pathname);
+  // DEPLOY-V20: webp joins png/svg/wav. The installed art boards
+  // (client/assets/art/weave-2026-12) are webp derivatives, and this
+  // regex plus hasExpectedType is the whole runtime-cache gate — an
+  // extension missing here is never cached, so the Art Desk wall was
+  // text-only offline while every other asset in the same folder was.
+  return url.href.startsWith(ASSET_ROOT) && /\.(?:png|jpg|jpeg|svg|wav|webp)$/i.test(url.pathname);
 }
 
 function hasExpectedType(url, response) {
   const type = response.headers.get('Content-Type') || '';
   if (/\.svg$/i.test(url.pathname)) return /image\/svg\+xml/i.test(type);
   if (/\.png$/i.test(url.pathname)) return /image\/png/i.test(type);
+  if (/\.jpe?g$/i.test(url.pathname)) return /image\/jpe?g/i.test(type);
+  if (/\.webp$/i.test(url.pathname)) return /image\/webp/i.test(type);
   if (/\.wav$/i.test(url.pathname)) return /^(?:audio\/|application\/octet-stream)/i.test(type);
   return false;
 }

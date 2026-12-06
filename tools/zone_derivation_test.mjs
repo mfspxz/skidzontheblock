@@ -35,7 +35,7 @@
 //              the repo root; a missing binary fails loudly).
 //
 // Run: node tools/zone_derivation_test.mjs
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -177,9 +177,27 @@ ok(pointInPolygon(162811, 137096, zoneById('hastings-street_e_cordova-street-has
 console.log('determinism: two compiles byte-identical');
 const recordPath = path.join(repoRoot, 'client/data/corners.json');
 const before = createHash('sha256').update(readFileSync(recordPath)).digest('hex');
+// Absent compiler is a named BLOCKER, not a FAIL: a suite that cannot
+// run its determinism leg must never be quotable as green. Exit 2 is the
+// sweep's "not run" code — distinct from 1 ("ran, something broke").
+const EXE = process.platform === 'win32' ? '.exe' : '';
+const compilerPath = path.join(repoRoot, 'tools/rust/target/release/build-corners' + EXE);
+const nativeDep = path.join(repoRoot, '..', 'organelles', 'crates', 'ref-https-transport');
+if (!existsSync(compilerPath)) {
+  console.log(`\nzone_derivation_test: ${checks} checks, BLOCKER — determinism leg NOT RUN.`);
+  console.log('  missing binary: tools/rust/target/release/build-corners' + EXE);
+  console.log('  build it:     cd tools/rust && cargo build --release');
+  if (!existsSync(nativeDep)) {
+    console.log('  why it cannot build here: tools/rust/Cargo.toml:94 declares'
+      + ' ref-https-transport = { path = "../../../organelles/crates/ref-https-transport" }'
+      + ` and that sibling workspace is absent on this machine (${nativeDep}).`);
+    console.log('  GAP — the Rust anchors were not compiled or compared on this host.');
+  }
+  process.exit(2);
+}
 let compiled = true;
 try {
-  execFileSync(path.join(repoRoot, 'tools/rust/target/release/build-corners'), [], { cwd: repoRoot, stdio: 'pipe' });
+  execFileSync(compilerPath, [], { cwd: repoRoot, stdio: 'pipe' });
 } catch (e) {
   compiled = false;
   console.error('  compiler run failed:', e.message.split('\n')[0]);

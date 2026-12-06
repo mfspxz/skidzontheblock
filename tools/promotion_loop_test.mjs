@@ -81,8 +81,17 @@ ok(game.governor.totals().tier === 'T0', 'the shipped loop boots at T0');
 ok(!game.journal.legit.some((l) => l.startsWith('Promoted:')), 'no promotion fires before the fold earns it');
 ok(game.quests && game.quests.offers().length >= 4,
   `the quest log stands in the loop with the boards as offers (${game.quests ? game.quests.offers().length : 0} offers)`);
-ok(game.missions && game.missions.defs().length === 2 && game.missionData.length === 2,
-  'the mission book + the loaded v1-missions.json data ride the loop (game.missions / game.missionData)');
+import { readFileSync } from 'node:fs';
+// The book is compared to the data file it loads, not to a number:
+// this assertion used to pin `=== 2`, so adding the rickshaw chain to
+// v1-missions.json turned a healthy loop into a red suite. What the
+// gate actually guards is that the shipped data reaches the loop.
+const missionFile = new URL('../client/data/missions/v1-missions.json', import.meta.url);
+const missionIds = JSON.parse(readFileSync(missionFile, 'utf8')).missions.map((m) => m.id).sort();
+const bookIds = (game.missions ? game.missions.defs() : []).map((d) => d.id).sort();
+ok(game.missions && bookIds.length === missionIds.length && missionIds.every((id, i) => id === bookIds[i])
+  && game.missionData.length === missionIds.length,
+  `the mission book + the loaded v1-missions.json data ride the loop (book=${JSON.stringify(bookIds)} data=${JSON.stringify(missionIds)})`);
 
 // Earn through the loop's own proposal door: T1's dials.
 game.propose({ type: 'rep-grant', amount: 25, source: 'promotion-loop-suite' });

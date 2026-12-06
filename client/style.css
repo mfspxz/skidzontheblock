@@ -226,10 +226,22 @@ button { font: inherit; }
 #action-sprint { border-color: var(--pink); color: var(--pink-hot); }
 .hidden { display: none !important; }
 
-@media (pointer: coarse), (max-width: 800px) {
+/* Capability, not viewport width. The cluster puts a
+   pointer-capturing joystick zone over the left 50% x bottom 75%
+   of the canvas, and the dialogue box draws bottom-centre UNDER
+   it — so a narrow DESKTOP window used to hand its mouse to a
+   stick it cannot need and lose its mission text behind the
+   buttons (measured on the deployed v19 bundle at 765 px:
+   pointer:fine, no ontouchstart, cluster visible). Phones still
+   get the cluster from the media query; a touch device that
+   reports a fine pointer gets it from the class input.js sets
+   from its own touchControlsLikely() reading. */
+@media (pointer: coarse) {
   #touch-controls { display: block; }
   #prompt { bottom: 190px; }
 }
+html.touch-surface #touch-controls { display: block; }
+html.touch-surface #prompt { bottom: 190px; }
 
 @media (prefers-reduced-motion: reduce) {
   #game-shell::before { animation: none; }

@@ -275,12 +275,25 @@ export function createNoterSigner(identity) {
 // never as a rejection.
 
 export function fetchTransport(endpoint = SYNC_DIALS.endpoint) {
+  // The governor Worker answers OPTIONS with its own 404 page:
+  // it sends Access-Control-Allow-Origin but no Allow-Methods or
+  // Allow-Headers, so every preflighted call dies before it
+  // reaches a route. Measured against production on 2026-12-06:
+  // `GET /v1/stains?zone=core` returns 200 + ACAO as a simple
+  // request, while its preflight returns 404; a JSON body posted
+  // as text/plain reaches the handler (400 invalid-noter-envelope,
+  // not a parse error). So the client stays inside the simple
+  // request set — no content-type on a bodyless call, JSON posted
+  // as text/plain. The real fix is an OPTIONS handler on the
+  // Worker; until that ships this is what keeps the ledger live
+  // instead of permanently local-only.
   return async (path, { method = 'GET', body } = {}) => {
-    const res = await fetch(`${endpoint}${path}`, {
-      method,
-      headers: { 'content-type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
-    });
+    const init = { method };
+    if (body !== undefined) {
+      init.headers = { 'content-type': 'text/plain;charset=UTF-8' };
+      init.body = JSON.stringify(body);
+    }
+    const res = await fetch(`${endpoint}${path}`, init);
     let parsed = null;
     try { parsed = await res.json(); } catch { parsed = null; }
     return { status: res.status, body: parsed };

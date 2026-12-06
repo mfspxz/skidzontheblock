@@ -25,7 +25,9 @@ console.log('doctrine compliance (source)');
 ok(JOBS_DIALS.fareTipChance === undefined && JOBS_DIALS.fareTipFrac === undefined,
   'the flat tip roll dials are deleted');
 {
-  const src = readFileSync(new URL('../client/js/jobs.js', import.meta.url), 'utf8');
+  // LF, as the index stores it: the slice below is found by '\n}\n', which a
+  // CRLF checkout hides, and the assertion would then read the whole file.
+  const src = readFileSync(new URL('../client/js/jobs.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const code = src.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
   ok(!code.includes('fareTipChance') && !code.includes('fareTipFrac'),
     'no fareTipChance/fareTipFrac anywhere in code (comments may cite history)');

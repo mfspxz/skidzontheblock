@@ -220,7 +220,10 @@ const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.arg
 if (isMain) {
   const outAt = process.argv.indexOf('--out');
   const outPath = outAt !== -1 ? process.argv[outAt + 1] : 'client/data/manual-index.json';
-  const manualText = readFileSync(MANUAL_SOURCE, 'utf8');
+  // The snapshot is cut from the repository's bytes, which are LF in the
+  // index; a checkout that smashes them to CRLF (core.autocrlf) must not
+  // change what the cut says, or the hash stops naming its source.
+  const manualText = readFileSync(MANUAL_SOURCE, 'utf8').replace(/\r\n/g, '\n');
   writeFileSync(outPath, renderSnapshot(manualText));
   const snap = buildSnapshot(manualText);
   console.log(`manual snapshot: ${snap.sectionCount} sections across ${snap.parts.length} parts -> ${outPath}`);

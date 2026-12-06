@@ -203,7 +203,9 @@ live.Dials = Dials.shipped();
 const allNames = [...treeNames, 'Dials'].sort();
 
 // SHEET: every registry named; snapshot equals live values.
-const sheet = readFileSync(path.join(repoRoot, 'docs', 'DIAL-SHEET.md'), 'utf8');
+// Read as the index stores it (LF): the snapshot fence is matched on
+// '```json\n', and a CRLF checkout makes an existing block read as absent.
+const sheet = readFileSync(path.join(repoRoot, 'docs', 'DIAL-SHEET.md'), 'utf8').replace(/\r\n/g, '\n');
 for (const name of allNames) {
   check(`sheet names ${name}`, new RegExp(`\\b${name}\\b`).test(sheet));
 }

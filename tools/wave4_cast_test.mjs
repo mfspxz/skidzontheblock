@@ -44,6 +44,8 @@
 // Run: node tools/wave4_cast_test.mjs
 
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url)); // repo root, wherever it is
 
 const listeners = new Map();
 function addListener(type, fn) {
@@ -106,8 +108,8 @@ Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'wave4-cast
 globalThis.fetch = async (url) => {
   const path = String(url).split('?')[0];
   let file = null;
-  if (path.startsWith('file://')) file = path.slice(7);
-  else if (!path.startsWith('http')) file = `/home/hatch/workspace/skidzontheblock/client/${path.replace(/^\//, '')}`;
+  if (path.startsWith('file://')) file = fileURLToPath(path);
+  else if (!path.startsWith('http')) file = `${REPO_ROOT}/client/${path.replace(/^\//, '')}`;
   if (file) {
     try {
       const text = await readFile(file, 'utf8');
@@ -137,13 +139,13 @@ function check(name, cond, detail = '') {
 
 // ---- 0. the fiction's own placement, in the data ---------------
 {
-  const bank = JSON.parse(await readFile('/home/hatch/workspace/skidzontheblock/client/data/dialogue-street.json', 'utf8'));
+  const bank = JSON.parse(await readFile(REPO_ROOT + '/client/data/dialogue-street.json', 'utf8'));
   const byId = new Map(bank.lines.map((l) => [l.id, l]));
   const courtLines = ['dlg-044', 'dlg-045', 'dlg-046', 'dlg-047', 'dlg-048', 'dlg-049'].map((id) => byId.get(id));
   check('the bank places the court itself: every dealer-court line is the_connection’s, zoned merch_block_main_east, at night',
     courtLines.every((l) => l && l.role === 'the_connection' && l.zone === 'merch_block_main_east' && l.time === 'night'),
     JSON.stringify(courtLines.map((l) => [l?.id, l?.role, l?.zone, l?.time])));
-  const routines = JSON.parse(await readFile('/home/hatch/workspace/skidzontheblock/client/data/npc-routines.json', 'utf8'));
+  const routines = JSON.parse(await readFile(REPO_ROOT + '/client/data/npc-routines.json', 'utf8'));
   const court = (routines.dealerCourt || [])[0];
   check('the routines data deals the holder: one record, the east blanket, 23:00–01:00 around the midnight sitting',
     Boolean(court) && court.zoneId === 'merch_block_main_east'

@@ -126,8 +126,13 @@ function ok(cond, label) {
 }
 const squash = (text) => String(text || '').replace(/\s+/g, ' ').trim();
 
-const manualText = readFileSync(join(ROOT, 'docs/manual/SKIDZ-MANUAL.md'), 'utf8');
-const committed = readFileSync(join(ROOT, 'client/data/manual-index.json'), 'utf8');
+// Both files are read as the repository stores them (LF). On a host whose
+// checkout smashes text to CRLF, a byte-for-byte comparison against the
+// committed cut and a sha256 of the manual would both fail on line endings
+// alone — which says nothing about the manual or the snapshot.
+const lf = (s) => String(s).replace(/\r\n/g, '\n');
+const manualText = lf(readFileSync(join(ROOT, 'docs/manual/SKIDZ-MANUAL.md'), 'utf8'));
+const committed = lf(readFileSync(join(ROOT, 'client/data/manual-index.json'), 'utf8'));
 const snapshot = JSON.parse(committed);
 
 // ----------------------------------------------------------------

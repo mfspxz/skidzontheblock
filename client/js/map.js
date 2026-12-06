@@ -277,14 +277,20 @@ function texturePattern(name) {
   let pattern = null;
   const spec = TEXTURE_SPECS[name];
   if (spec && typeof document !== 'undefined') {
-    let tile = textureTiles.get(name);
-    if (!tile) {
-      tile = document.createElement('canvas');
-      tile.width = spec.w; tile.height = spec.h;
-      spec.paint(tile.getContext('2d'), spec.w, spec.h);
-      textureTiles.set(name, tile);
-    }
-    pattern = tile.getContext('2d').createPattern(tile, 'repeat');
+    // A host with no usable 2D context — a suite whose canvas stub says "no
+    // boot ctx here", a browser that refuses a third pattern surface — is a
+    // normal case. The flat fill is the documented fallback, so a missing
+    // context must never take the module down at import time.
+    try {
+      let tile = textureTiles.get(name);
+      if (!tile) {
+        tile = document.createElement('canvas');
+        tile.width = spec.w; tile.height = spec.h;
+        spec.paint(tile.getContext('2d'), spec.w, spec.h);
+        textureTiles.set(name, tile);
+      }
+      pattern = tile.getContext('2d').createPattern(tile, 'repeat');
+    } catch { pattern = null; }
   }
   texturePatterns.set(name, pattern);
   return pattern;

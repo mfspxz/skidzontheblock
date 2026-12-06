@@ -30,6 +30,8 @@
 // Run: node tools/journal_open_test.mjs
 
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url)); // repo root, wherever it is
 
 const listeners = new Map();
 function addListener(type, fn) {
@@ -93,8 +95,8 @@ Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'journal-op
 globalThis.fetch = async (url) => {
   const path = String(url).split('?')[0];
   let file = null;
-  if (path.startsWith('file://')) file = path.slice(7);
-  else if (!path.startsWith('http')) file = `/home/hatch/workspace/skidzontheblock/client/${path.replace(/^\//, '')}`;
+  if (path.startsWith('file://')) file = fileURLToPath(path);
+  else if (!path.startsWith('http')) file = `${REPO_ROOT}/client/${path.replace(/^\//, '')}`;
   if (file) {
     try {
       const text = await readFile(file, 'utf8');
@@ -122,9 +124,9 @@ function check(name, cond, detail = '') {
   if (!cond) failures += 1;
 }
 
-const root = '/home/hatch/workspace/skidzontheblock/client/js/';
-const { UI } = await import(`${root}ui.js`);
-await import(`${root}main.js`);
+const root = REPO_ROOT + '/client/js/'; // fs path: readFile wants it, import() gets a URL
+const { UI } = await import(pathToFileURL(`${root}ui.js`).href);
+await import(pathToFileURL(`${root}main.js`).href);
 const game = globalThis.__eastVanGame;
 
 let clock = 0;
@@ -166,7 +168,7 @@ game.journal.legit.push('PIN legit entry: carried the soup across the block.');
 game.journal.burns.push('PIN burn entry: the stall read the bag as fake.');
 
 // ---- the touch door -------------------------------------------
-const indexHtml = await readFile('/home/hatch/workspace/skidzontheblock/client/index.html', 'utf8');
+const indexHtml = await readFile(REPO_ROOT + '/client/index.html', 'utf8');
 const touchBlock = indexHtml.slice(indexHtml.indexOf('id="touch-buttons"'));
 check('the touch controls carry a pause button (the journal\u2019s door on a phone)',
   /<button[^>]*data-action="pause"/.test(touchBlock));

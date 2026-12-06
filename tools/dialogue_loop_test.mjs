@@ -228,7 +228,12 @@ console.log('neighbours untouched');
 console.log('source discipline');
 {
   const src = readFileSync(new URL('../client/js/v1-entities.js', import.meta.url), 'utf8');
-  ok(!/Math\.random/.test(src), 'no Math.random in v1-entities.js — the conversation is folded, never rolled');
+  // Comments are prose, not code: a sentence saying "nothing here touches
+  // Math.random()" must not read as a call to it. Block comments and
+  // whole-line `//` comments are dropped; an inline trailing comment on a
+  // live statement is still matched, which is the conservative direction.
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n');
+  ok(!/Math\.random/.test(code), 'no Math.random in v1-entities.js — the conversation is folded, never rolled');
   ok(/createDialogueEngine\(\{ bus: gameBus \}\)/.test(src),
     'the engine is built on the shared gameBus, per the hookup spec');
 }

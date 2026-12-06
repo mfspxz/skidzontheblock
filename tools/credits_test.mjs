@@ -3,7 +3,8 @@
 // verifies against the REAL proof-ledger manifest and the files
 // on disk; a dial change produces a new sealed posting within
 // one in-game hour. Run: node tools/credits_test.mjs
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 // credits.js now aggregates EVERY client registry — including
@@ -95,6 +96,15 @@ function ok(cond, label) {
 // ---------- the wall verifies against the proof-ledger ----------
 console.log('credits wall vs proof-ledger manifest');
 const manifestUrl = new URL('../../proof-ledger/signatures/manifest.jsonl', import.meta.url);
+// The proof-ledger is a sibling corpus outside this repo, so on a checkout
+// without it this section has no inputs. That is a missing dependency, not a
+// failed claim: skip the section and exit 2 ("a dependency was absent" in the
+// ledger contract) rather than crash or report a pass. A later ok() failure
+// still overwrites the code with 1, which is the correct priority.
+if (!existsSync(manifestUrl)) {
+  console.log(`SKIP credits wall vs manifest: no proof-ledger at ${fileURLToPath(manifestUrl)}`);
+  process.exitCode = 2;
+} else {
 const manifestEntries = readFileSync(manifestUrl, 'utf8')
   .split('\n').filter(Boolean).map((line) => JSON.parse(line));
 const verification = verifyCreditsWall(CREDITS_WALL, manifestEntries);
@@ -110,6 +120,7 @@ ok(verification.results.some((r) => r.kind === 'data' ), 'the wall carries data 
 const osm = CREDITS_WALL.find((e) => e.kind === 'data' && /OpenStreetMap/.test(e.name));
 ok(osm && /ODbL/.test(osm.licence), 'the OSM panel carries the ODbL licence');
 ok(CREDITS_WALL.some((e) => e.kind === 'contributor'), 'the wall carries contributors');
+}
 
 // ---------- the alley is walkable ----------
 console.log('credits alley');

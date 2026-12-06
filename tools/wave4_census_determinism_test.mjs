@@ -50,13 +50,15 @@
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url)); // repo root, wherever it is
 
 const historyArg = process.argv.find((a) => a.startsWith('--history='));
 
 if (historyArg) {
   // ------------------------------------------------ child
   const mode = historyArg.split('=')[1];
-  const B = '/home/hatch/workspace/skidzontheblock/client/js/';
+  const B = pathToFileURL(REPO_ROOT + '/client/js/').href; // import() wants a URL, not a path
   const { vancouverNow } = await import(`${B}weather.js`);
   const listeners = new Map();
   function addListener(type, fn) { if (!listeners.has(type)) listeners.set(type, []); listeners.get(type).push(fn); }
@@ -84,8 +86,8 @@ if (historyArg) {
   globalThis.fetch = async (url) => {
     const path = String(url).split('?')[0];
     let file = null;
-    if (path.startsWith('file://')) file = path.slice(7);
-    else if (!path.startsWith('http')) file = `/home/hatch/workspace/skidzontheblock/client/${path.replace(/^\//, '')}`;
+    if (path.startsWith('file://')) file = fileURLToPath(path);
+    else if (!path.startsWith('http')) file = `${REPO_ROOT}/client/${path.replace(/^\//, '')}`;
     if (file) { try { const text = await readFile(file, 'utf8'); return { ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text }; } catch { /* 404 */ } }
     return { ok: false, status: 404, json: async () => ({}), text: async () => '' };
   };
@@ -184,7 +186,7 @@ const EARSHOT = WITNESS_DIALS.noiseRadiusPx.loud;
 
 function runHistory(mode) {
   const out = execFileSync(process.execPath,
-    [new URL(import.meta.url).pathname, `--history=${mode}`],
+    [fileURLToPath(import.meta.url), `--history=${mode}`],
     { encoding: 'utf8', timeout: 1800000, maxBuffer: 16 * 1024 * 1024 });
   const line = out.split('\n').find((l) => l.startsWith('CENSUS-JSON '));
   if (!line) throw new Error(`history ${mode}: no CENSUS-JSON line`);

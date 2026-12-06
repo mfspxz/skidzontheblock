@@ -43,6 +43,8 @@
 // Run: node tools/last_remainders_test.mjs
 
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url)); // repo root, wherever it is
 
 const listeners = new Map();
 function addListener(type, fn) {
@@ -105,8 +107,8 @@ Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'last-remai
 globalThis.fetch = async (url) => {
   const path = String(url).split('?')[0];
   let file = null;
-  if (path.startsWith('file://')) file = path.slice(7);
-  else if (!path.startsWith('http')) file = `/home/hatch/workspace/skidzontheblock/client/${path.replace(/^\//, '')}`;
+  if (path.startsWith('file://')) file = fileURLToPath(path);
+  else if (!path.startsWith('http')) file = `${REPO_ROOT}/client/${path.replace(/^\//, '')}`;
   if (file) {
     try {
       const text = await readFile(file, 'utf8');
@@ -136,7 +138,7 @@ function check(name, cond, detail = '') {
 
 // ---- 0. the data surface: the word stands in both trees --------
 {
-  const bank = JSON.parse(await readFile('/home/hatch/workspace/skidzontheblock/client/data/dialogue-street.json', 'utf8'));
+  const bank = JSON.parse(await readFile(REPO_ROOT + '/client/data/dialogue-street.json', 'utf8'));
   const dc = bank.trees['dealer-court'].nodes.summons.options.find((o) => o.id === 'goof');
   check('dealer-court offers the word as a choice (to the connection, in his court)',
     Boolean(dc) && dc.next === 'refused' && dc.effect?.verb === 'goof', JSON.stringify(dc));

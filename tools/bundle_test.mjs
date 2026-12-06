@@ -24,6 +24,18 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distRoot = path.join(repoRoot, 'dist');
+
+// `dist/` is a build product and is not carried in git, so on a bare clone
+// this suite has nothing to boot. That is "a dependency was absent", which is
+// exit 2 by the ledger contract in tools/tooling_status.mjs — never a crash
+// that a reader mistakes for a failing game (docs/PHASE0-EXIT-STATUS.md, the
+// bundle caveat).
+if (!existsSync(path.join(distRoot, 'js', 'main.js'))) {
+  console.log(`DEPENDENCY ABSENT: no bundle at ${path.join(distRoot, 'js', 'main.js')}`);
+  console.log('dist/ is not in git — assemble it first, then re-run this suite.');
+  console.log('This is exit 2 (dependency absent), not exit 1 (test failure).');
+  process.exit(2);
+}
 const realFetch = globalThis.fetch.bind(globalThis);
 
 // ---------- local static server over dist/ ----------

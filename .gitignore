@@ -18,3 +18,6 @@ client/assets/drive/*.part-*
 client/assets/drive/extracted/SKIDZ-ALL-ORIGINAL-ART/
 client/assets/drive/extracted/SKIDZ-ALL-SCREENSHOTS/
 client/assets/drive/extracted/IDEOGRAM-CONCEPT-DEC5/
+
+# ship-verification journals (host evidence, not shipped)
+.suite-verify/

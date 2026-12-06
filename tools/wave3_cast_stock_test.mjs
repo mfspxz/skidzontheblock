@@ -30,6 +30,8 @@
 // Run: node tools/wave3_cast_stock_test.mjs
 
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url)); // repo root, wherever it is
 
 // ---------- the dealt layers (no loop needed) ----------
 const { dealStallCrowds, dealGrandmothers } = await import('../client/js/npc.js');
@@ -243,8 +245,8 @@ Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'wave3-cast
 globalThis.fetch = async (url) => {
   const path = String(url).split('?')[0];
   let file = null;
-  if (path.startsWith('file://')) file = path.slice(7);
-  else if (!path.startsWith('http')) file = `/home/hatch/workspace/skidzontheblock/client/${path.replace(/^\//, '')}`;
+  if (path.startsWith('file://')) file = fileURLToPath(path);
+  else if (!path.startsWith('http')) file = `${REPO_ROOT}/client/${path.replace(/^\//, '')}`;
   if (file) {
     try {
       const text = await readFile(file, 'utf8');

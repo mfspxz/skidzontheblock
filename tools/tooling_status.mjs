@@ -139,6 +139,28 @@ const DEPS = [
     repair: 'dist/ is frozen by the release lane (skidz-rc tools/freeze.mjs), not by this repo; fetch that artifact or skip the bundle gate and say so.',
   },
   {
+    // The path is read out of credits_test.mjs, not written here, so the row
+    // cannot stay green after the test starts looking somewhere else.
+    id: 'proof-ledger-sibling',
+    needs: 'optional', // a corpus outside the repo, like dist/
+    probe: () => {
+      const src = readFileSync(join(ROOT, 'tools', 'credits_test.mjs'), 'utf8').replace(/\r\n/g, '\n');
+      const m = src.match(/const manifestUrl = new URL\('([^']+)', import\.meta\.url\)/);
+      if (!m) {
+        return { present: false, where: 'tools/credits_test.mjs', detail: 'no manifestUrl declaration found — this row cannot verify anything' };
+      }
+      const p = resolve(ROOT, 'tools', m[1]);
+      if (!existsSync(p)) {
+        return { present: false, where: p, detail: `credits_test.mjs wants "${m[1]}" (→ ${p}) and it does not exist — the wall is unverified against the real manifest on this host` };
+      }
+      const rows = readFileSync(p, 'utf8').split('\n').filter(Boolean).length;
+      return { present: true, where: p, detail: `${rows} manifest rows, ${sizeOf(p)}` };
+    },
+    lane: 'tools/credits_test.mjs — the credits-wall-vs-proof-ledger leg (the hashes on the wall checked against the sealed manifest)',
+    when: 'absent → credits_test exits 2 and its remaining legs still run; the wall hashes are self-consistent but NOT reconciled against the ledger. No receipt may claim the wall is ledger-verified on such a host.',
+    repair: 'fetch the proof-ledger corpus to "' + join(PARENT, 'proof-ledger') + '" (it is a sibling corpus outside this repo, never a copy of it committed in-tree), or state the skip in the receipt.',
+  },
+  {
     // Proves the ledger is a check and not a wish. organelles-sibling
     // reads its path out of Cargo.toml; if that declaration is renamed
     // or dropped, the row would otherwise report ok off a directory no

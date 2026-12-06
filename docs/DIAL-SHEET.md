@@ -860,6 +860,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "NPC_SPAWN_DIALS": {"cast":{"anchored-retail":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}],"bar-frontage":[{"base":3,"faction":null,"hours":[17,2],"type":"regular"},{"base":1,"faction":"SECURITY","hours":[18,2],"type":"security"},{"base":1,"faction":"DEALERS","hours":[20,4],"type":"dealer"}],"bench-ground":[{"base":2,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"benches":[{"base":3,"faction":"DEALERS","hours":[0,24],"type":"dealer"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"}],"carnegie":[{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[9,21],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[7,23],"type":"security"}],"doorway-ground":[{"base":2,"faction":null,"hours":[6,24],"type":"regular"},{"base":1,"faction":"OUTREACH","hours":[10,18],"type":"outreach"},{"base":1,"faction":"DEALERS","hours":[20,6],"type":"dealer"}],"merch-blanket":[{"base":3,"faction":"DEALERS","hours":[6,24],"type":"vendor"},{"base":3,"faction":null,"hours":[0,24],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"native-block":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":2,"faction":"OUTREACH","hours":[8,22],"type":"outreach"}],"nw-corner":[{"base":2,"faction":null,"hours":[7,23],"type":"vendor"},{"base":1,"faction":"SECURITY","hours":[0,24],"type":"security"}],"retail-frontage":[{"base":2,"faction":"DEALERS","hours":[7,22],"type":"vendor"},{"base":3,"faction":null,"hours":[7,23],"type":"regular"},{"base":1,"faction":"DEALERS","hours":[18,6],"type":"dealer"}],"service-ground":[{"base":3,"faction":null,"hours":[7,12],"type":"regular"},{"base":2,"faction":"OUTREACH","hours":[8,20],"type":"outreach"},{"base":1,"faction":"SECURITY","hours":[8,18],"type":"security"}]},"dealerMeterBonusAt":30,"dealerMeterPenaltyAt":-30,"densityBands":[{"minPlaces":0,"mult":1.5},{"minPlaces":5,"mult":2.25},{"minPlaces":10,"mult":3},{"minPlaces":18,"mult":4}],"heatDealerCutAt":2,"lawPatrolAt":2,"maxPerZone":30,"outreachMeterBonusAt":30},
   "NPC_WEATHER_DIALS": {"alleyActivities":["restocking"],"coverActivity":"under-cover","coverRoles":["vendor","regular"],"coverZoneId":"carnegie_sw","huddleActivity":"huddling","huddleRoles":["dealer"],"huddleZoneId":"benches_south","openAnchorPattern":"pharmacy"},
   "PARTY_DIALS": {"endHour":7,"entryEarlyMin":0,"listLimit":20,"maxEntrants":100,"startHour":21,"tz":"America/Vancouver"},
+  "PERCY_WIRE_DIALS": {"env":"dtes","layerBasePath":"assets/layers/","linesMax":3,"linesMin":1,"seedPhrase":"skidz","voicePitchMax":1.35,"voicePitchMin":0.7},
   "PIGS_DIALS": {"authorityStates":["PATROL","OBSERVE","CHALLENGE","PURSUE","DETAIN","DISENGAGE"],"authorityTransitions":{"CHALLENGE":{"argue":"CHALLENGE","backup-arrives":"DETAIN","comply":"DISENGAGE","flee":"PURSUE"},"DETAIN":{"processed":"DISENGAGE","released":"DISENGAGE"},"DISENGAGE":{"return-to-beat":"PATROL"},"OBSERVE":{"all-clear":"DISENGAGE","flee":"PURSUE","infraction-confirmed":"CHALLENGE"},"PATROL":{"all-clear":"PATROL","call-out":"CHALLENGE","notice-infraction":"OBSERVE"},"PURSUE":{"caught":"DETAIN","lost-them":"DISENGAGE"}},"harasserStates":["IDLE","NOTICE","CATCALL","APPROACH","ESCALATE","BACK_OFF"],"harasserTransitions":{"APPROACH":{"authority-near":"BACK_OFF","escalate":"ESCALATE","rebuffed":"BACK_OFF","witnessed":"BACK_OFF"},"BACK_OFF":{"cool-down":"IDLE"},"CATCALL":{"approach":"APPROACH","authority-near":"BACK_OFF","rebuffed":"BACK_OFF","witnessed":"BACK_OFF"},"ESCALATE":{"authority-near":"BACK_OFF","rebuffed":"BACK_OFF","witnessed":"BACK_OFF"},"IDLE":{"spot-target":"NOTICE"},"NOTICE":{"approach":"APPROACH","catcall":"CATCALL","lose-interest":"IDLE"}},"roster":[{"cover":"uniform","id":"skypig","jurisdiction":{"domains":["skytrain","station"],"note":"SkyTrain lines, stations, fare zones"},"kind":"power","name":"Skypig","powers":["fare-check","evict","detain","summon-train-pigs"],"tier":3,"title":"Transit Overlord of the SkyTrain"},{"cover":"uniform","id":"greenpig","jurisdiction":{"domains":["streets","dtes"],"note":"Street-level gang-squad operations"},"kind":"power","name":"Greenpig","powers":["raid","detain","search","disperse","summon-swat"],"tier":4,"title":"Gang-Squad Commander — the escalation"},{"cover":"uniform","id":"mallpig","jurisdiction":{"domains":["mall"],"note":"Mall interiors and entrances only"},"kind":"power","name":"Mallpig","powers":["trespass-warn","evict","hold-for-cop"],"tier":1,"title":"Private-security mall guard"},{"cover":"uniform","id":"biipig","jurisdiction":{"domains":["streets","sidewalk","park"],"note":"Bylaw infractions, city-wide"},"kind":"power","name":"Biipig","powers":["fine","confiscate","move-along","ticket-cart"],"tier":1,"title":"Bylaw officer, \"City Compliance\""},{"cover":"uniform","id":"rcmpig","jurisdiction":{"domains":["port","waterfront"],"note":"Port lands and the coastal strip (pairs with WO-5)"},"kind":"power","name":"RCMPig","powers":["inspect-cargo","detain","seal-zone","search"],"tier":3,"title":"Port enforcer, coastal operations"},{"cover":"uniform","id":"swatpig","jurisdiction":{"domains":["citywide"],"note":"On call only — never patrols, arrives when summoned"},"kind":"power","name":"SWATPig","onCallOnly":true,"powers":["raid","breach","detain"],"tier":5,"title":"Heavy-response special unit"},{"cover":"plainclothes","id":"undercoverpig","jurisdiction":{"domains":["citywide"],"note":"Anywhere, unmarked — surveillance is the tell, not a uniform"},"kind":"power","name":"Undercoverpig","powers":["surveil","infiltrate","mark-target","summon-arrest"],"tier":2,"title":"Infiltration & surveillance, plainclothes"},{"cover":"plainclothes","id":"inbro","jurisdiction":{"domains":["bar","society-room","downtown"],"note":"Social territory: rooms where names matter"},"kind":"power","name":"Inbro Society Pig","powers":["work-the-room","name-drop","freeze-out","blacklist"],"tier":2,"title":"The Inbro Society, Vancouver daywalker"},{"cover":"uniform","id":"street-cop","jurisdiction":{"domains":["streets","sidewalk","dtes"],"note":"Beat patrol; the cop shop is a giant muddy pig pen"},"kind":"base","name":"Street Cop","powers":["stop","move-along","detain","summon-backup"],"tier":2,"title":"Rank-and-file of the Pig Powers"},{"cover":"uniform","id":"train-pig","jurisdiction":{"domains":["rail-yard","skytrain","station"],"note":"Rides the yards and the trains"},"kind":"base","name":"Train Pig","powers":["fare-check","evict","patrol-yard"],"tier":2,"title":"Yard and train patrol (WO-6)"},{"behaviours":["catcall","hit-on","follow"],"cover":"plainclothes","haunts":["streets","alley","dtes"],"id":"skid","kind":"harasser","name":"Skid","tier":1,"title":"Streetwise slob"},{"behaviours":["catcall","hit-on"],"cover":"uniform","haunts":["construction-site","streets","sidewalk"],"id":"construction-worker","kind":"harasser","name":"Construction Worker","tier":1,"title":"Old-school creep"},{"behaviours":["hit-on","follow","escalate"],"cover":"plainclothes","haunts":["downtown","office","bar"],"id":"suit-guy","kind":"harasser","name":"Suit Guy","tier":2,"title":"Polished \"merit\" professional"},{"behaviours":["catcall","hit-on","escalate"],"cover":"plainclothes","haunts":["stadium","bar","skytrain"],"id":"canucks-fan","kind":"harasser","name":"Canucks Fan","tier":2,"title":"Boys'-club die-hard"},{"behaviours":["hit-on","follow","escalate"],"cover":"plainclothes","haunts":["bar","lounge","downtown"],"id":"lounge-lizard","kind":"harasser","name":"Lounge Lizard","tier":2,"title":"Self-proclaimed ladies' man"},{"behaviours":["catcall","lecture"],"cover":"plainclothes","haunts":["park","bench","cafe"],"id":"old-man","kind":"harasser","name":"Old Man","tier":1,"title":"Cranky traditionalist"}]},
   "PORT_DIALS": {"craneCount":2,"craneDropSec":2,"craneLiftSec":2.5,"craneSpeedPxPerSec":220,"emptySlotCards":14,"fieldMarginPx":360,"fieldMarginYPx":160,"parkSouthLat":49.28388,"precinctSouthLat":49.28357,"promenadeLat":49.28408,"shoreLat":49.2843,"sleepHazardBag":[{"count":12,"id":"quiet"},{"count":3,"id":"roust"},{"count":2,"id":"drug-box"},{"count":1,"id":"sealed"},{"count":1,"id":"crane-load"},{"count":1,"id":"stowaway"}],"slotGapPx":176,"slotGapYPx":88,"slotHeightPx":520,"slotWidthPx":1280,"yardSouthLat":49.28362},
   "PRESS_DIALS": {"bodyMaxChars":4000,"flagshipMasthead":"THE CUTE CITY RAG","headingMax":120,"mastheadMax":80,"pageCap":8,"printBase":5,"printPerPage":2},
@@ -1761,6 +1762,36 @@ needed a cap that is a dial, not a buried constant.
 
 Canonical: `{"boostMax":2}`
 
+## Addendum v18 — the percy-wire block: PERCY_WIRE_DIALS sheeted + doored (2026-12-06)
+
+`client/js/systems/percyphon-wire.js` committed with the wire block
+carrying an exported registry the sheet had never heard of. The designed
+bell went red on exactly one name — `dial_sheet_test`: "tree enumeration
+finds the 66 named registries — 67 found" — and this pass closes it the way
+every previous arrival was closed: sheeted here, doored in credits.js by
+object identity under its module key, counts flipped tree 66 → 67 and
+door 66 → 67, the gap expectation still []. Receipt:
+receipts/DIAL-SHEET-PERCY-WIRE-2026-12-06.md.
+
+### PERCY_WIRE_DIALS — client/js/systems/percyphon-wire.js (the percy-wire block)
+
+The constants the wire block reads instead of holding inline: what it
+calls itself, how many lines it deals per block, and the pitch band it
+hands audio.js. Every one of them was a literal in the module before this
+section existed; the values are unchanged, only named.
+
+| Dial | Value | What it tunes |
+|---|---|---|
+| seedPhrase | `skidz` | the word every dealt hash is salted with — change it and every block re-deals |
+| env | `dtes` | which DTES extract the wire reads its geometry from |
+| voicePitchMin | 0.7 | floor of the voice pitch band (audio.js playVoice clamps to this) |
+| voicePitchMax | 1.35 | ceiling of the voice pitch band |
+| linesMin | 1 | fewest lines a dealt block may carry |
+| linesMax | 3 | most lines a dealt block may carry |
+| layerBasePath | `assets/layers/` | where the composed sprite layers are read from |
+
+Canonical: `{"env":"dtes","layerBasePath":"assets/layers/","linesMax":3,"linesMin":1,"seedPhrase":"skidz","voicePitchMax":1.35,"voicePitchMin":0.7}`
+
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in
 receipts/WO-X01-laneA.md; the WO-X04 addendum is receipted
@@ -1807,7 +1838,10 @@ NPC_SPAWN_DIALS retune, sheeted in their Addendum v11
 sections above) is receipted in receipts/WO5-PORT.md;
 Addendum v17 (DISPLAY_TEXT_DIALS sheeted + doored by its
 creating pass, tree 66 / door 66) is receipted in
-receipts/PLAYTEST-HUD-READABILITY.md. G4
+receipts/PLAYTEST-HUD-READABILITY.md. Addendum v18
+(PERCY_WIRE_DIALS, arrived committed and unsheeted, sheeted
++ doored by the suite-integrity pass, tree 67 / door 67) is
+receipted in receipts/DIAL-SHEET-PERCY-WIRE-2026-12-06.md. G4
 manual section: this sheet is the dial chapter of the
 manual; fold into docs/manual/SKIDZ-MANUAL.md at
 integration.*

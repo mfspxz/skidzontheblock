@@ -88,6 +88,7 @@ import { DIAL_DIALS } from './systems/dial.js';
 import { FURNITURE_DIALS } from './systems/furniture.js';
 import { SPRITEGEN_DIALS } from './systems/spritegen.js';
 import { CITY_RECORD_DIALS } from './systems/cityrecords.js';
+import { PERCY_WIRE_DIALS } from './systems/percyphon-wire.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -325,6 +326,12 @@ export const DIAL_REGISTRIES = {
   // it too — wired by identity under its module key, the
   // U-045 precedent — the missing list stays EMPTY.
   cityRecords: CITY_RECORD_DIALS,
+  // PERCY_WIRE_DIALS (systems/percyphon-wire.js) committed with the
+  // percy-wire block and reached the tree unsheeted and undoored — the
+  // bell named it on 2026-12-06. Sheeted + doored by this pass under its
+  // module key, the U-045 precedent, so the gap list stays EMPTY
+  // (receipts/DIAL-SHEET-PERCY-WIRE-2026-12-06.md, Addendum v18).
+  percyWire: PERCY_WIRE_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   car: CAR_TUNING,

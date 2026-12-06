@@ -187,7 +187,13 @@ const treeNames = [...treeByFile.values()].flat().sort();
 // sheeted and doored by its creating pass, counts flipped
 // 65 → 66, the gap expectation still []
 // (receipts/PLAYTEST-HUD-READABILITY.md).)
-check('tree enumeration finds the 66 named registries', treeNames.length === 66, `${treeNames.length} found`);
+// (Percy-wire, 2026-12-06: the tree grew by one —
+// PERCY_WIRE_DIALS (systems/percyphon-wire.js) committed with
+// the wire block unsheeted and undoored — the bell named it,
+// and the Addendum v18 pass sheeted + doored it, counts
+// flipped 66 → 67, the gap expectation still []
+// (receipts/DIAL-SHEET-PERCY-WIRE-2026-12-06.md).)
+check('tree enumeration finds the 67 named registries', treeNames.length === 67, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -236,7 +242,7 @@ check("door carries the live 'systems' getter", 'systems' in DIAL_REGISTRIES);
 const doorValues = new Set(
   Object.entries(DIAL_REGISTRIES).filter(([k]) => k !== 'systems').map(([, v]) => v),
 );
-check('door has 66 static entries + systems', doorValues.size === 66, `${doorValues.size} static`);
+check('door has 67 static entries + systems', doorValues.size === 67, `${doorValues.size} static`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
 // The DOOR3+PARTY gap is CLOSED (Lane A Wave 19,
 // receipts/DIALS5-laneA.md): the 13 Addendum v2/v3

@@ -35,8 +35,8 @@
           </div>
           <div class="mos-ledger">
             <div class="top"><span class="mos-xs mos-muted">seq 265</span><span class="mos-chip">PROVEN</span></div>
-            <p class="mos-sm mos-dim" style="margin:4px 0 0">PSW proven record · head 4542dfd9</p>
-            <p class="mos-xs mos-muted" style="margin:4px 0 0">SEL-BOX-ADD failure named · Aug 16 zip digest recorded</p>
+            <p class="mos-sm mos-dim" style="margin:4px 0 0">PSW proven record · git <code>4542dfd9</code></p>
+            <p class="mos-xs mos-muted" style="margin:4px 0 0">SEL-BOX-ADD failure named · Aug 16 zip digest recorded · <code>4542dfd9</code> is a commit HEAD cited at <code>docs/FIND-PERCYPHON-PARKSEND.md:180</code>, not a hash in this chain</p>
           </div>
           <div class="mos-ledger">
             <div class="top"><span class="mos-xs mos-muted">seq 638</span><span class="mos-chip cash">RECONSTRUCTION</span></div>
@@ -117,14 +117,128 @@
         <div class="mos-panel-b"><p class="mos-xs mos-muted" style="margin:0">Every body carries a because[] array. Chance is input, not output: finite bags dealt by daySeed, never per-event rolls. True numbers only.</p></div>
       </div>
       <div class="mos-panel">
-        <div class="mos-panel-h">Chain head</div>
+        <div class="mos-panel-h">Chain head · live</div>
         <div class="mos-panel-b">
-          <p class="mos-xs mos-green" style="margin:0;word-break:break-all">c902&hellip;4d7b &larr; 7bd3&hellip;11af &larr; a41c&hellip;9e02</p>
-          <p class="mos-xs mos-muted" style="margin:4px 0 0">each receipt hashes its parent · a broken link shows, never a silent edit</p>
+          <p class="mos-xs mos-green" id="ccChain" style="margin:0;word-break:break-all">reading <code>c2/receipts.jsonl</code>&hellip;</p>
+          <p class="mos-xs mos-muted" id="ccChainNote" style="margin:4px 0 0">each receipt hashes its parent · a broken link shows, never a silent edit</p>
         </div>
       </div>
     </aside>
   </div>
 </div>
+<script>
+// 2026-12-06. This panel printed three hand-typed hash prefixes
+// (c902…4d7b, 7bd3…11af, a41c…9e02) that appear in no ledger in any tree of
+// the estate — they are prose carried over from docs/FIND-PERCYPHON-PARKSEND.md.
+// A page whose whole argument is "receipts beat narration" was narrating its
+// receipts. It now fetches the machine ledger and renders what is actually in
+// it, including the fork, and says so out loud when it cannot read the file.
+(async function () {
+  var el = document.getElementById('ccChain');
+  var note = document.getElementById('ccChainNote');
+  if (!el || !note) return;
+  var rows;
+  try {
+    var res = await fetch('c2/receipts.jsonl', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    rows = (await res.text()).split('\n').map(function (s) { return s.trim(); })
+      .filter(Boolean).map(function (s) { return JSON.parse(s); });
+  } catch (e) {
+    el.className = 'mos-xs mos-warn';
+    el.textContent = 'LEDGER UNREADABLE (' + e.message + ') — this panel shows nothing rather than an invented hash.';
+    note.textContent = 'served with client/ as the web root, c2/receipts.jsonl must be reachable at that path.';
+    return;
+  }
+  // Recompute every hash from its own payload using the canonical form the
+  // writer uses (client/c2/serve_c2.py:164-165):
+  //   body = json.dumps(entry, sort_keys=True, separators=(",",":"))
+  //   hash = sha256(prev_hash + body)
+  // Following prev_hash only proves the links are consistent; recomputing the
+  // hash proves the bytes were never edited after they were signed. Node and
+  // Python both reproduce all 4 entries with this rule (2026-12-06).
+  var pyStr = function (s) {
+    var out = '"';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i], n = s.codePointAt(i);
+      if (ch === '"' || ch === '\\') { out += '\\' + ch; }
+      else if (n === 0x08) { out += '\\b'; }
+      else if (n === 0x0c) { out += '\\f'; }
+      else if (n === 0x0a) { out += '\\n'; }
+      else if (n === 0x0d) { out += '\\r'; }
+      else if (n === 0x09) { out += '\\t'; }
+      else if (n < 0x20 || n > 0x7e) { out += '\\u' + n.toString(16).padStart(4, '0'); }
+      else { out += ch; }
+    }
+    return out + '"';
+  };
+  var dump = function (v) {
+    if (v === null) return 'null';
+    if (typeof v === 'boolean') return v ? 'true' : 'false';
+    if (typeof v === 'number') return String(v);
+    if (typeof v === 'string') return pyStr(v);
+    if (Object.prototype.toString.call(v) === '[object Array]') return '[' + v.map(dump).join(',') + ']';
+    return '{' + Object.keys(v).sort().map(function (k) { return pyStr(k) + ':' + dump(v[k]); }).join(',') + '}';
+  };
+  var sha256Hex = async function (text) {
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+      return (b < 16 ? '0' : '') + b.toString(16);
+    }).join('');
+  };
+  var ZERO = new Array(65).join('0');
+  var short = function (h) { return h ? h.slice(0, 4) + '…' + h.slice(-4) : '—'; };
+  var verified = 0, failed = [];
+  if (typeof crypto === 'undefined' || !crypto.subtle) {
+    failed.push('crypto.subtle unavailable on this origin (needs a secure context)');
+  } else {
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i], entry = {}, k;
+      for (k in r) { if (k !== 'prev_hash' && k !== 'hash') entry[k] = r[k]; }
+      var recomputed = await sha256Hex((r.prev_hash || '') + dump(entry));
+      if (recomputed === r.hash) { verified += 1; }
+      else { failed.push(short(r.hash)); }
+    }
+  }
+
+  var byHash = {};
+  rows.forEach(function (r) { if (r.hash) byHash[r.hash] = r; });
+  var childCount = {};
+  rows.forEach(function (r) { if (r.prev_hash) childCount[r.prev_hash] = (childCount[r.prev_hash] || 0) + 1; });
+  var heads = rows.filter(function (r) { return !r.hash || !childCount[r.hash]; });
+  var chains = heads.map(function (h) {
+    var line = [h], cur = h, dangling = false, guard = 0;
+    while (cur.prev_hash && cur.prev_hash !== ZERO && guard++ < 4096) {
+      var parent = byHash[cur.prev_hash];
+      if (!parent) { dangling = true; break; }
+      line.push(parent);
+      cur = parent;
+    }
+    return {
+      text: line.map(function (r) { return short(r.hash); }).join(' ← '),
+      len: line.length, genesis: cur.prev_hash === ZERO, dangling: dangling
+    };
+  });
+  var roots = rows.filter(function (r) { return r.prev_hash === ZERO; }).length;
+  if (!rows.length) {
+    el.className = 'mos-xs mos-warn';
+    el.textContent = 'ledger present, 0 entries.';
+    return;
+  }
+  var broken = chains.filter(function (c) { return c.dangling; });
+  el.className = 'mos-xs ' + (broken.length || failed.length ? 'mos-warn' : 'mos-green');
+  el.textContent = chains.map(function (c) {
+    return c.text + (c.dangling ? ' [parent missing]' : '');
+  }).join('   ·   ');
+  note.textContent = rows.length + ' entries read from c2/receipts.jsonl · ' + heads.length + ' tip(s) · '
+    + roots + ' genesis root(s)'
+    + (roots > 1 ? ' — more than one root means these are ' + roots + ' separate chains, not one linked ledger' : '')
+    + (broken.length ? ' — BROKEN LINK SHOWN: a receipt points at a parent that is not in the file' : '')
+    + ' · payload hashes recomputed in-browser: '
+    + (failed.length
+        ? failed.length + ' MISMATCH (' + failed.join(', ') + ') — the stored bytes no longer match what was signed'
+        : verified + ' of ' + rows.length + ' reproduce, so no entry was edited after it was chained')
+    + '. The seq 255/265/638 entries in the left column are narrative, quoted from the dossier, not rows of this file.';
+})();
+</script>
 </body>
 </html>

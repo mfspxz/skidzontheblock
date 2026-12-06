@@ -6,3 +6,4 @@ dist/
 incoming/
 .edge-v1-*/
 graphify-out/
+tools/rust/target/

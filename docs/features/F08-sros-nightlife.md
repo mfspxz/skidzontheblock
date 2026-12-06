@@ -27,8 +27,18 @@ infrastructure, not decoration. Nightlife is the day's second
 shift: bars fill with uni kids and regulars, the pubs are where
 faction business overhears itself. NOT in OSM and therefore
 labelled fictional-legacy, never presented as real: The Local,
-The Dugout, The 44, Brandiz Pub (only "New Brandiz Fast Food"
-exists). Cute: Skwachàys Lodge is a real, beautiful building
+Brandiz Pub (only "New Brandiz Fast Food" exists).
+**Corrected 2026-12-06 — two names came off that list.** *The
+Dugout* is real: a drop-in centre run by the First United Church
+on the ground floor of 328 East Hastings (way 297426484) since
+about 1979-80 (`receipts/RFC004-ART-052.md:44`); it has no OSM way
+of its own because it is a tenant, not a building. *The 44* is
+real: the Evelyne Saller Centre, 404 Alexander Street (node
+12532262697 is in this feature's own source extract; 49.2838452 /
+−123.0948183), serving a $2 full-course meal daily 10:00–12:00.
+"A name-keyed OSM miss" is not evidence of fiction — the rule that
+came out of it is in `docs/LABELLING-STANDARD.md` §2.4.
+Cute: Skwachàys Lodge is a real, beautiful building
 and the game says so. Shitty: an SRO hallway at 3 a.m. is in
 the game because it's in the world. Working: every venue in
 the build traces to an OSM element or a fictional flag —
@@ -127,4 +137,12 @@ in public. F08 is where both suites find out.
    03:00, sleep action returns a quality value on the spec
    ladder, and a content audit asserts every enterable venue
    in the build is either OSM-verified or flagged
-   fictional-legacy (The Local / The Dugout / The 44).
+   fictional-legacy. As of 2026-12-06 that flag covers **The
+   Local** and **Brandiz Pub** only: The Dugout and The 44 came
+   off it (see the correction above) and are verified-real, so a
+   build that still flags them fails this audit, not the reverse.
+   *The Local* stays flagged with its uncertainty written down:
+   no way of that name in either extract, and the one near-name
+   in the record — node 773916863, "Local Public Eatery",
+   restaurant — is **not accepted** as the same venue (different
+   name, different place). GAP, not fiction either way.

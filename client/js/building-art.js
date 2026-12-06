@@ -14,10 +14,23 @@
 // per-building reference/asset/screenshot table). Two of the eight
 // have no footprint in the shipped geometry at all — Funky Winker
 // Beans (its place point stands on open ground south of the Hotel
-// Metropole footprint) and The 44 (fictional-legacy in game canon,
-// docs/KIMI-V1-SCOPE.md: no address, never presented as real) —
-// so they stand as storefront cards on verified open ground
-// instead of dressing a stranger's building.
+// Metropole footprint) and The 44 — so they stand as storefront
+// cards on verified open ground instead of dressing a stranger's
+// building.
+//
+// CANON CORRECTION, 2026-12-06 (receipts/LABEL-NORM-2026-12-06.md):
+// The 44 is NOT fictional. It is the Evelyne Saller Centre — 404
+// Alexander Street, live OSM node 12532262697 at 49.2838452,
+// −123.0948183, amenity=community_centre, operator City of
+// Vancouver — which serves a $2 full-course meal daily, 10:00–12:00
+// (operator-attested; corroborated live). The estate already holds
+// that true point under its real name (client/js/dtes-places.js:86,
+// client/dtes-landmarks.json:1771, data/derived-anchors.json:206).
+// What "fictional-legacy" correctly describes is THIS card: its
+// centre (141774, 136396) sits ~1.17 km west of the real venue,
+// beside Victory Square, and was placed as a legacy prop from the
+// imported Kimi baseline. Relocating it is an operator decision in
+// the anchor-moves band, not a comment to fix.
 
 export const BUILDING_ART = new Map([
   // Carnegie Centre, 401 Main St: the Main St lot the place point

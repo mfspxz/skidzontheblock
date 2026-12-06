@@ -68,7 +68,7 @@ proves clear of every footprint and road band:
 | Building | Asset | Card rect |
 | --- | --- | --- |
 | Funky Winker Beans (place point stands on open ground) | funky-winker-beans.png (336×240) | x 3416, y 2308, 168×120 |
-| The 44 (fictional-legacy in game canon, no real address) | the-44.png (336×240) | x 1776, y 2484, 168×120 |
+| The 44 (fictional-legacy in game canon, no real address) — **parenthetical withdrawn 2026-12-06**: The 44 is the Evelyne Saller Centre, 404 Alexander Street, node 12532262697 in `data/osm-dtes-core-raw.json`, $2 full-course meal daily 10:00–12:00. The card and this row's placement are the legacy part; the venue is real. See `receipts/LABEL-NORM-2026-12-06.md`. | the-44.png (336×240) | x 1776, y 2484, 168×120 |
 
 Portraits are opaque RGB with the painted black surround the
 generation prompts specified; the renderer's silhouette clip

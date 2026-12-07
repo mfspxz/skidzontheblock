@@ -7,27 +7,63 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/css/morph.css">
+<style>
+  /* ---- Cute City unified nav (shared-element morph layer) ---- */
+  .cc-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 2000; height: 34px;
+    display: flex; align-items: stretch; overflow-x: auto; overflow-y: hidden;
+    white-space: nowrap; background: #07060b; border-bottom: 2px solid #ff2e9a;
+    box-shadow: 0 3px 0 rgba(255,46,154,.22);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+  .cc-nav a {
+    display: inline-flex; align-items: center; padding: 0 12px;
+    font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: #f3ecd9; text-decoration: none; background: #12101c;
+    border-right: 2px solid #2e2a3d;
+  }
+  .cc-nav a:hover { color: #ff2e9a; background: #1b1826; }
+  .cc-nav a[aria-current="page"] { color: #07060b; background: #46ff7d; }
+  /* the page's own header steps down below the nav strip */
+  body.mos-body { padding-top: 36px; }
+  .mos-shell { min-height: calc(100vh - 36px); }
+</style>
+  <script src="/js/suite-nav.js" defer></script>
+  <script src="/js/transitions.js" defer></script>
 </head>
 <body class="mos-body">
+<nav class="cc-nav vt-brand" aria-label="Cute City">
+  <a href="/">GAME</a>
+  <a href="/odin.html">ODIN</a>
+  <a href="/c2-dashboard/">C2</a>
+  <a href="/receipts.html" aria-current="page">RECEIPTS</a>
+  <a href="/estate.html">ESTATE</a>
+  <a href="/credits.html">CREDITS</a>
+</nav>
 <div class="mos-shell">
   <header class="mos-header">
     <div class="mos-brand">
       <span class="mos-swatch cash"></span>
-      <h1 class="mos-title">Lucidota</h1>
+      <h1 class="mos-title vt-title">Lucidota</h1>
       <span class="mos-sub">receipts &amp; the talk path</span>
     </div>
     <div class="mos-stats">
-      <div class="mos-stat"><span class="k">chain</span><span class="v cash">hash-linked · append only</span></div>
+      <div class="mos-stat"><span class="k">chain</span><span class="v cash" id="stat-chain">hash-linked · append only</span></div>
       <div class="mos-stat"><span class="k">epistemics</span><span class="v green">trinary · never smoothed</span></div>
     </div>
-    <a class="mos-btn" href="/mind.html">&larr; EstateMind</a>
   </header>
 
   <div class="mos-cols">
     <aside class="mos-side left" style="width:288px">
       <div class="mos-panel">
-        <div class="mos-panel-h">Ledger</div>
+        <div class="mos-panel-h">Ledger · narrative</div>
         <div class="mos-panel-b">
+          <p class="mos-xs mos-warn" style="margin:0 0 8px">The three entries below are quoted from
+            <code>docs/FIND-PERCYPHON-PARKSEND.md</code> and carry that dossier's own seq numbering.
+            They are <strong>not</strong> rows of the machine ledger. The machine ledger is
+            <code>client/c2/receipts.jsonl</code>; its real contents are computed live in the
+            <em>Chain head</em> panel in the right-hand column.</p>
           <div class="mos-ledger">
             <div class="top"><span class="mos-xs mos-muted">seq 255</span><span class="mos-chip">PROVEN</span></div>
             <p class="mos-sm mos-dim" style="margin:4px 0 0">Recovery dossier · Shambhala parking/GIS + APK</p>
@@ -53,7 +89,7 @@
     </aside>
 
     <section class="mos-main">
-      <div class="mos-panel">
+      <div class="mos-panel vt-frame">
         <div class="mos-panel-h">Completion report · session 2026-07-29 · shambhala <span class="mos-chip warn">PartiallyDone</span></div>
         <div class="mos-panel-b">
           <p class="mos-sm mos-dim" style="margin:0">Dashboard real login flow (DID:KEY) closing the read-path RBAC gap on the Next.js dashboard and the embedded ODIN map viewer; cleared swarm TASK-009/010/011; registered three real local models with StubModel demoted to a loud last resort.</p>
@@ -95,9 +131,8 @@
             <a class="mos-path" href="/"><p class="n">1</p><p class="t">Play</p><p class="d">The block: dense, slow traffic, real DTES geometry, pigs in fishnets.</p></a>
             <a class="mos-path" href="/odin.html"><p class="n">2</p><p class="t">Odin</p><p class="d">One click: the whole-city twin, zoom to the park, DCTRL pinned.</p></a>
             <a class="mos-path" href="/c2-dashboard/"><p class="n">3</p><p class="t">C2</p><p class="d">One click: festival command deck, RBAC, incidents, real GIS.</p></a>
-            <a class="mos-path" href="/mind.html"><p class="n">4</p><p class="t">Mind</p><p class="d">Local models, hot-swapped adapters, measured t/s.</p></a>
-            <a class="mos-path" href="/receipts.html"><p class="n">5</p><p class="t">Receipts</p><p class="d">Every claim above, chained and labelled.</p></a>
-            <a class="mos-path" href="/estate.html"><p class="n">6</p><p class="t">Listen My Estate</p><p class="d">The last page: every main system, what it does, clickable. The talk ends here.</p></a>
+            <a class="mos-path" href="/receipts.html"><p class="n">4</p><p class="t">Receipts</p><p class="d">Every claim above, chained and labelled.</p></a>
+            <a class="mos-path" href="/estate.html"><p class="n">5</p><p class="t">Listen My Estate</p><p class="d">The last page: every main system, what it does, clickable. The talk ends here.</p></a>
           </div>
         </div>
       </div>
@@ -219,6 +254,14 @@
     };
   });
   var roots = rows.filter(function (r) { return r.prev_hash === ZERO; }).length;
+  // The header stat is a live measure, not a promise: serve_c2 keeps LAST_RECEIPT_HASH
+  // in memory and never reads it back at boot, so every restart opens a new chain.
+  var stat = document.getElementById('stat-chain');
+  if (stat) {
+    stat.textContent = !rows.length ? 'empty · nothing chained yet'
+      : roots > 1 ? rows.length + ' entries · ' + roots + ' chains (one per server boot)'
+      : 'hash-linked · append only';
+  }
   if (!rows.length) {
     el.className = 'mos-xs mos-warn';
     el.textContent = 'ledger present, 0 entries.';

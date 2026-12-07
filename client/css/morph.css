@@ -1,0 +1,32 @@
+/* Cute City morph layer — cross-document view transitions.
+   Every page links this file and tags at most ONE element per
+   shared name. Names must be unique within a document; a
+   duplicate silently drops the transition. */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 420ms; }
+
+::view-transition-group(brand) { animation-duration: 520ms; }
+::view-transition-group(title) { animation-duration: 520ms; }
+::view-transition-group(frame) { animation-duration: 480ms; }
+
+::view-transition-old(brand),
+::view-transition-old(title),
+::view-transition-old(frame) { animation: vt-out 260ms ease-in both; }
+::view-transition-new(brand),
+::view-transition-new(title),
+::view-transition-new(frame) { animation: vt-in 340ms cubic-bezier(.2,.9,.2,1) both; }
+
+@keyframes vt-out { to { opacity: 0; transform: scale(1.04); } }
+@keyframes vt-in { from { opacity: 0; transform: scale(.96); } }
+
+.vt-brand { view-transition-name: brand; }
+.vt-title { view-transition-name: title; }
+.vt-frame { view-transition-name: frame; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

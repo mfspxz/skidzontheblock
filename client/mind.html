@@ -7,13 +7,46 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/css/morph.css">
+<style>
+  /* ---- Cute City unified nav (shared-element morph layer) ---- */
+  .cc-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 2000; height: 34px;
+    display: flex; align-items: stretch; overflow-x: auto; overflow-y: hidden;
+    white-space: nowrap; background: #07060b; border-bottom: 2px solid #ff2e9a;
+    box-shadow: 0 3px 0 rgba(255,46,154,.22);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+  .cc-nav a {
+    display: inline-flex; align-items: center; padding: 0 12px;
+    font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: #f3ecd9; text-decoration: none; background: #12101c;
+    border-right: 2px solid #2e2a3d;
+  }
+  .cc-nav a:hover { color: #ff2e9a; background: #1b1826; }
+  .cc-nav a[aria-current="page"] { color: #07060b; background: #46ff7d; }
+  /* the page's own header steps down below the nav strip */
+  body.mos-body { padding-top: 36px; }
+  .mos-shell { min-height: calc(100vh - 36px); }
+</style>
+  <script src="/js/suite-nav.js" defer></script>
+  <script src="/js/transitions.js" defer></script>
 </head>
 <body class="mos-body">
+<nav class="cc-nav vt-brand" aria-label="Cute City">
+  <a href="/">GAME</a>
+  <a href="/odin.html">ODIN</a>
+  <a href="/c2-dashboard/">C2</a>
+  <a href="/mind.html" aria-current="page">MIND</a>
+  <a href="/receipts.html">RECEIPTS</a>
+  <a href="/estate.html">ESTATE</a>
+  <a href="/credits.html">CREDITS</a>
+</nav>
 <div class="mos-shell">
   <header class="mos-header">
     <div class="mos-brand">
       <span class="mos-swatch"></span>
-      <h1 class="mos-title">EstateMind</h1>
+      <h1 class="mos-title vt-title">EstateMind</h1>
       <span class="mos-sub">local models · no cloud · 8 GB box</span>
     </div>
     <div class="mos-stats">
@@ -53,7 +86,7 @@
     </aside>
 
     <section style="flex:1;min-width:0;display:flex;flex-direction:column">
-      <div class="mos-main mos-crt" id="transcript" style="flex:1">
+      <div class="mos-main mos-crt vt-frame" id="transcript" style="flex:1">
         <div class="mos-msg sys"><p class="who">runtime</p><p class="line">terminal ready. local llama-server · Qwen3.5-4B + estate LoRA. ask the estate.</p></div>
       </div>
       <form class="mos-inputrow" id="chat-form">

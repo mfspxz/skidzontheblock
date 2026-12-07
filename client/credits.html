@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credits — Cute City .cc</title>
+<meta name="description" content="Cute City .cc — a node on the C2 Command &amp; Control map. Credits, pillars, portfolio and the suite.">
+<link rel="stylesheet" href="/css/morph.css">
+<style>
+  /* ── CORPORATE THEME TOKENS (client/data/cutecity-brand.json → themes.corporate) ── */
+  :root {
+    --ground:  #f3ecd9;
+    --ink:     #14110f;
+    --rule:    #14110f;
+    --muted:   #6b6457;
+    --accent:  #ff2e9a;          /* the one accent. used nowhere else. */
+    --display: Georgia, "Times New Roman", serif;
+    --mono:    "JetBrains Mono", "Courier New", monospace;
+
+    /* page-card component tokens, resolved from the theme above */
+    --card-bg:        transparent;
+    --card-border:    var(--rule);
+    --card-bw:        1px;                /* hairline */
+    --card-shadow:    none;               /* no shadows */
+    --card-hover:     var(--accent);
+    --card-gap:       26px 24px;
+    --card-pad:       14px 0 0;
+    --card-name-font: var(--display);
+    --card-name-size: 19px;
+    --card-name-ls:   0;
+    --card-name-ink:  var(--ink);
+    --card-text-size: 13.5px;
+    --card-text-ink:  var(--muted);
+    --t-ink:          var(--ink);
+    --t-accent:       var(--accent);
+    --t-soft:         rgba(20, 17, 15, .09);
+    --t-fill:         transparent;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--ground); }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 17px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 40px; }
+
+  /* ── small caps ── */
+  .sc {
+    font-variant-caps: all-small-caps;
+    letter-spacing: .16em;
+  }
+  .label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── suite nav — exactly one element in this document carries the shared brand transition name ── */
+  .suitenav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 26px;
+    align-items: baseline;
+    padding: 30px 0 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .suitenav a {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+  }
+  .suitenav a:hover { color: var(--accent); }
+  .suitenav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── masthead ── */
+  header.masthead { padding: 74px 0 0; }
+  .eyebrow { margin: 0 0 26px; max-width: none; }
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(46px, 8vw, 92px);
+    line-height: .98;
+    letter-spacing: -.015em;
+  }
+  .standfirst {
+    margin: 34px 0 0;
+    max-width: 46ch;
+    font-size: 21px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .pullquote {
+    margin: 54px 0 0;
+    padding: 26px 0 0;
+    border-top: 1px solid var(--rule);
+    font-size: clamp(22px, 3.1vw, 31px);
+    line-height: 1.36;
+    font-style: italic;
+    max-width: 34ch;
+  }
+  .pullquote span { font-style: normal; color: var(--accent); }
+
+  /* ── sections ── */
+  section { padding: 78px 0 0; }
+  .sechead {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 34px;
+  }
+  .sechead .num {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .22em;
+    color: var(--accent);
+    min-width: 3ch;
+  }
+  .sechead h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+  }
+  .sechead .note { margin-left: auto; }
+
+  p { margin: 0 0 20px; max-width: 64ch; }
+  p.lede { font-size: 19px; max-width: 56ch; }
+  .muted { color: var(--muted); }
+
+  /* ── pillars ── */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+  .pillar { border-top: 1px solid var(--rule); padding-top: 16px; }
+  .pillar .n {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .22em;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 14px;
+  }
+  .pillar h3 {
+    margin: 0 0 12px;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .pillar p { margin: 0; font-size: 15px; line-height: 1.62; color: var(--muted); }
+
+  /* ── portfolio ledger ── */
+  .ledger { border-top: 1px solid var(--rule); }
+  .ledger .row {
+    display: grid;
+    grid-template-columns: 4ch minmax(160px, 1.05fr) minmax(180px, 1.2fr) 1.5fr;
+    gap: 0 28px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ledger .idx { font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em; color: var(--muted); }
+  .ledger .name { font-size: 20px; line-height: 1.3; }
+  .ledger .tag { font-style: italic; font-size: 16px; line-height: 1.45; }
+  .ledger .detail { font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+  /* ── credits roll ── */
+  .roll { display: grid; grid-template-columns: repeat(2, 1fr); gap: 54px 64px; }
+  .rollgroup h3 {
+    margin: 0 0 4px;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rollgroup dl { margin: 0; }
+  .rollgroup dt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 16px;
+  }
+  .rollgroup dd {
+    margin: 3px 0 0;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .rollgroup dd small {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .score {
+    font-family: var(--mono);
+    font-size: 15px;
+    letter-spacing: .06em;
+  }
+
+  /* ── gaps ── */
+  .gaps { border-top: 1px solid var(--rule); counter-reset: gap; }
+  .gaps li {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 5ch 1fr;
+    gap: 0 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .gaps ol, ul.gaps { margin: 0; padding: 0; }
+  .gaps .mark {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: var(--accent);
+    padding-top: 4px;
+  }
+  .gaps h4 { margin: 0 0 6px; font-weight: 400; font-size: 18px; line-height: 1.35; }
+  .gaps p { margin: 0; font-size: 14.5px; line-height: 1.62; color: var(--muted); max-width: 70ch; }
+
+  /* ── footer ── */
+  footer {
+    margin: 96px 0 0;
+    padding: 22px 0 80px;
+    border-top: 1px solid var(--rule);
+  }
+  footer p { font-size: 13px; color: var(--muted); margin: 0 0 6px; max-width: none; }
+
+  /* ══════════════════════════════════════════════════════════════════
+     PAGE CARD COMPONENT — reusable. Themed entirely by the tokens
+     above; the same block ships on /estate.html with arcade tokens.
+     ══════════════════════════════════════════════════════════════════ */
+  .cardgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: var(--card-gap);
+  }
+  .pcard {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card-bg);
+    border: var(--card-bw) solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    transition: border-color .18s ease;
+  }
+  .pcard:hover { border-color: var(--card-hover); }
+  .pcard-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--t-fill);
+    border-bottom: var(--card-bw) solid var(--card-border);
+  }
+  .pcard-thumb::after {
+    content: attr(data-n);
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font: 10px/1 var(--mono);
+    letter-spacing: .18em;
+    color: var(--t-ink);
+    opacity: .5;
+  }
+  .pt { position: absolute; inset: 0; }
+  .pcard-body { display: block; padding: var(--card-pad); }
+  .pcard-name {
+    display: block;
+    font-family: var(--card-name-font);
+    font-size: var(--card-name-size);
+    letter-spacing: var(--card-name-ls);
+    line-height: 1.25;
+    color: var(--card-name-ink);
+    margin-bottom: 7px;
+  }
+  .pcard-purpose {
+    display: block;
+    font-size: var(--card-text-size);
+    line-height: 1.58;
+    color: var(--card-text-ink);
+  }
+  .pcard-go {
+    display: inline-block;
+    margin-top: 12px;
+    font: 10.5px/1 var(--mono);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--t-accent);
+  }
+
+  /* ── CSS-drawn thumbnails. Ink line-art, one accent mark, no texture. ── */
+  .pt-game { background:
+    radial-gradient(circle at 30% 70%, var(--t-accent) 0 4px, transparent 5px),
+    linear-gradient(var(--t-ink), var(--t-ink)) 60% 24% / 24px 10px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 50% / 100% 2px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 42% 0 / 2px 100% no-repeat,
+    linear-gradient(var(--t-soft), var(--t-soft)) 6% 9% / 26% 30% no-repeat,
+    linear-gradient(var(--t-soft), var(--t-soft)) 52% 60% / 34% 28% no-repeat,
+    var(--t-fill); }
+
+  .pt-odin { background:
+    radial-gradient(circle at 50% 55%, var(--t-accent) 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 55%, transparent 0 17px, var(--t-ink) 17px 18px, transparent 18px),
+    radial-gradient(circle at 50% 55%, transparent 0 34px, var(--t-ink) 34px 35px, transparent 35px),
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 55% / 100% 1px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 50% 0 / 1px 100% no-repeat,
+    var(--t-fill); }
+
+  .pt-odinv { background:
+    radial-gradient(circle at 26% 36%, var(--t-accent) 0 4px, transparent 5px),
+    radial-gradient(circle at 66% 42%, var(--t-ink) 0 3px, transparent 4px),
+    radial-gradient(circle at 46% 74%, var(--t-ink) 0 3px, transparent 4px),
+    linear-gradient(var(--t-soft), var(--t-soft)) 8% 52% / 32% 32% no-repeat,
+    repeating-linear-gradient(0deg, var(--t-ink) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(90deg, var(--t-ink) 0 1px, transparent 1px 28px),
+    var(--t-fill); }
+
+  .pt-c2 { background:
+    linear-gradient(var(--t-accent), var(--t-accent)) 0 30% / 100% 1px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 10% 100% / 9% 26% no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 28% 100% / 9% 40% no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 46% 100% / 9% 54% no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 64% 100% / 9% 68% no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 82% 100% / 9% 84% no-repeat,
+    var(--t-fill); }
+
+  .pt-bonsai { background:
+    radial-gradient(circle at 50% 19%, var(--t-accent) 0 5px, transparent 6px),
+    radial-gradient(circle at 29% 44%, var(--t-ink) 0 3px, transparent 4px),
+    radial-gradient(circle at 71% 44%, var(--t-ink) 0 3px, transparent 4px),
+    linear-gradient(var(--t-ink), var(--t-ink)) calc(50% - .5px) 27% / 1px 63% no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 29% 44% / 21% 1px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 50% 44% / 21% 1px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 90% / 100% 1px no-repeat,
+    var(--t-fill); }
+
+  .pt-receipts { background:
+    linear-gradient(var(--t-accent), var(--t-accent)) 10% calc(50% - 7px) / 14px 14px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 34% calc(50% - 7px) / 14px 14px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 58% calc(50% - 7px) / 14px 14px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 82% calc(50% - 7px) / 14px 14px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 50% / 100% 1px no-repeat,
+    var(--t-fill); }
+
+  .pt-estate { background:
+    linear-gradient(var(--t-accent), var(--t-accent)) 6% calc(22% - 5px) / 10px 10px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 6% calc(50% - 5px) / 10px 10px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 6% calc(78% - 5px) / 10px 10px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 20% calc(22% - 3px) / 34% 6px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 20% calc(50% - 3px) / 52% 6px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 20% calc(78% - 3px) / 26% 6px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 22% / 100% 1px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 50% / 100% 1px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 78% / 100% 1px no-repeat,
+    var(--t-fill); }
+
+  .pt-credits { background:
+    linear-gradient(var(--t-accent), var(--t-accent)) 0 26% / 16% 4px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 13% / 100% 2px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 40% / 100% 1px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 52% / 86% 1px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 64% / 94% 1px no-repeat,
+    linear-gradient(var(--t-ink), var(--t-ink)) 0 76% / 68% 1px no-repeat,
+    linear-gradient(var(--t-soft), var(--t-soft)) 70% 22% / 24% 64% no-repeat,
+    var(--t-fill); }
+
+  /* ── strongest work ledger ── */
+  .work { border-top: 1px solid var(--rule); }
+  .work article {
+    display: grid;
+    grid-template-columns: 4ch minmax(190px, .9fr) 2fr;
+    gap: 0 28px;
+    align-items: start;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .work .idx { font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em; color: var(--muted); padding-top: 5px; }
+  .work h3 { margin: 0 0 6px; font-weight: 400; font-size: 20px; line-height: 1.3; }
+  .work .verdict {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .work .claim { margin: 0 0 8px; font-size: 15px; line-height: 1.62; max-width: 62ch; }
+  .work .ev {
+    margin: 0; font-family: var(--mono); font-size: 11px; line-height: 1.6;
+    letter-spacing: .03em; color: var(--muted); word-break: break-word;
+  }
+  .work .defect { margin: 8px 0 0; font-size: 13.5px; line-height: 1.58; color: var(--muted); max-width: 66ch; }
+  .work .defect b {
+    font-family: var(--mono); font-size: 10px; font-weight: 400;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+  }
+
+  /* ── record figures ── */
+  .figures {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; border-top: 1px solid var(--rule); margin: 0 0 34px;
+  }
+  .figures div { padding: 18px 22px 18px 0; border-bottom: 1px solid var(--rule); }
+  .figures .n { display: block; font-size: 26px; line-height: 1.2; }
+  .figures .l {
+    display: block; margin-top: 4px; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+  }
+  .also { font-size: 14.5px; line-height: 1.66; color: var(--muted); max-width: 72ch; }
+
+  @media (max-width: 860px) {
+    .pillars { grid-template-columns: 1fr; gap: 30px; }
+    .ledger .row { grid-template-columns: 4ch 1fr; gap: 4px 20px; }
+    .ledger .idx { grid-row: span 3; }
+    .work article { grid-template-columns: 4ch 1fr; gap: 4px 20px; }
+    .work article > .body { grid-column: 2; }
+    .figures { grid-template-columns: 1fr 1fr; }
+    .roll { grid-template-columns: 1fr; gap: 40px; }
+    .wrap { padding: 0 22px; }
+    .sechead .note { display: none; }
+  }
+</style>
+  <script src="/js/suite-nav.js" defer></script>
+  <script src="/js/transitions.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="suitenav vt-brand" aria-label="Suite">
+    <a href="/">Game</a>
+    <a href="/odin.html">Odin</a>
+    <a href="/c2-dashboard/">C2</a>
+    <a href="/receipts.html">Receipts</a>
+    <a href="/estate.html">Estate</a>
+    <a href="/credits.html" aria-current="page">Credits</a>
+  </nav>
+
+  <header class="masthead">
+    <p class="eyebrow label">Cute City .cc &nbsp;·&nbsp; A node on the C2 Command &amp; Control map</p>
+    <h1 class="vt-title">Credits</h1>
+    <p class="standfirst">An accounting of what was built, what was measured, and what was not.
+      Every figure on this page was recorded by a system that ran. Where a figure does not exist,
+      the page says so instead of supplying one.</p>
+    <p class="pullquote">The system that fundamentally doesn&rsquo;t lie, <span>by structure.</span></p>
+  </header>
+
+  <!-- I ─ STATEMENT -->
+  <section id="statement">
+    <div class="sechead">
+      <span class="num">I</span>
+      <h2>Statement</h2>
+      <span class="note label">Position</span>
+    </div>
+    <p class="lede">Cute City .cc is a node on the C2 Command &amp; Control map. It is the suite&rsquo;s
+      front door and it holds no state of its own: each number it prints is read from a system that
+      recorded it at the time it happened.</p>
+    <p class="muted">The suite is seven products under one discipline. The map beneath them is
+      thirteen layers and 1,411 features with one origin. The demo you are looking at runs from a single
+      origin on a single laptop &mdash; game, command and control, cartography, inference and ledger,
+      all local, none of it reaching a network it does not own.</p>
+    <p class="muted">The voice is dry and the numbers are not. Satire lives in the product names.
+      It does not live in the figures, and it does not live in the people the system describes.</p>
+  </section>
+
+  <!-- II ─ PILLARS -->
+  <section id="pillars">
+    <div class="sechead">
+      <span class="num">II</span>
+      <h2>The Three Pillars</h2>
+      <span class="note label">Standing rules</span>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="n">01</span>
+        <h3>95/5 Deterministic First</h3>
+        <p>95% of behaviour is deterministic. The remaining 5% is seeded chance used as INPUT,
+           never as OUTPUT.</p>
+      </div>
+      <div class="pillar">
+        <span class="n">02</span>
+        <h3>Asymmetric Focused</h3>
+        <p>Smallest intervention with disproportionate effect. Do less, prove more.</p>
+      </div>
+      <div class="pillar">
+        <span class="n">03</span>
+        <h3>Ternary Logic</h3>
+        <p>+1 pass, 0 skipped or not applicable, &minus;1 fail. Never smoothed into a binary.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- III ─ PORTFOLIO -->
+  <section id="portfolio">
+    <div class="sechead">
+      <span class="num">III</span>
+      <h2>The Portfolio</h2>
+      <span class="note label">Seven products</span>
+    </div>
+    <div class="ledger">
+      <div class="row"><span class="idx">01</span><span class="name">Krampus Express</span><span class="tag">Same-night delivery of consequences.</span><span class="detail">Deterministic routing. Naughty-list SLAs. A ternary verdict on every parcel.</span></div>
+      <div class="row"><span class="idx">02</span><span class="name">Lucidota Core</span><span class="tag">The receipts engine.</span><span class="detail">Hash-chained truth with because[] on every claim. A ledger that cannot be edited quietly.</span></div>
+      <div class="row"><span class="idx">03</span><span class="name">SupDox</span><span class="tag">Documentation that cannot lie.</span><span class="detail">Every page standardized, every claim receipted, every gap labelled.</span></div>
+      <div class="row"><span class="idx">04</span><span class="name">C2 Mapping</span><span class="tag">Command and control cartography.</span><span class="detail">13 layers, 1,411 features, one origin. Cute City .cc is a node on this map.</span></div>
+      <div class="row"><span class="idx">05</span><span class="name">SkidZontheBlock</span><span class="tag">The block, as a digital twin.</span><span class="detail">2,240 buildings, 240 vehicles, one dead arcade. The block runs off one laptop.</span></div>
+      <div class="row"><span class="idx">06</span><span class="name">Graphapp</span><span class="tag">Graph-native app runtime.</span><span class="detail">Nodes, edges, receipts. Applications are graphs that tell the truth about themselves.</span></div>
+      <div class="row"><span class="idx">07</span><span class="name">Cute City .cc</span><span class="tag">A node on the C2 map.</span><span class="detail">The suite&rsquo;s front door. 95/5 deterministic first.</span></div>
+    </div>
+  </section>
+
+  <!-- IV ─ THE SUITE (page cards) -->
+  <section id="suite">
+    <div class="sechead">
+      <span class="num">IV</span>
+      <h2>The Suite</h2>
+      <span class="note label">Eight pages · one origin</span>
+    </div>
+    <p class="muted">Every page of the demonstration, served from http://127.0.0.1:8095. Each card is the
+      page&rsquo;s own drawing; select one to enter.</p>
+    <div class="cardgrid">
+
+      <a class="pcard" href="/">
+        <span class="pcard-thumb" data-n="01"><span class="pt pt-game"></span></span>
+        <span class="pcard-body">
+          <span class="pcard-name">SkidZ on the Block</span>
+          <span class="pcard-purpose">The game. The block as a digital twin, playable top-down.</span>
+          <span class="pcard-go">Play &rarr;</span>
+        </span>
+      </a>
+
+      <a class="pcard" href="/odin.html">
+        <span class="pcard-thumb" data-n="02"><span class="pt pt-odin"></span></span>
+        <span class="pcard-body">
+          <span class="pcard-name">ODIN</span>
+          <span class="pcard-purpose">The whole-city tactical page and its live twin statistics.</span>
+          <span class="pcard-go">Open &rarr;</span>
+        </span>
+      </a>
+
+      <a class="pcard" href="/odin-viewer/">
+        <span class="pcard-thumb" data-n="03"><span class="pt pt-odinv"></span></span>
+        <span class="pcard-body">
+          <span class="pcard-name">ODIN Tactical Viewer</span>
+          <span class="pcard-purpose">Leaflet command map over the real survey ground.</span>
+          <span class="pcard-go">Open &rarr;</span>
+        </span>
+      </a>
+
+      <a class="pcard" href="/c2-dashboard/">
+        <span class="pcard-thumb" data-n="04"><span class="pt pt-c2"></span></span>
+        <span class="pcard-body">
+          <span class="pcard-name">Shambhala C2</span>
+          <span class="pcard-purpose">Restored festival command and control, receipts included.</span>
+          <span class="pcard-go">Open &rarr;</span>
+        </span>
+      </a>
+
+      <a class="pcard" href="/c2-dashboard/">
+        <span class="pcard-thumb" data-n="05"><span class="pt pt-bonsai"></span></span>
+        <span class="pcard-body">
+          <span class="pcard-name">BONSAI AI</span>
+          <span class="pcard-purpose">The C2 logistics assistant panel.</span>
+          <span class="pcard-go">Open C2 &rarr;</span>
+        </span>
+      </a>
+
+      <a class="pcard" href="/receipts.html">
+        <span class="pcard-thumb" data-n="06"><span class="pt pt-receipts"></span></span>
+        <span class="pcard-body">
+          <span class="pcard-name">Lucidota Receipts</span>
+          <span class="pcard-purpose">The hash-chained ledger, with because[] on every claim.</span>
+          <span class="pcard-go">Read &rarr;</span>
+        </span>
+      </a>
+
+      <a class="pcard" href="/estate.html">
+        <span class="pcard-thumb" data-n="07"><span class="pt pt-estate"></span></span>
+        <span class="pcard-body">
+          <span class="pcard-name">Listen My Estate</span>
+          <span class="pcard-purpose">The directory of every main system, and where it runs.</span>
+          <span class="pcard-go">Open &rarr;</span>
+        </span>
+      </a>
+
+      <a class="pcard" href="/credits.html">
+        <span class="pcard-thumb" data-n="08"><span class="pt pt-credits"></span></span>
+        <span class="pcard-body">
+          <span class="pcard-name">Credits</span>
+          <span class="pcard-purpose">This page. The annual report of the suite.</span>
+          <span class="pcard-go">You are here</span>
+        </span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- V ─ CREDITS -->
+  <section id="credits">
+    <div class="sechead">
+      <span class="num">V</span>
+      <h2>Credits</h2>
+      <span class="note label">The roll</span>
+    </div>
+    <div class="roll">
+
+      <div class="rollgroup">
+        <h3>The Systems</h3>
+        <dl>
+          <dt>Game</dt>
+          <dd>SkidZ on the Block<small>The block as a digital twin; the playable surface of the demo.</small></dd>
+          <dt>Cartography</dt>
+          <dd>ODIN &middot; ODIN Tactical Viewer<small>Whole-city page and the Leaflet command map beneath it.</small></dd>
+          <dt>Command &amp; control</dt>
+          <dd>Shambhala C2 &middot; BONSAI AI<small>14 roles, hash-chained receipts, live socket; the logistics assistant panel.</small></dd>
+          <dt>Ledger</dt>
+          <dd>Lucidota &middot; Lucidota Core<small>Receipts, because[] provenance, ternary validation states.</small></dd>
+          <dt>Street cast</dt>
+          <dd>Percyphon<small>Personas, outfits, voice and dialogue, with provenance on every body.</small></dd>
+          <dt>Estate layer</dt>
+          <dd>ATLAS &middot; KE-003<small>Index and legal evidence graph.</small></dd>
+        </dl>
+      </div>
+
+      <div class="rollgroup">
+        <h3>The Estate</h3>
+        <dl>
+          <dt>Source of truth</dt>
+          <dd>The mfspxz estate<small>26 public repositories (live GitHub users-API read, 2026-12-06). The client you played went public 2026-12-05. The estate&rsquo;s internal index counts private repositories too; that number is not shipped here.</small></dd>
+          <dt>Standards</dt>
+          <dd>RFC-004<small>Identity informs presentation only &mdash; never hostility, never worth.</small></dd>
+        </dl>
+
+        <h3 style="margin-top:44px">The Occasion</h3>
+        <dl>
+          <dt>Event</dt>
+          <dd>northstar* hackathon<small>2026-12-05 &middot; DCTRL, 328 W Hastings, Vancouver.</small></dd>
+          <dt>Machine</dt>
+          <dd>One ThinkPad E14<small>Intel i3, 8 GB of memory. Everything on this page ran on it.</small></dd>
+          <dt>Labour</dt>
+          <dd>The agent swarm<small>Build, verification and documentation agents worked the estate in parallel. They are not enumerated here: what is receipted is their output, not their names.</small></dd>
+        </dl>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VI ─ GAPS -->
+  <section id="gaps">
+    <div class="sechead">
+      <span class="num">VI</span>
+      <h2>Gaps</h2>
+      <span class="note label">Recorded, not smoothed</span>
+    </div>
+    <p class="muted">Ternary, as the third pillar requires. A gap is printed at the value it holds:
+      &minus;1 where something failed, 0 where it was skipped or does not yet apply.</p>
+    <ul class="gaps">
+      <li>
+        <span class="mark">0</span>
+        <div>
+          <h4>One laptop, one origin, no load test</h4>
+          <p>Every system here is served from http://127.0.0.1:8095 on a single machine. Nothing on this
+             page has been load-tested, benchmarked at scale, or run anywhere but here. It is a
+             demonstration, not a deployment.</p>
+        </div>
+      </li>
+      <li>
+        <span class="mark">0</span>
+        <div>
+          <h4>Provenance of this page</h4>
+          <p>The figures above are copied from the demo receipts and the estate notes. They are
+             program-recorded, which is not the same as third-party audited. No external audit has
+             been performed.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Cute City .cc &mdash; a node on the C2 Command &amp; Control map. The system that fundamentally
+       doesn&rsquo;t lie, by structure.</p>
+    <p>Set in Georgia with one accent. No shadows, no neon, no texture. Served locally from
+       http://127.0.0.1:8095 &middot; github.com/mfspxz &middot; github.com/mfspxz/skidzontheblock</p>
+  </footer>
+
+</div>
+</body>
+</html>

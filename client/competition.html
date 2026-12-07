@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUTE CITY .CC // LAUNCH — northstar* entry</title>
+<link rel="stylesheet" href="/css/cutecity.css">
+<link rel="stylesheet" href="/css/morph.css">
+<style>
+  .launch-steps { counter-reset: step; display: grid; gap: 14px; }
+  .launch-step {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: start;
+    background: var(--panel); border: var(--border); box-shadow: var(--shadow); padding: 16px;
+  }
+  .launch-step .n {
+    font-family: var(--display); font-size: 2.6rem; line-height: .9; color: var(--marquee);
+    text-shadow: 3px 3px 0 var(--pink); text-align: center;
+  }
+  .launch-step .t { font-family: var(--display); font-size: 1.35rem; color: var(--paper); }
+  .launch-step .d { color: var(--dim); font-size: 14px; margin: 6px 0 0; }
+  .launch-step a { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .timeline { display: grid; gap: 10px; }
+  .timeline .row { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; border-left: 3px solid var(--line); padding-left: 14px; }
+  .timeline .when { color: var(--marquee); font-weight: 800; font-size: 13px; }
+  .timeline .what { color: var(--dim); font-size: 14px; }
+  @media (max-width: 640px) {
+    .launch-step { grid-template-columns: 44px minmax(0, 1fr); }
+    .timeline .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="cc-backdrop" style="background-image:url('/assets/machine-001/alley-bright.jpg')"></div>
+
+<main class="cc-shell">
+  <p class="cc-kicker">northstar* Hackathon &middot; Vancouver &middot; DCTRL &middot; 2026-12-05 &middot; 09:00&ndash;20:00 PT</p>
+  <h1 class="vt-title">The entry</h1>
+  <p class="cc-lead">
+    SkidZ on the Block is a playable digital twin of Vancouver that is also the operating console for a real
+    festival, the receipts ledger for every claim made about it, and the suite&rsquo;s own annual report. One origin.
+    One laptop. The game, the ledger, the estate and the deck run off this machine; the map basemaps, the
+    webfonts and the weather forecast are named public network calls, listed with their fallbacks in the
+    claim ledger below.
+  </p>
+
+  <div class="cc-row cc-mt">
+    <a class="cc-btn" href="/">PLAY THE BLOCK</a>
+    <a class="cc-btn ghost" href="/estate.html">LISTEN MY ESTATE</a>
+    <a class="cc-btn ghost" href="/credits.html">SUITE ANNUAL REPORT</a>
+    <a class="cc-btn ghost" href="https://github.com/mfspxz/skidzontheblock">SOURCE (PUBLIC)</a>
+  </div>
+
+  <hr class="cc-rule">
+
+  <section class="cc-hero">
+    <div class="cc-hero-art">
+      <img src="/assets/machine-001/cabinet-clean.png" alt="The SkidZ on the Block arcade cabinet, pixel art, marquee lit">
+    </div>
+    <div>
+      <h2>What a judge is looking at</h2>
+      <p>
+        A top-down game in the GTA&nbsp;2 lineage, built on real Downtown Eastside geometry, with 2,240 buildings
+        and 240 lane-locked vehicles. Both are counted, not estimated: re-run 2026-12-06, a Node import of
+        <code>client/js/map.js</code> reports <code>Map.buildings.length</code> = 2,240 (380 of them named) over an
+        OSM extract of 2,157 footprints and 1,794 alley ways in <code>client/js/dtes-geometry.js</code>, and the
+        traffic deal is <code>Array.from({length: 240})</code> at <code>client/js/v1-entities.js:1233</code>.
+        The extract and the running world are different counts and are never swapped. The same origin serves the
+        command-and-control deck, the whole-city map, the evidence ledger and the estate directory. Nothing on
+        these pages is presented as a system that does not exist; where a thing is simulated the HUD says SIM,
+        and where a thing is missing the page says so.
+      </p>
+      <p class="cc-muted" style="font-size:13px">
+        Suite: Cute City .cc &mdash; a node on the C2 map. 95/5 deterministic first. Ternary logic, +1 / 0 / &minus;1.
+        The system that fundamentally doesn&rsquo;t lie, by structure.
+      </p>
+    </div>
+  </section>
+
+  <hr class="cc-rule">
+
+  <h2>The ninety-second path</h2>
+  <p class="cc-lead">Five clicks. Each one is a different system, all served from the same origin.</p>
+  <div class="launch-steps cc-mt">
+    <div class="launch-step">
+      <div class="n">1</div>
+      <div>
+        <div class="t">Play the block</div>
+        <p class="d">Dense, slow traffic on real street geometry. Buses are 12&nbsp;m long and wrapped in procedurally dealt Cute City campaigns. Chance is an input, never an output: finite bags dealt by daySeed.</p>
+        <a href="/">open the game &rarr;</a>
+      </div>
+    </div>
+    <div class="launch-step">
+      <div class="n">2</div>
+      <div>
+        <div class="t">ODIN &mdash; the whole city</div>
+        <p class="d">One click from the block to the city-wide twin. The twin overlay is local vector data &mdash; 2,186 features in <code>twin-overlay.json</code>: 1,374 roads, 759 buildings, 36 landmarks, 17 parks. Underneath it sits a public tile server (CARTO by default, OSM selectable, Esri imagery on the ranch view), so ODIN is the surface that needs a network; no API key is involved.</p>
+        <a href="/odin.html">open the map &rarr;</a>
+      </div>
+    </div>
+    <div class="launch-step">
+      <div class="n">3</div>
+      <div>
+        <div class="t">Shambhala C2</div>
+        <p class="d">The festival command deck: 14 RBAC roles, 10 incident types, 5 thresholds, hash-chained receipts, live WebSocket. Real survey layers from the Salmo grounds.</p>
+        <a href="/c2-dashboard/">open the deck &rarr;</a>
+      </div>
+    </div>
+    <div class="launch-step">
+      <div class="n">4</div>
+      <div>
+        <div class="t">Receipts</div>
+        <p class="d">Every claim above, chained and labelled PROVEN, RECONSTRUCTION or UNKNOWN. The chain head is read from <code>c2/receipts.jsonl</code> and every hash is recomputed in the browser from its own payload, so an entry edited after signing shows as a mismatch instead of passing quietly.</p>
+        <a href="/receipts.html">open the ledger &rarr;</a>
+      </div>
+    </div>
+    <div class="launch-step">
+      <div class="n">5</div>
+      <div>
+        <div class="t">Listen my estate</div>
+        <p class="d">The whole body of work behind the demo &mdash; every main system, what it does, and where it runs. The talk ends here.</p>
+        <a href="/estate.html">open the estate &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="cc-rule">
+
+  <h2>Receipts for this entry</h2>
+  <p class="cc-lead">Ternary, never smoothed. A zero is a zero.</p>
+  <div class="cc-panel vt-frame cc-mt">
+    <div class="cc-panel-h"><span>Claim ledger</span><span class="cc-chip cc-zero">as of 2026-12-05</span></div>
+    <div class="cc-scroll">
+      <table class="cc-ledger">
+        <thead><tr><th>Claim</th><th>Status</th><th>Evidence</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>One origin serves game, map, C2, ledger and estate</td>
+            <td><span class="cc-chip cc-pos">+1 proven</span></td>
+            <td>Probed 2026-12-06 with <code>client/</code> as the web root: 12 of 12 requests returned 200
+                (&sol; and &sol;index.html, &sol;odin.html, &sol;receipts.html, &sol;estate.html, &sol;credits.html,
+                &sol;competition.html, &sol;mind.html, &sol;c2-dashboard/, &sol;js/config.js, &sol;c2/receipts.jsonl,
+                &sol;twin-overlay.json).</td>
+          </tr>
+          <tr>
+            <td>Runs with no external requests at all</td>
+            <td><span class="cc-chip cc-neg">&minus;1 closed</span></td>
+            <td>Not true, and no longer claimed. The pages load webfonts from
+                <code>fonts.googleapis.com</code>, Leaflet from <code>unpkg.com</code> (&sol;odin.html, not vendored),
+                basemap tiles from <code>basemaps.cartocdn.com</code>, <code>tile.openstreetmap.org</code> and
+                <code>server.arcgisonline.com</code>, the forecast from <code>api.open-meteo.com</code>
+                (cached last-known under the key in <code>js/config.js:62</code>), and the zone-sync client is
+                pointed at <code>skidz-governor.cutecity.workers.dev</code> (<code>js/systems/sync.js:62</code>).
+                The ledger, the estate, the credits and the deck are static files off one root; ODIN goes blank
+                without a network.</td>
+          </tr>
+          <tr>
+            <td>The estate is mapped, not described</td>
+            <td><span class="cc-chip cc-pos">+1 proven</span></td>
+            <td>26 public GitHub repositories, 1,142.6&nbsp;MB, read live from the GitHub users/repos API on
+                2026-12-06. A judge can re-run the same two requests; this page does not count repositories
+                the estate keeps private.</td>
+          </tr>
+          <tr>
+            <td>Claims carry evidence, not vibes</td>
+            <td><span class="cc-chip cc-zero">0 unverified</span></td>
+            <td>The KE-003 case graph is a legal corpus and is not published in this repo, so its node and
+                edge counts cannot be checked from here. The <em>discipline</em> it enforces is checkable:
+                every receipt on <a href="/receipts.html">/receipts.html</a> recomputes in-browser from
+                <code>c2/receipts.jsonl</code>, and the chain reports its own tips.</td>
+          </tr>
+          <tr>
+            <td>The ontology is locked</td>
+            <td><span class="cc-chip cc-zero">0 candidate</span></td>
+            <td>Global Ontology v1: 50 seats, 5&times;10 fidelity exam 50/50 used, 45 at +1, 5 at 0, 0 at &minus;1. Status is CANDIDATE-LOCK: not countersigned, not repo-hashed.</td>
+          </tr>
+          <tr>
+            <td>Chat answers questions</td>
+            <td><span class="cc-chip cc-neg">&minus;1 closed</span></td>
+            <td>The hosted small model was scrapped. Chat now runs on an API key that has not been provisioned, so every chat surface is loudly CLOSED. No fabricated replies.</td>
+          </tr>
+          <tr>
+            <td>Live population census</td>
+            <td><span class="cc-chip cc-zero">0 unverified</span></td>
+            <td>Zone crowds populate as the player moves; a full census was never captured in a live session.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr class="cc-rule">
+
+  <h2>Nine months, evidenced</h2>
+  <div class="timeline cc-mt">
+    <div class="row"><div class="when">2026-02-13</div><div class="what">Earliest dated evidence in the case graph: the Claude.ai export window opens. The estate starts here.</div></div>
+    <div class="row"><div class="when">2026-02-18 &rarr; 02-20</div><div class="what">Porges operator-signal protocol, the Claudesidian vault bridge, the LUCIFER containment protocol &mdash; each with a SHA-256 anchor.</div></div>
+    <div class="row"><div class="when">2026-03-01</div><div class="what">Krampus Express first appears as a five-module suite.</div></div>
+    <div class="row"><div class="when">2026-07-12/13</div><div class="what">The 5&times;10 fidelity exam: 50 terms, 50 used, zero busts. The ontology stops being a list and becomes a grammar.</div></div>
+    <div class="row"><div class="when">2026-12-05</div><div class="what">This entry: one origin, one laptop, no account, no key.</div></div>
+  </div>
+
+  <hr class="cc-rule">
+
+  <h2>Run it yourself</h2>
+  <div class="cc-panel cc-mt">
+    <div class="cc-panel-b">
+      <pre>cd client
+python serve_demo.py
+# then open http://127.0.0.1:8095/</pre>
+      <p class="cc-muted" style="font-size:13px;margin:12px 0 0">
+        No cloud account, no API key. Built and demoed on a ThinkPad E14 Gen 2 &mdash; i3-1115G4, 8&nbsp;GB RAM.
+        Public tile servers and webfonts are used where a map and a typeface cannot be conjured from a laptop; see the ledger.
+        Source: <a href="https://github.com/mfspxz/skidzontheblock">github.com/mfspxz/skidzontheblock</a>.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="cc-mt">Team</h2>
+  <div class="cc-grid cc-grid-tight">
+    <a class="cc-card" href="https://github.com/mfspxz">
+      <span class="k">founder &middot; operator</span>
+      <span class="t">mfspxz</span>
+      <span class="d">The estate, the doctrine, the ontology, the code.</span>
+      <span class="go">github &rarr;</span>
+    </a>
+    <a class="cc-card" href="https://github.com/mihoward11">
+      <span class="k">teammate</span>
+      <span class="t">mihoward11</span>
+      <span class="d">Hackathon teammate.</span>
+      <span class="go">github &rarr;</span>
+    </a>
+  </div>
+
+  <footer class="cc-footer">
+    <span>CUTE CITY .CC &mdash; a node on the C2 map. 95/5 deterministic first.</span>
+    <span>Every number on this page came from a file or an API response read on 2026-12-05.</span>
+  </footer>
+</main>
+
+<script src="/js/suite-nav.js" defer></script>
+<script src="/js/transitions.js" defer></script>
+</body>
+</html>

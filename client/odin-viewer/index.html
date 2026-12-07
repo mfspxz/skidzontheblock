@@ -152,11 +152,16 @@ function makeGeoJsonLayer(url, layerType, onLoaded) {
   return layer;
 }
 
-// Live operational layers (zones, incidents) are NOT served from this
-// binary — they're fetched straight from the real shambhala-api backend
-// so the map shows real state (zero incidents until one is actually
-// reported), not demo data. Polled every 10s so new reports show up
-// without a page reload.
+// Zones and incidents are fetched same-origin, not from a separate service:
+// SHAMBHALA_API is '' so these resolve against whatever serves this page.
+// In the unified bundle that is client/serve_demo.py, which answers /zones
+// from the stamped ODIN survey layers and /incidents through the real
+// serve_c2 contracts (serve_demo.py:24 imports that module, so RBAC,
+// incidents, thresholds and the WebSocket are the same code the standalone
+// C2 host runs). There is no shambhala-api process in the bundle to name.
+// The map therefore shows reported state — zero incidents until one is
+// actually reported — and polls every 10s so new reports appear without a
+// reload.
 const SHAMBHALA_API = '';
 
 function makeLiveLayer(endpoint, layerType, toFeature) {

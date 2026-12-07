@@ -8,7 +8,8 @@
 // from a defect — and a suite that crashes reads like a broken game.
 //
 // So this file declares each external dependency, probes it on every run
-// (`existsSync` plus a real `--version`, never a doc or a remembered
+// (`existsSync` plus a real `--version`, or a live request to the address a
+// server actually reads out of its own source — never a doc or a remembered
 // install), and states which lane degrades without it and the repair.
 // No secret value is ever printed: credential rows report presence and
 // size only.
@@ -193,6 +194,34 @@ const DEPS = [
     repair: 'fetch the restoration corpus to the OPERATOR_ROOT path declared in client/c2/serve_c2.py, or vendor geojson_raw as client/c2/shambhala/, or export SKIDZ_SHAMBHALA_ROOT.',
   },
   {
+    // The upstream literal is read out of serve_demo.py rather than written here,
+    // so this row cannot stay green after that proxy is re-pointed
+    // (shambhala-corpus doctrine). A service, not a file: absence is normal on a
+    // machine that never loaded the model, and the page says so itself.
+    id: 'model-server',
+    needs: 'optional',
+    probe: async () => {
+      const src = readFileSync(join(ROOT, 'client', 'serve_demo.py'), 'utf8').replace(/\r\n/g, '\n');
+      const m = src.match(/^UPSTREAM = "([^"]+)"/m);
+      if (!m) {
+        return { present: false, where: 'client/serve_demo.py', detail: 'no UPSTREAM declaration found — this row cannot verify anything' };
+      }
+      const target = `${m[1].replace(/\/$/, '')}/v1/models`;
+      const t0 = Date.now();
+      try {
+        const res = await fetch(target, { signal: AbortSignal.timeout(2500) });
+        return res.ok
+          ? { present: true, where: target, detail: `model server answering ${res.status} in ${Date.now() - t0} ms` }
+          : { present: false, where: target, detail: `port answered ${res.status} — server up, model not served` };
+      } catch (e) {
+        return { present: false, where: target, detail: `not answering (${String((e && e.message) || e).split('\n')[0].slice(0, 80)})` };
+      }
+    },
+    lane: 'client/mind.html — the ESTATEMIND chat, proxied same-origin through /llama/* (launched per client/docs/DEMO-RUNBOOK.md)',
+    when: 'absent → /mind.html still renders and refuses loudly instead of inventing an answer, and /llama/* returns 502 with the reason. No receipt may quote tokens-per-second or a LoRA answer from such a host.',
+    repair: 'start llama-server on the UPSTREAM address in client/serve_demo.py (the command and the model/LoRA sizes are in client/docs/DEMO-RUNBOOK.md), or state the skip in the receipt.',
+  },
+  {
     // Proves the ledger is a check and not a wish. organelles-sibling
     // reads its path out of Cargo.toml; if that declaration is renamed
     // or dropped, the row would otherwise report ok off a directory no
@@ -225,7 +254,7 @@ console.log(`tooling_status — ${DEPS.length} dependencies probed on ${process.
 for (const d of DEPS) {
   let r;
   try {
-    r = d.probe();
+    r = await d.probe();
   } catch (e) {
     console.log(`  ERROR ${d.id}: ${e.message.split('\n')[0]}`);
     bad += 1;

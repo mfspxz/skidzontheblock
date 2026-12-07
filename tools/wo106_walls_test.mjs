@@ -98,8 +98,12 @@ ok(WALL_DIALS.maxStrokes === WALL_DEFAULTS.maxStrokes
   && WALL_DIALS.maxPointsPerStroke === WALL_DEFAULTS.maxPointsPerStroke
   && WALL_DIALS.coverPadPx === WALL_DEFAULTS.coverPadPx, 'client/server piece-cap dials agree');
 ok(wallDials({}).buffsPerDawn === BUFF_DIALS.buffsPerDawn, 'server dial default is the operator dial');
-const worldText = readFileSync(new URL('../data/world.json', import.meta.url), 'utf8');
-const committed = readFileSync(new URL('../backend/src/surface-registry.js', import.meta.url), 'utf8');
+const worldText = readFileSync(new URL('../data/world.json', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+// Compared at the repository's LF bytes: the generator emits LF, and a host
+// that checks text out with core.autocrlf=true would otherwise read this
+// byte-comparison as drift through line endings alone (class E, receipts/
+// SUITE-INTEGRITY-2026-12-06.md). A real content difference still fails.
+const committed = readFileSync(new URL('../backend/src/surface-registry.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 ok(buildSurfaceRegistrySource(worldText) === committed,
   'the committed surface registry has not drifted from data/world.json');
 ok(SURFACE_IDS.size === 4647, 'the registry carries the compiled world\'s 4,647 surfaces');

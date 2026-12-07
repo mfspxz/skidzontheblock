@@ -10,7 +10,9 @@ Stdlib only. Serves on 127.0.0.1:8090:
   /receipts /shifts     hash-chained receipts (receipts.jsonl next to this file)
   /ws                   RFC6455 WebSocket, server->client broadcast
 
-Source of truth (READ-ONLY): C:/Users/user/northstar/data/shambhala-restoration/extracted/shambhala
+Source of truth (READ-ONLY): the restoration corpus named by OPERATOR_ROOT below
+           (or $SKIDZ_SHAMBHALA_ROOT / a vendored client/c2/shambhala/). It lives
+           outside this repo; with no corpus the host boots and serves no layers.
 Contracts: docs/essentials/permissions.mdx, docs/api-reference/incidents.mdx,
            permissions-thresholds.mdx, websocket.mdx, shifts-receipts.mdx
 """
@@ -27,10 +29,33 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
-ROOT = r"C:\Users\user\northstar\data\shambhala-restoration\extracted\shambhala"
+HERE = os.path.dirname(os.path.abspath(__file__))
+# The survey corpus lives OUTSIDE this repo, so a clone without it used to die
+# here at import time (os.listdir below) and take the whole unified demo host
+# with it. Resolution order is declared root -> in-tree vendored copy -> the
+# operator's host path; when none has geojson_raw the host boots and serves no
+# layers, which tools/tooling_status.mjs reports as a named gap.
+OPERATOR_ROOT = r"C:\Users\user\northstar\data\shambhala-restoration\extracted\shambhala"
+VENDORED_ROOT = os.path.join(HERE, "shambhala")
+
+
+def _resolve_root():
+    declared = os.environ.get("SKIDZ_SHAMBHALA_ROOT")
+    if declared:
+        # An explicit declaration is authoritative: silently falling back to the
+        # operator's host path would make a stated-absent run report layers.
+        label = "declared" if os.path.isdir(os.path.join(declared, "geojson_raw")) else "absent"
+        return declared, label
+    for cand, label in ((VENDORED_ROOT, "vendored"), (OPERATOR_ROOT, "host")):
+        if os.path.isdir(os.path.join(cand, "geojson_raw")):
+            return cand, label
+    return OPERATOR_ROOT, "absent"
+
+
+ROOT, LAYER_SOURCE = _resolve_root()
+LAYERS_PRESENT = LAYER_SOURCE != "absent"
 STATIC = os.path.join(ROOT, "ui-dashboard", "out")
 GEOJSON = os.path.join(ROOT, "geojson_raw")
-HERE = os.path.dirname(os.path.abspath(__file__))
 RECEIPTS_PATH = os.path.join(HERE, "receipts.jsonl")
 HOST, PORT = "127.0.0.1", 8090
 
@@ -241,7 +266,7 @@ def ws_read_frame(rfile):
 
 # ---------------- geojson layer index ----------------
 LAYERS = {}
-for fn in sorted(os.listdir(GEOJSON)):
+for fn in sorted(os.listdir(GEOJSON)) if LAYERS_PRESENT else []:
     if fn.endswith(".geojson"):
         with open(os.path.join(GEOJSON, fn), encoding="utf-8") as f:
             gj = json.load(f)
@@ -314,13 +339,14 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, {"shifts": 0, "items": []})
         if path == "/api/layers":
             return self._json(200, {"layers": [{"name": k, **v} for k, v in LAYERS.items()],
-                                  "total_features": sum(v["features"] for v in LAYERS.values())})
+                                  "total_features": sum(v["features"] for v in LAYERS.values()),
+                                  "source": LAYER_SOURCE})
         if path.startswith("/geojson/"):
             name = path[len("/geojson/"):]
             if name.endswith(".geojson"):
                 name = name[:-8]
             if name not in LAYERS:
-                return self._json(404, {"error": "unknown layer"})
+                return self._json(404, {"error": "unknown layer", "layer_source": LAYER_SOURCE})
             return self.serve_file(os.path.join(GEOJSON, LAYERS[name]["file"]))
         return self.serve_static(path)
 
@@ -453,7 +479,8 @@ def main():
     srv = ThreadingHTTPServer((HOST, PORT), Handler)
     srv.daemon_threads = True
     print(f"SHAMBHALA C2 restored demo on http://{HOST}:{PORT} "
-          f"(static={STATIC}, layers={len(LAYERS)}, features={sum(v['features'] for v in LAYERS.values())}, "
+          f"(static={STATIC}, layers={len(LAYERS)}, layer-source={LAYER_SOURCE}, "
+          f"features={sum(v['features'] for v in LAYERS.values())}, "
           f"seeded incidents={len(INCIDENTS)})", flush=True)
     srv.serve_forever()
 

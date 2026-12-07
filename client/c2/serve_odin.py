@@ -9,7 +9,10 @@ from urllib.parse import urlsplit, unquote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VIEWER = os.path.join(HERE, 'odin_viewer')
-ROOT = r'C:\Users\user\northstar\data\shambhala-restoration\extracted\shambhala'
+# One survey root for both servers, resolved by serve_c2 (declared env ->
+# in-tree vendored copy -> host path -> absent). Importing it rather than
+# repeating the literal keeps the two pages honest about the same corpus.
+from serve_c2 import ROOT, LAYERS_PRESENT  # noqa: E402
 GEO = os.path.join(ROOT, 'geojson_raw')
 
 SLUGS = {
@@ -61,6 +64,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, f.read(), 'application/json; charset=utf-8')
         m = re.fullmatch(r'/layers/([a-z0-9_]+)\.geojson', path)
         if m and m.group(1) in SLUGS:
+            if not LAYERS_PRESENT:
+                return self.send(503, json.dumps({
+                    'error': 'survey-corpus-absent',
+                    'detail': f'the geojson_raw corpus is not on this host (looked in {GEO}); '
+                              'set SKIDZ_SHAMBHALA_ROOT or vendor client/c2/shambhala/geojson_raw',
+                    'tour': 'the 18-node scout tour at /layers/c2.geojson is committed and still served',
+                }), 'application/json; charset=utf-8')
             return self.send(200, json.dumps(stamped(m.group(1))), 'application/json; charset=utf-8')
         if path == '/drone_tiles_manifest.json':
             mf = os.path.join(ROOT, 'drone_tiles_manifest.json')

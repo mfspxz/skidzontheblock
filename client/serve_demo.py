@@ -98,6 +98,23 @@ class DemoHandler(c2.Handler):
             return True
         return False
 
+    def _no_corpus(self):
+        # The survey corpus is a corpus outside this repo, not a build product.
+        # Answer the cause instead of raising out of the handler and dropping
+        # the connection; tools/tooling_status.mjs names the same dependency.
+        data = json.dumps({
+            "error": "survey-corpus-absent",
+            "detail": f"no geojson_raw under {odin.ROOT} — set SKIDZ_SHAMBHALA_ROOT "
+                      "or vendor client/c2/shambhala/geojson_raw",
+            "still_served": "the game, the suite pages, and the committed 18-node "
+                            "scout tour at /layers/c2.geojson",
+        }).encode("utf-8")
+        self.send_response(503)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_GET(self):
         if self._maybe_proxy():
             return
@@ -113,6 +130,8 @@ class DemoHandler(c2.Handler):
             return
         m = re.fullmatch(r"/layers/([a-z0-9_]+)\.geojson", path)
         if m and m.group(1) in odin.SLUGS:
+            if not odin.LAYERS_PRESENT:
+                return self._no_corpus()
             data = json.dumps(odin.stamped(m.group(1))).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/geo+json; charset=utf-8")
@@ -121,6 +140,8 @@ class DemoHandler(c2.Handler):
             self.wfile.write(data)
             return
         if path == "/zones":
+            if not odin.LAYERS_PRESENT:
+                return self._no_corpus()
             gj = odin.stamped("shambhalodging_zones")
             items = []
             for f in gj.get("features", []):

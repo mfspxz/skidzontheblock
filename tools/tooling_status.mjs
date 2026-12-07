@@ -14,14 +14,15 @@
 // size only.
 //
 // Exit codes (the gate convention used across tools/*_test.mjs):
-//   0  every required dependency is present
+//   0  every required dependency is present (an optional corpus may still be
+//      absent — the summary names how many, and the rows name the consequence)
 //   2  a dependency is absent — the lanes named below are GAP, and no
 //      receipt may quote them as green
 //   1  a probe threw, i.e. a bug in this file
 //
 // Run: node tools/tooling_status.mjs
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -161,6 +162,37 @@ const DEPS = [
     repair: 'fetch the proof-ledger corpus to "' + join(PARENT, 'proof-ledger') + '" (it is a sibling corpus outside this repo, never a copy of it committed in-tree), or state the skip in the receipt.',
   },
   {
+    // The path is read out of serve_c2.py rather than written here, so this row
+    // cannot stay green after that literal moves (proof-ledger-sibling doctrine).
+    id: 'shambhala-corpus',
+    needs: 'optional', // a corpus outside the repo, like proof-ledger-sibling
+    probe: () => {
+      const src = readFileSync(join(ROOT, 'client', 'c2', 'serve_c2.py'), 'utf8').replace(/\r\n/g, '\n');
+      const m = src.match(/^OPERATOR_ROOT = r"([^"]+)"/m);
+      if (!m) {
+        return { present: false, where: 'client/c2/serve_c2.py', detail: 'no OPERATOR_ROOT declaration found — this row cannot verify anything' };
+      }
+      const declared = process.env.SKIDZ_SHAMBHALA_ROOT;
+      const tried = declared ? [declared] : [join(ROOT, 'client', 'c2', 'shambhala'), m[1]];
+      for (const cand of tried) {
+        const geo = join(cand, 'geojson_raw');
+        if (!existsSync(geo)) continue;
+        const files = readdirSync(geo).filter((f) => f.endsWith('.geojson'));
+        let features = 0;
+        for (const f of files) {
+          try {
+            features += (JSON.parse(readFileSync(join(geo, f), 'utf8')).features || []).length;
+          } catch { /* an unreadable layer counts zero, never crashes the row */ }
+        }
+        return { present: true, where: geo, detail: `${files.length} layers, ${features} features` };
+      }
+      return { present: false, where: m[1], detail: `no geojson_raw under ${tried.join(' or ')}` };
+    },
+    lane: 'client/serve_demo.py — the C2 layer index (/api/layers, /geojson/*) and the ODIN survey tabs (/layers/*, /zones)',
+    when: 'absent → the unified host still boots and the game, suite pages and the committed 18-node tour serve; /layers/* and /zones answer 503 survey-corpus-absent and /api/layers reports source "absent" with 0 features. No receipt may quote 13 layers / 1,411 features on such a host.',
+    repair: 'fetch the restoration corpus to the OPERATOR_ROOT path declared in client/c2/serve_c2.py, or vendor geojson_raw as client/c2/shambhala/, or export SKIDZ_SHAMBHALA_ROOT.',
+  },
+  {
     // Proves the ledger is a check and not a wish. organelles-sibling
     // reads its path out of Cargo.toml; if that declaration is renamed
     // or dropped, the row would otherwise report ok off a directory no
@@ -188,6 +220,7 @@ const DEPS = [
 
 let bad = 0;
 let gaps = 0;
+let optGaps = 0;
 console.log(`tooling_status — ${DEPS.length} dependencies probed on ${process.platform} (${win ? 'windows' : 'posix'}), repo ${ROOT}\n`);
 for (const d of DEPS) {
   let r;
@@ -200,6 +233,7 @@ for (const d of DEPS) {
   }
   const tag = r.present ? 'ok  ' : (d.needs === 'required' ? 'GAP ' : 'opt ');
   if (!r.present && d.needs === 'required') gaps += 1;
+  if (!r.present && d.needs !== 'required') optGaps += 1;
   console.log(`  ${tag}${d.id}: ${r.detail}`);
   console.log(`      lane: ${d.lane}`);
   if (!r.present) {
@@ -208,6 +242,9 @@ for (const d of DEPS) {
   }
   console.log(`      probed: ${r.where}`);
 }
-console.log(`\ntooling_status: ${DEPS.length} probed, ${gaps} required gap(s), ${bad} probe error(s) — ${bad ? 'BUG' : gaps ? 'GAPS NAMED (exit 2)' : 'ALL PRESENT'}`);
+const verdict = bad ? 'BUG' : gaps ? 'GAPS NAMED (exit 2)'
+  : optGaps ? `${optGaps} OPTIONAL DEPENDENCY ABSENT (named above, exits 0 — the lanes degrade honestly)`
+  : 'ALL PRESENT';
+console.log(`\ntooling_status: ${DEPS.length} probed, ${gaps} required gap(s), ${bad} probe error(s) — ${verdict}`);
 if (bad) process.exit(1);
 if (gaps) process.exit(2);

@@ -21,3 +21,20 @@ client/assets/drive/extracted/IDEOGRAM-CONCEPT-DEC5/
 
 # ship-verification journals (host evidence, not shipped)
 .suite-verify/
+
+# RESTRICTED CORPORA — on this host, never for this public repo.
+# rtb-5490-ash.json is an RTB tenancy workbook carrying real names, email
+# addresses, a residential address and witness statements; ke003.json is an
+# investigative case graph; estate-repos.json indexes private repositories.
+# None is read by any shipped page or suite (proved in
+# receipts/BRAND-ASSETS-2026-12-07.md). Ignored so a broad `git add` cannot
+# stage them — the files themselves still need deleting for a real clean room.
+/client/data/rtb-5490-ash.json
+/client/data/ke003.json
+/client/data/estate-repos.json
+/client/data/estate-graph.json
+
+# unreferenced duplicate renders — grep-verified zero references tree-wide,
+# kept out so the shipped artifact set stays slim
+/client/assets/machine-001/closeup-clean.jpg
+/client/assets/machine-001/concept-title-clean.jpg

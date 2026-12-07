@@ -1,0 +1,55 @@
+# Vendored webfonts — provenance and licence record
+
+Every byte in this directory is an unmodified copy of a file served by Google
+Fonts, retrieved and hash-verified on 2026-12-07T02:25Z. Nothing here was
+built, converted, or edited in this repository.
+
+| file | bytes | sha256 | source URL (retrieved 2026-12-07) | licence |
+|---|---|---|---|---|
+| JetBrainsMono-500.woff2 | 21,832 | cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a | https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8-qxTOlOV.woff2 | SIL OFL 1.1 — LICENSES/JetBrains-Mono-OFL.txt |
+| JetBrainsMono-700.woff2 | 21,908 | d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8 | https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8L6tTOlOV.woff2 | SIL OFL 1.1 — LICENSES/JetBrains-Mono-OFL.txt |
+| JetBrainsMono-800.woff2 | 21,236 | 237d0cbcf1aacd607e07f610d79cbc880edbffcc99ebcf417c502f8fa873ee53 | https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8SKtTOlOV.woff2 | SIL OFL 1.1 — LICENSES/JetBrains-Mono-OFL.txt |
+| PermanentMarker-400.woff2 | 29,564 | 4884fec2c73aa52a2461073c1b87d1ceb80f400520391b43f97ca7d3c39eeb24 | https://fonts.gstatic.com/s/permanentmarker/v16/Fh4uPib9Iyv2ucM6pGQMWimMp004La2Cfw.woff2 | Apache License 2.0 — LICENSES/Permanent-Marker-Apache-2.0.txt |
+| LICENSES/JetBrains-Mono-OFL.txt | 4,399 | b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d | https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt | the licence itself |
+| LICENSES/Permanent-Marker-Apache-2.0.txt | 11,358 | cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30 | https://raw.githubusercontent.com/google/fonts/main/apache/permanentmarker/LICENSE.txt | the licence itself |
+
+Verification, re-runnable: request
+`https://fonts.googleapis.com/css2?family=<family>[:wght=<weight>]&display=swap`
+with a modern browser User-Agent, take the `url(...woff2)` from the block with
+no subset comment (the full, unsliced font), fetch it, and compare sha256 with
+the table above. All four files were compared this way on 2026-12-07 and each
+remote hash equalled the byte on disk.
+
+## What this directory replaced
+
+Before this record, `JetBrainsMono-500.woff2`, `-700.woff2` and `-800.woff2`
+were three copies of ONE file — 31,432 bytes, sha256
+`83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be`. That file
+is the **variable** JetBrains Mono, which Google serves when a single request
+asks for `wght@500;700;800`; requested weight-by-weight it serves three
+different static files (the 21,832 / 21,908 / 21,236 bytes above).
+
+The consequence was silent and specific: `client/css/cutecity.css:11-24` and
+the injected `FALLBACK_CSS` in `client/js/suite-nav.js` declare three
+`@font-face` blocks at `font-weight: 500`, `700` and `800` pointing at
+identical bytes, so the three-weight hierarchy the brand card declares could
+not render — every weight drew the same instance. Fixed by vendoring the three
+statics; the declarations are unchanged and now name three different files.
+Total bytes went down (94,296 → 64,976).
+
+## Still open, named rather than hidden
+
+- **Anton is not vendored.** `client/data/cutecity-brand.json` declares
+  `Anton, Impact, sans-serif` as the display face, and `client/mind.html:8`,
+  `client/odin.html:9` and `client/receipts.html:8` load it from
+  `fonts.googleapis.com`. Those three pages therefore still make a webfont
+  network call, which `client/competition.html:145-152` states plainly in the
+  claim ledger. Vendoring Anton would make that ledger line stale; it is a
+  deliberate follow-up, not an oversight.
+- **Two display faces are live at once.** Pages on `cutecity.css` render
+  Permanent Marker; pages predating it render Anton. The brand card names only
+  Anton. Which one is the brand's display face is a brand decision
+  (register item WO-E), not a file move.
+- `Permanent Marker` is Apache-2.0, not OFL — the licence text that ships with
+  it is `LICENSES/Permanent-Marker-Apache-2.0.txt`. Attribution in the Apache
+  sense is the notice above.

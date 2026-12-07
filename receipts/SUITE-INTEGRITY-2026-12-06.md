@@ -162,3 +162,62 @@ C and E, where the edit is the suite's own input resolution or prose
 handling — each of those is proven by the suite then passing its real
 assertions. The 19 above stay red in this tree; nothing here calls that
 "all green".
+
+## Sweeps 4 and 5 — the record as the build ships
+
+Two more full 327-suite sweeps were run after the table above was written,
+both journals kept:
+
+| sweep | started (UTC) | finished | total | PASS | FAIL | DEP-ABSENT | CRASH |
+|---|---|---|---|---|---|---|---|
+| 4 — mid-pass | 2026-12-06T23:48:50Z | 2026-12-07T00:42:24Z | 327 | 308 | 16 | 3 | 0 |
+| 5 — ship record | 2026-12-07T02:59:45Z | 2026-12-07T03:08:38Z | 327 | **311** | **13** | **3** | **0** |
+
+Between them, three of sweep 4's failures went green: `manuals` and
+`wo106_walls` by `1b1a5b7` (the class-E reads plus the re-cut manual
+snapshot), and `live_defects` — which this pass did **not** close. It fails
+in sweep 4's tree, passes at clean HEAD, and passes now; the red row in
+sweep 4 came from an intermediate in-flight state of another lane's
+uncommitted edit to the entity layer. Recorded so no one reads a borrowed
+green as this pass's work.
+
+Sweep 3's list of 19 is therefore superseded: `dial_sheet`, `tip`,
+`manuals`, `wo106_walls`, `live_defects` are out, leaving 13 real failures.
+The DEP-ABSENT column grew 2 → 3 when `4b4801e` made `zone_derivation`
+report an unbuilt compiler as a gap instead of a defect; `bundle` and
+`credits` were already in that column at sweep 3 (class D).
+
+## Were sweep 5's 16 caused by this pass? No — re-attributed at clean HEAD
+
+All 16 were re-run in a detached worktree at `9bd11eb` (no uncommitted
+edits) with `compare-at-head.mjs`, which spawns each suite twice — once in
+the working tree, once in the worktree — and prints the verdicts side by
+side. **Zero verdict flips**: every one of the 13 FAILs and 3 DEP-ABSENTs
+reproduces identically at clean HEAD. So none of them arrived with the
+commits in this range, and none is caused by the other lane's in-flight
+bus-scale edits either. Named from the recorded logs, with the failing
+assertion quoted:
+
+| suite | the failing claim, as the log states it |
+|---|---|
+| furniture | §B anchors standing 326/373; §C 22 items inside footprints (of 1,079); §D park shelters 23/26 |
+| integration_closure | the witness never produces an `actId` (attempts=60, actId=null), so no report travels and none lands; the fairy phone mission never starts |
+| map_render | three goldens diverge from the live op sequence (`main-hastings` at op 22, `cambie-cordova` at 70, `pigeon-park-close` at 38) — they still encode the pre-`SLICE_WEST` frame |
+| npc_routines | default spawner with routines off deals 5 bodies where the U-028 cast is 4 (260 checks, 1 failure) |
+| npc_spawn | merch blanket at 14:00 (3 vendors, 3 regulars) and Native Block at 14:00 (2 outreach workers) |
+| offline_chain | U-024: install does not precache the shell into the config-stamped cache (1/20) |
+| population | the spawner does not stand the derived zone's dealt cast (`powell-street_s_abbott-street-carrall-street`: 31 bodies) |
+| save_schema | the v1 position does not convert onto the life-size Hastings band (1/30) |
+| sw_cache | install precache + activate eviction (2 checks) |
+| transit_live | live-tagged: the rider does not end at stop B; the leg itself ran ("FINDING: none — no post-alight hit observed this run") |
+| washrooms | `underground-victory-square` is not solid — no footprint, no water (262 checks, 1 failure) |
+| wave3_cast_stock | C1 cast outside witness range of the serve point; C5 the WO-10 corner sees nothing at the emptied-stall hour; E3 bench dealer outside a grandmother's sight |
+| wo34_art | 748/750: `dctrl-328-w-hastings.png` has no 2x card, and the storefront-card count is not the asserted exactly-two |
+| bundle | DEP-ABSENT: no bundle at `dist/js/main.js`; `dist/` is not in git, so assemble it first |
+| credits | DEP-ABSENT: 74 checks, all run checks pass; the proof-ledger corpus is absent, so the wall-vs-signature leg is skipped |
+| zone_derivation | DEP-ABSENT: 40 checks, all run checks pass; the Rust corner compiler is not built on this host, so the determinism leg is skipped |
+
+The three DEP-ABSENT rows are the ledger contract working as designed: a
+missing input is named, the repair is stated, and the suite exits 2 — never
+a silent FAIL, never a pass. `credits` and `zone_derivation` still run and
+pass every leg their inputs allow.

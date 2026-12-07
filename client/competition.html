@@ -144,14 +144,22 @@
           <tr>
             <td>Runs with no external requests at all</td>
             <td><span class="cc-chip cc-neg">&minus;1 closed</span></td>
-            <td>Not true, and no longer claimed. The pages load webfonts from
-                <code>fonts.googleapis.com</code>, Leaflet from <code>unpkg.com</code> (&sol;odin.html, not vendored),
+            <td>Not true, and no longer claimed. Named, with their fallbacks: the only shipped files under
+                <code>client/</code> that reference <code>fonts.googleapis.com</code> are
+                &sol;odin.html, &sol;mind.html, &sol;receipts.html (Anton) and the bundled C2 deck
+                (&sol;c2-dashboard/, pulling Inter, JetBrains Mono, Orbitron and Fraunces); two other files
+                name the host without loading anything from it — this page and
+                <code>assets/fonts/NOTICE.txt</code>. Leaflet comes from
+                <code>unpkg.com</code> (&sol;odin.html, not vendored),
                 basemap tiles from <code>basemaps.cartocdn.com</code>, <code>tile.openstreetmap.org</code> and
                 <code>server.arcgisonline.com</code>, the forecast from <code>api.open-meteo.com</code>
                 (cached last-known under the key in <code>js/config.js:62</code>), and the zone-sync client is
                 pointed at <code>skidz-governor.cutecity.workers.dev</code> (<code>js/systems/sync.js:62</code>).
-                The ledger, the estate, the credits and the deck are static files off one root; ODIN goes blank
-                without a network.</td>
+                The suite&rsquo;s own arcade type is vendored — <code>css/cutecity.css</code> and
+                <code>js/suite-nav.js</code> declare <code>@font-face</code> for local woff2 files, each
+                hash- and licence-recorded in <code>assets/fonts/NOTICE.txt</code> — so the block, the estate,
+                the credits and this page ask a font for nothing. Anton is the one face still owed a vendor,
+                recorded in <code>receipts/BRAND-ASSETS-2026-12-07.md</code>. ODIN goes blank without a network.</td>
           </tr>
           <tr>
             <td>The estate is mapped, not described</td>

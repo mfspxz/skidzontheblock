@@ -1,0 +1,39 @@
+{
+  "suite": {
+    "name": "Cute City",
+    "domain": "cutecity.cc",
+    "role": "A node on the C2 Command & Control map",
+    "tagline": "The system that fundamentally doesn't lie, by structure.",
+    "voice": "Dry, precise, deadpan corporate. Satire lives in the product names, never in the numbers. Every number is program-recorded or it is not printed. No poverty tourism; identity informs presentation only (RFC-004).",
+    "pillars": [
+      { "id": "deterministic-first", "label": "95/5 Deterministic First", "rule": "95% of behaviour is deterministic. The remaining 5% is seeded chance used as INPUT, never as OUTPUT." },
+      { "id": "asymmetric-focused", "label": "Asymmetric Focused", "rule": "Smallest intervention with disproportionate effect. Do less, prove more." },
+      { "id": "ternary-logic", "label": "Ternary Logic", "rule": "+1 pass, 0 skipped or not applicable, -1 fail. Never smoothed into a binary." }
+    ]
+  },
+  "themes": {
+    "arcade": {
+      "use": "The game, the block, the machine",
+      "ink": "#07060b", "panel": "#12101c", "panel2": "#1b1826", "line": "#2e2a3d",
+      "paper": "#f3ecd9", "dim": "#cfc5a5", "muted": "#a49eb4",
+      "pink": "#ff2e9a", "green": "#46ff7d", "cash": "#f5e84a", "warn": "#ffb35c", "danger": "#ff4d6d",
+      "display": "Anton, Impact, sans-serif", "mono": "JetBrains Mono, Courier New, monospace",
+      "rules": "2px borders, hard offset shadows, square corners, CRT and halftone texture"
+    },
+    "corporate": {
+      "use": "Credits, SupDox documentation, anything that should read as an annual report",
+      "ground": "#f3ecd9", "ink": "#14110f", "rule": "#14110f", "muted": "#6b6457", "accent": "#ff2e9a",
+      "display": "Georgia, Times New Roman, serif", "mono": "JetBrains Mono, Courier New, monospace",
+      "rules": "Generous whitespace, hairline rules, small caps, no shadows, no neon, no texture. One accent only."
+    }
+  },
+  "products": [
+    { "id": "krampus-express", "name": "Krampus Express", "tagline": "Same-night delivery of consequences.", "detail": "Deterministic routing. Naughty-list SLAs. A ternary verdict on every parcel.", "ground": "#0b0a10", "accent": "#d7263d", "ink": "#f3ecd9", "wrapHeadline": "KRAMPUS EXPRESS", "wrapSub": "SAME-NIGHT DELIVERY OF CONSEQUENCES" },
+    { "id": "lucidota-core", "name": "Lucidota Core", "tagline": "The receipts engine.", "detail": "Hash-chained truth with because[] on every claim. A ledger that cannot be edited quietly.", "ground": "#07060b", "accent": "#46ff7d", "ink": "#f3ecd9", "wrapHeadline": "LUCIDOTA CORE", "wrapSub": "THE RECEIPTS ENGINE" },
+    { "id": "supdox", "name": "SupDox", "tagline": "Documentation that cannot lie.", "detail": "Every page standardized, every claim receipted, every gap labelled.", "ground": "#f3ecd9", "accent": "#14110f", "ink": "#14110f", "wrapHeadline": "SUPDOX", "wrapSub": "DOCUMENTATION THAT CANNOT LIE" },
+    { "id": "c2-mapping", "name": "C2 Mapping", "tagline": "Command and control cartography.", "detail": "13 layers, 1,411 features, one origin. Cute City .cc is a node on this map.", "ground": "#12101c", "accent": "#ff2e9a", "ink": "#f3ecd9", "wrapHeadline": "C2 MAPPING", "wrapSub": "13 LAYERS - 1,411 FEATURES - ONE ORIGIN" },
+    { "id": "skidzontheblock", "name": "SkidZontheBlock", "tagline": "The block, as a digital twin.", "detail": "2,240 buildings, 240 vehicles, one dead arcade. The block runs off one laptop.", "ground": "#1b1826", "accent": "#ff5fb4", "ink": "#f3ecd9", "wrapHeadline": "SKIDZ ON THE BLOCK", "wrapSub": "THE BLOCK AS A DIGITAL TWIN" },
+    { "id": "graphapp", "name": "Graphapp", "tagline": "Graph-native app runtime.", "detail": "Nodes, edges, receipts. Applications are graphs that tell the truth about themselves.", "ground": "#0d1b1e", "accent": "#28d6dc", "ink": "#f3ecd9", "wrapHeadline": "GRAPHAPP", "wrapSub": "NODES - EDGES - RECEIPTS" },
+    { "id": "cute-city", "name": "Cute City .cc", "tagline": "A node on the C2 map.", "detail": "The suite's front door. 95/5 deterministic first.", "ground": "#ff2e9a", "accent": "#f3ecd9", "ink": "#14101f", "wrapHeadline": "CUTE CITY .CC", "wrapSub": "A NODE ON THE C2 MAP" }
+  ]
+}

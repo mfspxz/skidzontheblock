@@ -589,14 +589,23 @@ function roadCenter(road) {
 // (see SPAWN below): the corner a body can stand on depends on
 // which ground is buildable, and that is grid knowledge.
 
-const cambie = crossStreets[0];
-const carrall = crossStreets[2];
-const mainStreet = crossStreets[4];
-const heatley = crossStreets[7];
-const clark = crossStreets[crossStreets.length - 1];
-const hastings = streets[2];
-const pender = streets[3];
-const cordova = streets[1];
+// Named anchors must survive adding streets west or north of the original
+// grid. Positional lookups moved the Pigeon Park stall to Beatty Street.
+function namedStreet(roads, name) {
+  const matches = roads.filter(road => road.name === name);
+  if (matches.length !== 1) throw new Error(`Expected one ${name}, found ${matches.length}`);
+  return matches[0];
+}
+const cambie = namedStreet(crossStreets, 'Cambie Street');
+const carrall = namedStreet(crossStreets, 'Carrall Street');
+const mainStreet = namedStreet(crossStreets, 'Main Street');
+const gore = namedStreet(crossStreets, 'Gore Avenue');
+const heatley = namedStreet(crossStreets, 'Heatley Avenue');
+const clark = namedStreet(crossStreets, 'Clark Drive');
+const hastings = namedStreet(streets, 'Hastings Street');
+const pender = namedStreet(streets, 'Pender Street');
+const cordova = namedStreet(streets, 'Cordova Street');
+const keefer = namedStreet(streets, 'Keefer Street');
 const busStops = [cambie, carrall, mainStreet, heatley, clark].map((road, index) => ({
   id: `hastings-${index}`,
   name: `${road.name} / Hastings`,
@@ -899,7 +908,7 @@ function getZone(x, y) {
   if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x >= WORLD_WIDTH || y >= WORLD_HEIGHT) return 'Out of bounds';
   for (const road of streets) if (contains(road, x, y)) return road.name;
   for (const road of crossStreets) if (contains(road, x, y)) return road.name;
-  if (y > streets[4].centerY && x > carrall.x && x < crossStreets[5].centerX) return 'Chinatown';
+  if (y > keefer.centerY && x > carrall.x && x < gore.centerX) return 'Chinatown';
   return 'Downtown Eastside';
 }
 
@@ -1847,6 +1856,7 @@ const Map = {
   streets,
   blocks,
   crossStreets,
+  namedRoads: Object.freeze({ cambie, carrall, mainStreet, gore, heatley, clark, hastings, pender, cordova, keefer }),
   buildings,
   landmarks,
   places,

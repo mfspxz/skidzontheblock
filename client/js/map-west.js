@@ -30,11 +30,18 @@ export function westBuildingSources(projectLon, projectLat, streets, crossStreet
     name, centerX: projectLon(lon), width: 8 * M,
   }));
   const chain = [...westCross, ...crossStreets];
+  // Extended maps already include the west streets. Traverse each block
+  // once for placement. Keep the old serial slots for shadow copies so a
+  // removed duplicate cannot renumber later lot IDs, facades or saves.
+  const placed = new Set();
   let serial = 0;
   for (let xi = 0; xi < chain.length - 1; xi += 1) {
     const west = chain[xi];
     const east = chain[xi + 1];
     if (west.centerX >= projectLon(-123.10984)) break;
+    const band = west.name + '/' + east.name;
+    const duplicate = placed.has(band);
+    placed.add(band);
     for (let yi = 0; yi < streets.length - 1; yi += 1) {
       const north = streets[yi];
       const south = streets[yi + 1];
@@ -58,6 +65,7 @@ export function westBuildingSources(projectLon, projectLat, streets, crossStreet
         if (lot.width < 6 * M) continue;
         if (overlaps(lot, DCTRL_CARD, 8)) continue;
         serial += 1;
+        if (duplicate) continue;
         const name = (xi + yi + li) % 4 === 0 ? LOT_NAMES[(xi * 3 + yi * 5 + li) % LOT_NAMES.length] : undefined;
         sources.push({
           id: 900000000 + serial,

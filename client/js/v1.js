@@ -1544,11 +1544,14 @@ function drawOverlay(ctx) {
     panel(ctx, 12, stackBase + 152, 300, 34);
     centered(ctx, `BLOCK PARTY · ${(zoneStatusCache.zone || '').replaceAll('-', ' ').toUpperCase()}`, 162, stackBase + 174, '#e0f780', 'bold 12px monospace');
   }
-  if (state.notice) {
+  // Interactive dialogue already owns the lower panel and its choices.
+  // A second caption or notification must never cover those hit targets.
+  const dialoguePanel = UI.getDialogueView();
+  if (state.notice && !dialoguePanel) {
     panel(ctx, width / 2 - 280, stackBase + 198, 560, 44);
     centered(ctx, state.notice.text, width / 2, stackBase + 226, '#f5e84a', 'bold 14px monospace');
   }
-  if (state.dialogue) {
+  if (state.dialogue && !dialoguePanel) {
     // Leave the actual (wrapping, scalable) input prompt visible and clickable.
     const prompt = UI.getLayoutBoxes().find(box => box.id === 'prompt');
     const base = Math.min(height - 36, (prompt?.y ?? height) - 8);

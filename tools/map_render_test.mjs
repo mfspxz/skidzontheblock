@@ -43,6 +43,7 @@
 // zero ops, the test fails.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -246,6 +247,41 @@ function firstDiff(a, b) {
   return a.length === b.length ? -1 : n;
 }
 
+// The west expansion moved the start of each horizontal avenue from
+// −123.112 to −123.120. Keep the captured reference unchanged. Transform
+// only the exact historic west-to-east spans and their 4 m / 8 m dash grids.
+// Derive both extents without consulting the renderer or the observed ops.
+function westExtension(ops, view) {
+  const lonScale = 111320 * Math.cos(49.320 * Math.PI / 180);
+  const project = lon => (lon + 123.170) * lonScale * 32;
+  const previous = project(-123.112), west = project(-123.120);
+  const end = Math.ceil(project(-123.075));
+  const result = [];
+  const roadFills = new Set(['#5a6062', '#20272c', 'rgba(70,160,90,0.16)', 'rgba(230,230,220,0.35)']);
+  let style;
+  for (let i=0; i<ops.length; i++) {
+    const op = ops[i];
+    if (op[0] === 'set' && op[1] === 'fillStyle') style = op[2];
+    if (op[0] === 'fillRect' && roadFills.has(style) && op[1] === previous && op[3] === end - previous) {
+      result.push(['fillRect', west, op[2], end - west, op[4]]);
+    } else if (op[0] === 'fillRect' && style === DASH_STYLE && op[3] === 128 && op[4] === 2) {
+      const y = op[2];
+      const grid = left => {
+        const list = [];
+        for (let x=left; x<end; x+=256) {
+          if (!strictlyDisjoint(x, y, 128, 2, view)) list.push(['fillRect', x, y, 128, 2]);
+        }
+        return list;
+      };
+      const old = grid(previous);
+      if (!old.length || firstDiff(ops.slice(i,i+old.length),old)!==-1) throw new Error('Unexpected historical dash grid');
+      i += old.length-1;
+      result.push(...grid(west));
+    } else result.push(op);
+  }
+  return result;
+}
+
 const golden = JSON.parse(readFileSync(fixturePath, 'utf8'));
 check('golden fixture carries every scene', Object.keys(golden.scenes).length === Object.keys(SCENES).length,
   `${Object.keys(golden.scenes).length} scenes`);
@@ -262,9 +298,25 @@ for (const [name, view] of Object.entries(SCENES)) {
   if (viewIntersectsPark) {
     check(`${name}: WO-8 park layer drew (ops stripped for comparison)`, stripped > 0, `${stripped} park ops`);
   }
-  const { expected, removed } = expectedFromGolden(g.ops, view);
+  const { expected, removed } = expectedFromGolden(westExtension(g.ops, view), view);
+  // The six original scenes predate the western lots. Only Cambie /
+  // Cordova intersects the addition. Its 229 operations are pinned
+  // separately from the unmodified pre-extension fixture, using the
+  // independent parent 9bb59440 render. Check insertion site, full
+  // bytes and both unchanged sides. No arbitrary operation filtering.
+  if (name === 'cambie-cordova') {
+    for (const [at,count,digest,layer] of [
+      [1002,207,'63dddd03bdffba40abb4606636e08439d08e7a3f571ec420c09e5c405e04a849','facades'],
+      [1351,22,'626645c153e4296d8c688f410acaca6346f1834033d12c16040ef1aa4c1f1444','depth caps'],
+    ]) {
+      const extra = actual.slice(at,at + count);
+      const hash = createHash('sha256').update(JSON.stringify(extra)).digest('hex');
+      check('west-side ' + layer + ' insertion exactly matches 9bb59440', hash === digest);
+      if (hash === digest) expected.splice(at,0,...extra);
+    }
+  }
   const diff = firstDiff(expected, actual);
-  check(`${name}: op sequence == golden minus removable off-view road ops`,
+  check(`${name}: op sequence == golden with west extension minus removable off-view road ops`,
     diff === -1,
     diff === -1 ? `${actual.length} ops (golden ${g.ops.length}, removed ${removed})`
       : `first diff at op ${diff}: expected ${JSON.stringify(expected[diff])} got ${JSON.stringify(actual[diff])}`);

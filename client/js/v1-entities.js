@@ -1224,7 +1224,7 @@ export function planRideParking(specs = RIDE_SPECS) {
 function init(entityContext) {
   context = entityContext;
   const spawn = Map.spawnPoints[0];
-  const hastings = Map.streets[2];
+  const hastings = Map.namedRoads.hastings;
   rides = planRideParking();
   // Bases and start points snap to open street (snapServiceBase):
   // the raw offsets put 6 of these 8 inside building geometry.
@@ -1734,7 +1734,7 @@ function patrol(vehicle, dt, scale) {
   vehicle.x += vehicle.direction * vehicle.speed * scale * dt;
   if (vehicle.x > Map.width - 100) vehicle.direction = -1;
   if (vehicle.x < 100) vehicle.direction = 1;
-  if (Math.abs(vehicle.x - Map.crossStreets[4].centerX) < 8) vehicle.y += 35;
+  if (Math.abs(vehicle.x - Map.namedRoads.mainStreet.centerX) < 8) vehicle.y += 35;
   vehicle.y = Math.max(40, Math.min(Map.height - 40, vehicle.y));
 }
 

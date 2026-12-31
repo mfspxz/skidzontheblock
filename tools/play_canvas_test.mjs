@@ -121,7 +121,7 @@ async function run() {
       for (const cb of work) cb(i*50);
       i++;
       if (faults.length) throw new Error('frame fault');
-      if (i%5===0) await new Promise(resolve=>setImmediate(resolve));
+      await new Promise(resolve=>setImmediate(resolve));
     }
   }
   function snap(name) {
@@ -140,6 +140,16 @@ async function run() {
   for (const code of ['ArrowRight','ArrowDown','ArrowLeft','ArrowUp']) {
     key('keydown',code); await step(7); key('keyup',code); await step(2); snap(code);
   }
+  // Several characters share this corner. Walk up to Mira using only
+  // keyboard input. Never warp the player or call a mission method.
+  const target = V1.getDebugState().npcs.find(n=>n.id==='mira');
+  assert.ok(target);
+  for (let n=0;n<18 && Math.hypot(target.x-game.player.x,target.y-game.player.y)>32;n++) {
+    const dx=target.x-game.player.x, dy=target.y-game.player.y;
+    const code=Math.abs(dx)>Math.abs(dy) ? (dx>0?'ArrowRight':'ArrowLeft') : (dy>0?'ArrowDown':'ArrowUp');
+    key('keydown',code); await step(1); key('keyup',code);
+  }
+  console.log('Mira distance', Math.hypot(target.x-game.player.x,target.y-game.player.y));
   key('keydown','KeyE'); await step(1); key('keyup','KeyE'); await step(3); snap('interact');
   assert.equal(frames[0].mission,'start');
   assert.equal(frames[0].soup,0);

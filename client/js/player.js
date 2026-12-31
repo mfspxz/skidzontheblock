@@ -8,7 +8,8 @@ import { createRide } from './v1-rides.js';
 import { contentHash } from './systems/sync.js';
 import { gameBus, BUS_EVENTS } from './systems/bus.js';
 import { simulateNight } from './sleep.js';
-import { currentAppearance } from './systems/appearance.js';
+import { Sprites } from './assets.js';
+import { LOOKS, currentAppearance } from './systems/appearance.js';
 import { slopeSpeedFactor } from './elevation.js'; // TOPOGRAPHY (2026-11-23): slope physics
 
 const HALF_WIDTH = 6;
@@ -215,10 +216,9 @@ export const Player = {
 
     // Closure Lane F, Unit 4: the figure paints from the
     // appearance module — the chosen look's six slots, and
-    // the store outfit (if owned) re-trims the torso. Look #1
-    // is this figure's original literals, so an uncustomised
-    // runner renders exactly as before. The backing rects and
-    // the face ink stay literal: they are the silhouette.
+    // the store outfit (if owned) re-trims the torso. Default
+    // runners use their directional PNGs. Every selected palette
+    // and store outfit keeps the customised procedural figure.
     const appearance = currentAppearance();
     const look = appearance.look;
     const outfit = appearance.cosmetics.outfit;
@@ -237,72 +237,79 @@ export const Player = {
     ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
     ctx.fillRect(-17, 9, 34, 5);
 
-    ctx.fillStyle = look.boots;
-    ctx.fillRect(-14, 5, 12, 6);
-    ctx.fillRect(2, 5, 12, 6);
+    const moving = this.vx !== 0 || this.vy !== 0;
+    const stride = Math.abs(this.vx) >= Math.abs(this.vy) ? this.x : this.y;
+    const frame = moving ? (Math.floor(stride / 12) & 1) : 0;
+    const useArt = look.id === LOOKS[0].id && !outfit;
+    const sprite = 'gen:people_player_skid_' + this.facing + '_' + frame;
+    if (!useArt || !Sprites.draw(ctx, sprite, -24, -53, 48, 64)) {
+      ctx.fillStyle = look.boots;
+      ctx.fillRect(-14, 5, 12, 6);
+      ctx.fillRect(2, 5, 12, 6);
 
-    ctx.fillStyle = look.pants;
-    ctx.fillRect(-12, -8, 10, 14);
-    ctx.fillRect(2, -8, 10, 14);
+      ctx.fillStyle = look.pants;
+      ctx.fillRect(-12, -8, 10, 14);
+      ctx.fillRect(2, -8, 10, 14);
 
-    ctx.fillStyle = '#17151f';
-    ctx.fillRect(-16, -30, 32, 24);
-    ctx.fillStyle = outfitBody || look.torso;
-    ctx.fillRect(-14, -30, 28, 22);
-    ctx.fillStyle = trim;
-    ctx.fillRect(-12, -28, 5, 18);
-    // The chest emblem (front only — the back gets the panel).
-    if (this.facing !== 'up') {
       ctx.fillStyle = '#17151f';
-      ctx.fillRect(3, -26, 9, 9);
+      ctx.fillRect(-16, -30, 32, 24);
+      ctx.fillStyle = outfitBody || look.torso;
+      ctx.fillRect(-14, -30, 28, 22);
       ctx.fillStyle = trim;
-      ctx.fillRect(5, -24, 2, 2);
-      ctx.fillRect(8, -24, 2, 2);
-      ctx.fillRect(6, -21, 3, 2);
-    } else {
-      ctx.fillStyle = trim;
-      ctx.fillRect(-2, -28, 4, 18);
-    }
-    ctx.fillStyle = outfitBody || look.torso;
-    ctx.fillRect(-19, -27, 5, 15);
-    ctx.fillRect(14, -27, 5, 15);
-    ctx.fillStyle = look.skin;
-    ctx.fillRect(-19, -13, 5, 5);
-    ctx.fillRect(14, -13, 5, 5);
+      ctx.fillRect(-12, -28, 5, 18);
+      // The chest emblem (front only — the back gets the panel).
+      if (this.facing !== 'up') {
+        ctx.fillStyle = '#17151f';
+        ctx.fillRect(3, -26, 9, 9);
+        ctx.fillStyle = trim;
+        ctx.fillRect(5, -24, 2, 2);
+        ctx.fillRect(8, -24, 2, 2);
+        ctx.fillRect(6, -21, 3, 2);
+      } else {
+        ctx.fillStyle = trim;
+        ctx.fillRect(-2, -28, 4, 18);
+      }
+      ctx.fillStyle = outfitBody || look.torso;
+      ctx.fillRect(-19, -27, 5, 15);
+      ctx.fillRect(14, -27, 5, 15);
+      ctx.fillStyle = look.skin;
+      ctx.fillRect(-19, -13, 5, 5);
+      ctx.fillRect(14, -13, 5, 5);
 
-    ctx.fillStyle = '#17151f';
-    ctx.fillRect(-12, -53, 24, 21);
-    ctx.fillStyle = look.skin;
-    ctx.fillRect(-10, -50, 20, 16);
-    // The cap: crown in the look's hair slot, brim by facing.
-    ctx.fillStyle = look.hair;
-    ctx.fillRect(-12, -53, 24, 9);
-    if (this.facing === 'down') ctx.fillRect(-14, -45, 28, 4);
-    else if (this.facing === 'left') ctx.fillRect(-16, -45, 10, 4);
-    else if (this.facing === 'right') ctx.fillRect(6, -45, 10, 4);
-
-    ctx.fillStyle = '#24202a';
-    if (this.facing === 'up') {
-      ctx.fillStyle = look.hair;
+      ctx.fillStyle = '#17151f';
+      ctx.fillRect(-12, -53, 24, 21);
+      ctx.fillStyle = look.skin;
       ctx.fillRect(-10, -50, 20, 16);
-      ctx.fillStyle = '#56353a';
-      ctx.fillRect(-4, -38, 8, 3);
-    } else if (this.facing === 'left') {
-      ctx.fillRect(-8, -44, 3, 3);
-      ctx.fillRect(-9, -39, 4, 2);
-    } else if (this.facing === 'right') {
-      ctx.fillRect(5, -44, 3, 3);
-      ctx.fillRect(5, -39, 4, 2);
-    } else {
-      ctx.fillRect(-6, -44, 3, 3);
-      ctx.fillRect(3, -44, 3, 3);
-      ctx.fillRect(-2, -38, 5, 2);
-      // The 'EV' mark on the cap's front panel, in the trim —
-      // the store's retrim re-skins the mark with the outfit.
-      ctx.fillStyle = '#17151f';
-      ctx.fillRect(-6, -52, 12, 7);
-      ctx.fillStyle = trim;
-      for (const [px, py] of EV_MARK) ctx.fillRect(-4 + px, -51 + py, 1, 1);
+      // The cap: crown in the look's hair slot, brim by facing.
+      ctx.fillStyle = look.hair;
+      ctx.fillRect(-12, -53, 24, 9);
+      if (this.facing === 'down') ctx.fillRect(-14, -45, 28, 4);
+      else if (this.facing === 'left') ctx.fillRect(-16, -45, 10, 4);
+      else if (this.facing === 'right') ctx.fillRect(6, -45, 10, 4);
+
+      ctx.fillStyle = '#24202a';
+      if (this.facing === 'up') {
+        ctx.fillStyle = look.hair;
+        ctx.fillRect(-10, -50, 20, 16);
+        ctx.fillStyle = '#56353a';
+        ctx.fillRect(-4, -38, 8, 3);
+      } else if (this.facing === 'left') {
+        ctx.fillRect(-8, -44, 3, 3);
+        ctx.fillRect(-9, -39, 4, 2);
+      } else if (this.facing === 'right') {
+        ctx.fillRect(5, -44, 3, 3);
+        ctx.fillRect(5, -39, 4, 2);
+      } else {
+        ctx.fillRect(-6, -44, 3, 3);
+        ctx.fillRect(3, -44, 3, 3);
+        ctx.fillRect(-2, -38, 5, 2);
+        // The 'EV' mark on the cap's front panel, in the trim —
+        // the store's retrim re-skins the mark with the outfit.
+        ctx.fillStyle = '#17151f';
+        ctx.fillRect(-6, -52, 12, 7);
+        ctx.fillStyle = trim;
+        for (const [px, py] of EV_MARK) ctx.fillRect(-4 + px, -51 + py, 1, 1);
+      }
     }
 
     // The store fold, worn: an owned title rides over the

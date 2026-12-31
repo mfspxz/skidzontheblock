@@ -15,9 +15,61 @@ const SFX = {
   click: 'soundtrack/click.wav',
 };
 
+// Short, locally generated foley. A single PCM clip per action reuses
+// the existing Audio channel, gesture gate and persisted gain controls.
+// Nothing here draws from the simulation's random stream.
+const FOLEY_MS = { spray: 205, rattle: 122, board: 245, alight: 273, refused: 124 };
+const foley = new Map();
+
+function foleyClip(id) {
+  const rate = 22050;
+  const count = Math.round(rate * FOLEY_MS[id] / 1000);
+  const bytes = new Uint8Array(44 + 2 * count);
+  const out = new DataView(bytes.buffer);
+  const u16 = (i, v) => out.setUint16(i, v, true);
+  const u32 = (i, v) => out.setUint32(i, v, true);
+  function label(i, s) {
+    for (let k = 0; k < s.length; k++) bytes[i + k] = s.charCodeAt(k);
+  }
+  label(0, 'RIFF'); u32(4, bytes.length - 8); label(8, 'WAVEfmt ');
+  u32(16, 16); u16(20, 1); u16(22, 1); u32(24, rate);
+  u32(28, rate * 2); u16(32, 2); u16(34, 16);
+  label(36, 'data'); u32(40, count * 2);
+  let seed = 0x6e482d;
+  let low = 0;
+  let body = 0;
+  for (let i = 0; i < count; i++) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const noise = seed / 2147483648 - 1;
+    low += 0.37 * (noise - low);
+    body += 0.069 * (low - body);
+    const t = i / rate;
+    const snap = (at, fall) => t < at ? 0 : Math.exp(-(t - at) / fall);
+    const air = low - body;
+    const edge = noise - low;
+    let sample;
+    if (id === 'spray') {
+      sample = 0.65 * body * snap(0, 0.018) + (0.15 * edge + 0.42 * air) * snap(0.009, 0.19);
+    } else if (id === 'rattle') {
+      sample = (0.4 * edge + 0.35 * air) * (snap(0, 0.011) + 0.8 * snap(0.043, 0.009) + 0.5 * snap(0.079, 0.012));
+    } else if (id === 'refused') {
+      sample = (body + 0.2 * air) * (snap(0, 0.025) + snap(0.061, 0.021));
+    } else {
+      // Door piston then latch on entry, latch then vent on exit.
+      const closing = id === 'board';
+      sample = 0.38 * air * snap(closing ? 0 : 0.037, 0.12)
+        + 1.65 * body * snap(closing ? 0.158 : 0, 0.035);
+    }
+    const fade = Math.min(1, i / 35, (count - 1 - i) / 350);
+    out.setInt16(44 + 2 * i, 28672 * fade * Math.max(-1, Math.min(1, sample)), true);
+  }
+  return 'data:audio/wav;base64,' + btoa(String.fromCharCode(...bytes));
+}
+
 let unlocked = false;
 let muted = false;
 let voice = null;
+let sceneCue = null;
 let failed = false;
 
 // --- player audio prefs (Closure Lane F, Unit 5) --------------
@@ -45,10 +97,22 @@ function persistPrefs() {
   } catch { /* same refusal rule: never let a prefs write break sound */ }
 }
 
+// The scene owns its existing media and lifetime. This binding only
+// scales its gain and follows mute, without starting or restarting it.
+function bindSceneCue(element) {
+  sceneCue = element;
+  if (sceneCue) {
+    sceneCue.volume = 0.24 * volume;
+    sceneCue.muted = muted;
+  }
+}
+
 function setVolume(value) {
   if (!Number.isFinite(value)) return volume;
   volume = Math.max(0, Math.min(1, value));
   if (voice) voice.volume = BASE_LEVELS.voice * volume;
+  if (sceneCue) sceneCue.volume = 0.24 * volume;
+  for (const sound of foley.values()) sound.volume = BASE_LEVELS.sfx * volume;
   persistPrefs();
   return volume;
 }
@@ -59,7 +123,26 @@ function unlock() {
 }
 
 function play(id) {
-  if (!SFX[id] || !unlocked) return false;
+  if (Object.prototype.hasOwnProperty.call(FOLEY_MS, id)) {
+    if (!unlocked || muted || volume === 0 || typeof Audio === 'undefined') return false;
+    try {
+      let sound = foley.get(id);
+      if (!sound) {
+        sound = new Audio(foleyClip(id));
+        foley.set(id, sound);
+      }
+      if (!sound.paused && !sound.ended) return false;
+      if (sound.currentTime) sound.currentTime = 0;
+      sound.volume = BASE_LEVELS.sfx * volume;
+      sound.muted = false;
+      sound.play().catch(() => { failed = true; });
+      return true;
+    } catch (_) {
+      failed = true;
+      return false;
+    }
+  }
+  if (!SFX[id] || !unlocked || typeof Audio === 'undefined') return false;
   const sound = new Audio(ROOT + SFX[id]);
   sound.volume = (id === 'warning' ? BASE_LEVELS.warning : BASE_LEVELS.sfx) * volume;
   sound.muted = muted;
@@ -68,7 +151,7 @@ function play(id) {
 }
 
 function playVoice(path, pitch = 1) {
-  if (!unlocked || !path) return false;
+  if (!unlocked || !path || typeof Audio === 'undefined') return false;
   if (voice) {
     voice.pause();
     voice.src = '';
@@ -87,6 +170,8 @@ function toggleMute() {
   muted = !muted;
   persistPrefs();
   if (voice) voice.muted = muted;
+  if (sceneCue) sceneCue.muted = muted;
+  for (const sound of foley.values()) sound.muted = muted;
   return muted;
 }
 
@@ -100,10 +185,12 @@ function status() {
   };
 }
 
-window.addEventListener('keydown', unlock, { passive: true });
-window.addEventListener('pointerdown', unlock, { passive: true });
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('keydown', unlock, { passive: true });
+  window.addEventListener('pointerdown', unlock, { passive: true });
+}
 
 export const AudioSFX = {
-  unlock, play, playVoice, toggleMute, status,
+  unlock, play, playVoice, toggleMute, status, bindSceneCue,
   setVolume, getVolume: () => volume, isMuted: () => muted,
 };

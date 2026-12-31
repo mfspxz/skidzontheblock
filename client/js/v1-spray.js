@@ -1,13 +1,20 @@
 import { Input } from './input.js';
 import { Map } from './map.js';
 import { Player } from './player.js';
+import { AudioSFX } from './audio.js';
 
 const PALETTE = ['#e927a9', '#28d6dc', '#ff941f', '#f5e84a', '#f1f0d8', '#171426'];
+const COLOURS = ['PINK', 'CYAN', 'ORANGE', 'YELLOW', 'PAPER', 'INK'];
 const PANEL = { x: 160, y: 88, width: 640, height: 360 };
 const strokes = new globalThis.Map(); // built-in Map — the imported game Map shadows the global (U-007 repair)
 let context = null;
 let active = null;
-let pointer = { x: 0, y: 0, down: false };
+const pointer = { x: 0, y: 0, down: false, sounded: false };
+
+function releasePointer() {
+  pointer.down = false;
+  pointer.sounded = false;
+}
 
 function init(entityContext) {
   context = entityContext;
@@ -17,7 +24,9 @@ function init(entityContext) {
     updatePointer(event);
   });
   canvas.addEventListener('pointermove', updatePointer);
-  window.addEventListener('pointerup', () => { pointer.down = false; });
+  window.addEventListener('pointerup', releasePointer);
+  window.addEventListener('pointercancel', releasePointer);
+  window.addEventListener('blur', releasePointer);
 }
 
 function updatePointer(event) {
@@ -80,19 +89,22 @@ function start() {
 
 function finish() {
   if (!active) return false;
-  if (active.points.length > 0) {
+  const painted = active.points.length > 0;
+  if (painted) {
     const wallStrokes = strokes.get(active.wall.id) || [];
     wallStrokes.push({ color: PALETTE[active.colorIndex], points: active.points.slice() });
     strokes.set(active.wall.id, wallStrokes);
   }
   active = null;
-  context.notify('Fresh municipal art applied directly over the previous municipal art.');
+  releasePointer();
+  context.notify(painted ? 'Fresh municipal art applied directly over the previous municipal art.' : 'No paint applied.');
   return true;
 }
 
 function cancel() {
   if (!active) return false;
   active = null;
+  releasePointer();
   context.notify('Spray cancelled. The wall remains disappointingly legal-looking.');
   return true;
 }
@@ -100,6 +112,7 @@ function cancel() {
 function cycleColor() {
   if (!active) return false;
   active.colorIndex = (active.colorIndex + 1) % PALETTE.length;
+  AudioSFX.play('rattle');
   return true;
 }
 
@@ -139,6 +152,12 @@ function addPoint(panelX, panelY) {
   const previous = active.points[active.points.length - 1];
   if (previous && Math.hypot(previous[0] - point[0], previous[1] - point[1]) < 2) return false;
   active.points.push(point);
+  // Both pointermove and the fixed update can reach addPoint. The
+  // first accepted mark owns the sound for the entire press.
+  if (pointer.down && !pointer.sounded) {
+    pointer.sounded = true;
+    AudioSFX.play('spray');
+  }
   return true;
 }
 
@@ -159,10 +178,14 @@ function drawStroke(ctx, stroke, matrix = null) {
   ctx.stroke();
 }
 
-function drawWorld(ctx) {
+function drawWorld(ctx, camera = { x: 0, y: 0 }) {
+  if (!strokes.size) return;
+  ctx.save();
+  ctx.translate(-camera.x, -camera.y);
   for (const wallStrokes of strokes.values()) {
     for (const stroke of wallStrokes) drawStroke(ctx, stroke);
   }
+  ctx.restore();
 }
 
 function drawOverlay(ctx) {
@@ -208,6 +231,7 @@ function drawOverlay(ctx) {
   ctx.fillStyle = PALETTE[active.colorIndex];
   ctx.fillRect(ctx.canvas.width / 2 - 50, 50, 100, 18);
   ctx.fillStyle = '#f1f0d8';
+  ctx.fillText(COLOURS[active.colorIndex], ctx.canvas.width / 2 + 92, 64);
   ctx.fillText(active.wall.name.toUpperCase(), ctx.canvas.width / 2, 82);
 }
 

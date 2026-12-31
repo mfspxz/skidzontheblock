@@ -350,7 +350,7 @@ function drawWorld(ctx, camera) {
   ctx.restore();
 }
 
-function drawOverlay(ctx) {
+function drawOverlay(ctx, topStack = 66) {
   if (game && game.state !== 'play') return;
   const width = ctx.canvas.width, height = ctx.canvas.height;
   const s = suspicion();
@@ -359,25 +359,30 @@ function drawOverlay(ctx) {
   ctx.font = 'bold 11px "Courier New", monospace';
   ctx.textAlign = 'left';
   ctx.fillStyle = 'rgba(7,6,11,0.8)';
+  // The grid HUD and status text occupy the original left-hand slot.
+  // Keep the six lamps beside the status, clear of the right-hand minimap.
+  ctx.save();
+  ctx.translate(Math.round(width * 0.44) - 8, topStack + 8 - 72);
   ctx.fillRect(8, 72, 190, 30);
   ctx.fillStyle = '#cfc5a5';
   ctx.fillText('LAW', 14, 84);
   for (let i = 0; i < 6; i += 1) {
-    const x = 44 + i * 16;
+    const x = 54 + i * 16;
     ctx.fillStyle = i < level ? '#ff2e9a' : '#3a3548';
     ctx.beginPath();
-    ctx.arc(x, 87, 5, 0, Math.PI * 2);
+    ctx.arc(x, 82, 5, 0, Math.PI * 2);
     ctx.fill();
     if (i < level) {
       ctx.fillStyle = '#171426';
-      ctx.fillRect(x - 2, 86, 1.5, 2);
-      ctx.fillRect(x + 1, 86, 1.5, 2);
+      ctx.fillRect(x - 2, 81, 1.5, 2);
+      ctx.fillRect(x + 1, 81, 1.5, 2);
     }
   }
   ctx.fillStyle = level >= 3 ? '#ef1e50' : '#cfc5a5';
   ctx.fillText(LEVEL_NAMES[level].toUpperCase(), 14, 98);
 
-  let y = 112;
+  ctx.restore();
+  let y = topStack + 62;
   ctx.textAlign = 'center';
   for (const t of toasts) {
     const alpha = Math.min(1, t.t);

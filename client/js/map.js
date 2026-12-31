@@ -1,5 +1,6 @@
 // DTES street grid, real building footprints, collision, transit, and camera.
 import { CONFIG } from './config.js';
+import { AudioSFX } from './audio.js';
 import { DTES_DATA } from './dtes-places.js';
 import { DTES_BUILDINGS, DTES_ALLEYS } from './dtes-geometry.js';
 import { PARKS, BLOOD_ALLEY } from './parks.js';
@@ -1152,25 +1153,27 @@ function drawBuilding(ctx, building) {
     for (let i = 1; i < rp.length; i += 1) ctx.lineTo(rp[i][0], rp[i][1]);
     ctx.closePath();
     ctx.clip();
-    ctx.drawImage(artImg, r.x, r.y, r.width, r.height);
+    const painted = Sprites.drawImage(ctx, artImg, r.x, r.y, r.width, r.height);
     ctx.restore();
-    tracePolygon(ctx, building.points);
-    ctx.strokeStyle = '#30383b';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    if (building.name !== 'DTES building' && building.bounds.width > 5.625 * PIXELS_PER_METER && building.bounds.height > 4.375 * PIXELS_PER_METER) {
-      const alpha = labelAlpha(building.center.x, building.center.y, camera);
-      if (alpha > 0) {
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.font = '8px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillStyle = 'rgba(238,220,170,0.55)';
-        ctx.fillText(building.name.toUpperCase().slice(0, 25), building.center.x, building.center.y - H + 22);
-        ctx.restore();
+    if (painted) {
+      tracePolygon(ctx, building.points);
+      ctx.strokeStyle = '#30383b';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      if (building.name !== 'DTES building' && building.bounds.width > 5.625 * PIXELS_PER_METER && building.bounds.height > 4.375 * PIXELS_PER_METER) {
+        const alpha = labelAlpha(building.center.x, building.center.y, camera);
+        if (alpha > 0) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.font = '8px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(238,220,170,0.55)';
+          ctx.fillText(building.name.toUpperCase().slice(0, 25), building.center.x, building.center.y - H + 22);
+          ctx.restore();
+        }
       }
+      return;
     }
-    return;
   }
   // Façade body at the true footprint.
   tracePolygon(ctx, building.points);
@@ -1338,14 +1341,16 @@ function drawDepthCaps(ctx, view) {
       // the building's own face.
       const artKey = buildingArtKey(building);
       const artImg = artKey ? Sprites.get(`building:${artKey}`) : null;
+      let capDrawn = false;
       if (artImg) {
         const r = buildingArtRect(building);
         ctx.save();
         tracePolygon(ctx, cap);
         ctx.clip();
-        ctx.drawImage(artImg, r.x, r.y, r.width, r.height);
+        capDrawn = Sprites.drawImage(ctx, artImg, r.x, r.y, r.width, r.height);
         ctx.restore();
-      } else {
+      }
+      if (!capDrawn) {
         tracePolygon(ctx, cap);
         ctx.fillStyle = building.roof?.color || building.color;
         ctx.fill();
@@ -1386,11 +1391,11 @@ function drawNamedAlleyArt(ctx, view) {
   const [piss, ashtrey] = NAMED_ALLEYS;
   if (isVisible({ x: piss.x1, y: piss.y - 8 * M, width: piss.x2 - piss.x1, height: 16 * M }, view)) {
     const img = Sprites.get('alley:piss-alley');
-    if (img) ctx.drawImage(img, piss.x1, piss.y - 8 * M, piss.x2 - piss.x1, 16 * M);
+    if (img) Sprites.drawImage(ctx, img, piss.x1, piss.y - 8 * M, piss.x2 - piss.x1, 16 * M);
   }
   if (isVisible({ x: ashtrey.x1, y: ashtrey.y - 16 * M, width: ashtrey.x2 - ashtrey.x1, height: 21 * M }, view)) {
     const img = Sprites.get('alley:ashtrey-alley');
-    if (img) ctx.drawImage(img, ashtrey.x1, ashtrey.y - 16 * M, ashtrey.x2 - ashtrey.x1, 21 * M);
+    if (img) Sprites.drawImage(ctx, img, ashtrey.x1, ashtrey.y - 16 * M, ashtrey.x2 - ashtrey.x1, 21 * M);
   }
 }
 
@@ -1436,9 +1441,7 @@ function drawParkArt(ctx, view) {
     const rect = park.rect;
     if (!isVisible(rect, view)) continue;
     const img = Sprites.get(`park:${park.id}`);
-    if (img) {
-      ctx.drawImage(img, rect.x, rect.y, rect.width, rect.height);
-    } else {
+    if (!img || !Sprites.drawImage(ctx, img, rect.x, rect.y, rect.width, rect.height)) {
       ctx.fillStyle = '#2e4a2f';
       ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
       patternFill(ctx, 'grass', rect.x, rect.y, rect.width, rect.height, 0.35);
@@ -1480,9 +1483,7 @@ function drawParkArt(ctx, view) {
     ctx.translate(alley.cx, alley.cy);
     ctx.rotate(alley.angle);
     const img = Sprites.get(`park:${alley.id}`);
-    if (img) {
-      ctx.drawImage(img, -alley.length / 2, -alley.width / 2, alley.length, alley.width);
-    } else {
+    if (!img || !Sprites.drawImage(ctx, img, -alley.length / 2, -alley.width / 2, alley.length, alley.width)) {
       ctx.fillStyle = '#3a4145';
       ctx.fillRect(-alley.length / 2, -alley.width / 2, alley.length, alley.width);
       patternFill(ctx, 'asphalt', -alley.length / 2, -alley.width / 2, alley.length, alley.width, 0.35);
@@ -1519,9 +1520,7 @@ function drawMachine001(ctx, view) {
   ctx.ellipse(m.x, m.y - 4, m.width / 2, 7, 0, 0, Math.PI * 2);
   ctx.fill();
   const img = Sprites.get('machine-001:sprite');
-  if (img) {
-    ctx.drawImage(img, rect.x, rect.y, rect.width, rect.height);
-  } else {
+  if (!img || !Sprites.drawImage(ctx, img, rect.x, rect.y, rect.width, rect.height)) {
     ctx.fillStyle = '#171a1e';
     ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
     ctx.strokeStyle = 'rgba(240,235,210,0.35)';
@@ -1555,9 +1554,7 @@ function drawStorefrontCards(ctx, view) {
     ctx.ellipse(card.x + card.width / 2, card.y + card.height - 4, card.width / 2, 7, 0, 0, Math.PI * 2);
     ctx.fill();
     const img = Sprites.get(`building:${card.key}`);
-    if (img) {
-      ctx.drawImage(img, card.x, card.y, card.width, card.height);
-    } else {
+    if (!img || !Sprites.drawImage(ctx, img, card.x, card.y, card.width, card.height)) {
       ctx.fillStyle = '#171a1e';
       ctx.fillRect(card.x, card.y, card.width, card.height);
       ctx.strokeStyle = 'rgba(240,235,210,0.35)';
@@ -1793,6 +1790,11 @@ function stepTransit(dt, target, hour = BUS_DEFAULT_HOUR) {
   const { vehicles } = updateTransit(transitClient, dt, Date.now(), hour);
   transitVehicles = vehicles;
   const events = updateBoarding(transitClient.boarding, vehicles, busStops, transitClient.cfg);
+  // The fare and boarding records can share a tick. Play one cue for
+  // the transition only, never for every frame while the bus dwells.
+  if (events.some(e => e.type === 'boarded')) AudioSFX.play('board');
+  else if (events.some(e => e.type === 'alighted')) AudioSFX.play('alight');
+  else if (events.some(e => e.type === 'fare-refused')) AudioSFX.play('refused');
   if (transitClient.boarding.phase === 'riding' && target) {
     const pos = ridePosition(transitClient.boarding, vehicles);
     if (pos) {

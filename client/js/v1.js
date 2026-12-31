@@ -1,3 +1,5 @@
+import { GeneratedArt, Sprites } from './assets.js';
+import { inView } from './art-runtime.js';
 import { CONFIG } from './config.js';
 import { Input, touchControlsLikely } from './input.js';
 import { Map } from './map.js';
@@ -21,7 +23,6 @@ import { gameBus } from './systems/bus.js';
 import { Merch } from './v1-merch.js';
 
 const INTERACT_RANGE = 78;
-const images = {};
 let state = null;
 let npcs = [];
 let dog = null;
@@ -136,25 +137,9 @@ function init(game) {
     { x: hastings.x + 100, y: hastings.y + 20, dug: false, reward: 'cash' },
   ];
   puddles = [pointOffset(spawn, 60, 20), pointOffset(hastings, -120, 10)];
-  loadArt();
   UI.showPrompt(touchControlsLikely()
     ? 'Stick move · USE interact · ACT action · RUN sprint (hold) · MUTE sound'
     : 'WASD move · E interact · Space action · Shift sprint · M sound');
-}
-
-function loadArt() {
-  const sources = {
-    hustler: 'assets/art/characters/hustler/hustler_down_0.svg',
-    passenger: 'assets/art/characters/delivery_transit/transit_passenger_rain.svg',
-    commercial: 'assets/art/characters/delivery_transit/transit_passenger_commercial.svg',
-    courier: 'assets/art/characters/delivery_transit/delivery_worker_cedar.svg',
-    rush: 'assets/art/characters/delivery_transit/delivery_worker_rush.svg',
-  };
-  for (const [id, src] of Object.entries(sources)) {
-    const image = new Image();
-    image.src = src;
-    images[id] = image;
-  }
 }
 
 function beforeUpdate(_dt, game) {
@@ -1337,10 +1322,9 @@ function draw(ctx, camera) {
 }
 
 function drawPerson(ctx, npc) {
-  const image = images[npc.image];
-  if (image?.complete && image.naturalWidth > 0) {
-    ctx.drawImage(image, Math.round(npc.x - 16), Math.round(npc.y - 40), 32, 48);
-  } else {
+  const x = Math.round(npc.x - 16), y = Math.round(npc.y - 40);
+  const portrait = npc.id === 'eileen' && Sprites.draw(ctx, 'gen:people_eileen_down_0', x, y, 32, 48);
+  if (!portrait && !Sprites.draw(ctx, 'story:' + npc.image, x, y, 32, 48)) {
     // RENDERER-SPEC §4.2: the fallback figure fills the
     // same 32x48 box the sprite path draws — a missing
     // sprite must not shrink the person.
@@ -1438,6 +1422,13 @@ function drawRides(ctx) {
 }
 
 function drawRideGlyph(ctx, ride, x, y) {
+  if (!inView(ctx, x - 20, y - 20, 40, 40)) return;
+  const id = ride.id.startsWith('vendor-bike') ? 'vendor-bike' : ride.id;
+  // The player is drawn separately. Use the empty frame under the
+  // rider so a second baked-in character never masks their cosmetics.
+  const facing = state.mounted && state.rideEntity === ride ? Player.facing : undefined;
+  const key = GeneratedArt.rideKey(id, facing);
+  if (Sprites.has(key) && Sprites.draw(ctx, key, x - 16, y - 16, 32, 32)) return;
   ctx.lineWidth = 3;
   if (ride.id === 'bicycle' || ride.id.startsWith('vendor-bike')) {
     ctx.strokeStyle = '#28d6dc';
@@ -1475,16 +1466,18 @@ function drawRideGlyph(ctx, ride, x, y) {
 }
 
 function drawDog(ctx) {
-  ctx.fillStyle = '#b86b3d';
-  ctx.fillRect(dog.x - 12, dog.y - 5, 24, 12);
-  ctx.fillRect(dog.x + 7, dog.y - 13, 12, 12);
-  ctx.fillStyle = '#e6ad67';
-  ctx.fillRect(dog.x + 12, dog.y - 7, 8, 5);
-  ctx.fillStyle = '#171426';
-  ctx.fillRect(dog.x + 15, dog.y - 10, 2, 2);
-  ctx.fillRect(dog.x - 9, dog.y + 7, 4, 6);
-  ctx.fillRect(dog.x + 6, dog.y + 7, 4, 6);
-  ctx.fillRect(dog.x - 16, dog.y - 9, 4, 7);
+  if (!Sprites.draw(ctx, 'gen:critter_dog', dog.x - 16, dog.y - 18, 32, 32)) {
+    ctx.fillStyle = '#b86b3d';
+    ctx.fillRect(dog.x - 12, dog.y - 5, 24, 12);
+    ctx.fillRect(dog.x + 7, dog.y - 13, 12, 12);
+    ctx.fillStyle = '#e6ad67';
+    ctx.fillRect(dog.x + 12, dog.y - 7, 8, 5);
+    ctx.fillStyle = '#171426';
+    ctx.fillRect(dog.x + 15, dog.y - 10, 2, 2);
+    ctx.fillRect(dog.x - 9, dog.y + 7, 4, 6);
+    ctx.fillRect(dog.x + 6, dog.y + 7, 4, 6);
+    ctx.fillRect(dog.x - 16, dog.y - 9, 4, 7);
+  }
   label(ctx, dog.mode === 'friendly' ? 'BRISKET' : dog.mode.toUpperCase(), dog.x, dog.y - 23, '#ff941f');
 }
 
@@ -1534,7 +1527,7 @@ function drawOverlay(ctx) {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#e0f780';
   ctx.font = 'bold 12px monospace';
-  ctx.fillText(`V1 · ${missionText()}`, 24, panelY + 20);
+  ctx.fillText(`${missionText()}`, 24, panelY + 20);
   ctx.fillStyle = '#f1f0d8';
   ctx.fillText(`Soup ${state.inventory.soup} · Phones ${state.inventory.phone} · Brisket ${state.dogTrust}`, 24, panelY + 40);
   if (state.suspicion > 1) {
@@ -1556,15 +1549,18 @@ function drawOverlay(ctx) {
     centered(ctx, state.notice.text, width / 2, stackBase + 226, '#f5e84a', 'bold 14px monospace');
   }
   if (state.dialogue) {
-    panel(ctx, 110, height - 152, width - 220, 116);
+    // Leave the actual (wrapping, scalable) input prompt visible and clickable.
+    const prompt = UI.getLayoutBoxes().find(box => box.id === 'prompt');
+    const base = Math.min(height - 36, (prompt?.y ?? height) - 8);
+    panel(ctx, 110, base - 116, width - 220, 116);
     ctx.textAlign = 'left';
     ctx.fillStyle = '#28d6dc';
     ctx.font = 'bold 15px monospace';
-    ctx.fillText(state.dialogue.speaker, 132, height - 122);
+    ctx.fillText(state.dialogue.speaker, 132, base - 86);
     ctx.fillStyle = '#f1f0d8';
     ctx.font = '14px monospace';
     const lines = wrapText(state.dialogue.text, 74);
-    lines.slice(0, 3).forEach((line, index) => ctx.fillText(line, 132, height - 94 + index * 20));
+    lines.slice(0, 3).forEach((line, index) => ctx.fillText(line, 132, base - 58 + index * 20));
   }
   SROS.drawOverlay(ctx);
   // The interior is a full-screen scene: it draws last,

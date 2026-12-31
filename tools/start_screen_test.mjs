@@ -75,7 +75,10 @@ check('loadArt headless -> null', (await loadArt('assets/machine-001/closeup-pla
 // --- the shell carries the screen ---
 const html = readFileSync(join(client, 'index.html'), 'utf8');
 check('index.html has the start-screen section', html.includes('id="start-screen"'));
-check('index.html shows the closeup art itself', html.includes('src="assets/machine-001/closeup-play-screen.jpg"'));
+check('cabinet sprite fills the start frame', html.includes('src="' + MACHINE_SPRITE.url + '"'));
+check('archived screenshot is never displayed', !html.includes(START_SCREEN_DIALS.closeupUrl));
+check('real cabinet button', html.includes('<button class="cabinet-play"'));
+check('landscape sprite fit', containRect(ss.width, ss.height, 960, 540).w === 360);
 check('index.html loads the start-screen module', html.includes('src="js/start-screen.js"'));
 check('start screen stands in front (z-index above shell)', /#start-screen\s*\{[^}]*z-index:\s*50/.test(html));
 

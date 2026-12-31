@@ -114,7 +114,7 @@ const frameAt = mainSrc.indexOf('function frame(time)');
 ok(frameAt !== -1, 'main.js defines frame(time)');
 const frameSrc = frameAt !== -1 ? mainSrc.slice(frameAt, mainSrc.indexOf('\nfunction boot()', frameAt)) : '';
 const schedAt = frameSrc.indexOf('requestAnimationFrame(frame)');
-const drawAt = frameSrc.indexOf('draw();');
+const drawAt = frameSrc.indexOf('draw(time);');
 ok(schedAt !== -1 && drawAt !== -1 && schedAt < drawAt,
   'frame() schedules the next frame BEFORE draw() — a throw in the body cannot unschedule the future (the pre-fix order fails this)');
 

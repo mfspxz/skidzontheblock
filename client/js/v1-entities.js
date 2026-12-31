@@ -1,3 +1,5 @@
+import { GeneratedArt, Sprites } from './assets.js';
+import { inView as artInView } from './art-runtime.js';
 import { Map } from './map.js';
 import { Player } from './player.js';
 import { AudioSFX } from './audio.js';
@@ -5,7 +7,7 @@ import { createWeatherClient, updateWeather, survivalEffects, vancouverNow } fro
 import {
   createZoneSpawner, dealBarCrowds, dealStallCrowds, dealGrandmothers, dealDealerCourt, dealTribes, dialogueGroupFor,
   dealStreetCorners, dealServiceDoors, dealCongaLines,
-  vendorStateAt, vendorRecordFor, NPC_IDENTITIES,
+  vendorStateAt, vendorRecordFor, NPC_IDENTITIES, getOutfitCanvas,
 } from './npc.js';
 import { streetLifeAt } from './systems/streetlife.js';
 import { reverseOverdose } from './survival.js';
@@ -735,7 +737,7 @@ const POPULATION_COLORS = {
 };
 
 // New per-frame draw, wired by the integration pass and
-// measured (PERF5 caution): simple glyphs for the dealt
+// measured (PERF5 caution): facing-aware art for the dealt
 // population only. Entities.draw stays uncalled as a whole
 // (its ride pass is v1.js's own, U-047) — the traffic,
 // service and legacy-people passes run through drawWorld
@@ -756,7 +758,51 @@ function drawPopulation(ctx) {
     // invisible (probe, receipts/PLAYTEST-NPC-DENSITY.md).
     ...stallCrowdBodies, ...grandmotherBodies, ...courtBodies, ...tribeBodies,
   ].sort((a, b) => a.y - b.y);
-  for (const body of bodies) drawPopulationBody(ctx, body);
+  for (const body of bodies) {
+    if (artInView(ctx, body.x - 128, body.y - 68, 256, 88)) drawPopulationBody(ctx, body);
+  }
+}
+
+// The renderer reads the already-dealt identity. It never rerolls a
+// costume or changes a citizen's role, schedule, or hitbox.
+const FIGURES = Object.freeze({
+  grandmother: 'people_grandma', regular: 'people_pedestrian_a', student: 'people_pedestrian_b',
+  security: 'people_security', law: 'enemy_cop_street', 'pig-cop': 'enemy_pigcop_legacy',
+  vendor: 'people_vendor_stall', outreach: 'people_outreach', dealer: 'people_dealer',
+  connection: 'people_dealer_court', shopper: 'people_shopper', crew: 'people_construction_civil',
+  courier: 'people_courier', musician: 'people_musician', conga: 'people_pedestrian_b',
+});
+const FACING_ROWS = ['down', 'up', 'left', 'right'];
+function bodyFacing(body) {
+  if (FACING_ROWS.includes(body.facing)) return body.facing;
+  const a = Number.isFinite(body.facing) ? body.facing : Math.atan2(body.vy || 0, body.vx || 0);
+  if (!Number.isFinite(body.facing) && !body.vx && !body.vy) return 'down';
+  return Math.abs(Math.cos(a)) > Math.SQRT1_2
+    ? (Math.cos(a) < 0 ? 'left' : 'right') : (Math.sin(a) < 0 ? 'up' : 'down');
+}
+
+function drawStreetFigure(ctx, body) {
+  const dir = bodyFacing(body), x = Math.round(body.x - 16), y = Math.round(body.y - 38);
+  const set = body.outfit?.generated?.set;
+  if (set) {
+    // Draw the dealt 64x96 source slice directly. A missing facing
+    // never invalidates the other three as an all-or-nothing sheet would.
+    const key = GeneratedArt.outfitKey(set, dir);
+    if (Sprites.draw(ctx, key, x, y, 32, 48)) return true;
+    if (Sprites.state(key) === 'loading') return false;
+  }
+  if (body.outfit?.sheetKey) {
+    const sheet = getOutfitCanvas(body);
+    if (sheet) {
+      const h = sheet.height / FACING_ROWS.length;
+      ctx.drawImage(sheet, 0, FACING_ROWS.indexOf(dir) * h, sheet.width, h, x, y, 32, 48);
+      return true;
+    }
+  }
+  const figure = FIGURES[body.type] || FIGURES[body.role];
+  if (!figure) return false;
+  const key = GeneratedArt.key(figure + '_' + dir + '_0');
+  return Sprites.has(key) && Sprites.draw(ctx, key, x, y, 32, 48);
 }
 
 function drawPopulationBody(ctx, body) {
@@ -792,26 +838,28 @@ function drawPopulationBody(ctx, body) {
   // displayed 32x48, feet line unchanged at body.y + 10.
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
   ctx.fillRect(body.x - 13, body.y + 8, 26, 4);
-  ctx.fillStyle = '#17151f';
-  ctx.fillRect(body.x - 10, body.y + 5, 9, 5);
-  ctx.fillRect(body.x + 1, body.y + 5, 9, 5);
-  ctx.fillStyle = '#24202a';
-  ctx.fillRect(body.x - 9, body.y - 4, 8, 10);
-  ctx.fillRect(body.x + 1, body.y - 4, 8, 10);
-  ctx.fillStyle = '#17151f';
-  ctx.fillRect(body.x - 12, body.y - 24, 24, 19);
-  ctx.fillStyle = color;
-  ctx.fillRect(body.x - 10, body.y - 24, 20, 17);
-  ctx.fillRect(body.x - 14, body.y - 22, 4, 12);
-  ctx.fillRect(body.x + 10, body.y - 22, 4, 12);
-  ctx.fillStyle = '#d9a066';
-  ctx.fillRect(body.x - 14, body.y - 11, 4, 4);
-  ctx.fillRect(body.x + 10, body.y - 11, 4, 4);
-  ctx.fillRect(body.x - 8, body.y - 38, 16, 15);
-  ctx.fillStyle = '#d9a066';
-  ctx.fillRect(body.x - 7, body.y - 36, 14, 12);
-  ctx.fillStyle = '#24202a';
-  ctx.fillRect(body.x - 8, body.y - 38, 16, 6);
+  if (!drawStreetFigure(ctx, body)) {
+    ctx.fillStyle = '#17151f';
+    ctx.fillRect(body.x - 10, body.y + 5, 9, 5);
+    ctx.fillRect(body.x + 1, body.y + 5, 9, 5);
+    ctx.fillStyle = '#24202a';
+    ctx.fillRect(body.x - 9, body.y - 4, 8, 10);
+    ctx.fillRect(body.x + 1, body.y - 4, 8, 10);
+    ctx.fillStyle = '#17151f';
+    ctx.fillRect(body.x - 12, body.y - 24, 24, 19);
+    ctx.fillStyle = color;
+    ctx.fillRect(body.x - 10, body.y - 24, 20, 17);
+    ctx.fillRect(body.x - 14, body.y - 22, 4, 12);
+    ctx.fillRect(body.x + 10, body.y - 22, 4, 12);
+    ctx.fillStyle = '#d9a066';
+    ctx.fillRect(body.x - 14, body.y - 11, 4, 4);
+    ctx.fillRect(body.x + 10, body.y - 11, 4, 4);
+    ctx.fillRect(body.x - 8, body.y - 38, 16, 15);
+    ctx.fillStyle = '#d9a066';
+    ctx.fillRect(body.x - 7, body.y - 36, 14, 12);
+    ctx.fillStyle = '#24202a';
+    ctx.fillRect(body.x - 8, body.y - 38, 16, 6);
+  }
   // WO-10: the conga line's cardboard — a sign board on
   // the back, its text legible over the shoulder.
   if (body.signBack) {
@@ -1982,6 +2030,15 @@ function drawRide(ctx, ride) {
   label(ctx, ride.name.toUpperCase(), ride.x, ride.y - 12, ride.color);
 }
 
+const TRAFFIC_ART = Object.freeze({
+  car: 'sedan', taxi: 'taxi', cybertruck: 'cybertruck', transport: 'moving_truck',
+  ups: 'delivery_van', fedex: 'delivery_van', amazon: 'delivery_van', 'canada-post': 'delivery_van',
+});
+const SERVICE_ART = Object.freeze({
+  police: 'cop_car_vpd', ambulance: 'ambulance', fire: 'fire_truck',
+  garbage: 'garbage_truck', engineering: 'engineering_truck', sweeper: 'street_sweeper',
+});
+
 function drawTraffic(ctx, vehicle) {
   const x = vehicle.x;
   const y = vehicle.y;
@@ -1993,74 +2050,77 @@ function drawTraffic(ctx, vehicle) {
   ctx.translate(x, y);
   if (!vehicle.horizontal) ctx.rotate(Math.PI / 2);
   if (vehicle.direction < 0) ctx.rotate(Math.PI);
-  ctx.fillStyle = colors[type] || '#596773';
-  if (type === 'bicycle' || type === 'ebike' || type === 'moto') {
-    ctx.fillRect(-width / 2, -height / 2 + 2, width, height - 4);
-    ctx.fillStyle = '#171426';
-    ctx.beginPath();
-    ctx.arc(-width / 2 + 3, 0, 3, 0, Math.PI * 2);
-    ctx.arc(width / 2 - 3, 0, 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#d9a066';
-    ctx.fillRect(-3, -4, 7, 8);
-    if (type === 'ebike') {
-      ctx.fillStyle = '#46ff7d';
-      ctx.fillRect(-width / 2 + 5, -2, 6, 4);
-    }
-  } else if (type === 'cybertruck') {
-    ctx.beginPath();
-    ctx.moveTo(-width / 2, height * 0.4);
-    ctx.lineTo(-width * 0.35, -height * 0.45);
-    ctx.lineTo(width * 0.2, -height * 0.65);
-    ctx.lineTo(width / 2, -height * 0.1);
-    ctx.lineTo(width * 0.42, height * 0.45);
-    ctx.closePath();
-    ctx.fill();
-  } else {
-    ctx.fillRect(-width / 2, -height / 2, width, height);
-    // Panel shading: sunlit top edge, shadowed lower edge — the
-    // body reads as a pressed-metal volume, not a flat decal.
-    ctx.fillStyle = 'rgba(255,255,255,0.14)';
-    ctx.fillRect(-width / 2, -height / 2, width, 3);
-    ctx.fillStyle = 'rgba(0,0,0,0.25)';
-    ctx.fillRect(-width / 2, height / 2 - 3, width, 3);
-    ctx.fillStyle = '#171426';
-    ctx.fillRect(width * 0.1, -height / 2 + 2, width * 0.28, height - 4);
-    // Windshield glint on the leading edge of the glass.
-    ctx.fillStyle = 'rgba(160,200,220,0.35)';
-    ctx.fillRect(width * 0.1, -height / 2 + 2, width * 0.06, height - 4);
-    ctx.fillStyle = 'rgba(243,236,217,0.25)';
-    ctx.fillRect(-width * 0.35, -height / 2 + 2, width * 0.22, height - 4);
-    // Roof panel: the cached ribbed-metal tile from map.js, laid
-    // between the glasses up close (LOD — flat roof far out).
-    if (Map.getZoom() >= 0.7) {
-      const roof = Map.textures.pattern('metal');
-      if (roof) {
-        ctx.save();
-        ctx.globalAlpha = 0.22;
-        ctx.fillStyle = roof;
-        ctx.fillRect(-width * 0.12, -height / 2 + 2, width * 0.22, height - 4);
-        ctx.restore();
-      }
-    }
-    if (type === 'bus') {
-      ctx.fillStyle = '#28d6dc';
-      for (let i = 0; i < 6; i += 1) ctx.fillRect(-width / 2 + 8 + i * 12, -height / 2 + 4, 8, 5);
-      ctx.fillStyle = '#ff941f';
-      ctx.fillRect(-width / 2, -height / 2, width, 3);
-    }
-    if (type === 'taxi') {
+  const art = type === 'bus' ? (clock.hour >= 19 || clock.hour < 6 ? 'bus_night' : 'bus_day') : TRAFFIC_ART[type];
+  if (!art || !Sprites.draw(ctx, GeneratedArt.vehicleKey(art), -width / 2, -height / 2, width, height)) {
+    ctx.fillStyle = colors[type] || '#596773';
+    if (type === 'bicycle' || type === 'ebike' || type === 'moto') {
+      ctx.fillRect(-width / 2, -height / 2 + 2, width, height - 4);
       ctx.fillStyle = '#171426';
-      ctx.fillRect(-4, -3, 8, 6);
-    }
-    if (type === 'pedicab') {
-      ctx.fillStyle = '#f1f0d8';
-      ctx.fillRect(-width / 2 + 2, -height / 2 - 3, width * 0.6, 3);
-      ctx.strokeStyle = '#f5e84a';
       ctx.beginPath();
-      ctx.arc(-width / 2 + 4, height / 2 + 2, 4, 0, Math.PI * 2);
-      ctx.arc(width / 2 - 4, height / 2 + 2, 4, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.arc(-width / 2 + 3, 0, 3, 0, Math.PI * 2);
+      ctx.arc(width / 2 - 3, 0, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#d9a066';
+      ctx.fillRect(-3, -4, 7, 8);
+      if (type === 'ebike') {
+        ctx.fillStyle = '#46ff7d';
+        ctx.fillRect(-width / 2 + 5, -2, 6, 4);
+      }
+    } else if (type === 'cybertruck') {
+      ctx.beginPath();
+      ctx.moveTo(-width / 2, height * 0.4);
+      ctx.lineTo(-width * 0.35, -height * 0.45);
+      ctx.lineTo(width * 0.2, -height * 0.65);
+      ctx.lineTo(width / 2, -height * 0.1);
+      ctx.lineTo(width * 0.42, height * 0.45);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      ctx.fillRect(-width / 2, -height / 2, width, height);
+      // Panel shading: sunlit top edge, shadowed lower edge — the
+      // body reads as a pressed-metal volume, not a flat decal.
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      ctx.fillRect(-width / 2, -height / 2, width, 3);
+      ctx.fillStyle = 'rgba(0,0,0,0.25)';
+      ctx.fillRect(-width / 2, height / 2 - 3, width, 3);
+      ctx.fillStyle = '#171426';
+      ctx.fillRect(width * 0.1, -height / 2 + 2, width * 0.28, height - 4);
+      // Windshield glint on the leading edge of the glass.
+      ctx.fillStyle = 'rgba(160,200,220,0.35)';
+      ctx.fillRect(width * 0.1, -height / 2 + 2, width * 0.06, height - 4);
+      ctx.fillStyle = 'rgba(243,236,217,0.25)';
+      ctx.fillRect(-width * 0.35, -height / 2 + 2, width * 0.22, height - 4);
+      // Roof panel: the cached ribbed-metal tile from map.js, laid
+      // between the glasses up close (LOD — flat roof far out).
+      if (Map.getZoom() >= 0.7) {
+        const roof = Map.textures.pattern('metal');
+        if (roof) {
+          ctx.save();
+          ctx.globalAlpha = 0.22;
+          ctx.fillStyle = roof;
+          ctx.fillRect(-width * 0.12, -height / 2 + 2, width * 0.22, height - 4);
+          ctx.restore();
+        }
+      }
+      if (type === 'bus') {
+        ctx.fillStyle = '#28d6dc';
+        for (let i = 0; i < 6; i += 1) ctx.fillRect(-width / 2 + 8 + i * 12, -height / 2 + 4, 8, 5);
+        ctx.fillStyle = '#ff941f';
+        ctx.fillRect(-width / 2, -height / 2, width, 3);
+      }
+      if (type === 'taxi') {
+        ctx.fillStyle = '#171426';
+        ctx.fillRect(-4, -3, 8, 6);
+      }
+      if (type === 'pedicab') {
+        ctx.fillStyle = '#f1f0d8';
+        ctx.fillRect(-width / 2 + 2, -height / 2 - 3, width * 0.6, 3);
+        ctx.strokeStyle = '#f5e84a';
+        ctx.beginPath();
+        ctx.arc(-width / 2 + 4, height / 2 + 2, 4, 0, Math.PI * 2);
+        ctx.arc(width / 2 - 4, height / 2 + 2, 4, 0, Math.PI * 2);
+        ctx.stroke();
+      }
     }
   }
   ctx.restore();
@@ -2074,31 +2134,34 @@ function drawService(ctx, vehicle) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(vehicle.angle || 0);
-  ctx.fillStyle = color;
-  ctx.fillRect(-27, -10, 54, 20);
-  // Panel shading, same rule as the traffic bodies.
-  ctx.fillStyle = 'rgba(255,255,255,0.14)';
-  ctx.fillRect(-27, -10, 54, 3);
-  ctx.fillStyle = 'rgba(0,0,0,0.25)';
-  ctx.fillRect(-27, 7, 54, 3);
-  ctx.fillStyle = vehicle.type === 'ambulance' ? '#df3b35' : '#171426';
-  ctx.fillRect(-19, -6, 20, 8);
-  if (vehicle.type === 'police') {
-    ctx.fillStyle = '#e6ad67';
-    ctx.fillRect(9, -14, 13, 10);
-    ctx.fillStyle = '#e927a9';
-    ctx.fillRect(11, -9, 3, 14);
-    ctx.fillRect(17, -9, 3, 14);
-    ctx.fillStyle = '#f1f0d8';
-    ctx.fillRect(11, -2, 3, 2);
-    ctx.fillRect(17, 1, 3, 2);
-  }
-  if (vehicle.type === 'fire') {
-    ctx.strokeStyle = '#f1f0d8';
-    ctx.beginPath();
-    ctx.moveTo(-20, -13);
-    ctx.lineTo(20, -13);
-    ctx.stroke();
+  const art = SERVICE_ART[vehicle.type];
+  if (!art || !Sprites.draw(ctx, GeneratedArt.vehicleKey(art), -27, -10, 54, 20)) {
+    ctx.fillStyle = color;
+    ctx.fillRect(-27, -10, 54, 20);
+    // Panel shading, same rule as the traffic bodies.
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    ctx.fillRect(-27, -10, 54, 3);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.fillRect(-27, 7, 54, 3);
+    ctx.fillStyle = vehicle.type === 'ambulance' ? '#df3b35' : '#171426';
+    ctx.fillRect(-19, -6, 20, 8);
+    if (vehicle.type === 'police') {
+      ctx.fillStyle = '#e6ad67';
+      ctx.fillRect(9, -14, 13, 10);
+      ctx.fillStyle = '#e927a9';
+      ctx.fillRect(11, -9, 3, 14);
+      ctx.fillRect(17, -9, 3, 14);
+      ctx.fillStyle = '#f1f0d8';
+      ctx.fillRect(11, -2, 3, 2);
+      ctx.fillRect(17, 1, 3, 2);
+    }
+    if (vehicle.type === 'fire') {
+      ctx.strokeStyle = '#f1f0d8';
+      ctx.beginPath();
+      ctx.moveTo(-20, -13);
+      ctx.lineTo(20, -13);
+      ctx.stroke();
+    }
   }
   ctx.restore();
   label(ctx, vehicle.name, x, y - 22, vehicle.state === 'observe' ? '#f5e84a' : '#f1f0d8');
@@ -2106,18 +2169,21 @@ function drawService(ctx, vehicle) {
 
 function drawPerson(ctx, person) {
   const sitting = person.role === 'neighbor';
-  ctx.fillStyle = person.color;
-  ctx.fillRect(person.x - 5, person.y - (sitting ? 2 : 7), 10, sitting ? 9 : 15);
-  ctx.fillStyle = '#d9a066';
-  ctx.fillRect(person.x - 4, person.y - (sitting ? 9 : 16), 8, 7);
-  if (person.role === 'pig-cop') {
-    ctx.fillStyle = '#e6ad67';
-    ctx.fillRect(person.x - 5, person.y - 18, 10, 8);
-    ctx.fillStyle = '#e927a9';
-    ctx.fillRect(person.x - 4, person.y - 6, 3, 13);
-    ctx.fillRect(person.x + 2, person.y - 6, 3, 13);
+  const drawn = !sitting && drawStreetFigure(ctx, person);
+  if (!drawn) {
+    ctx.fillStyle = person.color;
+    ctx.fillRect(person.x - 5, person.y - (sitting ? 2 : 7), 10, sitting ? 9 : 15);
+    ctx.fillStyle = '#d9a066';
+    ctx.fillRect(person.x - 4, person.y - (sitting ? 9 : 16), 8, 7);
+    if (person.role === 'pig-cop') {
+      ctx.fillStyle = '#e6ad67';
+      ctx.fillRect(person.x - 5, person.y - 18, 10, 8);
+      ctx.fillStyle = '#e927a9';
+      ctx.fillRect(person.x - 4, person.y - 6, 3, 13);
+      ctx.fillRect(person.x + 2, person.y - 6, 3, 13);
+    }
   }
-  if (person.role === 'vendor' && person.offer) label(ctx, `$${person.offer.price}`, person.x, person.y - 26, '#f5e84a');
+  if (person.role === 'vendor' && person.offer) label(ctx, `$${person.offer.price}`, person.x, person.y - (drawn ? 44 : 26), '#f5e84a');
 }
 
 function label(ctx, text, x, y, color) {

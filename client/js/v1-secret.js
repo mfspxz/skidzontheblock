@@ -1,5 +1,6 @@
 import { Map } from './map.js';
 import { Player } from './player.js';
+import { AudioSFX } from './audio.js';
 
 const FAVORS = Object.freeze({
   'mira-stock': { character: 'mira', clue: 'receipt-door', name: 'counted Mira’s stock' },
@@ -242,15 +243,17 @@ function favorHistory() {
 
 function playCue() {
   stopCue();
-  if (typeof Audio === 'undefined') return;
+  const { unlocked, muted, volume } = AudioSFX.status();
+  if (typeof Audio === 'undefined' || !unlocked || muted || volume === 0) return;
   cue = new Audio('data/secret/secret_ending.wav');
   cue.loop = true;
-  cue.volume = 0.24;
+  AudioSFX.bindSceneCue(cue);
   cue.play().catch(() => {});
 }
 
 function stopCue() {
   if (!cue) return;
+  AudioSFX.bindSceneCue(null);
   cue.pause();
   cue.src = '';
   cue = null;

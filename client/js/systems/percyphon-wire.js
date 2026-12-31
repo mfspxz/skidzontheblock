@@ -23,6 +23,7 @@
 // Headless (node) the atlas is a no-op and sheets stay null; the
 // deal itself is fully headless-testable.
 
+import { Sprites } from '../assets.js';
 import { generateResident, LAYER_TABLE } from './charactergen.js';
 import { dealCitizen, citizenKey, composeSheet, composeGeneratedSheet, SPRITE_LAYER_TABLE, CELL, SHEET_DIRS } from './spritegen.js';
 import STREET_DIALOGUE from '../../data/dialogue-street.json' with { type: 'json' };
@@ -380,20 +381,15 @@ const sheetCanvasCache = new Map();
 const citizenByKey = new Map();
 let atlasPromise = null;
 
-function loadLayerRGBA(url) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = img.naturalWidth; c.height = img.naturalHeight;
-      const g = c.getContext('2d');
-      g.drawImage(img, 0, 0);
-      const d = g.getImageData(0, 0, c.width, c.height);
-      resolve({ width: c.width, height: c.height, data: d.data });
-    };
-    img.onerror = reject;
-    img.src = url;
-  });
+async function loadLayerRGBA(url) {
+  const img = await Sprites.acquire(url);
+  if (!img) throw new Error('Missing outfit layer');
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const g = c.getContext('2d');
+  g.drawImage(img, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height);
+  return { width: c.width, height: c.height, data: d.data };
 }
 
 export function initOutfitAtlas(basePath = PERCY_WIRE_DIALS.layerBasePath) {
@@ -429,6 +425,7 @@ export function initOutfitAtlas(basePath = PERCY_WIRE_DIALS.layerBasePath) {
 // null until the atlas is ready (the glyph draw stands meanwhile).
 // Composition happens ONCE per appearance key — never per frame.
 export function getOutfitCanvas(bodyOrKey) {
+  if (!atlasPromise) initOutfitAtlas();
   const key = typeof bodyOrKey === 'string' ? bodyOrKey : bodyOrKey?.outfit?.sheetKey;
   if (!key || typeof document === 'undefined') return null;
   if (sheetCanvasCache.has(key)) return sheetCanvasCache.get(key);
@@ -450,6 +447,7 @@ export function getOutfitCanvas(bodyOrKey) {
   const c = document.createElement('canvas');
   c.width = sheet.width; c.height = sheet.height;
   const g = c.getContext('2d');
+  if (!g) return null;
   const img = g.createImageData(sheet.width, sheet.height);
   img.data.set(sheet.data);
   g.putImageData(img, 0, 0);
@@ -464,6 +462,7 @@ export function getOutfitCanvas(bodyOrKey) {
 // Composition happens ONCE per set; the per-frame cost is one Map
 // hit. Never throws: a shape mismatch or missing PNG is a null.
 export function getGeneratedOutfitCanvas(body) {
+  if (!atlasPromise) initOutfitAtlas();
   const gen = body && body.outfit && body.outfit.generated;
   if (!gen || typeof document === 'undefined') return null;
   const key = `genart:${gen.set}`;
@@ -481,6 +480,7 @@ export function getGeneratedOutfitCanvas(body) {
   const c = document.createElement('canvas');
   c.width = sheet.width; c.height = sheet.height;
   const g = c.getContext('2d');
+  if (!g) return null;
   const img = g.createImageData(sheet.width, sheet.height);
   img.data.set(sheet.data);
   g.putImageData(img, 0, 0);
@@ -490,5 +490,4 @@ export function getGeneratedOutfitCanvas(body) {
 
 export const SHEET_GEOMETRY = Object.freeze({ cell: CELL, dirs: SHEET_DIRS });
 
-// Browser auto-init (guarded; headless import stays clean).
-initOutfitAtlas();
+// Start the atlas on first actual sheet request, after boot.

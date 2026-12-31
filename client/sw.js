@@ -6,8 +6,8 @@
 // NEW build; the cache is only an offline/failure fallback. The
 // old cache-first shell caused mixed-version module graphs and
 // black-screen boots (receipts/DEPLOY-V15.md). SW_REV bumps the
-// cache name independently of js/config.js so every old precache
-// is purged on activate even when SW_CACHE.version is unchanged.
+// cache name independently of js/config.js. Activation retires only
+// recognized predecessors in this scope.
 //
 // Weather cache (U-018): the cache version is stamped from
 // client/js/config.js (SW_CACHE) — bump it there to invalidate every
@@ -24,34 +24,162 @@
 // page's own throttled refresh only. Nothing here runs on a timer.
 import { SW_CACHE } from './js/config.js';
 
-const SW_REV = 'nf1'; // DEPLOY-V16: network-first revision; bump to abandon old precaches.
-const CACHE_NAME = `skidz-static-v${SW_CACHE.version}-${SW_REV}`;
-const WEATHER_CACHE_NAME = `skidz-weather-v${SW_CACHE.version}`;
-const CACHE_PREFIX = 'skidz-';
-const CURRENT_CACHES = new Set([CACHE_NAME, WEATHER_CACHE_NAME]);
+// Increment SW_REV for every shell release, even when the list of URLs stays the same.
+const SW_REV = 'nf2';
+const scope = new URL(self.registration.scope);
+const scopeSuffix = scope.pathname === '/' ? '' : ':' + encodeURIComponent(scope.pathname);
+const CACHE_NAME = `skidz-static-v${SW_CACHE.version}-${SW_REV}${scopeSuffix}`;
+const WEATHER_CACHE_NAME = `skidz-weather-v${SW_CACHE.version}${scopeSuffix}`;
+// Retire only known predecessor caches for THIS registration. Other apps
+// on this origin can also use Cache Storage, including names starting skidz-.
+const retired = new Set(['skidz-static-v5-nf1' + scopeSuffix]);
+if (!scopeSuffix) {
+  for (let v = 1; v <= 5; v++) retired.add('skidz-static-v' + v);
+}
 const WEATHER_KEY = new URL(SW_CACHE.weatherKey, self.registration.scope).href;
 const ASSET_ROOT = new URL('assets/', self.registration.scope).href;
 const OFFLINE_PAGE = new URL('index.html', self.registration.scope).href;
 
+// Complete game startup graph. tools/sw_guard_test.mjs checks closure against
+// the document, its entry points, the JS imports and the JSON dependencies.
 const SHELL = [
-  './',
+  './assets/drive/generated-art.json',
+  './css/morph.css',
+  './data/bathhouse.json',
+  './data/city-records.json',
+  './data/corners.json',
+  './data/dial.json',
+  './data/dialogue-street.json',
+  './data/elevation.json',
+  './data/encounters-waves.json',
+  './data/furniture.json',
+  './data/hauntings-curated.json',
+  './data/lonsdale.json',
+  './data/manual-index.json',
+  './data/merch-block.json',
+  './data/missions/v1-missions.json',
+  './data/npc-routines.json',
+  './data/population-density.json',
+  './data/sewers.json',
+  './data/street-life.json',
+  './data/teamjerks.json',
+  './data/train-yards.json',
+  './data/washrooms.json',
+  './data/waterfront.json',
   './index.html',
+  './js/art-runtime.js',
+  './js/assets.js',
+  './js/audio.js',
+  './js/buff.js',
+  './js/building-art.js',
+  './js/bus-schedule.js',
+  './js/bus-timetable.js',
+  './js/config.js',
+  './js/credits.js',
+  './js/dawn.js',
+  './js/depot.js',
+  './js/dtes-geometry.js',
+  './js/dtes-places.js',
+  './js/elevation.js',
+  './js/gta2-drive.js',
+  './js/input.js',
+  './js/jobs.js',
+  './js/juice.js',
+  './js/landmarks.js',
+  './js/main.js',
+  './js/map-west.js',
+  './js/map.js',
+  './js/minigames-extra.js',
+  './js/minigames.js',
+  './js/npc-exchange.js',
+  './js/npc.js',
+  './js/parks.js',
+  './js/player.js',
+  './js/rag.js',
+  './js/replay.js',
+  './js/select.js',
+  './js/sleep.js',
+  './js/stain.js',
+  './js/start-screen.js',
+  './js/suite-nav.js',
+  './js/survival.js',
+  './js/systems/adapter.js',
+  './js/systems/appearance.js',
+  './js/systems/bathhouse.js',
+  './js/systems/bus.js',
+  './js/systems/character.js',
+  './js/systems/charactergen.js',
+  './js/systems/cityrecords.js',
+  './js/systems/cognition.js',
+  './js/systems/day.js',
+  './js/systems/dealing.js',
+  './js/systems/density.js',
+  './js/systems/dial.js',
+  './js/systems/dialogue.js',
+  './js/systems/dials.js',
+  './js/systems/economy.js',
+  './js/systems/effects.js',
+  './js/systems/episodes.js',
+  './js/systems/factions.js',
+  './js/systems/federation.js',
+  './js/systems/furniture.js',
+  './js/systems/gender.js',
+  './js/systems/governor.js',
+  './js/systems/haunting.js',
+  './js/systems/lonsdale.js',
+  './js/systems/manuals.js',
+  './js/systems/notes-grammar.js',
+  './js/systems/papers.js',
+  './js/systems/party.js',
+  './js/systems/percyphon-wire.js',
+  './js/systems/pigs.js',
+  './js/systems/port.js',
+  './js/systems/quests.js',
+  './js/systems/save.js',
+  './js/systems/sewers.js',
+  './js/systems/spritegen.js',
+  './js/systems/stealth.js',
+  './js/systems/store-catalog.js',
+  './js/systems/store.js',
+  './js/systems/streetlife.js',
+  './js/systems/sync.js',
+  './js/systems/teamjerks.js',
+  './js/systems/trainyards.js',
+  './js/systems/travel.js',
+  './js/systems/trust.js',
+  './js/systems/walls.js',
+  './js/systems/washrooms.js',
+  './js/systems/waterfront.js',
+  './js/systems/witness.js',
+  './js/systems/zone-net.js',
+  './js/topo.js',
+  './js/transit.js',
+  './js/transitions.js',
+  './js/ui.js',
+  './js/v1-corners.js',
+  './js/v1-economy.js',
+  './js/v1-entities.js',
+  './js/v1-merch.js',
+  './js/v1-rides.js',
+  './js/v1-secret.js',
+  './js/v1-spray.js',
+  './js/v1-sros.js',
+  './js/v1.js',
+  './js/weather.js',
   './manifest.webmanifest',
   './style.css',
-  './js/main.js',
-  './js/config.js',
-  './js/input.js',
-  './js/map.js',
-  './js/player.js',
-  './js/ui.js',
-  './js/audio.js',
-  './js/v1.js',
-  './js/v1-entities.js',
-  './js/v1-spray.js',
+].map(path => new URL(path, scope).href);
+const SHELL_SET = new Set(SHELL);
+
+// These have runtime fallbacks. A lost image or voice line must never veto
+// an otherwise usable update.
+const OPTIONAL = [
+  './assets/machine-001/sprite.jpg',
+  './assets/machine-001/concept-title.png',
+  './assets/brand/skidz-wordmark.png',
   './js/v1-test.js',
-  './js/minigames-extra.js',
-  './js/dtes-places.js',
-  './js/dtes-geometry.js',
+  './data/sros.json',
+  './data/rag/issue-001.json',
   './assets/art/characters/hustler/hustler_down_0.svg',
   './assets/art/characters/delivery_transit/transit_passenger_rain.svg',
   './assets/art/characters/delivery_transit/transit_passenger_commercial.svg',
@@ -74,22 +202,39 @@ const SHELL = [
   './assets/audio/voice/the_last_train_to_thursday_000.wav',
   './assets/audio/voice/the_last_train_to_thursday_021.wav',
   './assets/audio/voice/the_last_train_to_thursday_027.wav',
-].map(path => new URL(path, self.registration.scope).href);
-const SHELL_SET = new Set(SHELL);
+].map(path => new URL(path, scope).href);
+const OPTIONAL_SET = new Set(OPTIONAL);
+
+async function fillShell(cache) {
+  // Fetch fresh copies before replacing anything. A 200 HTML error page is
+  // a failed module fetch. Reject invalid media types before activation.
+  const responses = await Promise.all(SHELL.map(async href => {
+    // A static host may redirect /index.html to /. Read the canonical
+    // document at the game root, while using one stable offline key.
+    const source = href === OFFLINE_PAGE ? scope.href : href;
+    const response = await fetch(source, { cache: 'reload', redirect: 'error' });
+    const url = new URL(href);
+    if (response.status !== 200 || !hasExpectedType(url, response)) {
+      throw new Error('Invalid shell response for ' + url.pathname);
+    }
+    if (/\.(json|webmanifest)$/.test(url.pathname)) await response.clone().json();
+    return response;
+  }));
+  await Promise.all(responses.map((response, i) => cache.put(SHELL[i], response)));
+}
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(SHELL);
-    // DEPLOY-V15 (black-screen fix): activate immediately, never
-    // wait for every old client to close. A waiting worker leaves
-    // the OLD worker in control, and the old worker serves its
-    // precached shell cache-first while non-shell modules arrive
-    // fresh from the network — a mixed-version module graph whose
-    // first cross-version import kills the game's boot and paints
-    // the canvas black (v13.1 -> v14, receipts/DEPLOY-V15.md).
-    // The activate handler below purges the old caches and claims
-    // clients, so activation is the consistency point.
+    await fillShell(cache);
+    await Promise.all(OPTIONAL.map(async href => {
+      try {
+        const response = await fetch(href, { cache: 'reload', redirect: 'error' });
+        if (response.status === 200 && hasExpectedType(new URL(href), response)) {
+          await cache.put(href, response);
+        }
+      } catch (_) { /* Optional assets can also be cached on first use. */ }
+    }));
     await self.skipWaiting();
   })());
 });
@@ -97,9 +242,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names
-      .filter(name => name.startsWith(CACHE_PREFIX) && !CURRENT_CACHES.has(name))
-      .map(name => caches.delete(name)));
+    await Promise.all(names.filter(name => retired.has(name)).map(name => caches.delete(name)));
     await self.clients.claim();
   })());
 });
@@ -109,11 +252,17 @@ self.addEventListener('message', event => {
 });
 
 function isCacheableAsset(url) {
-  return url.href.startsWith(ASSET_ROOT) && /\.(?:png|svg|wav)$/i.test(url.pathname);
+  return url.href.startsWith(ASSET_ROOT) && /\.(?:png|svg|jpe?g|wav)$/i.test(url.pathname);
 }
 
 function hasExpectedType(url, response) {
   const type = response.headers.get('Content-Type') || '';
+  if (/\.js$/i.test(url.pathname)) return /^(text|application)\/(java|ecma)script(?:;|$)/i.test(type);
+  if (/\.json$/i.test(url.pathname)) return /^application\/json(?:;|$)/i.test(type);
+  if (/\.webmanifest$/i.test(url.pathname)) return /^application\/(manifest\+)?json(?:;|$)/i.test(type);
+  if (/\.html$/i.test(url.pathname)) return /^text\/html(?:;|$)/i.test(type);
+  if (/\.css$/i.test(url.pathname)) return /^text\/css(?:;|$)/i.test(type);
+  if (/\.jpe?g$/i.test(url.pathname)) return /^image\/jpeg(?:;|$)/i.test(type);
   if (/\.svg$/i.test(url.pathname)) return /image\/svg\+xml/i.test(type);
   if (/\.png$/i.test(url.pathname)) return /image\/png/i.test(type);
   if (/\.wav$/i.test(url.pathname)) return /^(?:audio\/|application\/octet-stream)/i.test(type);
@@ -167,13 +316,14 @@ async function staticResponse(request, url, cache) {
     if (cached) return cached;
     throw networkError;
   }
-  if (!response.ok) {
+  if (!response.ok || response.redirected || !hasExpectedType(url, response)) {
     const cached = await cachedFallback();
     return cached || response;
   }
-  if (!request.headers.has('Range') && response.status === 200 &&
-      (SHELL_SET.has(url.href) || (isCacheableAsset(url) && hasExpectedType(url, response)))) {
-    await cache.put(url.href, response.clone());
+  // Keep the installed snapshot coherent. A live module fetch must never
+  // update one isolated file in the snapshot used by the next offline boot.
+  if (!SHELL_SET.has(url.href) && !request.headers.has('Range') && response.status === 200) {
+    try { await cache.put(url.href, response.clone()); } catch (_) { /* e.g. quota */ }
   }
   return response;
 }
@@ -281,19 +431,21 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
+    // Never replace an unrelated route with the game during an outage.
+    if (url.pathname !== scope.pathname && url.pathname !== new URL(OFFLINE_PAGE).pathname) return;
     event.respondWith((async () => {
+      let response;
       try {
-        return await fetch(request);
-      } catch (_error) {
-        const cache = await caches.open(CACHE_NAME);
-        const cached = await cache.match(OFFLINE_PAGE);
-        return cached || Response.error();
-      }
+        response = await fetch(request);
+        if (response.ok) return response;
+      } catch (_) { /* the installed document is the offline entry point */ }
+      const cache = await caches.open(CACHE_NAME);
+      return await cache.match(OFFLINE_PAGE) || response || Response.error();
     })());
     return;
   }
 
-  if (!SHELL_SET.has(url.href) && !isCacheableAsset(url)) return;
+  if (!SHELL_SET.has(url.href) && !OPTIONAL_SET.has(url.href) && !isCacheableAsset(url)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     return staticResponse(request, url, cache);

@@ -12,39 +12,125 @@
 // grid's own meta is the authority for its alignment; this
 // module never imports map.js, so anything may import it.
 
-let heights = null; // Int16Array of decimetres, row-major N->S
+// Pin the baked world frame. A re-bake must update both metadata and payload pins.
+const GRID = Object.freeze({
+  dataset: 'NRCan HRDEM Mosaic DTM (LiDAR-derived, CGVD2013) via WCS GetCoverage at 20 m posts; AWS Terrain Tiles (terrarium z15, SRTM/CDED class) filling HRDEM nodata',
+  retrieved: '2026-11-23',
+  originLat: 49.32, originLon: -123.17, cellM: 20,
+  cols: 345, rows: 284, pixelsPerMeter: 32,
+  encoding: 'int16-decimetres-le-base64', units: 'metres above sea level, stored x10',
+});
+const BYTE_COUNT = GRID.cols * GRID.rows * 2;
+const GRID_SHA256 = 'fc31c5093555c94e0060cdad97d4d7482662c910850a7051fcbbf99746185a88';
+const GRID_CRC32 = 942606878;
+let heights = null;
 let meta = null;
+let phase = 'idle';
+let error = null;
+let verification = null;
+let revision = 0;
 
-export const ELEVATION_WATER_M = 0.5; // at or below: the inlet reads as water
+export const ELEVATION_WATER_M = 0.5;
+
+export function elevationReady() { return heights !== null; }
+export function elevationMeta() { return meta; }
+export function elevationHealth() {
+  return Object.freeze({
+    phase, ready: elevationReady(), error, verification, meta,
+    expectedPayloadSha256: GRID_SHA256,
+    verifiedPayloadSha256: verification === 'sha256' ? GRID_SHA256 : null,
+  });
+}
+
+function rejectGrid(reason) {
+  error = reason;
+  phase = heights ? 'retained' : 'fallback';
+  return false;
+}
+
+// The synchronous API and insecure/offline contexts have no Web Crypto
+// digest. CRC detects accidental corruption only. Expose that distinction.
+function crc32(bytes) {
+  let crc = -1;
+  for (const b of bytes) {
+    crc ^= b;
+    for (let i = 0; i < 8; i += 1) {
+      crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+    }
+  }
+  return (crc ^ -1) >>> 0;
+}
+
+function decodeGrid(doc) {
+  if (!doc || !doc.meta || typeof doc.data !== 'string') return { error: 'document' };
+  for (const key of Object.keys(GRID)) {
+    if (doc.meta[key] !== GRID[key]) return { error: 'metadata.' + key };
+  }
+  if (doc.data.length !== 4 * Math.ceil(BYTE_COUNT / 3)) return { error: 'length' };
+  let raw;
+  try { raw = atob(doc.data); } catch (_) { return { error: 'base64' }; }
+  if (raw.length !== BYTE_COUNT) return { error: 'length' };
+  const bytes = new Uint8Array(BYTE_COUNT);
+  for (let i = 0; i < BYTE_COUNT; i += 1) bytes[i] = raw.charCodeAt(i);
+  return { bytes };
+}
+
+function publishGrid(bytes, check) {
+  const view = new DataView(bytes.buffer);
+  const next = new Int16Array(BYTE_COUNT / 2);
+  for (let i = 0; i < next.length; i += 1) next[i] = view.getInt16(2 * i, true);
+  heights = next;
+  meta = GRID;
+  verification = check;
+  phase = 'ready';
+  error = null;
+  revision += 1;
+  return true;
+}
+
+function installChecked(candidate) {
+  if (candidate.error) return rejectGrid(candidate.error);
+  if (crc32(candidate.bytes) !== GRID_CRC32) return rejectGrid('checksum');
+  return publishGrid(candidate.bytes, 'crc32');
+}
 
 export function installElevationGrid(doc) {
-  if (!doc || !doc.meta || typeof doc.data !== 'string') return false;
-  const bin = atob(doc.data);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
-  heights = new Int16Array(bytes.buffer);
-  meta = doc.meta;
-  return heights.length === meta.cols * meta.rows;
+  return installChecked(decodeGrid(doc));
 }
 
-export function elevationReady() {
-  return heights !== null;
+async function loadGrid() {
+  if (typeof fetch !== 'function') return rejectGrid('fetch-unavailable');
+  phase = 'loading';
+  const start = revision;
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = controller && setTimeout(() => controller.abort(), 15000);
+  let stage = 'fetch';
+  try {
+    const response = await fetch('data/elevation.json', controller ? { signal: controller.signal } : {});
+    if (revision !== start) return;
+    if (!response.ok) return rejectGrid('http.' + response.status);
+    stage = 'json';
+    const doc = await response.json();
+    if (revision !== start) return;
+    const candidate = decodeGrid(doc);
+    if (candidate.error) return rejectGrid(candidate.error);
+    if (typeof crypto === 'undefined' || !crypto || !crypto.subtle) return installChecked(candidate);
+    stage = 'digest';
+    const digest = await crypto.subtle.digest('SHA-256', candidate.bytes);
+    if (revision !== start) return;
+    const hex = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
+    if (hex !== GRID_SHA256) return rejectGrid('checksum');
+    return publishGrid(candidate.bytes, 'sha256');
+  } catch (_) {
+    if (revision === start) rejectGrid(controller && controller.signal.aborted ? 'timeout' : stage);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-export function elevationMeta() {
-  return meta;
-}
-
-// Fire-and-forget load in the browser. In node (tests) the fetch
-// of a relative URL simply fails and the test installs the grid
-// from disk instead — heightAt stays at the sea-level default
-// until a grid exists, never an exception.
-if (typeof fetch === 'function') {
-  fetch('data/elevation.json')
-    .then((res) => (res.ok ? res.json() : null))
-    .then((doc) => { if (doc) installElevationGrid(doc); })
-    .catch(() => {});
-}
+// Node consumers install a document directly. Browser failures leave
+// height, slope and speed on their existing flat-world defaults.
+if (typeof window !== 'undefined') loadGrid();
 
 function cellFloat(x, y) {
   // World px -> fractional grid indices (cell centres sit at

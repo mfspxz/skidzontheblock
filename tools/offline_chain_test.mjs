@@ -109,7 +109,7 @@ function vancouverMs(year, month, day, hourFloat) {
 
 // --- the switchable network ---------------------------------------------
 const SCOPE = 'http://localhost:8000/';
-const STATIC_NAME = `skidz-static-v${SW_CACHE.version}`;
+const STATIC_NAME = `skidz-static-v${SW_CACHE.version}-nf2`;
 const WEATHER_NAME = `skidz-weather-v${SW_CACHE.version}`;
 const WEATHER_KEY = new URL(SW_CACHE.weatherKey, SCOPE).href;
 const network = { down: false, temp: 5.3 };
@@ -129,7 +129,12 @@ globalThis.fetch = async (input) => {
   if (url.endsWith('.svg')) {
     return new Response('<svg>v1</svg>', { status: 200, headers: { 'Content-Type': 'image/svg+xml' } });
   }
-  return new Response(`BODY ${url}`, { status: 200, headers: { 'Content-Type': 'text/plain' } });
+  const ext = url === SCOPE ? 'html' : url.split('.').pop();
+  const type = { js: 'text/javascript', css: 'text/css', html: 'text/html',
+    json: 'application/json', webmanifest: 'application/manifest+json',
+    png: 'image/png', jpg: 'image/jpeg', wav: 'audio/wav' }[ext];
+  const body = ext === 'json' || ext === 'webmanifest' ? '{}' : `BODY ${url}`;
+  return new Response(body, { status: 200, headers: { 'Content-Type': type || 'text/plain' } });
 };
 
 // --- mock Cache Storage + worker global (sw_cache_test pattern) ----------

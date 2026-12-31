@@ -1,17 +1,5 @@
-// WO-START — MACHINE 001 START SCREEN (Zack's order 2026-11-23;
-// ledger 18003/18004/18006; FACTORY-QUEUE WO-START).
-//
-// The game STARTS on the Machine 001 cabinet: the close-up play
-// screen — green pixel PLAY screen, Vancouver skyline — is the
-// start screen. The art is used AS ITSELF, in itself and of
-// itself: the file is shown whole (contain, never cropped,
-// never filtered, never restyled into the game's art). The
-// pixel sprite of the cabinet is the in-game machine: it is
-// exported here as MACHINE_SPRITE for the world draw; its
-// in-world placement lands with the integration pass (map.js /
-// v1.js are other lanes' in-flight files this unit does not
-// touch).
-//
+// Machine 001 uses the game cabinet sprite for the start screen and the in-world machine.
+// Retain the archived close-up dimensions for callers that reference that asset.
 // This is a SHELL surface, like the account panel: it lives in
 // index.html's DOM, not the canvas, because it stands in front
 // of the game before the loop's own menu ever runs (a fresh
@@ -98,8 +86,10 @@ export function loadArt(url, timeoutMs = START_SCREEN_DIALS.loadTimeoutMs) {
 // Mount the screen into the shell. `root` is the #start-screen
 // section from index.html; returns the state machine (or null
 // when there is no DOM — headless callers get the pure parts).
+const mountedScreens = new WeakMap();
 export function mountStartScreen(root) {
   if (!root || typeof document === 'undefined') return null;
+  if (mountedScreens.has(root)) return mountedScreens.get(root);
   const img = root.querySelector('img.start-art');
   const note = root.querySelector('.start-note');
   const screen = createStartScreen({
@@ -107,17 +97,22 @@ export function mountStartScreen(root) {
       root.hidden = true;
       root.setAttribute('aria-hidden', 'true');
       window.removeEventListener('keydown', onKey, true);
+      root.removeEventListener('click', onPointer);
+      if (window.skidzPaint) window.skidzPaint.dismiss();
     },
   });
-  const onKey = (ev) => { if (screen.dismissKey(ev.key)) ev.preventDefault(); };
+  const onKey = (ev) => { if (screen.dismissKey(ev.key)) { ev.preventDefault(); ev.stopPropagation?.(); } };
   window.addEventListener('keydown', onKey, true);
-  root.addEventListener('pointerdown', () => screen.dismiss('pointer'));
+  const onPointer = () => screen.dismiss('pointer');
+  root.addEventListener('click', onPointer);
+  mountedScreens.set(root, screen);
+  if (window.skidzPaint) window.skidzPaint.arm();
   if (img) {
-    loadArt(START_SCREEN_DIALS.closeupUrl).then((loaded) => {
+    loadArt(START_SCREEN_DIALS.spriteUrl).then((loaded) => {
       if (loaded) {
         screen.artLoaded();
-        if (img.getAttribute('src') !== START_SCREEN_DIALS.closeupUrl) {
-          img.src = START_SCREEN_DIALS.closeupUrl;
+        if (img.getAttribute('src') !== START_SCREEN_DIALS.spriteUrl) {
+          img.src = START_SCREEN_DIALS.spriteUrl;
         }
       } else {
         screen.artFailed();

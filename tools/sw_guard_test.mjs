@@ -8,7 +8,7 @@
 // after the v14 deploy, a returning browser's still-active v3
 // service worker served its precached shell cache-first —
 // js/ui.js arrived as v13.1 bytes — while js/credits.js, which
-// is NOT in the precache, arrived fresh from the network as v14
+// was absent from that precache, arrived fresh from the network as v14
 // bytes and imported DISPLAY_TEXT_DIALS from './ui.js'. The
 // v13.1 ui.js has no such export, the ES module link error
 // killed the whole graph, boot() never ran, and the canvas was
@@ -24,14 +24,9 @@
 // on the pre-fix bundle and passes on this one; THIS suite pins
 // the fix's load-bearing parts in the sweep itself:
 //   1. sw.js install calls skipWaiting (no waiting workers).
-//   2. index.html carries the boot watchdog BEFORE the module
-//      scripts: gameReady check, service-worker-controller
-//      gate, once-per-session heal (unregister + cache purge +
-//      reload), and the honest failure surface after a failed
-//      heal.
-//   3. Every precache (SHELL) path in sw.js exists in client/ —
-//      a missing one rejects cache.addAll and the new worker
-//      never installs at all.
+//   2. The classic failure UI survives a broken module graph without
+//      erasing origin-wide caches or registrations.
+//   3. The precache covers the full static game startup graph.
 //   4. The module graph is link-consistent IN TREE: every named
 //      import in every client module names an export its
 //      target actually provides — the in-tree form of the
@@ -39,7 +34,7 @@
 //
 // Run: node tools/sw_guard_test.mjs
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
+import { join, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,32 +57,42 @@ ok(/addEventListener\('activate'/.test(sw) && /caches\.delete/.test(sw) && /clie
 
 // --- 2. The boot watchdog in index.html -----------------------------
 const html = readFileSync(join(CLIENT, 'index.html'), 'utf8');
-const watchdogAt = html.indexOf('skidz.bootHeal.v1');
+const watchdogAt = html.indexOf('id="skidz-paint-watch"');
 const mainModuleAt = html.indexOf('src="js/main.js"');
-ok(watchdogAt !== -1, 'index.html carries the boot watchdog (heal flag skidz.bootHeal.v1)');
-ok(watchdogAt !== -1 && mainModuleAt !== -1 && watchdogAt < mainModuleAt,
-  'the watchdog script stands BEFORE the js/main.js module tag — it must run even when the module graph dies');
-const watchdog = watchdogAt !== -1 ? html.slice(Math.max(0, watchdogAt - 2000), watchdogAt + 3500) : '';
-ok(/gameReady/.test(watchdog), 'watchdog keys on the boot flag main.js sets (body dataset gameReady)');
-ok(/serviceWorker\.controller/.test(watchdog),
-  'watchdog only heals service-worker-controlled pages — an uncontrolled slow first boot is left alone');
-ok(/unregister\(\)/.test(watchdog) && /caches\.delete/.test(watchdog) && /location\.reload\(\)/.test(watchdog),
-  'watchdog heal = unregister every worker + delete every cache + reload once (one consistent network bundle)');
-ok(/boot-failure/.test(watchdog) && /SKIDZ FAILED TO START/.test(watchdog),
-  'watchdog shows the honest failure surface after a failed heal instead of looping or sitting black');
-ok(!/<script[^>]*type="module"[^>]*>[^<]*skidz\.bootHeal/.test(html),
-  'the watchdog is a classic script, not a module — a dead module graph cannot take it down with it');
+ok(watchdogAt >= 0 && mainModuleAt > watchdogAt, 'the watchdog precedes the module loader');
+const watchdog = html.slice(html.lastIndexOf('<script', watchdogAt), html.indexOf('</script>', watchdogAt));
+ok(!/type="module"/.test(watchdog) && /gameReady/.test(watchdog) && /getImageData/.test(watchdog),
+  'classic watchdog checks rendered pixels independently of module linking');
+ok(html.includes('id="boot-failure"') && html.includes('id="boot-retry"') && /location\.reload\(/.test(watchdog),
+  'watchdog exposes a visible failure and explicit retry');
+ok(!/\.unregister\(|caches\.delete\(|getRegistrations\(/.test(html),
+  'a broken page cannot purge registrations or shared storage');
 
-// --- 3. Every precache path exists ----------------------------------
+// --- 3. Trace the boot graph, including static JSON imports -----------------
 const shellBlock = sw.match(/const SHELL = \[([\s\S]*?)\]/);
 ok(!!shellBlock, 'sw.js declares the SHELL precache list');
-const shellPaths = [...shellBlock[1].matchAll(/'([^']+)'/g)]
-  .map(m => m[1].replace(/^\.\//, '')).filter(p => p.length > 0);
-ok(shellPaths.length >= 30, `SHELL precache list parsed (${shellPaths.length} entries)`);
-for (const p of shellPaths) {
-  ok(existsSync(join(CLIENT, p)) && statSync(join(CLIENT, p)).isFile(),
-    `precache path exists in client/: ${p} (a miss rejects cache.addAll and the new worker never installs)`);
+const shellPaths = [...shellBlock[1].matchAll(/'([^']+)'/g)].map(m => m[1].replace(/^\.\//, ''));
+const shell = new Set(shellPaths.map(p => resolve(CLIENT, p)));
+ok(shell.size === shellPaths.length, 'no duplicate precache paths');
+for (const p of shell) {
+  ok(p.startsWith(CLIENT + sep) && existsSync(p) && statSync(p).isFile(), 'local precache member ' + p);
 }
+const boot = new Set(['index.html', 'data/elevation.json'].map(p => join(CLIENT, p)));
+for (const m of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)=["']([^"']+)["']/g)) {
+  if (!m[1].startsWith('http')) boot.add(resolve(CLIENT, m[1].replace(/^\//, '')));
+}
+for (const file of boot) {
+  ok(shell.has(file), 'offline startup includes ' + file.slice(CLIENT.length));
+  if (!existsSync(file)) continue;
+  const source = readFileSync(file, 'utf8');
+  if (file.endsWith('.json')) JSON.parse(source);
+  if (!file.endsWith('.js')) continue;
+  for (const m of source.matchAll(/^\s*(?:import|export)\s+(?:[^;"']*?\bfrom\s*)?["'](\.[^"']+)["']/gm)) {
+    boot.add(resolve(dirname(file), m[1]));
+  }
+}
+ok(boot.size > 100, 'traced static client entry points and imports');
+console.log(`Offline graph covers ${boot.size} files, including ${[...boot].filter(p => p.endsWith('.json')).length} JSON files`);
 
 // --- 4. In-tree module link consistency ------------------------------
 function* jsFiles(dir) {

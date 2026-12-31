@@ -1785,7 +1785,7 @@ function update(dt) {
 
   if (game.state !== 'play') return;
 
-  if (Input.isPressed('pause')) V1.togglePause(game);
+  if (Input.isPressed('pause') && !Spray.handleEscape()) V1.togglePause(game);
   if (Input.isPressed('journal')) cycleJob();
   if (Input.isPressed('mute')) {
     const muted = AudioSFX.toggleMute();
@@ -1848,7 +1848,7 @@ function update(dt) {
   if (Player.stats.health <= 0) setState('dead');
 }
 
-function draw() {
+function draw(time) {
   const camera = Map.camera || fallbackCamera;
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1916,6 +1916,7 @@ function draw() {
   // buildings — and any registered overhead structure — draw
   // over the bodies, before the night and the juice.
   Map.drawDepthCaps(ctx, camera);
+  Spray.drawWorld(ctx, camera);
   // WO-5: the cranes go OVER things — bridges, hooks, and
   // whatever pile is currently airborne.
   drawPortCranes(ctx, camera, portState);
@@ -1935,6 +1936,7 @@ function draw() {
   // over the night, not under it.
   drawPortLights(ctx, camera);
   ctx.restore();
+  if (window.skidzPaint) window.skidzPaint.world(ctx, time);
   Juice.drawScreen(ctx, canvas.width, canvas.height);
   UI.setHUD(game);
   // WO-17: everything under the HUD stacks off the stack the
@@ -2042,7 +2044,8 @@ function draw() {
     setState('win');
   }
   V1.drawOverlay(ctx);
-  GTA2.drawOverlay(ctx);
+  GTA2.drawOverlay(ctx, topStack);
+  if (game.state === 'play' && !game.paused) Spray.drawOverlay(ctx);
 }
 
 // FRAME-HARDENING (the DEPLOY-V15 receipt's named remainder):
@@ -2074,7 +2077,9 @@ function frame(time) {
 
     const frameDelta = Math.min((time - previousTime) / 1000, MAX_FRAME_DELTA);
     previousTime = time;
-    accumulator += frameDelta * Juice.timeScale();
+    // Draw beneath the cabinet, but hold simulation and damage until Play.
+    const covered = window.skidzPaint && document.getElementById("start-screen")?.hidden === false;
+    if (!covered) accumulator += frameDelta * Juice.timeScale();
 
     while (accumulator >= FIXED_DT) {
       update(FIXED_DT);
@@ -2084,8 +2089,10 @@ function frame(time) {
       accumulator -= FIXED_DT;
     }
 
-    draw();
+    draw(time);
+    if (window.skidzPaint) window.skidzPaint.complete(ctx, time);
   } catch (err) {
+    if (window.skidzPaint) window.skidzPaint.fail('frame');
     const message = err && err.message ? err.message : String(err);
     if (!frameErrorMessages.has(message)) {
       frameErrorMessages.add(message);
@@ -2129,7 +2136,7 @@ function boot() {
   refreshOwned();
   UI.showMenu(game.state);
   UI.setHUD(game);
-  document.body.dataset.gameReady = 'true';
+  if (window.skidzPaint) window.skidzPaint.start();
   const params = new URLSearchParams(window.location.search);
   if (params.has('demo')) V1.demo(game, params.get('demo') || 'mira');
   requestAnimationFrame(frame);
@@ -2138,4 +2145,9 @@ function boot() {
   }
 }
 
-boot();
+try {
+  boot();
+} catch (err) {
+  if (window.skidzPaint) window.skidzPaint.fail('boot');
+  throw err;
+}

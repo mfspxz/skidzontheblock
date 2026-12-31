@@ -56,8 +56,7 @@ export function drawGateBase(ctx, view) {
   const rect = gateRect(gate);
   if (!gateVisible(rect, view)) return;
   const srcH = Math.round(img.height * (gate.basePx / gate.height));
-  ctx.drawImage(
-    img,
+  Sprites.drawImage(ctx, img,
     0, img.height - srcH, img.width, srcH,
     rect.x, gate.groundY - gate.basePx, gate.width, gate.basePx,
   );
@@ -70,7 +69,7 @@ export function drawGateCanopy(ctx, view) {
   if (!img) return;
   const rect = gateRect();
   if (!gateVisible(rect, view)) return;
-  ctx.drawImage(img, rect.x, rect.y, rect.width, rect.height);
+  Sprites.drawImage(ctx, img, rect.x, rect.y, rect.width, rect.height);
 }
 
 // The registry entry (map.js addDepthCap): 'full' — unclipped,

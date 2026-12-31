@@ -1,15 +1,15 @@
 // Loads optional artwork with a five-second cap and null fallbacks.
+import { createArtRuntime } from './art-runtime.js';
 import { PARKS, BLOOD_ALLEY } from './parks.js';
 import { BUILDING_ART, STOREFRONT_CARDS } from './building-art.js';
 // Dec 5 generated art (Drive PART1 + PART2): the catalog is disk
 // truth scanned at integration time — every PNG under
 // assets/drive/extracted/SKIDZ-GENERATED-ART-DEC5{,-PART2}, with
 // its measured size and kind. Missing files degrade to null
-// (loadOne's onerror), never throw; consumers fall back to their
+// on load or decode errors. Consumers fall back to their
 // procedural draw.
 import GENERATED_ART from '../assets/drive/generated-art.json' with { type: 'json' };
 
-const LOAD_TIMEOUT_MS = 5000;
 const DIRECTIONS = ['down', 'up', 'left', 'right'];
 const WALKING_CHARACTERS = ['player'];
 const DIRECTIONAL_CHARACTERS = ['grandma', 'cop', 'rock', 'down', 'side'];
@@ -19,6 +19,14 @@ const BENCHMARKS = ['player', 'npc-grandma', 'street-corner', 'junkyard', 'bus',
 
 function expectedFiles() {
   const files = [];
+  const sources = {
+    hustler: 'assets/art/characters/hustler/hustler_down_0.svg',
+    passenger: 'assets/art/characters/delivery_transit/transit_passenger_rain.svg',
+    commercial: 'assets/art/characters/delivery_transit/transit_passenger_commercial.svg',
+    courier: 'assets/art/characters/delivery_transit/delivery_worker_cedar.svg',
+    rush: 'assets/art/characters/delivery_transit/delivery_worker_rush.svg',
+  };
+  for (const [id, url] of Object.entries(sources)) files.push({ key: `story:${id}`, url });
   for (const name of WALKING_CHARACTERS) {
     for (const direction of DIRECTIONS) {
       for (let frame = 0; frame < 2; frame += 1) {
@@ -57,7 +65,7 @@ function expectedFiles() {
   // draw inputs (the sliced PNGs are the pixel truth).
   for (const e of GENERATED_ART.entries) {
     if (e.kind === 'sheet') continue;
-    files.push({ key: `gen:${e.name}`, url: e.src });
+    files.push({ key: `gen:${e.name}`, url: e.src, w: e.w, h: e.h });
     if (e.kind === 'outfit' && e.set && e.dir) {
       files.push({ key: `outfit:${e.set}:${e.scale === 'player' ? 'player:' : ''}${e.dir}:${e.frame}`, url: e.src });
     }
@@ -82,7 +90,7 @@ const RIDE_FILE_IDS = Object.freeze({
 // World facings → the generated art's compass facings. No east
 // art exists on disk; 'right' falls back to the base (south-less)
 // ride key, and a missing variant degrades to null at get() time.
-const RIDE_FACING_FILES = Object.freeze({ down: 'south', up: 'north', left: 'west', right: 'west' });
+const RIDE_FACING_FILES = Object.freeze({ down: 'south', up: 'north', left: 'west' });
 
 // The generated-art registry surface: consumers ask for pipeline
 // keys, never Drive paths. Every lookup rides the same cached
@@ -99,63 +107,12 @@ export const GeneratedArt = {
   vehicleKey: (name) => `vehicle:${name}`,
 };
 
-const cache = new Map();
-let loadPromise = null;
-
-function loadOne(file) {
-  return new Promise((resolve) => {
-    if (typeof Image === 'undefined') {
-      resolve(null);
-      return;
-    }
-    const image = new Image();
-    image.decoding = 'async';
-    image.onload = () => {
-      cache.set(file.key, image);
-      resolve(image);
-    };
-    image.onerror = () => resolve(null);
-    image.src = file.url;
-  });
+// Warm the default player and the companion. All other files are
+// requested on first use and aliases share the original Image.
+export const Sprites = createArtRuntime(expectedFiles(), {
+  warm: ['gen:people_player_skid_down_0', 'gen:critter_dog'],
+});
+if (typeof window !== 'undefined') {
+  window.SkidzArt = Object.freeze({ snapshot: Sprites.snapshot });
+  Sprites.load();
 }
-
-function load(timeoutMs = LOAD_TIMEOUT_MS) {
-  if (loadPromise) return loadPromise;
-  const timeout = Number.isFinite(timeoutMs) ? Math.max(0, timeoutMs) : LOAD_TIMEOUT_MS;
-  loadPromise = new Promise((resolve) => {
-    let settled = false;
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      resolve(Sprites);
-    };
-    const timer = setTimeout(finish, timeout);
-    Promise.all(expectedFiles().map(loadOne)).then(() => {
-      clearTimeout(timer);
-      finish();
-    });
-  });
-  return loadPromise;
-}
-
-function get(name, dir, frame) {
-  if (typeof name !== 'string') return null;
-  if (dir === undefined && frame === undefined) {
-    return cache.get(name) || cache.get(`benchmark:${name}`) || null;
-  }
-  const normalizedFrame = frame === undefined ? 0 : frame;
-  return cache.get(`${name}_${dir}_${normalizedFrame}`) || null;
-}
-
-function status() {
-  return { loaded: cache.size, expected: expectedFiles().length, loading: Boolean(loadPromise) };
-}
-
-export const Sprites = { load, get, status };
-
-// WO-8 fix: nothing in the estate ever called Sprites.load() — the
-// whole art system (tiles, building art, the gate, these parks) sat
-// dark in-game while every consumer drew its null fallback. The
-// loader is idempotent (one cached promise), so it starts itself
-// on import; every host that imports this module gets the art.
-load();

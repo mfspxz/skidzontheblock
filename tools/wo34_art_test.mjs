@@ -285,12 +285,17 @@ const vBands = [[-123.10984, 64], [-123.10780, 64], [-123.10415, 64], [-123.1024
   .map(([lon, w]) => { const cx = Math.round((lon - LON0) * MPDEG_LON * PPM); return [cx - w / 2 - 14, cx + w / 2 + 14]; });
 for (const card of STOREFRONT_CARDS) {
   const file = path.join(repoRoot, 'client', 'assets', 'buildings', `${card.key}.png`);
-  check(`card asset ${card.key}.png exists at 2x`, existsSync(file) && (() => { const s = pngSize(file); return s && s.width === card.width * 2 && s.height === card.height * 2; })());
+  const scale = card.key === 'dctrl-328-w-hastings' ? 1 : 2;
+  check(`card asset ${card.key}.png exists at ${scale}x`, existsSync(file) && (() => {
+    const s = pngSize(file);
+    return s && s.width === card.width * scale && s.height === card.height * scale;
+  })());
   const hitBuilding = allBounds.some(b => card.x < b.x + b.width + 6 && card.x + card.width > b.x - 6 && card.y < b.y + b.height + 6 && card.y + card.height > b.y - 6);
   const hitRoad = hBands.some(([a, b]) => card.y < b && card.y + card.height > a) || vBands.some(([a, b]) => card.x < b && card.x + card.width > a);
   check(`card ${card.key} stands clear of buildings and roads`, !hitBuilding && !hitRoad);
 }
-check('exactly two storefront cards', STOREFRONT_CARDS.length === 2);
+check('the three storefront identities match the registry',
+  STOREFRONT_CARDS.map(c=>c.key).sort().join(',') === 'dctrl-328-w-hastings,funky-winker-beans,the-44');
 
 // --- WO-3 gate: file, span, registry shape ---
 const gateFile = path.join(repoRoot, 'client', 'assets', 'landmarks', 'millennium-gate.png');

@@ -64,12 +64,7 @@
     .cc-nav a[aria-current="page"] { color: #07060b; background: #46ff7d; }
     /* the ODIN corner button sits below the nav strip, not under it */
     #odin-btn { top: 44px; }
-    /* WO-START: the Machine 001 start screen — a shell surface
-       like the account panel. The ORIGINAL cabinet close-up art is
-       the hero, shown AS ITSELF (whole, contain-fit, no crop, no
-       distortion); the Ideogram concept art is only a dimmed
-       backdrop layer behind it. These rules frame the page around
-       the cabinet; they never restyle the cabinet itself. */
+    /* Machine 001. Keep the complete cabinet visible, with an actual Play control on the glass. */
     #start-screen {
       position: fixed; inset: 0; z-index: 50;
       display: grid; grid-template-columns: minmax(0, 1fr) auto;
@@ -133,8 +128,18 @@
     }
     #start-screen img.start-art {
       display: block; margin: 0 auto;
-      height: min(90vh, calc(100vh - 52px)); width: auto;
+      height: min(90vh, calc(100vh - 52px), 138vw); width: auto;
       max-width: 92vw; object-fit: contain;
+    }
+    #start-screen .cabinet-play {
+      position: absolute; left: 53%; top: 44%; transform: translate(-50%, -50%);
+      width: 26%; height: 8%; padding: 0; z-index: 2;
+      color: #a8ff94; background: #101b19; border: 1px solid currentColor;
+      font: bold clamp(10px, min(2.3vh,3.5vw), 30px)/1 monospace; letter-spacing: .08em;
+      box-shadow: 0 0 12px #46ff7d66, inset 0 0 7px #46ff7d33; cursor: pointer;
+    }
+    #start-screen .cabinet-play:hover, #start-screen .cabinet-play:focus-visible {
+      color: #101b19; background: #a8ff94; outline: 2px solid #fff; outline-offset: 3px;
     }
     #start-screen.art-missing img.start-art,
     #start-screen.art-missing .start-hero { display: none; }
@@ -161,6 +166,13 @@
       #start-screen .start-credit { font-size: 10px; letter-spacing: 0.35em; }
       #start-screen .start-play { font-size: 14px; }
       #start-screen .start-note { font-size: 9.5px; letter-spacing: 0.5px; }
+    }
+    @media (max-width: 900px) {
+      #start-screen { padding-bottom: 98px; }
+      #start-screen img.start-art { height: min(calc(100vh - 145px),138vw); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #start-screen .start-play, #start-screen .start-credit { animation: none; }
     }
     #odin-btn {
       position: fixed; top: 8px; right: 8px; z-index: 30; pointer-events: auto;
@@ -223,8 +235,9 @@
         <div class="start-note">MACHINE 001 · FRONT KNUCKLE OF A DEAD THEORY ARCADE STADIUM DOWNS</div>
       </div>
       <div class="start-hero vt-frame">
-        <img class="start-art" src="assets/machine-001/closeup-play-screen.jpg"
-             alt="Machine 001 arcade cabinet — the SkidZ on the Block play screen under a Vancouver skyline" width="945" height="1659">
+        <img class="start-art" src="assets/machine-001/sprite.jpg"
+             alt="Machine 001 arcade cabinet" width="1024" height="1536">
+        <button class="cabinet-play" type="button" aria-label="Play SkidZ on the Block">PLAY</button>
       </div>
     </section>
     <section id="touch-controls" aria-label="Touch controls">
@@ -244,69 +257,157 @@
       </div>
     </section>
   </main>
-  <script>
-    // Boot watchdog (DEPLOY-V15, black-screen fix). A classic
-    // script on purpose: it must run even when the game's ES
-    // module graph fails to link — the exact failure it guards.
-    // That failure (receipts/DEPLOY-V15.md): after a deploy, a
-    // returning browser's OLD service worker serves its precached
-    // shell cache-first while the modules outside the shell come
-    // fresh from the network; the mixed-version graph dies on its
-    // first cross-version import, boot() never runs, and the
-    // player gets live touch controls over a black canvas,
-    // forever — the new worker only waits, because nothing ever
-    // told it to take over. The healthy boot sets
-    // body[data-game-ready="true"] (main.js); if that flag is
-    // missing seconds after load on a service-worker-CONTROLLED
-    // page (only a controlled page can be running a stale shell),
-    // heal once per session: unregister every worker and delete
-    // every cache, then reload — the next load has no controller,
-    // so the whole bundle arrives from the network as one
-    // consistent build and the game re-registers its worker
-    // during boot. A second failure in the same session shows an
-    // honest message instead of looping or sitting black.
+  <aside id="boot-failure" hidden role="alert"
+         style="position:fixed;z-index:2147483647;left:5%;right:5%;top:12%;padding:18px;border:2px solid #ff2e9a;background:#14101f;color:#fff;font:16px/1.5 monospace;pointer-events:auto">
+    <strong>SKIDZ · SCENE UNAVAILABLE</strong>
+    <p id="boot-reason"></p>
+    <button id="boot-retry" type="button" style="font:inherit;min-height:48px;padding:8px 18px">Retry loading</button>
+  </aside>
+  <script id="skidz-paint-watch">
+    // Runs before either module. A successful draw alone cannot prove input or gameplay.
     (function () {
-      var HEAL_KEY = 'skidz.bootHeal.v1';
-      function healed() {
-        try { return sessionStorage.getItem(HEAL_KEY) === '1'; } catch (e) { return false; }
+      if (window.skidzPaint) return;
+      const canvas = document.getElementById('game');
+      const cover = document.getElementById('start-screen');
+      const panel = document.getElementById('boot-failure');
+      const retry = document.getElementById('boot-retry');
+      const state = document.body.dataset;
+      const messages = {
+        modules: 'The game modules did not start.',
+        cabinet: 'The start screen controls did not load.',
+        boot: 'The game could not initialize.',
+        frame: 'The game could not finish a frame.',
+        canvas: 'The 960 × 540 game canvas is unavailable.',
+        readback: 'The browser could not read the game pixels.',
+        world: 'The world layer stayed blank or lacked detail.',
+        output: 'The final canvas stayed blank or lacked detail.',
+        stalled: 'The game stopped producing frames.'
+      };
+      let active = false, armed = false, ready = false;
+      let deadline, reason, passes, sampleAt, testedAt, lastFrame, lastPass;
+      let pending = false;
+      function reset(code) {
+        state.gameReady = 'false';
+        state.renderState = 'waiting';
+        state.renderSamples = '0';
+        ready = false;
+        pending = false;
+        passes = 0;
+        sampleAt = -Infinity;
+        lastPass = -Infinity;
+        lastFrame = -Infinity;
+        deadline = performance.now() + 20000;
+        reason = code;
       }
-      function markHealed() {
-        try { sessionStorage.setItem(HEAL_KEY, '1'); } catch (e) { /* private mode: the reload still happens once */ }
+      reset('modules');
+
+      function fail(code) {
+        if (ready) deadline = performance.now() + 2500;
+        reason = code;
+        ready = false;
+        passes = 0;
+        pending = false;
+        state.gameReady = 'false';
+        state.renderSamples = '0';
+        state.renderState = 'waiting';
       }
-      function showFailure() {
-        var el = document.createElement('div');
-        el.id = 'boot-failure';
-        el.setAttribute('role', 'alert');
-        el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:96px;z-index:60;background:#14101f;border:2px solid #ff2e9a;color:#e8e4da;font-family:monospace;font-size:13px;line-height:1.5;padding:12px 14px;';
-        el.textContent = 'SKIDZ FAILED TO START — the game code did not load cleanly. Close the game completely and reopen it. If this note is still here, try again in a few minutes.';
-        document.body.appendChild(el);
-      }
-      function heal() {
-        var jobs = [];
-        if ('serviceWorker' in navigator) {
-          jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
-            return Promise.all(regs.map(function (r) { return r.unregister().catch(function () { return false; }); }));
-          }).catch(function () { /* reload regardless */ }));
+      function check() {
+        if (document.hidden) return;
+        const now = performance.now();
+        if (ready && now - lastFrame > 5000) {
+          fail('stalled');
+          deadline = now;
         }
-        if (window.caches && caches.keys) {
-          jobs.push(caches.keys().then(function (names) {
-            return Promise.all(names.map(function (n) { return caches.delete(n).catch(function () { return false; }); }));
-          }).catch(function () { /* reload regardless */ }));
-        }
-        Promise.all(jobs).then(function () { location.reload(); }, function () { location.reload(); });
+        if (now < deadline || (ready && armed)) return;
+        const code = ready ? 'cabinet' : reason;
+        state.renderState = code;
+        document.getElementById('boot-reason').textContent = messages[code];
+        panel.hidden = false;
       }
-      window.addEventListener('load', function () {
-        setTimeout(function () {
-          if (document.body && document.body.dataset && document.body.dataset.gameReady === 'true') {
-            try { sessionStorage.removeItem(HEAL_KEY); } catch (e) { /* flag hygiene only */ }
-            return;
-          }
-          if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
-          if (healed()) { showFailure(); return; }
-          markHealed();
-          heal();
-        }, 7000);
+      retry.addEventListener('click', function () {
+        retry.disabled = true;
+        location.reload();
+      }, { once: true });
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) reset('stalled');
       });
+      setInterval(check, 500);
+
+      // Inspect only the canvas interior, never the surrounding CSS, border or cabinet.
+      // Require visible variation spread across the field, not a single label or sprite.
+      function inspect(ctx, layer) {
+        if (!ctx || !canvas || canvas !== document.getElementById('game') ||
+            ctx.canvas !== canvas || canvas.width !== 960 || canvas.height !== 540) {
+          fail('canvas');
+          return false;
+        }
+        let data;
+        try {
+          data = ctx.getImageData(160, 108, 640, 324).data;
+          if (data.length !== 640 * 324 * 4) throw new Error('incomplete');
+        } catch (_) {
+          fail('readback');
+          return false;
+        }
+        const bins = new Set();
+        let visible = 0, zones = 0;
+        for (let y = 2; y < 324; y += 4) {
+          for (let x = 2; x < 640; x += 4) {
+            const i = (y * 640 + x) * 4;
+            if (data[i+3] < 192) continue;
+            const r = data[i], g = data[i+1], b = data[i+2];
+            if (Math.max(r, g, b) < 24) continue;
+            visible++;
+            bins.add((r >> 3) * 1024 + (g >> 3) * 32 + (b >> 3));
+            zones |= 1 << (Math.floor(y / 108) * 4 + Math.floor(x / 160));
+          }
+        }
+        const occupied = zones.toString(2).split('1').length - 1;
+        state[layer + 'Pixels'] = visible + '/12960';
+        state[layer + 'Colors'] = String(bins.size);
+        state[layer + 'Zones'] = String(occupied);
+        if (visible < 648 || occupied < 6 || bins.size < 8) {
+          fail(layer);
+          return false;
+        }
+        return true;
+      }
+      window.skidzPaint = {
+        arm() {
+          armed = true;
+          if (ready) panel.hidden = true;
+        },
+        dismiss() {
+          active = true;
+          reset('stalled');
+          if (!panel.hidden) check();
+        },
+        start() { reset('stalled'); },
+        fail,
+        world(ctx, time) {
+          pending = false;
+          if (document.hidden || time < sampleAt) return;
+          sampleAt = time + (ready ? 3000 : 150);
+          testedAt = time;
+          pending = inspect(ctx, 'world');
+        },
+        complete(ctx, time) {
+          if (document.hidden) return;
+          lastFrame = performance.now();
+          if (!pending || time !== testedAt || time <= lastPass) return;
+          pending = false;
+          if (!inspect(ctx, 'output')) return;
+          lastPass = time;
+          passes++;
+          state.renderSamples = String(passes);
+          if (passes < 2) return;
+          ready = true;
+          if (armed) panel.hidden = true;
+          const open = armed && active && cover.hidden;
+          state.gameReady = String(open);
+          state.renderState = open ? 'rendered' : 'covered';
+        }
+      };
     })();
   </script>
   <script type="module" src="js/main.js"></script>

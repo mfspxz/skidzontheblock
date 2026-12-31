@@ -17,7 +17,7 @@ function check(name, cond) {
 }
 
 const SCOPE = 'http://localhost:8000/';
-const STATIC_NAME = `skidz-static-v${SW_CACHE.version}`;
+const STATIC_NAME = `skidz-static-v${SW_CACHE.version}-nf2`;
 const WEATHER_NAME = `skidz-weather-v${SW_CACHE.version}`;
 const WEATHER_KEY = new URL(SW_CACHE.weatherKey, SCOPE).href;
 
@@ -28,8 +28,15 @@ const liveBody = {
   current: { time: '2026-11-22T18:45', temperature_2m: 5.3, precipitation: 0.0, rain: 0.0, weather_code: 3, wind_speed_10m: 8.3 },
 };
 const realFetch = globalThis.fetch;
+const bytes = url => readFile(new URL('../client' + (url === SCOPE ? '/index.html' : new URL(url).pathname), import.meta.url));
+const originalMain = await bytes(SCOPE + 'js/main.js');
+const originalIndex = await bytes(SCOPE + 'index.html');
 globalThis.fetch = async (input) => {
   const url = typeof input === 'string' ? input : input.url;
+  if (url.endsWith('/js/main.js') && network.badModule) {
+    return new Response('<html>error</html>', { headers: { 'Content-Type': 'text/html' } });
+  }
+  if (url.endsWith('/assets/audio/soundtrack/cash.wav')) throw new TypeError('missing optional asset');
   if (network.down) throw new TypeError('fetch failed (network down)');
   if (url.includes(SW_CACHE.weatherHost)) {
     return new Response(JSON.stringify(liveBody), { status: 200, headers: { 'Content-Type': 'application/json' } });
@@ -37,7 +44,13 @@ globalThis.fetch = async (input) => {
   if (url.endsWith('.svg')) {
     return new Response(network.svgBody, { status: 200, headers: { 'Content-Type': 'image/svg+xml' } });
   }
-  return new Response(`BODY ${url}`, { status: 200, headers: { 'Content-Type': 'text/plain' } });
+  const ext = url === SCOPE ? 'html' : url.split('.').pop();
+  const type = { js: 'text/javascript', css: 'text/css', html: 'text/html',
+    json: 'application/json', webmanifest: 'application/manifest+json',
+    png: 'image/png', jpg: 'image/jpeg', wav: 'audio/wav' }[ext];
+  // Serve actual checked-out game files through the mocked transport.
+  const body = ext === 'wav' ? new Uint8Array() : await bytes(url);
+  return new Response(body, { status: 200, headers: { 'Content-Type': type || 'text/plain' } });
 };
 
 // --- mock Cache Storage --------------------------------------------------
@@ -77,7 +90,7 @@ globalThis.self = {
   location: { origin: new URL(SCOPE).origin },
   registration: { scope: SCOPE },
   clients: { claim: async () => {} },
-  skipWaiting: () => {},
+  skipWaiting: () => { network.claimed = true; },
 };
 
 await import('../client/sw.js');
@@ -97,7 +110,18 @@ async function fireLifecycle(type) {
 }
 
 // --- install ---------------------------------------------------------------
+const previous = 'skidz-static-v5-nf1';
+const priorCache = await cacheStorage.open(previous);
+await priorCache.put(SCOPE, new Response('previous shell'));
+network.badModule = true;
+let failedUpdate = false;
+try { await fireLifecycle('install'); } catch (_) { failedUpdate = true; }
+check('invalid MIME rejects update before activation and preserves the previous shell',
+  failedUpdate && !network.claimed && await cacheStorage.has(previous) &&
+  await (await priorCache.match(SCOPE)).text() === 'previous shell');
+network.badModule = false;
 await fireLifecycle('install');
+check('a missing optional sound does not block activation', network.claimed);
 check('install precaches the shell into the config-stamped static cache',
   cacheStorage.byName.has(STATIC_NAME) && cacheStorage.byName.get(STATIC_NAME).store.size > 10);
 
@@ -136,7 +160,39 @@ check('stale label in body carries the age',
 // --- bundle file from cache with the network down ---------------------------
 const shellRes = await fireFetch(`${SCOPE}js/main.js`);
 check('shell bundle file served from cache offline', shellRes && shellRes.status === 200
-  && (await shellRes.text()) === `BODY ${SCOPE}js/main.js`);
+  && originalMain.equals(new Uint8Array(await shellRes.arrayBuffer())));
+
+let compared = 0;
+const script = await readFile(new URL('../client/sw.js', import.meta.url), 'utf8');
+const shellList = script.match(/const SHELL = \[([\s\S]*?)\]/)[1];
+for (const [, path] of shellList.matchAll(/'\.\/([^']+)'/g)) {
+  const url = SCOPE + path;
+  const response = await fireFetch(url);
+  if (response && response.status === 200 &&
+      (await bytes(url)).equals(new Uint8Array(await response.arrayBuffer()))) compared++;
+  else check('offline byte mismatch: ' + path, false);
+}
+check('offline byte-for-byte match for ' + compared + ' startup files', compared > 100);
+
+for (const path of ['js/start-screen.js', 'js/credits.js', 'js/systems/percyphon-wire.js',
+  'assets/drive/generated-art.json', 'data/encounters-waves.json', 'data/elevation.json',
+  'assets/machine-001/sprite.jpg', 'assets/machine-001/concept-title.png']) {
+  const response = await fireFetch(SCOPE + path);
+  check('offline cache serves ' + path, response && response.status === 200);
+}
+const navigation = url => {
+  let result = null;
+  handlers.fetch({ request: { url, method: 'GET', mode: 'navigate' }, respondWith: p => { result = p; } });
+  return result;
+};
+check('offline root navigation uses the game entry',
+  originalIndex.equals(new Uint8Array(await (await navigation(SCOPE + '?demo=mira')).arrayBuffer())));
+check('unrelated navigation falls through', navigation(SCOPE + 'credits.html') === null);
+network.down = false;
+network.badModule = true;
+check('an HTML fallback cannot masquerade as a module',
+  originalMain.equals(new Uint8Array(await (await fireFetch(SCOPE + 'js/main.js')).arrayBuffer())));
+network.badModule = false;
 
 // cacheable asset: online fetch populates, offline fetch serves the cache
 network.down = false;
@@ -149,11 +205,15 @@ const assetOffline = await fireFetch(assetUrl);
 check('asset offline served from cache, not the network', (await assetOffline.text()) === '<svg>v1</svg>');
 
 // --- activate cleans old config versions ------------------------------------
-await cacheStorage.open('skidz-static-v1-legacy');
+const unrelated = ['other-project', 'skidz-editor-drafts', 'skidz-static-v5-nf1:%2Fother%2F'];
+for (const name of unrelated) await cacheStorage.open(name);
+await cacheStorage.open('skidz-static-v1');
 await fireLifecycle('activate');
 const names = await cacheStorage.keys();
 check('activate deletes old-version caches, keeps current pair',
-  !names.includes('skidz-static-v1-legacy') && names.includes(STATIC_NAME) && names.includes(WEATHER_NAME));
+  !names.includes(previous) && !names.includes('skidz-static-v1') && names.includes(STATIC_NAME) && names.includes(WEATHER_NAME));
+
+check('activation leaves unrelated and other-scope caches untouched', unrelated.every(n => names.includes(n)));
 
 // --- G2: no polling loops in the worker --------------------------------------
 const swSource = await readFile(new URL('../client/sw.js', import.meta.url), 'utf8');

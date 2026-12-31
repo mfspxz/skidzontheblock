@@ -1127,13 +1127,90 @@ function drawCrosswalks(ctx, view) {
   }
 }
 
+// Both passes already have the roof path. Use the same lot-local coordinates
+// and world pitch in both, even where the far cap cuts the roof short.
+function drawRoofArt(ctx, building, view, cap = false) {
+  if (zoomLevel < 0.75) return false;
+  const b = building.bounds, H = building.heightPx, M = PIXELS_PER_METER;
+  const left = Math.max(b.x, view.x), right = Math.min(b.x + b.width, view.x + view.width);
+  const top = Math.max(b.y, view.y + H);
+  const bottom = Math.min(b.y + b.height - (cap ? Math.max(0, BUILDING_RENDER.capClipPx - H) : 0),
+    view.y + view.height + H);
+  if (right <= left || bottom <= top) return false;
+  const surface = Sprites.get('gen:roof_roof_surface');
+  if (!surface) return false;
+  ctx.save();
+  ctx.clip();
+  if (cap) {
+    ctx.translate(0, -H);
+    patternFill(ctx, 'roofTar', b.x, b.y, b.width, b.height, 0.5);
+  }
+  ctx.imageSmoothingEnabled = false;
+  const pitch = 8 * M;
+  const x0 = b.x + Math.floor((left - b.x) / pitch) * pitch;
+  const y0 = b.y + Math.floor((top - b.y) / pitch) * pitch;
+  const alpha = ctx.globalAlpha;
+  ctx.globalAlpha = alpha * 0.34;
+  for (let y = y0; y < bottom; y += pitch) {
+    for (let x = x0; x < right; x += pitch) {
+      Sprites.drawImage(ctx, surface, x, y, pitch, pitch);
+    }
+  }
+  ctx.globalAlpha = alpha;
+  // Raised coping follows the actual footprint, never the cap's cut line.
+  tracePolygon(ctx, building.points);
+  ctx.lineWidth = 0.9 * M;
+  ctx.strokeStyle = 'rgba(18,21,34,0.72)';
+  ctx.stroke();
+  ctx.lineWidth = 0.5 * M;
+  ctx.strokeStyle = 'rgba(191,178,148,0.72)';
+  ctx.stroke();
+
+  function place(key, cx, cy, widthM, heightM) {
+    const w = widthM * M, h = heightM * M, x = cx - w / 2, y = cy - h / 2;
+    if (x + w <= left || y + h <= top || x >= right || y >= bottom) return;
+    // Keep furniture on the lot even on angled and irregular footprints.
+    for (const px of [x, x + w]) {
+      for (const py of [y, y + h]) {
+        if (!pointInPolygon({ x: px, y: py }, building.points)) return;
+      }
+    }
+    const image = Sprites.get('gen:roof_roof_' + key);
+    if (!image) return;
+    ctx.fillStyle = 'rgba(12,14,24,0.42)';
+    ctx.fillRect(x + 0.25 * M, y + h * 0.68, w, h * 0.38);
+    Sprites.drawImage(ctx, image, x, y, w, h);
+  }
+
+  const { x, y } = building.center;
+  if (building.variant === 2) place('water_tower', x, y, 3.4, 4.8);
+  else place('access_hut', x, y, 3, 3);
+  // Service banks along the long edges of large blocks. Start at the first
+  // visible bay, not the building centre (often several screens away).
+  if (b.width >= 16 * M && b.height >= 10 * M) {
+    const step = 13 * M;
+    const first = Math.max(0, Math.floor((top - b.y) / step));
+    for (const edge of [b.x + 3 * M, b.x + b.width - 3 * M]) {
+      if (edge + 1.5 * M <= left || edge - 1.5 * M >= right) continue;
+      for (let i = first; b.y + i * step < bottom; i++) {
+        const cy = b.y + i * step;
+        place('ac_unit', edge, cy + 4 * M, 3, 2.25);
+        if ((i + building.hash) % 2) place('antenna', edge, cy + 8 * M, 1.8, 2.4);
+        else place('vent', edge, cy + 8 * M, 1.5, 1.5);
+      }
+    }
+  }
+  ctx.restore();
+  return true;
+}
+
 // The façade pass (spec §3.2): shadow, wall body at the
 // footprint, windows + recessed entrance in the south strip,
 // then the roof raised by the building's height. The wall strip
 // that stays visible between the raised roof and the base's
 // south edges IS the façade — 16-bit theatrical urbanism from
 // real footprints, no asset file consulted.
-function drawBuilding(ctx, building) {
+function drawBuilding(ctx, building, view) {
   const H = building.heightPx;
   const { shadowDx, shadowDy } = BUILDING_RENDER;
   // Drop shadow: the footprint, offset down-sun.
@@ -1240,7 +1317,7 @@ function drawBuilding(ctx, building) {
   patternFill(ctx, 'roofTar', b.x, b.y, b.width, b.height, 0.5);
   ctx.restore();
   const center = building.center;
-  if (pointInPolygon(center, building.points)) {
+  if (!drawRoofArt(ctx, building, view) && pointInPolygon(center, building.points)) {
     ctx.fillStyle = 'rgba(20,24,27,0.38)';
     const variant = building.variant;
     // Roof furniture is world-sized (a 3 x 2 m plant box is a
@@ -1363,6 +1440,7 @@ function drawDepthCaps(ctx, view) {
         tracePolygon(ctx, cap);
         ctx.fillStyle = building.roof?.color || building.color;
         ctx.fill();
+        if (drawRoofArt(ctx, building, view, true)) tracePolygon(ctx, cap);
         ctx.strokeStyle = 'rgba(48,56,59,0.8)';
         ctx.lineWidth = 1;
         ctx.stroke();
@@ -1666,7 +1744,7 @@ function draw(ctx, view = camera) {
   for (const road of crossStreets) drawRoad(ctx, road, activeView);
   drawCrosswalks(ctx, activeView);
   drawParkArt(ctx, activeView);
-  for (const building of buildings) if (isVisible(buildingSilhouette(building), activeView)) drawBuilding(ctx, building);
+  for (const building of buildings) if (isVisible(buildingSilhouette(building), activeView)) drawBuilding(ctx, building, activeView);
   drawStorefrontCards(ctx, activeView);
   drawMachine001(ctx, activeView);
   drawGateBase(ctx, activeView);

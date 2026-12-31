@@ -62,6 +62,8 @@ const node = id => { if (!nodes.has(id)) nodes.set(id,el(id)); return nodes.get(
 node('boot-failure').hidden = true;
 globalThis.document = target({getElementById:node, body:el(), documentElement:el(), hidden:false,
   querySelector:()=>el(), querySelectorAll:()=>[], createElement:tag=>tag === 'canvas' ? surface('offscreen') : el()});
+// Do not open a real zone/presence socket in this offline test.
+globalThis.WebSocket = undefined;
 globalThis.window = target(globalThis);
 globalThis.location = new URL('http://localhost/');
 const raf = [], storage = new Map();
@@ -90,8 +92,10 @@ globalThis.Audio = class {
   constructor(src){this.src=src;this.paused=true;this.volume=1;}
   pause(){this.paused=true;}
   play(){
-    const f = local(this.src);
-    audio.push({path:f?.rel??null,sha256:f?sha(fs.readFileSync(f.p)):null,volume:this.volume,muted:this.muted});
+    const wav = /^data:audio\/wav;base64,([a-zA-Z0-9+/=]+)$/.exec(this.src);
+    const f = wav ? null : local(this.src);
+    const bytes = wav ? Buffer.from(wav[1], 'base64') : f ? fs.readFileSync(f.p) : null;
+    audio.push({path:wav?'generated.wav':f?.rel??null,sha256:bytes?sha(bytes):null,volume:this.volume,muted:this.muted});
     this.paused=false;
     return Promise.resolve();
   }
@@ -137,6 +141,21 @@ async function run() {
   assert.ok(cover.hidden);
   await step(7);
   snap('entered');
+  // Read the finished frame. A successful draw call alone used to miss
+  // the facade overpainting the entire left half of the idle player's cap.
+  const idle = Sprites.snapshot().assets.find(a => a.keys.includes('gen:people_player_skid_down_0'));
+  assert.ok(idle?.lastGameDraw, 'missing initial runner');
+  const [left,top,right] = idle.lastGameDraw.box;
+  const center = Math.round((left+right)/2);
+  const cap = canvas.getContext('2d').getImageData(center-8, Math.floor(top), 16, 8).data;
+  const pixels = [0,0];
+  for (let i=0;i<cap.length;i+=4) {
+    const r=cap[i], g=cap[i+1], b=cap[i+2];
+    if (r>146 && r>1.7*g && b>g+22) pixels[(i/4)%16<8?0:1]++;
+  }
+  frames[0].cap = {center,top:Math.floor(top),pinkPixels:pixels};
+  assert.ok(pixels.every(n=>n>=15), 'idle cap obscured in final image: '+pixels);
+
   for (const code of ['ArrowRight','ArrowDown','ArrowLeft','ArrowUp']) {
     key('keydown',code); await step(7); key('keyup',code); await step(2); snap(code);
   }
@@ -166,6 +185,12 @@ async function run() {
     attemptedImages:files.size,missing:[...missing],directDraws:Object.fromEntries(draws),art};
   if (out) fs.writeFileSync(path.join(out,'raster.json'),JSON.stringify(report,null,2));
   console.log(JSON.stringify({...report,art:art?.summary,directDraws:draws.size,missing:missing.size},null,2));
+  const hit = audio.filter(a=>a.path==='generated.wav' && !a.muted && a.volume>0);
+  assert.equal(hit.length,1,'expected one puddle sound request');
+  assert.equal(hit[0].sha256, '6dd4f898379d65fe1c7b9c757c29ab5e7cb28f6c32d78ed7c30f075849089129');
+  for (const name of ['prop_puddle','fx_splash','fx_splash_1','roof_roof_surface']) {
+    assert.ok(art.assets.some(a=>a.keys.includes('gen:'+name) && a.gameDraws>0),'missing scene art: '+name);
+  }
   assert.equal(art.summary.failed,0);
   assert.equal(art.summary.drawErrors,0);
   assert.ok(art?.summary.gameDrawn > 0);

@@ -87,6 +87,40 @@ export function createArtRuntime(files, { warm = [], timeoutMs = 5000, imageFact
     return row.image;
   }
 
+  // Only the idle south-facing frame in this sheet has an opaque slate
+  // matte. Read it once, so other poses and custom outfits are untouched.
+  // A transparent replacement or a canvas without readback needs no mask.
+  function runnerMask(image) {
+    if (image.naturalWidth !== 96 || image.naturalHeight !== 128) return null;
+    try {
+      const surface = document.createElement('canvas');
+      surface.width = 96;
+      surface.height = 128;
+      const g = surface.getContext('2d');
+      g.drawImage(image, 0, 0);
+      const pixels = g.getImageData(0, 0, 96, 128).data;
+      const matte = i => pixels[i] === 63 && pixels[i+1] === 58 && pixels[i+2] === 77 && pixels[i+3] === 255;
+      if (![0,95,96*127,96*128-1].every(i => matte(i*4))) return null;
+      const spans = [];
+      let count = 0;
+      for (let j=0; j<128; j++) {
+        let start = -1;
+        for (let i=0; i<=96; i++) {
+          if (i<96 && !matte((j*96+i)*4)) {
+            if (start < 0) start = i;
+            count++;
+          } else if (start >= 0) {
+            const run = spans.findLast(r => r[0] === start && r[2] === i-start && r[1]+r[3] === j);
+            if (run) run[3]++;
+            else spans.push([start,j,i-start,1]);
+            start = -1;
+          }
+        }
+      }
+      return count === 6096 ? spans : null;
+    } catch { return null; }
+  }
+
   function drawImage(ctx, image, ...args) {
     const row = byImage.get(image);
     if (!row || (args.length !== 4 && args.length !== 8) || !args.every(Number.isFinite)) return false;
@@ -94,8 +128,22 @@ export function createArtRuntime(files, { warm = [], timeoutMs = 5000, imageFact
     if (!w || !h || ctx.globalAlpha === 0 || ctx.isContextLost?.()) return false;
     if (args.length === 8 && (args[0] < 0 || args[1] < 0 || args[2] <= 0 || args[3] <= 0 ||
         args[0] + args[2] > image.naturalWidth || args[1] + args[3] > image.naturalHeight)) return false;
-    try { ctx.drawImage(image, ...args); }
-    catch { row.drawErrors++; return false; }
+    let saved = false;
+    try {
+      if (args.length === 4 && row.keys.includes('gen:people_player_skid_down_0')) {
+        if (row.mask === undefined) row.mask = runnerMask(image);
+        if (row.mask && ctx.clip && ctx.rect) {
+          ctx.save();
+          saved = true;
+          ctx.beginPath();
+          for (const [l,t,dx,dy] of row.mask) ctx.rect(x+w*l/96, y+h*t/128, w*dx/96, h*dy/128);
+          ctx.clip();
+          ctx.beginPath();
+        }
+      }
+      ctx.drawImage(image, ...args);
+    } catch { row.drawErrors++; return false; }
+    finally { if (saved) ctx.restore(); }
     row.draws++;
     // Count only successful submissions whose transformed bounds intersect
     // the play canvas. This cannot attest to clipping or later overpainting.

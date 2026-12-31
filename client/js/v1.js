@@ -34,6 +34,8 @@ let traffic = [];
 let rival = null;
 let digs = [];
 let puddles = [];
+// Presentation only. Use the simulation clock so pausing freezes ripples.
+let puddleImpact = null;
 let spawn = null;
 let fairyPhone = null;
 
@@ -136,6 +138,7 @@ function init(game) {
     { x: spawn.x + 160, y: spawn.y + 20, dug: false, reward: 'phone' },
     { x: hastings.x + 100, y: hastings.y + 20, dug: false, reward: 'cash' },
   ];
+  puddleImpact = null;
   puddles = [pointOffset(spawn, 60, 20), pointOffset(hastings, -120, 10)];
   UI.showPrompt(touchControlsLikely()
     ? 'Stick move · USE interact · ACT action · RUN sprint (hold) · MUTE sound'
@@ -1115,6 +1118,10 @@ function updatePuddles() {
       state.hazardCooldown = 8;
       state.slow = 3;
       damage(4, 'Suspicious puddle. Health -4 and three seconds of regret.', 'puddle');
+      // Only this accepted hazard event emits a splash. Neither a draw
+      // nor remaining inside the cooldown can trigger another sound.
+      puddleImpact = { puddle, at: state.time };
+      AudioSFX.play('splash');
       return;
     }
   }
@@ -1268,19 +1275,56 @@ function togglePause(game) {
   notify(game.paused ? 'Paused.' : 'Back to poor decisions.');
 }
 
+function drawPuddle(ctx, puddle) {
+  const { x, y } = puddle;
+  if (!inView(ctx, x - 34, y - 36, 68, 54)) return;
+  // Request both splash frames while approaching. No effect plays here.
+  if (Sprites.state('gen:fx_splash') === 'idle') Sprites.get('gen:fx_splash');
+  if (Sprites.state('gen:fx_splash_1') === 'idle') Sprites.get('gen:fx_splash_1');
+  ctx.save();
+  // Original source cells have transparent padding. Crop to the wet
+  // pixels so the centre stays at the existing hazard coordinate.
+  if (!Sprites.draw(ctx, 'gen:prop_puddle', 4, 40, 48, 20, x - 22, y - 10, 44, 20)) {
+    ctx.fillStyle = 'rgba(40, 214, 220, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(x, y, 22, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = '#a6fbff';
+  ctx.fillRect(x - 14, y - 5, 9, 2);
+  ctx.fillRect(x + 9, y + 4, 5, 2);
+  const age = puddleImpact?.puddle === puddle ? state.time - puddleImpact.at : Infinity;
+  if (age >= 0 && age < 0.44) {
+    const phase = age / 0.44;
+    const lift = Math.round(4 * phase * (1 - phase) * 11);
+    const spread = 20 + Math.round(phase * 12);
+    ctx.globalAlpha = Math.min(1, (1 - phase) * 3);
+    ctx.strokeStyle = '#a6fbff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(x, y, spread, spread * 0.42, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    const key = phase < 0.42 ? 'gen:fx_splash' : 'gen:fx_splash_1';
+    if (!Sprites.draw(ctx, key, 4, 44, 44, 16, x - spread, y - lift - 13, spread * 2, 16)) {
+      for (const sign of [-1, 1]) ctx.fillRect(x + sign * (spread - 3), y - lift - 9, 3, 4);
+    }
+  } else {
+    ctx.font = 'bold 12px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#16253b';
+    ctx.fillText('?', x + 1, y + 5);
+    ctx.fillStyle = '#f5e84a';
+    ctx.fillText('?', x, y + 4);
+  }
+  ctx.restore();
+}
+
 function draw(ctx, camera) {
   if (!state) return;
   ctx.save();
   ctx.translate(-camera.x, -camera.y);
   ctx.imageSmoothingEnabled = false;
-  for (const puddle of puddles) {
-    ctx.fillStyle = 'rgba(40, 214, 220, 0.28)';
-    ctx.beginPath();
-    ctx.ellipse(puddle.x, puddle.y, 22, 10, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#f5e84a';
-    ctx.fillText('?', puddle.x - 3, puddle.y + 4);
-  }
+  for (const puddle of puddles) drawPuddle(ctx, puddle);
   for (const dig of digs) {
     ctx.fillStyle = dig.dug ? '#171426' : '#ff941f';
     ctx.fillRect(dig.x - 10, dig.y - 5, 20, 10);

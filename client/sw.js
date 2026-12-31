@@ -25,14 +25,14 @@
 import { SW_CACHE } from './js/config.js';
 
 // Increment SW_REV for every shell release, even when the list of URLs stays the same.
-const SW_REV = 'nf2';
+const SW_REV = 'nf3';
 const scope = new URL(self.registration.scope);
 const scopeSuffix = scope.pathname === '/' ? '' : ':' + encodeURIComponent(scope.pathname);
 const CACHE_NAME = `skidz-static-v${SW_CACHE.version}-${SW_REV}${scopeSuffix}`;
 const WEATHER_CACHE_NAME = `skidz-weather-v${SW_CACHE.version}${scopeSuffix}`;
 // Retire only known predecessor caches for THIS registration. Other apps
 // on this origin can also use Cache Storage, including names starting skidz-.
-const retired = new Set(['skidz-static-v5-nf1' + scopeSuffix]);
+const retired = new Set(['skidz-static-v5-nf1' + scopeSuffix, 'skidz-static-v5-nf2' + scopeSuffix]);
 if (!scopeSuffix) {
   for (let v = 1; v <= 5; v++) retired.add('skidz-static-v' + v);
 }

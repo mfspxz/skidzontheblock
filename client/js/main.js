@@ -1915,7 +1915,42 @@ function draw(time) {
   // Depth caps (RENDERER-SPEC §3.3): the far caps of tall
   // buildings — and any registered overhead structure — draw
   // over the bodies, before the night and the juice.
+  // Keep the controlled runner readable right against a tall facade.
+  // Exclude only a foot-anchored oval from the *second* roof pass.
+  // The textured ground-pass roof stays underneath. Geometry, gates,
+  // NPC depth and collision remain in world coordinates.
+  const focusX = Math.round(Player.x) - camera.x;
+  const focusY = Math.round(Player.y) - camera.y;
+  const tracking = game.state === 'play' && Number.isFinite(focusX+focusY);
+  if (tracking) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-128, -128, camera.width+256, camera.height+256);
+    ctx.moveTo(focusX+27, focusY-21);
+    ctx.ellipse(focusX, focusY-21, 27, 41, 0, 0, Math.PI*2);
+    ctx.clip('evenodd');
+    ctx.beginPath();
+  }
   Map.drawDepthCaps(ctx, camera);
+  if (tracking) {
+    ctx.restore();
+    // A small two-tone marker remains legible against wet pavement,
+    // roof tiles and the crowd. It shares the player's camera and shake.
+    ctx.save();
+    ctx.translate(focusX, focusY);
+    ctx.beginPath();
+    ctx.moveTo(-9,-68);
+    ctx.lineTo(0,-61);
+    ctx.lineTo(9,-68);
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#160f22';
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    ctx.strokeStyle = '#ffde57';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.restore();
+  }
   Spray.drawWorld(ctx, camera);
   // WO-5: the cranes go OVER things — bridges, hooks, and
   // whatever pile is currently airborne.

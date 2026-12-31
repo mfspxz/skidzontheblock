@@ -17,7 +17,7 @@ function check(name, cond) {
 }
 
 const SCOPE = 'http://localhost:8000/';
-const STATIC_NAME = `skidz-static-v${SW_CACHE.version}-nf2`;
+const STATIC_NAME = `skidz-static-v${SW_CACHE.version}-nf3`;
 const WEATHER_NAME = `skidz-weather-v${SW_CACHE.version}`;
 const WEATHER_KEY = new URL(SW_CACHE.weatherKey, SCOPE).href;
 
@@ -110,7 +110,7 @@ async function fireLifecycle(type) {
 }
 
 // --- install ---------------------------------------------------------------
-const previous = 'skidz-static-v5-nf1';
+const previous = 'skidz-static-v5-nf2';
 const priorCache = await cacheStorage.open(previous);
 await priorCache.put(SCOPE, new Response('previous shell'));
 network.badModule = true;
@@ -208,10 +208,11 @@ check('asset offline served from cache, not the network', (await assetOffline.te
 const unrelated = ['other-project', 'skidz-editor-drafts', 'skidz-static-v5-nf1:%2Fother%2F'];
 for (const name of unrelated) await cacheStorage.open(name);
 await cacheStorage.open('skidz-static-v1');
+await cacheStorage.open('skidz-static-v5-nf1');
 await fireLifecycle('activate');
 const names = await cacheStorage.keys();
 check('activate deletes old-version caches, keeps current pair',
-  !names.includes(previous) && !names.includes('skidz-static-v1') && names.includes(STATIC_NAME) && names.includes(WEATHER_NAME));
+  !names.includes(previous) && !names.includes('skidz-static-v5-nf1') && !names.includes('skidz-static-v1') && names.includes(STATIC_NAME) && names.includes(WEATHER_NAME));
 
 check('activation leaves unrelated and other-scope caches untouched', unrelated.every(n => names.includes(n)));
 

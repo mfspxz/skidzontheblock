@@ -163,7 +163,12 @@ await check('Renderer source retains wardrobe, poses, labels and procedural fall
   assert.match(e, /if \(body.signBack\)/);
   assert.match(v, /GeneratedArt.rideKey\(id, facing\)/);
   assert.match(v, /Sprites.draw\(ctx, 'story:' \+ npc.image/);
-  assert.equal((src('map').match(/Sprites.drawImage\(/g) || []).length, 8);
+  const map=src('map');
+  const roof=map.slice(map.indexOf('function drawRoofArt('),map.indexOf('function drawBuilding('));
+  assert.equal((map.replace(roof,'').match(/Sprites.drawImage\(/g) || []).length, 8);
+  assert.equal((roof.match(/Sprites.drawImage\(/g) || []).length, 2);
+  assert.match(roof,/Sprites.drawImage\(ctx, surface, x, y, pitch, pitch\)/);
+  assert.match(roof,/Sprites.drawImage\(ctx, image, x, y, w, h\)/);
   assert.equal((src('landmarks').match(/Sprites.drawImage\(/g) || []).length, 2);
   assert.match(src('systems/percyphon-wire'), /await Sprites.acquire\(url\)/);
 });

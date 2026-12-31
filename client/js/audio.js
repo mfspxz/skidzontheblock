@@ -18,7 +18,7 @@ const SFX = {
 // Short, locally generated foley. A single PCM clip per action reuses
 // the existing Audio channel, gesture gate and persisted gain controls.
 // Nothing here draws from the simulation's random stream.
-const FOLEY_MS = { spray: 205, rattle: 122, board: 245, alight: 273, refused: 124 };
+const FOLEY_MS = { spray: 205, rattle: 122, board: 245, alight: 273, refused: 124, splash: 315 };
 const foley = new Map();
 
 function foleyClip(id) {
@@ -52,6 +52,14 @@ function foleyClip(id) {
       sample = 0.65 * body * snap(0, 0.018) + (0.15 * edge + 0.42 * air) * snap(0.009, 0.19);
     } else if (id === 'rattle') {
       sample = (0.4 * edge + 0.35 * air) * (snap(0, 0.011) + 0.8 * snap(0.043, 0.009) + 0.5 * snap(0.079, 0.012));
+    } else if (id === 'splash') {
+      // Boot displacement, spreading hiss, then scattered water drops.
+      // All three are filtered noise, independent of simulation state.
+      const drops = snap(0.074, 0.012) + 0.7 * snap(0.119, 0.018)
+        + 0.49 * snap(0.187, 0.011) + 0.32 * snap(0.235, 0.015);
+      sample = 1.48 * body * snap(0, 0.047)
+        + 0.57 * air * (1 - Math.exp(-t / 0.009)) * snap(0, 0.096)
+        + (0.46 * air + 0.19 * edge) * drops;
     } else if (id === 'refused') {
       sample = (body + 0.2 * air) * (snap(0, 0.025) + snap(0.061, 0.021));
     } else {

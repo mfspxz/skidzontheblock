@@ -109,7 +109,7 @@ function vancouverMs(year, month, day, hourFloat) {
 
 // --- the switchable network ---------------------------------------------
 const SCOPE = 'http://localhost:8000/';
-const STATIC_NAME = `skidz-static-v${SW_CACHE.version}-nf4`;
+const STATIC_NAME = `skidz-static-v${SW_CACHE.version}-nf5`;
 const WEATHER_NAME = `skidz-weather-v${SW_CACHE.version}`;
 const WEATHER_KEY = new URL(SW_CACHE.weatherKey, SCOPE).href;
 const network = { down: false, temp: 5.3 };

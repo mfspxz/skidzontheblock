@@ -24,8 +24,10 @@
 // deal itself is fully headless-testable.
 
 import { Sprites } from '../assets.js';
-import { generateResident, LAYER_TABLE, LAYER_DOWN_ONLY } from './charactergen.js';
-import { dealCitizen, citizenKey, composeSheet, composeGeneratedSheet, SPRITE_LAYER_TABLE, CELL, SHEET_DIRS } from './spritegen.js';
+import { LAYER_TABLE, LAYER_DOWN_ONLY } from './charactergen.js';
+import { liveCitizen } from './percyphon-live.js';
+import { ordinalForBody } from './resident-render.js';
+import { citizenKey, composeSheet, composeGeneratedSheet, SPRITE_LAYER_TABLE, CELL, SHEET_DIRS } from './spritegen.js';
 import STREET_DIALOGUE from '../../data/dialogue-street.json' with { type: 'json' };
 import WAVES_DATA from '../../data/encounters-waves.json' with { type: 'json' };
 // Dec 5 generated art (Drive PART1 + PART2): the scanned catalog.
@@ -275,19 +277,17 @@ export function sceneEventsFor(daySeed) {
 export function worldScenes() { return worldSceneEvents; }
 
 // -------------------------------------------------------- residents
-// One resident per stable slot. dealCitizen calls generateResident
-// verbatim (seed 'skidz', env 'dtes') and extends it with the
-// presentation axes — the engine is never rewritten. Cached by
-// index so a re-sync never re-hashes 128 slots for a standing body.
+// Use Qoder's original ordinal and genesis dealer at deal time. Keep the
+// existing four-direction atlas, keyed by actual look, in the renderer.
 const residentCache = new Map();
-export function residentForSlot(slotKey) {
-  const index = fnv1a(`${PERCY_WIRE_DIALS.seedPhrase}|slot|${slotKey}`);
+export function residentForSlot(slotKey, body = { id: slotKey }) {
+  const index = ordinalForBody(body);
   if (residentCache.has(index)) return residentCache.get(index);
-  const resident = generateResident(PERCY_WIRE_DIALS.seedPhrase, PERCY_WIRE_DIALS.env, index);
-  const citizen = dealCitizen(PERCY_WIRE_DIALS.seedPhrase, PERCY_WIRE_DIALS.env, index);
+  const citizen = liveCitizen(index);
+  // CKDOG's ontology anchor is distinct from the persona's spoken name.
+  const resident = { ...citizen, anchor: citizen.persona.anchor };
   const entry = { resident, citizen, index, sheetKey: citizenKey(citizen) };
-  if (residentCache.size > 4096) residentCache.clear(); // bounded, deterministic re-deal
-  residentCache.set(index, entry);
+  residentCache.set(index, entry); // Qoder's map is bounded to 4,999 ordinals.
   return entry;
 }
 
@@ -297,9 +297,9 @@ export function residentForSlot(slotKey) {
 // re-hash or a recompose.
 const presentationCache = new Map();
 export function dealBodyPresentation(body, { daySeed = 'day-1', hour = 12, zoneId = null } = {}) {
-  const cacheKey = `${daySeed}|${body.id}`;
+  const cacheKey = JSON.stringify([daySeed, body.id || body.name, body.type, body.role]);
   if (presentationCache.has(cacheKey)) return presentationCache.get(cacheKey);
-  const { resident, citizen, index, sheetKey } = residentForSlot(String(body.id));
+  const { resident, citizen, index, sheetKey } = residentForSlot(String(body.id), body);
   const voiceBag = dealVoiceBag(daySeed);
   const voiceIdx = fnv1a(`${daySeed}|voicepick|${body.id}`) % voiceBag.files.length;
   const voiceFile = voiceBag.files[voiceIdx];
@@ -321,6 +321,9 @@ export function dealBodyPresentation(body, { daySeed = 'day-1', hour = 12, zoneI
     // RFC-004: presentation only. faction/type/behaviour untouched.
     persona: {
       vuuid: resident.persona.vuuid,
+      root414: citizen.anchor,
+      ckdog: citizen.ckdog,
+      ordinal: index,
       anchor: resident.persona.anchor,
       trunkRole: resident.persona.trunkRole,
       traits: resident.persona.traits,
@@ -344,7 +347,7 @@ export function dealBodyPresentation(body, { daySeed = 'day-1', hour = 12, zoneI
     voicePack: { voice: `voice/${voiceFile}`, pitch },
     streetLines: dlg.lines,
     because: [
-      `percyphon: generateResident('${PERCY_WIRE_DIALS.seedPhrase}', '${PERCY_WIRE_DIALS.env}', ${index}) — index dealt from stable slot '${body.id}' (FNV-1a); resident ${resident.persona.vuuid}, anchor '${resident.anchor}'`,
+      `percyphon: CKDOG1 ordinal ${index} for slot '${body.id}', ROOT-414 '${citizen.anchor.symbol}', resident ${resident.persona.vuuid}`,
       `outfit: layer files dealt by the identity trunk (slots 1-5) + axes/glasses/gloves (slots 6-10); sheet cached by appearance key — composed once, never per frame`,
       ...(genOutfit
         ? [`outfit art: generated set '${genOutfit.set}' dealt at bag index ${genIdx} of ${artBag.sets.length} by daySeed '${daySeed}' (finite permutation of PART2's ${GEN_OUTFIT_SETS.length} complete 64x96 sets) — presentation alternative only; the 43-layer compose remains the fallback (RFC-004)`]

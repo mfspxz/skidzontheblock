@@ -1,0 +1,53 @@
+{
+  "_note": "CKDOG1 live-entropy genesis. Regenerate with tools/skidz-ckdog-seed.mjs.",
+  "version": "0.3.0",
+  "policyControlMode": "SELF_REACTIVE",
+  "createdAtNs": "1798776725870000000",
+  "seedHash": "fdf0e405dfff48839aba4cbfc954ac61d679ab201b850ecd034841dd0b118128",
+  "implementationId": "623348bd299f2e4a9d87cc94a50fcb96679a828f4f2d3a9e44a392a0af32366d",
+  "genesisHash": "6e94e0cedc0fb5a3bcd8bed9ae849255cdfdf83a288db2de77130d15be310c18",
+  "villageRoot": "fe46c377197de5dd8bfd035433098a0d01c64cc1777baaf3e3edc5f7f437ad1f",
+  "sources": [
+    {
+      "id": "open-meteo-forecast",
+      "kind": "weather",
+      "status": "live",
+      "http": 200,
+      "snapshot": {
+        "time": "2026-12-31T21:00",
+        "interval": 900,
+        "temperature_2m": 4.3,
+        "weather_code": 3,
+        "wind_speed_10m": 13,
+        "relative_humidity_2m": 65,
+        "pressure_msl": 1005.8
+      }
+    },
+    {
+      "id": "open-meteo-air",
+      "kind": "air",
+      "status": "live",
+      "http": 200,
+      "snapshot": {
+        "time": "2027-01-01T04:00",
+        "interval": 3600,
+        "us_aqi": 38,
+        "pm2_5": 12.1,
+        "ozone": 22
+      }
+    },
+    {
+      "id": "translink-skytrain",
+      "kind": "transit",
+      "status": "gated",
+      "detail": "no API key in env (presence-only; value never read into output)"
+    },
+    {
+      "id": "local-user-data",
+      "kind": "entropy",
+      "status": "live",
+      "detail": "host+os+user+clock mixed; stored as digest only",
+      "digest": "501a228c9ab4b91b09ce3f0b20fe66ebf8017e652e5adb385f0ba42dbf5a0378"
+    }
+  ]
+}

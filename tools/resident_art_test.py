@@ -37,6 +37,15 @@ with sync_playwright() as pw:
  finally:
   result=p.evaluate("""()=>{const s=SkidzArt.snapshot();const layers=s.assets.filter(a=>a.url.startsWith('assets/layers/'));
    return {...proof,summary:s.summary,layers:layers.filter(a=>a.state==='loaded').length,miss:layers.filter(a=>a.state!=='loaded').map(a=>a.url),state:__eastVanGame.state}}""")
+  result['ckdog']=p.evaluate("""async()=>{
+    const {Entities}=await import('/js/v1-entities.js');
+    const {liveCitizen}=await import('/js/systems/percyphon-live.js');
+    const {citizenKey}=await import('/js/systems/spritegen.js');
+    const crowd=Entities.populationBodies().filter(b=>b.persona?.ckdog);
+    const exact=crowd.filter(b=>b.outfit?.sheetKey===citizenKey(liveCitizen(b.persona.ordinal)));
+    return {crowd:crowd.length,exact:exact.length};
+  }""")
+  assert result['ckdog']['crowd']>0 and result['ckdog']['exact']==result['ckdog']['crowd']
   result['errors']=errors;print(json.dumps(result),flush=True)
  assert result['state']=='play' and result['layers']==55 and result['ink']>300 and not errors and result['rows'][2:]==[0,0]
  (out/'resident-sheet.png').write_bytes(base64.b64decode(p.evaluate('cell.split(",")[1]')))

@@ -71,6 +71,21 @@ export function drawGateCanopy(ctx, view) {
   const rect = gateRect();
   if (!gateVisible(rect, view)) return;
   ctx.drawImage(img, rect.x, rect.y, rect.width, rect.height);
+  // Rooftop detail pass: the gate's own lantern / medallion / panel /
+  // roof-strip art, sized against the gate rect. Null-guarded so a
+  // headless or unloaded frame adds no draw op.
+  const strip = Sprites.get('gate:gate-roof-strip');
+  if (strip) ctx.drawImage(strip, rect.x, rect.y, rect.width, rect.height * 0.16);
+  const med = Sprites.get('gate:gate-medallion');
+  if (med) { const w = rect.width * 0.16; ctx.drawImage(med, rect.x + rect.width / 2 - w / 2, rect.y + rect.height * 0.2, w, w); }
+  const panel = Sprites.get('gate:gate-panel');
+  if (panel) { const w = rect.width * 0.6; ctx.drawImage(panel, rect.x + rect.width / 2 - w / 2, rect.y + rect.height * 0.4, w, w * 0.4); }
+  const lan = Sprites.get('gate:gate-lantern');
+  if (lan) {
+    const w = rect.width * 0.1;
+    ctx.drawImage(lan, rect.x + rect.width * 0.2 - w / 2, rect.y + rect.height * 0.3, w, w);
+    ctx.drawImage(lan, rect.x + rect.width * 0.8 - w / 2, rect.y + rect.height * 0.3, w, w);
+  }
 }
 
 // The registry entry (map.js addDepthCap): 'full' — unclipped,

@@ -9,6 +9,7 @@ import { contentHash } from './systems/sync.js';
 import { gameBus, BUS_EVENTS } from './systems/bus.js';
 import { simulateNight } from './sleep.js';
 import { currentAppearance } from './systems/appearance.js';
+import { Sprites } from './assets.js';
 import { slopeSpeedFactor } from './elevation.js'; // TOPOGRAPHY (2026-11-23): slope physics
 
 const HALF_WIDTH = 6;
@@ -51,6 +52,7 @@ export const Player = {
   vx: 0,
   vy: 0,
   facing: 'down',
+  walkT: 0,
   // INTEGRATION S3 seam (Stream 1's named cross-call): while
   // a dealt night is simulating, movement input must not move
   // the body. The host (main.js) owns the sleep state — its
@@ -178,6 +180,9 @@ export const Player = {
       } else {
         this.facing = moveY < 0 ? 'up' : 'down';
       }
+      this.walkT += dt;
+    } else {
+      this.walkT = 0;
     }
 
     // U-021 COLLISION emission: this is the receipt's exact
@@ -212,6 +217,22 @@ export const Player = {
     ctx.translate(-camera.x, -camera.y);
     ctx.translate(Math.round(this.x), Math.round(this.y));
     ctx.imageSmoothingEnabled = false;
+
+    // PAID ART (2026-12-31): the operator's sliced EV player sprite
+    // drives the render. The fillRect figure below stays as the
+    // silhouette fallback for when the sprite has not loaded.
+    const wf = Math.floor(this.walkT * 6) % 2;
+    const pspr = Sprites.get('player', this.facing, wf) || Sprites.get('player', this.facing, 0);
+    if (pspr && pspr.width && pspr.height) {
+      const ph = 74, pw = Math.round(ph * pspr.width / pspr.height);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+      ctx.beginPath();
+      ctx.ellipse(0, 11, pw * 0.32, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.drawImage(pspr, Math.round(-pw / 2), 11 - ph, pw, ph);
+      ctx.restore();
+      return;
+    }
 
     // Closure Lane F, Unit 4: the figure paints from the
     // appearance module — the chosen look's six slots, and

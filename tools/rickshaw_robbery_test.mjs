@@ -180,6 +180,35 @@ async function throughNight(cap = 60000) {
   if (spent) nightsWalked += 1;
   return spent;
 }
+// Feet move as the key says (player.js sets velocity from input),
+// so an axis is pressed while it is off the mark by a few px.
+function footCodes(dx, dy) {
+  const out = [];
+  if (dx > 6) out.push('KeyD'); else if (dx < -6) out.push('KeyA');
+  if (dy > 6) out.push('KeyS'); else if (dy < -6) out.push('KeyW');
+  return out;
+}
+// A ride is not a body on keys: player.js U-047 approaches the
+// desired velocity with ONE acceleration budget shared by both
+// axes, so a 35 px/s cross-drift left unpressed decays at well
+// under a px/s per frame and the body orbits the mark forever.
+// Pressing the dominant axis and pulsing the pedals (the previous
+// walker) is what produced that orbit. So drive the ride the way a
+// pedalist does: aim each axis at a speed the body can still shed
+// before the mark (v = sqrt(2ad) off the ride's own roster accel),
+// and press whichever key closes the gap between that speed and the
+// velocity it actually has. Braking is a key press, not an absence.
+function rideCodes(dx, dy) {
+  const stats = Player.ride.stats;
+  const out = [];
+  for (const [dist, vel, over, under] of [[dx, Player.vx, 'KeyD', 'KeyA'], [dy, Player.vy, 'KeyS', 'KeyW']]) {
+    const room = Math.sqrt(2 * stats.accelPxS2 * Math.abs(dist));
+    const want = Math.sign(dist) * Math.min(stats.topSpeedPxS, room);
+    const gap = want - vel;
+    if (gap > 6) out.push(over); else if (gap < -6) out.push(under);
+  }
+  return out;
+}
 async function walkTo(tx, ty, { tol = 14, maxSteps = 9000 } = {}) {
   let stall = 0; let lastX = Player.x; let lastY = Player.y; let minDist = Infinity;
   for (let i = 0; i < maxSteps; i += 1) {
@@ -198,27 +227,11 @@ async function walkTo(tx, ty, { tol = 14, maxSteps = 9000 } = {}) {
     const d = Math.hypot(dx, dy);
     if (d < minDist) minDist = d;
     if (d <= tol) { setHeld([]); return { arrived: true, minDist }; }
-    const codes = [];
-    // A ride cannot be steered on both axes at speed: diagonal
-    // input at 147 px/s cuts the bend and puts the body against
-    // the building line. A player turns in two moves, so while a
-    // mounted body is carrying speed the walker drives the
-    // dominant axis and lets the other one wait.
-    const carrying = Player.ride && Math.hypot(Player.vx, Player.vy) > 60;
-    const takeX = !(carrying && Math.abs(dy) > Math.abs(dx));
-    const takeY = !(carrying && Math.abs(dx) >= Math.abs(dy));
-    if (takeX) { if (dx > 6) codes.push('KeyD'); else if (dx < -6) codes.push('KeyA'); }
-    if (takeY) { if (dy > 6) codes.push('KeyS'); else if (dy < -6) codes.push('KeyW'); }
-    // A mounted ride cannot stop inside a hop window at full
-    // speed: v^2/2a on the pedicab's own roster numbers is 337 px
-    // of street, wider than a corner lot. A player feathers the
-    // pedals, so near the mark the walker pulses input instead of
-    // holding it, and the body arrives where it was aimed.
-    const feathering = Player.ride && d < 160 && i % 4 < 2;
-    setHeld(feathering ? [] : codes);
+    const codes = Player.ride ? rideCodes(dx, dy) : footCodes(dx, dy);
+    setHeld(codes);
     await pump(3);
     if (process.env.RICK_TRACE) {
-      console.log(`WALK to=${Math.round(tx)},${Math.round(ty)} d=${Math.round(d)} at=${Math.round(Player.x)},${Math.round(Player.y)} v=${Math.round(Player.vx)},${Math.round(Player.vy)} ride=${Player.ride ? Player.ride.id : 'foot'} in=${feathering ? '-' : codes.join('+')}`);
+      console.log(`WALK to=${Math.round(tx)},${Math.round(ty)} d=${Math.round(d)} at=${Math.round(Player.x)},${Math.round(Player.y)} v=${Math.round(Player.vx)},${Math.round(Player.vy)} ride=${Player.ride ? Player.ride.id : 'foot'} in=${codes.join('+') || 'coast'}`);
     }
     if (Math.hypot(Player.x - lastX, Player.y - lastY) < 0.6) stall += 1; else stall = 0;
     if (process.env.RICK_TRACE && Player.ride && stall === 1) {

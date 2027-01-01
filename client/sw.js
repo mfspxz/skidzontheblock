@@ -42,12 +42,12 @@ const SHELL = [
   // `node tools/shell_manifest.mjs`; tools/sw_guard_test.mjs fails on
   // drift so it cannot rot quietly again.
   ...SHELL_MODULES,
-  './assets/art/characters/hustler/hustler_down_0.svg',
-  './assets/art/characters/delivery_transit/transit_passenger_rain.svg',
-  './assets/art/characters/delivery_transit/transit_passenger_commercial.svg',
-  './assets/art/characters/delivery_transit/delivery_worker_cedar.svg',
-  './assets/art/characters/delivery_transit/delivery_worker_rush.svg',
-  './assets/benchmark/player.svg',
+  './assets/sprites/npc_00.png',
+  './assets/sprites/npc_01.png',
+  './assets/sprites/npc_02.png',
+  './assets/sprites/npc_07.png',
+  './assets/sprites/npc_08.png',
+  './assets/sprites/npc_11.png',
   './assets/benchmark/player.png',
   './assets/audio/soundtrack/cash.wav',
   './assets/audio/soundtrack/success.wav',

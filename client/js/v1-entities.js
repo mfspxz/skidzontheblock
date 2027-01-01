@@ -17,6 +17,8 @@ import { Factions } from './systems/factions.js';
 import { Dials } from './systems/dials.js';
 import { createDialogueEngine } from './systems/dialogue.js';
 import { gameBus } from './systems/bus.js';
+import { Sprites } from './assets.js';
+import { residentCell } from './systems/resident-render.js'; // PERCYPHON paper-doll (uncommitted render-lane hook)
 
 const RIDE_SPECS = [
   ['wheelchair', 'Wheelchair', 32], ['electric-wheelchair', 'Electric wheelchair', 64],
@@ -742,6 +744,13 @@ function drawPopulation(ctx) {
   for (const body of bodies) drawPopulationBody(ctx, body);
 }
 
+function npcSpriteKey(body) {
+  const seed = String(body.id || body.name || '') + '|' + (body.type || '') + '|' + (body.role || '');
+  let h = 0;
+  for (let i = 0; i < seed.length; i += 1) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  return `npc_${String(h % 14).padStart(2, '0')}`;
+}
+
 function drawPopulationBody(ctx, body) {
   const color = POPULATION_COLORS[body.type] || POPULATION_COLORS[body.role] || '#77717b';
   // WO-10: the fall-down states (streetlife.js) — a body
@@ -775,6 +784,26 @@ function drawPopulationBody(ctx, body) {
   // displayed 32x48, feet line unchanged at body.y + 10.
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
   ctx.fillRect(body.x - 13, body.y + 8, 26, 4);
+  const doll = residentCell(body);
+  const npcSpr = doll ? doll.canvas : Sprites.get(npcSpriteKey(body));
+  if (npcSpr && npcSpr.width && npcSpr.height) {
+    const nh = 58, nw = Math.round(nh * npcSpr.width / npcSpr.height * (doll ? doll.drawWidth : 1));
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(npcSpr, Math.round(body.x - nw / 2), Math.round(body.y + 10 - nh), nw, nh);
+    if (body.signBack) {
+      ctx.fillStyle = '#b08954';
+      ctx.fillRect(body.x - 17, body.y - 46, 34, 15);
+      ctx.strokeStyle = '#6e5327';
+      ctx.strokeRect(body.x - 17, body.y - 46, 34, 15);
+      ctx.fillStyle = '#2b1d08';
+      ctx.font = 'bold 6px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('KEN SIM!', body.x, body.y - 39);
+      ctx.fillText('PRZ HERP!', body.x, body.y - 33);
+    }
+    if (body.name) label(ctx, String(body.name).toUpperCase(), body.x, body.y - (body.signBack ? 52 : 44), color);
+    return;
+  }
   ctx.fillStyle = '#17151f';
   ctx.fillRect(body.x - 10, body.y + 5, 9, 5);
   ctx.fillRect(body.x + 1, body.y + 5, 9, 5);

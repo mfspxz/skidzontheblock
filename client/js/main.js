@@ -1,5 +1,7 @@
+import { markTierOnBody } from './compat.js';
 // Boots the V1 game loop and owns the game state machine.
 
+import { drawPonyWorld } from './systems/sparkle-pony.js';
 import { CONFIG } from './config.js';
 import { Input } from './input.js';
 import { Map } from './map.js';
@@ -19,7 +21,7 @@ import {
   createAccount, loadAccount, saveAccount, createStainStore,
   applyDeath, stainPlayback, ghostSkin, drawGhost, mergeStains, curatedHauntings,
 } from './stain.js';
-import { createGovernor } from './systems/governor.js';
+import { createGovernor, FACTION_IDS } from './systems/governor.js';
 import { Factions } from './systems/factions.js';
 import { Trust } from './systems/trust.js';
 import { createDealing } from './systems/dealing.js';
@@ -281,7 +283,9 @@ function readSavedAt() {
 const dayCycle = createDayCycle({ resumeFromMs: readSavedAt() });
 game.dayCycle = dayCycle;
 
+let lastPlayerSaveAt = 0;
 function savePlayerNow() {
+  lastPlayerSaveAt = Date.now();
   savePlayerState(storage, snapshotPlayerState(Player, {
     inventory: { cash: character.cash, items: [] },
   }));
@@ -748,13 +752,33 @@ let receiptsSeen = 0;
 // client like every other earning in the loop.
 const questLog = createQuestLog();
 const missionBook = createMissionBook({
-  onReward: ({ missionId, reward }) => {
+  onReward: ({ missionId, reward, record }) => {
+    const tag = record?.outcome ? `${missionId}:${record.outcome}` : missionId;
     const cents = Math.round((reward.cash || 0) * QUEST_DIALS.rewardCentsPerDollar);
     if (cents > 0) {
       character.cash += cents;
-      proposeViaSync({ type: 'cash-handled', amount: cents, source: `mission:${missionId}` });
+      proposeViaSync({ type: 'cash-handled', amount: cents, source: `mission:${tag}` });
     }
-    UI.showPrompt(`Mission complete: ${missionId} (+${cents}¢).`);
+    // An authored reward is more than a number in a text
+    // file: rep and a faction meter move through the same
+    // governor door every other earning in the loop uses, so
+    // a mission's consequence is a receipt in a verified
+    // chain (replayable, persisted with the chains) rather
+    // than a value in memory. A branch pays its own branch.
+    if (Number.isInteger(reward.rep) && reward.rep !== 0) {
+      proposeViaSync({ type: 'rep-grant', amount: reward.rep, source: `mission:${tag}` });
+    }
+    const adjust = reward.factionAdjust;
+    if (adjust && FACTION_IDS.includes(adjust.faction) && Number.isInteger(adjust.delta) && adjust.delta !== 0) {
+      proposeViaSync({
+        type: 'faction-adjust',
+        faction: adjust.faction,
+        delta: adjust.delta,
+        source: adjust.source || `mission:${tag}`,
+      });
+    }
+    if (cents > 0) savePlayerNow();
+    UI.showPrompt(`Mission complete: ${missionId}${record?.outcome ? ` (${record.outcome})` : ''} (+${cents}¢).`);
   },
 });
 game.quests = questLog;
@@ -1634,9 +1658,33 @@ function checkPromotion() {
 // consume (the jam's soup count moves identically).
 let jamMissionSeen = 'start';
 const jamQuestInventory = { soup: 0 };
+// The rickshaw's beats are advanced live by the jam layer
+// (v1.js owns the world facts), so the loop's only job here is
+// the boot re-sync: a restored save rebuilds the book's view of
+// the mission from the persisted phase, with a scratch inventory
+// and observed:true. Live beats pay; a replay of a beat that
+// already paid must not.
+let rickBookSynced = false;
+function syncRickshawBook(jam) {
+  if (rickBookSynced) return;
+  rickBookSynced = true;
+  const phase = jam.rick ?? null;
+  if (!phase) return;
+  const scratch = { soup: 0, phone: 0, ditch_share: 0, fare_slip: 0 };
+  missionBook.start('rickshaw_robbery');
+  const steps = [['hear_the_word', {}]];
+  if (['fare', 'choice', 'returned', 'kept'].includes(phase)) steps.push(['find_the_cab', {}]);
+  if (['choice', 'returned', 'kept'].includes(phase)) steps.push(['run_the_fare', { ride: 'pedicab', recipient: 'eileen' }]);
+  if (['returned', 'kept'].includes(phase)) steps.push(['the_choice', { outcome: jam.rickChoice }]);
+  for (const [objectiveId, ctx] of steps) {
+    missionBook.advance('rickshaw_robbery', objectiveId, { ...ctx, inventory: scratch }, { observed: true });
+  }
+}
 function observeJamMissions() {
   const jam = V1.getDebugState().state;
-  if (!jam || jam.mission === jamMissionSeen) return;
+  if (!jam) return;
+  syncRickshawBook(jam);
+  if (jam.mission === jamMissionSeen) return;
   jamMissionSeen = jam.mission;
   if (jam.mission === 'deliver_soup') {
     jamQuestInventory.soup = 0;
@@ -1806,6 +1854,7 @@ function update(dt) {
   UI.update(dt, game);
   if (game.paused) return;
 
+  if (Date.now() - lastPlayerSaveAt >= 5000) savePlayerNow();
   V1.beforeUpdate(dt, game);
   GTA2.update(dt, game);
   if (!GTA2.driving) Player.update(dt);
@@ -1967,6 +2016,7 @@ function draw(time) {
   // WO-5: the cranes go OVER things — bridges, hooks, and
   // whatever pile is currently airborne.
   drawPortCranes(ctx, camera, portState);
+  if (tracking && !game.paused) drawPonyWorld(ctx, camera);
   Juice.drawWorld(ctx, camera);
   Juice.restoreShake(ctx);
   // U-088 night lighting (Closure Lane F): one overlay pass
@@ -1986,6 +2036,7 @@ function draw(time) {
   if (window.skidzPaint) window.skidzPaint.world(ctx, time);
   Juice.drawScreen(ctx, canvas.width, canvas.height);
   UI.setHUD(game);
+  if (game.paused) return;
   // WO-17: everything under the HUD stacks off the stack the
   // UI just drew — HUD + zone plate, measured this frame. The
   // fixed y's these lines used to sit at (70/90/130) were
@@ -2167,7 +2218,10 @@ function boot() {
   Rag.init(game);
   // U-022: a saved player state resumes where it was left.
   const savedPlayer = loadPlayerState(storage);
-  if (savedPlayer) applyPlayerState(savedPlayer.state, Player);
+  if (savedPlayer) {
+    applyPlayerState(savedPlayer.state, Player);
+    character.cash = savedPlayer.state.inventory.cash;
+  }
   // U-018: register the service worker — the offline shell is
   // inert without this call. Guarded: no SW surface, no call.
   if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
@@ -2183,6 +2237,10 @@ function boot() {
   refreshOwned();
   UI.showMenu(game.state);
   UI.setHUD(game);
+  markTierOnBody();
+  function saveIfPlaying() { if (game.state === 'play') savePlayerNow(); }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) saveIfPlaying(); });
+  window.addEventListener('pagehide', saveIfPlaying);
   if (window.skidzPaint) window.skidzPaint.start();
   const params = new URLSearchParams(window.location.search);
   if (params.has('demo')) V1.demo(game, params.get('demo') || 'mira');

@@ -147,18 +147,20 @@ export async function runRaster() {
   snap('entered');
   // Read the finished frame. A successful draw call alone used to miss
   // the facade overpainting the entire left half of the idle player's cap.
-  const idle = Sprites.snapshot().assets.find(a => a.keys.includes('gen:people_player_skid_down_0'));
+  const idle = Sprites.snapshot().assets.find(a => a.keys.includes('player_down_0'));
   assert.ok(idle?.lastGameDraw, 'missing initial runner');
-  const [left,top,right] = idle.lastGameDraw.box;
+  const [left,top,right,bottom] = idle.lastGameDraw.box;
   const center = Math.round((left+right)/2);
-  const cap = canvas.getContext('2d').getImageData(center-8, Math.floor(top), 16, 8).data;
+  // Check both sides of the EV jacket after the final depth pass.
+  const mid = Math.floor(top + (bottom - top) * 0.35);
+  const cap = canvas.getContext('2d').getImageData(center-13, mid, 26, 16).data;
   const pixels = [0,0];
   for (let i=0;i<cap.length;i+=4) {
     const r=cap[i], g=cap[i+1], b=cap[i+2];
-    if (r>146 && r>1.7*g && b>g+22) pixels[(i/4)%16<8?0:1]++;
+    if (r>146 && r>1.7*g && b>g+22) pixels[(i/4)%26<13?0:1]++;
   }
-  frames[0].cap = {center,top:Math.floor(top),pinkPixels:pixels};
-  assert.ok(pixels.every(n=>n>=15), 'idle cap obscured in final image: '+pixels);
+  frames[0].jacket = {center,top:Math.floor(top),pinkPixels:pixels};
+  assert.ok(pixels.every(n=>n>=15), 'idle jacket obscured in final image: '+pixels);
 
   for (const code of ['ArrowRight','ArrowDown','ArrowLeft','ArrowUp']) {
     key('keydown',code); await step(7); key('keyup',code); await step(2); snap(code);
@@ -201,7 +203,7 @@ export async function runRaster() {
   assert.equal(art.summary.failed,0);
   assert.equal(art.summary.drawErrors,0);
   assert.ok(art?.summary.gameDrawn > 0);
-  assert.ok(art.assets.some(a=>a.gameDraws > 0 && a.keys.some(k=>k.startsWith('gen:people_player_skid_'))),'no player PNG on screen');
+  assert.ok(art.assets.some(a=>a.gameDraws > 0 && a.keys.some(k=>/^player_(down|left|right|up)_[01]$/.test(k))),'no player PNG on screen');
   assert.ok(draws.size > 0,'no source images reached the canvas');
   return i;
 }

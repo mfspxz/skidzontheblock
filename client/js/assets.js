@@ -1,4 +1,4 @@
-// Loads optional artwork with a five-second cap and null fallbacks.
+// Optional artwork loads independently of the game loop.
 import { createArtRuntime } from './art-runtime.js';
 import { PARKS, BLOOD_ALLEY } from './parks.js';
 import { BUILDING_ART, STOREFRONT_CARDS } from './building-art.js';
@@ -17,16 +17,36 @@ const STATIC_SPRITES = ['cps_van', 'bus_R5', 'bus_16', 'bus_20', 'bag', 'phone',
 const TILES = ['asphalt', 'sidewalk', 'pigeon_grass', 'shop_hotel', 'shop_bar', 'shop_pharmacy', 'shop_bodega', 'alley'];
 const BENCHMARKS = ['player', 'npc-grandma', 'street-corner', 'junkyard', 'bus', 'street-props', 'ui-screen', 'vfx-sheet'];
 
+const AMBIENT_NPC = Array.from({ length: 14 }, (_, i) => `npc_${String(i).padStart(2, '0')}`);
+const GROUND_TILES = [
+  'gta_grass_608', 'gta_grass_609', 'gta_grass_610', 'gta_grass_611',
+  'gta_asphalt_4', 'gta_asphalt_15', 'gta_asphalt_24', 'gta_asphalt_25',
+  'gta_road_33', 'gta_road_39', 'gta_road_42', 'gta_road_43',
+  'gta_sidewalk_38', 'gta_sidewalk_93', 'gta_sidewalk_177', 'gta_sidewalk_190',
+];
+const SKIDZ_TILES = Array.from({ length: 12 }, (_, i) => `skidz_tile_${String(i).padStart(2, '0')}`);
+// Authentic GTA2 facade/roof tiles, used to texture procedural rooftops.
+const ROOF_TILES = Array.from({ length: 12 }, (_, i) => `gta_fac_${String(i).padStart(2, '0')}`);
+
 function expectedFiles() {
   const files = [];
-  const sources = {
-    hustler: 'assets/art/characters/hustler/hustler_down_0.svg',
-    passenger: 'assets/art/characters/delivery_transit/transit_passenger_rain.svg',
-    commercial: 'assets/art/characters/delivery_transit/transit_passenger_commercial.svg',
-    courier: 'assets/art/characters/delivery_transit/delivery_worker_cedar.svg',
-    rush: 'assets/art/characters/delivery_transit/delivery_worker_rush.svg',
-  };
-  for (const [id, url] of Object.entries(sources)) files.push({ key: `story:${id}`, url });
+  for (const name of AMBIENT_NPC) files.push({ key: name, url: `assets/sprites/${name}.png` });
+  for (const name of [...GROUND_TILES, ...SKIDZ_TILES, ...ROOF_TILES]) files.push({ key: `tile:${name}`, url: `assets/tiles/${name}.png` });
+  // Paid pixel-art storefront facades — replace the photoreal portraits
+  // so buildings share the character art's style.
+  for (let i = 0; i < 6; i += 1) files.push({ key: `building:bsf_${i}`, url: `assets/buildings/bsf_${i}.png` });
+  // GARISH CLASH: the Missingno glitch pack (broken-sprite debris) scattered
+  // as signage/decal jank; the unused street furniture props; the Millennium
+  // Gate detail sprites (rooftop lantern/medallion/panel/roof-strip); and the
+  // leftover Carnegie/rickshaw art. All null-guarded at draw time, so a
+  // missing file is simply not painted.
+  for (let i = 0; i < 40; i += 1) files.push({ key: `glitch:${String(i).padStart(3, '0')}`, url: `assets/glitch/individual/glitch_${String(i).padStart(3, '0')}.png` });
+  for (const name of ['barricade', 'newsbox', 'vending']) files.push({ key: `prop:${name}`, url: `assets/furniture/${name}.png` });
+  for (const name of ['gate-lantern', 'gate-medallion', 'gate-panel', 'gate-roof-strip']) files.push({ key: `gate:${name}`, url: `assets/landmarks/${name}.png` });
+  files.push({ key: 'building:carnegie-portico', url: 'assets/buildings/carnegie-portico.v13-lanczos.png' });
+  files.push({ key: 'building:carnegie-wide', url: 'assets/buildings/carnegie-wide.v13-lanczos.png' });
+  files.push({ key: 'prop:rickshaw', url: 'assets/buildings/rickshaw.v13-lanczos.png' });
+  files.push({ key: 'enemy:hobo-warmage', url: 'assets/enemies/official/hobo-warmage-concept.png' });
   for (const name of WALKING_CHARACTERS) {
     for (const direction of DIRECTIONS) {
       for (let frame = 0; frame < 2; frame += 1) {
@@ -110,7 +130,8 @@ export const GeneratedArt = {
 // Warm the default player and the companion. All other files are
 // requested on first use and aliases share the original Image.
 export const Sprites = createArtRuntime(expectedFiles(), {
-  warm: ['gen:people_player_skid_down_0', 'gen:critter_dog'],
+  timeoutMs: 30000,
+  warm: ['player_down_0', 'gen:people_player_skid_down_0', 'gen:critter_dog'],
 });
 if (typeof window !== 'undefined') {
   window.SkidzArt = Object.freeze({ snapshot: Sprites.snapshot });

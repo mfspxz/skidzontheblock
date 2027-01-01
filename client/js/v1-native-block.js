@@ -178,7 +178,7 @@ function buy(person, offer) {
     return false;
   }
   context.changeCash(-offer.price);
-  state.inventory ||= {};
+  state.inventory = state.inventory || {};
   state.inventory[offer.item] = (state.inventory[offer.item] || 0) + 1;
   AudioSFX.play('cash');
   say(person, offer.item === 'tobacco'

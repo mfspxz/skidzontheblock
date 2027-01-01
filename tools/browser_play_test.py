@@ -60,7 +60,7 @@ try:
             page.wait_for_function('x=>window.__eastVanGame.player.x>x+12',arg=before['x'],timeout=3500)
         finally:
             page.keyboard.up('ArrowRight')
-        page.wait_for_function('window.SkidzArt.snapshot().assets.some(a=>a.gameDraws>0 && a.keys.some(k=>k.startsWith("gen:people_player_skid_")))')
+        page.wait_for_function('window.SkidzArt.snapshot().assets.some(a=>a.gameDraws>0 && a.keys.some(k=>/^player_(down|left|right|up)_[01]$/.test(k)))')
         after=record('moved')
         assert after['x']>before['x']+8 and after['sha256']!=before['sha256']
         assert after['render']['gameReady']=='true' and after['art']['gameDrawn']>0

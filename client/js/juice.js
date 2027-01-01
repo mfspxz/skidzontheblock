@@ -1,3 +1,4 @@
+import { particleCap } from './compat.js';
 // Owns screen feedback and visual effects: trauma screen shake, hit
 // flashes, particle bursts, spray splatter, floating text, hitstop.
 //
@@ -14,7 +15,7 @@
 //   Juice.flashRect(x, y, w, h); Juice.floater(x, y - 20, '+$20');
 //   Juice.splatter(wallX, wallY, '#28d6dc'); Juice.hitstop(0.05);
 
-const MAX_PARTICLES = 420;
+const MAX_PARTICLES = 420; // full-tier ceiling; the live cap is compat.particleCap()
 const MAX_SPLATS = 90;
 const MAX_FLOATERS = 24;
 const MAX_FLASH_RECTS = 32;
@@ -109,7 +110,7 @@ function flashRect(x, y, width, height, color = '#ffffff', duration = 0.12) {
 }
 
 function burst(x, y, options = {}) {
-  const count = Math.min(options.count ?? 14, MAX_PARTICLES - particles.length);
+  const count = Math.min(options.count ?? 14, particleCap() - particles.length);
   const color = options.color || pick(SPLAT_COLORS);
   const speed = options.speed ?? 190;
   const size = options.size ?? 3;

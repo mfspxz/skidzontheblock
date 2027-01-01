@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13101b">
+<meta name="robots" content="noindex,nofollow">
+<title>SkidZ • Ride beacon</title>
+<style>
+:root{color-scheme:dark;font:17px/1.43 system-ui,sans-serif;background:#13101b;color:#fbf8ee}
+*{box-sizing:border-box}
+body{max-width:29rem;margin:auto;padding:1.35rem 1.1rem calc(1rem + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;color:#d0fe6f;font:bold .82rem monospace;letter-spacing:.09em}
+h1{margin:.85rem 0 .28rem;letter-spacing:-.04em;font-size:2.4rem;line-height:1.05}
+p{margin:.45rem 0 1.2rem}
+small,.hint{display:block;color:#bcb6c8;font-size:.88rem}
+label{display:block;font-weight:660;margin-bottom:.42rem}
+button,input[type=password]{font:inherit;padding:.91rem 1rem;border:0;border-radius:10px;width:100%;min-height:3.3rem}
+button{font-weight:800;cursor:pointer;background:#d0fe6f;color:#13101b}
+button:disabled{opacity:.5;cursor:default}
+input[type=password]{background:#221e30;border:1px solid #726780}
+input[type=checkbox]{width:1.4rem;height:1.4rem;margin:0;flex-shrink:0;accent-color:#d0fe6f}
+input:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:3px}
+.choice{display:flex;align-items:flex-start;gap:.7rem;margin:1.2rem 0;font-size:1rem}
+.choice small{font-weight:400}
+#state{color:#13101b;background:#eee7fd;border-radius:10px;padding:.8rem 1rem;margin:.9rem 0;font-size:.95rem}
+footer{position:sticky;bottom:0;background:#13101b;padding:.6rem 0 calc(.2rem + env(safe-area-inset-bottom))}
+#stop{background:#ff6467;color:#200609}
+</style>
+<header><strong>SKIDZ / RIDER</strong><span>NYE • VANCOUVER</span></header>
+<main>
+<h1>Ride beacon</h1>
+<p>Dec 31, 10:30 pm – Jan 1, 2:00 am Pacific</p>
+<p><strong>Anyone can see your live position.</strong> The default shows a 250 m grid cell, without a delay. Only the latest fix is kept. Others can save what they see.</p>
+<label for="key">Sparkle publisher token</label>
+<input id="key" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="key-help">
+<small id="key-help">Used only in this tab. Leave the page visible and your phone awake.</small>
+<label class="choice"><input id="precise" type="checkbox" autocomplete="off"><span>Share precise GPS instead<small>Anyone can see the exact fix from your phone.</small></span></label>
+<button id="start" type="button">Share 250 m grid during ride</button>
+<footer>
+<div role="status" aria-live="polite" id="state">Off on this phone. Sharing requires a tap and location permission.</div>
+<button id="stop" type="button">STOP SHARING</button>
+</footer>
+<p class="hint">Leaving this screen stops updates. A marker can remain until its fix is 60 seconds old. After a reload, enter your token and tap Stop to revoke the active session.</p>
+</main>
+<script src="/pony-share.js" defer></script>
+</html>

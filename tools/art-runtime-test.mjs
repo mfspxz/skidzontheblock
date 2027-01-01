@@ -154,29 +154,31 @@ await check('Real catalog identifies all player frames, vehicle names, outfits a
 await check('Renderer source retains wardrobe, poses, labels and procedural fallback branches', () => {
   const p = src('player'), v = src('v1'), e = src('v1-entities');
   assert.match(p, /look.id === LOOKS\[0\].id && !outfit/);
-  assert.match(p, /if \(!useArt \|\| !Sprites.draw\(ctx, sprite, -24, -53, 48, 64\)\)/);
+  assert.match(p, /useArt && Sprites.get\('player', this.facing, frame\)/);
+  assert.match(p, /!painted && \(!useArt \|\| !Sprites.draw\(ctx, sprite, -24, -53, 48, 64\)\)/);
   assert.ok(p.indexOf('const wornTitle') > p.indexOf('Sprites.draw'));
   assert.ok(p.indexOf('appearance.cosmetics.companion') > p.indexOf('Sprites.draw'));
-  assert.ok(e.indexOf("body.state === 'kneeling'") < e.indexOf('if (!drawStreetFigure(ctx, body))'));
+  assert.ok(e.indexOf("body.state === 'kneeling'") < e.indexOf('if (!drawStreetFigure(ctx, body) && !Sprites.draw(ctx, npcSpriteKey(body)'));
   assert.match(e, /GeneratedArt.outfitKey\(set, dir\)/);
   assert.match(e, /getOutfitCanvas\(body\)/);
   assert.match(e, /if \(body.signBack\)/);
   assert.match(v, /GeneratedArt.rideKey\(id, facing\)/);
-  assert.match(v, /Sprites.draw\(ctx, 'story:' \+ npc.image/);
+  assert.match(v, /Sprites.get\(STORY_NPC_SPRITE\[npc.image\]/);
   const map=src('map');
-  const roof=map.slice(map.indexOf('function drawRoofArt('),map.indexOf('function drawBuilding('));
-  assert.equal((map.replace(roof,'').match(/Sprites.drawImage\(/g) || []).length, 8);
+  const roof=map.slice(map.indexOf('function drawRoofArt('),map.indexOf('function buildingFacadeSprite('));
+  assert.equal((map.replace(roof,'').match(/Sprites.drawImage\(/g) || []).length, 10);
   assert.equal((roof.match(/Sprites.drawImage\(/g) || []).length, 2);
   assert.match(roof,/Sprites.drawImage\(ctx, surface, x, y, pitch, pitch\)/);
   assert.match(roof,/Sprites.drawImage\(ctx, image, x, y, w, h\)/);
-  assert.equal((src('landmarks').match(/Sprites.drawImage\(/g) || []).length, 2);
+  assert.equal((src('landmarks').match(/Sprites.drawImage\(/g) || []).length, 7);
   assert.match(src('systems/percyphon-wire'), /await Sprites.acquire\(url\)/);
 });
-if (tree) await check('Every catalog entry and story SVG resolves to a path in the supplied repository tree', () => {
+if (tree) await check('Every catalog entry and story PNG resolves to a path in the supplied repository tree', () => {
   for (const row of entries) assert.ok(tree.has('client/' + row.src), row.src);
-  const story = [...src('assets').matchAll(/'(assets\/art\/characters\/[^']+\.svg)'/g)];
-  assert.equal(story.length, 5);
-  for (const [,path] of story) assert.ok(tree.has('client/' + path), path);
+  for (let i=0; i<14; ++i) {
+    const path = 'client/assets/sprites/npc_' + String(i).padStart(2, '0') + '.png';
+    assert.ok(tree.has(path), path);
+  }
 });
 console.log(JSON.stringify({
   scope: 'Isolated image and canvas fixtures plus static catalog and renderer checks. No browser, network or real pixels tested here.',

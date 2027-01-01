@@ -186,6 +186,19 @@ export function touchControlsLikely() {
   }
 }
 
+// Capability gate for the touch cluster (style.css reads this
+// class). The media query alone is not enough: a touch device
+// whose browser reports a fine pointer, and a desktop whose
+// window is merely narrow, need the opposite of what a width
+// test gives them. One truth source — the same reading
+// dialogue/prompt lines use — so the controls a player can see
+// always match the controls the text teaches.
+if (typeof document !== 'undefined' && document.documentElement
+  && typeof document.documentElement.classList?.add === 'function'
+  && touchControlsLikely()) {
+  document.documentElement.classList.add('touch-surface');
+}
+
 const movementKeys = new Set();
 const actionSources = new Map(ACTION_NAMES.map(name => [name, new Set()]));
 const pendingPresses = new Map(ACTION_NAMES.map(name => [name, 0]));

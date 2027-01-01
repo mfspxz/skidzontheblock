@@ -242,7 +242,10 @@ export const Player = {
     const frame = moving ? (Math.floor(stride / 12) & 1) : 0;
     const useArt = look.id === LOOKS[0].id && !outfit;
     const sprite = 'gen:people_player_skid_' + this.facing + '_' + frame;
-    if (!useArt || !Sprites.draw(ctx, sprite, -24, -53, 48, 64)) {
+    const ev = useArt && Sprites.get('player', this.facing, frame);
+    const width = ev && ev.height ? Math.round(74 * ev.width / ev.height) : 0;
+    const painted = width && Sprites.drawImage(ctx, ev, Math.round(-width / 2), -63, width, 74);
+    if (!painted && (!useArt || !Sprites.draw(ctx, sprite, -24, -53, 48, 64))) {
       ctx.fillStyle = look.boots;
       ctx.fillRect(-14, 5, 12, 6);
       ctx.fillRect(2, 5, 12, 6);

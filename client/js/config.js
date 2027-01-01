@@ -1,3 +1,4 @@
+export const BUILD_ID = 'skidz-qoder-a7fe565e-nightbus-nf6';
 // Defines every shared game tuning contract and constant.
 
 export const CONFIG = {

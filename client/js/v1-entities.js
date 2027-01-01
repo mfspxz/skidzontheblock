@@ -840,6 +840,13 @@ function bodyFacing(body) {
     ? (Math.cos(a) < 0 ? 'left' : 'right') : (Math.sin(a) < 0 ? 'up' : 'down');
 }
 
+function npcSpriteKey(body) {
+  const seed = String(body.id || body.name || '') + '|' + (body.type || '') + '|' + (body.role || '');
+  let h = 0;
+  for (let i = 0; i < seed.length; i += 1) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  return `npc_${String(h % 14).padStart(2, '0')}`;
+}
+
 function drawStreetFigure(ctx, body) {
   const dir = bodyFacing(body), x = Math.round(body.x - 16), y = Math.round(body.y - 38);
   // The wardrobe has clothing for the two vertical facings. The side
@@ -904,7 +911,7 @@ function drawPopulationBody(ctx, body) {
   // displayed 32x48, feet line unchanged at body.y + 10.
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
   ctx.fillRect(body.x - 13, body.y + 8, 26, 4);
-  if (!drawStreetFigure(ctx, body)) {
+  if (!drawStreetFigure(ctx, body) && !Sprites.draw(ctx, npcSpriteKey(body), Math.round(body.x - 16), Math.round(body.y - 38), 32, 48)) {
     ctx.fillStyle = '#17151f';
     ctx.fillRect(body.x - 10, body.y + 5, 9, 5);
     ctx.fillRect(body.x + 1, body.y + 5, 9, 5);

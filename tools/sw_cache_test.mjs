@@ -17,7 +17,7 @@ function check(name, cond) {
 }
 
 const SCOPE = 'http://localhost:8000/';
-const STATIC_NAME = `skidz-static-v${SW_CACHE.version}-nf5`;
+const STATIC_NAME = `skidz-static-v${SW_CACHE.version}-nf6`;
 const WEATHER_NAME = `skidz-weather-v${SW_CACHE.version}`;
 const WEATHER_KEY = new URL(SW_CACHE.weatherKey, SCOPE).href;
 
@@ -110,7 +110,7 @@ async function fireLifecycle(type) {
 }
 
 // --- install ---------------------------------------------------------------
-const previous = 'skidz-static-v5-nf4';
+const previous = 'skidz-static-v5-nf5';
 const priorCache = await cacheStorage.open(previous);
 await priorCache.put(SCOPE, new Response('previous shell'));
 network.badModule = true;

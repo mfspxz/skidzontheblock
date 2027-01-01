@@ -226,7 +226,9 @@ button { font: inherit; }
 #action-sprint { border-color: var(--pink); color: var(--pink-hot); }
 .hidden { display: none !important; }
 
-@media (pointer: coarse), (max-width: 800px) {
+html.touch-surface #touch-controls { display: block; }
+html.touch-surface #prompt { bottom: 190px; }
+@media (pointer: coarse) {
   #touch-controls { display: block; }
   #prompt { bottom: 190px; }
 }

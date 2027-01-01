@@ -78,10 +78,10 @@ function ok(cond, label) {
 
 // ---------- the roster ----------
 console.log('roster');
-ok(RIDE_ROSTER.length === 14, 'the roster carries the jam\'s fourteen rides');
-ok(new Set(RIDE_ROSTER.map((r) => r.id)).size === 14, 'ride ids are unique');
-ok(RIDE_ROSTER.map((r) => r.id).join(',') === 'wheelchair,electric-wheelchair,mobility-scooter,scooter,trick-scooter,electric-scooter,bmx,bicycle,ebike,skateboard,eskate,crutches,dog-skate,rollerblades',
-  'the roster ids are the jam roster\'s, in its order (v1-entities RIDE_SPECS share the set)');
+ok(RIDE_ROSTER.length === 15, 'the roster carries the jam\'s fifteen rides');
+ok(new Set(RIDE_ROSTER.map((r) => r.id)).size === 15, 'ride ids are unique');
+ok(RIDE_ROSTER.map((r) => r.id).join(',') === 'wheelchair,electric-wheelchair,mobility-scooter,scooter,trick-scooter,pedicab,electric-scooter,bmx,bicycle,ebike,skateboard,eskate,crutches,dog-skate,rollerblades',
+  'the roster ids are the jam roster\'s, in its order (includes the mission cab)');
 ok(RIDE_ROSTER.every((r) => Number.isFinite(r.topSpeedMps) && r.topSpeedMps > 0
   && Number.isFinite(r.accelMps2) && r.accelMps2 > 0),
   'every ride defines a finite, positive top speed and acceleration — no ride is a stub');

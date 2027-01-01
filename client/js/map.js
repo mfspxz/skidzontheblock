@@ -1011,6 +1011,17 @@ function rectDisjointFromView(x, y, width, height, viewL, viewT, viewR, viewB) {
   return x + width < viewL || x > viewR || y + height < viewT || y > viewB;
 }
 
+const _groundPatternCache = Object.create(null);
+function groundPattern(ctx, key, fallback) {
+  const img = Sprites.get(`tile:${key}`);
+  if (!img || typeof ctx.createPattern !== 'function') return fallback;
+  if (key in _groundPatternCache) return _groundPatternCache[key] || fallback;
+  let pat = null;
+  try { pat = ctx.createPattern(img, 'repeat'); } catch (e) { pat = null; }
+  _groundPatternCache[key] = pat;
+  return pat || fallback;
+}
+
 function drawRoad(ctx, road, view) {
   const margin = MAP_RENDER_DIALS.cullMarginPx;
   const viewL = view.x - margin;
@@ -1027,12 +1038,12 @@ function drawRoad(ctx, road, view) {
   const bikeBand = 1.5 * PIXELS_PER_METER;
   if (road.orientation === 'horizontal') {
     if (!rectDisjointFromView(road.x, road.y - band, road.width, road.height + 2 * band, viewL, viewT, viewR, viewB)) {
-      ctx.fillStyle = '#5a6062';
+      ctx.fillStyle = groundPattern(ctx, 'gta_sidewalk_38', '#5a6062');
       ctx.fillRect(road.x, road.y - band, road.width, road.height + 2 * band);
       patternFill(ctx, 'sidewalk', road.x, road.y - band, road.width, road.height + 2 * band, 0.35);
     }
     if (!rectDisjointFromView(road.x, road.y, road.width, road.height, viewL, viewT, viewR, viewB)) {
-      ctx.fillStyle = '#20272c';
+      ctx.fillStyle = groundPattern(ctx, 'gta_road_33', '#20272c');
       ctx.fillRect(road.x, road.y, road.width, road.height);
       patternFill(ctx, 'asphalt', road.x, road.y, road.width, road.height, 0.35);
       if (zoomLevel >= 0.45) {
@@ -1061,12 +1072,12 @@ function drawRoad(ctx, road, view) {
     }
   } else {
     if (!rectDisjointFromView(road.x - band, road.y, road.width + 2 * band, road.height, viewL, viewT, viewR, viewB)) {
-      ctx.fillStyle = '#5a6062';
+      ctx.fillStyle = groundPattern(ctx, 'gta_sidewalk_93', '#5a6062');
       ctx.fillRect(road.x - band, road.y, road.width + 2 * band, road.height);
       patternFill(ctx, 'sidewalk', road.x - band, road.y, road.width + 2 * band, road.height, 0.35);
     }
     if (!rectDisjointFromView(road.x, road.y, road.width, road.height, viewL, viewT, viewR, viewB)) {
-      ctx.fillStyle = '#20272c';
+      ctx.fillStyle = groundPattern(ctx, 'gta_road_42', '#20272c');
       ctx.fillRect(road.x, road.y, road.width, road.height);
       patternFill(ctx, 'asphalt', road.x, road.y, road.width, road.height, 0.35);
       if (zoomLevel >= 0.45) {
@@ -1210,6 +1221,56 @@ function drawRoofArt(ctx, building, view, cap = false) {
 // that stays visible between the raised roof and the base's
 // south edges IS the façade — 16-bit theatrical urbanism from
 // real footprints, no asset file consulted.
+function buildingFacadeSprite(building) {
+  // Paid pixel storefront replacing the photoreal portrait, chosen
+  // stably per lot so the façade and its depth cap match.
+  if (!buildingArtKey(building)) return null;
+  const seed = `${building.name}|${Math.round(building.center.x)}|${Math.round(building.center.y)}`;
+  let h = 0;
+  for (let i = 0; i < seed.length; i += 1) h = (h * 33 + seed.charCodeAt(i)) >>> 0;
+  return Sprites.get(`building:bsf_${h % 6}`);
+}
+
+// Garish roof jank: a Missingno glitch decal on some rooftops.
+// Deterministic per lot, null-guarded so a headless/unloaded frame
+// emits no draw op (the render-equivalence golden is unchanged).
+function roofJank(ctx, building) {
+  const H = building.heightPx;
+  const seed = `${building.name}|${Math.round(building.center.x)}|${Math.round(building.center.y)}`;
+  let h = 0;
+  for (let i = 0; i < seed.length; i += 1) h = (h * 33 + seed.charCodeAt(i)) >>> 0;
+  if (h % 5 > 1) return;
+  const img = Sprites.get(`glitch:${String(h % 40).padStart(3, '0')}`);
+  if (!img) return;
+  const s = Math.min(building.bounds.width, building.bounds.height) * 0.6;
+  if (s < 12) return;
+  ctx.save();
+  ctx.globalAlpha = 0.85;
+  Sprites.drawImage(ctx, img, building.center.x - s / 2, building.center.y - H - s / 2, s, s);
+  ctx.restore();
+}
+
+// Street furniture at some entrances (barricade / newsbox / vending).
+function drawPropFor(ctx, building) {
+  const d = building.door;
+  if (!d) return;
+  const seed = `${building.name}|prop`;
+  let h = 0;
+  for (let i = 0; i < seed.length; i += 1) h = (h * 33 + seed.charCodeAt(i)) >>> 0;
+  if (h % 3 === 0) return;
+  const names = ['barricade', 'newsbox', 'vending'];
+  const img = Sprites.get(`prop:${names[h % 3]}`);
+  if (!img) return;
+  const s = 1.5 * PIXELS_PER_METER;
+  Sprites.drawImage(ctx, img, d.x + d.width + 2, d.y + d.height - s, s, s);
+}
+
+function roofFill(ctx, building) {
+  let h = 0;
+  for (const c of building.name + '|roof') h = (h * 33 + c.charCodeAt(0)) >>> 0;
+  return groundPattern(ctx, `gta_fac_${String(h % 12).padStart(2, '0')}`, building.roof?.color || building.color);
+}
+
 function drawBuilding(ctx, building, view) {
   const H = building.heightPx;
   const { shadowDx, shadowDy } = BUILDING_RENDER;
@@ -1226,7 +1287,7 @@ function drawBuilding(ctx, building, view) {
   // roof so no painted pixel leaves the lot. The depth-cap pass
   // redraws the same portrait over bodies behind the building.
   const artKey = buildingArtKey(building);
-  const artImg = artKey ? Sprites.get(`building:${artKey}`) : null;
+  const artImg = buildingFacadeSprite(building) || (artKey ? Sprites.get(`building:${artKey}`) : null);
   if (artImg) {
     const r = buildingArtRect(building);
     ctx.save();
@@ -1242,6 +1303,8 @@ function drawBuilding(ctx, building, view) {
     const painted = Sprites.drawImage(ctx, artImg, r.x, r.y, r.width, r.height);
     ctx.restore();
     if (painted) {
+      roofJank(ctx, building);
+      drawPropFor(ctx, building);
       tracePolygon(ctx, building.points);
       ctx.strokeStyle = '#30383b';
       ctx.lineWidth = 2;
@@ -1300,7 +1363,7 @@ function drawBuilding(ctx, building, view) {
   ctx.save();
   ctx.translate(0, -H);
   tracePolygon(ctx, building.points);
-  ctx.fillStyle = building.roof?.color || building.color;
+  ctx.fillStyle = roofFill(ctx, building);
   ctx.fill();
   ctx.strokeStyle = '#30383b';
   ctx.lineWidth = 2;
@@ -1354,6 +1417,8 @@ function drawBuilding(ctx, building, view) {
     }
   }
   ctx.restore();
+  roofJank(ctx, building);
+  drawPropFor(ctx, building);
 }
 
 // --- DEPTH CAPS (spec §3.3 + §5) -----------------------------------
@@ -1426,7 +1491,7 @@ function drawDepthCaps(ctx, view) {
       // redrawn clipped to the cap polygon — same occlusion,
       // the building's own face.
       const artKey = buildingArtKey(building);
-      const artImg = artKey ? Sprites.get(`building:${artKey}`) : null;
+      const artImg = buildingFacadeSprite(building) || (artKey ? Sprites.get(`building:${artKey}`) : null);
       let capDrawn = false;
       if (artImg) {
         const r = buildingArtRect(building);
@@ -1438,7 +1503,7 @@ function drawDepthCaps(ctx, view) {
       }
       if (!capDrawn) {
         tracePolygon(ctx, cap);
-        ctx.fillStyle = building.roof?.color || building.color;
+        ctx.fillStyle = roofFill(ctx, building);
         ctx.fill();
         if (drawRoofArt(ctx, building, view, true)) tracePolygon(ctx, cap);
         ctx.strokeStyle = 'rgba(48,56,59,0.8)';
@@ -1524,12 +1589,14 @@ export function labelAlpha(x, y, view) {
 // ground reads as soft park green with the park's name, never as
 // the grey block fill the parks used to disappear into.
 function drawParkArt(ctx, view) {
+  let pi = 0;
   for (const park of parkGrounds) {
+    pi++;
     const rect = park.rect;
     if (!isVisible(rect, view)) continue;
     const img = Sprites.get(`park:${park.id}`);
     if (!img || !Sprites.drawImage(ctx, img, rect.x, rect.y, rect.width, rect.height)) {
-      ctx.fillStyle = '#2e4a2f';
+      ctx.fillStyle = groundPattern(ctx, `skidz_tile_${String(pi % 12).padStart(2, '0')}`, '#2e4a2f');
       ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
       patternFill(ctx, 'grass', rect.x, rect.y, rect.width, rect.height, 0.35);
       ctx.strokeStyle = 'rgba(167,255,79,0.35)';
@@ -1734,7 +1801,7 @@ function draw(ctx, view = camera) {
   ctx.translate(-activeView.x, -activeView.y);
   ctx.fillStyle = '#11161a';
   ctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
-  ctx.fillStyle = '#3b4243';
+  ctx.fillStyle = groundPattern(ctx, 'gta_asphalt_15', '#3b4243');
   ctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
   for (let i = 0; i < DTES_ALLEYS.length; i += 1) {
     if (isVisible(alleyBoundsList[i], activeView)) drawAlley(ctx, DTES_ALLEYS[i]);

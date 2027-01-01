@@ -1,7 +1,7 @@
 // Headless acceptance test — CLOSURE LANE A, Units 2+3: THE
 // QUEST LOG + THE DATA-DRIVEN MISSION ENGINE. The audit found
 // the quest log ABSENT and v1-missions.json never loaded. Here
-// the real data file drives both authored missions end-to-end:
+// the real data file drives three authored missions end-to-end:
 // the soup courier (grant → context-gated consume → reward)
 // and the FAIRY PHONE's three calls in authored order, with
 // every refusal the engine owes. The quest log half proves
@@ -20,8 +20,8 @@ function ok(cond, label) {
 }
 
 // ------------------------------------------------ the data itself
-ok(Array.isArray(MISSION_DEFS) && MISSION_DEFS.length === 2,
-  'the mission data file is LOADED: both authored missions are in the book');
+ok(Array.isArray(MISSION_DEFS) && MISSION_DEFS.length === 3 && MISSION_DEFS.some(m => m.id === "rickshaw_robbery"),
+  'the mission data file is LOADED: three authored missions are in the book');
 ok(MISSION_DEFS.some((m) => m.id === 'soup_courier') && MISSION_DEFS.some((m) => m.id === 'fairy_phone'),
   'soup_courier + fairy_phone, by their authored ids');
 ok(validateMissionData({ missions: MISSION_DEFS }).ok, 'the shipped data passes the book\'s own validation');

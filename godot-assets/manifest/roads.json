@@ -6,8 +6,8 @@
   "shape_rendering": "crispEdges",
   "seamless": true,
   "tiles": {
-    "road": "assets/art/roads/road.svg",
-    "sidewalk": "assets/art/roads/sidewalk.svg",
-    "crossing": "assets/art/roads/crossing.svg"
+    "road": "assets/art/roads/road.png",
+    "sidewalk": "assets/art/roads/sidewalk.png",
+    "crossing": "assets/art/roads/crossing.png"
   }
 }

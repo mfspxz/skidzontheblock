@@ -31,14 +31,14 @@
     "trousers": "#29243B"
   },
   "frames": [
-    { "direction": "down", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_down_0.svg" },
-    { "direction": "down", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_down_1.svg" },
-    { "direction": "up", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_up_0.svg" },
-    { "direction": "up", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_up_1.svg" },
-    { "direction": "left", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_left_0.svg" },
-    { "direction": "left", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_left_1.svg" },
-    { "direction": "right", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_right_0.svg" },
-    { "direction": "right", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_right_1.svg" }
+    { "direction": "down", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_down_0.png" },
+    { "direction": "down", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_down_1.png" },
+    { "direction": "up", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_up_0.png" },
+    { "direction": "up", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_up_1.png" },
+    { "direction": "left", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_left_0.png" },
+    { "direction": "left", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_left_1.png" },
+    { "direction": "right", "frame": 0, "path": "assets/art/characters/nightlife/nightlife_regular_right_0.png" },
+    { "direction": "right", "frame": 1, "path": "assets/art/characters/nightlife/nightlife_regular_right_1.png" }
   ],
   "provenance": "Original vector artwork created for EAST VAN: CASH MONEY & CHAOS; no external source art or sampled imagery.",
   "integration": "Optional artwork. Load only through the manifest; retain existing code-art fallback when unavailable."

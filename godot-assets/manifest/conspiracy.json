@@ -14,32 +14,32 @@
   "animations": {
     "south": {
       "frames": [
-        "assets/art/characters/conspiracy/conspiracy_uncle_south_0.svg",
-        "assets/art/characters/conspiracy/conspiracy_uncle_south_1.svg"
+        "assets/art/characters/conspiracy/conspiracy_uncle_south_0.png",
+        "assets/art/characters/conspiracy/conspiracy_uncle_south_1.png"
       ],
       "frame_duration_seconds": 0.18,
       "loop": true
     },
     "north": {
       "frames": [
-        "assets/art/characters/conspiracy/conspiracy_uncle_north_0.svg",
-        "assets/art/characters/conspiracy/conspiracy_uncle_north_1.svg"
+        "assets/art/characters/conspiracy/conspiracy_uncle_north_0.png",
+        "assets/art/characters/conspiracy/conspiracy_uncle_north_1.png"
       ],
       "frame_duration_seconds": 0.18,
       "loop": true
     },
     "east": {
       "frames": [
-        "assets/art/characters/conspiracy/conspiracy_uncle_east_0.svg",
-        "assets/art/characters/conspiracy/conspiracy_uncle_east_1.svg"
+        "assets/art/characters/conspiracy/conspiracy_uncle_east_0.png",
+        "assets/art/characters/conspiracy/conspiracy_uncle_east_1.png"
       ],
       "frame_duration_seconds": 0.18,
       "loop": true
     },
     "west": {
       "frames": [
-        "assets/art/characters/conspiracy/conspiracy_uncle_west_0.svg",
-        "assets/art/characters/conspiracy/conspiracy_uncle_west_1.svg"
+        "assets/art/characters/conspiracy/conspiracy_uncle_west_0.png",
+        "assets/art/characters/conspiracy/conspiracy_uncle_west_1.png"
       ],
       "frame_duration_seconds": 0.18,
       "loop": true

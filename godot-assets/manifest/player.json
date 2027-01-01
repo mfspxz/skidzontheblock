@@ -9,25 +9,25 @@
   "transparent_background": true,
   "anchor_pixels": { "x": 16, "y": 44 },
   "palette": "assets/art/palette/dave_palette.json",
-  "palette_preview": "assets/art/palette/dave_palette.svg",
+  "palette_preview": "assets/art/palette/dave_palette.png",
   "animations": {
     "south": {
-      "frames": ["assets/art/player/dave_south_0.svg", "assets/art/player/dave_south_1.svg"],
+      "frames": ["assets/art/player/dave_south_0.png", "assets/art/player/dave_south_1.png"],
       "frame_duration_seconds": 0.16,
       "loop": true
     },
     "north": {
-      "frames": ["assets/art/player/dave_north_0.svg", "assets/art/player/dave_north_1.svg"],
+      "frames": ["assets/art/player/dave_north_0.png", "assets/art/player/dave_north_1.png"],
       "frame_duration_seconds": 0.16,
       "loop": true
     },
     "east": {
-      "frames": ["assets/art/player/dave_east_0.svg", "assets/art/player/dave_east_1.svg"],
+      "frames": ["assets/art/player/dave_east_0.png", "assets/art/player/dave_east_1.png"],
       "frame_duration_seconds": 0.16,
       "loop": true
     },
     "west": {
-      "frames": ["assets/art/player/dave_west_0.svg", "assets/art/player/dave_west_1.svg"],
+      "frames": ["assets/art/player/dave_west_0.png", "assets/art/player/dave_west_1.png"],
       "frame_duration_seconds": 0.16,
       "loop": true
     }

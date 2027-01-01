@@ -18,7 +18,7 @@
       "id": "delivery_worker_cedar",
       "role": "delivery_worker",
       "display_name": "Cedar Courier",
-      "path": "res://assets/art/characters/delivery_transit/delivery_worker_cedar.svg",
+      "path": "res://assets/art/characters/delivery_transit/delivery_worker_cedar.png",
       "palette": ["#176b70", "#d95d39", "#e5a44b", "#183b4e"],
       "features": ["teal_cap", "orange_jacket", "labelled_delivery_pack"]
     },
@@ -26,7 +26,7 @@
       "id": "delivery_worker_rush",
       "role": "delivery_worker",
       "display_name": "Rush Courier",
-      "path": "res://assets/art/characters/delivery_transit/delivery_worker_rush.svg",
+      "path": "res://assets/art/characters/delivery_transit/delivery_worker_rush.png",
       "palette": ["#202c46", "#e5d54d", "#8b4b78", "#d49a74"],
       "features": ["navy_hoodie", "high_visibility_vest", "insulated_pack"]
     },
@@ -34,7 +34,7 @@
       "id": "transit_passenger_commercial",
       "role": "transit_passenger",
       "display_name": "Commercial Passenger",
-      "path": "res://assets/art/characters/delivery_transit/transit_passenger_commercial.svg",
+      "path": "res://assets/art/characters/delivery_transit/transit_passenger_commercial.png",
       "palette": ["#633e68", "#d4a33c", "#293b4b", "#4fa6b8"],
       "features": ["plum_coat", "mustard_backpack", "transit_card"]
     },
@@ -42,7 +42,7 @@
       "id": "transit_passenger_rain",
       "role": "transit_passenger",
       "display_name": "Rain Passenger",
-      "path": "res://assets/art/characters/delivery_transit/transit_passenger_rain.svg",
+      "path": "res://assets/art/characters/delivery_transit/transit_passenger_rain.png",
       "palette": ["#286b58", "#b94b45", "#47708a", "#9bc47e"],
       "features": ["green_rain_jacket", "red_tote", "folded_umbrella"]
     }

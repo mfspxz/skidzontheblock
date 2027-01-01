@@ -6,13 +6,13 @@
   "shape_rendering": "crispEdges",
   "seamless": false,
   "tiles": {
-    "apartment_flat": "assets/art/buildings/apartment_flat.svg",
-    "corner_store": "assets/art/buildings/corner_store.svg",
-    "craftsman_house": "assets/art/buildings/craftsman_house.svg",
-    "rowhouses": "assets/art/buildings/rowhouses.svg",
-    "warehouse": "assets/art/buildings/warehouse.svg",
-    "diner": "assets/art/buildings/diner.svg",
-    "greenhouse": "assets/art/buildings/greenhouse.svg",
-    "auto_shop": "assets/art/buildings/auto_shop.svg"
+    "apartment_flat": "assets/art/buildings/apartment_flat.png",
+    "corner_store": "assets/art/buildings/corner_store.png",
+    "craftsman_house": "assets/art/buildings/craftsman_house.png",
+    "rowhouses": "assets/art/buildings/rowhouses.png",
+    "warehouse": "assets/art/buildings/warehouse.png",
+    "diner": "assets/art/buildings/diner.png",
+    "greenhouse": "assets/art/buildings/greenhouse.png",
+    "auto_shop": "assets/art/buildings/auto_shop.png"
   }
 }

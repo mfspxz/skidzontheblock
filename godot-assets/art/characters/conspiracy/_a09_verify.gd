@@ -2,10 +2,10 @@ extends SceneTree
 
 func _initialize() -> void:
 	var paths := [
-		"conspiracy_uncle_north_0.svg", "conspiracy_uncle_north_1.svg",
-		"conspiracy_uncle_south_0.svg", "conspiracy_uncle_south_1.svg",
-		"conspiracy_uncle_east_0.svg", "conspiracy_uncle_east_1.svg",
-		"conspiracy_uncle_west_0.svg", "conspiracy_uncle_west_1.svg"
+		"conspiracy_uncle_north_0.png", "conspiracy_uncle_north_1.png",
+		"conspiracy_uncle_south_0.png", "conspiracy_uncle_south_1.png",
+		"conspiracy_uncle_east_0.png", "conspiracy_uncle_east_1.png",
+		"conspiracy_uncle_west_0.png", "conspiracy_uncle_west_1.png"
 	]
 	var sheet := Image.create(1024, 192, false, Image.FORMAT_RGBA8)
 	sheet.fill(Color(0.08, 0.09, 0.12, 1.0))

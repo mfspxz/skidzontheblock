@@ -35,20 +35,20 @@
   },
   "animations": {
     "south": [
-      "assets/art/characters/elder/elder_south_0.svg",
-      "assets/art/characters/elder/elder_south_1.svg"
+      "assets/art/characters/elder/elder_south_0.png",
+      "assets/art/characters/elder/elder_south_1.png"
     ],
     "north": [
-      "assets/art/characters/elder/elder_north_0.svg",
-      "assets/art/characters/elder/elder_north_1.svg"
+      "assets/art/characters/elder/elder_north_0.png",
+      "assets/art/characters/elder/elder_north_1.png"
     ],
     "east": [
-      "assets/art/characters/elder/elder_east_0.svg",
-      "assets/art/characters/elder/elder_east_1.svg"
+      "assets/art/characters/elder/elder_east_0.png",
+      "assets/art/characters/elder/elder_east_1.png"
     ],
     "west": [
-      "assets/art/characters/elder/elder_west_0.svg",
-      "assets/art/characters/elder/elder_west_1.svg"
+      "assets/art/characters/elder/elder_west_0.png",
+      "assets/art/characters/elder/elder_west_1.png"
     ]
   }
 }

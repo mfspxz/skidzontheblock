@@ -194,7 +194,9 @@ function status() {
 }
 
 if (typeof window !== 'undefined' && window.addEventListener) {
-  window.addEventListener('keydown', unlock, { passive: true });
+  // Capture phase: start-screen.js dismisses on window keydown and stops
+  // propagation before the bubble phase, so a bubble listener never fires.
+  window.addEventListener('keydown', unlock, { passive: true, capture: true });
   window.addEventListener('pointerdown', unlock, { passive: true });
 }
 

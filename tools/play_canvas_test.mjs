@@ -101,7 +101,11 @@ globalThis.Audio = class {
   }
 };
 const logError = console.error.bind(console);
-console.error = (...args) => { if (faults.length < 3) logError(...args); faults.push(String(args[0])); };
+// Node's own startup warnings arrive through console.error and are not frame
+// faults; an untyped package.json (what `npm install` writes) otherwise makes
+// this harness fail itself before the game runs.
+const external = /^\((node|npm):?\d*\)/;
+console.error = (...args) => { const m = String(args[0]); if (external.test(m)) return logError(...args); if (faults.length < 3) logError(...args); faults.push(m); };
 const key = (type,code) => window.dispatchEvent({type,key:code,code,target:document.body,preventDefault(){},stopPropagation(){}});
 const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
 const watch = html.split('<script id="skidz-paint-watch">')[1]?.split('</script>')[0];

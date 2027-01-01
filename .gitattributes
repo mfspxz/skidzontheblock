@@ -1,0 +1,7 @@
+# tools/media_integrity_test.py compares working bytes against git blobs.
+# Git for Windows ships core.autocrlf=true, which smudges 122 .svg files and
+# client/assets/drive/generated-art.json to CRLF on a fresh clone, so the check
+# fails for files nobody touched. No blob here holds a CR, so eol=lf keeps
+# checkout bytes identical to blob bytes (verified across the whole tree).
+*.svg text eol=lf
+client/assets/drive/generated-art.json text eol=lf

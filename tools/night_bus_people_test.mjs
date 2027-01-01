@@ -558,6 +558,20 @@ let FOUR = { dealt: 0, inView: 0, drawn: 0, interactive: 0 };
     const offenders = ['dealAll(', 'sync(', 'presentBody(', 'createZoneSpawner(', 'nightArrivalsAtStop('].filter((t) => body.includes(t));
     ok(end > at && offenders.length === 0, '§J the draw path calls no deal function', offenders.join(','));
   }
+  // Roles are only honest if the shipped renderer has art for them: a role
+  // missing from v1-entities.js's FIGURES table falls through to drawPerson's
+  // legacy 10 x 24 block — a 0.31 m figure beside a 1.5 m one. Read the table
+  // out of the shipped source and check every dealt role resolves to a sheet.
+  const entSrc = await (await import('node:fs/promises')).readFile(new URL('client/js/v1-entities.js', root), 'utf-8');
+  const figStart = entSrc.indexOf('const FIGURES = Object.freeze({');
+  const figBlock = figStart >= 0 ? entSrc.slice(figStart, entSrc.indexOf('});', figStart)) : '';
+  const figureKeys = new Set([...figBlock.matchAll(/([A-Za-z-]+)\s*:\s*'/g)].map((m) => m[1]));
+  const stop = LOUDEST.entry.stop;
+  nb.sync({ minuteOfDay: LOUDEST.minuteOfDay, weekday: WEEKDAY_THURSDAY, date: FIX_DATE, player: { x: stop.x, y: stop.y }, view: viewAround(stop.x, stop.y) });
+  const artless = nb.active().filter((b) => !figureKeys.has(b.type) && !figureKeys.has(b.role));
+  ok(figureKeys.size > 5 && artless.length === 0,
+    `§J every dealt role resolves to art in the shipped FIGURES table (${figureKeys.size} roles) — nobody renders as the legacy 10x24 block`,
+    artless.map((b) => `${b.id}:${b.role}`).join(','));
 }
 
 console.log(`night_bus_people_test: ${checks} checks, ${failures} FAILURES`);

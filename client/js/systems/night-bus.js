@@ -29,6 +29,9 @@ export function createNightBus(options = {}) {
       seed: `roster|${seed}`,
       ground: createMapGroundProbe(options.city || Map),
       persisted: storage ? readRosterState(storage) : null,
+      // The cast keys its personas by the kind id, and the roster default derives
+      // an anonymous id the cast cannot resolve — so the identity is the kind.
+      personaFor: (kind) => kind,
     }),
     cast: createNightBusCast({
       isSolid: typeof Map.isSolid === 'function' ? Map.isSolid : undefined,

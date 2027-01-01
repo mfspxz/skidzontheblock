@@ -1889,6 +1889,20 @@ function stepTransit(dt, target, hour = BUS_DEFAULT_HOUR) {
       target.y = pos.y;
     }
   }
+  // The frame the ride ends, put the body AT THE STOP it alighted at. Riding
+  // pins the body to the vehicle's interpolated (extrapolated for a live feed)
+  // position, which is the road, not the curb, and the pin stops the same frame
+  // the phase flips to idle — so without this the rider is left wherever the
+  // bus happened to be, hundreds of pixels from the stop its own event names.
+  const alightEvent = events.find((e) => e.type === 'alighted');
+  const justAlighted = !!alightEvent;
+  if (alightEvent && target) {
+    const stop = busStops.find((s) => s.id === alightEvent.stopId);
+    if (stop && Number.isFinite(stop.x) && Number.isFinite(stop.y)) {
+      target.x = stop.x;
+      target.y = stop.y;
+    }
+  }
   busView.buses.length = 0;
   for (const v of vehicles) {
     if (v.kind === 'bus' && v.x !== null && v.y !== null) busView.buses.push(toBusRect(v));
@@ -1903,7 +1917,7 @@ function stepTransit(dt, target, hour = BUS_DEFAULT_HOUR) {
   // rect; the bus they rode is never a hazard on that frame. (Live
   // snapshots lag, so the rect's dwelling flag alone raced here.)
   const { phase } = transitClient.boarding;
-  const justAlighted = events.some((e) => e.type === 'alighted');
+  // justAlighted comes from the alight event resolved with the placement above.
   if (target && Number.isFinite(target.x) && Number.isFinite(target.y)
       && target.stats && hitCooldown === 0 && phase === 'idle' && !justAlighted) {
     const bounds = {

@@ -14,19 +14,25 @@
 //
 // Usage:
 //   node tools/freeze.mjs --version 20 --title "..." --gate "suite a/b; suite c/d"
-//   node tools/freeze.mjs --version 20 --check   (rebuild + compare, write nothing new)
+//   node tools/freeze.mjs --version 20 --check   (rebuild in a scratch tree,
+//     recompute the inventory, compare it against the shipped manifest, write
+//     nothing and touch nothing under dist/)
+// Exit: 0 verified, 1 inventory mismatch, 2 the tool itself could not run.
 //
-// Writes dist/ (gitignored) and prints a one-line JSON summary.
+// Writes dist/, which is gitignored EXCEPT for dist/BUNDLE-MANIFEST.txt —
+// that one file is force-tracked on purpose, so the integrity claim a release
+// makes travels with the repo and is publicly diffable. Prints a one-line
+// JSON summary.
 
-import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, statSync, mkdirSync } from 'node:fs';
+import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, statSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CLIENT = path.join(ROOT, 'client');
-const DIST = path.join(ROOT, 'dist');
 
 const argv = process.argv.slice(2);
 function arg(name, dflt = null) {
@@ -34,6 +40,14 @@ function arg(name, dflt = null) {
   return i !== -1 && argv[i + 1] !== undefined ? argv[i + 1] : dflt;
 }
 const checkOnly = argv.includes('--check');
+// --check builds into a scratch tree. It used to rebuild dist/ in place
+// before honouring its own flag, so the act of verifying a release deleted
+// the release — and dist/BUNDLE-MANIFEST.txt is tracked, so it deleted a
+// committed file.
+const DIST = checkOnly
+  ? mkdtempSync(path.join(tmpdir(), 'skidz-freeze-check-'))
+  : path.join(ROOT, 'dist');
+const SHIPPED_MANIFEST = path.join(ROOT, 'dist', 'BUNDLE-MANIFEST.txt');
 const version = arg('version');
 if (!version || !/^\d+$/.test(version)) {
   console.error('freeze.mjs: --version <N> is required (e.g. --version 20)');
@@ -114,12 +128,25 @@ function toolingLedger() {
 }
 let tooling = { rows: [], code: 0, summary: 'not probed' };
 const fields = {
-  version, buildId, inventory, count: files.length, bytes,
+  version, buildId, inventorySha256: inventory, count: files.length, bytes,
   title: arg('title', `SkidZ on the Block — WO-011 offline bundle (v${version})`),
   gate: arg('gate', 'GAP — pass --gate "suite result; suite result" to record what this freeze was gated on.'),
   assembled: arg('assembled', `${new Date().toISOString().slice(0, 10)} by tools/freeze.mjs`),
   provenance: arg('provenance', 'GAP — pass --provenance to record the worktree/branch the bundle was assembled in.'),
 };
+// manifestText interpolates these by name. A key that does not exist on the
+// object used to print the word "undefined" into the integrity field of a
+// shipped bundle (v20 shipped `Inventory-Sha256: undefined`), because nothing
+// compared the resolved value against the field list. Now the field list is
+// declared and every one of them has to resolve.
+const MANIFEST_FIELDS = ['title', 'buildId', 'inventorySha256', 'assembled', 'gate',
+  'provenance', 'count', 'bytes', 'version'];
+const unresolved = MANIFEST_FIELDS.filter((k) => fields[k] === undefined
+  || fields[k] === null || fields[k] === '');
+if (unresolved.length) {
+  console.error(`freeze.mjs: manifest field(s) unresolved: ${unresolved.join(', ')} — refusing to write a manifest with a hole in it`);
+  process.exit(2);
+}
 if (!checkOnly) {
   writeFileSync(cfg, stamped, 'utf8');
   mkdirSync(DIST, { recursive: true });
@@ -144,6 +171,35 @@ const reproducible = createHash('sha256').update(unstamp).digest('hex')
 if (!reproducible) {
   console.error('freeze.mjs: stamped dist config does not un-stamp to the client source — the inventory is not reproducible');
   process.exit(1);
+}
+
+if (checkOnly) {
+  // This is the gate the freeze never had: recompute the digest from client/
+  // and compare it against the value the tracked manifest claims. Prose in the
+  // manifest that says "inventory verified by construction" is only worth the
+  // bytes once something actually re-derives it.
+  let recorded = null;
+  try {
+    recorded = (readFileSync(SHIPPED_MANIFEST, 'utf8').match(/^Inventory-Sha256: (\S+)$/m) || [])[1] || null;
+  } catch {
+    recorded = null;
+  }
+  rmSync(DIST, { recursive: true, force: true });
+  if (!recorded) {
+    console.error('freeze.mjs --check: dist/BUNDLE-MANIFEST.txt is absent or declares no Inventory-Sha256 — nothing to verify against');
+    process.exit(2);
+  }
+  if (recorded !== inventory) {
+    console.error(`freeze.mjs --check: INVENTORY MISMATCH — shipped manifest says ${recorded}, this tree recomputes to ${inventory}`);
+    process.exit(1);
+  }
+  console.log(JSON.stringify({
+    check: 'PASS', buildId, inventorySha256: inventory,
+    matchesShippedManifest: true, contentFiles: files.length, contentBytes: bytes,
+    mb: +(bytes / 1048576).toFixed(1), sigSidecarsRemoved: sigSidecars.length,
+    scratch: 'dist/ untouched',
+  }));
+  process.exit(0);
 }
 
 console.log(JSON.stringify({

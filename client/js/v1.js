@@ -18,11 +18,16 @@ import { fetchTransport, SYNC_DIALS } from './systems/sync.js';
 import { defaultStorage } from './replay.js';
 import { saveSlot, loadSlot } from './systems/save.js';
 import { Secret } from './v1-secret.js';
+import { Sprites } from './assets.js';
+
+const STORY_NPC_SPRITE = {
+  hustler: 'npc_08', passenger: 'npc_01', commercial: 'npc_07',
+  courier: 'npc_02', rush: 'npc_11',
+};
 import { gameBus } from './systems/bus.js';
 import { Merch } from './v1-merch.js';
 
 const INTERACT_RANGE = 78;
-const images = {};
 let state = null;
 let npcs = [];
 let dog = null;
@@ -275,18 +280,8 @@ function init(game) {
 }
 
 function loadArt() {
-  const sources = {
-    hustler: 'assets/art/characters/hustler/hustler_down_0.svg',
-    passenger: 'assets/art/characters/delivery_transit/transit_passenger_rain.svg',
-    commercial: 'assets/art/characters/delivery_transit/transit_passenger_commercial.svg',
-    courier: 'assets/art/characters/delivery_transit/delivery_worker_cedar.svg',
-    rush: 'assets/art/characters/delivery_transit/delivery_worker_rush.svg',
-  };
-  for (const [id, src] of Object.entries(sources)) {
-    const image = new Image();
-    image.src = src;
-    images[id] = image;
-  }
+  // SVG art removed — all characters render from the paid PNG sprite
+  // library via Sprites (see drawPerson). Nothing to preload here.
 }
 
 function beforeUpdate(_dt, game) {
@@ -1807,9 +1802,13 @@ function draw(ctx, camera) {
 }
 
 function drawPerson(ctx, npc) {
-  const image = images[npc.image];
-  if (image?.complete && image.naturalWidth > 0) {
-    ctx.drawImage(image, Math.round(npc.x - 16), Math.round(npc.y - 40), 32, 48);
+  const paid = Sprites.get(STORY_NPC_SPRITE[npc.image] || 'npc_01');
+  if (paid && paid.width && paid.height) {
+    const nh = 58, nw = Math.round(nh * paid.width / paid.height);
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.fillRect(npc.x - 13, npc.y + 6, 26, 4);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(paid, Math.round(npc.x - nw / 2), Math.round(npc.y + 8 - nh), nw, nh);
   } else {
     // RENDERER-SPEC §4.2: the fallback figure fills the
     // same 32x48 box the sprite path draws — a missing

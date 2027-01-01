@@ -86,6 +86,11 @@ const { FURNITURE_DIALS } = await import('../client/js/systems/furniture.js');
 const { SPRITEGEN_DIALS } = await import('../client/js/systems/spritegen.js');
 const { CITY_RECORD_DIALS } = await import('../client/js/systems/cityrecords.js');
 const { PERCY_WIRE_DIALS } = await import('../client/js/systems/percyphon-wire.js');
+const { CAST_DIALS } = await import('../client/js/systems/night-bus-cast.js');
+const { NIGHT_BUS_PEOPLE_DIALS } = await import('../client/js/systems/night-bus-people.js');
+const { NIGHT_BUS_DIALS } = await import('../client/js/systems/night-bus-roster.js');
+const { VISIT_CONFIG } = await import('../client/js/systems/night-bus-visit.js');
+const { NIGHT_BUS_WEATHER_DIALS } = await import('../client/js/systems/night-bus-weather.js');
 
 let checks = 0;
 function ok(cond, label) {
@@ -191,8 +196,8 @@ console.log('dials door');
   // Addendum v18 pass sheeted + doored it (docs/DIAL-SHEET.md
   // Addendum v18, receipts/DIAL-SHEET-PERCY-WIRE-2026-12-06.md).
   ok(Object.keys(DIAL_REGISTRIES).sort().join(',')
-    === 'a11y,barCrowd,bathhouse,books,buff,bus,car,cityRecords,cognition,config,credits,dawn,day,dealing,depot,dial,dialogueUi,displayText,encounters,episodes,federation,furniture,gender,heat,input,jobs,label,lighting,lonsdale,mapRender,merch,merchZones,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,percyWire,pigs,port,press,quests,replay,sewers,skytrain,sleep,spritegen,stain,startScreen,stealth,store,streetLife,streetlife,survival,sync,systems,teamjerks,trainyards,transit,walls,washrooms,waterfront,weather,witness,zoneNet,zoneStatus,zoneUi',
-    'the door aggregates every exported registry (13 sheet + X04 pair + 4 post-audit + U-029 encounters + U-030 zoneUi + U-029b merchZones + the 13 Addendum v2/v3 gap registries + Wave 14 merch core dials + Wave 15 episodes + Wave 16 zoneNet + Wave 17 party + Wave 19 dialogueUi + Wave 20 federation + Closure Lane G witness/stealth + S6b DIALS8 dealing/heat/lighting/quests + Spawn & Traffic car + WO-5 port + WO-10 streetLife/streetlife + v13 label/startScreen + Wave B/C bathhouse/gender/lonsdale/sewers/teamjerks/trainyards/washrooms/waterfront + sheet-the-four pigs/dial/furniture/spritegen + cityRecords + phone-playtest displayText — the door missing list is empty)');
+    === 'a11y,barCrowd,bathhouse,books,buff,bus,car,cityRecords,cognition,config,credits,dawn,day,dealing,depot,dial,dialogueUi,displayText,encounters,episodes,federation,furniture,gender,heat,input,jobs,label,lighting,lonsdale,mapRender,merch,merchZones,nightBusCast,nightBusPeople,nightBusRoster,nightBusVisit,nightBusWeather,notes,npcExchange,npcRoutines,npcSpawn,npcWeather,party,percyWire,pigs,port,press,quests,replay,sewers,skytrain,sleep,spritegen,stain,startScreen,stealth,store,streetLife,streetlife,survival,sync,systems,teamjerks,trainyards,transit,walls,washrooms,waterfront,weather,witness,zoneNet,zoneStatus,zoneUi',
+    'the door carries every expected registry key, including the five Night Bus entries');
   ok(DIAL_REGISTRIES.pigs === PIGS_DIALS, "door key 'pigs' is the registry itself (Wave B pigs)");
   ok(DIAL_REGISTRIES.dial === DIAL_DIALS, "door key 'dial' is the registry itself (WO-19)");
   ok(DIAL_REGISTRIES.furniture === FURNITURE_DIALS, "door key 'furniture' is the registry itself (WO-16)");
@@ -254,6 +259,18 @@ console.log('dials door');
   ok(snapshotDials().merch.interactRangePx === 72 && snapshotDials().merch.maxSalesRecords === 120,
     'the snapshot seals the merch core dials at their shipped values');
   const snap = snapshotDials();
+  const nightBus = {
+    nightBusCast: CAST_DIALS,
+    nightBusPeople: NIGHT_BUS_PEOPLE_DIALS,
+    nightBusRoster: NIGHT_BUS_DIALS,
+    nightBusVisit: VISIT_CONFIG,
+    nightBusWeather: NIGHT_BUS_WEATHER_DIALS,
+  };
+  for (const [key, registry] of Object.entries(nightBus)) {
+    ok(DIAL_REGISTRIES[key] === registry, `door key '${key}' holds its module export`);
+    ok(snap[key] !== registry && canonical(snap[key]) === canonical(registry),
+      `snapshot copies all values for '${key}'`);
+  }
   ok(Object.keys(gapClosure).every((key) => snap[key] && typeof snap[key] === 'object'),
     'the snapshot seals every Wave 14 registry alongside the rest');
   ok(snap.stain.deathTithe === 0.10 && snap.weather.timezone === 'America/Vancouver'
@@ -287,6 +304,17 @@ console.log('dials door');
   ok(third && third.seq === 3 && third.dials.sleep.spotPhysics.street.concealment === 0.42,
     'a nested dial change is caught and reposted');
   ok(door.history().length === 3, 'the door keeps its posting history');
+
+  // Exercise a nested Night Bus change without editing the frozen defaults.
+  const oldFloor = clones.nightBusWeather.snowRosterFloor.vendor;
+  clones.nightBusWeather.snowRosterFloor.vendor = oldFloor / 2;
+  const fourth = door.tick(210);
+  ok(fourth?.reason === 'dial-change' && fourth.seq === 4 && verifyPosting(fourth)
+    && fourth.dials.nightBusWeather.snowRosterFloor.vendor === oldFloor / 2,
+    'a Night Bus roster adjustment creates a valid new posting');
+  ok(third.dials.nightBusWeather.snowRosterFloor.vendor === oldFloor && verifyPosting(third)
+    && NIGHT_BUS_WEATHER_DIALS.snowRosterFloor.vendor === oldFloor && door.tick(220) === null,
+    'the earlier posting and shipped weather remain intact and an unchanged tick stays quiet');
 
   const tampered = { ...third, dials: JSON.parse(canonical(third.dials)) };
   tampered.dials.buff.buffsPerDawn = 42;

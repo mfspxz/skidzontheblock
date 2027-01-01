@@ -89,6 +89,11 @@ import { FURNITURE_DIALS } from './systems/furniture.js';
 import { SPRITEGEN_DIALS } from './systems/spritegen.js';
 import { CITY_RECORD_DIALS } from './systems/cityrecords.js';
 import { PERCY_WIRE_DIALS } from './systems/percyphon-wire.js';
+import { CAST_DIALS } from './systems/night-bus-cast.js';
+import { NIGHT_BUS_PEOPLE_DIALS } from './systems/night-bus-people.js';
+import { NIGHT_BUS_DIALS } from './systems/night-bus-roster.js';
+import { VISIT_CONFIG } from './systems/night-bus-visit.js';
+import { NIGHT_BUS_WEATHER_DIALS } from './systems/night-bus-weather.js';
 
 // ---------------------------------------------------------------- dials
 
@@ -332,6 +337,11 @@ export const DIAL_REGISTRIES = {
   // module key, the U-045 precedent, so the gap list stays EMPTY
   // (receipts/DIAL-SHEET-PERCY-WIRE-2026-12-06.md, Addendum v18).
   percyWire: PERCY_WIRE_DIALS,
+  nightBusCast: CAST_DIALS,
+  nightBusPeople: NIGHT_BUS_PEOPLE_DIALS,
+  nightBusRoster: NIGHT_BUS_DIALS,
+  nightBusVisit: VISIT_CONFIG,
+  nightBusWeather: NIGHT_BUS_WEATHER_DIALS,
   config: CONFIG,
   bus: BUS_TUNING,
   car: CAR_TUNING,

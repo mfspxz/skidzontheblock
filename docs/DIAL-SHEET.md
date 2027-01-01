@@ -828,6 +828,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "BUFF_DIALS": {"buffsPerDawn":3,"dripEveryNthPoint":3,"dripJitterBase":0.7,"dripJitterSpan":0.6,"dripMaxPx":42,"dripMinPx":2,"dripPxPerMm":1.2,"grievanceThreshold":3,"longevityRepCap":10,"longevityRepPerHour":0.25,"rosterBlankCards":1,"rosterDraws":3},
   "BUS_TUNING": {"articulatedInset":20,"busHeight":96,"hitCooldown":1.25,"hitDamage":24,"labelSize":13,"laneGap":16,"nightEndHour":5,"nightStartHour":1,"offscreenMargin":640,"playerHalfHeight":8,"playerHalfWidth":6,"retrySeconds":1,"spawnGap":2,"spawnSeconds":{"hastings":{"max":10,"min":6},"main":{"max":20,"min":15},"pender":{"max":18,"min":12}},"verticalLabelSize":12,"wheelSize":20,"windowGap":20,"windowHeight":24,"windowInset":36,"windowWidth":48},
   "CAR_TUNING": {"clipDamage":5,"hitCooldownS":2,"hitDamage":20,"playerHalfHeight":8,"playerHalfWidth":6},
+  "CAST_DIALS": {"cueRangePx":96,"dropTalkRangePx":180,"exitWalkS":4,"feetOffset":10,"interactRangePx":78,"talkTimeoutS":45,"tilePx":32},
   "CITY_RECORD_DIALS": {"amenityMatchM":25,"washroomMatchM":150},
   "COGNITION_DIALS": {"model":"skidz-local-deterministic-1","provider":"local-deterministic","timeoutMs":1500},
   "CONFIG": {"AGGRO":{"moneyThreshold":500},"DAY":{"lengthSec":300,"startHour":7},"ECONOMY":{"downPrice":30,"productCap":100,"rockPrice":40,"sidePrice":20,"startCash":40,"startProduct":10,"weedPrice":100},"PLAYER":{"battery":100,"health":100,"sanity":100,"sleep":100,"speed":180},"TILE":32,"TRUST":{"burnFaction":-30,"burnGlobal":-10,"cleanSale":2,"kingCash":5000,"kingRep":100},"WORLD":{"blocks":14,"streets":3}},
@@ -854,6 +855,9 @@ sheet is updated — the audit is re-runnable, not prose.
   "MAP_RENDER_DIALS": {"cullMarginPx":0,"viewHeightPx":675,"viewWidthPx":1200},
   "MERCH_DIALS": {"bobRatePerSec":2,"browseNotifySec":2.5,"interactRangePx":72,"maxSalesRecords":120,"phaseStep":0.73,"sidewalkOffsetPx":16},
   "MERCH_ZONE_DIALS": {"buyDiscountLawHeavy":0.1,"buyDiscountLawPresent":0.05,"buyDiscountOutreachHeavy":0.05,"heatBuybackRefusalLevel":"heavy","sellBonusDealersHeavy":0.15,"sellBonusDealersPresent":0.05},
+  "NIGHT_BUS_DIALS": {"approachMs":4000,"boardingKeepoutM":4,"bodyHalfHeightPx":8,"bodyHalfWidthPx":6,"cueMs":6000,"deferRetryMs":5000,"deferTtlMs":90000,"exitBearings":16,"exitMaxM":14,"exitMinM":4.5,"exitStepM":0.5,"fairnessWindowTurns":6,"leaveMs":5000,"maxActiveInView":2,"maxActivePerBlock":2,"maxActiveTotal":6,"maxDeferred":4,"maxSeenVisitIds":64,"nightEndHour":5,"nightStartHour":21,"requireNight":false,"separationM":2,"specialsPerArrival":1,"talkMs":45000,"timeoutMs":4000},
+  "NIGHT_BUS_PEOPLE_DIALS": {"alightWindowMin":12,"alightersMax":4,"boardingReachPx":160,"busyDensityFactorAt":1,"callbackMaxChars":90,"censusRadiusPx":12000,"destinationRadiusPx":1200,"doorBandPx":56,"doorKeepoutPx":40,"interactiveRadiusPx":128,"kerbStandM":1.3,"regularsMax":3,"serviceDayWrapMinute":180,"serviceTailMin":10,"shelterReachPx":96,"stopKeepoutPx":40,"stridePx":26,"viewPadPx":160,"waitLeadMin":20,"walkReachPx":1600},
+  "NIGHT_BUS_WEATHER_DIALS": {"drizzleStrength":0.3,"easeSeconds":1.2,"fetchFloorMs":600000,"fogAlphaScale":0.45,"fogParticleScale":0.5,"fogRosterFloor":{"dealer":0.9,"outreach":1,"regular":0.8,"security":1,"vendor":0.85},"fogStrength":0.75,"freezeAtC":0,"icyRosterBonus":0.2,"icySheen":1.2,"icyWetness":0.15,"maxParticles":96,"maxStepMs":5000,"minSilhouetteContrast":0.5,"mmFullRain":5,"offlineVisualIntensity":0.18,"offlineWetness":0.3,"priorSheenScale":0.6,"rainHazeScale":0.1,"rainStrengthFloor":0.45,"reducedMotionFxScale":0.25,"reflectionMinWet":0.12,"rosterFloor":{"dealer":0.8,"outreach":1,"regular":0.45,"security":1,"vendor":0.55},"snowRosterFloor":{"dealer":0.7,"outreach":1,"regular":0.4,"security":1,"vendor":0.35},"snowStrength":0.55,"sprayMin":0.15,"stormKeyAt":0.66,"stormStrength":0.9,"wetBase":0.35,"wetFallPerSecond":0.03,"wetRisePerSecond":0.35,"wetSpan":0.65},
   "NOTE_DIALS": {"maxParts":5,"maxRepPerNote":10,"ratingRep":1},
   "NPC_EXCHANGE_DIALS": {"defaultTokenBudget":1200},
   "NPC_ROUTINE_DIALS": {"cycleMinutes":30,"maxIdentitiesPerZone":4},
@@ -881,6 +885,7 @@ sheet is updated — the audit is re-runnable, not prose.
   "TEAMJERKS_DIALS": {"pixelsPerMeter":32,"settleCandidates":64,"slotMinutes":3,"spawnClearPx":64},
   "TRAIN_DIALS": {"ballastSpeedFactor":0.75,"consistHalfWidthM":1.6,"railHalfWidthM":0.9},
   "TRANSIT_CONFIG": {"baseUrl":"https://translink-repeater.cutecity.workers.dev","boardRadiusM":7,"dwellS":4,"dwellSpeedMaxMps":0.5,"evasionHeat":25,"fareCents":310,"maxExtrapolateS":120,"originLat":49.32,"originLon":-123.17,"pixelsPerMeter":32,"refreshMs":20000,"simDefaultHeadwayS":300,"simDefaultSpeedPxS":140,"staleAfterS":90},
+  "VISIT_CONFIG": {"arrivalRadiusPx":176,"dwellFrames":2,"dwellSpeedMaxMps":0.5,"maxTracked":96,"staleMs":4000},
   "WALL_DIALS": {"buffsPerDawn":3,"coverPadPx":0,"longevityRepCap":10,"longevityRepPerHour":0.25,"maxPointsPerStroke":512,"maxStrokes":64},
   "WASHROOM_DIALS": {"accidentChancePerHour":0.25,"alleyHealthDelta":-2,"alleySanityDelta":-6,"buildingAt":50,"cleanerShare":0.18,"desperateAt":90,"desperateReachM":250,"facilityHealthDelta":1,"facilitySanityDelta":3,"lawReportDelta":10,"needDrinkBoostPerGameHour":7,"needFillPerGameHour":14,"outOfServiceMaxHours":4,"outOfServiceMinHours":1,"passedOutShare":0.12,"urgentAt":75},
   "WATERFRONT_DIALS": {"anchoredMax":3,"anchoredMin":1,"freighterLaneLat":49.292,"lonsdaleApronDepthM":35,"lonsdaleApronWidthM":70,"promenadeDepthM":25,"stationApronDepthM":60,"stationApronWidthM":110,"tugLaneLat":49.2905},
@@ -1791,6 +1796,26 @@ section existed; the values are unchanged, only named.
 | layerBasePath | `assets/layers/` | where the composed sprite layers are read from |
 
 Canonical: `{"env":"dtes","layerBasePath":"assets/layers/","linesMax":3,"linesMin":1,"seedPhrase":"skidz","voicePitchMax":1.35,"voicePitchMin":0.7}`
+
+## Addendum v19 — Night Bus settings (2026-12-31)
+
+The credits door now exposes all 72 exported registries and the live
+`systems` getter. The snapshot above records 73 entries, including the
+shipped defaults for `Dials`. Each key below points directly to its
+module export under `client/js/systems/`.
+
+| Door key | Module | Export | In play |
+|---|---|---|---|
+| `nightBusCast` | `night-bus-cast.js` | `CAST_DIALS` | Players can interact within 78 px. A conversation closes after 45 seconds or beyond 180 px. |
+| `nightBusPeople` | `night-bus-people.js` | `NIGHT_BUS_PEOPLE_DIALS` | The census extends 12,000 px. Riders arrive up to 20 minutes before service and stay for 12 minutes after leaving a bus. |
+| `nightBusRoster` | `night-bus-roster.js` | `NIGHT_BUS_DIALS` | Each arrival can add one special character. Limits are two per block, two in view and six overall. The optional 21:00–05:00 restriction defaults to off. |
+| `nightBusVisit` | `night-bus-visit.js` | `VISIT_CONFIG` | A stop visit requires two frames within 176 px. The tracker holds up to 96 visits and expires stale readings after 4 seconds. |
+| `nightBusWeather` | `night-bus-weather.js` | `NIGHT_BUS_WEATHER_DIALS` | Weather reads are at least 10 minutes apart. Rain, fog and snow affect visibility, wetness and staffing. Reduced motion scales the effects to a quarter. |
+
+Run `node tools/dial_sheet_test.mjs` to compare the exported values with
+the snapshot. Run `node tools/credits_test.mjs` to check key identity,
+snapshot copies and the door’s response to a nested weather change.
+The separate credits wall check reads the sibling proof ledger.
 
 *End of sheet. Audit findings (buried constants, doctrine
 flags, the DIAL_REGISTRIES gap) live in

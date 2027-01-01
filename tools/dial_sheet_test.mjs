@@ -193,7 +193,9 @@ const treeNames = [...treeByFile.values()].flat().sort();
 // and the Addendum v18 pass sheeted + doored it, counts
 // flipped 66 → 67, the gap expectation still []
 // (receipts/DIAL-SHEET-PERCY-WIRE-2026-12-06.md).)
-check('tree enumeration finds the 67 named registries', treeNames.length === 67, `${treeNames.length} found`);
+// Addendum v19 adds five Night Bus exports to the 67 in v18.
+const EXPECTED_REGISTRIES = 72;
+check(`tree enumeration finds the ${EXPECTED_REGISTRIES} named registries`, treeNames.length === EXPECTED_REGISTRIES, `${treeNames.length} found`);
 
 // Import the live objects.
 const live = {}; // name -> object
@@ -238,11 +240,14 @@ for (const name of allNames) {
 
 // DOOR: identity coverage; the gap is exactly the named remainder.
 const { DIAL_REGISTRIES } = await import(new URL('../client/js/credits.js', import.meta.url));
-check("door carries the live 'systems' getter", 'systems' in DIAL_REGISTRIES);
-const doorValues = new Set(
-  Object.entries(DIAL_REGISTRIES).filter(([k]) => k !== 'systems').map(([, v]) => v),
-);
-check('door has 67 static entries + systems', doorValues.size === 67, `${doorValues.size} static`);
+check("door carries the live 'systems' getter",
+  typeof Object.getOwnPropertyDescriptor(DIAL_REGISTRIES, 'systems')?.get === 'function'
+  && canonical(DIAL_REGISTRIES.systems) === canonical(Dials.get()));
+const doorKeys = Object.keys(DIAL_REGISTRIES).filter(key => key !== 'systems');
+const doorValues = new Set(doorKeys.map(key => DIAL_REGISTRIES[key]));
+check(`door has ${EXPECTED_REGISTRIES} distinct static entries + systems`,
+  doorKeys.length === EXPECTED_REGISTRIES && doorValues.size === EXPECTED_REGISTRIES,
+  `${doorKeys.length} static keys, ${doorValues.size} distinct objects`);
 const missing = allNames.filter((name) => name !== 'Dials' && !doorValues.has(live[name]));
 // The DOOR3+PARTY gap is CLOSED (Lane A Wave 19,
 // receipts/DIALS5-laneA.md): the 13 Addendum v2/v3

@@ -36,8 +36,10 @@
 // the evidence that makes them red.
 import { execFile } from 'node:child_process';
 import os from 'node:os';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const results = [];
 function record(id, label, pass, numbers, evidence) {
   results.push({ id, label, pass, numbers, evidence });
@@ -174,7 +176,15 @@ globalThis.localStorage = {
 };
 globalThis.location = { href: 'http://localhost/', search: '', reload() {} };
 Object.defineProperty(globalThis, 'navigator', { value: { userAgent: 'integration-acceptance', maxTouchPoints: 0 }, configurable: true });
-globalThis.fetch = async () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' });
+// The game opens its own merch registry as a file URL in this harness.
+// Serve those exact bytes without allowing outbound requests.
+const merch = new URL('../client/data/merch-block.json', import.meta.url);
+globalThis.fetch = async (url) => {
+  if (String(url) === merch.href) {
+    return new Response(readFileSync(merch), { headers: { 'Content-Type': 'application/json' } });
+  }
+  return new Response('{}', { status: 404 });
+};
 globalThis.AudioContext = undefined;
 globalThis.Audio = class {
   constructor() { this.volume = 1; this.loop = false; this.currentTime = 0; }

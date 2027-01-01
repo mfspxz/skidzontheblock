@@ -1,3 +1,4 @@
+import { TrafficPaint } from './systems/traffic-paint.js';
 // GTA2 driving layer: jack the ambient fleet, heavy physics, pig pursuit consequences.
 // Suspicion, arrest, and the LAW meter stay owned by the host loop (Lane B rule).
 import { CONFIG } from './config.js';
@@ -289,19 +290,20 @@ function update(dt, host) {
   if (cand && Input.isPressed('interact')) jack(cand);
 }
 
-function drawVehicle(ctx, v, driven) {
+export function drawVehicle(ctx, v, driven) {
   ctx.save();
   ctx.translate(v.x, v.y);
   ctx.rotate(v.angle);
-  const hl = v.lengthPx / 2, hw = v.widthPx / 2;
+  const { lengthPx, widthPx } = TrafficPaint.paintSize('traffic', v.type) ?? v;
+  const hl = lengthPx / 2, hw = widthPx / 2;
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
-  ctx.fillRect(-hl + 2, -hw + 3, v.lengthPx, v.widthPx);
+  ctx.fillRect(-hl + 2, -hw + 3, lengthPx, widthPx);
   ctx.fillStyle = v.color;
-  ctx.fillRect(-hl, -hw, v.lengthPx, v.widthPx);
+  ctx.fillRect(-hl, -hw, lengthPx, widthPx);
   ctx.fillStyle = 'rgba(23,20,38,0.85)';
-  ctx.fillRect(hl * 0.1, -hw + 2, hl * 0.55, v.widthPx - 4);
+  ctx.fillRect(hl * 0.1, -hw + 2, hl * 0.55, widthPx - 4);
   ctx.fillStyle = 'rgba(243,236,217,0.25)';
-  ctx.fillRect(-hl * 0.7, -hw + 2, hl * 0.6, v.widthPx - 4);
+  ctx.fillRect(-hl * 0.7, -hw + 2, hl * 0.6, widthPx - 4);
   ctx.fillStyle = '#f5e84a';
   ctx.fillRect(hl - 3, -hw + 1, 3, 3);
   ctx.fillRect(hl - 3, hw - 4, 3, 3);
@@ -310,7 +312,7 @@ function drawVehicle(ctx, v, driven) {
   ctx.fillRect(-hl, hw - 4, 2, 3);
   if (v.type === 'winnebago') {
     ctx.fillStyle = '#e927a9';
-    ctx.fillRect(-hl, -2, v.lengthPx, 4);
+    ctx.fillRect(-hl, -2, lengthPx, 4);
     ctx.strokeStyle = '#aeb6b3';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -325,11 +327,11 @@ function drawVehicle(ctx, v, driven) {
   if (driven) {
     ctx.strokeStyle = '#ff2e9a';
     ctx.lineWidth = 2;
-    ctx.strokeRect(-hl - 2, -hw - 2, v.lengthPx + 4, v.widthPx + 4);
+    ctx.strokeRect(-hl - 2, -hw - 2, lengthPx + 4, widthPx + 4);
   }
   if (v.health <= 0) {
     ctx.fillStyle = 'rgba(23,20,38,0.55)';
-    ctx.fillRect(-hl, -hw, v.lengthPx, v.widthPx);
+    ctx.fillRect(-hl, -hw, lengthPx, widthPx);
   }
   ctx.restore();
 }

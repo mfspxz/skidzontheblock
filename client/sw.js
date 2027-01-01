@@ -25,14 +25,14 @@
 import { SW_CACHE } from './js/config.js';
 
 // Increment SW_REV for every shell release, even when the list of URLs stays the same.
-const SW_REV = 'nf3';
+const SW_REV = 'nf4';
 const scope = new URL(self.registration.scope);
 const scopeSuffix = scope.pathname === '/' ? '' : ':' + encodeURIComponent(scope.pathname);
 const CACHE_NAME = `skidz-static-v${SW_CACHE.version}-${SW_REV}${scopeSuffix}`;
 const WEATHER_CACHE_NAME = `skidz-weather-v${SW_CACHE.version}${scopeSuffix}`;
 // Retire only known predecessor caches for THIS registration. Other apps
 // on this origin can also use Cache Storage, including names starting skidz-.
-const retired = new Set(['skidz-static-v5-nf1' + scopeSuffix, 'skidz-static-v5-nf2' + scopeSuffix]);
+const retired = new Set(['skidz-static-v5-nf1' + scopeSuffix, 'skidz-static-v5-nf2' + scopeSuffix, 'skidz-static-v5-nf3' + scopeSuffix]);
 if (!scopeSuffix) {
   for (let v = 1; v <= 5; v++) retired.add('skidz-static-v' + v);
 }
@@ -45,6 +45,7 @@ const OFFLINE_PAGE = new URL('index.html', self.registration.scope).href;
 const SHELL = [
   './assets/drive/generated-art.json',
   './css/morph.css',
+  './data/bus-timetables.json',
   './data/bathhouse.json',
   './data/city-records.json',
   './data/corners.json',
@@ -131,6 +132,12 @@ const SHELL = [
   './js/systems/notes-grammar.js',
   './js/systems/papers.js',
   './js/systems/party.js',
+  './js/systems/night-bus-cast.js',
+  './js/systems/night-bus-people.js',
+  './js/systems/night-bus-roster.js',
+  './js/systems/night-bus-visit.js',
+  './js/systems/night-bus-weather.js',
+  './js/systems/night-bus.js',
   './js/systems/percyphon-wire.js',
   './js/systems/pigs.js',
   './js/systems/port.js',
@@ -144,6 +151,7 @@ const SHELL = [
   './js/systems/streetlife.js',
   './js/systems/sync.js',
   './js/systems/teamjerks.js',
+  './js/systems/traffic-paint.js',
   './js/systems/trainyards.js',
   './js/systems/travel.js',
   './js/systems/trust.js',

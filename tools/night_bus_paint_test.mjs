@@ -126,7 +126,7 @@ function makeRecCtx(width = 960, height = 540) {
     arc(x, y, r) { path.push(apply(x - r, y - r), apply(x + r, y + r)); },
     ellipse(x, y, rx, ry) { path.push(apply(x - rx, y - ry), apply(x + rx, y + ry)); },
     rect(x, y, w, h) { pushRect(x, y, w, h); },
-    fillRect(x, y, w, h) { pushRect(x, y, w, h); },
+    fillRect(x, y, w, h) { pushRect(x, y, w, h); rec.rects.at(-1).fill = this.fillStyle; },
     strokeRect(x, y, w, h) { pushRect(x, y, w, h); },
     fill() { if (path.length >= 2) pushBox(path.slice()); },
     stroke() { if (path.length >= 2) pushBox(path.slice()); },
@@ -424,7 +424,7 @@ function paint(body, { warm = false } = {}) {
   const realDraw = Sprites.draw;
   if (warm) Sprites.draw = (c, key, ...args) => { c.drawImage({ __key: key }, ...args); return true; };
   try { Entities.drawWorld(ctx); } finally { Sprites.draw = realDraw; }
-  const near = rec.rects.filter((r) => Math.abs((r.x0 + r.x1) / 2 - body.x) <= 400 && Math.abs((r.y0 + r.y1) / 2 - body.y) <= 400);
+  const near = rec.rects.filter((r) => r.fill !== Paint.SHADOW_FILL && Math.abs((r.x0 + r.x1) / 2 - body.x) <= 400 && Math.abs((r.y0 + r.y1) / 2 - body.y) <= 400);
   const x0 = Math.min(...near.map((r) => r.x0));
   const x1 = Math.max(...near.map((r) => r.x1));
   const y0 = Math.min(...near.map((r) => r.y0));
@@ -731,9 +731,11 @@ const FACINGS = [
     GameMap.camera.x = bus.x - GameMap.camera.width / 2;
     GameMap.camera.y = bus.y - GameMap.camera.height / 2;
     Entities.drawWorld(ctx);
-    const under = rec.rects.filter((r) => r.y0 > bus.y && Math.abs((r.x0 + r.x1) / 2 - bus.x) <= 200 && r.x1 - r.x0 >= 100);
-    if (!under.length) need('a painted vehicle casts a ground shadow', 'drawTraffic/drawService submit no shadow rect yet — hunk 4 lays TrafficPaint.shadowRect under the body');
-    else ok(true, 'a painted vehicle casts a ground shadow under the painted box');
+    const shadow = Paint.shadowRect(bus, Paint.paintSize('traffic', bus.type));
+    const close = (a, b) => Math.abs(a - b) < 0.01;
+    const under = rec.rects.find((r) => r.fill === shadow.fill && close(r.x0, shadow.x) &&
+      close(r.y0, shadow.y) && close(r.x1-r.x0, shadow.width) && close(r.y1-r.y0, shadow.height));
+    ok(!!under, 'a painted bus casts a dropped shadow matching the entire paint footprint');
   } finally { done(); }
 }
 
@@ -830,14 +832,21 @@ const FACINGS = [
   show('building occlusion', `${touching}/${total} painted boxes reach a building footprint further than their hitbox does; worst extra ${(worstArea / 1024).toFixed(2)} m^2, drawn under the depth cap. Not browser-verified (lane rule: no browser) — this is paint order plus footprint maths.`);
 }
 {
-  // The drive layer repaints a hijacked body at its hitbox size.
-  const shrinks = /const hl = v\.lengthPx \/ 2, hw = v\.widthPx \/ 2;[\s\S]{0,400}ctx\.fillRect\(-hl, -hw, v\.lengthPx, v\.widthPx\)/.test(driveSrc);
-  const takesTraffic = /for \(const v of Entities\.trafficList\(\)\)/.test(driveSrc);
-  ok(shrinks && takesTraffic, 'measured: the drive layer draws a mounted body from v.lengthPx/v.widthPx', `${shrinks}/${takesTraffic}`);
-  if (shrinks && takesTraffic) {
-    need('a jacked traffic car keeps its painted size in the drive layer',
-      'gta2-drive.js:296-332 paints the mounted body at the hitbox (car 40x20), so a stolen sedan shrinks from its 150x56 paint on entry — hunk 6 routes the drive body through TrafficPaint too');
-  } else ok(true, 'a jacked traffic car keeps its painted size in the drive layer');
+  // Record the actual driven and parked rects instead of matching a source string.
+  const { drawVehicle } = await import('../client/js/gta2-drive.js');
+  const bad = [];
+  for (const type of ['car', 'taxi', 'transport', 'cybertruck', 'winnebago']) {
+    for (const driven of [true, false]) {
+      const v = Object.freeze({type, angle:0, x:100, y:200, color:'#166555', health:100, lengthPx:30, widthPx:18});
+      const size = Paint.paintSize('traffic', type) ?? v;
+      const {ctx, rec} = makeRecCtx();
+      drawVehicle(ctx, v, driven);
+      const r = rec.rects.find(r => r.fill === v.color);
+      if (!r || r.x1-r.x0 !== size.lengthPx || r.y1-r.y0 !== size.widthPx ||
+          (r.x1+r.x0)/2 !== v.x || (r.y1+r.y0)/2 !== v.y) bad.push(type + '/' + driven);
+    }
+  }
+  ok(!bad.length, 'parked and driven cars retain the traffic paint box without changing the hitbox', bad.join(', '));
 }
 {
   const bound = new Set(Object.values({ ...table('traffic'), ...table('service'), ...table('transit') })

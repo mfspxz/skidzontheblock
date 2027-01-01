@@ -24,7 +24,7 @@
 // deal itself is fully headless-testable.
 
 import { Sprites } from '../assets.js';
-import { generateResident, LAYER_TABLE } from './charactergen.js';
+import { generateResident, LAYER_TABLE, LAYER_DOWN_ONLY } from './charactergen.js';
 import { dealCitizen, citizenKey, composeSheet, composeGeneratedSheet, SPRITE_LAYER_TABLE, CELL, SHEET_DIRS } from './spritegen.js';
 import STREET_DIALOGUE from '../../data/dialogue-street.json' with { type: 'json' };
 import WAVES_DATA from '../../data/encounters-waves.json' with { type: 'json' };
@@ -379,6 +379,15 @@ export function presentBody(body, ctx) {
 const layerRGBA = new Map();
 const sheetCanvasCache = new Map();
 const citizenByKey = new Map();
+let baking = false;
+function keepSheet(key, canvas) {
+  if (sheetCanvasCache.size >= 256) {
+    const oldest = sheetCanvasCache.keys().next().value;
+    sheetCanvasCache.delete(oldest);
+    citizenByKey.delete(oldest);
+  }
+  sheetCanvasCache.set(key, canvas);
+}
 let atlasPromise = null;
 
 async function loadLayerRGBA(url) {
@@ -400,7 +409,10 @@ export function initOutfitAtlas(basePath = PERCY_WIRE_DIALS.layerBasePath) {
     for (const cat of Object.keys(table)) {
       for (const variant of table[cat]) {
         if (variant === 'none') continue;
-        for (const dir of ['down', 'up']) files.add(`${cat}_${variant}_${dir}.png`);
+        for (const dir of ['down', 'up']) {
+          if (dir === 'up' && LAYER_DOWN_ONLY.has(`${cat}:${variant}`)) continue;
+          files.add(`${cat}_${variant}_${dir}.png`);
+        }
       }
     }
   }
@@ -429,6 +441,7 @@ export function getOutfitCanvas(bodyOrKey) {
   const key = typeof bodyOrKey === 'string' ? bodyOrKey : bodyOrKey?.outfit?.sheetKey;
   if (!key || typeof document === 'undefined') return null;
   if (sheetCanvasCache.has(key)) return sheetCanvasCache.get(key);
+  if (baking) return null;
   let citizen = citizenByKey.get(key);
   if (!citizen) {
     // find the citizen from the resident cache (the deal already ran)
@@ -440,6 +453,11 @@ export function getOutfitCanvas(bodyOrKey) {
   }
   const needed = new Set(SHEET_DIRS.flatMap((dir) => citizen.files[dir]));
   for (const f of needed) if (!layerRGBA.has(f)) return null; // atlas not ready
+  // Spread cold sheet work across frames. A cache hit never waits.
+  if (typeof requestAnimationFrame === 'function') {
+    baking = true;
+    requestAnimationFrame(() => { baking = false; });
+  }
   let sheet;
   try {
     sheet = composeSheet(citizen, (f) => layerRGBA.get(f));
@@ -451,7 +469,7 @@ export function getOutfitCanvas(bodyOrKey) {
   const img = g.createImageData(sheet.width, sheet.height);
   img.data.set(sheet.data);
   g.putImageData(img, 0, 0);
-  sheetCanvasCache.set(key, c);
+  keepSheet(key, c);
   return c;
 }
 
@@ -484,7 +502,7 @@ export function getGeneratedOutfitCanvas(body) {
   const img = g.createImageData(sheet.width, sheet.height);
   img.data.set(sheet.data);
   g.putImageData(img, 0, 0);
-  sheetCanvasCache.set(key, c);
+  keepSheet(key, c);
   return c;
 }
 

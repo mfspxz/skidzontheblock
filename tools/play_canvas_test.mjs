@@ -110,7 +110,7 @@ const key = (type,code) => window.dispatchEvent({type,key:code,code,target:docum
 const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
 const watch = html.split('<script id="skidz-paint-watch">')[1]?.split('</script>')[0];
 if (watch) vm.runInThisContext(watch);
-async function run() {
+export async function runRaster() {
   await import('../client/js/main.js');
   await import('../client/js/start-screen.js');
   const {Sprites} = await import('../client/js/assets.js');
@@ -167,12 +167,15 @@ async function run() {
   // keyboard input. Never warp the player or call a mission method.
   const target = V1.getDebugState().npcs.find(n=>n.id==='mira');
   assert.ok(target);
-  for (let n=0;n<18 && Math.hypot(target.x-game.player.x,target.y-game.player.y)>32;n++) {
+  // At 32px the street interaction can still resolve to Vic. Walk closer.
+  const miraDistance = () => Math.hypot(target.x-game.player.x,target.y-game.player.y);
+  for (let n=0;n<32 && miraDistance()>8;n++) {
     const dx=target.x-game.player.x, dy=target.y-game.player.y;
     const code=Math.abs(dx)>Math.abs(dy) ? (dx>0?'ArrowRight':'ArrowLeft') : (dy>0?'ArrowDown':'ArrowUp');
     key('keydown',code); await step(1); key('keyup',code);
   }
-  console.log('Mira distance', Math.hypot(target.x-game.player.x,target.y-game.player.y));
+  console.log('Mira distance', miraDistance());
+  assert.ok(miraDistance()<=8, 'could not reach Mira using the arrow keys');
   key('keydown','KeyE'); await step(1); key('keyup','KeyE'); await step(3); snap('interact');
   assert.equal(frames[0].mission,'start');
   assert.equal(frames[0].soup,0);
@@ -200,5 +203,8 @@ async function run() {
   assert.ok(art?.summary.gameDrawn > 0);
   assert.ok(art.assets.some(a=>a.gameDraws > 0 && a.keys.some(k=>k.startsWith('gen:people_player_skid_'))),'no player PNG on screen');
   assert.ok(draws.size > 0,'no source images reached the canvas');
+  return i;
 }
-run().then(()=>process.exit(0)).catch(e=>{logError(e);process.exit(1);});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  runRaster().then(()=>process.exit(0)).catch(e=>{logError(e);process.exit(1);});
+}

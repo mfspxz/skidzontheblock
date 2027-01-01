@@ -1,3 +1,4 @@
+import { TrafficPaint } from './systems/traffic-paint.js';
 import { GeneratedArt, Sprites } from './assets.js';
 import { inView as artInView } from './art-runtime.js';
 import { Map } from './map.js';
@@ -841,6 +842,16 @@ function bodyFacing(body) {
 
 function drawStreetFigure(ctx, body) {
   const dir = bodyFacing(body), x = Math.round(body.x - 16), y = Math.round(body.y - 38);
+  // The wardrobe has clothing for the two vertical facings. The side
+  // rows are bare silhouettes, so preserve their authored outfit sprites.
+  if ((dir === 'down' || dir === 'up') && body.outfit?.sheetKey) {
+    const sheet = getOutfitCanvas(body);
+    if (sheet) {
+      const h = sheet.height / FACING_ROWS.length;
+      ctx.drawImage(sheet, 0, FACING_ROWS.indexOf(dir) * h, sheet.width, h, x, y, 32, 48);
+      return true;
+    }
+  }
   const set = body.outfit?.generated?.set;
   if (set) {
     // Draw the dealt 64x96 source slice directly. A missing facing
@@ -848,14 +859,6 @@ function drawStreetFigure(ctx, body) {
     const key = GeneratedArt.outfitKey(set, dir);
     if (Sprites.draw(ctx, key, x, y, 32, 48)) return true;
     if (Sprites.state(key) === 'loading') return false;
-  }
-  if (body.outfit?.sheetKey) {
-    const sheet = getOutfitCanvas(body);
-    if (sheet) {
-      const h = sheet.height / FACING_ROWS.length;
-      ctx.drawImage(sheet, 0, FACING_ROWS.indexOf(dir) * h, sheet.width, h, x, y, 32, 48);
-      return true;
-    }
   }
   const figure = FIGURES[body.type] || FIGURES[body.role];
   if (!figure) return false;
@@ -2140,6 +2143,12 @@ const SERVICE_ART = Object.freeze({
   garbage: 'garbage_truck', engineering: 'engineering_truck', sweeper: 'street_sweeper',
 });
 
+function drawGroundShadow(ctx, body, size) {
+  const shadow = TrafficPaint.shadowRect(body, size);
+  ctx.fillStyle = shadow.fill;
+  ctx.fillRect(shadow.x, shadow.y, shadow.width, shadow.height);
+}
+
 function drawTraffic(ctx, vehicle) {
   const x = vehicle.x;
   const y = vehicle.y;
@@ -2148,9 +2157,11 @@ function drawTraffic(ctx, vehicle) {
   // Paint box only. vehicleSize() stays the collision/clearance figure; the
   // art ships at native car scale, so squeezing it into 40x20 made every live
   // car 1.25 m long on screen.
-  const { lengthPx: width, widthPx: height } = trafficRenderSize(type);
+  const paint = trafficRenderSize(type);
+  const { lengthPx: width, widthPx: height } = paint;
   const colors = { car: '#596773', taxi: '#ff941f', cybertruck: '#aeb6b3', ups: '#5c3a24', fedex: '#35145d', pedicab: '#f5e84a', amazon: '#23364a', 'canada-post': '#df3b35', transport: '#77717b', 'creepy-van': '#f1f0d8', 'spray-box': '#e927a9', bicycle: '#28d6dc', ebike: '#46ff7d', moto: '#3a3542', bus: '#f1f0d8' };
   ctx.save();
+  drawGroundShadow(ctx, vehicle, paint);
   ctx.translate(x, y);
   if (!vehicle.horizontal) ctx.rotate(Math.PI / 2);
   if (vehicle.direction < 0) ctx.rotate(Math.PI);
@@ -2228,7 +2239,7 @@ function drawTraffic(ctx, vehicle) {
     }
   }
   ctx.restore();
-  if (long || type !== 'car') label(ctx, type === 'pedicab' ? 'MOTUS' : vehicleName(type).toUpperCase(), x, y - height / 2 - 10, vehicle.state === 'telegraph' ? '#f5e84a' : '#f1f0d8');
+  if (long || type !== 'car') label(ctx, type === 'pedicab' ? 'MOTUS' : vehicleName(type).toUpperCase(), x, TrafficPaint.labelAnchorY(vehicle, paint), vehicle.state === 'telegraph' ? '#f5e84a' : '#f1f0d8');
 }
 
 // The service art already ships at the true size: vehicle_cop_car_vpd.png is
@@ -2248,9 +2259,11 @@ const SERVICE_SIZE = Object.freeze({
 function drawService(ctx, vehicle) {
   const x = vehicle.x;
   const y = vehicle.y;
-  const { lengthPx, widthPx } = SERVICE_SIZE[vehicle.type] || { lengthPx: 150, widthPx: 56 };
+  const paint = SERVICE_SIZE[vehicle.type] || { lengthPx: 150, widthPx: 56 };
+  const { lengthPx, widthPx } = paint;
   const color = { police: '#35145d', ambulance: '#f1f0d8', fire: '#df6b5f', garbage: '#52634b', engineering: '#f1f0d8', sweeper: '#f5e84a' }[vehicle.type];
   ctx.save();
+  drawGroundShadow(ctx, vehicle, paint);
   ctx.translate(x, y);
   ctx.rotate(vehicle.angle || 0);
   const art = SERVICE_ART[vehicle.type];
@@ -2285,7 +2298,7 @@ function drawService(ctx, vehicle) {
     }
   }
   ctx.restore();
-  label(ctx, vehicle.name, x, y - widthPx / 2 - 14, vehicle.state === 'observe' ? '#f5e84a' : '#f1f0d8');
+  label(ctx, vehicle.name, x, TrafficPaint.labelAnchorY(vehicle, paint, TrafficPaint.SERVICE_LABEL_GAP_PX), vehicle.state === 'observe' ? '#f5e84a' : '#f1f0d8');
 }
 
 function drawPerson(ctx, person) {

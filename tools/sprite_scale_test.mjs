@@ -65,6 +65,7 @@ globalThis.Audio = class {
 
 function makeRecCtx(width = 960, height = 540) {
   const rec = { rects: [] };
+  const path = [];
   let m = [1, 0, 0, 1, 0, 0];
   const stack = [];
   const apply = (x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
@@ -80,7 +81,18 @@ function makeRecCtx(width = 960, height = 540) {
       m = [a * cos + c * sin, b * cos + d * sin, c * cos - a * sin, d * cos - b * sin, m[4], m[5]];
     },
     scale(sx, sy) { const [a, b, c, d] = m; m = [a * sx, b * sx, c * sy, d * sy, m[4], m[5]]; },
-    beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, stroke() {}, fill() {}, clip() {},
+    // Path fills paint real pixels too (the cybertruck fallback is a polygon),
+    // so accumulate their transformed points and emit a box on fill().
+    beginPath() { path.length = 0; }, closePath() {}, clip() {},
+    moveTo(x, y) { path.push(apply(x, y)); },
+    lineTo(x, y) { path.push(apply(x, y)); },
+    stroke() {},
+    fill() {
+      if (path.length < 2) return;
+      const xs = path.map((q) => q[0]); const ys = path.map((q) => q[1]);
+      rec.rects.push({ x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) });
+    },
+    arc(x, y, r) { path.push(apply(x - r, y - r), apply(x + r, y + r)); },
     rect(x, y, w, h) { ctx.fillRect(x, y, w, h); },
     fillRect(x, y, w, h) {
       const pts = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([px, py]) => apply(px, py));
@@ -176,6 +188,28 @@ for (const base of ['people_punk', 'people_sro_resident', 'people_chef', 'people
   for (const dir of ['down', 'up', 'left', 'right']) if (!names.has(`${base}_${dir}_0`)) missing.push(`${base}_${dir}_0`);
 }
 ok(missing.length === 0, 'the newly mapped figure art ships for all four facings', missing.join(', '));
+
+// TRAFFIC: the paint box now follows the shipped art; the physics body must not move.
+// Canon: docs/WORLD-SCALE.md 32 px/m, and the PNGs are 150x56 / 220x96 / 160x56.
+const PHYS = { car: [40, 20], taxi: [40, 20], bus: [84, 26], transport: [68, 26], cybertruck: [46, 22] };
+const physicsBad = [];
+for (const [type, [len, wid]] of Object.entries(PHYS)) {
+  const v = dbg.traffic.find((t) => t.type === type);
+  if (!v) continue;
+  if (v.lengthPx !== len || v.widthPx !== wid) physicsBad.push(`${type} ${v.lengthPx}x${v.widthPx}`);
+}
+ok(physicsBad.length === 0, 'traffic collision boxes unchanged (car 40x20, bus 84x26, long 68x26, cybertruck 46x22)', physicsBad.join(', '));
+
+const paintBad = [];
+for (const type of Object.keys(PHYS)) {
+  const v = dbg.traffic.find((t) => t.type === type);
+  if (!v) continue;
+  const b = measure(0, v, 320);
+  const longAxis = b ? Math.max(b.w, b.h) : 0;
+  const want = type === 'bus' ? 200 : 140;
+  if (longAxis < want) paintBad.push(`${type} ${b ? `${b.w}x${b.h}` : 'NOT DRAWN'}`);
+}
+ok(paintBad.length === 0, 'traffic paints at native art scale (cars >= 140 px = 4.4 m, bus >= 200 px = 6.3 m)', paintBad.join(', '));
 
 console.log(`sprite_scale_test: ${checks} checks, ${failures} FAILURES`);
 process.exitCode = failures ? 1 : 0;

@@ -2036,6 +2036,29 @@ function drawRide(ctx, ride) {
   label(ctx, ride.name.toUpperCase(), ride.x, ride.y - 12, ride.color);
 }
 
+// Traffic PAINTS at the size its art ships but KEEPS its physics box. The
+// dealt vehicle's lengthPx/widthPx come from vehicleSize() and are what hit
+// detection, rider logic and curb clearance read, so growing the raster moves
+// nothing you can bump into. The mismatch was severe: drawn car 40 x 20 px =
+// 1.25 m and bus 84 x 26 px = 2.6 m beside a 1.5 m pedestrian, while the
+// source PNGs are 150 x 56 and 220 x 96 (4.7 x 1.75 m and 6.9 x 3 m — the
+// 3 m bus width docs/WORLD-SCALE.md already claims). Types with no shipped
+// vehicle art keep drawing at the physics box rather than being inflated.
+const TRAFFIC_RENDER_SOURCE = Object.freeze({
+  car: { lengthPx: 150, widthPx: 56 },
+  taxi: { lengthPx: 150, widthPx: 56 },
+  cybertruck: { lengthPx: 150, widthPx: 56 },
+  transport: { lengthPx: 185, widthPx: 56 },
+  ups: { lengthPx: 160, widthPx: 56 },
+  fedex: { lengthPx: 160, widthPx: 56 },
+  amazon: { lengthPx: 160, widthPx: 56 },
+  'canada-post': { lengthPx: 160, widthPx: 56 },
+  bus: { lengthPx: 220, widthPx: 96 },
+});
+function trafficRenderSize(type) {
+  return TRAFFIC_RENDER_SOURCE[type] || vehicleSize(type);
+}
+
 const TRAFFIC_ART = Object.freeze({
   car: 'sedan', taxi: 'taxi', cybertruck: 'cybertruck', transport: 'moving_truck',
   ups: 'delivery_van', fedex: 'delivery_van', amazon: 'delivery_van', 'canada-post': 'delivery_van',
@@ -2050,7 +2073,10 @@ function drawTraffic(ctx, vehicle) {
   const y = vehicle.y;
   const type = vehicle.type;
   const long = ['transport', 'amazon', 'canada-post', 'ups', 'fedex', 'spray-box', 'bus'].includes(type);
-  const { lengthPx: width, widthPx: height } = vehicleSize(type);
+  // Paint box only. vehicleSize() stays the collision/clearance figure; the
+  // art ships at native car scale, so squeezing it into 40x20 made every live
+  // car 1.25 m long on screen.
+  const { lengthPx: width, widthPx: height } = trafficRenderSize(type);
   const colors = { car: '#596773', taxi: '#ff941f', cybertruck: '#aeb6b3', ups: '#5c3a24', fedex: '#35145d', pedicab: '#f5e84a', amazon: '#23364a', 'canada-post': '#df3b35', transport: '#77717b', 'creepy-van': '#f1f0d8', 'spray-box': '#e927a9', bicycle: '#28d6dc', ebike: '#46ff7d', moto: '#3a3542', bus: '#f1f0d8' };
   ctx.save();
   ctx.translate(x, y);

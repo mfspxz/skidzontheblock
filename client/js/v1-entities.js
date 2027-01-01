@@ -771,6 +771,12 @@ const FIGURES = Object.freeze({
   vendor: 'people_vendor_stall', outreach: 'people_outreach', dealer: 'people_dealer',
   connection: 'people_dealer_court', shopper: 'people_shopper', crew: 'people_construction_civil',
   courier: 'people_courier', musician: 'people_musician', conga: 'people_pedestrian_b',
+  // Roles missing from this map resolve to no art, and drawPerson then paints
+  // its legacy block: 10 x 24 px, a 0.31 x 0.75 m human beside a 1.5 m figure
+  // (measured live with tools/sprite-live.mjs). These four bases ship all four
+  // facings at _0, so they render at the spec's standard body (32 x 48).
+  punk: 'people_punk', 'sex-worker': 'people_sro_resident',
+  shopkeeper: 'people_chef', pharmacist: 'people_paramedic',
 });
 const FACING_ROWS = ['down', 'up', 'left', 'right'];
 function bodyFacing(body) {
@@ -2127,63 +2133,98 @@ function drawTraffic(ctx, vehicle) {
   if (long || type !== 'car') label(ctx, type === 'pedicab' ? 'MOTUS' : vehicleName(type).toUpperCase(), x, y - height / 2 - 10, vehicle.state === 'telegraph' ? '#f5e84a' : '#f1f0d8');
 }
 
+// The service art already ships at the true size: vehicle_cop_car_vpd.png is
+// 150x56, which at 32 px/m is 4.7 x 1.75 m — a real car, same scale as the
+// 220x96 bus. drawService asked for it into a 54x20 box, so the pigs read as
+// toys beside an 84 px traffic bus (measured live: 54 x 20 px = 1.69 x 0.63 m,
+// art path included). These are the shipped source dimensions per type.
+const SERVICE_SIZE = Object.freeze({
+  police: { lengthPx: 150, widthPx: 56 },
+  ambulance: { lengthPx: 170, widthPx: 56 },
+  fire: { lengthPx: 180, widthPx: 56 },
+  garbage: { lengthPx: 175, widthPx: 56 },
+  engineering: { lengthPx: 150, widthPx: 56 },
+  sweeper: { lengthPx: 150, widthPx: 56 },
+});
+
 function drawService(ctx, vehicle) {
   const x = vehicle.x;
   const y = vehicle.y;
+  const { lengthPx, widthPx } = SERVICE_SIZE[vehicle.type] || { lengthPx: 150, widthPx: 56 };
   const color = { police: '#35145d', ambulance: '#f1f0d8', fire: '#df6b5f', garbage: '#52634b', engineering: '#f1f0d8', sweeper: '#f5e84a' }[vehicle.type];
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(vehicle.angle || 0);
   const art = SERVICE_ART[vehicle.type];
-  if (!art || !Sprites.draw(ctx, GeneratedArt.vehicleKey(art), -27, -10, 54, 20)) {
+  if (!art || !Sprites.draw(ctx, GeneratedArt.vehicleKey(art), -lengthPx / 2, -widthPx / 2, lengthPx, widthPx)) {
     ctx.fillStyle = color;
-    ctx.fillRect(-27, -10, 54, 20);
+    ctx.fillRect(-lengthPx / 2, -widthPx / 2, lengthPx, widthPx);
     // Panel shading, same rule as the traffic bodies.
     ctx.fillStyle = 'rgba(255,255,255,0.14)';
-    ctx.fillRect(-27, -10, 54, 3);
+    ctx.fillRect(-lengthPx / 2, -widthPx / 2, lengthPx, widthPx * 0.11);
     ctx.fillStyle = 'rgba(0,0,0,0.25)';
-    ctx.fillRect(-27, 7, 54, 3);
+    ctx.fillRect(-lengthPx / 2, widthPx * 0.25, lengthPx, widthPx * 0.11);
     ctx.fillStyle = vehicle.type === 'ambulance' ? '#df3b35' : '#171426';
-    ctx.fillRect(-19, -6, 20, 8);
+    ctx.fillRect(-lengthPx * 0.35, -widthPx * 0.3, lengthPx * 0.37, widthPx * 0.4);
     if (vehicle.type === 'police') {
+      // The PIGGY patrol keeps its face at the new scale: gold snout above
+      // the roof, pink ears, pale eyes, all at the front of the car.
       ctx.fillStyle = '#e6ad67';
-      ctx.fillRect(9, -14, 13, 10);
+      ctx.fillRect(lengthPx * 0.17, -widthPx * 0.7, lengthPx * 0.24, widthPx * 0.5);
       ctx.fillStyle = '#e927a9';
-      ctx.fillRect(11, -9, 3, 14);
-      ctx.fillRect(17, -9, 3, 14);
+      ctx.fillRect(lengthPx * 0.21, -widthPx * 0.45, lengthPx * 0.05, widthPx * 0.7);
+      ctx.fillRect(lengthPx * 0.31, -widthPx * 0.45, lengthPx * 0.05, widthPx * 0.7);
       ctx.fillStyle = '#f1f0d8';
-      ctx.fillRect(11, -2, 3, 2);
-      ctx.fillRect(17, 1, 3, 2);
+      ctx.fillRect(lengthPx * 0.21, -widthPx * 0.1, lengthPx * 0.05, widthPx * 0.11);
+      ctx.fillRect(lengthPx * 0.31, widthPx * 0.05, lengthPx * 0.05, widthPx * 0.11);
     }
     if (vehicle.type === 'fire') {
       ctx.strokeStyle = '#f1f0d8';
       ctx.beginPath();
-      ctx.moveTo(-20, -13);
-      ctx.lineTo(20, -13);
+      ctx.moveTo(-lengthPx * 0.37, -widthPx * 0.64);
+      ctx.lineTo(lengthPx * 0.37, -widthPx * 0.64);
       ctx.stroke();
     }
   }
   ctx.restore();
-  label(ctx, vehicle.name, x, y - 22, vehicle.state === 'observe' ? '#f5e84a' : '#f1f0d8');
+  label(ctx, vehicle.name, x, y - widthPx / 2 - 14, vehicle.state === 'observe' ? '#f5e84a' : '#f1f0d8');
 }
 
 function drawPerson(ctx, person) {
   const sitting = person.role === 'neighbor';
   const drawn = !sitting && drawStreetFigure(ctx, person);
   if (!drawn) {
-    ctx.fillStyle = person.color;
-    ctx.fillRect(person.x - 5, person.y - (sitting ? 2 : 7), 10, sitting ? 9 : 15);
-    ctx.fillStyle = '#d9a066';
-    ctx.fillRect(person.x - 4, person.y - (sitting ? 9 : 16), 8, 7);
-    if (person.role === 'pig-cop') {
-      ctx.fillStyle = '#e6ad67';
-      ctx.fillRect(person.x - 5, person.y - 18, 10, 8);
-      ctx.fillStyle = '#e927a9';
-      ctx.fillRect(person.x - 4, person.y - 6, 3, 13);
-      ctx.fillRect(person.x + 2, person.y - 6, 3, 13);
+    // Fallback vector body — used while a figure is still loading, and for the
+    // seated neighbours who have no standing art. It carries the standard
+    // body's proportions (22 px wide, 48 px tall, feet at person.y + 10), not
+    // the legacy 10 x 24 px crumb that measured 0.31 x 0.75 m live.
+    const x = person.x;
+    const y = person.y;
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.fillRect(x - 12, y + 8, 24, 4);
+    if (sitting) {
+      ctx.fillStyle = person.color;
+      ctx.fillRect(x - 10, y - 13, 20, 21);
+      ctx.fillStyle = '#d9a066';
+      ctx.fillRect(x - 8, y - 27, 16, 13);
+    } else {
+      ctx.fillStyle = '#17151f';
+      ctx.fillRect(x - 9, y + 4, 8, 6);
+      ctx.fillRect(x + 1, y + 4, 8, 6);
+      ctx.fillStyle = person.role === 'pig-cop' ? '#e927a9' : '#24202a';
+      ctx.fillRect(x - 8, y - 4, 7, 9);
+      ctx.fillRect(x + 1, y - 4, 7, 9);
+      ctx.fillStyle = person.color;
+      ctx.fillRect(x - 11, y - 24, 22, 20);
+      ctx.fillStyle = '#d9a066';
+      ctx.fillRect(x - 8, y - 37, 16, 14);
+      if (person.role === 'pig-cop') {
+        ctx.fillStyle = '#e6ad67';
+        ctx.fillRect(x - 9, y - 38, 18, 7);
+      }
     }
   }
-  if (person.role === 'vendor' && person.offer) label(ctx, `$${person.offer.price}`, person.x, person.y - (drawn ? 44 : 26), '#f5e84a');
+  if (person.role === 'vendor' && person.offer) label(ctx, `$${person.offer.price}`, person.x, person.y - (drawn ? 44 : 46), '#f5e84a');
 }
 
 function label(ctx, text, x, y, color) {

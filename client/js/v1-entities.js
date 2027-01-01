@@ -10,6 +10,7 @@ import {
   vendorStateAt, vendorRecordFor, NPC_IDENTITIES, getOutfitCanvas,
 } from './npc.js';
 import { streetLifeAt } from './systems/streetlife.js';
+import { createNightBus } from './systems/night-bus.js';
 import { reverseOverdose } from './survival.js';
 import { Economy as V1Economy } from './v1-economy.js';
 import { zoneAtAll, ALL_ZONES } from './v1-corners.js';
@@ -212,6 +213,21 @@ let streetCornerBodies = [];
 let serviceDoorBodies = [];
 let congaBodies = [];
 let streetLifeNow = { events: [], bodies: [], acts: [] };
+// The night-bus seam is built on the first update, not at import: the crowd
+// layer indexes Map.busStops when it is constructed, and the stops only exist
+// after map init. See systems/night-bus.js for the chain it owns.
+let nightBus = null;
+let nightBusBodies = [];
+let nightBusTime = 0;
+let nightBusPending = null;
+let nightBusStorage = null;
+function nightBusSeam() {
+  if (!nightBus) {
+    nightBus = createNightBus({ seed: 'skidz-v1', storage: nightBusStorage });
+    if (nightBusPending) { nightBus.restore(nightBusPending); nightBusPending = null; }
+  }
+  return nightBus;
+}
 let lastChantAt = -Infinity;
 let congaScatter = { at: -Infinity, index: 0, combo: 0 };
 // WO-10 density: the census used to sync ONLY the zone
@@ -442,6 +458,9 @@ function populationBodies() {
     ...serviceDoorBodies.map((body) => stableBody(body, 'service-door')),
     ...congaBodies.map((body) => stableBody(body, 'conga-line')),
     ...streetLifeNow.bodies.map((body) => stableBody(body, 'streetlife')),
+    // The night-bus layers: the three specials and the riders standing at the
+    // stop, both counted by the same arrival that put them there.
+    ...nightBusBodies.map((body) => stableBody(body, 'night-bus')),
   ];
   const seen = new Set(all.map((body) => body.id));
   for (const id of [...stableBodies.keys()]) {
@@ -479,6 +498,19 @@ let pendingDealerOffer = null;
 
 function populationPrompt(body) {
   if (!body) return '';
+  // A night-bus body outranks the generic crowd wording, but only while the
+  // cast itself has something to say: prompt() returns null during approach,
+  // after the encounter ends, and whenever the fare flow owns the player's key.
+  if (body.nightBusLayer) {
+    const line = nightBusSeam().prompt(body, {
+      player: Player,
+      boarding: Map.transit?.boarding,
+      weather: weather.effects,
+      clock,
+    });
+    if (typeof line === 'string' && line) return line;
+    if (line && typeof line === 'object' && (line.text || line.label)) return line.text || line.label;
+  }
   if (body.role === 'smokes-seller') return `E buy cheap smokes ($${body.smokesPrice ?? 4}) — ${body.named ? body.name : 'the corner'}, ${body.place || 'the corner'}`;
   if (body.populationSource === 'bar-crowd') return `E talk to ${body.name || 'the uni kids'}`;
   if (body.type === 'connection') return `E take the court's audience — ${body.name}`;
@@ -505,6 +537,17 @@ function populationPrompt(body) {
 // engine (U-043 hookup, below): their deal closes
 // through the conversation's buy effect instead.
 function encounterInteract(body, opts = {}) {
+  // A night-bus special resolves inside its own encounter; the cast returns
+  // kind 'night-bus' with its deltas, and refuses while the fare flow owns the
+  // player's key, which is what keeps boarding and talking from colliding.
+  if (body.nightBusPersona) {
+    return nightBusSeam().interact(body, {
+      player: Player,
+      boarding: Map.transit?.boarding,
+      weather: weather.effects,
+      clock,
+    });
+  }
   // WO-10: the smokes corners sell smokes — cheap, at the
   // corner price dealt on the body (STREET_LIFE_DIALS via
   // npc.js), settled in cash against the economy book,
@@ -672,6 +715,11 @@ function dialogueInteract(body, treeId = 'dealer-approach') {
 // through the same showDialogue shape; when the session
 // ends, its effect routes to its consumer.
 function dialogueChoose(optionId) {
+  // A night-bus choice is the cast's, not the dialogue engine's: the cast
+  // publishes the same node view, so the box renders and the choice lands in
+  // that encounter's own deltas instead of an engine session.
+  const mine = nightBusSeam().chooseActive(optionId, { player: Player });
+  if (mine && mine.handled) return mine;
   const engine = ensureDialogue();
   const body = dialogueBody;
   if (!body || !engine.activeSession) return { ok: false, reason: 'no-session' };
@@ -751,6 +799,10 @@ function drawPopulation(ctx) {
     ...population, ...barCrowdBodies,
     // WO-10 layers draw with the census they belong to.
     ...streetCornerBodies, ...serviceDoorBodies, ...congaBodies, ...streetLifeNow.bodies,
+    // The night-bus bodies draw with the crowd they arrived into. The three
+    // specials are painted by their own plan (drawPopulationBody routes them);
+    // the rest are ordinary figures the shipped art already covers.
+    ...nightBusBodies,
     // The Wave-3/4 dealt layers join the draw: stall crowds,
     // grandmothers, the dealer court and the tribes were in
     // the census (populationBodies) — counted, targetable,
@@ -812,6 +864,11 @@ function drawStreetFigure(ctx, body) {
 }
 
 function drawPopulationBody(ctx, body) {
+  // A night-bus body is painted by the layer that authored it: the three
+  // specials have their own vector plans, and the crowd layer knows its own
+  // poses. Only when the layer declines (gone, unknown) does the body fall
+  // through to the generic figure below.
+  if (body.nightBusLayer && nightBusSeam().draw(ctx, body, { time: nightBusTime, facing: body.facing })) return;
   const color = POPULATION_COLORS[body.type] || POPULATION_COLORS[body.role] || '#77717b';
   // WO-10: the fall-down states (streetlife.js) — a body
   // that is down is drawn DOWN: lying along the ground,
@@ -1420,6 +1477,21 @@ function update(dt, state) {
   }
   // weather.js throttles itself by its refreshMs dial (10-min floor).
   syncWeather();
+  // The night-bus chain: count arrivals from the live transit feed, deal who
+  // comes off, step the encounters, then deal everyone else at the stop.
+  // Bodies are re-derived every step, so the census and the draw see one set.
+  nightBusTime += dt;
+  nightBusBodies = nightBusSeam().step({
+    dtMs: dt * 1000,
+    nowMs: Date.now(),
+    day: context?.game?.day || 1,
+    hour: clock.hour,
+    minuteOfDay: clock.hour * 60 + clock.minute,
+    weekday: clock.weekday,
+    weather: weather.effects,
+    player: Player,
+    view: Map.camera,
+  }).bodies();
   updatePopulation();
   updateTraffic(dt, state);
   updateServices(dt, state);
@@ -2284,6 +2356,14 @@ function getDebug() {
     streetCorners: streetCornerBodies, serviceDoors: serviceDoorBodies, conga: congaBodies,
     streetLife: { events: streetLifeNow.events, bodies: streetLifeNow.bodies, acts: streetLifeNow.acts },
     congaScatter,
+    // The night-bus chain, read live: what the seam counted, who is standing
+    // here, and what each reducer refused. The arrival observer's tally is the
+    // only arrival number in the game — nothing else counts the transit feed.
+    nightBus: {
+      bodies: nightBusBodies,
+      stats: nightBus ? nightBus.stats() : null,
+      time: nightBusTime,
+    },
     zoneNow: zoneAtAll(Player.x, Player.y)?.id ?? null,
     encounterLedger: encounterRunner ? encounterRunner.ledger : [],
     dialogue: {
@@ -2296,6 +2376,15 @@ function getDebug() {
 export const Entities = {
   init, update, nearestTarget, prompt, interact, businessStatus, draw, drawOverlay, getDebug,
   populationBodies, populationPrompt, encounterInteract, dialogueChoose, drawPopulation, drawWorld,
+  nightBus: () => nightBus,
+  // Safe before the seam exists: a restore that arrives during boot is held
+  // until the first update builds it, and an encode before then returns null
+  // rather than forcing the layers to construct before map init.
+  nightBusRestore(data) { if (nightBus) nightBus.restore(data); else if (data) nightBusPending = data; },
+  // The app's storage adapter, handed over at boot: main.js owns the slot
+  // store, and the seam needs it before it is first built.
+  nightBusBindStorage(store) { if (!nightBus) nightBusStorage = store; },
+  nightBusEncode() { return nightBus ? nightBus.encode() : null; },
   trafficList: () => traffic,
   takeTraffic(id) {
     const i = traffic.findIndex((v) => v.id === id);

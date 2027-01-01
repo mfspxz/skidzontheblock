@@ -136,6 +136,7 @@ game.onDeath = handleDeath;
 // persist in the save.js envelope and restore through the
 // governor's own audited wholesale door (restoreChains).
 const GOVERNOR_KEY = 'skidz.governor.v1';
+const NIGHT_BUS_KEY = 'skidz.night-bus.v1';
 const governor = createGovernor();
 {
   const savedChains = loadSlot(storage, GOVERNOR_KEY);
@@ -152,6 +153,17 @@ function persistGovernor() {
     life: governor.receipts('life'),
     archived: governor.archivedLives(),
   });
+  // The night-bus chain rides the same save beat: the arrival ledger and the
+  // crowd's greeted faces. Null before the seam is built, so boot stays clean.
+  const nightBusState = Entities.nightBusEncode();
+  if (nightBusState) saveSlot(storage, NIGHT_BUS_KEY, nightBusState);
+}
+// The night-bus blob is held by Entities until the seam exists (it needs
+// Map.busStops, which only exists after map init), so restoring here is safe.
+Entities.nightBusBindStorage(storage);
+{
+  const savedNightBus = loadSlot(storage, NIGHT_BUS_KEY);
+  if (savedNightBus && savedNightBus.data) Entities.nightBusRestore(savedNightBus.data);
 }
 game.governor = governor;
 
